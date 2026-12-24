@@ -232,7 +232,8 @@ pub enum Limit {
     /// Rule 608.2d: a requirement on all of them.
     Together(Together),
     /// `count` of each permanent type among the candidates (all of that
-    /// type, if fewer).
+    /// type, if fewer): one with several types is chosen for any of them, or
+    /// for all.
     OfEachPermanentType { count: usize },
     /// Rule 502.3: one type is chosen from each list, and only permanents
     /// with every chosen type untap.

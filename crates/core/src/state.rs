@@ -1038,7 +1038,8 @@ pub enum EffectChoice {
         cast_only: bool,
     },
     /// Choose exactly `count` of `candidates` (or `count` of each permanent
-    /// type present, with `per_type`). Answer with `ChooseObjects`.
+    /// type present, with `per_type`: one with several types is chosen for any
+    /// of them, or for all). Answer with `ChooseObjects`.
     ChooseObjects {
         candidates: Vec<ObjectId>,
         count: usize,

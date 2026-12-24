@@ -202,14 +202,34 @@ pub(crate) fn answer_objects(
                     )));
                 }
             } else if *per_type {
-                // Exactly `count` of each permanent type present (or all of
-                // that type, if fewer).
-                for ty in crate::card::CardType::PERMANENT_TYPES {
-                    let has_type =
-                        |id: &ObjectId| s.characteristics_arc(*id).is_some_and(|c| c.has_type(ty));
-                    let present = candidates.iter().filter(|id| has_type(id)).count();
-                    let chosen = objects.iter().filter(|id| has_type(id)).count();
-                    if chosen != present.min(*count) {
+                // `count` of each permanent type present (or all of that
+                // type, if fewer): one with several types may be chosen for
+                // any of them or for all, so there may be more of a type,
+                // but each is chosen for one that has room for it.
+                let types = crate::card::CardType::PERMANENT_TYPES;
+                let of_types: Vec<Vec<usize>> = (objects.iter())
+                    .map(|id| {
+                        let what = s.characteristics_arc(*id);
+                        (0..types.len())
+                            .filter(|t| what.as_ref().is_some_and(|c| c.has_type(types[*t])))
+                            .collect()
+                    })
+                    .collect();
+                let places: Vec<Vec<usize>> = (of_types.iter())
+                    .map(|of| {
+                        (of.iter())
+                            .flat_map(|t| t * count..(t + 1) * count)
+                            .collect()
+                    })
+                    .collect();
+                let fits = crate::engine::targets::assign_distinct(&places, &mut vec![]);
+                for (t, ty) in types.into_iter().enumerate() {
+                    let has_type = |id: &&ObjectId| {
+                        s.characteristics_arc(**id).is_some_and(|c| c.has_type(ty))
+                    };
+                    let present = candidates.iter().filter(has_type).count();
+                    let chosen = of_types.iter().filter(|of| of.contains(&t)).count();
+                    if chosen < present.min(*count) || !fits && chosen > *count {
                         return Err(bad(crate::i18n::msg!(
                             "errors-choose-exactly-of-type",
                             count = *count,

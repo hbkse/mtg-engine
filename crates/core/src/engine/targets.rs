@@ -516,7 +516,8 @@ pub(crate) fn most_chosen_together(
         .fold(ids.len(), usize::min)
 }
 
-fn assign_distinct(fits: &[Vec<usize>], used: &mut Vec<usize>) -> bool {
+/// Whether each can be given a different one of the places it fits.
+pub(crate) fn assign_distinct(fits: &[Vec<usize>], used: &mut Vec<usize>) -> bool {
     match fits.split_first() {
         None => true,
         Some((options, rest)) => options.iter().any(|f| {

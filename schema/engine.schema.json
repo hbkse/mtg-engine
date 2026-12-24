@@ -23957,7 +23957,7 @@
             "ChooseObjects"
           ],
           "additionalProperties": false,
-          "description": "Choose exactly `count` of `candidates` (or `count` of each permanent\ntype present, with `per_type`). Answer with `ChooseObjects`."
+          "description": "Choose exactly `count` of `candidates` (or `count` of each permanent\ntype present, with `per_type`: one with several types is chosen for any\nof them, or for all). Answer with `ChooseObjects`."
         },
         {
           "type": "object",
@@ -37051,7 +37051,7 @@
             "OfEachPermanentType"
           ],
           "additionalProperties": false,
-          "description": "`count` of each permanent type among the candidates (all of that\ntype, if fewer)."
+          "description": "`count` of each permanent type among the candidates (all of that\ntype, if fewer): one with several types is chosen for any of them, or\nfor all."
         },
         {
           "type": "object",

@@ -3001,7 +3001,7 @@ type EffectChoice =
     counter_removed?: boolean;
     /** What it's chosen for, when the question says so. */
     chosen_for?: ChosenFor;
-  } }  // Choose exactly `count` of `candidates` (or `count` of each permanent type present, with `per_type`).
+  } }  // Choose exactly `count` of `candidates` (or `count` of each permanent type present, with `per_type`: one with several types is chosen for any of them, or for all).
   | { Scry: { looked: ObjectId[] } }  // Scry: `looked` are the top cards; choose which go to the bottom, in order (701.22a): any number of them (107.1c), zero included.
   | { Fateseal: { looked: ObjectId[] } }  // Fateseal (701.29a): as `Scry`, on the library of the cards' owner, another player; no "whenever you scry" (701.22d).
   | { Surveil: { looked: ObjectId[] } }  // Surveil: choose which of `looked` go to the graveyard (701.25a).
@@ -4373,7 +4373,7 @@ type LifeForReduction = { source: ObjectId, life: u32, reduces: string, label?: 
 type Limit =
   | { AtMost: UntapLimit }  // At most so many of these.
   | { Together: Together }  // Rule 608.2d: a requirement on all of them.
-  | { OfEachPermanentType: { count: usize } }  // `count` of each permanent type among the candidates (all of that type, if fewer).
+  | { OfEachPermanentType: { count: usize } }  // `count` of each permanent type among the candidates (all of that type, if fewer): one with several types is chosen for any of them, or for all.
   | { OfChosenTypes: CardType[][] }  // Rule 502.3: one type is chosen from each list, and only permanents with every chosen type untap.
   | { Required: ObjectId[] }  // Named unless another limit or a chosen type keeps them out.
   | "LegalAttack"  // Rules 508.1c-d: attacking, they obey the restrictions, and as many requirements as can be obeyed.

@@ -4539,6 +4539,60 @@ fn sacrificing_any_number_offers_only_what_can_be_sacrificed() {
     assert!(s.find_on_battlefield(P0, &BEAR_CUB).is_some());
 }
 
+/// Rule 608.2d: "choose a permanent of each permanent type": one with several
+/// types may be chosen for any of them, or for all.
+#[test]
+fn a_permanent_of_each_type_may_be_two_where_one_has_both() {
+    let spare = CardDefinition::instant(OracleId::new("test-spare"), "Test Spare", "{0}").spell(
+        vec![],
+        Effect::seq(vec![
+            Effect::ChooseObjects {
+                chooser: PlayerRef::Controller,
+                filter: ObjectFilter::permanent().you_control(),
+                count: Amount::Fixed(1),
+                add_to_chosen: false,
+                per_type: true,
+                up_to: false,
+                together: vec![],
+            }
+            .named("chosen"),
+            Effect::sacrifice(Objects::Matching(
+                ObjectFilter::permanent()
+                    .you_control()
+                    .other_than(Objects::named("chosen")),
+            )),
+        ]),
+    );
+    let golem = CardDefinition::creature(OracleId::new("golem"), "Golem", "{3}", &["Golem"], 3, 3)
+        .also_type(CardType::Artifact);
+    let s = Scenario::new()
+        .battlefield(P0, &[BEAR_CUB, HILL_GIANT, FOREST])
+        .permanent(P0, golem)
+        .card_in_hand(P0, spare)
+        .build();
+    let of = |id: &OracleId| s.find_on_battlefield(P0, id).unwrap();
+    let (bear, giant, forest) = (of(&BEAR_CUB), of(&HILL_GIANT), of(&FOREST));
+    let golem = of(&OracleId::new("golem"));
+    let spell = s.find_in_hand_named(P0, "Test Spare").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, spell, vec![], Payment::default()).unwrap());
+    let chosen = |objects: Vec<ObjectId>| {
+        let player = P0;
+        let choice = GameAction::ChooseObjects { player, objects };
+        apply(&s, choice, &ApplyFlags::NONE)
+    };
+    let left = |objects: Vec<ObjectId>| chosen(objects).unwrap().permanents_controlled_by(P0);
+    assert_eq!(left(vec![golem, forest]), vec![forest, golem], "as both");
+    assert_eq!(
+        left(vec![golem, bear, forest]),
+        vec![bear, forest, golem],
+        "as the artifact"
+    );
+    assert!(chosen(vec![golem, bear, giant, forest]).is_err());
+    assert!(chosen(vec![bear, giant, forest]).is_err());
+    assert!(chosen(vec![bear, forest]).is_err(), "there is an artifact");
+    assert!(chosen(vec![golem]).is_err(), "there is a land");
+}
+
 /// Rules 614.1a / 701.44a / 701.50a: "if a creature you control would
 /// explore, instead it explores, then it explores again"; the same for
 /// connive. The second is a whole action of its own: its choices are made
