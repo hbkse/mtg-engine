@@ -763,6 +763,42 @@ fn nine_lives_familiar_comes_back_with_one_fewer_counter() {
     assert_eq!(s.object(cat).unwrap().counter(&revival), 7);
 }
 
+/// Rules 603.7c / 608.2h: what returns a turn later still counts the counters
+/// it had when it died.
+#[test]
+fn nine_lives_familiar_that_dies_in_an_end_step_returns_in_the_next() {
+    let mut s = Scenario::new()
+        .step(Step::End)
+        .battlefield(P0, &[NINE_LIVES_FAMILIAR, SWAMP, SWAMP, SWAMP])
+        .hand(P0, &[HEROS_DOWNFALL])
+        .library(P0, &[FOREST; 4])
+        .library(P1, &[FOREST; 4])
+        .build();
+    let revival = CounterKind::Named("revival".into());
+    let cat = s.find_on_battlefield(P0, &NINE_LIVES_FAMILIAR).unwrap();
+    let object = s.object_mut(cat).unwrap();
+    object.counters.insert(revival.clone(), 7);
+    let swamps = s.find_all_on_battlefield(P0, &SWAMP);
+    let target = vec![Target::Object(cat)];
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &HEROS_DOWNFALL,
+        target,
+        Payment::tap(&swamps),
+    ));
+    let s = resolve_top(&s);
+    assert_eq!(s.delayed_triggers.len(), 1);
+    let s = advance_until(&s, |s| {
+        s.turn.number == 2 && s.turn.step == Step::End && s.stack.len() == 1
+    });
+    let s = resolve_top(&s);
+    let cat = s
+        .find_on_battlefield(P0, &NINE_LIVES_FAMILIAR)
+        .expect("returned");
+    assert_eq!(s.object(cat).unwrap().counter(&revival), 6);
+}
+
 #[test]
 fn counters_put_trigger_fires_once_each_turn() {
     // Exemplar of Light: two lifelink hits, two counters, one card.

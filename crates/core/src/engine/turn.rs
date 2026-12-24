@@ -473,12 +473,11 @@ fn start_turn(s: &mut GameState, next: PlayerId, turn_rules: Vec<crate::ability:
     s.turn.phases_after_main_phase.clear();
     s.turn.lone_step_phase = false;
     // Rules 603.7c / 608.2h: a delayed triggered ability still waiting
-    // keeps what it knows of an object it was created about that has
-    // ceased to exist (a token: "at the beginning of the next end step,
-    // create a token that's a copy of that artifact"); the rest of the
-    // last known information is this turn's (an object that became another
-    // is a new object, 400.7).
-    let gone_but_referred_to: std::collections::BTreeSet<ObjectId> = s
+    // keeps what it knows of an object it was created about, as it last
+    // existed ("at the beginning of the next end step, create a token that's
+    // a copy of that artifact", "return it with one fewer counter on it");
+    // the rest of the last known information is this turn's.
+    let referred_to: std::collections::BTreeSet<ObjectId> = s
         .delayed_triggers
         .iter()
         .flat_map(|d| {
@@ -488,9 +487,6 @@ fn start_turn(s: &mut GameState, next: PlayerId, turn_rules: Vec<crate::ability:
         .filter_map(|t| match t {
             crate::target::Target::Object(id) => Some(*id),
             _ => None,
-        })
-        .filter(|id| {
-            s.current_id(*id).is_none() || s.left_stack.iter().any(|e| e.source_object() == *id)
         })
         .collect();
     // Rule 607.2: so does one for the rest of the game keep what its source
@@ -502,8 +498,7 @@ fn start_turn(s: &mut GameState, next: PlayerId, turn_rules: Vec<crate::ability:
         .map(|d| d.source)
         .collect();
     s.last_known.retain(|id, was| {
-        gone_but_referred_to.contains(id)
-            || (remembering.contains(id) && !was.remembered.is_empty())
+        referred_to.contains(id) || (remembering.contains(id) && !was.remembered.is_empty())
     });
     // Rule 113.7a: what's noted this turn on last known
     // information (`source_to_note_on`) end with the turn.
