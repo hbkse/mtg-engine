@@ -1,0 +1,95 @@
+{
+  "oracle_id": "84122d81-9634-4d3f-85a5-f6cf4303691a",
+  "name": "Mossborn Hydra",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental",
+    "Hydra"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 1
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DoubleCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Landfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

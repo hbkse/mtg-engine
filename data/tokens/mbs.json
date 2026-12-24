@@ -1,0 +1,130 @@
+[
+ {
+  "oracle_id": "bb549594-35f6-4ac6-9f1f-cfb35784d99e",
+  "id": "760dcba4-c0f1-4843-9c39-393c629aae8e",
+  "lang": "en",
+  "name": "Germ",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "46769d11-a7ae-43ac-8c00-e1681955949b",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ },
+ {
+  "oracle_id": "80fe0a7b-a310-41a1-8417-c734402e9c4f",
+  "id": "2d84926d-5892-4c62-a943-fac9f0ddc569",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "9",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ },
+ {
+  "oracle_id": "7f03946b-e602-4624-bf1e-ed240b883fca",
+  "id": "5a4c5954-da2b-498a-9e86-eb4d6dc95cb8",
+  "lang": "en",
+  "name": "Horror",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Horror",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "8f4e230e-f604-4803-9cbd-fd08d2863db4",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ },
+ {
+  "oracle_id": "60acebe2-e1e5-478a-ab88-6a9c1409bca5",
+  "id": "92fcdd2b-dd90-458d-9b8b-5b1b9a3f8bd3",
+  "lang": "en",
+  "name": "Poison Counter",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(A player with ten or more poison counters loses the game.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "tmbs",
+  "set_name": "Mirrodin Besieged Tokens"
+ }
+]

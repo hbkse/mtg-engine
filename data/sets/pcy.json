@@ -1,0 +1,3363 @@
+[
+ {
+  "oracle_id": "d6d7faa8-ecc9-408b-9c46-a0f62c74f567",
+  "id": "3c81ae90-5abd-4c79-b14a-d5f3a1daff38",
+  "lang": "en",
+  "name": "Abolish",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "You may discard a Plains card rather than pay this spell's mana cost.\nDestroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "3495d83a-b103-42be-8708-9ce971b352bd",
+  "id": "de8d3e36-977f-4169-8f2a-a4057b912ccb",
+  "lang": "en",
+  "name": "Aura Fracture",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Sacrifice a land: Destroy target enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e2f22cef-9494-4356-aa5c-619aecd7e74d",
+  "id": "7eec03a2-c62b-4e55-ae9d-edc30a9ad5f4",
+  "lang": "en",
+  "name": "Avatar of Hope",
+  "collector_number": "3",
+  "mana_cost": "{6}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If you have 3 or less life, this spell costs {6} less to cast.\nFlying\nThis creature can block any number of creatures.",
+  "power": "4",
+  "toughness": "9",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "93da4a35-d2d8-476c-ad03-318101c0118b",
+  "id": "3cb624d6-9aec-498c-8df9-6fd025c74487",
+  "lang": "en",
+  "name": "Blessed Wind",
+  "collector_number": "4",
+  "mana_cost": "{7}{W}{W}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player's life total becomes 20.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "92f0677f-64d8-4c83-abad-ffa2a37f88c1",
+  "id": "e8e5c9ca-b453-488b-8702-fc74907a8335",
+  "lang": "en",
+  "name": "Celestial Convergence",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "This enchantment enters with seven omen counters on it.\nAt the beginning of your upkeep, remove an omen counter from this enchantment. If there are no omen counters on this enchantment, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8785f9b4-eea2-4b45-9ae4-194b9a715702",
+  "id": "ec9f72b2-e3d0-4b24-9a73-b95d54695fa4",
+  "lang": "en",
+  "name": "Diving Griffin",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying, vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+  "id": "ecc20785-4512-4ef6-8f62-928482cb585f",
+  "lang": "en",
+  "name": "Entangler",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can block any number of creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "28e1a613-30ad-4013-be0b-b0365f627201",
+  "id": "8d4f97dd-434b-4156-8e9d-253a943784e3",
+  "lang": "en",
+  "name": "Excise",
+  "collector_number": "8",
+  "mana_cost": "{X}{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target attacking creature unless its controller pays {X}.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "40155cfb-078a-4359-9551-9c71266d8a1c",
+  "id": "c241fd76-f52d-48fc-864c-57caffa700f6",
+  "lang": "en",
+  "name": "Flowering Field",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: Prevent the next 1 damage that would be dealt to any target this turn.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "549e6de7-56e9-4f5c-8c88-30e446bc53bb",
+  "id": "ab4be296-33a6-46b1-9748-5b0d335f40ee",
+  "lang": "en",
+  "name": "Glittering Lion",
+  "collector_number": "10",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Prevent all damage that would be dealt to this creature.\n{3}: Until end of turn, this creature loses \"Prevent all damage that would be dealt to this creature.\" Any player may activate this ability.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "890ffe31-642f-46e3-9f09-c744351653b5",
+  "id": "a3f26c7e-c525-4191-a542-b81343ae95bb",
+  "lang": "en",
+  "name": "Glittering Lynx",
+  "collector_number": "11",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Prevent all damage that would be dealt to this creature.\n{2}: Until end of turn, this creature loses \"Prevent all damage that would be dealt to this creature.\" Any player may activate this ability.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "cddf2e46-79dc-4d6f-bb67-db55d966e8e2",
+  "id": "b0d3e681-bd4b-41e9-8db4-083172f3caad",
+  "lang": "en",
+  "name": "Jeweled Spirit",
+  "collector_number": "12",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nSacrifice two lands: This creature gains protection from artifacts or from the color of your choice until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "cd170b1c-879b-414e-9f0e-5e7fb099e7bb",
+  "id": "5861dffc-5afa-44a3-a3fa-9fd440093377",
+  "lang": "en",
+  "name": "Mageta the Lion",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Spellshaper",
+  "oracle_text": "{2}{W}{W}, {T}, Discard two cards: Destroy all creatures except for Mageta. Those creatures can't be regenerated.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e3e5b12c-2103-4b40-83d8-6d5449179b6f",
+  "id": "22db8a3b-413d-4f4d-b103-f50fc0415e9b",
+  "lang": "en",
+  "name": "Mageta's Boon",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets +1/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "245e26ec-39eb-4af8-99af-8cc22edbc261",
+  "id": "98ee3f50-09d7-4960-8214-680a7299fa20",
+  "lang": "en",
+  "name": "Mercenary Informer",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rebel Mercenary",
+  "oracle_text": "This creature can't be the target of black spells or abilities from black sources.\n{2}{W}: Put target nontoken Mercenary on the bottom of its owner's library.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "19fba3c8-3363-4f2f-a2fb-01e59a77447c",
+  "id": "a8151510-2445-4244-b851-ab332b908170",
+  "lang": "en",
+  "name": "Mine Bearer",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}, Sacrifice this creature: Destroy target attacking creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "184fdd23-8235-4500-b2f5-d3b0b93a8f35",
+  "id": "148fbe36-b22d-44e6-9341-7f707baca49d",
+  "lang": "en",
+  "name": "Mirror Strike",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2531eb1a-ae24-450a-b8e8-dbbd65eaad64",
+  "id": "8f6385bb-18f9-461b-b541-3c2a5e59189b",
+  "lang": "en",
+  "name": "Reveille Squad",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Rebel",
+  "oracle_text": "Whenever one or more creatures attack you, if this creature is untapped, you may untap all creatures you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "bffb7d30-b9a4-4529-a3fc-c82d6cd4b599",
+  "id": "4a76711e-b508-4bb7-a87c-911a11905af3",
+  "lang": "en",
+  "name": "Rhystic Circle",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "a905dafa-1818-471a-a485-d84be447263b",
+  "id": "49af7b3f-f56a-4102-b398-5c215dd4fa11",
+  "lang": "en",
+  "name": "Rhystic Shield",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +0/+1 until end of turn. They get an additional +0/+2 until end of turn unless any player pays {2}.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "9e6e1ea6-4682-4056-b70e-fe45d0c9fdee",
+  "id": "022ebeba-b61a-497a-a698-e75b130c468c",
+  "lang": "en",
+  "name": "Samite Sanctuary",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}: Prevent the next 1 damage that would be dealt to target creature this turn. Any player may activate this ability.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "44075eea-ab9d-4252-b77c-597d19a10fc4",
+  "id": "a30803e6-7f0e-4832-b121-b18480c6465c",
+  "lang": "en",
+  "name": "Sheltering Prayers",
+  "collector_number": "22",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Basic lands each player controls have shroud as long as that player controls three or fewer lands. (They can't be the targets of spells or abilities.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "0ca9c400-c62a-49d8-8dce-5caca7f92ed9",
+  "id": "1d885360-1ce1-4b80-8928-29437731993f",
+  "lang": "en",
+  "name": "Shield Dancer",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rebel",
+  "oracle_text": "{2}{W}: The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "de56a8d9-faeb-4e73-bdc1-cc81a6b6d05c",
+  "id": "1656bd2a-e7ce-48b1-8fa1-5f470fe6058e",
+  "lang": "en",
+  "name": "Soul Charmer",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rebel",
+  "oracle_text": "Whenever this creature deals combat damage to a creature, you gain 2 life unless that creature's controller pays {2}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "9ae49b45-a38f-4bd6-aa08-b5a5da6e75a1",
+  "id": "a06f00e8-3e58-4ba7-9542-ce6b17fd4005",
+  "lang": "en",
+  "name": "Sword Dancer",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rebel",
+  "oracle_text": "{W}{W}: Target attacking creature gets -1/-0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "31136103-535a-4d11-819a-1cbd57ad48a4",
+  "id": "9a359837-2e41-4ddc-9299-89a783d62014",
+  "lang": "en",
+  "name": "Trenching Steed",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horse Rebel",
+  "oracle_text": "Sacrifice a land: This creature gets +0/+3 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4377cc84-19d3-48e0-9588-d18b4fbf4e6d",
+  "id": "54407ba7-6671-42a9-acbe-8a1104c7166c",
+  "lang": "en",
+  "name": "Troubled Healer",
+  "collector_number": "27",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Sacrifice a land: Prevent the next 2 damage that would be dealt to any target this turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "3f60de36-ed63-4d08-a012-fc16e91da46d",
+  "id": "6f8fc0b0-4a23-47ed-b61b-a4505fcfc5d2",
+  "lang": "en",
+  "name": "Alexi, Zephyr Mage",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Spellshaper",
+  "oracle_text": "{X}{U}, {T}, Discard two cards: Return X target creatures to their owners' hands.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e52eb1a6-fff1-4a47-b434-31a74d76231c",
+  "id": "457a5613-d1d4-4112-8484-f40120079b7b",
+  "lang": "en",
+  "name": "Alexi's Cloak",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nEnchanted creature has shroud. (It can't be the target of spells or abilities.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "13aa88a0-4b47-4012-ba50-002e51e637cf",
+  "id": "bf65efc7-6ab5-4116-b003-1f028af80939",
+  "lang": "en",
+  "name": "Avatar of Will",
+  "collector_number": "30",
+  "mana_cost": "{6}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If an opponent has no cards in hand, this spell costs {6} less to cast.\nFlying",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "27d672a7-f73b-483d-80a3-a4cd2a9855f2",
+  "id": "a5b91ddc-8630-4214-8dce-215f28ccc685",
+  "lang": "en",
+  "name": "Coastal Hornclaw",
+  "collector_number": "31",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Sacrifice a land: This creature gains flying until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8daed4d8-1a43-4452-85dd-51b320714489",
+  "id": "15f236ce-41ad-4a49-a6f9-7853a2395a84",
+  "lang": "en",
+  "name": "Denying Wind",
+  "collector_number": "32",
+  "mana_cost": "{7}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search target player's library for up to seven cards and exile them. Then that player shuffles.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "9f7b2ec6-a828-499b-a2ac-766bdaaf30c1",
+  "id": "1a4b87ff-42a9-4ea0-a79e-1208ca35ffb2",
+  "lang": "en",
+  "name": "Excavation",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}, Sacrifice a land: Draw a card. Any player may activate this ability.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7dde4eb6-e9d7-4259-abc2-3af738e0f00f",
+  "id": "870fb793-3107-4cb2-ba78-34fbf5c9da2f",
+  "lang": "en",
+  "name": "Foil",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "You may discard an Island card and another card rather than pay this spell's mana cost.\nCounter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "98a60a97-3a43-4544-8ea3-40d0bad79caf",
+  "id": "bf424982-a0ab-4db9-8889-f3cef10966c6",
+  "lang": "en",
+  "name": "Gulf Squid",
+  "collector_number": "35",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Squid Beast",
+  "oracle_text": "When this creature enters, tap all lands target player controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "1af26f29-627c-48e5-a19d-deb43a11a846",
+  "id": "f87489f2-82b7-4be6-80ae-3d5955d5ed92",
+  "lang": "en",
+  "name": "Hazy Homunculus",
+  "collector_number": "36",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Homunculus Illusion",
+  "oracle_text": "This creature can't be blocked as long as defending player controls an untapped land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "a69a0720-35fb-450d-8d48-8e51a14ffa49",
+  "id": "2765be4f-23bf-49c1-9546-11a7916156be",
+  "lang": "en",
+  "name": "Heightened Awareness",
+  "collector_number": "37",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, discard your hand.\nAt the beginning of your draw step, draw an additional card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8e082c95-cdc4-4f29-9915-05f83298f14d",
+  "id": "0b6dfe49-9fd6-4fa0-b73e-e6470d8e7ca7",
+  "lang": "en",
+  "name": "Mana Vapors",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Lands target player controls don't untap during their next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8104e454-77f5-4d38-894e-41ed0d74c17c",
+  "id": "7e6cf6b6-b4c1-4742-9be4-b3b15fbb0202",
+  "lang": "en",
+  "name": "Overburden",
+  "collector_number": "39",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player puts a nontoken creature onto the battlefield, that player returns a land they control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "66953dfd-d908-41d3-abb4-309c6a165dc3",
+  "id": "f6f86c92-c19e-4f2c-96d3-d3b05623cb00",
+  "lang": "en",
+  "name": "Psychic Theft",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose an instant or sorcery card from it and exile that card. You may cast that card for as long as it remains exiled. At the beginning of the next end step, if you haven't cast the card, return it to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "82372776-bedd-4893-92ad-f1272f9c3250",
+  "id": "a680aeaf-8c6e-45b5-8814-7fd04e963220",
+  "lang": "en",
+  "name": "Quicksilver Wall",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{4}: Return this creature to its owner's hand. Any player may activate this ability.",
+  "power": "1",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "ede61683-fa78-4103-8248-e0e64162ed49",
+  "id": "915ae03f-22f3-4ecc-a875-5226d8dec384",
+  "lang": "en",
+  "name": "Rethink",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}, where X is its mana value.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d59cfff9-2bce-439a-9456-ae68eabbf67d",
+  "id": "0a3dd540-7f54-46fe-b1e8-7b07f57e71d0",
+  "lang": "en",
+  "name": "Rhystic Deluge",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{U}: Tap target creature unless its controller pays {1}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7a07971a-bfc3-4d36-ad8a-b9d395cbd6e9",
+  "id": "81a59737-f06f-49b7-a490-3dc1115b47b7",
+  "lang": "en",
+  "name": "Rhystic Scrying",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards. Then if any player pays {2}, discard three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "53236dd7-845a-444c-96d5-f41ed7325d8f",
+  "id": "3394cefd-a3c6-4917-8f46-234e441ecfb6",
+  "lang": "en",
+  "name": "Rhystic Study",
+  "collector_number": "45",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "98b53af9-af1b-4d5d-ae5a-bd444c1339d2",
+  "id": "eb5135dc-4fc1-48a1-8405-44b2f93a3c21",
+  "lang": "en",
+  "name": "Ribbon Snake",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Flying\n{2}: This creature loses flying until end of turn. Any player may activate this ability.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "6e0deb42-f876-4fb8-9536-6d9a42bd6e5e",
+  "id": "d3d9035b-b6ec-479f-b697-3e5c3110ef10",
+  "lang": "en",
+  "name": "Shrouded Serpent",
+  "collector_number": "47",
+  "mana_cost": "{4}{U}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "Whenever this creature attacks, defending player may pay {4}. If that player doesn't, this creature can't be blocked this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "6568859d-b96d-4015-84da-1a8960752737",
+  "id": "4db398ca-6b0b-4225-baaa-c4b1c243b2bd",
+  "lang": "en",
+  "name": "Spiketail Drake",
+  "collector_number": "48",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nSacrifice this creature: Counter target spell unless its controller pays {3}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8109aeff-1ba7-46c2-89ab-450d6ff99c28",
+  "id": "9988f0fe-a7d4-44f9-b37c-fa30014ea215",
+  "lang": "en",
+  "name": "Spiketail Hatchling",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nSacrifice this creature: Counter target spell unless its controller pays {1}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "640b67d8-75a4-44d4-a2f5-7323bad4e1a8",
+  "id": "21c3bb62-63b4-4b53-9e4d-edfc7487494b",
+  "lang": "en",
+  "name": "Stormwatch Eagle",
+  "collector_number": "50",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nSacrifice a land: Return this creature to its owner's hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "46569712-1f28-41cb-81be-fd938408c71f",
+  "id": "9211ee02-e854-4414-92b1-65a7af29f0b9",
+  "lang": "en",
+  "name": "Sunken Field",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: Counter target spell unless its controller pays {1}.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "601d9bc3-ca75-43de-beea-ab3f0a49f543",
+  "id": "23d7e856-6852-4b97-ae0e-a4becdfc8166",
+  "lang": "en",
+  "name": "Troublesome Spirit",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nAt the beginning of your end step, tap all lands you control.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "58232c49-f880-41ef-b808-62a6e804c715",
+  "id": "bb70925a-4bef-4067-a1d7-79114aff5847",
+  "lang": "en",
+  "name": "Windscouter",
+  "collector_number": "53",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Flying\nWhen this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "626882c5-15a8-43ea-ab08-33a7e949c88c",
+  "id": "f1a3a52f-0ccd-4935-b3ca-9c69cba283cc",
+  "lang": "en",
+  "name": "Withdraw",
+  "collector_number": "54",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Then return another target creature to its owner's hand unless its controller pays {1}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d2e0d739-b441-4173-a8f1-b831a19ea98e",
+  "id": "d8316804-6f8b-423e-a2c3-fa476c095544",
+  "lang": "en",
+  "name": "Agent of Shauku",
+  "collector_number": "55",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Mercenary",
+  "oracle_text": "{1}{B}, Sacrifice a land: Target creature gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2da5aa33-3794-4f83-936c-9d8640833d86",
+  "id": "0f695405-7238-48fb-9ea2-1b1613a0afda",
+  "lang": "en",
+  "name": "Avatar of Woe",
+  "collector_number": "56",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "82344b5b-7cd9-460d-9966-f09432ed8e59",
+  "id": "75191915-352e-4de7-b216-63f0ff588ba5",
+  "lang": "en",
+  "name": "Bog Elemental",
+  "collector_number": "57",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Protection from white\nAt the beginning of your upkeep, sacrifice this creature unless you sacrifice a land.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "6bff9d3a-a98d-4060-8409-4b81ce5aab15",
+  "id": "086a5620-704b-47a9-9a5d-73e28631d6f8",
+  "lang": "en",
+  "name": "Bog Glider",
+  "collector_number": "58",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mercenary",
+  "oracle_text": "Flying\n{T}, Sacrifice a land: Search your library for a Mercenary permanent card with mana value 2 or less, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "13cfc92c-142a-4016-b86f-ace6bda1a69c",
+  "id": "c20edb71-aa1d-437b-bcfb-953efbe45150",
+  "lang": "en",
+  "name": "Chilling Apparition",
+  "collector_number": "59",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "{B}: Regenerate this creature.\nWhenever this creature deals combat damage to a player, that player discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e49771ab-cabb-4a5f-aef3-a0ac8147e6bf",
+  "id": "afcda8e4-d3dc-44f8-b277-b61fa261666b",
+  "lang": "en",
+  "name": "Coffin Puppets",
+  "collector_number": "60",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Sacrifice two lands: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control a Swamp.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "491606d8-e9c1-4f89-bbef-b7590d310097",
+  "id": "e58a303a-9f7a-43e7-bcba-c58b378a53ce",
+  "lang": "en",
+  "name": "Death Charmer",
+  "collector_number": "61",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Worm Mercenary",
+  "oracle_text": "Whenever this creature deals combat damage to a creature, that creature's controller loses 2 life unless they pay {2}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "77fa18fa-5dba-4e4c-9b24-9bfa9b68779f",
+  "id": "06bb6ff7-2cd6-430e-a618-0b83d9c1d044",
+  "lang": "en",
+  "name": "Despoil",
+  "collector_number": "62",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Its controller loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4ca2511d-76f0-470c-b522-b75fb08932d9",
+  "id": "b76843b0-0e71-473b-8c9b-6a8bc30255da",
+  "lang": "en",
+  "name": "Endbringer's Revel",
+  "collector_number": "63",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{4}: Return target creature card from a graveyard to its owner's hand. Any player may activate this ability but only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "cfd00c0e-d034-4b39-a3d3-f8b8842045dd",
+  "id": "8e7d1125-7eb0-4065-bc2c-764689380fa8",
+  "lang": "en",
+  "name": "Fen Stalker",
+  "collector_number": "64",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Nightstalker",
+  "oracle_text": "This creature has fear as long as you control no untapped lands. (It can't be blocked except by artifact creatures and/or black creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "987b74f4-02cb-4d47-94e5-d58a3c8e92e4",
+  "id": "a6fe155f-bfb2-49d8-83f0-ab1047a961d1",
+  "lang": "en",
+  "name": "Flay",
+  "collector_number": "65",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards a card at random. Then that player discards another card at random unless they pay {1}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2b84a10e-4c5c-407f-8b5b-a23d402f0529",
+  "id": "e9d1f317-efd1-4595-92e2-44815a2b8147",
+  "lang": "en",
+  "name": "Greel, Mind Raker",
+  "collector_number": "66",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Horror Spellshaper",
+  "oracle_text": "{X}{B}, {T}, Discard two cards: Target player discards X cards at random.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e9e0b78e-07d5-4603-8e3b-27274148d1a1",
+  "id": "5b25ce3f-fab3-40f8-8a16-fe580f3d97a5",
+  "lang": "en",
+  "name": "Greel's Caress",
+  "collector_number": "67",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets -3/-0.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c3ce3473-e3bc-4b7c-ae57-957e6c40dc7a",
+  "id": "1a63d16e-319d-46f4-a28c-895b36605ee6",
+  "lang": "en",
+  "name": "Infernal Genesis",
+  "collector_number": "68",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, that player mills a card. Then they create X 1/1 black Minion creature tokens, where X is the milled card's mana value.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "ce969713-fdaa-4c31-b164-76a9b0b9ff81",
+  "id": "eefd9315-9b7c-4c6b-8a15-a6af873dab6f",
+  "lang": "en",
+  "name": "Nakaya Shade",
+  "collector_number": "69",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "{B}: This creature gets +1/+1 until end of turn unless any player pays {2}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c75ec3c6-2786-4386-b758-ac03610f2a99",
+  "id": "10c84d09-555c-472b-b445-5dd5a44cd555",
+  "lang": "en",
+  "name": "Noxious Field",
+  "collector_number": "70",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: This land deals 1 damage to each creature and each player.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "05079cee-b190-42d7-b59f-130cb545cab7",
+  "id": "f43c30d9-23a5-4872-925d-3427f5f57995",
+  "lang": "en",
+  "name": "Outbreak",
+  "collector_number": "71",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may discard a Swamp card rather than pay this spell's mana cost.\nChoose a creature type. All creatures of that type get -1/-1 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "92cdcafc-ffeb-436d-b2bd-d6ad895d0e08",
+  "id": "e37cd150-1064-43b7-919b-8922d8a18f21",
+  "lang": "en",
+  "name": "Pit Raptor",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Mercenary",
+  "oracle_text": "Flying, first strike\nAt the beginning of your upkeep, sacrifice this creature unless you pay {2}{B}{B}.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d287c11e-0684-42ed-abdb-758852ed0502",
+  "id": "11f077f5-c0b0-4e94-8599-e2122bc87238",
+  "lang": "en",
+  "name": "Plague Fiend",
+  "collector_number": "73",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Whenever this creature deals combat damage to a creature, destroy that creature unless its controller pays {2}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "18ec721f-c1ac-4581-a61d-2f0b09d6bf92",
+  "id": "b0d4bd20-7422-45ed-aa76-3ef055c556e7",
+  "lang": "en",
+  "name": "Plague Wind",
+  "collector_number": "74",
+  "mana_cost": "{7}{B}{B}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures you don't control. They can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "85ef10fd-4a48-4a37-baad-f663fb5439e0",
+  "id": "c98a71a8-291f-4d94-ada0-5f50f354cca7",
+  "lang": "en",
+  "name": "Rebel Informer",
+  "collector_number": "75",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mercenary Rebel",
+  "oracle_text": "This creature can't be the target of white spells or abilities from white sources.\n{3}: Put target nontoken Rebel on the bottom of its owner's library.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "b1eea34a-74ef-4d7c-bf70-c64b3487f296",
+  "id": "750c5df2-e299-4bf3-8018-725893702314",
+  "lang": "en",
+  "name": "Rhystic Syphon",
+  "collector_number": "76",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Unless target player pays {3}, that player loses 5 life and you gain 5 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "1c6da9a9-6395-460b-8150-ea46d7299dc2",
+  "id": "e02c1609-9cac-460f-8504-a84e28c340c1",
+  "lang": "en",
+  "name": "Rhystic Tutor",
+  "collector_number": "77",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Unless any player pays {2}, search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "fac310c7-c1e5-42f9-8140-17472be21d0d",
+  "id": "e34f9d1b-a89a-439f-8aa9-b96a1bf892eb",
+  "lang": "en",
+  "name": "Soul Strings",
+  "collector_number": "78",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return two target creature cards from your graveyard to your hand unless any player pays {X}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e67434e6-5408-416a-be19-64291fca8e3e",
+  "id": "5470b3bb-5061-4beb-9f44-b56c3b2fd816",
+  "lang": "en",
+  "name": "Steal Strength",
+  "collector_number": "79",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn. Another target creature gets -1/-1 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4fcfe370-ba33-438f-bd96-2ae560f59df9",
+  "id": "00042443-4d4e-4087-b4e5-5e781e7cc5fa",
+  "lang": "en",
+  "name": "Wall of Vipers",
+  "collector_number": "80",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{3}: Destroy this creature and target creature it's blocking. Any player may activate this ability.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c498f0ff-812a-4106-834b-f43a0a7e0bac",
+  "id": "9cd00b0b-2ac1-4926-a735-215f402ba1c4",
+  "lang": "en",
+  "name": "Whipstitched Zombie",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you pay {B}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4854f836-2247-43c3-adbc-1d1ee5eaf120",
+  "id": "528293b4-ce3b-4623-8ced-496701d7265b",
+  "lang": "en",
+  "name": "Avatar of Fury",
+  "collector_number": "82",
+  "mana_cost": "{6}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If an opponent controls seven or more lands, this spell costs {6} less to cast.\nFlying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "45222123-f5e0-48ff-b80c-858727d155d7",
+  "id": "1c76db48-6f05-49c3-a49c-587c0a8a3613",
+  "lang": "en",
+  "name": "Barbed Field",
+  "collector_number": "83",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: This land deals 1 damage to any target.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e975a8b3-f817-42f3-84da-b03ebf95cf25",
+  "id": "90a48065-fbf1-4f2a-993e-7061057a4c45",
+  "lang": "en",
+  "name": "Branded Brawlers",
+  "collector_number": "84",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't attack if defending player controls an untapped land.\nThis creature can't block if you control an untapped land.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "b4971aa3-32d1-4bc7-8133-ed67763d2dc6",
+  "id": "17b3725b-924d-4137-9078-1a28f06c84fa",
+  "lang": "en",
+  "name": "Brutal Suppression",
+  "collector_number": "85",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Activated abilities of nontoken Rebels cost an additional \"Sacrifice a land\" to activate.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2233c079-5ca6-4992-8bd2-84dbf9ed53a9",
+  "id": "66585109-77cb-42f1-9c14-3dac1d493b71",
+  "lang": "en",
+  "name": "Citadel of Pain",
+  "collector_number": "86",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "90b3e2df-182d-4dad-9934-597a048fefc6",
+  "id": "bfe7c990-a34b-475e-a612-447c22f998d3",
+  "lang": "en",
+  "name": "Devastate",
+  "collector_number": "87",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Devastate deals 1 damage to each creature and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "df516046-7f83-4d64-aa0d-d687631d919a",
+  "id": "1c9d3579-3fc1-434e-8f26-d5dbd6344429",
+  "lang": "en",
+  "name": "Fault Riders",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Sacrifice a land: This creature gets +2/+0 and gains first strike until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e5cd1024-ec1a-4df9-8bc6-ad2f3f443d06",
+  "id": "ca6d047a-f3dc-4c34-9679-fb76037e4044",
+  "lang": "en",
+  "name": "Fickle Efreet",
+  "collector_number": "89",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Efreet",
+  "oracle_text": "Whenever this creature attacks or blocks, flip a coin at end of combat. If you lose the flip, an opponent gains control of this creature.",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "26640648-6400-4b80-a78b-f519ab9cd09e",
+  "id": "3f7b61a8-a1ff-4e2a-bc24-8990c61a5e5b",
+  "lang": "en",
+  "name": "Flameshot",
+  "collector_number": "90",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may discard a Mountain card rather than pay this spell's mana cost.\nFlameshot deals 3 damage divided as you choose among one, two, or three target creatures.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "8426bdb6-b002-4d27-9eaf-d7f8353aa7e8",
+  "id": "cd7bc4c0-9bfd-444b-b22c-f1b7e1426807",
+  "lang": "en",
+  "name": "Inflame",
+  "collector_number": "91",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Inflame deals 2 damage to each creature dealt damage this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d32f973e-38db-4f74-aec6-258d25c1fb7d",
+  "id": "113f58b1-d8d7-4544-8363-e2b96e9d2623",
+  "lang": "en",
+  "name": "Keldon Arsonist",
+  "collector_number": "92",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{1}, Sacrifice two lands: Destroy target land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7e0b9e67-3103-4299-934b-46d8fe96f553",
+  "id": "daa3f9c0-66ff-4b94-b0c3-e1c65d2040b9",
+  "lang": "en",
+  "name": "Keldon Berserker",
+  "collector_number": "93",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier Berserker",
+  "oracle_text": "Whenever this creature attacks, if you control no untapped lands, it gets +3/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d5e02fa5-827e-414b-acb5-932de4bb3ee3",
+  "id": "d3fc78b5-c259-4c67-810c-99655e72c2da",
+  "lang": "en",
+  "name": "Keldon Firebombers",
+  "collector_number": "94",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, each player sacrifices all lands they control except for three.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "86b2879b-6c54-4d96-ab81-a3f2c87d42d9",
+  "id": "fd3c7b0c-98bd-4c63-bbb0-80484a5ab26f",
+  "lang": "en",
+  "name": "Latulla, Keldon Overseer",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Spellshaper",
+  "oracle_text": "{X}{R}, {T}, Discard two cards: Latulla deals X damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2f3c66db-efc1-4571-a4db-371a3d532615",
+  "id": "a56cd728-5c3c-4fd6-bb01-0bf0875508c7",
+  "lang": "en",
+  "name": "Latulla's Orders",
+  "collector_number": "96",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nWhenever enchanted creature deals combat damage to defending player, you may destroy target artifact that player controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7e162cc1-9482-4812-8897-209ec2927ec0",
+  "id": "63ed7aec-a513-418e-9cef-e0c51203055b",
+  "lang": "en",
+  "name": "Lesser Gargadon",
+  "collector_number": "97",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever this creature attacks or blocks, sacrifice a land.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c1346677-d89e-49d0-9819-08805f00bb64",
+  "id": "89ec751c-08b5-4afb-bc08-8b2735b24f59",
+  "lang": "en",
+  "name": "Panic Attack",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Up to three target creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "f6d371e6-e25e-4820-8cf7-f692a4d9be11",
+  "id": "21ce365e-3002-42e9-aeb5-1b845408271e",
+  "lang": "en",
+  "name": "Rhystic Lightning",
+  "collector_number": "99",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Rhystic Lightning deals 4 damage to any target unless that permanent's controller or that player pays {2}. If they do, Rhystic Lightning deals 2 damage to the permanent or player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "54e7a6d4-d405-4627-93ab-8d8bd945fe02",
+  "id": "5f663a4a-592a-4a3b-bbaf-e9c5c3049021",
+  "lang": "en",
+  "name": "Ridgeline Rager",
+  "collector_number": "100",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "88ef3413-21bc-428a-9803-d275e437c4bd",
+  "id": "7274f791-c9f1-49a1-9002-10e94caee96e",
+  "lang": "en",
+  "name": "Scoria Cat",
+  "collector_number": "101",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature gets +3/+3 as long as you control no untapped lands.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "02fd4da6-6c6e-4143-a915-495c668de148",
+  "id": "2f19a1b5-48ba-44a9-b91f-2f628b223ffb",
+  "lang": "en",
+  "name": "Search for Survivors",
+  "collector_number": "102",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reorder your graveyard at random. An opponent chooses a card at random in your graveyard. If it's a creature card, put it onto the battlefield. Otherwise, exile it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "b196045d-ece1-46ac-a647-b65f04225c10",
+  "id": "7b761f97-3690-497a-b6ab-c71f61b8e841",
+  "lang": "en",
+  "name": "Searing Wind",
+  "collector_number": "103",
+  "mana_cost": "{8}{R}",
+  "cmc": 9.0,
+  "type_line": "Instant",
+  "oracle_text": "Searing Wind deals 10 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "42784364-719a-49ca-b515-64146a8f82e8",
+  "id": "50bf91a7-4d04-437c-a290-6adb52f25312",
+  "lang": "en",
+  "name": "Spur Grappler",
+  "collector_number": "104",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature gets +2/+1 as long as you control no untapped lands.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "dfbbfbe1-d6c1-4b5b-8d09-949d70b9ff42",
+  "id": "258a9cdd-c626-404e-b82d-01091f11f107",
+  "lang": "en",
+  "name": "Task Mage Assembly",
+  "collector_number": "105",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When there are no creatures on the battlefield, sacrifice this enchantment.\n{2}: This enchantment deals 1 damage to target creature. Any player may activate this ability but only as a sorcery.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "77a963a3-473a-4c34-bc46-8ef016a92c0c",
+  "id": "ee4d3acb-68be-409d-beb7-92a7cbc0402f",
+  "lang": "en",
+  "name": "Veteran Brawlers",
+  "collector_number": "106",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't attack if defending player controls an untapped land.\nThis creature can't block if you control an untapped land.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "1e25c9bd-2a6a-4856-80e6-775847a2c89f",
+  "id": "2e6b3f38-87c9-4cea-b9e5-b8fb42e64794",
+  "lang": "en",
+  "name": "Whip Sergeant",
+  "collector_number": "107",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{R}: Target creature gains haste until end of turn. (It can attack this turn.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4520c630-3650-462f-ab01-215eb2bdbbf5",
+  "id": "55a8e1ce-e394-48d6-938a-aa76c0273abe",
+  "lang": "en",
+  "name": "Zerapa Minotaur",
+  "collector_number": "108",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur",
+  "oracle_text": "First strike\n{2}: This creature loses first strike until end of turn. Any player may activate this ability.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "68d84ffa-5bd0-4ed9-a987-6cef13095438",
+  "id": "c97614db-167e-4ede-96bd-77ed90b57d4e",
+  "lang": "en",
+  "name": "Avatar of Might",
+  "collector_number": "109",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If an opponent controls at least four more creatures than you, this spell costs {6} less to cast.\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c70ae479-0bd1-481c-885f-16bfa096cf58",
+  "id": "ec38c856-dc21-450d-9aa6-da16c91a489a",
+  "lang": "en",
+  "name": "Calming Verse",
+  "collector_number": "110",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all enchantments you don't control. Then if you control an untapped land, destroy all enchantments you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c64c0cb5-5a8c-4a2f-a0fc-8b080aaf90bb",
+  "id": "d82636dc-4b3e-44a8-bc72-dab1275dfb6d",
+  "lang": "en",
+  "name": "Darba",
+  "collector_number": "111",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Beast",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7a8fcf6f-3bda-485c-b960-62a37112f0eb",
+  "id": "6890e414-d7e1-4320-924c-083e65a2ae72",
+  "lang": "en",
+  "name": "Dual Nature",
+  "collector_number": "112",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken creature enters, its controller creates a token that's a copy of that creature.\nWhenever a nontoken creature leaves the battlefield, exile all tokens with the same name as that creature.\nWhen this enchantment leaves the battlefield, exile all tokens created with this enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e2d54c59-7722-4520-adca-cd02a0871ab2",
+  "id": "22147f72-7ff8-40c4-9bdd-df41dce17dad",
+  "lang": "en",
+  "name": "Elephant Resurgence",
+  "collector_number": "113",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player creates a green Elephant creature token. Those creatures have \"This token's power and toughness are each equal to the number of creature cards in its controller's graveyard.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "9e5de2ed-e8a1-4d52-832f-c4a1bfdf2ae5",
+  "id": "9fefbace-03cb-43db-a221-0be2b8784357",
+  "lang": "en",
+  "name": "Forgotten Harvest",
+  "collector_number": "114",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you may exile a land card from your graveyard. If you do, put a +1/+1 counter on target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "7972d118-c105-4b33-8c3b-ec85da538471",
+  "id": "ad0ea1c3-e920-467b-a3c8-a6b1097c3e8d",
+  "lang": "en",
+  "name": "Jolrael, Empress of Beasts",
+  "collector_number": "115",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Spellshaper",
+  "oracle_text": "{2}{G}, {T}, Discard two cards: All lands target player controls become 3/3 creatures until end of turn. They're still lands.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "bf71cca7-be71-4429-9cb6-1eb34ff847eb",
+  "id": "8275ecd7-f119-4cca-bef1-626a3272dd2c",
+  "lang": "en",
+  "name": "Jolrael's Favor",
+  "collector_number": "116",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\n{1}{G}: Regenerate enchanted creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "ffa40f10-4efb-48d8-b16e-8a5711fcfad1",
+  "id": "64558128-7990-470c-88c9-d47d622e44db",
+  "lang": "en",
+  "name": "Living Terrain",
+  "collector_number": "117",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 5/6 green Treefolk creature that's still a land.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "246f7446-036d-469c-9583-5699ebdcec6d",
+  "id": "87c99bb6-a483-4beb-b98c-eb641fe3d50a",
+  "lang": "en",
+  "name": "Marsh Boa",
+  "collector_number": "118",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "fe6ff20b-5e4d-44d5-b011-c6e512169294",
+  "id": "6addc915-2997-4b81-a026-97d4421cf17d",
+  "lang": "en",
+  "name": "Mungha Wurm",
+  "collector_number": "119",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "You can't untap more than one land during your untap step.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "2bdd82e7-cbbf-4f12-bcb7-b276df021351",
+  "id": "0ad9744f-797a-4dd3-8617-192773be995c",
+  "lang": "en",
+  "name": "Pygmy Razorback",
+  "collector_number": "120",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "Trample",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "906cba93-3dac-4720-a482-987cf1b4e786",
+  "id": "d71bebea-1634-4d9a-b3ad-2e01ecacad7e",
+  "lang": "en",
+  "name": "Rib Cage Spider",
+  "collector_number": "121",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "14c3a43c-cdb1-45d1-8eba-8e6d16bd7643",
+  "id": "db109497-7674-4067-a12b-dfb5c317a358",
+  "lang": "en",
+  "name": "Root Cage",
+  "collector_number": "122",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Mercenaries don't untap during their controllers' untap steps.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "5ba1595a-6578-459d-96fe-fdfb84ac34d5",
+  "id": "f334e864-4e62-4bc3-9470-661be3d879e2",
+  "lang": "en",
+  "name": "Silt Crawler",
+  "collector_number": "123",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, tap all lands you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "feb5e9a9-500a-4f20-881d-c97d052953ce",
+  "id": "7401df8b-23e7-4485-9ed4-70118a66feed",
+  "lang": "en",
+  "name": "Snag",
+  "collector_number": "124",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "You may discard a Forest card rather than pay this spell's mana cost.\nPrevent all combat damage that would be dealt by unblocked creatures this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "24ddcf3c-a4f3-4373-9483-5ce6e50d6150",
+  "id": "f220fada-5cbb-4266-bca3-a44d51773d63",
+  "lang": "en",
+  "name": "Spitting Spider",
+  "collector_number": "125",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nSacrifice a land: This creature deals 1 damage to each creature with flying.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "97db6c39-e690-49b6-93a6-e51b8dfad10b",
+  "id": "2f752339-003d-4ded-b2bf-e4200fc8d5d6",
+  "lang": "en",
+  "name": "Spore Frog",
+  "collector_number": "126",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Frog",
+  "oracle_text": "Sacrifice this creature: Prevent all combat damage that would be dealt this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4021b6b4-9b87-4dd5-a5df-79540bedbe87",
+  "id": "7094be2a-454e-4e4d-a540-c5c80e37468a",
+  "lang": "en",
+  "name": "Squirrel Wrangler",
+  "collector_number": "127",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "{1}{G}, Sacrifice a land: Create two 1/1 green Squirrel creature tokens.\n{1}{G}, Sacrifice a land: Squirrel creatures get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "e88915fd-7867-45e6-b4b9-ca0af1823c0d",
+  "id": "57996732-c9e4-4271-9d5f-2a8c77f8d177",
+  "lang": "en",
+  "name": "Thresher Beast",
+  "collector_number": "128",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever this creature becomes blocked, defending player sacrifices a land of their choice.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "fe3c524e-10b7-485a-9285-973092eeb214",
+  "id": "9cb20099-fc53-4fdf-86f4-d7d8155c2af1",
+  "lang": "en",
+  "name": "Thrive",
+  "collector_number": "129",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on each of X target creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4d59fd2b-7fc6-49a7-8938-d3f08902a5a8",
+  "id": "d123da53-9fd3-492b-beb7-76d1c0f5e4f6",
+  "lang": "en",
+  "name": "Verdant Field",
+  "collector_number": "130",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: Target creature gets +1/+1 until end of turn.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "0a73b4da-9b5c-480e-b58b-6a82a52ea71e",
+  "id": "f99f7aef-7398-4e10-9f4e-68e7c294c101",
+  "lang": "en",
+  "name": "Vintara Elephant",
+  "collector_number": "131",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Trample\n{3}: This creature loses trample until end of turn. Any player may activate this ability.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "57c5cbd6-432d-4d48-9fc6-5b8a6eb223f1",
+  "id": "897edf01-fc6f-4835-b025-c137d921ce09",
+  "lang": "en",
+  "name": "Vintara Snapper",
+  "collector_number": "132",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "This creature has shroud as long as you control no untapped lands. (It can't be the target of spells or abilities.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "98b802f3-4785-41af-adfe-e77d0ae4648c",
+  "id": "0fbd7c20-d527-4d97-9630-896d5e7bf1de",
+  "lang": "en",
+  "name": "Vitalizing Wind",
+  "collector_number": "133",
+  "mana_cost": "{8}{G}",
+  "cmc": 9.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +7/+7 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "3f8fa982-73ee-410a-8873-0afc8a6f11fc",
+  "id": "7a8c0be2-ba90-4e7a-b1a6-c68be550e33d",
+  "lang": "en",
+  "name": "Wild Might",
+  "collector_number": "134",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn. That creature gets an additional +4/+4 until end of turn unless any player pays {2}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "c593f66d-0e9a-4d46-a9c6-ac7a70bf17ea",
+  "id": "59e66be1-f18a-433f-8504-aa1e85e22023",
+  "lang": "en",
+  "name": "Wing Storm",
+  "collector_number": "135",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Wing Storm deals damage to each player equal to twice the number of creatures that player controls with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "78b364b7-d180-484c-a1d9-9d7a4e8abb57",
+  "id": "fd0fb30e-e4d0-4271-a712-db40fa7650c3",
+  "lang": "en",
+  "name": "Chimeric Idol",
+  "collector_number": "136",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{0}: Tap all lands you control. This artifact becomes a 3/3 Turtle artifact creature until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "efab5a30-74ee-4959-b7cd-2a5d25d18327",
+  "id": "7be413dd-d6e0-4bd3-8c14-4dbe44e8ee41",
+  "lang": "en",
+  "name": "Copper-Leaf Angel",
+  "collector_number": "137",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Angel",
+  "oracle_text": "Flying\n{T}, Sacrifice X lands: Put X +1/+1 counters on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "18ca77d9-4740-4be4-913a-e21c9ed9e43f",
+  "id": "163add05-9ee9-4a8f-8838-3c4143ddc2f5",
+  "lang": "en",
+  "name": "Hollow Warrior",
+  "collector_number": "138",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem Warrior",
+  "oracle_text": "This creature can't attack or block unless you tap an untapped creature you control not declared as an attacking or blocking creature this combat. (This cost is paid as attackers or blockers are declared.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4a2df44b-5d36-4c4e-b982-836d9d7e0505",
+  "id": "5c810aa1-e367-4102-a5bd-6dc02d3023e8",
+  "lang": "en",
+  "name": "Keldon Battlewagon",
+  "collector_number": "139",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "Trample\nThis creature can't block.\nWhen this creature attacks, sacrifice it at end of combat.\nTap an untapped creature you control: This creature gets +X/+0 until end of turn, where X is the power of the creature tapped this way.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "d63185ac-c7cd-4501-9248-54d6caf7d091",
+  "id": "82331a8a-c0f1-4d89-87f8-1b1d0fccabb8",
+  "lang": "en",
+  "name": "Well of Discovery",
+  "collector_number": "140",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your end step, if you control no untapped lands, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "4e05d1a2-ad53-4f2e-aaea-7ec464b07c04",
+  "id": "bf3f4fc3-3819-470d-92d9-98cb390f89b9",
+  "lang": "en",
+  "name": "Well of Life",
+  "collector_number": "141",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your end step, if you control no untapped lands, you gain 2 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "609fbc2c-514a-4feb-aaad-b9e6dcfd335c",
+  "id": "4ae74463-4426-4ad4-b7a2-324694854245",
+  "lang": "en",
+  "name": "Rhystic Cave",
+  "collector_number": "142",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Choose a color. Add one mana of that color unless any player pays {1}. Activate only as an instant.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "pcy",
+  "set_name": "Prophecy"
+ },
+ {
+  "oracle_id": "a4a6f95e-856c-4eb5-82ba-b2406be22b23",
+  "id": "f07144a6-6e47-4315-8353-f8958f014f41",
+  "lang": "en",
+  "name": "Wintermoon Mesa",
+  "collector_number": "143",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Tap two target lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pcy",
+  "set_name": "Prophecy"
+ }
+]

@@ -1,0 +1,518 @@
+[
+ {
+  "oracle_id": "791a992f-6f67-41a0-8100-a4a6401e6148",
+  "id": "8aaf03be-294a-4539-954c-79853f4351a9",
+  "lang": "en",
+  "name": "Dog",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dog",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "d7cd1de1-9657-4262-be11-8279b3408e54",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "4998e2fe-1537-40bb-a4d7-f668a5b8975f",
+  "id": "c63ce61b-480a-4da6-80f6-63e096902ae6",
+  "lang": "en",
+  "name": "Merfolk",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "ff86d8fc-5242-405e-b5e3-f9ff73296794",
+  "id": "677bd8b5-d751-4d17-9e6f-55eb2c30c3ed",
+  "lang": "en",
+  "name": "Bat",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bat",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "2ab3cdb7-f4dc-4cd2-809e-32f0f4ace439",
+  "id": "02404852-5788-4adb-b2dc-98bf705d8d96",
+  "lang": "en",
+  "name": "Skeleton",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Skeleton",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "cd6cd0d3-7973-49e6-9c1c-6f516a5d5fe5",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "0d46eb4f-8cde-4140-a509-86c41acc2ef0",
+  "id": "47a1385b-2be2-49a8-8400-186cd5525dad",
+  "lang": "en",
+  "name": "Imp",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Imp",
+  "oracle_text": "When this creature dies, it deals 2 damage to each opponent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "6d0b29d4-4d4b-4307-9778-27c7483cbcb8",
+  "id": "54b37032-9660-4dfb-9629-c4e8eddc43b0",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "Trample",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "bcd346a7-4d96-4a0c-9725-fb740e32b730",
+  "id": "92091012-856c-4b42-9e22-405112c39edd",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "44f63ae4-6605-49e2-a862-99c1feb3017a",
+  "id": "30a109aa-99d4-4cfe-a9b1-1b40db5b7885",
+  "lang": "en",
+  "name": "Detective",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Detective",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "2e78052f-0e97-4013-bdd4-12802f8bc758",
+  "id": "74cb3ba3-9a14-4d72-bf24-0b75ae747f96",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Menace, reach",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "18ef473d-f958-4bff-8045-154f6adc6b04",
+  "id": "f4588570-bde4-4c2f-8469-81a3e15fb57b",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "df6dca61-472e-4aa5-8038-3ba5cbb66d23",
+  "id": "2175200f-3ed4-4b39-ac76-a7d25967aa8a",
+  "lang": "en",
+  "name": "Voja Fenstalker",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Wolf",
+  "oracle_text": "Trample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "ee022200-f589-4f06-8de8-d313e29f7be8",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "0c8c41b5-beec-4fd1-bbfa-20fbc7f44307",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "233d3d41-1559-464a-a41e-096eb3b8a968",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "576b691a-9cb1-4c2e-93cf-42f52f587bff",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "ef607895-d6d2-44ab-a6b4-84af55fce593",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "38c563b2-5828-4f92-a520-d642e0de6f1e",
+  "id": "22ad97f4-cc41-493c-9848-c06f3cf778c7",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "f80c5f0a-5573-4dc2-8791-35e35bdf4c78",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "6481a124-6859-4f02-9fd3-b1302528dd2e",
+  "id": "241b3b6d-a25f-4a43-b5d6-1d1079e7e498",
+  "lang": "en",
+  "name": "A Mysterious Creature",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "You can cover a face-down creature with this reminder card. A face-down creature that was cloaked or cast with disguise has ward {2}. (Whenever that creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ },
+ {
+  "oracle_id": "96247b92-0c7a-4410-85a4-598916541b1d",
+  "id": "35a73780-8bd7-44d1-8b5b-fcbdd292d57f",
+  "lang": "en",
+  "name": "Punchcard // Punchcard",
+  "collector_number": "22",
+  "cmc": 0.0,
+  "type_line": "Card // Card",
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   },
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   }
+  ],
+  "set": "tmkm",
+  "set_name": "Murders at Karlov Manor Tokens"
+ }
+]

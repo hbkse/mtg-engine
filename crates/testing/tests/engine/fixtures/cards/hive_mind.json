@@ -1,0 +1,71 @@
+{
+  "oracle_id": "f97e405d-4c24-4d4d-9e19-e349c073113c",
+  "name": "Hive Mind",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "Any"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CopySpellBy": {
+            "spell": "Triggering",
+            "copier": "EachOtherThanTriggering"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for their copy.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

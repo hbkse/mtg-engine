@@ -1,0 +1,34 @@
+{
+  "oracle_id": "6a20eb3c-4ebb-4560-9b77-da35a4c2f207",
+  "name": "Avatar Token",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Avatar"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "LifeOf": "Controller"
+          },
+          "toughness": {
+            "LifeOf": "Controller"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

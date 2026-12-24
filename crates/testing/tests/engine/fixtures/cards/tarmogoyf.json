@@ -1,0 +1,64 @@
+{
+  "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd",
+  "name": "Tarmogoyf",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Lhurgoyf"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Graveyard",
+                  "all": []
+                }
+              },
+              "what": "DistinctCardTypes"
+            }
+          },
+          "toughness": {
+            "Plus": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Graveyard",
+                      "all": []
+                    }
+                  },
+                  "what": "DistinctCardTypes"
+                }
+              },
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

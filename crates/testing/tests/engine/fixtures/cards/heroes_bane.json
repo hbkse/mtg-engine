@@ -1,0 +1,94 @@
+{
+  "oracle_id": "bccd722a-b610-4017-93bd-313f08448f5e",
+  "name": "Heroes' Bane",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Hydra"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 4
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "Green"
+                },
+                {
+                  "Colored": "Green"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Quantity": {
+                "of": "This",
+                "what": "Power"
+              }
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}{G}{G}: Put X +1/+1 counters on this creature, where X is its power.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

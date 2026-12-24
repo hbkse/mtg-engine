@@ -1,0 +1,84 @@
+{
+  "oracle_id": "50c53ae0-51ba-4046-ac74-87c65e688032",
+  "name": "Fork",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Type": [
+                      "Instant",
+                      "Sorcery"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "CopySpell": {
+            "spells": {
+              "Target": 0
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "except": {
+              "name": null,
+              "power_toughness": null,
+              "add_types": [],
+              "add_subtypes": [],
+              "not_legendary": false,
+              "counters_if": [],
+              "keep_color": false,
+              "set_colors": [
+                "Red"
+              ],
+              "add_abilities": []
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

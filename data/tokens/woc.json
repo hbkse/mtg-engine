@@ -1,0 +1,286 @@
+[
+ {
+  "oracle_id": "6d6f82d6-bbf3-57f6-a3a1-d0e53da8dbe0",
+  "id": "27927100-2587-4e05-9957-eb183d46c1f0",
+  "lang": "en",
+  "name": "Monster",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura Role",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has trample.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "flip",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens",
+  "pair_oracle_id": "0873438f-14c4-4427-b42e-9f531ce86e7d",
+  "face": 0
+ },
+ {
+  "oracle_id": "ea02e008-6aed-5e16-be2f-f4b0fc8c224e",
+  "id": "27927100-2587-4e05-9957-eb183d46c1f0",
+  "lang": "en",
+  "name": "Virtuous",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura Role",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "flip",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens",
+  "pair_oracle_id": "0873438f-14c4-4427-b42e-9f531ce86e7d",
+  "face": 1
+ },
+ {
+  "oracle_id": "159284fd-b02a-5524-a223-889bfa622dc0",
+  "id": "ce7ac41f-ea0e-46b5-bab4-be1a4e451524",
+  "lang": "en",
+  "name": "Royal",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura Role",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has ward {1}.\n(Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "flip",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens",
+  "pair_oracle_id": "4e9952e8-e151-4f91-ba76-797534b27259",
+  "face": 0
+ },
+ {
+  "oracle_id": "ea02e008-6aed-5e16-be2f-f4b0fc8c224e",
+  "id": "ce7ac41f-ea0e-46b5-bab4-be1a4e451524",
+  "lang": "en",
+  "name": "Virtuous",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura Role",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "flip",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens",
+  "pair_oracle_id": "4e9952e8-e151-4f91-ba76-797534b27259",
+  "face": 1
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "ddd21725-17a3-40f9-bb9d-764c735949ef",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "dd0f8dba-e34e-443c-9e92-9ae9d3e4d585",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "246d7a00-288d-448e-9b77-8af41e40a44d",
+  "id": "5c83b97b-e74b-40b3-8465-28de8d8e0437",
+  "lang": "en",
+  "name": "Pegasus",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "03fc0cae-a6d3-4fae-995d-038eb32c48ac",
+  "id": "5458e078-0145-448f-8028-7b35bd4d4cc1",
+  "lang": "en",
+  "name": "Faerie",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "741b9f0d-8c0d-4865-b177-fb64b687ad11",
+  "id": "d680c3f1-a3c0-4f38-8958-2402612c8dd1",
+  "lang": "en",
+  "name": "Faerie Rogue",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie Rogue",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "0065fbf9-32bf-4a82-b324-73035c8e5aee",
+  "id": "d5f108e7-7454-4c11-b1de-97d0bcc3c470",
+  "lang": "en",
+  "name": "Pirate",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pirate",
+  "oracle_text": "This creature can't block.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "34e5ec9e-8e9c-4396-86b3-c9ca99eaf2fa",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ },
+ {
+  "oracle_id": "759b1cd0-a2d9-46d3-8433-33892abd184c",
+  "id": "fb01ca03-8784-4f05-a19e-59d12949cf85",
+  "lang": "en",
+  "name": "Faerie Rogue",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie Rogue",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twoc",
+  "set_name": "Wilds of Eldraine Commander Tokens"
+ }
+]

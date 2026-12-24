@@ -1,0 +1,5020 @@
+[
+ {
+  "oracle_id": "3c7bafe9-80cd-48d0-bcae-e7910c9fb83b",
+  "id": "560384fe-7be0-4b93-a515-2fe687ab2492",
+  "lang": "en",
+  "name": "Anti-Venom, Horrifying Healer",
+  "collector_number": "1",
+  "mana_cost": "{W}{W}{W}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Symbiote Hero",
+  "oracle_text": "When Anti-Venom enters, if he was cast, return target creature card from your graveyard to the battlefield.\nIf damage would be dealt to Anti-Venom, prevent that damage and put that many +1/+1 counters on him.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "28d500ea-720f-4332-891e-404fb03acb5c",
+  "id": "7c1f871a-bd85-402e-b474-1deb64c18a52",
+  "lang": "en",
+  "name": "Arachne, Psionic Weaver",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)\nAs Arachne enters, look at an opponent's hand, then choose a card type other than creature.\nSpells of the chosen type cost {1} more to cast.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "bdb769b5-c861-4ec1-ad6b-e2a56ca05fd1",
+  "id": "ad96343b-baac-428c-8270-fcffbbbe9fb8",
+  "lang": "en",
+  "name": "Aunt May",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Legendary Creature — Human Citizen",
+  "oracle_text": "Whenever another creature you control enters, you gain 1 life. If it's a Spider, put a +1/+1 counter on it.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ac8cae63-270c-4f73-b29b-50f8f2395fd9",
+  "id": "56d67fb4-5b23-432c-9ffb-39545035c117",
+  "lang": "en",
+  "name": "City Pigeon",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature leaves the battlefield, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Food"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "072d05c4-e0d7-47af-b2a9-16b90810fd30",
+  "id": "cc641f4a-ddbe-4f7d-bb55-eabf11f8b7fb",
+  "lang": "en",
+  "name": "Costume Closet",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with two +1/+1 counters on it.\n{T}: Move a +1/+1 counter from this artifact onto target creature you control. Activate only as a sorcery.\nWhenever a modified creature you control leaves the battlefield, put a +1/+1 counter on this artifact. (Equipment, Auras you control, and counters are modifications.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2e677ded-7af3-4af0-81df-b70d6ee616ec",
+  "id": "530dbeb0-b0cd-473e-a43e-7b23c88650a3",
+  "lang": "en",
+  "name": "Daily Bugle Reporters",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "When this creature enters, choose one —\n• Puff Piece — Put a +1/+1 counter on each of up to two target creatures.\n• Investigative Journalism — Return target creature card with mana value 2 or less from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Puff Piece",
+   "Investigative Journalism"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f536a518-160e-4267-89da-3d34accc6d2c",
+  "id": "44cf372b-f668-45e9-981e-4533295dcc74",
+  "lang": "en",
+  "name": "Flash Thompson, Spider-Fan",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Citizen",
+  "oracle_text": "Flash\nWhen Flash Thompson enters, choose one or both —\n• Heckle — Tap target creature.\n• Hero Worship — Untap target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Hero Worship",
+   "Heckle",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "10fe402e-8d6f-4058-9f42-86f229055359",
+  "id": "17a18e2f-221f-4fc2-8dab-25bf12fb8756",
+  "lang": "en",
+  "name": "Friendly Neighborhood",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen this Aura enters, create three 1/1 green and white Human Citizen creature tokens.\nEnchanted land has \"{1}, {T}: Target creature gets +1/+1 until end of turn for each creature you control. Activate only as a sorcery.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7fbe9056-190f-40a1-bee9-59ebd6f981f5",
+  "id": "a10a7da7-d9cb-495a-9c9f-205d355c390d",
+  "lang": "en",
+  "name": "Origin of Spider-Man",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 2/1 green Spider creature token with reach.\nII — Put a +1/+1 counter on target creature you control. It becomes a legendary Spider Hero in addition to its other types.\nIII — Target creature you control gains double strike until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f1b7488c-c675-42e9-818a-24a50347ec2c",
+  "id": "3ce33422-5dba-4a42-8375-dd8ccc692a7b",
+  "lang": "en",
+  "name": "Peter Parker // Amazing Spider-Man",
+  "collector_number": "10",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scientist Hero // Legendary Creature — Spider Human Hero",
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Reach",
+   "Vigilance",
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Peter Parker",
+    "mana_cost": "{1}{W}",
+    "type_line": "Legendary Creature — Human Scientist Hero",
+    "oracle_text": "When Peter Parker enters, create a 2/1 green Spider creature token with reach.\n{1}{G}{W}{U}: Transform Peter Parker. Activate only as a sorcery.",
+    "power": "0",
+    "toughness": "1",
+    "colors": [
+     "W"
+    ]
+   },
+   {
+    "name": "Amazing Spider-Man",
+    "mana_cost": "{1}{G}{W}{U}",
+    "type_line": "Legendary Creature — Spider Human Hero",
+    "oracle_text": "Vigilance, reach\nEach legendary spell you cast that's one or more colors has web-slinging {G}{W}{U}. (You may cast a spell for its web-slinging cost if you also return a tapped creature you control to its owner's hand.)",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "G",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3fe1530d-bcf2-440b-a905-5a2216daa7eb",
+  "id": "b3f8d221-081f-49f5-a501-07e5eb21a840",
+  "lang": "en",
+  "name": "Rent Is Due",
+  "collector_number": "11",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, you may tap two untapped creatures and/or Treasures you control. If you do, draw a card. Otherwise, sacrifice this enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ece77a64-8d99-430e-8407-bdb321828d63",
+  "id": "fb0fd7bd-10d0-4d29-af88-387d1e07f3b7",
+  "lang": "en",
+  "name": "Selfless Police Captain",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Detective",
+  "oracle_text": "This creature enters with a +1/+1 counter on it.\nWhen this creature leaves the battlefield, put its +1/+1 counters on target creature you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "40b82dee-98c7-4b86-88b8-28388cd0331f",
+  "id": "cf0d4116-acee-4d9a-985c-396d10e03838",
+  "lang": "en",
+  "name": "Silver Sable, Mercenary Leader",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Mercenary Hero",
+  "oracle_text": "When Silver Sable enters, put a +1/+1 counter on another target creature.\nWhenever Silver Sable attacks, target modified creature you control gains lifelink until end of turn. (Equipment, Auras you control, and counters are modifications.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "eed5e0cc-8f88-4779-bf10-6a823c72df7f",
+  "id": "32bff506-efc0-42ef-8286-ed939bf853d7",
+  "lang": "en",
+  "name": "Spectacular Spider-Man",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Flash\n{1}: Spectacular Spider-Man gains flying until end of turn.\n{1}, Sacrifice Spectacular Spider-Man: Creatures you control gain hexproof and indestructible until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "15948fdf-3f9e-4eed-b85b-c5a554ff0571",
+  "id": "836b4246-f1f2-4495-8664-650dda70ed4f",
+  "lang": "en",
+  "name": "Spectacular Tactics",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn.\n• Destroy target creature with power 4 or greater.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "505231d8-714f-4c5b-a635-d1662bd18a78",
+  "id": "897418bc-df8c-4c97-b6bf-7c9133a8a577",
+  "lang": "en",
+  "name": "Spider-Man, Web-Slinger",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ebf8d006-2997-431b-b4cb-9692741b45ca",
+  "id": "6beb4548-1fab-4b9e-bf24-f7b9aadecc87",
+  "lang": "en",
+  "name": "Spider-UK",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.)\nAt the beginning of your end step, if two or more creatures entered the battlefield under your control this turn, you draw a card and gain 2 life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "13fd7ca6-c278-409f-a9c4-57f16051ffce",
+  "id": "babbf53d-3e10-4110-8725-91f766c8cdad",
+  "lang": "en",
+  "name": "Starling, Aerial Ally",
+  "collector_number": "18",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Hero",
+  "oracle_text": "Flying\nWhen Starling enters, another target creature you control gains flying until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8147a759-e387-48f6-9c1e-bb39622ed553",
+  "id": "6eea2718-93d2-4d83-9b5d-eb943a0f1d11",
+  "lang": "en",
+  "name": "Sudden Strike",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking or blocking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f7d11254-b48a-4016-a035-c0d6642fdfae",
+  "id": "b2dac88e-1204-4640-94ce-e1aff434ea06",
+  "lang": "en",
+  "name": "Thwip!",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains flying until end of turn. If it's a Spider, you gain 2 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "9b9b086c-d201-4574-a1e9-0d6f8de53d7d",
+  "id": "1ab7c1e6-54af-4002-8a81-23a1ccafa3ff",
+  "lang": "en",
+  "name": "Web Up",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ec528198-a38a-4ef7-9804-78a25c94ecc1",
+  "id": "a0ca1108-6d99-4dc2-96ab-7728d65b0c06",
+  "lang": "en",
+  "name": "Web-Shooters",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and has reach and \"Whenever this creature attacks, tap target creature an opponent controls.\"\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "294b2aa7-cb46-46bd-8241-69b26d73aa2d",
+  "id": "7b0eda7c-e44d-4d9b-9042-4a1eb8c4ed4a",
+  "lang": "en",
+  "name": "Wild Pack Squad",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mercenary",
+  "oracle_text": "At the beginning of combat on your turn, up to one target creature gains first strike and vigilance until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "dfedb968-f27c-4117-aff6-da707dd43e82",
+  "id": "f717c096-e161-426e-a8d7-c93b117e16b9",
+  "lang": "en",
+  "name": "With Great Power . . .",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nEnchanted creature gets +2/+2 for each Aura and Equipment attached to it.\nAll damage that would be dealt to you is dealt to enchanted creature instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0466f23c-d07c-4015-82d5-eab4b226f1ff",
+  "id": "9a2f6d84-3d83-4f48-9906-11f681171930",
+  "lang": "en",
+  "name": "Amazing Acrobatics",
+  "collector_number": "25",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one or both —\n• Counter target spell.\n• Tap one or two target creatures.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "87972de1-c1d7-408e-8d56-995590f639b8",
+  "id": "a194f930-c99f-4915-8a62-e20ab2b4ad1f",
+  "lang": "en",
+  "name": "Beetle, Legacy Criminal",
+  "collector_number": "26",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Rogue Villain",
+  "oracle_text": "Flying\n{1}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. It gains flying until end of turn. Activate only as a sorcery.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1ce239f2-79ad-4a30-8e8f-f985045f78dc",
+  "id": "43892ce7-f63a-4294-922b-8f879f684033",
+  "lang": "en",
+  "name": "Chameleon, Master of Disguise",
+  "collector_number": "27",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Shapeshifter Villain",
+  "oracle_text": "You may have Chameleon enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.\nMayhem {2}{U} (You may cast this card from your graveyard for {2}{U} if you discarded it this turn. Timing rules still apply.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0f0282c6-aceb-4879-8ec8-482d0501204a",
+  "id": "976432b3-bc17-4edb-86d6-00fd1baf9670",
+  "lang": "en",
+  "name": "The Clone Saga",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Surveil 3.\nII — When you next cast a creature spell this turn, copy it, except the copy isn't legendary.\nIII — Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "dbaa70e6-26de-4ce9-9543-e652cbe387c1",
+  "id": "de16ad65-c8c3-48c0-9d13-5af91b4e6f01",
+  "lang": "en",
+  "name": "Doc Ock, Sinister Scientist",
+  "collector_number": "29",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "oracle_text": "As long as there are eight or more cards in your graveyard, Doc Ock has base power and toughness 8/8.\nAs long as you control another Villain, Doc Ock has hexproof. (He can't be the target of spells or abilities your opponents control.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ae91c16c-5267-4957-b36c-5aa787fa6b5e",
+  "id": "a383c442-3f4a-4115-97e4-23f0eb88465b",
+  "lang": "en",
+  "name": "Doc Ock's Henchmen",
+  "collector_number": "30",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Villain",
+  "oracle_text": "Flash\nWhenever this creature attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash",
+   "Connive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5ef8925c-5f43-49ca-83f0-e2ca8e655600",
+  "id": "ebadcd4a-f58f-4328-a765-0ea8d8028417",
+  "lang": "en",
+  "name": "Flying Octobot",
+  "collector_number": "31",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Villain",
+  "oracle_text": "Flying\nWhenever another Villain you control enters, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "376fa374-ead1-4728-ab8b-aca230b72031",
+  "id": "7977e448-01fa-4fa5-a275-0d6a1357b35c",
+  "lang": "en",
+  "name": "Hide on the Ceiling",
+  "collector_number": "32",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a93a8edf-2879-4cae-b3b9-b46298270823",
+  "id": "e53115a4-8959-40fa-b763-931504a1c5a2",
+  "lang": "en",
+  "name": "Hydro-Man, Fluid Felon",
+  "collector_number": "33",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Elemental Villain",
+  "oracle_text": "Whenever you cast a blue spell, if Hydro-Man is a creature, he gets +1/+1 until end of turn.\nAt the beginning of your end step, untap Hydro-Man. Until your next turn, he becomes a land and gains \"{T}: Add {U}.\" (He's not a creature during that time.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7be47440-b627-411e-a28f-d5a92e5e2fb7",
+  "id": "08da9f92-0e25-4f39-aaa4-d8974af81a41",
+  "lang": "en",
+  "name": "Impostor Syndrome",
+  "collector_number": "34",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken creature you control deals combat damage to a player, create a token that's a copy of it, except it isn't legendary.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8e51fdb8-4f83-4e94-b36c-40a501075ecb",
+  "id": "8c5f360b-f9a0-46e0-9e8b-58e5b4b0389e",
+  "lang": "en",
+  "name": "Lady Octopus, Inspired Inventor",
+  "collector_number": "35",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "oracle_text": "Whenever you draw your first or second card each turn, put an ingenuity counter on Lady Octopus.\n{T}: You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on Lady Octopus without paying its mana cost.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b1e0841d-b004-40f9-a644-aecb422f6ad5",
+  "id": "a16ca3fc-3cdf-4333-93e0-524afafe367b",
+  "lang": "en",
+  "name": "Madame Web, Clairvoyant",
+  "collector_number": "36",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Mutant Advisor",
+  "oracle_text": "You may look at the top card of your library any time.\nYou may cast Spider spells and noncreature spells from the top of your library.\nWhenever you attack, you may mill a card. (You may put the top card of your library into your graveyard.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "40f664d8-4c73-44aa-8fb1-d38771a42520",
+  "id": "facbd96f-c088-4377-b740-5e0fe99102bb",
+  "lang": "en",
+  "name": "Mysterio, Master of Illusion",
+  "collector_number": "37",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Villain",
+  "oracle_text": "When Mysterio enters, create a 3/3 blue Illusion Villain creature token for each nontoken Villain you control. Exile those tokens when Mysterio leaves the battlefield.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "99419378-8a23-44f3-aebe-e62d6e20e877",
+  "id": "79aa0a78-80a2-44be-8a79-92bcba9c040f",
+  "lang": "en",
+  "name": "Mysterio's Phantasm",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Illusion Villain",
+  "oracle_text": "Flying, vigilance\nWhenever this creature attacks, mill a card. (Put the top card of your library into your graveyard.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "aa5b06a4-90c3-45e7-ab83-cb5c96ded21d",
+  "id": "d5c53af9-7150-4e78-8771-2de7980aa307",
+  "lang": "en",
+  "name": "Norman Osborn // Green Goblin",
+  "collector_number": "39",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scientist Villain // Legendary Creature — Goblin Human Villain",
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Goblin Formula",
+   "Transform",
+   "Menace",
+   "Connive"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Norman Osborn",
+    "mana_cost": "{1}{U}",
+    "type_line": "Legendary Creature — Human Scientist Villain",
+    "oracle_text": "Norman Osborn can't be blocked.\nWhenever Norman Osborn deals combat damage to a player, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\n{1}{U}{B}{R}: Transform Norman Osborn. Activate only as a sorcery.",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "U"
+    ]
+   },
+   {
+    "name": "Green Goblin",
+    "mana_cost": "{1}{U}{B}{R}",
+    "type_line": "Legendary Creature — Goblin Human Villain",
+    "oracle_text": "Flying, menace\nSpells you cast from your graveyard cost {2} less to cast.\nGoblin Formula — Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost. (You may cast a card from your graveyard for its mayhem cost if you discarded it this turn. Timing rules still apply.)",
+    "power": "3",
+    "toughness": "3",
+    "colors": [
+     "B",
+     "R",
+     "U"
+    ]
+   }
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "4d2e233c-0173-417f-82a0-1e692a400ae1",
+  "id": "a800ffb4-0c48-41eb-b221-cf1d855131d9",
+  "lang": "en",
+  "name": "Oscorp Research Team",
+  "collector_number": "40",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Scientist",
+  "oracle_text": "{6}{U}: Draw two cards.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "855318cb-9382-4183-87c7-93bdfac86431",
+  "id": "d0e92939-6d86-44b4-8a43-1963e97a2bb3",
+  "lang": "en",
+  "name": "Robotics Mastery",
+  "collector_number": "41",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nWhen this Aura enters, create two 1/1 colorless Robot artifact creature tokens with flying.\nEnchanted creature gets +2/+2.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "af2275ea-1085-4145-aa6b-36924d53d88a",
+  "id": "e5b61b9d-31a2-4e09-9612-4980bf8de708",
+  "lang": "en",
+  "name": "School Daze",
+  "collector_number": "42",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Do Homework — Draw three cards.\n• Fight Crime — Counter target spell. Draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Do Homework",
+   "Fight Crime"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e6637f9f-8293-43a5-a134-93799a016ecb",
+  "id": "37a31d84-e87b-406e-9249-fae1b5e23e72",
+  "lang": "en",
+  "name": "Secret Identity",
+  "collector_number": "43",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Conceal — Until end of turn, target creature you control becomes a Citizen with base power and toughness 1/1 and gains hexproof.\n• Reveal — Until end of turn, target creature you control becomes a Hero with base power and toughness 3/4 and gains flying and vigilance.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Conceal"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "845472ca-3fcb-4bcd-953c-96eb8d914af9",
+  "id": "210ae606-12a4-453b-bfb4-73ca9c22b8b5",
+  "lang": "en",
+  "name": "Spider-Byte, Web Warden",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Avatar Hero",
+  "oracle_text": "When Spider-Byte enters, return up to one target nonland permanent to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "163f1fce-70c8-44e3-a679-f97d52cd1e9a",
+  "id": "72dbab11-96ed-43db-8b59-ceca47c8cd22",
+  "lang": "en",
+  "name": "Spider-Man No More",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature is a Citizen with base power and toughness 1/1. It has defender and loses all other abilities. (It also loses all other creature types.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c4485bf9-e7ff-48b5-a983-02900939ee9d",
+  "id": "4499a25b-f4a5-4f2c-9ebd-bc68c7840b39",
+  "lang": "en",
+  "name": "Spider-Sense",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Web-slinging {U} (You may cast this spell for {U} if you also return a tapped creature you control to its owner's hand.)\nCounter target instant spell, sorcery spell, or triggered ability.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5b7bbc76-22cc-482e-8d65-34cff34c93c8",
+  "id": "be9d5985-0a39-4ee3-80de-30d17d08f404",
+  "lang": "en",
+  "name": "Unstable Experiment",
+  "collector_number": "47",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws a card, then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Connive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "855353e2-b686-482a-b987-c6ae456f088c",
+  "id": "ccc05deb-ad8d-4fae-a7a4-2b2a118fc696",
+  "lang": "en",
+  "name": "Whoosh!",
+  "collector_number": "48",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\nReturn target nonland permanent to its owner's hand. If this spell was kicked, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "14c356aa-178d-4c14-a88e-fbe92ee6d89f",
+  "id": "f5f80d82-d64c-466f-8874-9cfb00469f02",
+  "lang": "en",
+  "name": "Agent Venom",
+  "collector_number": "49",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Symbiote Soldier Hero",
+  "oracle_text": "Flash\nMenace\nWhenever another nontoken creature you control dies, you draw a card and lose 1 life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace",
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "19504e19-2886-4d28-a813-b798a9a446a2",
+  "id": "b898ccb7-758e-4f11-95e0-b412721d8bf9",
+  "lang": "en",
+  "name": "Alien Symbiosis",
+  "collector_number": "50",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1, has menace, and is a Symbiote in addition to its other types.\nYou may cast this card from your graveyard by discarding a card in addition to paying its other costs.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6fa27f8a-bade-460f-853a-abc1c05c946a",
+  "id": "1919bfec-1906-4178-ad32-d4589842e563",
+  "lang": "en",
+  "name": "Behold the Sinister Six!",
+  "collector_number": "51",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to six target creature cards with different names from your graveyard to the battlefield.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f5cdb413-2b72-4dc6-b93d-2532ac2ae568",
+  "id": "0ed36ada-22c8-4e40-86c5-c116a0bee1c2",
+  "lang": "en",
+  "name": "Black Cat, Cunning Thief",
+  "collector_number": "52",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Rogue Villain",
+  "oracle_text": "When Black Cat enters, look at the top nine cards of target opponent's library, exile two of them face down, then put the rest on the bottom of their library in a random order. You may play the exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this way.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ebcbfdba-34c7-40eb-91a9-d306ff5ae8b9",
+  "id": "6f5872df-e692-44aa-b18d-22447f5f274c",
+  "lang": "en",
+  "name": "Common Crook",
+  "collector_number": "53",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue Villain",
+  "oracle_text": "When this creature dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2624b5c5-ba59-4e20-8e66-e463268366e4",
+  "id": "690f1f31-f8c5-4336-9ec9-72ff761e3adc",
+  "lang": "en",
+  "name": "The Death of Gwen Stacy",
+  "collector_number": "54",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy target creature.\nII — Each player may discard a card. Each player who doesn't loses 3 life.\nIII — Exile any number of target players' graveyards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "fe01c96b-eb78-4477-bec2-944b2a28c778",
+  "id": "f3455651-e643-445e-9489-51e4e24fca4c",
+  "lang": "en",
+  "name": "Eddie Brock // Venom, Lethal Protector",
+  "collector_number": "55",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Hero Villain // Legendary Creature — Symbiote Hero Villain",
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Transform",
+   "Haste",
+   "Trample",
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Eddie Brock",
+    "mana_cost": "{2}{B}",
+    "type_line": "Legendary Creature — Human Hero Villain",
+    "oracle_text": "When Eddie Brock enters, return target creature card with mana value 1 or less from your graveyard to the battlefield.\n{3}{B}{R}{G}: Transform Eddie Brock. Activate only as a sorcery.",
+    "power": "3",
+    "toughness": "3",
+    "colors": [
+     "B"
+    ]
+   },
+   {
+    "name": "Venom, Lethal Protector",
+    "mana_cost": "{3}{B}{R}{G}",
+    "type_line": "Legendary Creature — Symbiote Hero Villain",
+    "oracle_text": "Menace, trample, haste\nWhenever Venom attacks, you may sacrifice another creature. If you do, draw X cards, then you may put a permanent card with mana value X or less from your hand onto the battlefield, where X is the sacrificed creature's mana value.",
+    "power": "5",
+    "toughness": "5",
+    "colors": [
+     "B",
+     "G",
+     "R"
+    ]
+   }
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c48cf135-b280-4e9f-a9d9-225104870741",
+  "id": "46b6cc5d-7a37-4e8b-a1a5-9a573056610c",
+  "lang": "en",
+  "name": "Gwenom, Remorseless",
+  "collector_number": "56",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Symbiote Spider Hero",
+  "oracle_text": "Deathtouch, lifelink\nWhenever Gwenom attacks, until end of turn, you may look at the top card of your library any time and you may play cards from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Deathtouch"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "40b43763-3fbf-4ecd-8187-5d2c2c9cda82",
+  "id": "f0252819-4eda-457d-9688-b08b83b1edc9",
+  "lang": "en",
+  "name": "Inner Demons Gangsters",
+  "collector_number": "57",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Rogue Villain",
+  "oracle_text": "Discard a card: This creature gets +1/+0 and gains menace until end of turn. Activate only as a sorcery. (It can't be blocked except by two or more creatures.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b32a7b97-0883-4c9f-a23d-ad269efd8cc3",
+  "id": "fba9c76c-1432-4554-88bd-3f5e8709a963",
+  "lang": "en",
+  "name": "Merciless Enforcers",
+  "collector_number": "58",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Mercenary Villain",
+  "oracle_text": "Lifelink\n{3}{B}: This creature deals 1 damage to each opponent.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "273ad15c-366a-4691-978b-d6028b57005a",
+  "id": "1beb2eb9-90b5-43ba-8b04-cfce7dcb744b",
+  "lang": "en",
+  "name": "Morlun, Devourer of Spiders",
+  "collector_number": "59",
+  "mana_cost": "{X}{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Vampire Villain",
+  "oracle_text": "Lifelink\nMorlun enters with X +1/+1 counters on him.\nWhen Morlun enters, he deals X damage to target opponent.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "03d1a4e9-3ebc-491f-8741-5d933b500abf",
+  "id": "e375bcf0-7fcb-4fe4-a7e8-a4cbf9b23e3c",
+  "lang": "en",
+  "name": "Parker Luck",
+  "collector_number": "60",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "9c6a6332-37f0-4d7d-a86f-478cf0eeec91",
+  "id": "6c45a5df-048e-4b73-89c6-5cdaa330319e",
+  "lang": "en",
+  "name": "Prison Break",
+  "collector_number": "61",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield with an additional +1/+1 counter on it.\nMayhem {3}{B} (You may cast this card from your graveyard for {3}{B} if you discarded it this turn. Timing rules still apply.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "47d52cd7-d72f-455f-aad3-70f08d54691f",
+  "id": "1f8aa705-6177-42e9-95cb-e7f880c186e3",
+  "lang": "en",
+  "name": "Risky Research",
+  "collector_number": "62",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Surveil 2, then draw two cards. You lose 2 life. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f2b376d2-a2f4-4d23-a1fb-eb7b6ebd0b7a",
+  "id": "b7795e17-6717-464c-9ae3-20da52ba005a",
+  "lang": "en",
+  "name": "Sandman's Quicksand",
+  "collector_number": "63",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Mayhem {3}{B} (You may cast this card from your graveyard for {3}{B} if you discarded it this turn. Timing rules still apply.)\nAll creatures get -2/-2 until end of turn. If this spell's mayhem cost was paid, creatures your opponents control get -2/-2 until end of turn instead.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c357230a-afde-4c2a-b390-9f6928599236",
+  "id": "cf407e08-b27f-42ba-b824-75846a80e238",
+  "lang": "en",
+  "name": "Scorpion, Seething Striker",
+  "collector_number": "64",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Scorpion Human Villain",
+  "oracle_text": "Deathtouch\nAt the beginning of your end step, if a creature died this turn, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Connive",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7f5e5aa8-3f15-45c9-bfc8-1f4b98d2be38",
+  "id": "0fb03437-32cf-4c97-bf91-ea8b2ad3f964",
+  "lang": "en",
+  "name": "Scorpion's Sting",
+  "collector_number": "65",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-3 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "92cfba68-12f6-4f97-9187-0f6a39656a0f",
+  "id": "1982f910-a9bd-4e94-a187-84381b22aacc",
+  "lang": "en",
+  "name": "The Soul Stone",
+  "collector_number": "66",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact — Infinity Stone",
+  "oracle_text": "Indestructible\n{T}: Add {B}.\n{6}{B}, {T}, Exile a creature you control: Harness The Soul Stone. (Once harnessed, its ∞ ability is active.)\n∞ — At the beginning of your upkeep, return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2efd6494-c5e1-41de-bc6e-8490ff046cd1",
+  "id": "bc64366c-2691-48cd-bb4b-a4b088c6f16b",
+  "lang": "en",
+  "name": "Spider-Man Noir",
+  "collector_number": "67",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Menace\nWhenever a creature you control attacks alone, put a +1/+1 counter on it. Then surveil X, where X is the number of counters on it. (Look at the top X cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil",
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3ceac6ce-acde-42ab-b79d-ff153074d2d8",
+  "id": "67a8bf52-7562-4cdd-b970-106717a0aad6",
+  "lang": "en",
+  "name": "The Spot's Portal",
+  "collector_number": "68",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target creature on the bottom of its owner's library. You lose 2 life unless you control a Villain.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "10c8cf3b-2530-49e7-b38e-95cdaae8a6e7",
+  "id": "cb83d54e-6641-4929-99ad-c0ba5b610902",
+  "lang": "en",
+  "name": "Swarm, Being of Bees",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Insect Villain",
+  "oracle_text": "Flash\nFlying\nMayhem {B} (You may cast this card from your graveyard for {B} if you discarded it this turn. Timing rules still apply.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Mayhem",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6ad2cbb6-2291-420c-bfc8-ed3f079b59bf",
+  "id": "313189ef-fe6e-4511-9386-920a88a49a88",
+  "lang": "en",
+  "name": "Tombstone, Career Criminal",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Villain",
+  "oracle_text": "When Tombstone enters, return target Villain card from your graveyard to your hand.\nVillain spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6731d861-cc52-4a2e-8c33-154681fd50e4",
+  "id": "ab3d51a4-40f0-4606-b5f9-2686c12fd54b",
+  "lang": "en",
+  "name": "Venom, Evil Unleashed",
+  "collector_number": "71",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Symbiote Villain",
+  "oracle_text": "Deathtouch\n{2}{B}, Exile this card from your graveyard: Put two +1/+1 counters on target creature. It gains deathtouch until end of turn. Activate only as a sorcery.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "eb54d807-624b-471e-8c44-07322003903e",
+  "id": "6330f3e9-e031-4d55-b5d8-536c16bba063",
+  "lang": "en",
+  "name": "Venomized Cat",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Symbiote Cat Villain",
+  "oracle_text": "Deathtouch\nWhen this creature enters, mill two cards. (Put the top two cards of your library into your graveyard.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8388faa0-f64e-4b01-836e-617f99b808a4",
+  "id": "01d276cd-e4ad-488f-8447-004aefad1ebb",
+  "lang": "en",
+  "name": "Venom's Hunger",
+  "collector_number": "73",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {2} less to cast if you control a Villain.\nDestroy target creature. You gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1c7c1867-20cb-4035-bb2a-42760edf0a55",
+  "id": "d78e36fd-5817-4c4a-8880-dabe6dd4ba81",
+  "lang": "en",
+  "name": "Villainous Wrath",
+  "collector_number": "74",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent loses life equal to the number of creatures they control. Then destroy all creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "cf6dc79e-840c-4d47-8f94-c8623528acd2",
+  "id": "938730fa-496f-4871-80ec-3e9843ecb219",
+  "lang": "en",
+  "name": "Angry Rabble",
+  "collector_number": "75",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "Trample\nWhenever you cast a spell with mana value 4 or greater, this creature deals 1 damage to each opponent.\n{5}{R}: Put two +1/+1 counters on this creature. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3db16fb8-5650-4568-b975-42ad3d44ebcd",
+  "id": "d672cfad-e656-47f8-bf93-64f262aff33e",
+  "lang": "en",
+  "name": "Electro, Assaulting Battery",
+  "collector_number": "76",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Villain",
+  "oracle_text": "Flying\nYou don't lose unspent red mana as steps and phases end.\nWhenever you cast an instant or sorcery spell, add {R}.\nWhen Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e9222f89-e495-4502-bb0c-f5e802686b01",
+  "id": "25fe063f-35e4-4fca-9889-06834a8ef9b9",
+  "lang": "en",
+  "name": "Electro's Bolt",
+  "collector_number": "77",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Electro's Bolt deals 4 damage to target creature.\nMayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5f143d87-35fb-40e3-94ae-f85cfff9adb5",
+  "id": "b0f1597f-1dc7-465e-8fcb-0afe61bcca46",
+  "lang": "en",
+  "name": "Gwen Stacy // Ghost-Spider",
+  "collector_number": "78",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Performer Hero // Legendary Creature — Spider Human Hero",
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Transform",
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Gwen Stacy",
+    "mana_cost": "{1}{R}",
+    "type_line": "Legendary Creature — Human Performer Hero",
+    "oracle_text": "When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this creature.\n{2}{U}{R}{W}: Transform Gwen Stacy. Activate only as a sorcery.",
+    "power": "2",
+    "toughness": "1",
+    "colors": [
+     "R"
+    ]
+   },
+   {
+    "name": "Ghost-Spider",
+    "mana_cost": "{2}{U}{R}{W}",
+    "type_line": "Legendary Creature — Spider Human Hero",
+    "oracle_text": "Flying, vigilance, haste\nWhenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.\nRemove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "R",
+     "U",
+     "W"
+    ]
+   }
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "43306a78-85b5-4df4-a018-75dd75aa8997",
+  "id": "4148d7e8-6371-468c-858b-35254995409a",
+  "lang": "en",
+  "name": "Heroes' Hangout",
+  "collector_number": "79",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Date Night — Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.\n• Patrol Night — One or two target creatures each get +1/+0 and gain first strike until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Patrol Night",
+   "Date Night"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1d453331-6b8e-4d3d-b658-683eab2760da",
+  "id": "50716fe3-7a19-431e-8758-984fc48d714e",
+  "lang": "en",
+  "name": "Hobgoblin, Mantled Marauder",
+  "collector_number": "80",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Goblin Human Villain",
+  "oracle_text": "Flying, haste\nWhenever you discard a card, Hobgoblin gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "de861715-fd0b-493e-9a7c-c470a23044c0",
+  "id": "9ee905d6-b647-4eb1-a8d9-89add9bafc31",
+  "lang": "en",
+  "name": "J. Jonah Jameson",
+  "collector_number": "81",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Citizen",
+  "oracle_text": "When J. Jonah Jameson enters, suspect up to one target creature. (A suspected creature has menace and can't block.)\nWhenever a creature you control with menace attacks, create a Treasure token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Suspect",
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a0037ff8-64db-45dd-bba1-db5c49095083",
+  "id": "6aa0dc1f-6c83-4ac9-b4f2-428e0e0bbf88",
+  "lang": "en",
+  "name": "Masked Meower",
+  "collector_number": "82",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spider Cat Hero",
+  "oracle_text": "Haste\nDiscard a card, Sacrifice this creature: Draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7351fca5-8672-4ba3-a015-bd4b6b289efc",
+  "id": "7d72d867-6ed2-4900-a8ae-9d86f581ce32",
+  "lang": "en",
+  "name": "Maximum Carnage",
+  "collector_number": "83",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Until your next turn, each creature attacks each combat if able and attacks a player other than you if able.\nII — Add {R}{R}{R}.\nIII — This Saga deals 5 damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c6fcf3c1-0626-4d53-92c0-caa22fa61e9a",
+  "id": "f469d621-25d0-4d8e-909f-47dac0b9c5b0",
+  "lang": "en",
+  "name": "Molten Man, Inferno Incarnate",
+  "collector_number": "84",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elemental Villain",
+  "oracle_text": "When Molten Man enters, search your library for a basic Mountain card, put it onto the battlefield tapped, then shuffle.\nMolten Man gets +1/+1 for each Mountain you control.\nWhen Molten Man leaves the battlefield, sacrifice a land.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c807b53f-2917-41a0-812c-57240b623365",
+  "id": "8519598f-ab7f-49b0-90cc-c0b6422ebdf8",
+  "lang": "en",
+  "name": "Raging Goblinoids",
+  "collector_number": "85",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin Berserker Villain",
+  "oracle_text": "Haste\nMayhem {2}{R} (You may cast this card from your graveyard for {2}{R} if you discarded it this turn. Timing rules still apply.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Mayhem",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8ca585b5-25c4-41cc-a0b9-dc66ae803d04",
+  "id": "38120361-153f-414e-8a45-f86bb2e35a17",
+  "lang": "en",
+  "name": "Romantic Rendezvous",
+  "collector_number": "86",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Discard a card, then draw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f343b6f9-41c3-419b-a57c-a7b08603ef5c",
+  "id": "854b6898-c480-435b-8952-a077c7977cec",
+  "lang": "en",
+  "name": "Shadow of the Goblin",
+  "collector_number": "87",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Unreliable Visions — At the beginning of your first main phase, discard a card. If you do, draw a card.\nUndying Vengeance — Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Unreliable Visions",
+   "Undying Vengeance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+  "id": "760b41a1-c087-4b11-b8a0-fb01d8a4c0c6",
+  "lang": "en",
+  "name": "Shock",
+  "collector_number": "88",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "564dac59-97f7-4988-9f30-d82a891e29ef",
+  "id": "8b2c0d9a-364a-4823-aa4c-fe473d4463f0",
+  "lang": "en",
+  "name": "Shocker, Unshakable",
+  "collector_number": "89",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Rogue Villain",
+  "oracle_text": "During your turn, Shocker has first strike.\nVibro-Shock Gauntlets — When Shocker enters, he deals 2 damage to target creature and 2 damage to that creature's controller.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Vibro-Shock Gauntlets"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2648559d-1d96-47d2-a769-cfa2cbca2be5",
+  "id": "3bc04fa7-6265-4549-91f6-eebdcd67398a",
+  "lang": "en",
+  "name": "Spider-Gwen, Free Spirit",
+  "collector_number": "90",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Reach\nWhenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2d1a15dc-3123-4425-b036-a3b5a83fcdf8",
+  "id": "c9132e45-4ddb-4565-ac45-86f1ecc6230d",
+  "lang": "en",
+  "name": "Spider-Islanders",
+  "collector_number": "91",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider Horror Citizen",
+  "oracle_text": "Mayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "03bf7a90-78c1-4e83-8553-e22d85e49876",
+  "id": "0bd41879-fcd4-4211-9b98-47e7cdba5399",
+  "lang": "en",
+  "name": "Spider-Punk",
+  "collector_number": "92",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nOther Spiders you control have riot.\nSpells and abilities can't be countered.\nDamage can't be prevented.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Riot"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7ef7d902-1f05-40b3-8997-dec197b0b678",
+  "id": "f8779eb2-1210-430d-8d42-3077053441ee",
+  "lang": "en",
+  "name": "Spider-Verse",
+  "collector_number": "93",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "The \"legend rule\" doesn't apply to Spiders you control.\nWhenever you cast a spell from anywhere other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the copy is a permanent spell, it gains haste. Do this only once each turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "daca1d5e-349d-4e8a-abc7-427dab43fb0c",
+  "id": "a27834b7-e763-48ac-845e-ed49f2fa6c6d",
+  "lang": "en",
+  "name": "Spinneret and Spiderling",
+  "collector_number": "94",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Whenever you attack with two or more Spiders, put a +1/+1 counter on Spinneret and Spiderling.\nWhenever Spinneret and Spiderling deals 4 or more damage, exile the top card of your library. Until the end of your next turn, you may play that card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5c94b616-8edf-465c-b316-4599df95c52a",
+  "id": "485ceacb-fa76-4517-8466-c3c6bf6bcd6e",
+  "lang": "en",
+  "name": "Stegron the Dinosaur Man",
+  "collector_number": "95",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Dinosaur Villain",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nDinosaur Formula — {1}{R}, Discard this card: Until end of turn, target creature you control gets +3/+1 and becomes a Dinosaur in addition to its other types.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Dinosaur Formula",
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a6a7af21-e52c-4f7f-a57f-bd365d075966",
+  "id": "28e7bf86-5791-4412-8184-fa63fb292be4",
+  "lang": "en",
+  "name": "Superior Foes of Spider-Man",
+  "collector_number": "96",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue Villain",
+  "oracle_text": "Trample\nWhenever you cast a spell with mana value 4 or greater, you may exile the top card of your library. If you do, you may play that card until you exile another card with this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a17a92f7-e95c-4d0e-a43e-7e6b41a59139",
+  "id": "a80d3ed9-5e81-41b7-bb74-ab86cba841c8",
+  "lang": "en",
+  "name": "Taxi Driver",
+  "collector_number": "97",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "{1}, {T}: Target creature gains haste until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e9c9a445-4386-4616-ad00-f08064d73dcd",
+  "id": "8f452dac-bf22-4010-8a10-3c1cfa7d4df6",
+  "lang": "en",
+  "name": "Wisecrack",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature deals damage equal to its power to itself. If that creature is attacking, Wisecrack deals 2 damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c0f9e604-a8bf-4c7d-8480-487e8076e1d8",
+  "id": "ad2cab87-691d-44fe-ab2f-33760b1feb0f",
+  "lang": "en",
+  "name": "Damage Control Crew",
+  "collector_number": "99",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "When this creature enters, choose one —\n• Repair — Return target card with mana value 4 or greater from your graveyard to your hand.\n• Impound — Exile target artifact or enchantment.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Repair",
+   "Impound"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "4074e897-82a4-4f57-86c2-4aab3f29ef9b",
+  "id": "bb7c3ae2-6b01-4472-8bd1-9a7456401ddc",
+  "lang": "en",
+  "name": "Ezekiel Sims, Spider-Totem",
+  "collector_number": "100",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spider Human Advisor",
+  "oracle_text": "Reach\nAt the beginning of combat on your turn, target Spider you control gets +2/+2 until end of turn.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "52f03e73-3dba-44c2-b256-10e7e208b961",
+  "id": "63fab399-00db-4398-922e-c3ca3356731a",
+  "lang": "en",
+  "name": "Grow Extra Arms",
+  "collector_number": "101",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {1} less to cast if it targets a Spider.\nTarget creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "83eb74df-1c77-48b0-83be-55d7aa4d3618",
+  "id": "65e97c06-55a6-4841-be0f-055c015df90a",
+  "lang": "en",
+  "name": "Guy in the Chair",
+  "collector_number": "102",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "{T}: Add one mana of any color.\nWeb Support — {2}{G}, {T}: Put a +1/+1 counter on target Spider. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Web Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "d6eabbff-cc0c-4000-8feb-4826e1b6bc66",
+  "id": "cec575f6-43c9-41c6-a996-bb806bf82185",
+  "lang": "en",
+  "name": "Kapow!",
+  "collector_number": "103",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. It fights target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "976db753-9887-448a-8e67-ec7937b6505c",
+  "id": "86c415d8-1d2d-4339-955b-0f2aebeb3c95",
+  "lang": "en",
+  "name": "Kraven's Cats",
+  "collector_number": "104",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Villain",
+  "oracle_text": "{2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e74efcf2-d77f-4fb5-9027-77e462ec829e",
+  "id": "d0c18ffe-a2b9-40df-a6b4-a9381e6dc467",
+  "lang": "en",
+  "name": "Kraven's Last Hunt",
+  "collector_number": "105",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Mill five cards. When you do, this Saga deals damage equal to the greatest power among creature cards in your graveyard to target creature.\nII — Target creature you control gets +2/+2 until end of turn.\nIII — Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "48d1b217-b068-468c-bc6c-4bef9e44cc6e",
+  "id": "6add5d2a-950e-4bee-9850-e68f5f6d6142",
+  "lang": "en",
+  "name": "Lizard, Connors's Curse",
+  "collector_number": "106",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Lizard Villain",
+  "oracle_text": "Trample\nLizard Formula — When Lizard, Connors's Curse enters, up to one other target creature loses all abilities and becomes a green Lizard creature with base power and toughness 4/4.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Lizard Formula",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "616312a9-83c8-4fb7-87ce-079ccd3231fa",
+  "id": "58b5b49c-ddd6-4d1b-9b61-6e02d8fc55ad",
+  "lang": "en",
+  "name": "Lurking Lizards",
+  "collector_number": "107",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Villain",
+  "oracle_text": "Trample\nWhenever you cast a spell with mana value 4 or greater, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "be48c721-bdc6-4f2c-96d6-82d934b31615",
+  "id": "9f8b4d9b-208a-4673-a617-5e3edd069c33",
+  "lang": "en",
+  "name": "Miles Morales // Ultimate Spider-Man",
+  "collector_number": "108",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Citizen Hero // Legendary Creature — Spider Human Hero",
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Camouflage",
+   "Transform",
+   "First strike",
+   "Haste",
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Miles Morales",
+    "mana_cost": "{1}{G}",
+    "type_line": "Legendary Creature — Human Citizen Hero",
+    "oracle_text": "When Miles Morales enters, put a +1/+1 counter on each of up to two target creatures.\n{3}{R}{G}{W}: Transform Miles Morales. Activate only as a sorcery.",
+    "power": "1",
+    "toughness": "2",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Ultimate Spider-Man",
+    "mana_cost": "{3}{R}{G}{W}",
+    "type_line": "Legendary Creature — Spider Human Hero",
+    "oracle_text": "First strike, haste\nCamouflage — {2}: Put a +1/+1 counter on Ultimate Spider-Man. He gains hexproof and becomes colorless until end of turn.\nWhenever you attack, double the number of each kind of counter on each Spider and legendary creature you control.",
+    "power": "4",
+    "toughness": "3",
+    "colors": [
+     "G",
+     "R",
+     "W"
+    ]
+   }
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "4fd74a8c-a4e7-4988-ae02-9a73ab6ec89e",
+  "id": "e1ec41d4-0180-42f7-9c54-f3c39b4ffb8d",
+  "lang": "en",
+  "name": "Pictures of Spider-Man",
+  "collector_number": "109",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, look at the top five cards of your library. You may reveal up to two creature cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.\n{1}, {T}, Sacrifice this artifact: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3dd92eea-02ca-4e55-8f69-8c8059dd7ee6",
+  "id": "8a5381e7-ddda-47e7-886d-812250ffb745",
+  "lang": "en",
+  "name": "Professional Wrestler",
+  "collector_number": "110",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior Performer",
+  "oracle_text": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nThis creature can't be blocked by more than one creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f15bd5c0-99ff-42c6-8eed-48de6df81b61",
+  "id": "f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc",
+  "lang": "en",
+  "name": "Radioactive Spider",
+  "collector_number": "111",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach, deathtouch\nFateful Bite — {2}, Sacrifice this creature: Search your library for a Spider Hero card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Fateful Bite",
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8b205480-b1fb-490c-b1c9-cf5cc3c5acdb",
+  "id": "609ac18c-ec58-4fa7-bbee-3912a69d0ec6",
+  "lang": "en",
+  "name": "Sandman, Shifting Scoundrel",
+  "collector_number": "112",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Sand Elemental Villain",
+  "oracle_text": "Sandman's power and toughness are each equal to the number of lands you control.\nSandman can't be blocked by creatures with power 2 or less.\n{3}{G}{G}: Return this card and target land card from your graveyard to the battlefield tapped.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ecb8e283-5cdb-4e6a-bdff-546c1617363c",
+  "id": "90b9504d-d23d-402f-8b16-1964ebd8f6b9",
+  "lang": "en",
+  "name": "Scout the City",
+  "collector_number": "113",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Look Around — Mill three cards. You may put a permanent card from among them into your hand. You gain 3 life. (To mill three cards, put the top three cards of your library into your graveyard.)\n• Bring Down — Destroy target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Look Around",
+   "Bring Down",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "00b50215-e832-417f-9c80-2bc3050b6ebb",
+  "id": "41f18f42-b86b-4a12-9f0d-76b761571195",
+  "lang": "en",
+  "name": "Spider-Ham, Peter Porker",
+  "collector_number": "114",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Boar Hero",
+  "oracle_text": "When Spider-Ham enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nAnimal May-Ham — Other Spiders, Boars, Bats, Bears, Birds, Cats, Dogs, Frogs, Jackals, Lizards, Mice, Otters, Rabbits, Raccoons, Rats, Squirrels, Turtles, and Wolves you control get +1/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Food",
+   "Animal May-Ham"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2ca85872-9436-4515-af50-c13e59605627",
+  "id": "e19929bc-cbe1-4970-952d-8e9d0193ddce",
+  "lang": "en",
+  "name": "Spider-Man, Brooklyn Visionary",
+  "collector_number": "115",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {2}{G} (You may cast this spell for {2}{G} if you also return a tapped creature you control to its owner's hand.)\nWhen Spider-Man enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "58b771d4-dfaf-4189-a5f6-4bc0fb4c0fa3",
+  "id": "5b6e0bea-f126-4adb-8808-901950a77c7b",
+  "lang": "en",
+  "name": "Spider-Rex, Daring Dino",
+  "collector_number": "116",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Spider Dinosaur Hero",
+  "oracle_text": "Reach, trample\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample",
+   "Ward"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "d21d7557-9702-46c1-8277-42a3442084c2",
+  "id": "1183262e-1f02-46b3-8cfa-fe30e0016c11",
+  "lang": "en",
+  "name": "Spiders-Man, Heroic Horde",
+  "collector_number": "117",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Hero",
+  "oracle_text": "Web-slinging {4}{G}{G} (You may cast this spell for {4}{G}{G} if you also return a tapped creature you control to its owner's hand.)\nWhen Spiders-Man enters, if they were cast using web-slinging, you gain 3 life and create two 2/1 green Spider creature tokens with reach.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0389b48a-e64c-44fb-8a41-fd571cba237c",
+  "id": "68f985c7-7765-46c3-ad31-edae3abb9fbf",
+  "lang": "en",
+  "name": "Strength of Will",
+  "collector_number": "118",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature you control gains indestructible and \"Whenever this creature is dealt damage, put that many +1/+1 counters on it.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b1266feb-516e-4b44-b750-7988ca6e6e55",
+  "id": "d3fe8a5b-4166-46cc-b910-71cd1a19ae1b",
+  "lang": "en",
+  "name": "Supportive Parents",
+  "collector_number": "119",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "Tap two untapped creatures you control: Add one mana of any color.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "431c5b04-7387-4724-adfa-d1eb7874e79e",
+  "id": "f3c587b0-66b9-46bf-90ee-a6163c006c9e",
+  "lang": "en",
+  "name": "Terrific Team-Up",
+  "collector_number": "120",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {2} less to cast if you control a permanent with mana value 4 or greater.\nOne or two target creatures you control each get +1/+0 until end of turn. They each deal damage equal to their power to target creature an opponent controls.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "4a09536e-dfc1-4b15-adc1-07ef866ebda0",
+  "id": "97a2a1ab-57ec-4210-9412-765ae4f02db0",
+  "lang": "en",
+  "name": "Wall Crawl",
+  "collector_number": "121",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, create a 2/1 green Spider creature token with reach, then you gain 1 life for each Spider you control.\nSpiders you control get +1/+1 and can't be blocked by creatures with defender.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "33d556c5-1bb4-49bb-88c2-627311eb8c9b",
+  "id": "3b3c609e-f7c9-4fe5-84d9-4f4c76020a4b",
+  "lang": "en",
+  "name": "Web of Life and Destiny",
+  "collector_number": "122",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAt the beginning of combat on your turn, look at the top five cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a16037f2-a0f6-465d-8d6e-cec34b4a6320",
+  "id": "b02bfa0e-f761-45e1-b35c-f44ff7c5d0e8",
+  "lang": "en",
+  "name": "Araña, Heart of the Spider",
+  "collector_number": "123",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Whenever you attack, put a +1/+1 counter on target attacking creature.\nWhenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn. (Equipment, Auras you control, and counters are modifications.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "7d27c583-469c-42d7-a547-8c65654e9d95",
+  "id": "9658fdab-9702-4e13-bc53-01a25a2ed41a",
+  "lang": "en",
+  "name": "Biorganic Carapace",
+  "collector_number": "124",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2 and has \"Whenever this creature deals combat damage to a player, draw a card for each modified creature you control.\" (Equipment, Auras you control, and counters are modifications.)\nEquip {2}",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c0efafc6-8ffb-4908-ae64-3f391722370a",
+  "id": "930befba-6068-493e-baa2-e9371cd99e93",
+  "lang": "en",
+  "name": "Carnage, Crimson Chaos",
+  "collector_number": "125",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Symbiote Villain",
+  "oracle_text": "Trample\nWhen Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains \"This creature attacks each combat if able\" and \"When this creature deals combat damage to a player, sacrifice it.\"\nMayhem {B}{R}",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Mayhem",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e11839d5-99fe-4cc8-802e-be669ad274ee",
+  "id": "5fbce72f-e9a1-4d9f-b9b3-24dbafeef841",
+  "lang": "en",
+  "name": "Cheering Crowd",
+  "collector_number": "126",
+  "mana_cost": "{1}{R/G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "At the beginning of each player's first main phase, that player may put a +1/+1 counter on this creature. If they do, they add {C} for each counter on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0334a2f8-a74a-44c9-ba64-d9b7fabe160c",
+  "id": "f82f4013-7308-4917-9042-19a5909f2134",
+  "lang": "en",
+  "name": "Cosmic Spider-Man",
+  "collector_number": "127",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Flying, first strike, trample, lifelink, haste\nAt the beginning of combat on your turn, other Spiders you control gain flying, first strike, trample, lifelink, and haste until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "First strike",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2fecfbef-e521-4025-94ea-451c9abde3de",
+  "id": "76e1d361-18a1-4dec-a203-f83bf0014e02",
+  "lang": "en",
+  "name": "Doctor Octopus, Master Planner",
+  "collector_number": "128",
+  "mana_cost": "{5}{U}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "oracle_text": "Other Villains you control get +2/+2.\nYour maximum hand size is eight.\nAt the beginning of your end step, if you have fewer than eight cards in hand, draw cards equal to the difference.",
+  "power": "4",
+  "toughness": "8",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2fcb1c1c-6157-4955-b899-e8a8b337d188",
+  "id": "43790471-6ec8-4c1d-b6d3-74c6cdf8ce43",
+  "lang": "en",
+  "name": "Gallant Citizen",
+  "collector_number": "129",
+  "mana_cost": "{G/W}{G/W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Citizen",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "67175889-02f9-4ad8-a9ab-11db44328b67",
+  "id": "218ef931-46f5-4a4d-9f26-898a1ff8f70f",
+  "lang": "en",
+  "name": "Green Goblin, Revenant",
+  "collector_number": "130",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Goblin Human Villain",
+  "oracle_text": "Flying, deathtouch\nWhenever Green Goblin attacks, discard a card. Then draw a card for each card you've discarded this turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5998f07e-01f9-4d02-94dd-867c7166463f",
+  "id": "c0ab07d6-b7c3-4129-9aef-cfdcfabec4b2",
+  "lang": "en",
+  "name": "Jackal, Genius Geneticist",
+  "collector_number": "131",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "oracle_text": "Trample\nWhenever you cast a creature spell with mana value equal to Jackal's power, copy that spell, except the copy isn't legendary. Then put a +1/+1 counter on Jackal. (The copy becomes a token.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "12b8b4bf-ba85-419c-8005-1ec34b2b1deb",
+  "id": "af7c63e1-eccc-40a2-ba14-ce0d2a6123fc",
+  "lang": "en",
+  "name": "Kraven, Proud Predator",
+  "collector_number": "132",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Warrior Villain",
+  "oracle_text": "Vigilance\nTop of the Food Chain — Kraven's power is equal to the greatest mana value among permanents you control.",
+  "power": "*",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Top of the Food Chain"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3e2bfa3a-ae83-453a-8e3f-ca6205a9af12",
+  "id": "afdab464-3674-449b-be01-1cbd21fced23",
+  "lang": "en",
+  "name": "Kraven the Hunter",
+  "collector_number": "133",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Warrior Villain",
+  "oracle_text": "Trample\nWhenever a creature an opponent controls with the greatest power among creatures that player controls dies, draw a card and put a +1/+1 counter on Kraven the Hunter.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6d44c87b-8945-4c39-b034-7690cf483992",
+  "id": "178345f7-8ccd-4e47-80f4-5bd31bab6655",
+  "lang": "en",
+  "name": "Mary Jane Watson",
+  "collector_number": "134",
+  "mana_cost": "{1}{G/W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Performer",
+  "oracle_text": "Whenever a Spider you control enters, draw a card. This ability triggers only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "c8da3262-826d-4ea8-bb22-06374bebefe5",
+  "id": "2c9cb13d-55ff-4e26-aa49-755f8bcebc11",
+  "lang": "en",
+  "name": "Mister Negative",
+  "collector_number": "135",
+  "mana_cost": "{5}{W}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Human Villain",
+  "oracle_text": "Vigilance, lifelink\nDarkforce Inversion — When Mister Negative enters, you may exchange life totals with target opponent. If you lost life this way, draw that many cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance",
+   "Darkforce Inversion"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "47654b36-b215-4333-aa70-d88d627447e3",
+  "id": "e0e3b660-d391-454b-ba57-bff4ddcf27b7",
+  "lang": "en",
+  "name": "Mob Lookout",
+  "collector_number": "136",
+  "mana_cost": "{1}{U/B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue Villain",
+  "oracle_text": "When this creature enters, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Connive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1a947e4d-8a14-45f1-bb80-760a317b1ed0",
+  "id": "b978d0e2-f5a7-4ade-befc-11b406e84477",
+  "lang": "en",
+  "name": "Morbius the Living Vampire",
+  "collector_number": "137",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Vampire Scientist Villain",
+  "oracle_text": "Flying, vigilance, lifelink\n{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "76742bfc-ae99-4b06-b29d-e0e41d92ae14",
+  "id": "bd31953a-7259-44e3-a94f-013bda68006d",
+  "lang": "en",
+  "name": "Prowler, Clawed Thief",
+  "collector_number": "138",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Rogue Villain",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever another Villain you control enters, Prowler connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Menace",
+   "Connive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "37827e84-9f5f-49ed-b939-0cf80dac82e7",
+  "id": "a268ad73-9a1f-47d9-9a85-a4669a769c3d",
+  "lang": "en",
+  "name": "Pumpkin Bombardment",
+  "collector_number": "139",
+  "mana_cost": "{B/R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a card or pay {2}.\nPumpkin Bombardment deals 3 damage to target creature.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "9a6bf8a3-7640-4890-ac62-d5028f41978b",
+  "id": "4b8ac400-1e98-49fc-94be-00386d15f2ae",
+  "lang": "en",
+  "name": "Rhino, Barreling Brute",
+  "collector_number": "140",
+  "mana_cost": "{3}{R}{R}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Human Villain",
+  "oracle_text": "Vigilance, trample, haste\nWhenever Rhino attacks, if you've cast a spell with mana value 4 or greater this turn, draw a card.",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0a744206-04c4-46cb-b64d-cf192c9324df",
+  "id": "f668817c-1cab-44c5-b6a8-95113e480d5e",
+  "lang": "en",
+  "name": "Rhino's Rampage",
+  "collector_number": "141",
+  "mana_cost": "{R/G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "13ab2f3f-f65e-42b5-b743-39b30a4c4751",
+  "id": "ee771581-f867-48d7-9ddb-897a1ffcdf0a",
+  "lang": "en",
+  "name": "Scarlet Spider, Ben Reilly",
+  "collector_number": "142",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {R}{G} (You may cast this spell for {R}{G} if you also return a tapped creature you control to its owner's hand.)\nTrample\nSensational Save — If Scarlet Spider was cast using web-slinging, he enters with X +1/+1 counters on him, where X is the mana value of the returned creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Web-slinging",
+   "Sensational Save"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "4ec8a5ea-b750-4711-8843-2bc98f4ce060",
+  "id": "2cb00060-8cc5-42dc-bcbf-affd9e59f8fd",
+  "lang": "en",
+  "name": "Scarlet Spider, Kaine",
+  "collector_number": "143",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen Scarlet Spider enters, you may discard a card. If you do, put a +1/+1 counter on him.\nMayhem {B/R} (You may cast this card from your graveyard for {B/R} if you discarded it this turn. Timing rules still apply.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Mayhem",
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5773ae05-44bc-423c-846c-f323dd8a5079",
+  "id": "01f1900e-b10f-47dd-8b3d-6913fa661186",
+  "lang": "en",
+  "name": "Shriek, Treblemaker",
+  "collector_number": "144",
+  "mana_cost": "{2}{B/R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Mutant Villain",
+  "oracle_text": "At the beginning of your first main phase, you may discard a card. When you do, target creature can't block this turn.\nSonic Blast — Whenever a creature an opponent controls dies, Shriek deals 1 damage to that player.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Sonic Blast"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "50477dc8-9a2a-41eb-984d-c9e1e78e08a2",
+  "id": "588dc8d9-6ce0-4bd7-afbd-84bb251fdcb1",
+  "lang": "en",
+  "name": "Silk, Web Weaver",
+  "collector_number": "145",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.)\nWhenever you cast a creature spell, create a 1/1 green and white Human Citizen creature token.\n{3}{G}{W}: Creatures you control get +2/+2 and gain vigilance until end of turn.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Web-slinging"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "d6ba76fa-441c-4a74-bfea-8ae2a2c9e391",
+  "id": "f5cbb580-cd02-4c60-acb7-b7ed1f1fce59",
+  "lang": "en",
+  "name": "Skyward Spider",
+  "collector_number": "146",
+  "mana_cost": "{W/U}{W/U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider Human Hero",
+  "oracle_text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nThis creature has flying as long as it's modified. (Equipment, Auras you control, and counters are modifications.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "722ab6e4-a2e0-4aaa-a050-7b6436e22b40",
+  "id": "c47c1d83-e76d-4939-9ed6-05a9e709dea1",
+  "lang": "en",
+  "name": "SP//dr, Piloted by Peni",
+  "collector_number": "147",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact Creature — Spider Hero",
+  "oracle_text": "Vigilance\nWhen SP//dr enters, put a +1/+1 counter on target creature.\nWhenever a modified creature you control deals combat damage to a player, draw a card. (Equipment, Auras you control, and counters are modifications.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8281f2b9-e81b-48da-812a-8713b2adf8ab",
+  "id": "99223677-b8a5-48f1-8009-e8475eada7db",
+  "lang": "en",
+  "name": "Spider Manifestation",
+  "collector_number": "148",
+  "mana_cost": "{1}{R/G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider Avatar",
+  "oracle_text": "Reach\n{T}: Add {R} or {G}.\nWhenever you cast a spell with mana value 4 or greater, untap this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "d459b3f5-a18c-4c17-a855-dc147f7c2161",
+  "id": "d1f3196a-fe48-446f-ab07-00c66b7816c8",
+  "lang": "en",
+  "name": "Spider-Girl, Legacy Hero",
+  "collector_number": "149",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "During your turn, Spider-Girl has flying.\nWhen Spider-Girl leaves the battlefield, create a 1/1 green and white Human Citizen creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "19845456-3d96-48a4-89fa-9b8e583774c9",
+  "id": "2a72c7e7-34f5-4cb0-9959-35516e398e49",
+  "lang": "en",
+  "name": "Spider-Man 2099",
+  "collector_number": "150",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "From the Future — You can't cast Spider-Man 2099 during your first, second, or third turns of the game.\nDouble strike, vigilance\nAt the beginning of your end step, if you've played a land or cast a spell this turn from anywhere other than your hand, Spider-Man 2099 deals damage equal to his power to any target.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "From the Future",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "8933297c-62f1-4df9-91b8-2d3481db77e5",
+  "id": "65b8af30-559b-43a9-8526-62c28c378339",
+  "lang": "en",
+  "name": "Spider-Man India",
+  "collector_number": "151",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.)\nPavitr's Sevā — Whenever you cast a creature spell, put a +1/+1 counter on target creature you control. It gains flying until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Web-slinging",
+   "Pavitr's Sevā"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00",
+  "id": "bc9b2a76-3cce-4fd0-a4ef-932747cb11b2",
+  "lang": "en",
+  "name": "Spider-Woman, Stunning Savior",
+  "collector_number": "152",
+  "mana_cost": "{1}{W/U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Flying\nVenom Blast — Artifacts and creatures your opponents control enter tapped.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Venom Blast"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a5dfa7ad-9637-4da8-9ed2-0ac863617d9a",
+  "id": "09081740-1180-48ea-b50b-e016d9c3828a",
+  "lang": "en",
+  "name": "The Spot, Living Portal",
+  "collector_number": "153",
+  "mana_cost": "{3}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "oracle_text": "When The Spot enters, exile up to one target nonland permanent and up to one target nonland permanent card from a graveyard.\nWhen The Spot dies, put him on the bottom of his owner's library. If you do, return the exiled cards to their owners' hands.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "2d961997-4f5f-4ce2-b062-11411147e2f7",
+  "id": "2b54d4a5-634f-4ae3-b592-0dc527f60d56",
+  "lang": "en",
+  "name": "Sun-Spider, Nimble Webber",
+  "collector_number": "154",
+  "mana_cost": "{3}{W/U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "During your turn, Sun-Spider has flying.\nWhen Sun-Spider enters, search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "636cc915-9d1b-4ffe-9e74-795b78663911",
+  "id": "ad4adc3e-ec41-4406-8ff2-59ba8067cf4e",
+  "lang": "en",
+  "name": "Superior Spider-Man",
+  "collector_number": "155",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Mind Swap — You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mind Swap"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "bc681ecf-2a52-4782-9a47-90f5a9f435d8",
+  "id": "6a21c0ff-b51a-4946-9737-7872a7eef97b",
+  "lang": "en",
+  "name": "Symbiote Spider-Man",
+  "collector_number": "156",
+  "mana_cost": "{2}{U/B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Symbiote Spider Hero",
+  "oracle_text": "Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Put one of them into your hand and the rest into your graveyard.\nFind New Host — {2}{U/B}, Exile this card from your graveyard: Put a +1/+1 counter on target creature you control. It gains this card's other abilities. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Find New Host"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b5b43d01-fce6-4a00-9c19-7a7e2a09d833",
+  "id": "e82d3f71-8404-40e7-b7fa-35713d1b384e",
+  "lang": "en",
+  "name": "Ultimate Green Goblin",
+  "collector_number": "157",
+  "mana_cost": "{1}{B/R}{B/R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Goblin Villain",
+  "oracle_text": "At the beginning of your upkeep, discard a card, then create a Treasure token.\nMayhem {2}{B/R} (You may cast this card from your graveyard for {2}{B/R} if you discarded it this turn. Timing rules still apply.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Mayhem",
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "0409765a-bbb4-465e-99b3-3687bffc3cf9",
+  "id": "e29281be-e722-4149-93a0-6dd3f0f64253",
+  "lang": "en",
+  "name": "Vulture, Scheming Scavenger",
+  "collector_number": "158",
+  "mana_cost": "{5}{U/B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Artificer Villain",
+  "oracle_text": "Flying\nWhenever Vulture attacks, other Villains you control gain flying until end of turn.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3b23e4f8-882d-4cce-9b61-171ae2cc3a18",
+  "id": "741f5373-b51a-421a-9a74-326f0575c99b",
+  "lang": "en",
+  "name": "Web-Warriors",
+  "collector_number": "159",
+  "mana_cost": "{4}{G/W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spider Hero",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on each other creature you control.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "38684c31-e8c6-4825-8740-1a3d34b58b39",
+  "id": "5f46ed93-de6d-4180-9018-26ee07f75464",
+  "lang": "en",
+  "name": "Wraith, Vicious Vigilante",
+  "collector_number": "160",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Detective Hero",
+  "oracle_text": "Double strike\nFear Gas — Wraith can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Fear Gas",
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1389c9fa-fec2-4212-a7aa-6dfb318dc202",
+  "id": "7f927f72-fc9b-444f-9e0e-78a5e8e7bcaa",
+  "lang": "en",
+  "name": "Bagel and Schmear",
+  "collector_number": "161",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Food",
+  "oracle_text": "Share — {W}, {T}, Sacrifice this artifact: Put a +1/+1 counter on up to one target creature. Draw a card. Activate only as a sorcery.\nNosh — {2}, {T}, Sacrifice this artifact: You gain 3 life and draw a card.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Nosh",
+   "Share"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a5a18764-eb29-4bd8-a2e9-0ce55f4f6c88",
+  "id": "fed9547c-9d0d-4e62-9639-887ed09231a2",
+  "lang": "en",
+  "name": "Doc Ock's Tentacles",
+  "collector_number": "162",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it.\nEquipped creature gets +4/+4.\nEquip {5}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "cbf5bd0a-20ef-4dce-9f70-13339d438ff7",
+  "id": "7675e91f-dba7-4e64-a7ff-1dd56665a4cc",
+  "lang": "en",
+  "name": "Eerie Gravestone",
+  "collector_number": "163",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw a card.\n{1}{B}, Sacrifice this artifact: Mill four cards. You may put a creature card from among them into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "cf27f1f8-2d95-4a00-97f8-72a244837f08",
+  "id": "6ee3b883-e9f5-426f-a2ea-96fe9ff3aba9",
+  "lang": "en",
+  "name": "Hot Dog Cart",
+  "collector_number": "164",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Food"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "456dbec4-1b0e-48c4-abae-5c8205651872",
+  "id": "87a8e112-e72f-413f-88a3-e7ce72c2ec53",
+  "lang": "en",
+  "name": "Interdimensional Web Watch",
+  "collector_number": "165",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile the top two cards of your library. Until the end of your next turn, you may play those cards.\n{T}: Add two mana in any combination of colors. Spend this mana only to cast spells from exile.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e123fd7d-ace9-48a4-9510-eedcc837d8e8",
+  "id": "8da5f34e-7f40-406a-88d2-bb1e3ed25200",
+  "lang": "en",
+  "name": "Iron Spider, Stark Upgrade",
+  "collector_number": "166",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact Creature — Spider Hero",
+  "oracle_text": "Vigilance\n{T}: Put a +1/+1 counter on each artifact creature and/or Vehicle you control.\n{2}, Remove two +1/+1 counters from among artifacts you control: Draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b255e13d-01b2-4348-80bd-8d9a8f29be91",
+  "id": "26833b64-2e6d-4977-9a6e-6fe73c54d671",
+  "lang": "en",
+  "name": "Living Brain, Mechanical Marvel",
+  "collector_number": "167",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact Creature — Robot Villain",
+  "oracle_text": "At the beginning of combat on your turn, target non-Equipment artifact you control becomes an artifact creature with base power and toughness 3/3 until end of turn. Untap it.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b0672aa3-3207-4ff8-af8f-bdabacbb4d04",
+  "id": "6c6d9ecc-2dd1-471a-8678-a2461b1084fa",
+  "lang": "en",
+  "name": "Mechanical Mobster",
+  "collector_number": "168",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Robot Villain",
+  "oracle_text": "When this creature enters, exile up to one target card from a graveyard. Target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Connive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "192dd1e2-b6c2-432a-a1b4-e52ff39b3db2",
+  "id": "15717af0-30cd-4417-947a-c27cca06d93a",
+  "lang": "en",
+  "name": "News Helicopter",
+  "collector_number": "169",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Flying\nWhen this creature enters, create a 1/1 green and white Human Citizen creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e9832d58-0ee6-4641-a9fd-d34d54b3b11c",
+  "id": "2495f477-b88c-4938-a86a-f72c3c861188",
+  "lang": "en",
+  "name": "Passenger Ferry",
+  "collector_number": "170",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Whenever this Vehicle attacks, you may pay {U}. When you do, another target attacking creature can't be blocked this turn.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "10777360-c046-43e3-ab44-9d0b926fbbf8",
+  "id": "47875dff-c046-4cb0-b1e3-f926cbe25b59",
+  "lang": "en",
+  "name": "Peter Parker's Camera",
+  "collector_number": "171",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with three film counters on it.\n{2}, {T}, Remove a film counter from this artifact: Copy target activated or triggered ability you control. You may choose new targets for the copy.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "5db9121d-934a-44f1-b178-b389c6595af7",
+  "id": "c6c39232-72cc-4363-83d0-b5873f14f231",
+  "lang": "en",
+  "name": "Rocket-Powered Goblin Glider",
+  "collector_number": "172",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, if it was cast from your graveyard, attach it to target creature you control.\nEquipped creature gets +2/+0 and has flying and haste.\nEquip {2}\nMayhem {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mayhem",
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "e4bb33b2-adde-4176-9274-7598b559aa6a",
+  "id": "24df824a-c1d6-4f09-b866-313b31fec5fb",
+  "lang": "en",
+  "name": "Spider-Bot",
+  "collector_number": "173",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Spider Robot Scout",
+  "oracle_text": "Reach\nWhen this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3c322d99-2bc4-4618-aeb3-5583fce54f1b",
+  "id": "f12664c0-d7cd-4acb-87db-cfa3c85f32a9",
+  "lang": "en",
+  "name": "Spider-Mobile",
+  "collector_number": "174",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Trample\nWhenever this Vehicle attacks or blocks, it gets +1/+1 until end of turn for each Spider you control.\nCrew 2",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Crew",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ca68f436-2522-4007-87bf-2669c7743db0",
+  "id": "ac37ca6f-a6ee-4dfb-949f-2562f98d09d0",
+  "lang": "en",
+  "name": "Spider-Slayer, Hatred Honed",
+  "collector_number": "175",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact Creature — Human Villain",
+  "oracle_text": "Whenever Spider-Slayer deals damage to a Spider, destroy that creature.\n{6}, Exile this card from your graveyard: Create two tapped 1/1 colorless Robot artifact creature tokens with flying.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "ba08b4cf-9a13-40fd-8522-9504d2ff1a19",
+  "id": "436527ec-5af4-4b6d-a5a0-d21fc466a625",
+  "lang": "en",
+  "name": "Spider-Suit",
+  "collector_number": "176",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and is a Spider Hero in addition to its other types.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "3a07e22c-71cd-4723-b07e-0ff02009a878",
+  "id": "7f2c74f5-1cfe-4918-a86b-0d58ac8b7469",
+  "lang": "en",
+  "name": "Steel Wrecking Ball",
+  "collector_number": "177",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, it deals 5 damage to target creature.\n{1}{R}, Discard this card: Destroy target artifact.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6d4472ad-3fbf-4a5d-94de-dfee04fda9c3",
+  "id": "96f869f7-db88-4580-82b7-8749a55e525c",
+  "lang": "en",
+  "name": "Subway Train",
+  "collector_number": "178",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, you may pay {G}. If you do, search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "483e0c6c-8131-486c-b482-cc3396c9786b",
+  "id": "669bbcb1-0981-40e7-905e-b94e74bc4861",
+  "lang": "en",
+  "name": "Daily Bugle Building",
+  "collector_number": "179",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\nSmear Campaign — {1}, {T}: Target legendary creature gains menace until end of turn. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Smear Campaign"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "17770eeb-ecbf-4510-af2d-acececfbe146",
+  "id": "f5fb426a-5618-4dd4-9c51-0cc847be8c1d",
+  "lang": "en",
+  "name": "Multiversal Passage",
+  "collector_number": "180",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.\nThis land is the chosen type.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "676141c3-a433-4aba-86fb-729628f96dfa",
+  "id": "4329f94a-9110-4f07-b4a6-f1ccae97ccc9",
+  "lang": "en",
+  "name": "Ominous Asylum",
+  "collector_number": "181",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {R}.\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "f432eb6a-f1bf-4ce7-b915-1488dccb4bb9",
+  "id": "1e609d6e-9e37-45d2-87de-8c76675f7cec",
+  "lang": "en",
+  "name": "Oscorp Industries",
+  "collector_number": "182",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters from a graveyard, you lose 2 life.\n{T}: Add {U}, {B}, or {R}.\nMayhem (You may play this card from your graveyard if you discarded it this turn. Timing rules still apply.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Mayhem"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "1af15c1d-a41c-44cc-9614-d72694dd26e8",
+  "id": "855f59a5-17a8-4aca-8a4d-f98111eba14c",
+  "lang": "en",
+  "name": "Savage Mansion",
+  "collector_number": "183",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {G}.\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "80f08b47-a237-4efd-8d86-dfe35a816b0e",
+  "id": "23190d7e-5165-49bd-b307-bf81877d228d",
+  "lang": "en",
+  "name": "Sinister Hideout",
+  "collector_number": "184",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U} or {B}.\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6ef30340-a26d-49aa-bc86-0b8aa5252f87",
+  "id": "467df77a-a99c-4cfd-9af4-502eaa2eb2e3",
+  "lang": "en",
+  "name": "Suburban Sanctuary",
+  "collector_number": "185",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "98e547de-b963-4ee4-9a08-67bae010734b",
+  "id": "2752f21c-f535-4772-a8b3-e97e1339e9c9",
+  "lang": "en",
+  "name": "University Campus",
+  "collector_number": "186",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "18290c4b-cff6-4ee5-a487-fe0d5706d3de",
+  "id": "2581f320-8238-413d-ab04-d5535da55630",
+  "lang": "en",
+  "name": "Urban Retreat",
+  "collector_number": "187",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}, {W}, or {U}.\n{2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U",
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "6a7f3e1f-6798-4644-b64c-7765f81f0938",
+  "id": "9c110fa1-2320-4652-b282-ed064a9ec9a9",
+  "lang": "en",
+  "name": "Vibrant Cityscape",
+  "collector_number": "188",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "94e88862-d53d-49b6-8aa5-95f07507c6e1",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "194",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "14fcdc57-12e2-429b-8916-4df752e462d4",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "195",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "a7150a6e-240f-4628-acdc-153d404370ff",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "196",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "fc5004db-8db3-4506-bb01-f41be7968824",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "197",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "c4fec728-8e3f-427d-81ab-e06114910223",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "198",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "spm",
+  "set_name": "Marvel's Spider-Man"
+ }
+]

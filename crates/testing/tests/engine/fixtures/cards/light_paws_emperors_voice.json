@@ -1,0 +1,127 @@
+{
+  "oracle_id": "1718a442-b878-4690-b608-a013de3d79fc",
+  "name": "Light-Paws, Emperor's Voice",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Fox",
+    "Advisor"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Aura"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Matches": {
+            "what": "Triggering",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                "WasCast"
+              ]
+            }
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Aura"
+                      ]
+                    },
+                    {
+                      "ManaValueAmount": {
+                        "min": null,
+                        "max": {
+                          "Quantity": {
+                            "of": "Triggering",
+                            "what": "ManaValue"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "DifferentNameFrom": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Subtype": [
+                              "Aura"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "BattlefieldAttachedToSource"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to Light-Paws, then shuffle.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

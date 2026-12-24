@@ -1,0 +1,110 @@
+{
+  "oracle_id": "6e2c2423-d854-4478-99e6-64f29851f026",
+  "name": "Elvish Archdruid",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Druid"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Subtype": [
+                  "Elf"
+                ]
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Per": {
+                "mana": "Green",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Elf"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

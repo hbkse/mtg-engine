@@ -1,0 +1,78 @@
+[
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "4b9a934b-dbd2-4691-8c96-a2f25ca18db0",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tddc",
+  "set_name": "Duel Decks: Divine vs. Demonic Tokens"
+ },
+ {
+  "oracle_id": "0f6d78a4-f330-47b5-9c30-51324a1e7fb9",
+  "id": "367c872c-d019-42aa-b75a-1c66ec81e766",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tddc",
+  "set_name": "Duel Decks: Divine vs. Demonic Tokens"
+ },
+ {
+  "oracle_id": "3c8dd2e4-a808-4313-8463-f5cef7bb077e",
+  "id": "2795320c-57fc-4140-b306-a92237390353",
+  "lang": "en",
+  "name": "Thrull",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Thrull",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tddc",
+  "set_name": "Duel Decks: Divine vs. Demonic Tokens"
+ }
+]

@@ -1,0 +1,192 @@
+{
+  "oracle_id": "1ebf2142-f171-40cd-8143-15f50084b707",
+  "name": "Koma, World-Eater",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Serpent"
+  ],
+  "power": 8,
+  "toughness": 12,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "SpellCountered": {
+              "by": "Any",
+              "what": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 4
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward {4}",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "3e8443aa-7c50-4776-8e8c-eea82c7da0f1",
+              "name": "Koma's Coil",
+              "mana_cost": null,
+              "colors": [
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Serpent"
+              ],
+              "power": 3,
+              "toughness": 3,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "11"
+              }
+            },
+            "count": {
+              "Fixed": 4
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Koma deals combat damage to a player, create four 3/3 blue Serpent creature tokens named Koma's Coil.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

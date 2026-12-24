@@ -1,0 +1,55 @@
+{
+  "oracle_id": "9fcff433-c6f7-44c6-8279-04625703cb3e",
+  "name": "Ajani's Pridemate",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Soldier"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "LifeGained",
+            "when": [
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you gain life, put a +1/+1 counter on Ajani's Pridemate.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

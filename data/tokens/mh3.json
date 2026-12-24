@@ -1,0 +1,1018 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "450bfe1d-a51b-4e45-a0f4-fc72ed94caa4",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "3aaf906a-e749-4e86-ac79-97650b92f271",
+  "id": "0645cf05-4660-4a6e-b789-7e0f6b7660c0",
+  "lang": "en",
+  "name": "Eldrazi Spawn",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "40c64f08-ab2f-4933-8e0e-d1a1c729008f",
+  "id": "8fe9d826-2642-4dc8-9dfd-0526394d43ac",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "5ae6251d-cef9-4fb7-bdcd-e870a062f042",
+  "id": "74bacab2-a4c6-4ba5-a208-6bd09ae4cf9f",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "a4dafac0-69cd-4e80-a6b9-ed334eee8afc",
+  "id": "ce5c5bcf-1fdd-4d73-a92b-223292da00ca",
+  "lang": "en",
+  "name": "Cat Warrior",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Warrior",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "e84b278c-5844-4245-a4ce-0766e971a3e3",
+  "id": "d31d906e-e5c2-48ad-b7b0-f740ea4447ff",
+  "lang": "en",
+  "name": "Fox",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fox",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "e17648a0-f680-429d-8dda-2b0c14f3d80a",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "a0aa2f5e-9809-4e97-b9b2-9c9a322a8e21",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48",
+  "id": "e7222593-5ade-4512-bfee-6126d4d0cc19",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "9c035738-c8a9-4418-9aaa-7d7d494226e1",
+  "id": "e081becb-40f1-4151-aea3-5a9a9bd672c6",
+  "lang": "en",
+  "name": "Fish",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fish",
+  "oracle_text": "When this creature dies, create a 6/6 blue Whale creature token with \"When this creature dies, create a 9/9 blue Kraken creature token.\"",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "cd0f813b-1f9f-484d-adab-bc8d16d2b867",
+  "id": "9155825a-6449-4b36-aa14-4c227075ed51",
+  "lang": "en",
+  "name": "Kraken",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kraken",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "9",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "fdbd24ef-7d3f-4af7-a273-cc58de7cfb97",
+  "id": "10136b4b-ccc1-48ce-bc8c-295660464cf7",
+  "lang": "en",
+  "name": "Moonfolk",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Moonfolk",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "e3c8482e-ce21-43f8-ac07-c26c01941a4d",
+  "id": "e0a7adb3-8e66-4e63-95f2-1a5f5827b676",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "55ba83ae-9158-4c92-8bca-6dd96b517836",
+  "id": "51b8f3b4-d0f3-4f2f-8e6f-7da1e852dac1",
+  "lang": "en",
+  "name": "Whale",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Whale",
+  "oracle_text": "When this creature dies, create a 9/9 blue Kraken creature token.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "86aef5a2-e975-4f35-8fd1-b1de187319e6",
+  "id": "6ef58164-4155-4e5b-8c16-f16f2ab65baa",
+  "lang": "en",
+  "name": "Fanatic of Rhonas",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Snake Druid",
+  "oracle_text": "{T}: Add {G}.\nFerocious — {T}: Add {G}{G}{G}{G}. Activate only if you control a creature with power 4 or greater.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "a1c2af93-83c0-4974-b4db-abf95981d4e3",
+  "id": "5ec719dc-6b07-4b1d-a79c-84ebced33422",
+  "lang": "en",
+  "name": "Phyrexian Germ",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "fcae2296-d2c3-460e-a948-8e113b827f8a",
+  "id": "1a7800c9-6808-4f33-87ad-50ad8c79f2d7",
+  "lang": "en",
+  "name": "Phyrexian Wurm",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Wurm",
+  "oracle_text": "Deathtouch",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ac35c512-0925-4f6f-84bd-ae683cc1efdc",
+  "id": "1482ab42-875c-46fc-aa0b-b18154488985",
+  "lang": "en",
+  "name": "Phyrexian Wurm",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Wurm",
+  "oracle_text": "Lifelink",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "d319f2a2-74df-46e8-9245-6f99c6dca992",
+  "id": "f3054ecd-0f8a-439d-ab7c-129d5aa0ccb2",
+  "lang": "en",
+  "name": "Rat",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat",
+  "oracle_text": "Lifelink",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "c02feaa1-8540-4948-b92f-01a719218c2b",
+  "id": "8b9be7c2-efe5-4d37-a43e-ddcd50a77aa9",
+  "lang": "en",
+  "name": "Snake",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Snake",
+  "oracle_text": "Deathtouch",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "909387e1-dc33-446c-825f-07c915ad73ee",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "505a3bc6-deab-410e-a58e-e3b5f0f21e3d",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "071bbab8-e54f-43cd-b839-b7cd6bff9100",
+  "id": "1af08a84-4a57-4c94-a290-31d93f79db83",
+  "lang": "en",
+  "name": "Gremlin",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Gremlin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "b5bf44d2-2023-459f-9df5-525618246f78",
+  "id": "33b63bd0-0b61-4a87-928f-95fc6b5a3150",
+  "lang": "en",
+  "name": "Spellgorger Weird",
+  "collector_number": "24",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Token Creature — Weird",
+  "oracle_text": "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.\n(This token's mana cost is {2}{R}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "059e9d51-c7bf-41c0-a6f0-c0bbc6d3b434",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "bcd346a7-4d96-4a0c-9725-fb740e32b730",
+  "id": "b0d3a058-3e25-4bb9-895b-ad2285c50bca",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ea029c48-d26e-40b1-acef-2ec47fb61101",
+  "id": "a5bc4cb0-60d4-4c8f-a420-8bfe635154cd",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "18ef473d-f958-4bff-8045-154f6adc6b04",
+  "id": "ef77c8eb-aa24-46d5-8036-6651c7602383",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "03f45075-9423-454f-a256-94dcafb2a779",
+  "id": "3364c1cf-e036-4ba2-a8ae-20e995610311",
+  "lang": "en",
+  "name": "Blood",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Blood",
+  "oracle_text": "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "e604b9ca-6c5a-459e-b509-955c3428530a",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "14fe0b7c-2d73-4c21-98ca-ee3a7d7f20c8",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "2dc8033c-8ad9-4888-8705-efeda938ebf0",
+  "id": "4ee5119d-f76c-44c7-bf82-34aabb4d2e69",
+  "lang": "en",
+  "name": "Phyrexian Golem",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "b6ca7bd1-d72e-4260-8b52-997ee1377279",
+  "id": "23165814-3eb8-4d94-b9c8-ecc798afe7a0",
+  "lang": "en",
+  "name": "Servo",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Servo",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "1141c3fe-1adf-48ab-ac05-079b081788cc",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "34",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "a66f1503-4305-44c9-abbb-5533c3e90b9e",
+  "id": "c88e2bea-9c95-447e-bc9d-7d7f8ea40567",
+  "lang": "en",
+  "name": "Tamiyo, Seasoned Scholar Emblem",
+  "collector_number": "35",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "You have no maximum hand size.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "a91a6a32-3a82-4da0-8c80-1fe1ddebe915",
+  "id": "1c516212-ad39-4396-8e05-ae57f100309f",
+  "lang": "en",
+  "name": "Energy Reserve",
+  "collector_number": "36",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(Place your energy counters in this area.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "8a016157-6f3f-4fb2-b962-1f548d378545",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "37",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "3aaf906a-e749-4e86-ac79-97650b92f271",
+  "id": "e32795e1-5548-43ef-8cd6-c605a19ef708",
+  "lang": "en",
+  "name": "Eldrazi Spawn",
+  "collector_number": "38",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "4c923eed-3d09-4b38-a884-513700aebca3",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "39",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "071bbab8-e54f-43cd-b839-b7cd6bff9100",
+  "id": "25b1dfdc-09cf-4b87-a6c1-a78ba51e1133",
+  "lang": "en",
+  "name": "Gremlin",
+  "collector_number": "40",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Gremlin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "bcd346a7-4d96-4a0c-9725-fb740e32b730",
+  "id": "909f85b2-0d7b-42ac-a0b7-402e20cedab4",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "42",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "ea029c48-d26e-40b1-acef-2ec47fb61101",
+  "id": "8e85e215-29d0-4ff6-9e42-9ce84b5280cf",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "43",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "79a7e037-9f56-4a77-a09e-caeafbb86d7c",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "45",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmh3",
+  "set_name": "Modern Horizons 3 Tokens"
+ }
+]

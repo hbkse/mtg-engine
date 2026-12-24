@@ -1,0 +1,2957 @@
+[
+ {
+  "oracle_id": "107f204c-9fd3-490d-8887-be63d14fc6a4",
+  "id": "96c9646b-9223-4d4f-a7d0-fc6208cac8b8",
+  "lang": "en",
+  "name": "Akroma, Angel of Wrath",
+  "collector_number": "1",
+  "mana_cost": "{5}{W}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying, first strike, vigilance, trample, haste, protection from black and from red",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "First strike",
+   "Protection",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fe47535e-e50c-49ad-beda-46750d33e6f4",
+  "id": "8a63fab4-8e9d-4972-9e3d-51ce8575535b",
+  "lang": "en",
+  "name": "Auratog",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Atog",
+  "oracle_text": "Sacrifice an enchantment: This creature gets +2/+2 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "b4d27fad-9a94-4760-80a6-6a2948109864",
+  "id": "251880e9-a472-4f33-9988-4871d31aa1d9",
+  "lang": "en",
+  "name": "Celestial Dawn",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Lands you control are Plains.\nNonland permanents you control are white. The same is true for spells you control and nonland cards you own that aren't on the battlefield.\nYou may spend white mana as though it were mana of any color. You may spend other mana only as though it were colorless mana.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "4627691c-4ed4-4add-9cc3-2e019be2f9fd",
+  "id": "ded79afb-2a65-49e8-81c3-757e5d4c2203",
+  "lang": "en",
+  "name": "Consecrate Land",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has indestructible and can't be enchanted by other Auras.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "680766e2-637b-40bc-a15f-0b4dc55bd619",
+  "id": "a37acadc-0e58-4f44-93f4-dd465b9ee06f",
+  "lang": "en",
+  "name": "Defiant Vanguard",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rebel",
+  "oracle_text": "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.\n{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+  "id": "b7be41f0-7391-49dd-b63c-2e8db9430f07",
+  "lang": "en",
+  "name": "Disenchant",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "47a080c4-ff04-4f52-aca0-2b8e4f4d931e",
+  "id": "57a966e3-c9ba-4105-a36b-54ca70ba9b77",
+  "lang": "en",
+  "name": "Enduring Renewal",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Play with your hand revealed.\nIf you would draw a card, reveal the top card of your library instead. If it's a creature card, put it into your graveyard. Otherwise, draw a card.\nWhenever a creature is put into your graveyard from the battlefield, return it to your hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "1f35f5e3-ddd1-4293-96f8-1181bbda77eb",
+  "id": "54e01152-944b-47dc-838e-753925ac64e2",
+  "lang": "en",
+  "name": "Essence Sliver",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver deals damage, its controller gains that much life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "66805334-1015-4b41-ba9b-116de94b0744",
+  "id": "b07d20d7-4fdc-4104-9a9f-5fd2d3aa7b66",
+  "lang": "en",
+  "name": "Honorable Passage",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "26112ba7-2859-4af3-93c3-e62c31177216",
+  "id": "a3f86f74-316a-4885-bf5e-103ffa20bf4d",
+  "lang": "en",
+  "name": "Icatian Javelineers",
+  "collector_number": "10",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature enters with a javelin counter on it.\n{T}, Remove a javelin counter from this creature: It deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "bccdc42f-9e55-4f8e-a29e-ef39f38add6a",
+  "id": "c6ae847c-9b88-4e34-930f-2f4fd28423f7",
+  "lang": "en",
+  "name": "Moorish Cavalry",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "837417d8-8260-486d-a3ed-3b5711eaf34a",
+  "id": "d99f982f-7288-49b6-90d7-279dee9379e5",
+  "lang": "en",
+  "name": "Resurrection",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8776d14f-a5a2-4ef3-98d0-e1148e579e4d",
+  "id": "c76e4cc6-6e69-4787-9425-7a35e06c0b69",
+  "lang": "en",
+  "name": "Sacred Mesa",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a Pegasus.\n{1}{W}: Create a 1/1 white Pegasus creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "f8c9cb9f-3a37-4004-9cde-f51ca5579e1a",
+  "id": "50a65efb-bb4b-44b6-9017-853adedd88fa",
+  "lang": "en",
+  "name": "Soltari Priest",
+  "collector_number": "14",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Soltari Cleric",
+  "oracle_text": "Protection from red\nShadow (This creature can block or be blocked by only creatures with shadow.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Shadow",
+   "Protection"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1",
+  "id": "96c9c4d1-dd43-4156-b25f-0e707b6c4b23",
+  "lang": "en",
+  "name": "Squire",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "b2ac84e3-cc3c-49c6-918b-a407ef1ee06c",
+  "id": "ea65e470-4892-4b2b-b187-2296c7a8d46a",
+  "lang": "en",
+  "name": "Valor",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Incarnation",
+  "oracle_text": "First strike\nAs long as this card is in your graveyard and you control a Plains, creatures you control have first strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "5fc1f04a-2c39-4b3a-b62e-6e30c3d8a583",
+  "id": "980ada04-1fb2-4aa8-b342-8934767587e0",
+  "lang": "en",
+  "name": "Witch Hunter",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: This creature deals 1 damage to target player or planeswalker.\n{1}{W}{W}, {T}: Return target creature an opponent controls to its owner's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "1053a778-da6a-4b8e-81fb-537a355d4bfe",
+  "id": "5c5915df-383c-4bab-9e44-e1e9ec69476f",
+  "lang": "en",
+  "name": "Zhalfirin Commander",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\n{1}{W}{W}: Target Knight creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flanking"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "88929373-b2c8-4a81-a809-fed87fd5b0d7",
+  "id": "ac2e32d0-f172-4934-9d73-1bc2ab86586e",
+  "lang": "en",
+  "name": "Dandân",
+  "collector_number": "19",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fish",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "b5666c68-059d-4e32-9b04-548b3058430d",
+  "id": "0656ed76-4c8e-4094-8edd-9b49780cadf7",
+  "lang": "en",
+  "name": "Flying Men",
+  "collector_number": "20",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "09de1136-8a8f-4539-92a2-611dcdd0790b",
+  "id": "be564d7a-7359-497d-a423-aedfb99747a7",
+  "lang": "en",
+  "name": "Ghost Ship",
+  "collector_number": "21",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\n{U}{U}{U}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "062b4d84-5ba3-417b-b8e1-65afce7b05e3",
+  "id": "2dab7498-c574-4ea6-8dee-e3e0991af018",
+  "lang": "en",
+  "name": "Giant Oyster",
+  "collector_number": "22",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Oyster",
+  "oracle_text": "You may choose not to untap this creature during your untap step.\n{T}: For as long as this creature remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature. When this creature leaves the battlefield or becomes untapped, remove all -1/-1 counters from the creature.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "d8c49932-9b4f-4cb0-a7e9-4b7eb12203ee",
+  "id": "bc482c8f-5645-4cf9-8e90-090c77f9dc64",
+  "lang": "en",
+  "name": "Leviathan",
+  "collector_number": "23",
+  "mana_cost": "{5}{U}{U}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Trample\nThis creature enters tapped and doesn't untap during your untap step.\nAt the beginning of your upkeep, you may sacrifice two Islands. If you do, untap this creature.\nThis creature can't attack unless you sacrifice two Islands. (This cost is paid as attackers are declared.)",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "cc7f290f-ca00-4285-9bdb-4b4402444f30",
+  "id": "a9407b60-8921-4531-bdbe-9a82aaa38d28",
+  "lang": "en",
+  "name": "Lord of Atlantis",
+  "collector_number": "24",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7edd536c-c043-4189-aa57-83d22eed3103",
+  "id": "6a906b9b-5e7c-4300-98e4-5eec242c1306",
+  "lang": "en",
+  "name": "Merfolk Assassin",
+  "collector_number": "25",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Assassin",
+  "oracle_text": "{T}: Destroy target creature with islandwalk.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7bf0e628-06b5-4e12-a526-a2bce08844f2",
+  "id": "b74feed4-840b-4f10-9861-7a6885ce7907",
+  "lang": "en",
+  "name": "Mistform Ultimus",
+  "collector_number": "26",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Illusion",
+  "oracle_text": "Mistform Ultimus is every creature type (even if this card isn't on the battlefield).",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "98026d30-a29f-4590-968f-b1b36926a275",
+  "id": "5573470a-7192-4f1e-aafd-517c494875a8",
+  "lang": "en",
+  "name": "Ovinomancer",
+  "collector_number": "27",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, sacrifice it unless you return three basic lands you control to their owner's hand.\n{T}, Return this creature to its owner's hand: Destroy target creature. It can't be regenerated. That creature's controller creates a 0/1 green Sheep creature token.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c6b3f924-806d-47d3-b044-72b48470196c",
+  "id": "4f91724c-0e3b-4289-9af6-9de489d811eb",
+  "lang": "en",
+  "name": "Pirate Ship",
+  "collector_number": "28",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\n{T}: This creature deals 1 damage to any target.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+  "id": "86458037-3e4a-4dc7-b77b-1c6bc34e8119",
+  "lang": "en",
+  "name": "Prodigal Sorcerer",
+  "collector_number": "29",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7f221ad6-7ec4-483d-a6b5-1456c95c1cad",
+  "id": "befb1728-4af3-420a-a51e-7fa95d2e7a00",
+  "lang": "en",
+  "name": "Psionic Blast",
+  "collector_number": "30",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Psionic Blast deals 4 damage to any target and 2 damage to you.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "dc81069b-b2cf-44b3-98fc-45bb24b815cb",
+  "id": "6a6372ec-1ae2-4806-bb31-78f9ea6259df",
+  "lang": "en",
+  "name": "Sindbad",
+  "collector_number": "31",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "{T}: Draw a card and reveal it. If it isn't a land card, discard it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "a8f5a11f-3291-4ee9-a96d-4fa38af14932",
+  "id": "865e5cdd-566c-4bed-a392-583b71ec2718",
+  "lang": "en",
+  "name": "Stormscape Familiar",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhite spells and black spells you cast cost {1} less to cast.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "278b237e-9699-43eb-a03e-0b68eccc08b3",
+  "id": "2a157ce2-db13-4c49-95e0-f823bc9b6f97",
+  "lang": "en",
+  "name": "Unstable Mutation",
+  "collector_number": "33",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nAt the beginning of the upkeep of enchanted creature's controller, put a -1/-1 counter on that creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7e2cacae-2934-4ff5-81c6-dfce7a2820ef",
+  "id": "b26d5fc8-c148-4383-a1b9-f80da4d875aa",
+  "lang": "en",
+  "name": "Voidmage Prodigy",
+  "collector_number": "34",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}{U}, Sacrifice a Wizard: Counter target spell.\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "a4a8af4e-8686-45ba-94fd-ccf6cc8adaae",
+  "id": "e16e4f85-9611-4d5f-a7d9-4a5961dd7182",
+  "lang": "en",
+  "name": "Whispers of the Muse",
+  "collector_number": "35",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback {5} (You may pay an additional {5} as you cast this spell. If you do, put this card into your hand as it resolves.)\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "0aae277e-e58e-4115-b5fd-0459451e17ec",
+  "id": "25f2a1d8-8b47-4278-afe1-3f3ede60fed9",
+  "lang": "en",
+  "name": "Willbender",
+  "collector_number": "36",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {1}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, change the target of target spell or ability with a single target.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "2da5aa33-3794-4f83-936c-9d8640833d86",
+  "id": "60b36a09-4ff7-4ac2-9e64-d547399b3a0b",
+  "lang": "en",
+  "name": "Avatar of Woe",
+  "collector_number": "37",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fc5d3341-cbce-49e5-93cc-8add92479dca",
+  "id": "58fbbc7f-1d6e-4a6c-b5df-33bc275ee514",
+  "lang": "en",
+  "name": "Bad Moon",
+  "collector_number": "38",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Black creatures get +1/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "775d284d-0884-4ae3-a1b5-2b2a50a895b4",
+  "id": "8bbdb402-0e22-4f83-987a-9d0268a82f10",
+  "lang": "en",
+  "name": "Conspiracy",
+  "collector_number": "39",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a creature type.\nCreatures you control are the chosen type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "932708ae-9d5c-4561-aa8b-0d2222d37fdc",
+  "id": "584834fb-b7b6-40eb-9fec-8df17172ce5f",
+  "lang": "en",
+  "name": "Darkness",
+  "collector_number": "40",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c1d0537b-954f-4d3b-b9fe-1dd7ffaa1197",
+  "id": "4a0e40d4-6ecb-4151-be39-7d7c2a6a922e",
+  "lang": "en",
+  "name": "Dauthi Slayer",
+  "collector_number": "41",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dauthi Soldier",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nThis creature attacks each combat if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Shadow"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "3f79780a-accd-4782-94a8-a6e71fb3ada7",
+  "id": "4dc4d500-a8af-452b-8d6c-200035905104",
+  "lang": "en",
+  "name": "Evil Eye of Orms-by-Gore",
+  "collector_number": "42",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Eye",
+  "oracle_text": "Non-Eye creatures you control can't attack.\nThis creature can't be blocked except by Walls.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "5237a105-60c4-4597-b24e-84c12ce7b01f",
+  "id": "e3284411-fefa-4614-9c49-f3d6189f1c4f",
+  "lang": "en",
+  "name": "Faceless Butcher",
+  "collector_number": "43",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Nightmare Horror",
+  "oracle_text": "When this creature enters, exile another target creature.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8866272d-89cb-478c-82ae-20e1d510eab7",
+  "id": "6fc44e66-7ff8-4fcd-9f98-e53707590d67",
+  "lang": "en",
+  "name": "Funeral Charm",
+  "collector_number": "44",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target player discards a card.\n• Target creature gets +2/-1 until end of turn.\n• Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "0561043a-3896-4bb1-8ff5-ee674ddfea2a",
+  "id": "647b0f86-8ec1-4506-9a31-a8495232094e",
+  "lang": "en",
+  "name": "Sengir Autocrat",
+  "collector_number": "45",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "When this creature enters, create three 0/1 black Serf creature tokens.\nWhen this creature leaves the battlefield, exile all Serf tokens.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "cdda63d7-e3ea-455c-b7d4-c6cfdda2703c",
+  "id": "960c2137-f2de-46c6-9b63-bbb208d3cfa8",
+  "lang": "en",
+  "name": "Shadow Guildmage",
+  "collector_number": "46",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}, {T}: Put target creature you control on top of its owner's library.\n{R}, {T}: This creature deals 1 damage to any target and 1 damage to you.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7b7b3a34-13ff-45d4-ad0d-ac4bad9d0581",
+  "id": "5c0848dc-dd4c-48d0-a22f-bd1fba070b21",
+  "lang": "en",
+  "name": "Soul Collector",
+  "collector_number": "47",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nWhenever a creature dealt damage by this creature this turn dies, return that card to the battlefield under your control.\nMorph {B}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c19e3560-d304-4d91-aa2a-463d7dbb35bb",
+  "id": "fd0b4aea-1e01-4afe-8054-77c5cc7935d6",
+  "lang": "en",
+  "name": "Stupor",
+  "collector_number": "48",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards a card at random, then discards a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "4bb4844c-2678-45c7-8f5e-9cf185fd484b",
+  "id": "450800c5-28e0-4eeb-9164-db9fdebc595f",
+  "lang": "en",
+  "name": "Swamp Mosquito",
+  "collector_number": "49",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nWhenever this creature attacks and isn't blocked, defending player gets a poison counter. (A player with ten or more poison counters loses the game.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "139af10d-a3e5-4ade-b876-87324e6c8017",
+  "id": "64e63700-1521-49fa-9756-02342a11e200",
+  "lang": "en",
+  "name": "Twisted Abomination",
+  "collector_number": "50",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Mutant",
+  "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)\nSwampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Landcycling",
+   "Regenerate",
+   "Typecycling",
+   "Cycling",
+   "Swampcycling"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "44e855a4-95f9-4515-a868-a8ad7a2db751",
+  "id": "9bf85d06-9efe-488d-9af0-fb945b346524",
+  "lang": "en",
+  "name": "Uncle Istvan",
+  "collector_number": "51",
+  "mana_cost": "{1}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "Prevent all damage that would be dealt to this creature by creatures.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "e6af56bf-bd78-4801-8f6e-033cdd68de3d",
+  "id": "07328ef1-665c-4526-bd75-2b17aba38b4a",
+  "lang": "en",
+  "name": "Undead Warchief",
+  "collector_number": "52",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Zombie spells you cast cost {1} less to cast.\nZombie creatures you control get +2/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "a8ffbf6d-44e9-44e4-846c-4f894078130e",
+  "id": "e99bb258-7b05-4c70-8a67-d7a5709a60ff",
+  "lang": "en",
+  "name": "Undertaker",
+  "collector_number": "53",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Spellshaper",
+  "oracle_text": "{B}, {T}, Discard a card: Return target creature card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "29e13ec1-a239-4217-a2bd-24ff90745ec0",
+  "id": "29190989-77af-44af-a757-2a3b63fe9e77",
+  "lang": "en",
+  "name": "Withered Wretch",
+  "collector_number": "54",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Cleric",
+  "oracle_text": "{1}: Exile target card from a graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c9048d35-aff7-45ae-ae97-db89397b3e74",
+  "id": "abb19b6b-4142-4b93-85ca-3f2d8b23b4e1",
+  "lang": "en",
+  "name": "Avalanche Riders",
+  "collector_number": "55",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Nomad",
+  "oracle_text": "Haste\nEcho {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, destroy target land.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Echo"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "11cd0c42-4148-4d82-9172-b1a1967fe319",
+  "id": "1f358395-df58-474e-92cf-c80d42801f21",
+  "lang": "en",
+  "name": "Browbeat",
+  "collector_number": "56",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Any player may have Browbeat deal 5 damage to them. If no one does, target player draws three cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c23aaf6d-151e-481a-a345-ca00c14940d1",
+  "id": "e57cacc4-5c15-4607-8bdf-efd45077b2bd",
+  "lang": "en",
+  "name": "Desolation Giant",
+  "collector_number": "57",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Kicker {W}{W} (You may pay an additional {W}{W} as you cast this spell.)\nWhen this creature enters, destroy all other creatures you control. If it was kicked, destroy all other creatures instead.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "92d6af2f-728e-4e41-87cb-5c90878a2f2f",
+  "id": "a83420d1-c51a-4fb7-8f1d-b376a0083d95",
+  "lang": "en",
+  "name": "Disintegrate",
+  "collector_number": "58",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "705a1985-ed39-4a4b-812e-a677170b596e",
+  "id": "25b12a09-cddb-4f84-9804-cb1224a38fb7",
+  "lang": "en",
+  "name": "Dragon Whelp",
+  "collector_number": "59",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "d74c3871-018a-4450-a613-f67703bb0d72",
+  "id": "8ed645ea-e4cb-4bd1-8aaf-5f8411bf225c",
+  "lang": "en",
+  "name": "Dragonstorm",
+  "collector_number": "60",
+  "mana_cost": "{8}{R}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Dragon permanent card, put it onto the battlefield, then shuffle.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "cabcc2b7-0cdb-4ec2-b6a3-47644335abff",
+  "id": "bcf16fb0-f60f-4b96-b5a6-2a42ae01e8cb",
+  "lang": "en",
+  "name": "Eron the Relentless",
+  "collector_number": "61",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Haste\n{R}{R}{R}: Regenerate Eron.",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Haste"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "f07bd49d-8e71-4d56-be2a-638514011318",
+  "id": "92e79260-f9c1-4aae-826c-61de12178a34",
+  "lang": "en",
+  "name": "Fiery Temper",
+  "collector_number": "62",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Fiery Temper deals 3 damage to any target.\nMadness {R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Madness"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "9d4372f0-eedf-4897-9f03-f96fb14ac4a6",
+  "id": "53948505-1057-4d68-aa6f-291dfa63d475",
+  "lang": "en",
+  "name": "Fire Whip",
+  "collector_number": "63",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\"\nSacrifice this Aura: It deals 1 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "38e9ad30-4bbf-4b58-8bb2-47520ce351a3",
+  "id": "24dc6db4-671e-4d7d-ba11-89194ce0b2ad",
+  "lang": "en",
+  "name": "Goblin Snowman",
+  "collector_number": "64",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Whenever this creature blocks, prevent all combat damage that would be dealt to and dealt by it this turn.\n{T}: This creature deals 1 damage to target creature it's blocking.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "372f2534-25dc-4ff3-9891-31ee42b33345",
+  "id": "ef0a0cce-0f9f-4d47-9fc4-8c6a64f83404",
+  "lang": "en",
+  "name": "Kobold Taskmaster",
+  "collector_number": "65",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kobold",
+  "oracle_text": "Other Kobold creatures you control get +1/+0.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "3a05904d-5439-446d-a2a1-1475c9c7371d",
+  "id": "31f074bb-5ff6-4ce7-a186-1782d940c4a9",
+  "lang": "en",
+  "name": "Orcish Librarian",
+  "collector_number": "66",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc",
+  "oracle_text": "{R}, {T}: Look at the top eight cards of your library. Exile four of them at random, then put the rest on top of your library in any order.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "f6ea2b1b-1403-4ccd-a23c-48e0e81ceb91",
+  "id": "e8961e50-dc20-40f9-86ca-968ba28ad0cc",
+  "lang": "en",
+  "name": "Orgg",
+  "collector_number": "67",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Orgg",
+  "oracle_text": "Trample\nThis creature can't attack if defending player controls an untapped creature with power 3 or greater.\nThis creature can't block creatures with power 3 or greater.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "073551ca-2e84-4d49-8484-9890718cc483",
+  "id": "c54cc43c-8c06-4c23-8021-94689eeb4ad4",
+  "lang": "en",
+  "name": "Pandemonium",
+  "collector_number": "68",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "f348b326-8a73-4df9-8faf-e271a36ce373",
+  "id": "a78fd825-1c68-4f6e-9d8d-31ab470f634a",
+  "lang": "en",
+  "name": "Suq'Ata Lancer",
+  "collector_number": "69",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Haste\nFlanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flanking",
+   "Haste"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c82eda61-d195-49c9-8ff0-a78dfa650689",
+  "id": "08576686-05a9-405a-983a-404c1d400981",
+  "lang": "en",
+  "name": "Tribal Flames",
+  "collector_number": "70",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Domain — Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Domain"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "d6329dcc-b450-482a-8ee3-45449f7a4b3d",
+  "id": "18bd9ec1-4784-4b8d-bdeb-8df4b91c954f",
+  "lang": "en",
+  "name": "Uthden Troll",
+  "collector_number": "71",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "{R}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8fb44b03-017f-4cf3-a79b-8f6cc33570ca",
+  "id": "9ad0f2cb-79da-4d8f-8010-39973c126b95",
+  "lang": "en",
+  "name": "Wildfire Emissary",
+  "collector_number": "72",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Efreet",
+  "oracle_text": "Protection from white\n{1}{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c04dd88f-fb7f-43be-b586-7fc5642073dc",
+  "id": "04c9f48d-2213-4f95-8eac-b23bd2d95e34",
+  "lang": "en",
+  "name": "Avoid Fate",
+  "collector_number": "73",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or Aura spell that targets a permanent you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "ee243f81-f51c-4d9a-a396-f7cef84b46c1",
+  "id": "ebff1b5d-b948-48fa-9fa7-690b13ab5d71",
+  "lang": "en",
+  "name": "Call of the Herd",
+  "collector_number": "74",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Elephant creature token.\nFlashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "af354337-424c-4c7e-8ca5-6149261368d2",
+  "id": "4efcc6db-66bd-42c1-9a74-fd474f784232",
+  "lang": "en",
+  "name": "Cockatrice",
+  "collector_number": "75",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cockatrice",
+  "oracle_text": "Flying\nWhenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "152b621e-4c18-438c-9999-77e2685fda79",
+  "id": "81c5ee8f-a060-486c-a7f1-7bd600f6911a",
+  "lang": "en",
+  "name": "Craw Giant",
+  "collector_number": "76",
+  "mana_cost": "{3}{G}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Trample\nRampage 2 (Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it beyond the first.)",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Rampage"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "bd5478df-3854-404b-8634-9debcef69b99",
+  "id": "2f5ded38-db2d-490c-9521-200da0386232",
+  "lang": "en",
+  "name": "Gaea's Blessing",
+  "collector_number": "77",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8d134a60-e1e5-4163-8bdc-36af91567185",
+  "id": "3ade8d4a-6a47-4a01-9a0f-ff866055fd49",
+  "lang": "en",
+  "name": "Gaea's Liege",
+  "collector_number": "78",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "As long as Gaea's Liege isn't attacking, its power and toughness are each equal to the number of Forests you control. As long as Gaea's Liege is attacking, its power and toughness are each equal to the number of Forests defending player controls.\n{T}: Target land becomes a Forest until this creature leaves the battlefield.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "73eacb1f-3d35-4ead-bead-f85e6cfc17ab",
+  "id": "8627bdbb-0ee3-4f4e-9016-ca0d33d27d40",
+  "lang": "en",
+  "name": "Hail Storm",
+  "collector_number": "79",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Hail Storm deals 2 damage to each attacking creature and 1 damage to you and each creature you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "102d73bc-94ed-4a57-9872-6f7b9bf282f9",
+  "id": "795f6b3d-823f-414f-acd8-1c59a100fdd7",
+  "lang": "en",
+  "name": "Hunting Moa",
+  "collector_number": "80",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Beast",
+  "oracle_text": "Echo {2}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, put a +1/+1 counter on target creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "7972d118-c105-4b33-8c3b-ec85da538471",
+  "id": "01084157-60e5-4693-bbec-be60b0b4e04f",
+  "lang": "en",
+  "name": "Jolrael, Empress of Beasts",
+  "collector_number": "81",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Spellshaper",
+  "oracle_text": "{2}{G}, {T}, Discard two cards: All lands target player controls become 3/3 creatures until end of turn. They're still lands.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "a0ff742b-f709-43ac-84d2-dc00c723bad6",
+  "id": "9c5ac459-ebb7-44ec-bb6e-412c5ab04b75",
+  "lang": "en",
+  "name": "Krosan Cloudscraper",
+  "collector_number": "82",
+  "mana_cost": "{7}{G}{G}{G}",
+  "cmc": 10.0,
+  "type_line": "Creature — Beast Mutant",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}.\nMorph {7}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "13",
+  "toughness": "13",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "9e66f2d6-cc51-4747-914d-2c04e439da2b",
+  "id": "352c45b0-a20a-427c-8f2e-f461983ce968",
+  "lang": "en",
+  "name": "Scragnoth",
+  "collector_number": "83",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This spell can't be countered.\nProtection from blue",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "5b147eab-39dd-4c2a-8f59-d778037788aa",
+  "id": "759522b6-264c-4a02-ad0a-e767e20f0ab1",
+  "lang": "en",
+  "name": "Spike Feeder",
+  "collector_number": "84",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spike",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.\nRemove a +1/+1 counter from this creature: You gain 2 life.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "77af5e31-ac4d-4112-9138-e12abb5ce144",
+  "id": "d98e413b-35bb-424f-9ae9-3319cf433785",
+  "lang": "en",
+  "name": "Spitting Slug",
+  "collector_number": "85",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Slug",
+  "oracle_text": "Whenever this creature blocks or becomes blocked, you may pay {1}{G}. If you do, this creature gains first strike until end of turn. Otherwise, each creature blocking or blocked by this creature gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "46abaabe-7015-4d82-a5aa-2706b1f51bed",
+  "id": "6d4d2d63-3552-4e9c-8862-84a3ca3456d7",
+  "lang": "en",
+  "name": "Thallid",
+  "collector_number": "86",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8d4d6806-cb01-49e3-91cc-fb0e7f7a8684",
+  "id": "5d71335d-cf06-4769-a1ce-f7d103703818",
+  "lang": "en",
+  "name": "Thornscape Battlemage",
+  "collector_number": "87",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "Kicker {R} and/or {W} (You may pay an additional {R} and/or {W} as you cast this spell.)\nWhen this creature enters, if it was kicked with its {R} kicker, it deals 2 damage to any target.\nWhen this creature enters, if it was kicked with its {W} kicker, destroy target artifact.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8222321f-b74d-4f74-9ee7-79455433345a",
+  "id": "ef6b08e0-6e5f-40e5-8c2a-c10c6e5beddc",
+  "lang": "en",
+  "name": "Verdeloth the Ancient",
+  "collector_number": "88",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Treefolk",
+  "oracle_text": "Kicker {X} (You may pay an additional {X} as you cast this spell.)\nSaproling creatures and other Treefolk creatures get +1/+1.\nWhen Verdeloth enters, if it was kicked, create X 1/1 green Saproling creature tokens.",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f",
+  "id": "da80cb2d-2385-4a1a-9c93-c623102e9c50",
+  "lang": "en",
+  "name": "Wall of Roots",
+  "collector_number": "89",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender\nPut a -0/-1 counter on this creature: Add {G}. Activate only once each turn.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "43f89524-4b22-4707-9aba-6eb4c01d75dc",
+  "id": "9f1772bc-3330-4a10-9524-5bdcbd50c871",
+  "lang": "en",
+  "name": "Whirling Dervish",
+  "collector_number": "90",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Protection from black\nAt the beginning of each end step, if this creature dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "e9e25800-9ee7-40c9-b22d-611c7281c125",
+  "id": "446824f7-dc42-42da-8bd5-6c37f3358d65",
+  "lang": "en",
+  "name": "Coalition Victory",
+  "collector_number": "91",
+  "mana_cost": "{3}{W}{U}{B}{R}{G}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You win the game if you control a land of each basic land type and a creature of each color.",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "333809cb-e196-45f2-8a67-31374438e56e",
+  "id": "47668293-586b-4f9d-b1ab-c4fbde4ee944",
+  "lang": "en",
+  "name": "Fiery Justice",
+  "collector_number": "92",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Fiery Justice deals 5 damage divided as you choose among any number of targets. Target opponent gains 5 life.",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "942407bf-862a-4a0b-b19d-b9f8ee833026",
+  "id": "004af467-815a-47c0-a974-1ae49ca3a1a8",
+  "lang": "en",
+  "name": "Jasmine Boreal",
+  "collector_number": "93",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "2be85439-4606-4e1e-8be7-56d9e31f77c4",
+  "id": "322d5ba3-41cc-4e60-9d0a-074f48a71ea3",
+  "lang": "en",
+  "name": "Lightning Angel",
+  "collector_number": "94",
+  "mana_cost": "{1}{U}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, vigilance, haste",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Haste"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "288fdfbb-1236-4732-afd7-e7eaba860007",
+  "id": "63f7cf94-78f6-4f30-ab24-8b90231520f1",
+  "lang": "en",
+  "name": "Merieke Ri Berit",
+  "collector_number": "95",
+  "mana_cost": "{W}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human",
+  "oracle_text": "Merieke Ri Berit doesn't untap during your untap step.\n{T}: Gain control of target creature for as long as you control Merieke Ri Berit. When Merieke Ri Berit leaves the battlefield or becomes untapped, destroy that creature. It can't be regenerated.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "cf3b79cc-ce97-48e9-a578-625e323d1b62",
+  "id": "ec2a7910-61b5-42a0-900c-b06e520e20c4",
+  "lang": "en",
+  "name": "Mystic Enforcer",
+  "collector_number": "96",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Nomad Mystic",
+  "oracle_text": "Protection from black\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +3/+3 and has flying.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Protection",
+   "Threshold"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "161b6d06-e6a7-488e-9f9c-d266c1402a3a",
+  "id": "5f5c59dd-e3e7-4179-b10b-d066e870eafb",
+  "lang": "en",
+  "name": "Mystic Snake",
+  "collector_number": "97",
+  "mana_cost": "{1}{G}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Flash\nWhen this creature enters, counter target spell.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "e26bf6a9-b31c-4bc0-b55b-c01f2f69be6b",
+  "id": "78407de3-b97e-4e30-beea-ef268dda3042",
+  "lang": "en",
+  "name": "Nicol Bolas",
+  "collector_number": "98",
+  "mana_cost": "{2}{U}{U}{B}{B}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Elder Dragon",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice Nicol Bolas unless you pay {U}{B}{R}.\nWhenever Nicol Bolas deals damage to an opponent, that player discards their hand.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "3a6f886b-2043-47e9-9c0f-f7913a6fa67d",
+  "id": "07016217-c1ba-4e34-85a7-298247b91440",
+  "lang": "en",
+  "name": "Shadowmage Infiltrator",
+  "collector_number": "99",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "b8aac8e8-4588-4cb9-8b95-5c4abab1c48b",
+  "id": "4c56d4b5-08fb-4547-91e2-6e5f8fae408d",
+  "lang": "en",
+  "name": "Sol'kanar the Swamp King",
+  "collector_number": "100",
+  "mana_cost": "{2}{U}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nWhenever a player casts a black spell, you gain 1 life.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "eed9c168-1c78-43c6-a814-9b80054d1373",
+  "id": "ffe9f6f4-a94e-41bb-8025-25e1a1347b88",
+  "lang": "en",
+  "name": "Spined Sliver",
+  "collector_number": "101",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver becomes blocked, that Sliver gets +1/+1 until end of turn for each creature blocking it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "78f50668-36fc-4911-84f7-93667436b0c7",
+  "id": "45f03556-cef5-438d-a1d8-66c297502622",
+  "lang": "en",
+  "name": "Stormbind",
+  "collector_number": "102",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}, Discard a card at random: This enchantment deals 2 damage to any target.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "dafd319e-1d4a-4e08-9167-a82ad8670f6f",
+  "id": "37566afe-d383-4aa1-a9e4-c4bdf91a06d3",
+  "lang": "en",
+  "name": "Teferi's Moat",
+  "collector_number": "103",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a color.\nCreatures of the chosen color without flying can't attack you.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "1759547a-52b3-4bae-817a-658a6fd047e3",
+  "id": "d4226842-4a97-46ae-9d16-c42b75ab8936",
+  "lang": "en",
+  "name": "Vhati il-Dal",
+  "collector_number": "104",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "{T}: Until end of turn, target creature has base power 1 or base toughness 1.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fdb28fd3-70fb-43c3-b367-9cf0d2c46e06",
+  "id": "35be3cbb-88e8-4f4d-90bb-3ee302f3b12e",
+  "lang": "en",
+  "name": "Void",
+  "collector_number": "105",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a number. Destroy all artifacts and creatures with mana value equal to that number. Then target player reveals their hand and discards all nonland cards with mana value equal to the number.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fcdeb83f-531c-4087-9254-7f19eb065f00",
+  "id": "4a9f1e99-9de8-45cb-b035-4f920477e2e5",
+  "lang": "en",
+  "name": "Assault // Battery",
+  "collector_number": "106",
+  "mana_cost": "{R} // {3}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery // Sorcery",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "split",
+  "card_faces": [
+   {
+    "name": "Assault",
+    "mana_cost": "{R}",
+    "type_line": "Sorcery",
+    "oracle_text": "Assault deals 2 damage to any target."
+   },
+   {
+    "name": "Battery",
+    "mana_cost": "{3}{G}",
+    "type_line": "Sorcery",
+    "oracle_text": "Create a 3/3 green Elephant creature token."
+   }
+  ],
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "c4d384d7-f294-4b2d-9971-a4689c150255",
+  "id": "d02b645e-ba2c-44a0-889e-c1b46d2cd925",
+  "lang": "en",
+  "name": "Claws of Gix",
+  "collector_number": "107",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice a permanent: You gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "2c189e3b-90d3-49b4-bebe-a4f14c8a275b",
+  "id": "c562b66f-d661-4535-b9da-e1c35a650324",
+  "lang": "en",
+  "name": "Dodecapod",
+  "collector_number": "108",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield with two +1/+1 counters on it instead of putting it into your graveyard.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+  "id": "726ce95b-bc4d-4c34-a8e1-b4c6c28accc9",
+  "lang": "en",
+  "name": "Feldon's Cane",
+  "collector_number": "109",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Exile this artifact: Shuffle your graveyard into your library.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fa798a3d-7797-4795-b251-a45f0429d169",
+  "id": "1d8c8ecc-7637-424a-bae2-ed3b8678f97d",
+  "lang": "en",
+  "name": "Grinning Totem",
+  "collector_number": "110",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep, you may play that card. At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "e7441107-57b1-4e88-a9d8-3eb7c338ef07",
+  "id": "91df30da-731d-4612-822a-1e94154ae665",
+  "lang": "en",
+  "name": "Mindless Automaton",
+  "collector_number": "111",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{1}, Discard a card: Put a +1/+1 counter on this creature.\nRemove two +1/+1 counters from this creature: Draw a card.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8f6a2fce-719e-4745-80d3-aabce5c9bafa",
+  "id": "ad1ec1f0-220a-4a5c-812d-367bd391e7e5",
+  "lang": "en",
+  "name": "Mirari",
+  "collector_number": "112",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, you may pay {3}. If you do, copy that spell. You may choose new targets for the copy.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "3d873e1d-4fac-42c4-bb31-77e76099e1ef",
+  "id": "696d1e25-5c25-4522-b085-90d49fe23a18",
+  "lang": "en",
+  "name": "The Rack",
+  "collector_number": "113",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is 3 minus the number of cards in their hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "5fa4607a-6731-4599-80f3-19d6097b4b28",
+  "id": "a2a31bc7-cb98-4199-b0dc-3f496e9f9dca",
+  "lang": "en",
+  "name": "Serrated Arrows",
+  "collector_number": "114",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with three arrowhead counters on it.\nAt the beginning of your upkeep, if there are no arrowhead counters on this artifact, sacrifice it.\n{T}, Remove an arrowhead counter from this artifact: Put a -1/-1 counter on target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+  "id": "901c4e55-d578-4c20-95fe-26985145de57",
+  "lang": "en",
+  "name": "Tormod's Crypt",
+  "collector_number": "115",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Exile target player's graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "fd57331f-1cfa-4f88-a925-fc171738c3c0",
+  "id": "3c26771c-a1ec-4055-8df4-d5b49bfe5b1e",
+  "lang": "en",
+  "name": "War Barge",
+  "collector_number": "116",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}: Target creature gains islandwalk until end of turn. When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated. (A creature with islandwalk can't be blocked as long as defending player controls an Island.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "12326d23-1fb5-4084-a23a-d6e2c90ea36c",
+  "id": "e5b7afa9-e07a-4a84-a41f-7a8bc5c1d274",
+  "lang": "en",
+  "name": "Arena",
+  "collector_number": "117",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+  "id": "fb89de70-d0e6-49ec-8aa9-1d31d3df1646",
+  "lang": "en",
+  "name": "Desert",
+  "collector_number": "118",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Desert",
+  "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "0c828f10-4775-492f-9224-1e2814ad2cad",
+  "id": "26794aa3-7532-4611-a591-51a51e5f9189",
+  "lang": "en",
+  "name": "Gemstone Mine",
+  "collector_number": "119",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters with three mining counters on it.\n{T}, Remove a mining counter from this land: Add one mana of any color. If there are no mining counters on this land, sacrifice it.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "f70e72e1-9abe-485b-9fea-e8b35352f5b3",
+  "id": "32fd7a5c-2881-4d37-9eea-5f7e44dea812",
+  "lang": "en",
+  "name": "Pendelhaven",
+  "collector_number": "120",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {G}.\n{T}: Target 1/1 creature gets +1/+2 until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ },
+ {
+  "oracle_id": "8f7f4061-8998-40e9-b980-c63f27e7a5cd",
+  "id": "d130205f-53e3-4c04-967c-4808d7945880",
+  "lang": "en",
+  "name": "Safe Haven",
+  "collector_number": "121",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{2}, {T}: Exile target creature you control.\nAt the beginning of your upkeep, you may sacrifice this land. If you do, return each card exiled with this land to the battlefield under its owner's control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "special",
+  "layout": "normal",
+  "set": "tsb",
+  "set_name": "Time Spiral Timeshifted"
+ }
+]

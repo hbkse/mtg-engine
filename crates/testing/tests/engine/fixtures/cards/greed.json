@@ -1,0 +1,63 @@
+{
+  "oracle_id": "1ff62220-be95-4901-b8d8-812b9a1a1b0a",
+  "name": "Greed",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Colored": "Black"
+                }
+              ]
+            }
+          },
+          {
+            "PayLife": 2
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{B}, Pay 2 life: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

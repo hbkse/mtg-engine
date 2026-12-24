@@ -1,0 +1,129 @@
+{
+  "oracle_id": "0e13c283-f462-441f-a8a5-0c75a59ff1d9",
+  "name": "Infernal Vessel",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Cleric"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Not": {
+            "Matches": {
+              "what": "Triggering",
+              "filter": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Demon"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutOntoBattlefield": {
+                "what": "Triggering",
+                "owner_controls": true,
+                "tapped": false,
+                "counters": [
+                  [
+                    "PlusOnePlusOne",
+                    {
+                      "Fixed": 2
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "Continuous": {
+                "what": "Triggering",
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [
+                      "Demon"
+                    ],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, if it wasn't a Demon, return it to the battlefield under its owner's control with two +1/+1 counters on it. It's a Demon in addition to its other types.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

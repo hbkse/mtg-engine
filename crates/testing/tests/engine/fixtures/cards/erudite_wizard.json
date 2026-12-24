@@ -1,0 +1,67 @@
+{
+  "oracle_id": "7d4b6613-9000-4f53-9737-fe0338f3f629",
+  "name": "Erudite Wizard",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Wizard"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Drew",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Nth": 2
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you draw your second card each turn, put a +1/+1 counter on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,89 @@
+{
+  "oracle_id": "ad138184-ab2d-407a-9f9c-94b0675be19d",
+  "name": "Bogbrew Witch",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Wizard"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Search": {
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "AnyOf": [
+                    {
+                      "zone": "Any",
+                      "all": [
+                        {
+                          "Name": "Festering Newt"
+                        }
+                      ]
+                    },
+                    {
+                      "zone": "Any",
+                      "all": [
+                        {
+                          "Name": "Bubbling Cauldron"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "max": {
+              "Fixed": 1
+            },
+            "destination": "BattlefieldTapped"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}, {T}: Search your library for a card named Festering Newt or Bubbling Cauldron, put it onto the battlefield tapped, then shuffle.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

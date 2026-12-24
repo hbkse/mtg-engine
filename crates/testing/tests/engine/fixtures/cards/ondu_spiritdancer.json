@@ -1,0 +1,96 @@
+{
+  "oracle_id": "d2ae893f-52af-4645-8712-d62fb78f901e",
+  "name": "Ondu Spiritdancer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Kor",
+    "Cleric"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Enchantment"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Sequence": [
+                "DoneOnceThisTurn",
+                {
+                  "CreateTokenCopies": {
+                    "of": "Triggering",
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "extra": [],
+                    "extra_subtypes": [],
+                    "except": {
+                      "name": null,
+                      "power_toughness": null,
+                      "add_types": [],
+                      "add_subtypes": [],
+                      "not_legendary": false,
+                      "counters_if": [],
+                      "keep_color": false,
+                      "add_abilities": []
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an enchantment you control enters, you may create a token that's a copy of it. Do this only once each turn.",
+        "do_only_once_each_turn": true,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

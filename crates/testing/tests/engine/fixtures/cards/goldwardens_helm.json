@@ -1,0 +1,154 @@
+{
+  "oracle_id": "4c35f41a-55e4-49ca-b211-f57d7b1b90f6",
+  "name": "Goldwarden's Helm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "a10bb51d-a921-4f22-bb2f-677aedd2a062",
+                  "name": "Rebel Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Red"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Rebel"
+                  ],
+                  "power": 2,
+                  "toughness": 2,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tone",
+                    "collector_number": "5"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Last": "Moved"
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "Attach": {
+                "what": "This",
+                "to": "LastChosen"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 0
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

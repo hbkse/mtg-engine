@@ -1,0 +1,138 @@
+{
+  "oracle_id": "112f2b3f-32e7-40b1-b80e-0b99184a840c",
+  "name": "Electroduplicate",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "CreateTokenCopies": {
+            "of": {
+              "Target": 0
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "extra": [
+              {
+                "Keyword": "Haste"
+              },
+              {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "StepBegan",
+                      "when": [
+                        {
+                          "Step": "End"
+                        },
+                        {
+                          "Player": "Any"
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [],
+                  "effect": {
+                    "Sacrifice": {
+                      "what": "This",
+                      "player": "Controller"
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": null,
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            ],
+            "extra_subtypes": [],
+            "except": {
+              "name": null,
+              "power_toughness": null,
+              "add_types": [],
+              "add_subtypes": [],
+              "not_legendary": false,
+              "counters_if": [],
+              "keep_color": false,
+              "add_abilities": []
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Flashback": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 2
+            },
+            {
+              "Colored": "Red"
+            },
+            {
+              "Colored": "Red"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

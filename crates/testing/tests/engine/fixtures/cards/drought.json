@@ -1,0 +1,144 @@
+{
+  "oracle_id": "ecba74bd-850e-4cbe-9b1c-b0d4d6f27d1c",
+  "name": "Drought",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Colored": "White"
+                    },
+                    {
+                      "Colored": "White"
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Sacrifice": {
+                "what": "This",
+                "player": "Controller"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "SpellCostsAlso": {
+          "spells": {
+            "zone": "Any",
+            "all": []
+          },
+          "costs": [
+            {
+              "SacrificeMatching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Swamp"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            }
+          ],
+          "per_symbol": "Black"
+        }
+      }
+    },
+    {
+      "Static": {
+        "ActivationCostIncrease": {
+          "sources": {
+            "zone": "Any",
+            "all": []
+          },
+          "mana": {
+            "symbols": []
+          },
+          "costs": [
+            {
+              "SacrificeMatching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Swamp"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            }
+          ],
+          "per_symbol": "Black"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

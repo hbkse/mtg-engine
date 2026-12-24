@@ -1,0 +1,80 @@
+{
+  "oracle_id": "c37051cc-6683-4dbb-b5ff-5c3a5bdab1df",
+  "name": "Painful Quandary",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "Opponent"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": []
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Discard": {
+                "count": 1
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "LoseLife": {
+                "player": "Triggering",
+                "amount": {
+                  "Fixed": 5
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an opponent casts a spell, that player loses 5 life unless they discard a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,115 @@
+{
+  "oracle_id": "4dc0831a-0eb1-4f7d-9591-6e670e180116",
+  "name": "Lie in Wait",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ReturnToHand": {
+                "Target": 0
+              }
+            },
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 1
+                },
+                "amount": {
+                  "Quantity": {
+                    "of": {
+                      "Target": 0
+                    },
+                    "what": "Power"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

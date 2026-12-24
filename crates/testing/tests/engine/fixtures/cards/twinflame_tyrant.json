@@ -1,0 +1,58 @@
+{
+  "oracle_id": "321b5cc6-8df6-4292-97a0-a6a3a22f3b55",
+  "name": "Twinflame Tyrant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 3,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "opponents_only": true,
+              "combat": null
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

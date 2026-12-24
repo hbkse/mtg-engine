@@ -1,0 +1,93 @@
+{
+  "oracle_id": "82a6d89d-9215-4540-b7d5-26cdd6afb05b",
+  "name": "Shapeshifter",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Shapeshifter"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": {
+            "Number": {
+              "min": 0,
+              "max": 7
+            }
+          },
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "ChooseNumber": {
+                "min": 0,
+                "max": {
+                  "Fixed": 7
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, you may choose a number between 0 and 7.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": "ChosenNumber",
+          "toughness": {
+            "Minus": [
+              {
+                "Fixed": 7
+              },
+              "ChosenNumber"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

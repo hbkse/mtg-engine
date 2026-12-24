@@ -1,0 +1,113 @@
+{
+  "oracle_id": "ea4c5b8f-a5ff-47dd-8e47-5ae7b21926b4",
+  "name": "Fountainport Bell",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Supertype": [
+                        "Basic"
+                      ]
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "TopOfLibrary"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this artifact enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, Sacrifice this artifact: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

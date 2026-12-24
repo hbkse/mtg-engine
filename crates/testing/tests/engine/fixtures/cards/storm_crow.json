@@ -1,0 +1,34 @@
+{
+  "oracle_id": "000d5588-5a4c-434e-988d-396632ade42c",
+  "name": "Storm Crow",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bird"
+  ],
+  "power": 1,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

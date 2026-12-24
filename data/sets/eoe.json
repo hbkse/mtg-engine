@@ -1,0 +1,6542 @@
+[
+ {
+  "oracle_id": "aceea999-90ab-472c-86a7-48af1542cbcf",
+  "id": "35372b69-6086-44e0-9f7c-681e362e5142",
+  "lang": "en",
+  "name": "Anticausal Vestige",
+  "collector_number": "1",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "When this creature leaves the battlefield, draw a card, then you may put a permanent card with mana value less than or equal to the number of lands you control from your hand onto the battlefield tapped.\nWarp {4} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "7",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0eb11b2d-a397-48da-a0f3-9f0f83f42282",
+  "id": "02e8e540-8aa3-4e6a-9a11-c3949cab5f0f",
+  "lang": "en",
+  "name": "Tezzeret, Cruel Captain",
+  "collector_number": "2",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Tezzeret",
+  "oracle_text": "Whenever an artifact you control enters, put a loyalty counter on Tezzeret.\n0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it.\n−3: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\n−7: You get an emblem with \"At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.\"",
+  "loyalty": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "da9ec010-8b42-4927-b602-4e96bced4e99",
+  "id": "82ae4f7b-8122-4af6-8079-888eabf1a11e",
+  "lang": "en",
+  "name": "All-Fates Stalker",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drix Assassin",
+  "oracle_text": "When this creature enters, exile up to one target non-Assassin creature until this creature leaves the battlefield.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "bb956492-e3ed-483a-9169-5b795a8e619e",
+  "id": "4fb36405-cd28-432f-b0a4-e74ff8be928d",
+  "lang": "en",
+  "name": "Astelli Reclaimer",
+  "collector_number": "4",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel Warrior",
+  "oracle_text": "Flying\nWhen this creature enters, return target noncreature, nonland permanent card with mana value X or less from your graveyard to the battlefield, where X is the amount of mana spent to cast this creature.\nWarp {2}{W}",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ffa3b20b-d77b-43d5-86ac-6a591df1877f",
+  "id": "43706295-afd6-442c-8828-8cf978152701",
+  "lang": "en",
+  "name": "Auxiliary Boosters",
+  "collector_number": "5",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, create a 2/2 colorless Robot artifact creature token and attach this Equipment to it.\nEquipped creature gets +1/+2 and has flying.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+  "id": "c45f11cd-a0aa-4d14-aa21-57f0969f3e2b",
+  "lang": "en",
+  "name": "Banishing Light",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c96424e7-63c4-4f07-959f-6ad09f91279a",
+  "id": "ce503869-8130-4afe-9691-4e90376b4bc4",
+  "lang": "en",
+  "name": "Beyond the Quiet",
+  "collector_number": "7",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile all creatures and Spacecraft.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "31a0c9a2-c9bd-47f7-872b-a43fb64d873c",
+  "id": "e7f7541a-5910-4f33-8c1d-3507ce3a426e",
+  "lang": "en",
+  "name": "Brightspear Zealot",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance\nThis creature gets +2/+0 as long as you've cast two or more spells this turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e2cd65f6-7cbc-497c-bdc9-698ff17da31e",
+  "id": "b3c1e5e3-4e6b-456a-958c-7a75c38f8183",
+  "lang": "en",
+  "name": "Cosmogrand Zenith",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever you cast your second spell each turn, choose one —\n• Create two 1/1 white Human Soldier creature tokens.\n• Put a +1/+1 counter on each creature you control.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "69892dc7-4087-447c-a41c-99cf3d5c0c12",
+  "id": "5a041722-9483-469f-9c17-7f0253b0db50",
+  "lang": "en",
+  "name": "Dawnstrike Vanguard",
+  "collector_number": "10",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Lifelink\nAt the beginning of your end step, if you control two or more tapped creatures, put a +1/+1 counter on each creature you control other than this creature.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "aa704b26-729a-4d0f-b92d-56aadb1e20b9",
+  "id": "eeff069f-427b-42ad-afb1-36f0e547fb74",
+  "lang": "en",
+  "name": "Dockworker Drone",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, put its counters on target creature you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "155e01a1-5809-4be9-ad38-c11553a4a723",
+  "id": "c7e8c830-77ae-437f-8e28-ce61c5fde6b6",
+  "lang": "en",
+  "name": "Dual-Sun Adepts",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Double strike\n{5}: Creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "89ec0f03-47d0-4657-8987-95e680404f24",
+  "id": "f8931132-391f-4f16-b480-0a245ab2ec21",
+  "lang": "en",
+  "name": "Dual-Sun Technique",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gains double strike until end of turn. If it has a +1/+1 counter on it, draw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "da363da1-aecf-4d49-8e77-8dc56981a741",
+  "id": "fc98b2d4-86fc-4c47-b2a7-1f3c89463607",
+  "lang": "en",
+  "name": "Emergency Eject",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonland permanent. Its controller creates a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "43febbcd-ecbe-4edb-ad90-7fc6dc381d05",
+  "id": "7e1fe101-f634-41e5-9aa4-e8d7474535dc",
+  "lang": "en",
+  "name": "Exalted Sunborn",
+  "collector_number": "15",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel Wizard",
+  "oracle_text": "Flying, lifelink\nIf one or more tokens would be created under your control, twice that many of those tokens are created instead.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Warp"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "8b13ec4d-812a-48b0-8a64-6847a694a03a",
+  "id": "826c0455-a6ce-43ad-bd5c-0a5df169da90",
+  "lang": "en",
+  "name": "Exosuit Savior",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Flying\nWhen this creature enters, return up to one other target permanent you control to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "57927909-11a9-44ef-989d-1dcca1f6e23f",
+  "id": "88cc6328-a035-4f74-b786-390e5c7c324c",
+  "lang": "en",
+  "name": "Flight-Deck Coordinator",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "At the beginning of your end step, if you control two or more tapped creatures, you gain 2 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6c4514be-fda7-45e8-83fe-04d49e2b932c",
+  "id": "a9ddfcbc-0f84-4315-aaa3-ca54ff64d7de",
+  "lang": "en",
+  "name": "Focus Fire",
+  "collector_number": "18",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Focus Fire deals X damage to target attacking or blocking creature, where X is 2 plus the number of creatures and/or Spacecraft you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9b0af3ad-1b4d-4480-af91-fe9baee5d1c5",
+  "id": "6f7c63ae-5df3-410f-8643-b8c69133ca9d",
+  "lang": "en",
+  "name": "Haliya, Guided by Light",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Whenever Haliya or another creature or artifact you control enters, you gain 1 life.\nAt the beginning of your end step, draw a card if you've gained 3 or more life this turn.\nWarp {W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "8054092a-1940-4f4b-991d-81f4d384cdb1",
+  "id": "0b934241-4d6b-4b9c-99f1-c49cb387cf56",
+  "lang": "en",
+  "name": "Hardlight Containment",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact you control\nWhen this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.\nEnchanted permanent has ward {1}.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "48c0cd06-465d-4901-bf23-948a003afc0b",
+  "id": "d0b4e925-1d59-41a1-bc06-9982695d778f",
+  "lang": "en",
+  "name": "Honor",
+  "collector_number": "21",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "69741d3b-1259-43f5-897f-6f4c3ca0844b",
+  "id": "05a6ab03-f0b9-4738-a5f9-5d95bb22de75",
+  "lang": "en",
+  "name": "Honored Knight-Captain",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Advisor Knight",
+  "oracle_text": "When this creature enters, create a 1/1 white Human Soldier creature token.\n{4}{W}{W}, Sacrifice this creature: Search your library for an Equipment card, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "11809d9b-30f3-49d5-9119-e45b4de044c8",
+  "id": "34334971-c1b7-4506-a6dd-77f66b3ae4e7",
+  "lang": "en",
+  "name": "Knight Luminary",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "When this creature enters, create a 1/1 white Human Soldier creature token.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "57012049-06d7-4354-8125-9ea9e742f14d",
+  "id": "635245e9-c27f-4a51-a6f1-bae62e696542",
+  "lang": "en",
+  "name": "Lightstall Inquisitor",
+  "collector_number": "24",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Angel Wizard",
+  "oracle_text": "Vigilance\nWhen this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "3aa0cda4-fb2d-4fd4-84f6-482089a85547",
+  "id": "0cc59b5a-65fa-47cc-8ac7-b7c3f533a782",
+  "lang": "en",
+  "name": "Lumen-Class Frigate",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)\n2+ | Other creatures you control get +1/+1.\n12+ | Flying, lifelink",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e0a508b5-0896-4620-a93e-60b958829703",
+  "id": "c1236731-0d33-4705-8077-3cf58acf9a39",
+  "lang": "en",
+  "name": "Luxknight Breacher",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "This creature enters with a +1/+1 counter on it for each other creature and/or artifact you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "10e0b563-4dfc-4530-a010-0ba40bdf02ac",
+  "id": "b1f40c4c-a955-4d9c-8225-251fa4159124",
+  "lang": "en",
+  "name": "Pinnacle Starcage",
+  "collector_number": "27",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile all artifacts and creatures with mana value 2 or less until this artifact leaves the battlefield.\n{6}{W}{W}: Put each card exiled with this artifact into its owner's graveyard, then create a 2/2 colorless Robot artifact creature token for each card put into a graveyard this way. Sacrifice this artifact.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "8019e879-cfea-40a2-ac0d-86b47ec02b48",
+  "id": "8d989cdc-cbd7-4b71-9589-59618597ac8a",
+  "lang": "en",
+  "name": "Pulsar Squadron Ace",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "When this creature enters, look at the top five cards of your library. You may reveal a Spacecraft card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "186efd85-83d4-40cc-b617-76f32dbe99ce",
+  "id": "8c38e4cb-918b-4493-872b-66c90dcfd339",
+  "lang": "en",
+  "name": "Radiant Strike",
+  "collector_number": "29",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or tapped creature. You gain 3 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "792da586-a687-428c-a10e-75431249df5b",
+  "id": "c08c7bf9-a2ed-45c6-8b48-15122d9d9e37",
+  "lang": "en",
+  "name": "Rayblade Trooper",
+  "collector_number": "30",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on target creature you control.\nWhenever a nontoken creature you control with a +1/+1 counter on it dies, create a 1/1 white Human Soldier creature token.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "26d2762b-4346-40d0-b93d-b0dbfeb6e2bc",
+  "id": "3bbdba38-2b99-4226-98e3-6d2580345d6d",
+  "lang": "en",
+  "name": "Reroute Systems",
+  "collector_number": "31",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target artifact or creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)\n• Reroute Systems deals 2 damage to target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "112aaaf0-3301-4f79-9640-d36c75a0fb30",
+  "id": "6fe86bfb-c67d-4df9-88c9-f083091f4cda",
+  "lang": "en",
+  "name": "Rescue Skiff",
+  "collector_number": "32",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, return target creature or enchantment card from your graveyard to the battlefield.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)\n10+ | Flying",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "5a367c9c-9a7f-4587-aa05-c0fba46ed838",
+  "id": "ebf3a6dd-a447-46f9-8b10-091ac8cbaa18",
+  "lang": "en",
+  "name": "Scout for Survivors",
+  "collector_number": "33",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of them.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "dfd5939e-a71a-4e16-9b93-752162be4ccd",
+  "id": "9d298847-2d02-4593-b4d3-c5b722edac1e",
+  "lang": "en",
+  "name": "Seam Rip",
+  "collector_number": "34",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls with mana value 2 or less until this enchantment leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "a6bcec1f-f515-4e63-9e84-8eb04cc582ff",
+  "id": "dec91ec3-42d3-4922-96f0-dbb50a576084",
+  "lang": "en",
+  "name": "The Seriema",
+  "collector_number": "35",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nOther tapped legendary creatures you control have indestructible.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0ea2a099-7c81-4012-8148-4d377f2d64e1",
+  "id": "2a0accba-85d4-4aa4-a70c-80fcce48c261",
+  "lang": "en",
+  "name": "Squire's Lightblade",
+  "collector_number": "36",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control. That creature gains first strike until end of turn.\nEquipped creature gets +1/+0.\nEquip {3}",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "42fa99ab-d35f-4439-ab00-fe99bad626ac",
+  "id": "1226e575-aa78-4c68-be1d-6e5c2dc6315b",
+  "lang": "en",
+  "name": "Starfield Shepherd",
+  "collector_number": "37",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhen this creature enters, search your library for a basic Plains card or a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "fd6afb5e-d99a-44a7-9af4-9f064da95d63",
+  "id": "1e571246-aadc-4d1f-a284-9a529e150fe0",
+  "lang": "en",
+  "name": "Starfighter Pilot",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "Whenever this creature becomes tapped, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "5454dddf-c6e5-4b0d-b96d-4904c13606dc",
+  "id": "238cb1db-6c41-4fe1-bc34-340048dfde18",
+  "lang": "en",
+  "name": "Starport Security",
+  "collector_number": "39",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "{3}{W}, {T}: Tap another target creature. This ability costs {2} less to activate if you control a creature with a +1/+1 counter on it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "de6b26e4-8700-490f-9df2-dac430463274",
+  "id": "83719626-3ff8-4566-9911-88212e753c69",
+  "lang": "en",
+  "name": "Sunstar Chaplain",
+  "collector_number": "40",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "At the beginning of your end step, if you control two or more tapped creatures, put a +1/+1 counter on target creature you control.\n{2}, Remove a +1/+1 counter from a creature you control: Tap target artifact or creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "944a91ab-c217-4c1d-b920-2e5503c34546",
+  "id": "93b0e6e5-9fb6-4342-9322-1a4cc09a7a76",
+  "lang": "en",
+  "name": "Sunstar Expansionist",
+  "collector_number": "41",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "When this creature enters, if an opponent controls more lands than you, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nLandfall — Whenever a land you control enters, this creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "132de6c2-4ca2-41da-9c78-caa59838b641",
+  "id": "5f60b09d-9814-4a36-a57d-59b0e04c1c2f",
+  "lang": "en",
+  "name": "Sunstar Lightsmith",
+  "collector_number": "42",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature and draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "03259ab0-caa8-4620-b070-127e2c712252",
+  "id": "2cb0984f-dc8b-4bb3-a4fd-8d6d4ae20198",
+  "lang": "en",
+  "name": "Wedgelight Rammer",
+  "collector_number": "43",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, create a 2/2 colorless Robot artifact creature token.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 9+.)\n9+ | Flying, first strike",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4d8ee903-17b3-43c9-9637-ee596955a9f4",
+  "id": "8d72b00c-5043-4630-949a-fc17eeb962bc",
+  "lang": "en",
+  "name": "Weftblade Enhancer",
+  "collector_number": "44",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Drix Artificer",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on each of up to two target creatures.\nWarp {2}{W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0ff3afba-7a90-4f62-a1b0-b553ad81c32b",
+  "id": "f5973fd3-d6bc-48f1-8a44-57d2a6dda228",
+  "lang": "en",
+  "name": "Zealous Display",
+  "collector_number": "45",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +2/+0 until end of turn. If it's not your turn, untap those creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "d08e9784-75f7-4164-ac48-d06160f8c56b",
+  "id": "4feeebea-aa55-4599-ab5a-4e41a54d0dfd",
+  "lang": "en",
+  "name": "Annul",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target artifact or enchantment spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "048c3b0b-48ef-42f5-a2af-90aa1d133296",
+  "id": "3554f0c7-ea73-43e9-a061-bbb8ef6abce1",
+  "lang": "en",
+  "name": "Atomic Microsizer",
+  "collector_number": "47",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature attacks, choose up to one target creature. That creature can't be blocked this turn and has base power and toughness 1/1 until end of turn.\nEquip {2}",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "f27889b9-40d9-4cc7-b8af-8716c53c44f5",
+  "id": "4d3b5d73-694c-4f9a-8b4f-d8d8c58c8d65",
+  "lang": "en",
+  "name": "Cerebral Download",
+  "collector_number": "48",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Surveil X, where X is the number of artifacts you control. Then draw three cards. (To surveil X, look at the top X cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7c5183be-cddf-48fb-a4b5-dc5f6faf26de",
+  "id": "51077a54-15cf-4088-8e84-088d72e8e861",
+  "lang": "en",
+  "name": "Cloudsculpt Technician",
+  "collector_number": "49",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish Artificer",
+  "oracle_text": "Flying\nAs long as you control an artifact, this creature gets +1/+0.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ae791b61-5825-4987-a8c2-80813758d3f7",
+  "id": "6723b891-6013-4ec6-b439-2233d270dc48",
+  "lang": "en",
+  "name": "Codecracker Hound",
+  "collector_number": "50",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "When this creature enters, look at the top two cards of your library. Put one into your hand and the other into your graveyard.\nWarp {2}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e921839f-9d91-41a9-bc89-016af3c757aa",
+  "id": "a16a6555-2e3a-4587-aacd-0307d696b26c",
+  "lang": "en",
+  "name": "Consult the Star Charts",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\nLook at the top X cards of your library, where X is the number of lands you control. Put one of those cards into your hand. If this spell was kicked, put two of those cards into your hand instead. Put the rest on the bottom of your library in a random order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "106e9c0d-67a2-4db7-97d9-03e1ea1b40b5",
+  "id": "7bfb33b6-e2bf-498f-8c58-ae21a840cf75",
+  "lang": "en",
+  "name": "Cryogen Relic",
+  "collector_number": "52",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters or leaves the battlefield, draw a card.\n{1}{U}, Sacrifice this artifact: Put a stun counter on up to one target tapped creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "865715e9-6759-4e01-803d-702c959e386e",
+  "id": "7b62b1e2-9e43-4a66-a647-7e5de2871f2a",
+  "lang": "en",
+  "name": "Cryoshatter",
+  "collector_number": "53",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -5/-0.\nWhen enchanted creature becomes tapped or is dealt damage, destroy it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "2d80ee9c-55d4-4115-8a58-63e8460f9795",
+  "id": "77fdbf32-b5f4-4346-846d-d8e0e53e6e53",
+  "lang": "en",
+  "name": "Desculpting Blast",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent to its owner's hand. If it was attacking, create a 1/1 colorless Drone artifact creature token with flying and \"This token can block only creatures with flying.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "76fdbc2c-d2b1-466f-9230-06e187bcc9e6",
+  "id": "c5f7d2fe-628b-4493-8281-0e5f91ce5d61",
+  "lang": "en",
+  "name": "Divert Disaster",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {2}. If they do, you create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7d8b53f4-bdb5-4ba1-b6c0-f4846d8d3565",
+  "id": "b52ba87f-3ac7-4f32-901c-d089df979f94",
+  "lang": "en",
+  "name": "Emissary Escort",
+  "collector_number": "56",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "This creature gets +X/+0, where X is the greatest mana value among other artifacts you control.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ef06e10c-553b-45b8-abf0-1d2e87c22128",
+  "id": "abc83e0a-0ae5-4087-a751-058a1ba6a920",
+  "lang": "en",
+  "name": "Gigastorm Titan",
+  "collector_number": "57",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This spell costs {3} less to cast if you've cast another spell this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "d6273621-c36c-491b-85ca-37445ed30097",
+  "id": "769f7d13-a312-4d79-8639-6ae248452448",
+  "lang": "en",
+  "name": "Illvoi Galeblade",
+  "collector_number": "58",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Jellyfish Warrior",
+  "oracle_text": "Flash\nFlying\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "3084377f-73fb-4b00-9dd9-3844b1ecafc2",
+  "id": "2db4ed41-0426-4d7f-bb43-e43392bed83b",
+  "lang": "en",
+  "name": "Illvoi Infiltrator",
+  "collector_number": "59",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish Rogue",
+  "oracle_text": "This creature can't be blocked if you've cast two or more spells this turn.\nWhenever this creature deals combat damage to a player, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cbc0b136-544d-45a6-be3e-cd21a573bf19",
+  "id": "efb3d961-543c-4404-b4ed-1cb28ee411b3",
+  "lang": "en",
+  "name": "Illvoi Light Jammer",
+  "collector_number": "60",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control. That creature gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)\nEquipped creature gets +1/+2.\nEquip {3}",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Equip",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "2e0b225a-d4b4-4f53-8fea-8c6c37102920",
+  "id": "d0ae9fc7-1802-4806-9996-1f1f458ff6a7",
+  "lang": "en",
+  "name": "Illvoi Operative",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Jellyfish Rogue",
+  "oracle_text": "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cec95b9f-9d1e-4988-befe-d0c9e20e428d",
+  "id": "6d9d7979-97af-4c85-86f5-1b3704f74e8b",
+  "lang": "en",
+  "name": "Lost in Space",
+  "collector_number": "62",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target artifact or creature's owner puts it on their choice of the top or bottom of their library. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "2c2ef1ed-2f93-48c5-bf86-e46318599aeb",
+  "id": "3fd46726-095e-4eb2-a804-eeeb988eee1d",
+  "lang": "en",
+  "name": "Mechan Assembler",
+  "collector_number": "63",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Robot Artificer",
+  "oracle_text": "Whenever another artifact you control enters, create a 2/2 colorless Robot artifact creature token. This ability triggers only once each turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "fa72c607-7eb4-41b7-9af1-f3d6c69abf09",
+  "id": "a1fe1d39-42c8-41d0-8bf0-46973e4b07d4",
+  "lang": "en",
+  "name": "Mechan Navigator",
+  "collector_number": "64",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Pilot",
+  "oracle_text": "Whenever this creature becomes tapped, draw a card, then discard a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "d0025d29-d652-4af8-b367-13142d5532df",
+  "id": "745b2119-4d9f-431f-89b9-10ad48b6dc47",
+  "lang": "en",
+  "name": "Mechan Shieldmate",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "Defender\nAs long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1aeb43f7-4d8a-4648-9c13-fd101081b448",
+  "id": "0cb8d8ce-329a-4a97-b3d8-796703ebcb37",
+  "lang": "en",
+  "name": "Mechanozoa",
+  "collector_number": "66",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Robot Jellyfish",
+  "oracle_text": "When this creature enters, tap target artifact or creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWarp {2}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "448d9391-9d15-4aa1-87b3-a1d755666c03",
+  "id": "0f2d12fc-38a0-42e6-9caa-7c18bfcf0011",
+  "lang": "en",
+  "name": "Mental Modulation",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {1} less to cast during your turn.\nTap target artifact or creature.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "de58fa4b-eeeb-4dc8-aab9-6521b15678cc",
+  "id": "82add0a0-e402-4b31-b101-81c0bf332015",
+  "lang": "en",
+  "name": "Mm'menon, the Right Hand",
+  "collector_number": "68",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Jellyfish Advisor",
+  "oracle_text": "Flying\nYou may look at the top card of your library any time.\nYou may cast artifact spells from the top of your library.\nArtifacts you control have \"{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand.\"",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "df702b0c-e011-497f-ae29-9876efac4a4c",
+  "id": "f2a56007-5bca-4edf-9cc4-5f77a273636c",
+  "lang": "en",
+  "name": "Moonlit Meditation",
+  "collector_number": "69",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact or creature you control\nThe first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of enchanted permanent.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "832fbb1f-0ff5-4d6c-b1ee-2231923a6f64",
+  "id": "380f16d6-ad43-4e0d-9645-6abde6248182",
+  "lang": "en",
+  "name": "Mouth of the Storm",
+  "collector_number": "70",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nWhen this creature enters, creatures your opponents control get -3/-0 until your next turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Ward"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "07155470-c5ab-41ae-ade3-bdc06d357379",
+  "id": "3eeae8c3-7939-4c79-92f0-fbdb9c1b71d3",
+  "lang": "en",
+  "name": "Nanoform Sentinel",
+  "collector_number": "71",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Whenever this creature becomes tapped, untap another target permanent. This ability triggers only once each turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+  "id": "120be808-ff3b-4fca-96a1-4db6b9825856",
+  "lang": "en",
+  "name": "Quantum Riddler",
+  "collector_number": "72",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhen this creature enters, draw a card.\nAs long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead.\nWarp {1}{U}",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Warp"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "da422b3e-1092-47ad-97d6-a7a3ef060a53",
+  "id": "517d1b00-7ec4-489a-ac52-657da24a6379",
+  "lang": "en",
+  "name": "Scour for Scrap",
+  "collector_number": "73",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one or both —\n• Search your library for an artifact card, reveal it, put it into your hand, then shuffle.\n• Return target artifact card from your graveyard to your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4ba4cb4b-f421-4abd-8fcf-a01174447790",
+  "id": "5b2de056-5c27-44d6-871d-909411bd52dd",
+  "lang": "en",
+  "name": "Selfcraft Mechan",
+  "collector_number": "74",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot Artificer",
+  "oracle_text": "When this creature enters, you may sacrifice an artifact. When you do, put a +1/+1 counter on target creature and draw a card.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "be3038ff-b39e-4d2e-97ee-85de074ccfd3",
+  "id": "e8fbe740-05ec-4ced-bb9d-3084c8c2b631",
+  "lang": "en",
+  "name": "Sinister Cryologist",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish Wizard",
+  "oracle_text": "When this creature enters, target creature an opponent controls gets -3/-0 until end of turn.\nWarp {U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "fb84b94c-dc8c-4182-9b96-abd092b20981",
+  "id": "b862a9f8-2361-4220-99bd-ae2530905195",
+  "lang": "en",
+  "name": "Specimen Freighter",
+  "collector_number": "76",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 9+.)\n9+ | Flying\nWhenever this Spacecraft attacks, defending player mills four cards.",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Station",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "076865e9-ee10-4a87-9180-4274202d37c1",
+  "id": "8a1a0476-7145-4493-97e5-4fc05c85e476",
+  "lang": "en",
+  "name": "Starbreach Whale",
+  "collector_number": "77",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Whale",
+  "oracle_text": "Flying\nWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nWarp {1}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Surveil",
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4add809e-9caa-45ae-bb0d-4760a360b8e2",
+  "id": "deca0b2a-e7f3-444a-883d-7c41dd62c9cc",
+  "lang": "en",
+  "name": "Starfield Vocalist",
+  "collector_number": "78",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Bard",
+  "oracle_text": "If a permanent entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nWarp {1}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "face2dc0-37ba-4efe-b900-b5521567c943",
+  "id": "27d1a010-5790-4b35-9fdc-0e366eed021d",
+  "lang": "en",
+  "name": "Starwinder",
+  "collector_number": "79",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Whenever a creature you control deals combat damage to a player, you may draw that many cards.\nWarp {2}{U}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "770b2097-5178-42d2-be6c-393b4bfe3727",
+  "id": "ca468b86-f31a-4cd7-a574-eb984bc4bc3e",
+  "lang": "en",
+  "name": "Steelswarm Operator",
+  "collector_number": "80",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "Flying\n{T}: Add {U}. Spend this mana only to cast an artifact spell.\n{T}: Add {U}{U}. Spend this mana only to activate abilities of artifact sources.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "a37314cf-bbbd-4003-b94d-0e6e60edfc15",
+  "id": "fba6332c-acba-43f9-877c-ca6c5328aae9",
+  "lang": "en",
+  "name": "Synthesizer Labship",
+  "collector_number": "81",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 9+.)\n2+ | At the beginning of combat on your turn, up to one other target artifact you control becomes an artifact creature with base power and toughness 2/2 and gains flying until end of turn.\n9+ | Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ed99a0b8-d82d-4c80-af97-cabd333620df",
+  "id": "efc96d54-d6e1-49b6-b4c2-70b997776548",
+  "lang": "en",
+  "name": "Tractor Beam",
+  "collector_number": "82",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature or Spacecraft\nWhen this Aura enters, tap enchanted permanent.\nYou control enchanted permanent.\nEnchanted permanent doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1525cbc1-0d95-4f58-99fb-136e54c4d486",
+  "id": "e8978214-c853-453d-872d-af56bdaaa3d7",
+  "lang": "en",
+  "name": "Unravel",
+  "collector_number": "83",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. If the amount of mana spent to cast that spell was less than its mana value, you draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7f51aede-fb86-4b7e-9027-2ba8be62b567",
+  "id": "e23cc5fd-afe4-480c-8858-ed80a082584e",
+  "lang": "en",
+  "name": "Uthros Psionicist",
+  "collector_number": "84",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish Scientist",
+  "oracle_text": "The second spell you cast each turn costs {2} less to cast.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7b4c37dc-8cb0-4870-929e-11c2a45952a2",
+  "id": "1f93887f-35c5-472f-83d0-54227b3bd1d2",
+  "lang": "en",
+  "name": "Uthros Scanship",
+  "collector_number": "85",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, draw two cards, then discard a card.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n8+ | Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "08af6751-5848-47fb-95f5-57215e899460",
+  "id": "39d48ddd-4529-4284-9da3-5272ad362b9b",
+  "lang": "en",
+  "name": "Weftwalking",
+  "collector_number": "86",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, if you cast it, shuffle your hand and graveyard into your library, then draw seven cards.\nThe first spell each player casts during each of their turns may be cast without paying its mana cost.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ed43f1f9-ef96-47bc-8a54-e59154319f9d",
+  "id": "33063d26-37f7-4e35-8da2-5770dfabdc41",
+  "lang": "en",
+  "name": "Alpharael, Stonechosen",
+  "collector_number": "87",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "Ward—Discard a card at random.\nVoid — Whenever Alpharael attacks, if a nonland permanent left the battlefield this turn or a spell was warped this turn, defending player loses half their life, rounded up.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ward",
+   "Void"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "edcb0248-e7c9-4df9-8dba-982048654fd2",
+  "id": "dcde5f27-e2f0-4d2a-afa3-f300896ec4b1",
+  "lang": "en",
+  "name": "Archenemy's Charm",
+  "collector_number": "88",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Exile target creature or planeswalker.\n• Return one or two target creature and/or planeswalker cards from your graveyard to your hand.\n• Put two +1/+1 counters on target creature you control. It gains lifelink until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "bbe740f8-6e7c-4cfd-9134-9bf8d5f48cf5",
+  "id": "6f717a3f-c6db-4e8d-8b62-6361ab33d000",
+  "lang": "en",
+  "name": "Beamsaw Prospector",
+  "collector_number": "89",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature dies, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "33042d12-f08b-4b3e-b106-c424ef868c13",
+  "id": "b157330a-2652-4ed9-b8fa-8e72b4eda15c",
+  "lang": "en",
+  "name": "Blade of the Swarm",
+  "collector_number": "90",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Assassin",
+  "oracle_text": "When this creature enters, choose one —\n• Put two +1/+1 counters on this creature.\n• Put target exiled card with warp on the bottom of its owner's library.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cd50bff0-c461-4023-b62a-6746eaaeab0e",
+  "id": "7389fe88-f6ff-4497-a037-9ca283fb89e3",
+  "lang": "en",
+  "name": "Chorale of the Void",
+  "collector_number": "91",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhenever enchanted creature attacks, put target creature card from defending player's graveyard onto the battlefield under your control tapped and attacking.\nVoid — At the beginning of your end step, sacrifice this Aura unless a nonland permanent left the battlefield this turn or a spell was warped this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant",
+   "Void"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0c1b6305-8863-43e0-b50d-ae1c5e31be55",
+  "id": "becca990-ab2e-4aa4-be7d-293ec727cb08",
+  "lang": "en",
+  "name": "Comet Crawler",
+  "collector_number": "92",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Horror",
+  "oracle_text": "Lifelink\nWhenever this creature attacks, you may sacrifice another creature or artifact. If you do, this creature gets +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ded4009d-be23-4e36-a7a3-9e07230712ee",
+  "id": "fac87b49-a0cd-42d5-b30a-efc6d5526fc3",
+  "lang": "en",
+  "name": "Dark Endurance",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {1} less to cast if it targets a blocking creature.\nTarget creature gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "42510758-6167-420b-bb70-65f914b7a259",
+  "id": "cecb4936-14ca-49f9-b209-6519cab54b30",
+  "lang": "en",
+  "name": "Decode Transmissions",
+  "collector_number": "94",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw two cards and lose 2 life.\nVoid — If a nonland permanent left the battlefield this turn or a spell was warped this turn, instead you draw two cards and each opponent loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "abcb5321-c295-4abf-8622-7de79679d27a",
+  "id": "25520d5a-1a83-42cc-8ace-8b1156019d64",
+  "lang": "en",
+  "name": "Depressurize",
+  "collector_number": "95",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-0 until end of turn. Then if that creature's power is 0 or less, destroy it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "697b8045-0edb-4f7b-a933-4d41ec2b53d5",
+  "id": "153265b4-0ca4-4245-9226-dd1a083ec91c",
+  "lang": "en",
+  "name": "Dubious Delicacy",
+  "collector_number": "96",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Food",
+  "oracle_text": "Flash\nWhen this artifact enters, up to one target creature gets -3/-3 until end of turn.\n{2}, {T}, Sacrifice this artifact: You gain 3 life.\n{2}, {T}, Sacrifice this artifact: Target opponent loses 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "f7d52eac-edc9-464b-a163-07c136aa6e4c",
+  "id": "c69ed7c7-1f49-4299-b3e6-75150258ac59",
+  "lang": "en",
+  "name": "Elegy Acolyte",
+  "collector_number": "97",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Lifelink\nWhenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life.\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Void"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0fad5713-c09c-43d3-9cc0-10c65aead488",
+  "id": "3754fc20-7aaa-437d-97df-d6cf1c29586c",
+  "lang": "en",
+  "name": "Embrace Oblivion",
+  "collector_number": "98",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDestroy target creature or Spacecraft.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "90c5ea2b-d004-4219-b60c-d51bc1a5ee6b",
+  "id": "cc59796b-9025-44b6-a188-cf6684ebffb9",
+  "lang": "en",
+  "name": "Entropic Battlecruiser",
+  "collector_number": "99",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n1+ | Whenever an opponent discards a card, they lose 3 life.\n8+ | Flying, deathtouch\nWhenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life.",
+  "power": "3",
+  "toughness": "10",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "df7500e8-76b4-49b3-a427-9a28ffa14637",
+  "id": "cbb1b46f-72e0-4c2f-8012-74529bd29a0d",
+  "lang": "en",
+  "name": "Faller's Faithful",
+  "collector_number": "100",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, destroy up to one other target creature. If that creature wasn't dealt damage this turn, its controller draws two cards.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1a82be68-3b74-4dfc-9068-3abea61db709",
+  "id": "e94b130d-3547-43c5-a319-5ebc571c2e2d",
+  "lang": "en",
+  "name": "Fell Gravship",
+  "collector_number": "101",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, mill three cards, then return a creature or Spacecraft card from your graveyard to your hand.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n8+ | Flying, lifelink",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Station",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "67821712-e58f-4fee-81af-021059ac72ea",
+  "id": "b3872341-d711-407b-85e4-46ccb99988e1",
+  "lang": "en",
+  "name": "Gravblade Heavy",
+  "collector_number": "102",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "As long as you control an artifact, this creature gets +1/+0 and has deathtouch.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "15c6837c-775b-4b4a-a2f7-9fd79215fa05",
+  "id": "cfa6c57f-a193-48cc-9764-d8348548a111",
+  "lang": "en",
+  "name": "Gravkill",
+  "collector_number": "103",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature or Spacecraft.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9c009b3f-6580-4ab8-84e8-d4cf7a456a02",
+  "id": "2a968f01-36ef-4cf6-b1db-630c9cde2064",
+  "lang": "en",
+  "name": "Gravpack Monoist",
+  "collector_number": "104",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Flying\nWhen this creature dies, create a tapped 2/2 colorless Robot artifact creature token.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "931c2153-e5e5-4642-bff0-f9dadcc24c9a",
+  "id": "817b5b18-beb5-48c8-aa45-0515ff9ca5da",
+  "lang": "en",
+  "name": "Hullcarver",
+  "collector_number": "105",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Assassin",
+  "oracle_text": "Deathtouch",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "64ca59b8-6e90-46c8-8047-6172b9c84226",
+  "id": "ac80cf18-0707-4358-bdd4-0c2b90d0a1d9",
+  "lang": "en",
+  "name": "Hylderblade",
+  "collector_number": "106",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+1.\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, attach this Equipment to target creature you control.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Equip",
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ab1379b7-0016-4d2a-a83b-952666e43b89",
+  "id": "e468d528-6cf0-4563-9da2-e388ba56cb9d",
+  "lang": "en",
+  "name": "Hymn of the Faller",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Surveil 1, then you draw a card and lose 1 life. (To surveil 1, look at the top card of your library. You may put it into your graveyard.)\nVoid — If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil",
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "69a68dec-4b01-4528-81fc-a3c5f5097f72",
+  "id": "e9d30cca-ea33-418f-bba3-5103f1dbd751",
+  "lang": "en",
+  "name": "Insatiable Skittermaw",
+  "collector_number": "108",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Horror",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace",
+   "Void"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b162ccf8-e0c2-46ae-84e7-dff2b6fceec1",
+  "id": "6860556a-6c34-4c41-89ea-f0bc495a159c",
+  "lang": "en",
+  "name": "Lightless Evangel",
+  "collector_number": "109",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Cleric",
+  "oracle_text": "Whenever you sacrifice another creature or artifact, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "de70a6bb-32ed-4a89-a522-c2a71f08fb02",
+  "id": "957ae7aa-98d6-402a-9b20-e3e5b7e8dfe3",
+  "lang": "en",
+  "name": "Monoist Circuit-Feeder",
+  "collector_number": "110",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Nautilus",
+  "oracle_text": "Flying\nWhen this creature enters, until end of turn, target creature you control gets +X/+0 and target creature an opponent controls gets -0/-X, where X is the number of artifacts you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0b4cb111-ecf7-4ff7-a9e3-c944054f3370",
+  "id": "acc503e2-5c3a-4200-beb0-7d193d6c869e",
+  "lang": "en",
+  "name": "Monoist Sentry",
+  "collector_number": "111",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Defender",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e0a35a44-e56d-434e-8043-43d5031b2e84",
+  "id": "f3666a08-d449-496f-969a-bf21d4afbd77",
+  "lang": "en",
+  "name": "Perigee Beckoner",
+  "collector_number": "112",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, until end of turn, another target creature you control gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"\nWarp {1}{B} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "13a8b19b-23bd-4e45-81ff-23371665e4fc",
+  "id": "837d710a-652f-4c60-a52d-d786231160a4",
+  "lang": "en",
+  "name": "Requiem Monolith",
+  "collector_number": "113",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Until end of turn, target creature gains \"Whenever this creature is dealt damage, you draw that many cards and lose that much life.\" That creature's controller may have this artifact deal 1 damage to it. Activate only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "71982b17-1d9a-4f98-b8b5-d232e3a8cf1d",
+  "id": "baeff907-017e-4dee-aae1-19dfaab309de",
+  "lang": "en",
+  "name": "Scrounge for Eternity",
+  "collector_number": "114",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nReturn target creature or Spacecraft card with mana value 5 or less from your graveyard to the battlefield. Then create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "760ede92-a826-4144-9de8-84ba9b8743d1",
+  "id": "e99d6fc0-dcf2-4b25-81c2-02c230a36246",
+  "lang": "en",
+  "name": "Sothera, the Supervoid",
+  "collector_number": "115",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "Whenever a creature you control dies, each opponent chooses a creature they control and exiles it.\nAt the beginning of your end step, if a player controls no creatures, sacrifice Sothera, then put a creature card exiled with it onto the battlefield under your control with two additional +1/+1 counters on it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c3731735-2b78-4a15-bff4-4d8559401f68",
+  "id": "396bca07-82ba-49b7-b79e-7784b3a06d48",
+  "lang": "en",
+  "name": "Sunset Saboteur",
+  "collector_number": "116",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Menace\nWard—Discard a card.\nWhenever this creature attacks, put a +1/+1 counter on target creature an opponent controls.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "f1d826d1-d2da-46ce-b1db-81393c88d865",
+  "id": "b67cdb6e-9a3b-4887-924d-318faa3c443d",
+  "lang": "en",
+  "name": "Susurian Dirgecraft",
+  "collector_number": "117",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, each opponent sacrifices a nontoken creature of their choice.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4f754f11-3b6d-4a4e-86d7-7495e475ef74",
+  "id": "beb97e7b-0ae7-4b08-9ceb-6a7f825bcd49",
+  "lang": "en",
+  "name": "Susurian Voidborn",
+  "collector_number": "118",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Soldier",
+  "oracle_text": "Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.\nWarp {B} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "a6c28bde-10d9-471b-acd0-32a1c6195805",
+  "id": "2a8f583c-88b6-4797-b93e-3086845fc326",
+  "lang": "en",
+  "name": "Swarm Culler",
+  "collector_number": "119",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Warrior",
+  "oracle_text": "Flying\nWhenever this creature becomes tapped, you may sacrifice another creature or artifact. If you do, draw a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "5e8a2416-e311-41ac-a3cd-be1c2441d542",
+  "id": "79f9525a-4cb7-411e-b7b5-2113e93bcbc3",
+  "lang": "en",
+  "name": "Temporal Intervention",
+  "collector_number": "120",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Void — This spell costs {2} less to cast if a nonland permanent left the battlefield this turn or a spell was warped this turn.\nTarget opponent reveals their hand. You choose a nonland card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "3c307122-bc18-41f1-87d5-ae6b3ca9b8b9",
+  "id": "33410410-72f2-49c4-9e63-a72202cd075a",
+  "lang": "en",
+  "name": "Timeline Culler",
+  "collector_number": "121",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Drix Warlock",
+  "oracle_text": "Haste\nYou may cast this card from your graveyard using its warp ability.\nWarp—{B}, Pay 2 life. (You may cast this card from your hand or graveyard for its warp cost. If you do, exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Haste",
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e5e19326-3e90-439c-a3b2-749d43a1af0c",
+  "id": "78c8bc60-1378-4028-8ab1-3286e459bffb",
+  "lang": "en",
+  "name": "Tragic Trajectory",
+  "collector_number": "122",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets -2/-2 until end of turn.\nVoid — That creature gets -10/-10 until end of turn instead if a nonland permanent left the battlefield this turn or a spell was warped this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "12db6263-75c2-442f-a1a5-7af7915f8f9f",
+  "id": "bbcc1d84-9772-475d-924a-75bb54c9bc20",
+  "lang": "en",
+  "name": "Umbral Collar Zealot",
+  "collector_number": "123",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Sacrifice another creature or artifact: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e1e489f6-37e5-469e-bca3-0e9d3fc3fa95",
+  "id": "e96c986c-684c-4546-a9c9-b6b903bda101",
+  "lang": "en",
+  "name": "Virus Beetle",
+  "collector_number": "124",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Insect",
+  "oracle_text": "When this creature enters, each opponent discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "f7afe534-fbb0-4f8b-9e98-aa49d4005465",
+  "id": "6119c016-01b2-44f3-9550-6988324c1d1f",
+  "lang": "en",
+  "name": "Voidforged Titan",
+  "collector_number": "125",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Robot Warrior",
+  "oracle_text": "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, you draw a card and lose 1 life.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7efe9fe5-d93c-46a6-afbd-9655a902c6bc",
+  "id": "4f50bb47-cc4d-4b81-b5f1-817ca8744d12",
+  "lang": "en",
+  "name": "Vote Out",
+  "collector_number": "126",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "39e32fdf-93bf-4390-8275-0d7d10ad7360",
+  "id": "c0838f25-2193-4305-b73a-bf0c0bb4981a",
+  "lang": "en",
+  "name": "Xu-Ifit, Osteoharmonist",
+  "collector_number": "127",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "835abd35-27ea-45fe-b55d-25081c57bd4a",
+  "id": "59cf9f4d-54cd-4cda-9726-65e16100ab46",
+  "lang": "en",
+  "name": "Zero Point Ballad",
+  "collector_number": "128",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures with toughness X or less. You lose X life. If X is 6 or more, return a creature card put into a graveyard this way to the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c0899c12-5462-4ff1-a9e5-d99cffa7c6cc",
+  "id": "29492df8-3077-4ded-a6e2-51d3bd4669b4",
+  "lang": "en",
+  "name": "Bombard",
+  "collector_number": "129",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Bombard deals 4 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cf3234f2-09d7-4d8b-b871-3bf0fcb75b6d",
+  "id": "d96f1c41-3d11-48a8-b962-db46a2d054de",
+  "lang": "en",
+  "name": "Cut Propulsion",
+  "collector_number": "130",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature deals damage to itself equal to its power. If that creature has flying, it deals twice that much damage to itself instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "db0894e1-2644-48d4-8de4-8cc43e940bc1",
+  "id": "ea713f35-6442-4388-8839-2714374fb4b6",
+  "lang": "en",
+  "name": "Debris Field Crusher",
+  "collector_number": "131",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, it deals 3 damage to any target.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n8+ | Flying\n{1}{R}: This Spacecraft gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "2e17cd4c-ebf0-40d0-b52d-b4d84bbcf7b3",
+  "id": "fc779971-24e2-46a8-86be-16f0b244a3d2",
+  "lang": "en",
+  "name": "Devastating Onslaught",
+  "collector_number": "132",
+  "mana_cost": "{X}{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create X tokens that are copies of target artifact or creature you control. Those tokens gain haste until end of turn. Sacrifice them at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0413e0e4-c8f8-44c3-a749-c799766bc8cd",
+  "id": "b9d3b6e8-47c8-49e3-b204-8b659e127bde",
+  "lang": "en",
+  "name": "Drill Too Deep",
+  "collector_number": "133",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Put five charge counters on target Spacecraft or Planet you control.\n• Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "610d006a-3ceb-4136-b92b-a500c74d06b0",
+  "id": "fa232943-818b-4944-be60-2d80c806bf62",
+  "lang": "en",
+  "name": "Frontline War-Rager",
+  "collector_number": "134",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kavu Soldier",
+  "oracle_text": "At the beginning of your end step, if you control two or more tapped creatures, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4b96d003-d3b4-4181-9f50-06a3e6eb1916",
+  "id": "cfee64ef-d22d-4024-bc65-59cbd1731d1c",
+  "lang": "en",
+  "name": "Full Bore",
+  "collector_number": "135",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +3/+2 until end of turn. If that creature was cast for its warp cost, it also gains trample and haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "dfe8f77a-cc26-438b-92ae-2ca7a91f813b",
+  "id": "5bbce9fb-401f-4e78-acd5-9d3b506687fd",
+  "lang": "en",
+  "name": "Galvanizing Sawship",
+  "collector_number": "136",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 3+.)\n3+ | Flying, haste",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4c376349-1a50-4215-8a40-f702da81eb7b",
+  "id": "b68010e2-7810-43cb-a52e-e73b1834e54e",
+  "lang": "en",
+  "name": "Invasive Maneuvers",
+  "collector_number": "137",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Invasive Maneuvers deals 3 damage to target creature. It deals 5 damage instead if you control a Spacecraft.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "528fe479-dab9-4cf8-bda0-1d226a644366",
+  "id": "7a5a7e89-50e3-43cb-af93-d7d80a630c11",
+  "lang": "en",
+  "name": "Kav Landseeker",
+  "collector_number": "138",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kavu Soldier",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, create a Lander token. At the beginning of the end step on your next turn, sacrifice that token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1972e0db-e595-4ec2-b97c-902561bb275b",
+  "id": "1da2a740-e4ff-4661-ba57-39b15c58e26e",
+  "lang": "en",
+  "name": "Kavaron Harrier",
+  "collector_number": "139",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "Whenever this creature attacks, you may pay {2}. If you do, create a 2/2 colorless Robot artifact creature token that's tapped and attacking. Sacrifice that token at end of combat.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c1f1ba17-b5e8-4bb3-a767-befd52e2db72",
+  "id": "617038a8-0544-4d0e-8ff1-c786e60ecd59",
+  "lang": "en",
+  "name": "Kavaron Skywarden",
+  "collector_number": "140",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Kavu Soldier",
+  "oracle_text": "Reach\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach",
+   "Void"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "3ebb8542-5d1d-4f0b-92a9-5a98425860fd",
+  "id": "f5e92cdd-75df-499e-94f7-22287f1000b3",
+  "lang": "en",
+  "name": "Kavaron Turbodrone",
+  "collector_number": "141",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot Scout",
+  "oracle_text": "{T}: Target creature you control gets +1/+1 and gains haste until end of turn. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "118c4be1-2204-4133-a80e-990ef96c7e35",
+  "id": "5a22024c-2c0f-4487-98d1-ee89cf3dba89",
+  "lang": "en",
+  "name": "Lithobraking",
+  "collector_number": "142",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Create a Lander token. Then you may sacrifice an artifact. When you do, Lithobraking deals 2 damage to each creature. (A Lander token is an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "86e0e718-82b5-4c99-9837-1b4d8729a27e",
+  "id": "474c067f-eb24-4ae8-b4c0-f6f8e24cdb2a",
+  "lang": "en",
+  "name": "Melded Moxite",
+  "collector_number": "143",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, you may discard a card. If you do, draw two cards.\n{3}, Sacrifice this artifact: Create a tapped 2/2 colorless Robot artifact creature token.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c71d3775-0c71-4e37-979d-35e319f357f0",
+  "id": "3ddc240a-62df-4773-98d7-48a9adaf1846",
+  "lang": "en",
+  "name": "Memorial Team Leader",
+  "collector_number": "144",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kavu Soldier",
+  "oracle_text": "During your turn, other creatures you control get +1/+0.\nWarp {1}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "10dda10f-2549-47e5-9a8b-fb414cf38d3f",
+  "id": "a14ecd13-325a-4555-b1dd-d0d0d0826031",
+  "lang": "en",
+  "name": "Memorial Vault",
+  "collector_number": "145",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice another artifact: Exile the top X cards of your library, where X is one plus the mana value of the sacrificed artifact. You may play those cards this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "d0e58b8e-2c41-4602-a905-c2a6086ecf70",
+  "id": "7b80b9c9-a871-4c04-b8be-feb81a900591",
+  "lang": "en",
+  "name": "Molecular Modifier",
+  "collector_number": "146",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kavu Artificer",
+  "oracle_text": "At the beginning of combat on your turn, target creature you control gets +1/+0 and gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "724b4a59-9c69-4f2b-a436-72183c62f1ff",
+  "id": "0ee509dd-9fba-4b6d-a9d4-cc8bf5822ddd",
+  "lang": "en",
+  "name": "Nebula Dragon",
+  "collector_number": "147",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, it deals 3 damage to any target.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9635d79e-62ec-4d80-ae37-2793489cc13b",
+  "id": "424af0d0-398c-4d78-9ad5-2171bf1bcbd1",
+  "lang": "en",
+  "name": "Nova Hellkite",
+  "collector_number": "148",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste\nWhen this creature enters, it deals 1 damage to target creature an opponent controls.\nWarp {2}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste",
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4f10b164-6d36-4935-92e7-53be73ac4c8a",
+  "id": "2dc7cc17-5319-4694-99c6-8c56a0b40a44",
+  "lang": "en",
+  "name": "Orbital Plunge",
+  "collector_number": "149",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Orbital Plunge deals 6 damage to target creature. If excess damage was dealt this way, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "72e8c978-f66d-42e1-ac5f-d1c307d7b93c",
+  "id": "90209957-95db-4b59-979a-316d14ef876c",
+  "lang": "en",
+  "name": "Oreplate Pangolin",
+  "collector_number": "150",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Pangolin",
+  "oracle_text": "Whenever another artifact you control enters, you may pay {1}. If you do, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4eedf21c-0ad1-48da-a9fe-2ffdbf8371e9",
+  "id": "d2948913-817b-4715-92d5-ed3cde347be7",
+  "lang": "en",
+  "name": "Pain for All",
+  "collector_number": "151",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhen this Aura enters, enchanted creature deals damage equal to its power to any other target.\nWhenever enchanted creature is dealt damage, it deals that much damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ac5258c1-5b46-4892-a445-bfd56875f039",
+  "id": "a1a1834b-76c2-4496-b8c5-18b69ab34c4c",
+  "lang": "en",
+  "name": "Plasma Bolt",
+  "collector_number": "152",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Plasma Bolt deals 2 damage to any target.\nVoid — Plasma Bolt deals 3 damage instead if a nonland permanent left the battlefield this turn or a spell was warped this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ebbf84f7-d142-4de5-bfc1-ea86f082d733",
+  "id": "4b146c78-403f-48c8-941d-41114498bb89",
+  "lang": "en",
+  "name": "Possibility Technician",
+  "collector_number": "153",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kavu Artificer",
+  "oracle_text": "Whenever this creature or another Kavu you control enters, exile the top card of your library. For as long as that card remains exiled, you may play it if you control a Kavu.\nWarp {1}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "94c9aea7-564d-4fc8-ae14-7b22cba18b95",
+  "id": "b7b2fa48-cd2d-42ea-afd8-8cbd7a1bcdab",
+  "lang": "en",
+  "name": "Red Tiger Mechan",
+  "collector_number": "154",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot Cat",
+  "oracle_text": "Haste\nWarp {1}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "69e8333a-bddf-49e2-9c39-3dc46fec81e0",
+  "id": "830d5532-3b24-470e-912f-f0f5df1cb530",
+  "lang": "en",
+  "name": "Remnant Elemental",
+  "collector_number": "155",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Reach\nLandfall — Whenever a land you control enters, this creature gets +2/+0 until end of turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "05bbd557-e2c0-4855-8fe6-00527fa39878",
+  "id": "3edd0515-dcc4-4cb5-8b54-9c00173d8a6d",
+  "lang": "en",
+  "name": "Rig for War",
+  "collector_number": "156",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+0 and gains reach and first strike until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "78ac1e6c-2704-4844-9e87-642324c23997",
+  "id": "1111173b-ea49-4de4-b5b0-07d768c626b9",
+  "lang": "en",
+  "name": "Roving Actuator",
+  "collector_number": "157",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Void — When this creature enters, if a nonland permanent left the battlefield this turn or a spell was warped this turn, exile up to one target instant or sorcery card with mana value 2 or less from your graveyard. Copy it. You may cast the copy without paying its mana cost.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "5020628c-5e47-4a83-89c3-7bf5726e69ad",
+  "id": "91d7a4c2-1a4b-4e9f-b543-225b6906752f",
+  "lang": "en",
+  "name": "Ruinous Rampage",
+  "collector_number": "158",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Ruinous Rampage deals 3 damage to each opponent.\n• Exile all artifacts with mana value 3 or less.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9ad956c8-71d3-436f-961e-e2dfc1d2ca70",
+  "id": "7ce58765-d2f4-4fbf-8635-580c9400ff2e",
+  "lang": "en",
+  "name": "Rust Harvester",
+  "collector_number": "159",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Menace\n{2}, {T}, Exile an artifact card from your graveyard: Put a +1/+1 counter on this creature, then it deals damage equal to its power to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7f1edf4c-46a1-426d-8ce9-757a4c27367d",
+  "id": "155dcf54-8fdb-4715-97dc-4eb5d3d80d78",
+  "lang": "en",
+  "name": "Slagdrill Scrapper",
+  "collector_number": "160",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Scout",
+  "oracle_text": "{2}, {T}, Sacrifice another artifact or land: Draw a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4c9d9d47-1eb6-4981-ba83-d5ec04906e71",
+  "id": "2a34c71b-8d3c-435b-9cf8-4902f997d10d",
+  "lang": "en",
+  "name": "Systems Override",
+  "collector_number": "161",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target artifact or creature until end of turn. Untap that permanent. It gains haste until end of turn. If it's a Spacecraft, put ten charge counters on it. If you do, remove ten charge counters from it at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b5ae8016-92ed-4ae8-83a8-65068defc616",
+  "id": "44607ed3-9523-40ac-9f61-0edd011cf762",
+  "lang": "en",
+  "name": "Tannuk, Steadfast Second",
+  "collector_number": "162",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Kavu Pilot",
+  "oracle_text": "Other creatures you control have haste.\nArtifact cards and red creature cards in your hand have warp {2}{R}. (You may cast a card from your hand for its warp cost. Exile that permanent at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cdda2f04-d59e-4ef8-a26d-964d80750940",
+  "id": "1d18dc06-16f0-4a3b-8d52-dbf4aa2c393d",
+  "lang": "en",
+  "name": "Terminal Velocity",
+  "collector_number": "163",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may put an artifact or creature card from your hand onto the battlefield. That permanent gains haste, \"When this permanent leaves the battlefield, it deals damage equal to its mana value to each creature,\" and \"At the beginning of your end step, sacrifice this permanent.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c08e0958-8fa2-49c7-ab17-a70dfc1ef33a",
+  "id": "13fe3358-fd68-4245-a2ad-aa9200cf4655",
+  "lang": "en",
+  "name": "Terrapact Intimidator",
+  "collector_number": "164",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kavu Scout",
+  "oracle_text": "When this creature enters, target opponent may have you create two Lander tokens. If they don't, put two +1/+1 counters on this creature. (A Lander token is an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "03f04c2c-1036-497e-8b13-06c61b0b0ba6",
+  "id": "dbb25585-6048-4a85-828e-675bf0da6508",
+  "lang": "en",
+  "name": "Territorial Bruntar",
+  "collector_number": "165",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Reach\nLandfall — Whenever a land you control enters, exile cards from the top of your library until you exile a nonland card. You may cast that card this turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e15c78d4-6fb1-4bd3-8219-c66b83fcaba1",
+  "id": "36afe3b1-43a2-47b4-bc0a-24efb1e2e5a0",
+  "lang": "en",
+  "name": "Vaultguard Trooper",
+  "collector_number": "166",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Kavu Soldier",
+  "oracle_text": "At the beginning of your end step, if you control two or more tapped creatures, you may discard your hand. If you do, draw two cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c947171b-ed9e-4b83-af45-bd595a8d84ee",
+  "id": "9e5957f4-1cae-4989-8b40-27fc6e2fcf5e",
+  "lang": "en",
+  "name": "Warmaker Gunship",
+  "collector_number": "167",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)\n6+ | Flying",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e48a8160-cffe-4e00-a3e9-a59d7fc7b3a2",
+  "id": "a058f1a6-318c-4bba-981e-ace079ada806",
+  "lang": "en",
+  "name": "Weapons Manufacturing",
+  "collector_number": "168",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "926d52a5-4db1-46ce-9567-17c28bf56ae7",
+  "id": "cddb48cc-8eb1-47ce-90f0-7aad1e93e2c4",
+  "lang": "en",
+  "name": "Weftstalker Ardent",
+  "collector_number": "169",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drix Artificer",
+  "oracle_text": "Whenever another creature or artifact you control enters, this creature deals 1 damage to each opponent.\nWarp {R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6d4d98a8-a5a3-4cc1-9277-c45dafe40ea0",
+  "id": "8d5cd0be-4337-4aba-a4f6-5adab7735a73",
+  "lang": "en",
+  "name": "Zookeeper Mechan",
+  "collector_number": "170",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "{T}: Add {R}.\n{6}{R}: Target creature you control gets +4/+0 until end of turn. Activate only as a sorcery.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "52c6afc6-aff1-46a8-b1ea-b183facec1ae",
+  "id": "bf05e378-7a0c-49e3-8c6e-c0fd56796434",
+  "lang": "en",
+  "name": "Atmospheric Greenhouse",
+  "collector_number": "171",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, put a +1/+1 counter on each creature you control.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n8+ | Flying, trample",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6fa78914-85b3-46fd-977a-0e5b4d29eca4",
+  "id": "800ee479-c1dc-4dd0-9b98-436c78997958",
+  "lang": "en",
+  "name": "Bioengineered Future",
+  "collector_number": "172",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nEach creature you control enters with an additional +1/+1 counter on it for each land that entered the battlefield under your control this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "3abd2342-f783-4871-ac78-1a54b35722c2",
+  "id": "6d73a4a8-5d52-4c12-a96a-45cd202bcc62",
+  "lang": "en",
+  "name": "Biosynthic Burst",
+  "collector_number": "173",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ab282bb1-900e-40b8-9821-8e2de88927bc",
+  "id": "2ee859bd-d99c-4b1d-9372-7ff4fc1e8c6a",
+  "lang": "en",
+  "name": "Blooming Stinger",
+  "collector_number": "174",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Scorpion",
+  "oracle_text": "Deathtouch\nWhen this creature enters, another target creature you control gains deathtouch until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c90da077-de8c-4402-abfc-b63dd15853da",
+  "id": "08b1d019-65ab-4dea-9076-041fd6338a35",
+  "lang": "en",
+  "name": "Broodguard Elite",
+  "collector_number": "175",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Knight",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhen this creature leaves the battlefield, put its counters on target creature you control.\nWarp {X}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "032fdd08-2ea7-442e-8162-0a8e5a585253",
+  "id": "a8a77351-9115-470f-8141-222c1916b337",
+  "lang": "en",
+  "name": "Close Encounter",
+  "collector_number": "176",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, choose a creature you control or a warped creature card you own in exile.\nClose Encounter deals damage equal to the power of the chosen creature or card to target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "57b75be4-9229-4a48-a59e-a0f812f38637",
+  "id": "e0a104c5-61fb-4733-97ab-a31a15a49443",
+  "lang": "en",
+  "name": "Diplomatic Relations",
+  "collector_number": "177",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+0 and gains vigilance until end of turn. It deals damage equal to its power to target creature an opponent controls.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "583102f8-7232-4fbb-a715-087448536bb2",
+  "id": "1beb7566-305e-4091-bdc4-cf4c789ac05a",
+  "lang": "en",
+  "name": "Drix Fatemaker",
+  "collector_number": "178",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drix Wizard",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on target creature.\nEach creature you control with a +1/+1 counter on it has trample.\nWarp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b907d375-b715-446b-8966-79959feb9f58",
+  "id": "90741ec9-6893-42d4-b510-8664666094e3",
+  "lang": "en",
+  "name": "Edge Rover",
+  "collector_number": "179",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Scout",
+  "oracle_text": "Reach\nWhen this creature dies, each player creates a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "92226fd2-ad93-4722-89a0-ca88ea03e1b4",
+  "id": "64fb2981-86ed-478a-89cd-c6bb078a5bc7",
+  "lang": "en",
+  "name": "Eumidian Terrabotanist",
+  "collector_number": "180",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, you gain 1 life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "2f3f5a1c-8b88-4080-bd80-14db4d6c8c50",
+  "id": "011bd7d8-6d60-482a-91b7-d3f0aad13b71",
+  "lang": "en",
+  "name": "Eusocial Engineering",
+  "collector_number": "181",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 2/2 colorless Robot artifact creature token.\nWarp {1}{G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e7f53928-a4cc-41ed-877d-b72d786e77d9",
+  "id": "2934c9c8-d23a-462b-83d5-94e88c8663ac",
+  "lang": "en",
+  "name": "Famished Worldsire",
+  "collector_number": "182",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Ward {3}\nDevour land 3 (As this creature enters, you may sacrifice any number of lands. It enters with three times that many +1/+1 counters on it.)\nWhen this creature enters, look at the top X cards of your library, where X is this creature's power. Put any number of land cards from among them onto the battlefield tapped, then shuffle.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ward",
+   "Devour"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6a4ef075-9254-4d36-9572-622833fae54e",
+  "id": "c72d85e9-a0bc-4f73-8d73-c58843577f4e",
+  "lang": "en",
+  "name": "Frenzied Baloth",
+  "collector_number": "183",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This spell can't be countered.\nTrample, haste\nCreature spells you control can't be countered.\nCombat damage can't be prevented.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ce25dd89-dcc7-4576-b148-ef4c1cd5290c",
+  "id": "9dc9559f-cece-4c85-807c-158291666007",
+  "lang": "en",
+  "name": "Fungal Colossus",
+  "collector_number": "184",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Fungus Beast",
+  "oracle_text": "This spell costs {X} less to cast, where X is the number of differently named lands you control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "86746a84-3e8a-44b4-8494-60cbee9816b5",
+  "id": "85b898d2-050f-49a2-87af-07d54d105336",
+  "lang": "en",
+  "name": "Galactic Wayfarer",
+  "collector_number": "185",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "When this creature enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0a356d04-2e86-435b-9766-27b93b468a61",
+  "id": "ce7a8eec-a029-4ee1-b2d6-405d903d4640",
+  "lang": "en",
+  "name": "Gene Pollinator",
+  "collector_number": "186",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot Insect",
+  "oracle_text": "{T}, Tap an untapped permanent you control: Add one mana of any color.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "8735c62d-1508-4bdc-a5d0-f7c68d892a5e",
+  "id": "fcde173a-6314-4904-bddd-68b2ab1e4867",
+  "lang": "en",
+  "name": "Germinating Wurm",
+  "collector_number": "187",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Plant Wurm",
+  "oracle_text": "When this creature enters, you gain 2 life.\nWarp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "300e48df-7f7f-47ff-b450-8ba7bd1b1c67",
+  "id": "d3291c51-e963-4970-813d-9a06a47aa71e",
+  "lang": "en",
+  "name": "Glacier Godmaw",
+  "collector_number": "188",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Trample\nWhen this creature enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nLandfall — Whenever a land you control enters, creatures you control get +1/+1 and gain vigilance and haste until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0ebec97e-3cb1-41e2-a693-0febb5623016",
+  "id": "e320abed-f145-42d3-b402-4f82e3a56389",
+  "lang": "en",
+  "name": "Harmonious Grovestrider",
+  "collector_number": "189",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nHarmonious Grovestrider's power and toughness are each equal to the number of lands you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "103e0b63-fbde-4054-91f7-dd04b40b59ef",
+  "id": "c14137a4-2d44-444c-ad50-e2edf9380571",
+  "lang": "en",
+  "name": "Hemosymbic Mite",
+  "collector_number": "190",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Mite",
+  "oracle_text": "Whenever this creature becomes tapped, another target creature you control gets +X/+X until end of turn, where X is this creature's power.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b9650a0e-5795-42ff-84c6-6040e5cf4c90",
+  "id": "e6c1ed0c-0c0d-47a7-8ebc-67854cb226e0",
+  "lang": "en",
+  "name": "Icecave Crasher",
+  "collector_number": "191",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nLandfall — Whenever a land you control enters, this creature gets +1/+0 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f",
+  "id": "d9482aab-6ddf-48e1-84fa-b13d5ff81e69",
+  "lang": "en",
+  "name": "Icetill Explorer",
+  "collector_number": "192",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Scout",
+  "oracle_text": "You may play an additional land on each of your turns.\nYou may play lands from your graveyard.\nLandfall — Whenever a land you control enters, mill a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill",
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "94023b23-339a-426e-85cc-cc361ef68754",
+  "id": "809df0ea-deff-47b9-83df-cc1f360d377e",
+  "lang": "en",
+  "name": "Intrepid Tenderfoot",
+  "collector_number": "193",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Citizen",
+  "oracle_text": "{3}: Put a +1/+1 counter on this creature. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b3f3d55c-a3f6-441b-a380-60c0734dc514",
+  "id": "d6083f43-58dc-46fc-aeff-347b1080417b",
+  "lang": "en",
+  "name": "Larval Scoutlander",
+  "collector_number": "194",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, you may sacrifice a land or Lander. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "56035e66-e730-436d-8de2-4ded7fd1b51e",
+  "id": "24553e98-29a9-47e3-91c7-9add708d9ad1",
+  "lang": "en",
+  "name": "Lashwhip Predator",
+  "collector_number": "195",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Plant Beast",
+  "oracle_text": "This spell costs {2} less to cast if your opponents control three or more creatures.\nReach",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "16156274-8dc0-439c-94c4-e8c89bbb5687",
+  "id": "0d2c95bd-79af-4a23-b265-62cc0b164e3e",
+  "lang": "en",
+  "name": "Loading Zone",
+  "collector_number": "196",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If one or more counters would be put on a creature, Spacecraft, or Planet you control, twice that many of each of those kinds of counters are put on it instead.\nWarp {G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "046b60da-0a14-40b0-a36c-5328f6b8972b",
+  "id": "df61aa0c-effc-4d57-be19-876a82c41d33",
+  "lang": "en",
+  "name": "Meltstrider Eulogist",
+  "collector_number": "197",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Soldier",
+  "oracle_text": "Whenever a creature you control with a +1/+1 counter on it dies, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1d6742a3-592b-4e67-8cc6-56e2962ad7c7",
+  "id": "d75629cb-91e2-46fa-9c80-6feb29e1ceb8",
+  "lang": "en",
+  "name": "Meltstrider's Gear",
+  "collector_number": "198",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+1 and has reach.\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6f9bc0c6-1792-4771-a839-95a22d9c699a",
+  "id": "53c08af4-b975-4d9d-baba-73e6727f2778",
+  "lang": "en",
+  "name": "Meltstrider's Resolve",
+  "collector_number": "199",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhen this Aura enters, enchanted creature fights up to one target creature an opponent controls. (Each deals damage equal to its power to the other.)\nEnchanted creature gets +0/+2 and can't be blocked by more than one creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "8e025cda-71c5-4d06-8436-decd408667af",
+  "id": "f32302f1-b54f-4489-9d0b-9b771e59da06",
+  "lang": "en",
+  "name": "Mightform Harmonizer",
+  "collector_number": "200",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, double the power of target creature you control until end of turn.\nWarp {2}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Warp",
+   "Double",
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "50d6fd91-23d3-4d32-804f-6233e4386904",
+  "id": "209c591a-4ab2-4e89-9523-a7b766cf4e51",
+  "lang": "en",
+  "name": "Ouroboroid",
+  "collector_number": "201",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Plant Wurm",
+  "oracle_text": "At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "37bd9e54-c93e-4fec-9b21-6940da75ab7a",
+  "id": "a70d0877-1a1e-436b-bf8c-0ff6df9efc6a",
+  "lang": "en",
+  "name": "Pull Through the Weft",
+  "collector_number": "202",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target nonland permanent cards from your graveyard to your hand, then return up to two target land cards from your graveyard to the battlefield tapped.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "5f532b7f-cb76-4be7-b361-0106c561dcb2",
+  "id": "703ad0f3-bd05-42b0-85fb-0cd37807dc91",
+  "lang": "en",
+  "name": "Sami's Curiosity",
+  "collector_number": "203",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 2 life. Create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "003d9c17-5d5c-469f-ad87-d78faf55e025",
+  "id": "2fc7946d-37b0-4dc8-9daa-8d2204d8e4d2",
+  "lang": "en",
+  "name": "Seedship Agrarian",
+  "collector_number": "204",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Scientist",
+  "oracle_text": "Whenever this creature becomes tapped, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c6d89c4a-351f-4d63-ba57-b978a695191e",
+  "id": "d060d95f-f33a-4fc0-b002-c394d4cd82ce",
+  "lang": "en",
+  "name": "Seedship Impact",
+  "collector_number": "205",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment. If its mana value was 2 or less, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "709b9f76-0ea5-456c-b1db-2cf517370fde",
+  "id": "bbece737-bd4f-4dc8-bf5c-f77930246ab1",
+  "lang": "en",
+  "name": "Shattered Wings",
+  "collector_number": "206",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact, enchantment, or creature with flying. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6bb7419b-e085-4616-8e5c-4ed08cb2b4c1",
+  "id": "dfea9941-3675-4c0f-bc4d-981c28deed36",
+  "lang": "en",
+  "name": "Skystinger",
+  "collector_number": "207",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Warrior",
+  "oracle_text": "Reach\nWhenever this creature blocks a creature with flying, this creature gets +5/+0 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "bcd086ce-de5c-4b34-92a1-ece22055e479",
+  "id": "dc0cb4b6-cc20-49ea-84b2-2f3af3b0a19e",
+  "lang": "en",
+  "name": "Sledge-Class Seedship",
+  "collector_number": "208",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nWhenever this Spacecraft attacks, you may put a creature card from your hand onto the battlefield.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "981138d0-bf61-406a-85be-68cc5e58796c",
+  "id": "7cbbab6c-43ae-4e50-97ce-532a3316591a",
+  "lang": "en",
+  "name": "Tapestry Warden",
+  "collector_number": "209",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "Vigilance\nEach creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.\nEach creature you control with toughness greater than its power stations permanents using its toughness rather than its power.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4ac94586-3ac7-4ade-af31-ad0d0e3ffc4a",
+  "id": "26008c7d-5dbe-4da2-b475-4dd307e7bc68",
+  "lang": "en",
+  "name": "Terrasymbiosis",
+  "collector_number": "210",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this only once each turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "0863c4bc-1e3e-4ff9-8877-88d4021c85e5",
+  "id": "0b7f934f-8eb4-408b-a55f-245ec5cc4a8a",
+  "lang": "en",
+  "name": "Thawbringer",
+  "collector_number": "211",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Scout",
+  "oracle_text": "When this creature enters or dies, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e4be4071-7910-460f-90f3-6c4d8cc9db65",
+  "id": "349a2211-2b23-418d-a1ef-1c72ad2e171d",
+  "lang": "en",
+  "name": "Alpharael, Dreaming Acolyte",
+  "collector_number": "212",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "When Alpharael enters, draw two cards. Then discard two cards unless you discard an artifact card.\nDuring your turn, Alpharael has deathtouch.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b395925b-2456-454e-9262-3b55c9f2799a",
+  "id": "7edcef2c-029c-46bd-bfeb-ff56a57dd63a",
+  "lang": "en",
+  "name": "Biomechan Engineer",
+  "collector_number": "213",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Artificer",
+  "oracle_text": "When this creature enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\n{8}: Draw two cards and create a 2/2 colorless Robot artifact creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "78de77ef-c325-4342-869f-042921229577",
+  "id": "127c221f-94e7-4a0e-a7a6-79ef399862d3",
+  "lang": "en",
+  "name": "Biotech Specialist",
+  "collector_number": "214",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Scientist",
+  "oracle_text": "When this creature enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")\nWhenever you sacrifice an artifact, this creature deals 2 damage to target opponent.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "99d8c5f9-ad8f-450e-9a7c-51a4c0ca5043",
+  "id": "5e07d3c6-60a5-44d1-a926-6414be85bd50",
+  "lang": "en",
+  "name": "Cosmogoyf",
+  "collector_number": "215",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental Lhurgoyf",
+  "oracle_text": "Cosmogoyf's power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1.",
+  "power": "*",
+  "toughness": "1+*",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "618a2272-62e0-4d0e-834d-7b81719eba12",
+  "id": "994ca692-7138-4dcb-bf46-5da530f86036",
+  "lang": "en",
+  "name": "Dyadrine, Synthesis Amalgam",
+  "collector_number": "216",
+  "mana_cost": "{X}{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact Creature — Construct",
+  "oracle_text": "Trample\nDyadrine enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\nWhenever you attack, you may remove a +1/+1 counter from each of two creatures you control. If you do, draw a card and create a 2/2 colorless Robot artifact creature token.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "bf3a0585-3976-4078-8beb-6afa79f97027",
+  "id": "40f0ecf7-f49e-46ff-aa5b-9ff5361b72c5",
+  "lang": "en",
+  "name": "Genemorph Imago",
+  "collector_number": "217",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "Flying\nLandfall — Whenever a land you control enters, target creature has base power and toughness 3/3 until end of turn. If you control six or more lands, that creature has base power and toughness 6/6 until end of turn instead.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Landfall",
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6846448b-d5a0-4ae0-bb11-ea7fa6ed2558",
+  "id": "683d6eba-7f98-4105-b318-7f2290012f32",
+  "lang": "en",
+  "name": "Haliya, Ascendant Cadet",
+  "collector_number": "218",
+  "mana_cost": "{2}{G}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Whenever Haliya enters or attacks, put a +1/+1 counter on target creature you control.\nWhenever one or more creatures you control with +1/+1 counters on them deal combat damage to a player, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cda39514-86c9-483e-8d95-fd08138ce33a",
+  "id": "5688894a-bbec-476b-ae2e-94000be258d0",
+  "lang": "en",
+  "name": "Infinite Guideline Station",
+  "collector_number": "219",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "When Infinite Guideline Station enters, create a tapped 2/2 colorless Robot artifact creature token for each multicolored permanent you control.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)\n12+ | Flying\nWhenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.",
+  "power": "7",
+  "toughness": "15",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ded2b1b7-8c12-4f6f-a3be-a8f7b62b0819",
+  "id": "198211af-f413-4e9b-9baf-4b4fcb81eadc",
+  "lang": "en",
+  "name": "Interceptor Mechan",
+  "collector_number": "220",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Flying\nWhen this creature enters, return target artifact or creature card from your graveyard to your hand.\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Void"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "6c05b882-51d9-43d8-93b8-c3317590f76a",
+  "id": "5546c044-5826-48c3-9d28-866f3c3c5f2c",
+  "lang": "en",
+  "name": "Mm'menon, Uthros Exile",
+  "collector_number": "221",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Jellyfish Advisor",
+  "oracle_text": "Flying\nWhenever an artifact you control enters, put a +1/+1 counter on target creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9fdd445a-c8e1-4309-9d74-374676fcac1d",
+  "id": "42d5034f-18f0-4d57-9840-6be52c286247",
+  "lang": "en",
+  "name": "Mutinous Massacre",
+  "collector_number": "222",
+  "mana_cost": "{3}{B}{B}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn. (Zero is even.)",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "522e8db5-857e-492f-afed-d60cd2ce3dcd",
+  "id": "3c922347-f05f-40a4-bbee-6bc02a1e0de5",
+  "lang": "en",
+  "name": "Pinnacle Emissary",
+  "collector_number": "223",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Whenever you cast an artifact spell, create a 1/1 colorless Drone artifact creature token with flying and \"This token can block only creatures with flying.\"\nWarp {U/R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "76f5445a-5193-4794-8593-b44f961334b6",
+  "id": "011374c3-f69d-4573-8c32-5bd0fe083d6a",
+  "lang": "en",
+  "name": "Ragost, Deft Gastronaut",
+  "collector_number": "224",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Lobster Citizen",
+  "oracle_text": "Artifacts you control are Foods in addition to their other types and have \"{2}, {T}, Sacrifice this artifact: You gain 3 life.\"\n{1}, {T}, Sacrifice a Food: Ragost deals 3 damage to each opponent.\nAt the beginning of each end step, if you gained life this turn, untap Ragost.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "470c16c5-b078-47f5-89b0-42991e1f7157",
+  "id": "75c38cc9-07de-46d4-8195-f04b2b7e0fee",
+  "lang": "en",
+  "name": "Sami, Ship's Engineer",
+  "collector_number": "225",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "At the beginning of your end step, if you control two or more tapped creatures, create a tapped 2/2 colorless Robot artifact creature token.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c4175a34-70bb-47e5-8406-efdc4d2cd079",
+  "id": "bed64207-9193-4770-8f8f-e3203289d5a6",
+  "lang": "en",
+  "name": "Sami, Wildcat Captain",
+  "collector_number": "226",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Artificer Rogue",
+  "oracle_text": "Double strike, vigilance\nSpells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Double strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "15c994b9-901a-46d6-804b-24560a14a481",
+  "id": "1abc176f-2ccf-4371-b4b5-030dd99ff7fc",
+  "lang": "en",
+  "name": "Seedship Broodtender",
+  "collector_number": "227",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Citizen",
+  "oracle_text": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\n{3}{B}{G}, Sacrifice this creature: Return target creature or Spacecraft card from your graveyard to the battlefield. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "e1976b6c-7e43-4f4a-b082-f95495a1b260",
+  "id": "a34012e3-ec7a-4713-a2c2-f8efff49e364",
+  "lang": "en",
+  "name": "Singularity Rupture",
+  "collector_number": "228",
+  "mana_cost": "{3}{U}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures, then any number of target players each mill half their library, rounded down.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "241117a0-8305-48bb-9cb9-9b01e86e08f7",
+  "id": "edb8dc2a-ddce-48fa-b57e-0e57c87c6671",
+  "lang": "en",
+  "name": "Space-Time Anomaly",
+  "collector_number": "229",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills cards equal to your life total.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "94e8791b-e72f-4aed-b761-826779337168",
+  "id": "ba9f6d16-ee3e-4fbb-b78a-6292188eb61f",
+  "lang": "en",
+  "name": "Station Monitor",
+  "collector_number": "230",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Artificer",
+  "oracle_text": "Whenever you cast your second spell each turn, create a 1/1 colorless Drone artifact creature token with flying and \"This token can block only creatures with flying.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9e597063-c077-4236-a9e4-b0721b24677f",
+  "id": "49554198-549b-4066-86ce-77a03fda0a2f",
+  "lang": "en",
+  "name": "Syr Vondam, Sunstar Exemplar",
+  "collector_number": "231",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Vigilance, menace\nWhenever another creature you control dies or is put into exile, put a +1/+1 counter on Syr Vondam and you gain 1 life.\nWhen Syr Vondam dies or is put into exile while its power is 4 or greater, destroy up to one target nonland permanent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "28225bae-2d96-4352-b256-0c2ff4ef65e9",
+  "id": "ea954205-5ff5-493b-bf30-6212042c2bc9",
+  "lang": "en",
+  "name": "Syr Vondam, the Lucent",
+  "collector_number": "232",
+  "mana_cost": "{2}{W}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Deathtouch, lifelink\nWhenever Syr Vondam enters or attacks, other creatures you control get +1/+0 and gain deathtouch until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "76cb1912-3791-44b8-b594-b92dab21bafc",
+  "id": "52498b7b-0389-4e7b-b29f-7ac86aab9229",
+  "lang": "en",
+  "name": "Tannuk, Memorial Ensign",
+  "collector_number": "233",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Kavu Pilot",
+  "oracle_text": "Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cef5361a-a189-4e05-a8b8-fc764aed73b9",
+  "id": "3a5ed010-cb17-45df-b169-ebc807dae534",
+  "lang": "en",
+  "name": "All-Fates Scroll",
+  "collector_number": "234",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color.\n{7}, {T}, Sacrifice this artifact: Draw X cards, where X is the number of differently named lands you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1bd584d5-4e11-428c-b51e-462e4292b07f",
+  "id": "4bb8f2ef-4398-4a07-9130-5005356a3b4a",
+  "lang": "en",
+  "name": "Bygone Colossus",
+  "collector_number": "235",
+  "mana_cost": "{9}",
+  "cmc": 9.0,
+  "type_line": "Artifact Creature — Robot Giant",
+  "oracle_text": "Warp {3} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "power": "9",
+  "toughness": "9",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Warp"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "1ac6fabb-71db-442f-8c14-ba9e659f906c",
+  "id": "8ef269a0-1cb9-4901-81e6-43db3ae3756c",
+  "lang": "en",
+  "name": "Chrome Companion",
+  "collector_number": "236",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Dog",
+  "oracle_text": "Whenever this creature becomes tapped, you gain 1 life.\n{2}, {T}: Put target card from a graveyard on the bottom of its owner's library.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b75ca527-4494-4957-b2e3-8c590df42e95",
+  "id": "0efe5342-42b7-4f49-b4b4-d77055508c4d",
+  "lang": "en",
+  "name": "Dauntless Scrapbot",
+  "collector_number": "237",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "When this creature enters, exile each opponent's graveyard. Create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "afc9436b-8cad-4916-929d-ff33a37b42d5",
+  "id": "6133355c-3dcf-466a-b771-fe6c44d4fa4d",
+  "lang": "en",
+  "name": "Dawnsire, Sunstar Dreadnought",
+  "collector_number": "238",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 20+.)\n10+ | Whenever you attack, Dawnsire deals 100 damage to up to one target creature or planeswalker.\n20+ | Flying",
+  "power": "20",
+  "toughness": "20",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "c017f8ae-9103-4965-a07a-f259f44a157d",
+  "id": "f5360880-2849-45d6-b1aa-08c7e01083af",
+  "lang": "en",
+  "name": "The Dominion Bracelet",
+  "collector_number": "239",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and has \"{15}, Exile The Dominion Bracelet: You control target opponent during their next turn. This ability costs {X} less to activate, where X is this creature's power. Activate only as a sorcery.\" (You see all cards that player could see and make all decisions for them.)\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "57ee0730-3ac5-4f17-ac82-bd4a6673c2bb",
+  "id": "a451a459-18e0-4c53-a171-3e9da534ebf1",
+  "lang": "en",
+  "name": "The Endstone",
+  "collector_number": "240",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "Whenever you play a land or cast a spell, draw a card.\nAt the beginning of your end step, your life total becomes half your starting life total, rounded up.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "11323af4-b8b8-4ca9-932f-377c7fd77dea",
+  "id": "1bb90ab9-43b9-4991-806a-0afc4d8caf5f",
+  "lang": "en",
+  "name": "The Eternity Elevator",
+  "collector_number": "241",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+  "id": "5541cdd2-84a6-4667-83eb-fffbe5b3cd3d",
+  "lang": "en",
+  "name": "Extinguisher Battleship",
+  "collector_number": "242",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, destroy target noncreature permanent. Then this Spacecraft deals 4 damage to each creature.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)\n5+ | Flying, trample",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "04a0382f-7e4e-4450-ae70-18999379d875",
+  "id": "a26064bb-c568-4ed6-86db-3aab69b050db",
+  "lang": "en",
+  "name": "Nutrient Block",
+  "collector_number": "243",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Food",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{2}, {T}, Sacrifice this artifact: You gain 3 life.\nWhen this artifact is put into a graveyard from the battlefield, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "ad556aee-3dbf-4c8b-9f3a-31947e26c6f5",
+  "id": "bf784de8-5ae2-4c07-92bb-a5b7f593b773",
+  "lang": "en",
+  "name": "Pinnacle Kill-Ship",
+  "collector_number": "244",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, it deals 10 damage to up to one target creature.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying",
+  "power": "7",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "53745903-de8f-42cf-a949-842e5831de30",
+  "id": "9b4278ea-6cd8-45ad-b024-daf3dedd29e0",
+  "lang": "en",
+  "name": "Survey Mechan",
+  "collector_number": "245",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Flying\nHexproof (This creature can't be the target of spells or abilities your opponents control.)\n{10}, Sacrifice this creature: It deals 3 damage to any target. Target player draws three cards and gains 3 life. This ability costs {X} less to activate, where X is the number of differently named lands you control.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Hexproof"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "9f9ae015-dc59-4ecb-a2bb-668496b48a48",
+  "id": "1817f1b5-960a-435c-bdec-8cc8cbcb3358",
+  "lang": "en",
+  "name": "Thaumaton Torpedo",
+  "collector_number": "246",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{6}, {T}, Sacrifice this artifact: Destroy target nonland permanent. This ability costs {3} less to activate if you attacked with a Spacecraft this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "04ea21b3-084b-4746-9b49-99b6ef4f0885",
+  "id": "85caf659-7b43-462e-a342-34703d46eb57",
+  "lang": "en",
+  "name": "Thrumming Hivepool",
+  "collector_number": "247",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "Affinity for Slivers (This spell costs {1} less to cast for each Sliver you control.)\nSlivers you control have double strike and haste.\nAt the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "7d70a2f4-92cb-40c3-9e5a-f6c57d4a64c2",
+  "id": "4120fcfc-3547-4774-a15d-b9cccac04e76",
+  "lang": "en",
+  "name": "Virulent Silencer",
+  "collector_number": "248",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot Assassin",
+  "oracle_text": "Whenever a nontoken artifact creature you control deals combat damage to a player, that player gets two poison counters. (A player with ten or more poison counters loses the game.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "320ed2ec-ef06-41fb-ac8a-72579f11544c",
+  "id": "9ace282a-5901-4d36-ad21-17eb88bc5138",
+  "lang": "en",
+  "name": "Wurmwall Sweeper",
+  "collector_number": "249",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "When this Spacecraft enters, surveil 2.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)\n4+ | Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Surveil",
+   "Station"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "70d35dbd-1d91-4a2a-a643-6870d168f4f5",
+  "id": "c634273a-94b0-4104-9d10-ae522ece1fc7",
+  "lang": "en",
+  "name": "Adagia, Windswept Bastion",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Planet",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {3}{W}, {T}: Create a token that's a copy of target artifact or enchantment you control, except it's legendary. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "20283c4a-f1f0-42f0-bc08-6da87474426b",
+  "id": "3c750d5a-f743-41ff-b5ba-02025ca0bec2",
+  "lang": "en",
+  "name": "Breeding Pool",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "87c8e1ed-258a-4a89-bcc6-211405e49692",
+  "id": "247670d2-a7cd-4ed7-9c77-704c7962b815",
+  "lang": "en",
+  "name": "Command Bridge",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, sacrifice it unless you tap an untapped permanent you control.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "83161d59-2520-4741-9328-e2a4a8b5d5bc",
+  "id": "2fa09104-acbe-4410-b101-2fe6ac28efde",
+  "lang": "en",
+  "name": "Evendo, Waking Haven",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Planet",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {G}, {T}: Add {G} for each creature you control.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "73864fcc-1bde-4bc0-831e-2b93e546e417",
+  "id": "8c542ea4-98c3-4c2d-9066-205ab7aa697a",
+  "lang": "en",
+  "name": "Godless Shrine",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Swamp",
+  "oracle_text": "({T}: Add {W} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "4fa826ca-d361-4391-ad0d-989ebcfa4a91",
+  "id": "60f3ca25-9dcc-4781-bf7b-ab6736d8db29",
+  "lang": "en",
+  "name": "Kavaron, Memorial World",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Planet",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {1}{R}, {T}, Sacrifice a land: Create a 2/2 colorless Robot artifact creature token, then creatures you control get +1/+0 and gain haste until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "45181cb8-2090-4471-ba90-e5a8f04d525f",
+  "id": "8b4e2642-3c87-4708-b9b4-2e7f7359ac7d",
+  "lang": "en",
+  "name": "Sacred Foundry",
+  "collector_number": "256",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "69f55a7c-6ddf-412e-b63b-b395731a1ff2",
+  "id": "a997ff9f-045a-44a2-983d-f36414cef1ab",
+  "lang": "en",
+  "name": "Secluded Starforge",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}, Tap X untapped artifacts you control: Target creature gets +X/+0 until end of turn. Activate only as a sorcery.\n{5}, {T}: Create a 2/2 colorless Robot artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "16052b52-ade1-406f-a06b-ce7ea607fb63",
+  "id": "69be21b4-c613-47c6-ba57-f4785861af3e",
+  "lang": "en",
+  "name": "Stomping Ground",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "50d6cadc-07e4-479e-90f4-e3a20f769bab",
+  "id": "aefb8c0d-2bc6-4bec-851e-0137b4abfb22",
+  "lang": "en",
+  "name": "Susur Secundi, Void Altar",
+  "collector_number": "259",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Planet",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "df08ac72-010f-42f8-beb3-6d645c638e1e",
+  "id": "11da39d6-cfa6-498d-91b1-11454cc7e5a3",
+  "lang": "en",
+  "name": "Uthros, Titanic Godcore",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Planet",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {U}, {T}: Add {U} for each artifact you control.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "fc9ec820-4245-4a96-b009-5308a818ca58",
+  "id": "5b8170dc-6a90-46fc-9989-7575f3d402b5",
+  "lang": "en",
+  "name": "Watery Grave",
+  "collector_number": "261",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Swamp",
+  "oracle_text": "({T}: Add {U} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "df31f72c-076e-4d8e-9975-6d6281ab71f6",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "267",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "aaa212be-1db5-4493-86c8-c01d29348e31",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "269",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "58496a56-437f-4204-9691-f63795e5cdab",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "271",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "5cd39b01-9a06-4575-9c63-9fb3ba9ef101",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "273",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "fb62605c-a58e-4e53-8336-b2bee316b5a6",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "275",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "eoe",
+  "set_name": "Edge of Eternities"
+ }
+]

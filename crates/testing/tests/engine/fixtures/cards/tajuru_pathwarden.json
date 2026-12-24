@@ -1,0 +1,39 @@
+{
+  "oracle_id": "d8c7cd66-d8bf-4a99-add5-1d5651d4e025",
+  "name": "Tajuru Pathwarden",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Warrior",
+    "Ally"
+  ],
+  "power": 5,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

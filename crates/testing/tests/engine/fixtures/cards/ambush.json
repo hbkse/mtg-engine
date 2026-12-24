@@ -1,0 +1,65 @@
+{
+  "oracle_id": "05828c1e-9185-4b70-94fe-753eacdf45a1",
+  "name": "Ambush",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Blocking": {
+                      "zone": "Any",
+                      "all": []
+                    }
+                  }
+                ]
+              }
+            },
+            "kind": {
+              "GainAbility": {
+                "Keyword": "FirstStrike"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

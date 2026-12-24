@@ -1,0 +1,110 @@
+{
+  "oracle_id": "6e64f1e0-ddd6-4ee7-8797-086e234b02e8",
+  "name": "Steel Hellkite",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 1
+            },
+            "toughness": {
+              "Fixed": 0
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}: This creature gets +1/+0 until end of turn.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                "X"
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Destroy": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Not": {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                },
+                {
+                  "ManaValueAmount": {
+                    "min": "X",
+                    "max": "X"
+                  }
+                },
+                {
+                  "Controller": "DealtCombatDamageBySource"
+                }
+              ]
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": true,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{X}: Destroy each nonland permanent with mana value X whose controller was dealt combat damage by this creature this turn. Activate only once each turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

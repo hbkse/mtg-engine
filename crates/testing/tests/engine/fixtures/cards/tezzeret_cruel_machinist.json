@@ -1,0 +1,178 @@
+{
+  "oracle_id": "e5a95145-dc29-4bfc-bb14-b7a269268366",
+  "name": "Tezzeret, Cruel Machinist",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Tezzeret"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 4,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Draw a card.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 0
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "UntilYourNextTurn": {
+            "Continuous": {
+              "what": {
+                "Target": 0
+              },
+              "kind": {
+                "Characteristics": {
+                  "set_types": null,
+                  "add_types": [
+                    "Creature"
+                  ],
+                  "add_chosen_type": false,
+                  "set_subtypes": null,
+                  "add_subtypes": [],
+                  "set_colors": null,
+                  "add_colors": [],
+                  "lose_all_abilities": false,
+                  "add_abilities": [],
+                  "set_base_pt": [
+                    5,
+                    5
+                  ],
+                  "set_base_power": null,
+                  "set_base_toughness": null,
+                  "base_pt_from_counters": null,
+                  "set_name": null
+                }
+              },
+              "until_end_of_turn": true
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "0: Until your next turn, target artifact you control becomes a 5/5 creature in addition to its other types.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -7
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "HandOf": "Controller"
+            },
+            "filter": {
+              "zone": "Hand",
+              "all": []
+            },
+            "min": 0,
+            "max": 4294967295,
+            "destination": {
+              "BattlefieldFaceDown": {
+                "Stated": {
+                  "power": 5,
+                  "toughness": 5,
+                  "artifact": true
+                }
+              }
+            },
+            "rest": "Stay"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−7: Put any number of cards from your hand onto the battlefield face down. They're 5/5 artifact creatures.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,88 @@
+{
+  "oracle_id": "d4649dd8-9a30-4f7e-8b9d-8edee8b2dbd7",
+  "name": "Khalni Hydra",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Hydra"
+  ],
+  "power": 8,
+  "toughness": 8,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CostsLessMana": {
+        "mana": {
+          "symbols": [
+            {
+              "Colored": "Green"
+            }
+          ]
+        },
+        "times": {
+          "Aggregate": {
+            "over": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Color": [
+                      "Green"
+                    ]
+                  }
+                ]
+              }
+            },
+            "what": "Count"
+          }
+        }
+      }
+    },
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

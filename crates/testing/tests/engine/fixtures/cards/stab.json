@@ -1,0 +1,70 @@
+{
+  "oracle_id": "b4ee6843-bb79-4665-9763-83f656863dc5",
+  "name": "Stab",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Target": 0
+            },
+            "power": {
+              "Fixed": -2
+            },
+            "toughness": {
+              "Fixed": -2
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

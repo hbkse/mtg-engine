@@ -1,0 +1,81 @@
+{
+  "oracle_id": "ab0707fb-b404-433d-b845-0d50d01cd72e",
+  "name": "Flamespeaker Adept",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Shaman"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Scried",
+            "when": [
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": "This",
+                "power": {
+                  "Fixed": 2
+                },
+                "toughness": {
+                  "Fixed": 0
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "FirstStrike"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

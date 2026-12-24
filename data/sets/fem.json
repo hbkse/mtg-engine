@@ -1,0 +1,2385 @@
+[
+ {
+  "oracle_id": "541b7b2f-7bb0-4858-8dc5-6e50de443c33",
+  "id": "9cfd96cb-03d6-4845-8595-50bf17b35726",
+  "lang": "en",
+  "name": "Combat Medic",
+  "collector_number": "1a",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric Soldier",
+  "oracle_text": "{1}{W}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "ffae3ff4-67f7-4e41-b166-c63f88c7aa08",
+  "id": "af092da3-8713-4a59-86d3-827b942d6456",
+  "lang": "en",
+  "name": "Farrel's Mantle",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature attacks and isn't blocked, its controller may have it deal damage equal to its power plus 2 to another target creature. If that player does, the attacking creature assigns no combat damage this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0d063c0e-66bc-4a9c-98aa-a381b9cea120",
+  "id": "0401bd23-9f81-40b7-a6c2-e3f9847d175c",
+  "lang": "en",
+  "name": "Farrel's Zealot",
+  "collector_number": "3a",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "Whenever this creature attacks and isn't blocked, you may have it deal 3 damage to target creature. If you do, this creature assigns no combat damage this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3ee18e5f-3d12-489e-b337-29208caaed7a",
+  "id": "e11bf79b-a951-4d0c-acdf-d8ba5290a648",
+  "lang": "en",
+  "name": "Farrelite Priest",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{1}: Add {W}. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "af8eb20a-dfa2-49a4-892b-26d7e276fcd2",
+  "id": "7a899b2d-825c-4929-a769-f4df70bf6a17",
+  "lang": "en",
+  "name": "Hand of Justice",
+  "collector_number": "5",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "{T}, Tap three untapped white creatures you control: Destroy target creature.",
+  "power": "2",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "74716642-fc8c-4f62-a556-154ed0b4af0e",
+  "id": "08ee87a0-a7eb-4472-9045-85d11e8a1501",
+  "lang": "en",
+  "name": "Heroism",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Sacrifice a white creature: For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {2}{R}.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "9eb274f3-ef55-4545-81b4-29454a48f075",
+  "id": "f95d42d8-ba75-43bf-81b8-b02374f03e83",
+  "lang": "en",
+  "name": "Icatian Infantry",
+  "collector_number": "7a",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{1}: This creature gains first strike until end of turn.\n{1}: This creature gains banding until end of turn. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "26112ba7-2859-4af3-93c3-e62c31177216",
+  "id": "f04b8356-2384-4743-80dd-f15ca7ec65f7",
+  "lang": "en",
+  "name": "Icatian Javelineers",
+  "collector_number": "8a",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature enters with a javelin counter on it.\n{T}, Remove a javelin counter from this creature: It deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "51e9af95-745b-45b9-b870-7f768578fa4f",
+  "id": "39fec59a-4ade-4c6f-ae7d-911fbe6da26d",
+  "lang": "en",
+  "name": "Icatian Lieutenant",
+  "collector_number": "9",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{1}{W}: Target Soldier creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "9b81aa32-e0f7-493f-92b8-85c2c46aef91",
+  "id": "b3d502d4-4a96-47b3-ae26-8b2c9f36623d",
+  "lang": "en",
+  "name": "Icatian Moneychanger",
+  "collector_number": "10a",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "This creature enters with three credit counters on it.\nWhen this creature enters, it deals 3 damage to you.\nAt the beginning of your upkeep, put a credit counter on this creature.\nSacrifice this creature: You gain 1 life for each credit counter on this creature. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "a1160b8d-c4e4-4869-b7a5-c6a826eb1ba4",
+  "id": "7bc02d30-3eef-4a48-8b11-b4f37219ab3a",
+  "lang": "en",
+  "name": "Icatian Phalanx",
+  "collector_number": "11",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3a9d29ce-e8e2-402f-b0c2-873f70418234",
+  "id": "d7690cdd-6610-4310-9e93-60dc4db2ae8d",
+  "lang": "en",
+  "name": "Icatian Priest",
+  "collector_number": "12",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{1}{W}{W}: Target creature gets +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "b1a9f49a-b0e2-481f-806d-0bc321517a4f",
+  "id": "86bf4aaa-a9b1-4798-a96b-c3e35afb77f7",
+  "lang": "en",
+  "name": "Icatian Scout",
+  "collector_number": "13a",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier Scout",
+  "oracle_text": "{1}, {T}: Target creature gains first strike until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "8ddbe82b-7fc9-4b2c-85de-dc747adbb3ca",
+  "id": "15f6d115-c02d-45a3-aa6d-402964df47dd",
+  "lang": "en",
+  "name": "Icatian Skirmishers",
+  "collector_number": "14",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)\nWhenever this creature attacks, all creatures banded with it gain first strike until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Banding"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "aa8b60b6-cf55-4aaa-9caa-2b17942d8269",
+  "id": "cbb7c28d-0366-4d01-84a2-f1bc9f38aa4a",
+  "lang": "en",
+  "name": "Icatian Town",
+  "collector_number": "15",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create four 1/1 white Citizen creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "d8f5279f-c58e-4560-9c68-77d226a3c86c",
+  "id": "ebd6e51e-f042-4673-a898-291607105829",
+  "lang": "en",
+  "name": "Order of Leitbur",
+  "collector_number": "16a",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric Knight",
+  "oracle_text": "Protection from black\n{W}: This creature gains first strike until end of turn.\n{W}{W}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "d1aba343-d85a-4829-bdfe-db31fcb3c320",
+  "id": "69c9e4a5-735f-471c-ab1a-6e6d50ba5724",
+  "lang": "en",
+  "name": "Deep Spawn",
+  "collector_number": "17",
+  "mana_cost": "{5}{U}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Homarid",
+  "oracle_text": "Trample\nAt the beginning of your upkeep, sacrifice this creature unless you mill two cards.\n{U}: This creature gains shroud until end of turn and doesn't untap during your next untap step. Tap this creature. (A creature with shroud can't be the target of spells or abilities.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Trample",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "dc671205-f2fa-454f-9957-921a6069ad53",
+  "id": "4686bbb9-517f-4cce-aa7a-5db41e22c02b",
+  "lang": "en",
+  "name": "High Tide",
+  "collector_number": "18a",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "5d02b0d9-cc53-4967-84bb-8b7f5c489b5c",
+  "id": "d6ffeab4-83b1-4414-ae72-e59a2354ea15",
+  "lang": "en",
+  "name": "Homarid",
+  "collector_number": "19a",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Homarid",
+  "oracle_text": "This creature enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this creature.\nAs long as there is exactly one tide counter on this creature, it gets -1/-1.\nAs long as there are exactly three tide counters on this creature, it gets +1/+1.\nWhenever there are four or more tide counters on this creature, remove all tide counters from it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "137e3974-74e1-4941-8597-10aeba6cac37",
+  "id": "c17c6416-86d6-46ea-aea1-41b98a66b250",
+  "lang": "en",
+  "name": "Homarid Shaman",
+  "collector_number": "20",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Homarid Shaman",
+  "oracle_text": "{U}: Tap target green creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "173f2b8e-8072-4fdd-a469-8a1fb0bb6e64",
+  "id": "2cbb62fc-3cd9-41a6-804a-4ff9a766897f",
+  "lang": "en",
+  "name": "Homarid Spawning Bed",
+  "collector_number": "21",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{U}{U}, Sacrifice a blue creature: Create X 1/1 blue Camarid creature tokens, where X is the sacrificed creature's mana value.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "6facb0f6-fa49-4ce6-9f95-15bb3ce4bcf2",
+  "id": "627ca588-917f-4768-a69d-3d93c1210390",
+  "lang": "en",
+  "name": "Homarid Warrior",
+  "collector_number": "22a",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Homarid Warrior",
+  "oracle_text": "{U}: This creature gains shroud until end of turn and doesn't untap during your next untap step. Tap it. (A creature with shroud can't be the target of spells or abilities.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "b6b6e085-eef8-486d-9d66-1b7f1ee7d0dc",
+  "id": "b1e96895-ef1d-44fa-b263-bce833fc3109",
+  "lang": "en",
+  "name": "Merseine",
+  "collector_number": "23a",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nThis Aura enters with three net counters on it.\nEnchanted creature doesn't untap during its controller's untap step if this Aura has a net counter on it.\nPay enchanted creature's mana cost: Remove a net counter from this Aura. Only the controller of the enchanted creature may activate this ability.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "2f503ee5-9180-438e-8af5-2af7f8f08a3a",
+  "id": "27d7fa54-4b89-4a9a-b088-4b89c525c1ea",
+  "lang": "en",
+  "name": "River Merfolk",
+  "collector_number": "24",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "{U}: This creature gains mountainwalk until end of turn. (It can't be blocked as long as defending player controls a Mountain.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "13745b92-1e30-4075-9733-5d00da11408c",
+  "id": "c5266aa1-e2ea-46b9-91ab-b94a7bb7e9f9",
+  "lang": "en",
+  "name": "Seasinger",
+  "collector_number": "25",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "When you control no Islands, sacrifice this creature.\nYou may choose not to untap this creature during your untap step.\n{T}: Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "fb7adbee-a3b0-42bf-988f-9d4faf6bd006",
+  "id": "316d25ae-7ac6-4f5b-93ab-0e0e28ec104b",
+  "lang": "en",
+  "name": "Svyelunite Priest",
+  "collector_number": "26",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Cleric",
+  "oracle_text": "{U}{U}, {T}: Target creature gains shroud until end of turn. Activate only during your upkeep. (It can't be the target of spells or abilities.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "bf39d0f7-f689-45fd-b37b-12d1618fd6e7",
+  "id": "2e820f3f-434e-4d09-91b9-0ebd6966b393",
+  "lang": "en",
+  "name": "Tidal Flats",
+  "collector_number": "27a",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{U}{U}: For each attacking creature without flying, its controller may pay {1}. If that player doesn't, creatures you control blocking that creature gain first strike until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "b1393388-b8b3-4c54-a086-f5e6d9908972",
+  "id": "b2192c7b-ef6f-4ff6-9017-b1a125340517",
+  "lang": "en",
+  "name": "Tidal Influence",
+  "collector_number": "28",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Cast this spell only if no permanents named Tidal Influence are on the battlefield.\nThis enchantment enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this enchantment.\nAs long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.\nAs long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.\nWhenever there are four or more tide counters on this enchantment, remove all tide counters from it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "f6daa28f-e5ce-440c-8dc2-b36f59ae0d4f",
+  "id": "68d97e1b-2526-4740-b354-f158734d1f72",
+  "lang": "en",
+  "name": "Vodalian Knights",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Knight",
+  "oracle_text": "First strike\nThis creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.\n{U}: This creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "8dee4577-0315-4c9f-ab1c-0c68e2ab6a76",
+  "id": "c107e82b-134a-4f2b-98c2-6537fae6a50d",
+  "lang": "en",
+  "name": "Vodalian Mage",
+  "collector_number": "30a",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "{U}, {T}: Counter target spell unless its controller pays {1}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0e3ac78c-8a98-4786-b86c-ecfe61e13c83",
+  "id": "7eb50256-9113-4b03-bcef-9aea24be8493",
+  "lang": "en",
+  "name": "Vodalian Soldiers",
+  "collector_number": "31a",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "f72511b0-9993-4998-b646-65a855cb8170",
+  "id": "cd962ff0-4aa6-453e-931e-bd36fc034273",
+  "lang": "en",
+  "name": "Vodalian War Machine",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nTap an untapped Merfolk you control: This creature can attack this turn as though it didn't have defender.\nTap an untapped Merfolk you control: This creature gets +2/+1 until end of turn.\nWhen this creature dies, destroy all Merfolk tapped this turn to pay for its abilities.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "35453c9e-e1ae-4fe9-926d-75724deb0555",
+  "id": "a98384d1-8e7d-4c41-9f23-47bc2ae2ad6a",
+  "lang": "en",
+  "name": "Armor Thrull",
+  "collector_number": "33a",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "{T}, Sacrifice this creature: Put a +1/+2 counter on target creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "9da50130-3f83-4968-983c-7dcba257cf1b",
+  "id": "0c1d5d13-0160-48cb-8fac-dd86102569b4",
+  "lang": "en",
+  "name": "Basal Thrull",
+  "collector_number": "34a",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "{T}, Sacrifice this creature: Add {B}{B}.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "ddc83b35-cf7c-495b-bd30-e409b622e299",
+  "id": "a0d7e85f-eba5-4fc5-9fc0-109109d368aa",
+  "lang": "en",
+  "name": "Breeding Pit",
+  "collector_number": "35",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {B}{B}.\nAt the beginning of your end step, create a 0/1 black Thrull creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "43f2969e-46eb-4fd4-8b2d-ff81aafcc24a",
+  "id": "9eb2b79f-f09a-49dc-8e0f-7d711ba78981",
+  "lang": "en",
+  "name": "Derelor",
+  "collector_number": "36",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Black spells you cast cost {B} more to cast.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0501af1f-c67c-4cb1-aced-4be426c83316",
+  "id": "40451f7a-692a-422d-99d3-d93a4d9315e0",
+  "lang": "en",
+  "name": "Ebon Praetor",
+  "collector_number": "37",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar Praetor",
+  "oracle_text": "First strike, trample\nAt the beginning of your upkeep, put a -2/-2 counter on this creature.\nSacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and only once each turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "First strike",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "992d9a72-d34d-47d7-96fb-37f0efb515ef",
+  "id": "eb9273ea-9a41-42e3-8c9c-0d50b127a818",
+  "lang": "en",
+  "name": "Hymn to Tourach",
+  "collector_number": "38a",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0bf359ef-669f-41dc-8ab5-ba8e58b2f398",
+  "id": "5be87527-3b8f-4529-afdb-a61ad4e787e1",
+  "lang": "en",
+  "name": "Initiates of the Ebon Hand",
+  "collector_number": "39a",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cleric",
+  "oracle_text": "{1}: Add {B}. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "43abe1f3-7b92-411a-bf93-e158f949685c",
+  "id": "499a791f-ac4f-4a96-b59b-37043686a79a",
+  "lang": "en",
+  "name": "Mindstab Thrull",
+  "collector_number": "40a",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Whenever this creature attacks and isn't blocked, you may sacrifice it. If you do, defending player discards three cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "e6ab8a04-e225-4ff0-bb8b-c80d0e6ce50c",
+  "id": "311d752a-ce8a-44cb-8aeb-1ed66705eb09",
+  "lang": "en",
+  "name": "Necrite",
+  "collector_number": "41a",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Whenever this creature attacks and isn't blocked, you may sacrifice it. If you do, destroy target creature defending player controls. It can't be regenerated.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "2f65f16f-c6c2-48f0-b556-63cf7d162000",
+  "id": "9e51f5d8-a7cc-4720-8af5-e002bcfd78a0",
+  "lang": "en",
+  "name": "Order of the Ebon Hand",
+  "collector_number": "42a",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cleric Knight",
+  "oracle_text": "Protection from white\n{B}: This creature gains first strike until end of turn.\n{B}{B}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "366ea3b4-5e7e-4693-9f4b-1e549972609e",
+  "id": "9f73597d-f453-4d37-b2ef-c54ef683a884",
+  "lang": "en",
+  "name": "Soul Exchange",
+  "collector_number": "43",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, exile a creature you control.\nReturn target creature card from your graveyard to the battlefield. Put a +2/+2 counter on that creature if the exiled creature was a Thrull.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "728f0a3f-722d-4936-ade8-31883499f56d",
+  "id": "4d3cafdd-a03b-4b08-b9c1-c776f8450d3a",
+  "lang": "en",
+  "name": "Thrull Champion",
+  "collector_number": "44",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Thrull creatures get +1/+1.\n{T}: Gain control of target Thrull for as long as you control this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "81a47019-1343-4a63-893a-0d8ba5e848d5",
+  "id": "d800512b-1492-41d2-931d-57c625044454",
+  "lang": "en",
+  "name": "Thrull Retainer",
+  "collector_number": "45",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nSacrifice this Aura: Regenerate enchanted creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3cae0e4b-1827-4ed2-832f-98f8e79941a5",
+  "id": "c4e732fb-cbef-4fd8-b704-e4d513a6cf2d",
+  "lang": "en",
+  "name": "Thrull Wizard",
+  "collector_number": "46",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Thrull Wizard",
+  "oracle_text": "{1}{B}: Counter target black spell unless that spell's controller pays {B} or {3}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "bdf4e225-23b5-47d9-9936-ddcec8aa1ca4",
+  "id": "06883fd2-eccd-47c6-8c34-10d95e923685",
+  "lang": "en",
+  "name": "Tourach's Chant",
+  "collector_number": "47",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {B}.\nWhenever a player puts a Forest onto the battlefield, this enchantment deals 3 damage to that player unless they put a -1/-1 counter on a creature they control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "03e27ebd-6141-4002-b41f-0bf9d6ec2908",
+  "id": "d77f6401-a9fb-449c-b511-6fb837055bb4",
+  "lang": "en",
+  "name": "Tourach's Gate",
+  "collector_number": "48",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land you control\nSacrifice a Thrull: Put three time counters on this Aura.\nAt the beginning of your upkeep, remove a time counter from this Aura. If there are no time counters on this Aura, sacrifice it.\nTap enchanted land: Attacking creatures you control get +2/-1 until end of turn. Activate only if enchanted land is untapped.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "c8ce324f-aa58-48f9-9f56-435e49dfff0a",
+  "id": "fc0cb8f6-6ba7-402c-9829-251f7443e871",
+  "lang": "en",
+  "name": "Brassclaw Orcs",
+  "collector_number": "49a",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc",
+  "oracle_text": "This creature can't block creatures with power 2 or greater.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "5bbd27b1-0afd-4d98-a73c-c348c8f08625",
+  "id": "1d50bf06-97ab-4874-a484-9289f41dc98e",
+  "lang": "en",
+  "name": "Dwarven Armorer",
+  "collector_number": "50",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dwarf",
+  "oracle_text": "{R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "2aae77ed-1a91-41f5-8dc2-e353d63a7586",
+  "id": "8c1c6932-638a-4df7-bf9b-8d921f7484d9",
+  "lang": "en",
+  "name": "Dwarven Catapult",
+  "collector_number": "51",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Dwarven Catapult deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "06e18c42-d158-494d-979c-c2ac074a8ee3",
+  "id": "ea9a38b1-4676-425a-b40d-4fb478966024",
+  "lang": "en",
+  "name": "Dwarven Lieutenant",
+  "collector_number": "52",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Soldier",
+  "oracle_text": "{1}{R}: Target Dwarf creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "88f9075c-ea96-4f8d-b0d1-e5e244e824c1",
+  "id": "6fe77608-0b33-43f5-83fb-ae993ca1bf7c",
+  "lang": "en",
+  "name": "Dwarven Soldier",
+  "collector_number": "53a",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Soldier",
+  "oracle_text": "Whenever this creature blocks or becomes blocked by one or more Orcs, this creature gets +0/+2 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "ea55db87-a5c3-49f7-b968-77510cdeb469",
+  "id": "2b710c21-e9f5-4660-80f6-2104ec65f63f",
+  "lang": "en",
+  "name": "Goblin Chirurgeon",
+  "collector_number": "54a",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "Sacrifice a Goblin: Regenerate target creature.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "014ca38f-d4ac-4417-bfa8-785a7d6fce43",
+  "id": "87024efe-4a74-49fe-a43a-480bed0a650a",
+  "lang": "en",
+  "name": "Goblin Flotilla",
+  "collector_number": "55",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nAt the beginning of each combat, unless you pay {R}, whenever this creature blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "20aecb7b-7e37-4efe-ac27-f9f9042203f4",
+  "id": "8837eaba-9602-4f63-9897-85583fcdcf51",
+  "lang": "en",
+  "name": "Goblin Grenade",
+  "collector_number": "56a",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a Goblin.\nGoblin Grenade deals 5 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "6efd11c8-be8a-4d44-a776-66d058638ad1",
+  "id": "a0a27ac3-2273-469a-92ba-3f4a3d55de6f",
+  "lang": "en",
+  "name": "Goblin Kites",
+  "collector_number": "57",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{R}: Target creature you control with toughness 2 or less gains flying until end of turn. Flip a coin at the beginning of the next end step. If you lose the flip, sacrifice that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "29c21edd-781b-448e-824a-17bc8b8f4077",
+  "id": "2a2c4e4b-e9a7-4180-927b-589514c21876",
+  "lang": "en",
+  "name": "Goblin War Drums",
+  "collector_number": "58a",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have menace. (They can't be blocked except by two or more creatures.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "c1161505-1623-4475-a88e-2e48072cc2f1",
+  "id": "bbec4aa5-3319-43dc-8347-5633edbd7018",
+  "lang": "en",
+  "name": "Goblin Warrens",
+  "collector_number": "59",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}{R}, Sacrifice two Goblins: Create three 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "76c06de7-39ff-4b80-8e54-20910372cffd",
+  "id": "e43cf61d-b4d6-4461-a228-47fd8b026d33",
+  "lang": "en",
+  "name": "Orcish Captain",
+  "collector_number": "60",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "{1}: Flip a coin. If you win the flip, target Orc creature gets +2/+0 until end of turn. If you lose the flip, it gets -0/-2 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0d058991-3751-4afe-80c9-79f0c6e10282",
+  "id": "cd3890d1-563d-4519-ab8c-913031d71918",
+  "lang": "en",
+  "name": "Orcish Spy",
+  "collector_number": "61a",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Orc Rogue",
+  "oracle_text": "{T}: Look at the top three cards of target player's library.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "a3b66180-ee08-4bef-90aa-7859dc77cb10",
+  "id": "1dbca765-8756-4e28-9faf-25714c9b8838",
+  "lang": "en",
+  "name": "Orcish Veteran",
+  "collector_number": "62a",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc",
+  "oracle_text": "This creature can't block white creatures with power 2 or greater.\n{R}: This creature gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "f6ea2b1b-1403-4ccd-a23c-48e0e81ceb91",
+  "id": "5af19ab0-4bd0-4d5f-8d2e-507e4fe87c18",
+  "lang": "en",
+  "name": "Orgg",
+  "collector_number": "63",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Orgg",
+  "oracle_text": "Trample\nThis creature can't attack if defending player controls an untapped creature with power 3 or greater.\nThis creature can't block creatures with power 3 or greater.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "1d9b8859-14e3-4bbe-ad92-916b25a37b31",
+  "id": "907a3396-706b-4ca2-9973-bca758986032",
+  "lang": "en",
+  "name": "Raiding Party",
+  "collector_number": "64",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "This enchantment can't be the target of white spells or abilities from white sources.\nSacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "29f34e18-2102-4ded-912f-4ac3e9e6744c",
+  "id": "9387105d-46d0-4db0-8980-dd0fded15eef",
+  "lang": "en",
+  "name": "Elven Fortress",
+  "collector_number": "65a",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{G}: Target blocking creature gets +0/+1 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "91fe1075-e170-4575-ae28-8d692f051637",
+  "id": "40a9710e-b2f8-4746-8640-d450f58a6e49",
+  "lang": "en",
+  "name": "Elvish Farmer",
+  "collector_number": "66",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\nSacrifice a Saproling: You gain 2 life.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "49b351d8-8b63-4f9e-a323-344ed35fdfff",
+  "id": "e00455ac-c7ce-4916-98ed-cca9354e3f22",
+  "lang": "en",
+  "name": "Elvish Hunter",
+  "collector_number": "67a",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "{1}{G}, {T}: Target creature doesn't untap during its controller's next untap step.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "d39a492e-a599-4283-bfc1-8e99065a9303",
+  "id": "689cd2ed-be81-4769-a8ec-287946301396",
+  "lang": "en",
+  "name": "Elvish Scout",
+  "collector_number": "68a",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "{G}, {T}: Untap target attacking creature you control. Prevent all combat damage that would be dealt to and dealt by it this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3953fd17-03f4-4431-99b5-87dcac5a279d",
+  "id": "e585241e-c647-456d-b3b1-3d48dd78c372",
+  "lang": "en",
+  "name": "Feral Thallid",
+  "collector_number": "69",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Regenerate this creature.",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "fa76ee16-ff48-418b-819a-69f1139b36f3",
+  "id": "cf1a2cb2-9a6b-41f7-96f7-ec457c69c16c",
+  "lang": "en",
+  "name": "Fungal Bloom",
+  "collector_number": "70",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{G}{G}: Put a spore counter on target Fungus.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3165fe8f-52d7-40f7-bb14-8f4300a564e6",
+  "id": "4cda6d18-d4b1-4b8a-a72e-f90115adf4c3",
+  "lang": "en",
+  "name": "Night Soil",
+  "collector_number": "71a",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "36d55084-4696-4d16-ab3a-b00f1456603f",
+  "id": "1691a9f4-4ea7-440f-9bdc-4214ab3c90f0",
+  "lang": "en",
+  "name": "Spore Cloud",
+  "collector_number": "72a",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap all blocking creatures. Prevent all combat damage that would be dealt this turn. Each attacking creature and each blocking creature doesn't untap during its controller's next untap step.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "f352ec62-bf09-45f2-b5b7-75931177b15f",
+  "id": "f9681dc0-d0fc-4d5b-a23c-63ec1cc8343d",
+  "lang": "en",
+  "name": "Spore Flower",
+  "collector_number": "73",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Prevent all combat damage that would be dealt this turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "46abaabe-7015-4d82-a5aa-2706b1f51bed",
+  "id": "4caaf31b-86a9-485b-8da7-d5b526ed1233",
+  "lang": "en",
+  "name": "Thallid",
+  "collector_number": "74a",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "b7326fd9-7648-4db3-b506-61a7de8a4094",
+  "id": "aa533845-4c4b-4072-aa39-8e56ce7ec325",
+  "lang": "en",
+  "name": "Thallid Devourer",
+  "collector_number": "75",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\nSacrifice a Saproling: This creature gets +1/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "ff4ccf8d-7d3d-4a44-a9ab-6bc88e90d6a7",
+  "id": "9d970195-0a09-4cb4-a2c0-c16fcab5c859",
+  "lang": "en",
+  "name": "Thelon's Chant",
+  "collector_number": "76",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {G}.\nWhenever a player puts a Swamp onto the battlefield, this enchantment deals 3 damage to that player unless the player puts a -1/-1 counter on a creature they control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "f6880f71-a05a-4752-ba33-ffbc450606bf",
+  "id": "9b868846-cc3c-4756-a5dd-2335bb380567",
+  "lang": "en",
+  "name": "Thelon's Curse",
+  "collector_number": "77",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Blue creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped blue creatures they control and pay {U} for each creature chosen this way. If the player does, untap those creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "adbc8970-1bbc-4f30-9a2e-eebaf074eae6",
+  "id": "cd8772dd-513d-4dd0-a5db-5214dc8da4e0",
+  "lang": "en",
+  "name": "Thelonite Druid",
+  "collector_number": "78",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric Druid",
+  "oracle_text": "{1}{G}, {T}, Sacrifice a creature: Forests you control become 2/3 creatures until end of turn. They're still lands.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "26b0b742-48f7-4ab5-93de-6bd39a7f61ea",
+  "id": "5400ff25-c70e-4095-a228-190601b86043",
+  "lang": "en",
+  "name": "Thelonite Monk",
+  "collector_number": "79",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Monk Cleric",
+  "oracle_text": "{T}, Sacrifice a green creature: Target land becomes a Forest. (This effect lasts indefinitely.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "1239d3bf-06e8-4732-b1e2-f6eb145e5894",
+  "id": "16e61c00-3e94-4f6f-8515-65b430829e91",
+  "lang": "en",
+  "name": "Thorn Thallid",
+  "collector_number": "80a",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: It deals 1 damage to any target.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0897adea-2759-40e8-a05a-c722473e1cf3",
+  "id": "a09030ee-415c-45af-bf08-7623197a314f",
+  "lang": "en",
+  "name": "Aeolipile",
+  "collector_number": "81",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: It deals 2 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "45a40b4c-1d37-4d87-adf1-abf0ea4c86b4",
+  "id": "7f95de4a-7fae-42bc-9660-39ea7685ca02",
+  "lang": "en",
+  "name": "Balm of Restoration",
+  "collector_number": "82",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Choose one —\n• You gain 2 life.\n• Prevent the next 2 damage that would be dealt to any target this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "b019cc20-d32d-4cdf-80cc-eafb3f78db88",
+  "id": "860a9ba3-e4c4-4af9-bdfe-1ada39289fd5",
+  "lang": "en",
+  "name": "Conch Horn",
+  "collector_number": "83",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Draw two cards, then put a card from your hand on top of your library.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "8af33199-d3ad-44fe-8ee0-abbe36a2278b",
+  "id": "262b8788-c5a0-4c8e-9d58-b769b1b0a2ff",
+  "lang": "en",
+  "name": "Delif's Cone",
+  "collector_number": "84",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3106ba15-08d7-474c-a384-6848b713ba8d",
+  "id": "14749600-9eca-4122-b04f-30ddda091b74",
+  "lang": "en",
+  "name": "Delif's Cube",
+  "collector_number": "85",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: This turn, when target creature you control attacks and isn't blocked, it assigns no combat damage this turn and you put a cube counter on this artifact.\n{2}, Remove a cube counter from this artifact: Regenerate target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "0880b36a-6141-4955-b532-cf88daca0869",
+  "id": "a419c9e3-5615-44f9-9256-94a3022bb69f",
+  "lang": "en",
+  "name": "Draconian Cylix",
+  "collector_number": "86",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Discard a card at random: Regenerate target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "7601378d-42cb-4351-8316-8f78a3b49a85",
+  "id": "c3a8cd72-04c0-46f7-a249-f1cecddfdc26",
+  "lang": "en",
+  "name": "Elven Lyre",
+  "collector_number": "87",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Target creature gets +2/+2 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "74558981-4226-4961-be33-0af867d0bdf2",
+  "id": "aa5deb95-79a6-4398-b82a-c1df169550d9",
+  "lang": "en",
+  "name": "Implements of Sacrifice",
+  "collector_number": "88",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Add two mana of any one color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "45964368-ea9e-415f-9faf-870c7bf550d4",
+  "id": "a532d38a-809b-4132-8690-be15fe23afab",
+  "lang": "en",
+  "name": "Ring of Renewal",
+  "collector_number": "89",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{5}, {T}: Discard a card at random, then draw two cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "db53fad4-03b8-47bb-9459-b1eb6cca961c",
+  "id": "213d6e0d-5ec9-441e-a38d-50ce44583e4b",
+  "lang": "en",
+  "name": "Spirit Shield",
+  "collector_number": "90",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{2}, {T}: Target creature gets +0/+2 for as long as this artifact remains tapped.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "991038e0-f8d6-42e6-b8a2-3d77aae7a256",
+  "id": "4137160b-5248-4fbd-8ae8-25e9afd8fb5c",
+  "lang": "en",
+  "name": "Zelyon Sword",
+  "collector_number": "91",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{3}, {T}: Target creature gets +2/+0 for as long as this artifact remains tapped.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "e43413e4-be17-49af-978a-26210d05f52a",
+  "id": "639ae988-d1d1-4ead-b0f8-47fc39eb64a0",
+  "lang": "en",
+  "name": "Bottomless Vault",
+  "collector_number": "92",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nYou may choose not to untap this land during your untap step.\nAt the beginning of your upkeep, if this land is tapped, put a storage counter on it.\n{T}, Remove any number of storage counters from this land: Add {B} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "4a6625bd-3dd2-45f1-8dc9-034c833fa90c",
+  "id": "a3142ded-ff62-4817-aa54-75a7ea4498a6",
+  "lang": "en",
+  "name": "Dwarven Hold",
+  "collector_number": "93",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nYou may choose not to untap this land during your untap step.\nAt the beginning of your upkeep, if this land is tapped, put a storage counter on it.\n{T}, Remove any number of storage counters from this land: Add {R} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "cbef6ad5-717f-4b02-9c62-e5deba407ad1",
+  "id": "0dfe1352-27be-4c99-a58f-b961f911f270",
+  "lang": "en",
+  "name": "Dwarven Ruins",
+  "collector_number": "94",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{T}, Sacrifice this land: Add {R}{R}.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "4d4b9512-d29d-4b99-9249-d37e1199a1f5",
+  "id": "3fb2a11f-a8e4-4acf-871a-11171e3304ef",
+  "lang": "en",
+  "name": "Ebon Stronghold",
+  "collector_number": "95",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{T}, Sacrifice this land: Add {B}{B}.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "18cbb47a-85b1-48f6-a024-8c3bbffa0d87",
+  "id": "9028f200-80dd-4c53-877f-ea380ff417cb",
+  "lang": "en",
+  "name": "Havenwood Battleground",
+  "collector_number": "96",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{T}, Sacrifice this land: Add {G}{G}.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "3348df85-e61c-47b5-857d-c79befb38a8a",
+  "id": "90845410-e09a-4753-ad4c-bf2b2f3c95ac",
+  "lang": "en",
+  "name": "Hollow Trees",
+  "collector_number": "97",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nYou may choose not to untap this land during your untap step.\nAt the beginning of your upkeep, if this land is tapped, put a storage counter on it.\n{T}, Remove any number of storage counters from this land: Add {G} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "87a0e0b9-6c2d-47a4-a3ed-7e0ae62fbffc",
+  "id": "d7cd8d8c-52c7-402f-92e1-5e5866f2555a",
+  "lang": "en",
+  "name": "Icatian Store",
+  "collector_number": "98",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nYou may choose not to untap this land during your untap step.\nAt the beginning of your upkeep, if this land is tapped, put a storage counter on it.\n{T}, Remove any number of storage counters from this land: Add {W} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "76695b15-d0ba-41eb-85f1-52ba5d14b8ba",
+  "id": "c1b138e1-f8fc-435c-9aed-98004768479c",
+  "lang": "en",
+  "name": "Rainbow Vale",
+  "collector_number": "99",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color. An opponent gains control of this land at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "ad7b610c-e276-4c71-9b53-1ccb6d2dafd2",
+  "id": "4ce2e734-8cff-4bfe-85f8-17b3e1903f18",
+  "lang": "en",
+  "name": "Ruins of Trokair",
+  "collector_number": "100",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\n{T}, Sacrifice this land: Add {W}{W}.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "48a830f1-8965-4f97-b3d8-ca98eab1ba33",
+  "id": "3f6f1fcb-d903-4a31-abab-40488569eef6",
+  "lang": "en",
+  "name": "Sand Silos",
+  "collector_number": "101",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nYou may choose not to untap this land during your untap step.\nAt the beginning of your upkeep, if this land is tapped, put a storage counter on it.\n{T}, Remove any number of storage counters from this land: Add {U} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ },
+ {
+  "oracle_id": "5578cf33-62f5-456c-a58c-f744a25df79b",
+  "id": "8b3fde62-ab21-459b-9c5d-01aa6fe1d08e",
+  "lang": "en",
+  "name": "Svyelunite Temple",
+  "collector_number": "102",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{T}, Sacrifice this land: Add {U}{U}.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "fem",
+  "set_name": "Fallen Empires"
+ }
+]

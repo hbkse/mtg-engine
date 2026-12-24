@@ -1,0 +1,52 @@
+{
+  "oracle_id": "d9517c5d-66d0-4178-96fb-a8c04f311ad8",
+  "name": "Aven Mindcensor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bird",
+    "Wizard"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "SearchLibrary": {
+              "who": "Opponent"
+            }
+          },
+          "instead": {
+            "SearchTopCards": 4
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

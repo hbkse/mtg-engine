@@ -1,0 +1,50 @@
+{
+  "oracle_id": "eaddc7cf-5d58-422a-ba00-6708dee2d853",
+  "name": "Llanowar Elves",
+  "mana_cost": null,
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Druid"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Green"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

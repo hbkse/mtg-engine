@@ -1,0 +1,278 @@
+{
+  "oracle_id": "12f252b1-d3da-43af-ab31-0c8a6807c3c4",
+  "name": "Integrity // Intervention",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Red",
+          "White"
+        ]
+      },
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Target": 0
+            },
+            "power": {
+              "Fixed": 2
+            },
+            "toughness": {
+              "Fixed": 2
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "GainLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "12f252b1-d3da-43af-ab31-0c8a6807c3c4",
+      "name": "Integrity",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Hybrid": [
+              "Red",
+              "White"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": 2
+                },
+                "toughness": {
+                  "Fixed": 2
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "12f252b1-d3da-43af-ab31-0c8a6807c3c4",
+      "name": "Intervention",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": "AnyTarget",
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "DealDamage": {
+                    "from": "This",
+                    "to": {
+                      "Target": 0
+                    },
+                    "amount": {
+                      "Fixed": 3
+                    }
+                  }
+                },
+                {
+                  "GainLife": {
+                    "player": "Controller",
+                    "amount": {
+                      "Fixed": 3
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

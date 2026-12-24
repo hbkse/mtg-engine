@@ -1,0 +1,160 @@
+{
+  "oracle_id": "c53ba31a-ba27-4e17-9a92-311acb1cab29",
+  "name": "Myr Battlesphere",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 7
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Myr",
+    "Construct"
+  ],
+  "power": 4,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+              "name": "Myr Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact",
+                "Creature"
+              ],
+              "subtypes": [
+                "Myr"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tsom",
+                "collector_number": "7"
+              }
+            },
+            "count": {
+              "Fixed": 4
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, create four 1/1 colorless Myr artifact creature tokens.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "TapAnyNumber": {
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Myr"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Pump": {
+                "what": "This",
+                "power": "LastCount",
+                "toughness": {
+                  "Fixed": 0
+                }
+              }
+            },
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "WhatItAttacks": "This"
+                },
+                "amount": "LastCount"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

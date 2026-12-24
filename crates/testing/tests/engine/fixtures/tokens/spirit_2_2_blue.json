@@ -1,0 +1,57 @@
+{
+  "oracle_id": "2c6d6eff-ecb2-4b98-8e1f-c5a5cdf95ac5",
+  "name": "Spirit Token",
+  "mana_cost": null,
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Spirit"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Drew",
+            "when": [
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you draw a card, put a +1/+1 counter on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

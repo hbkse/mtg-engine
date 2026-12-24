@@ -1,0 +1,5908 @@
+[
+ {
+  "oracle_id": "2b8ef83b-1a1d-4299-ab69-e9e296bb224d",
+  "id": "59fdc045-b938-4321-aec3-51685cbbaa52",
+  "lang": "en",
+  "name": "Akrasan Squire",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9e4db334-4698-4986-820f-1daf1bffda83",
+  "id": "36197ed0-4382-4de3-8359-73cb74edc78b",
+  "lang": "en",
+  "name": "Angel's Herald",
+  "collector_number": "2",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{2}{W}, {T}, Sacrifice a green creature, a white creature, and a blue creature: Search your library for a card named Empyrial Archangel, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6b19377c-f178-49cb-95f8-fd3451acc7cf",
+  "id": "dd1b9071-7dde-4128-8b18-1d7b07904638",
+  "lang": "en",
+  "name": "Angelic Benediction",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever a creature you control attacks alone, you may tap target creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "fe7bad80-f853-4af9-82e2-5ccf8038d93b",
+  "id": "0832e87f-afef-41a5-ba36-3eaf65551576",
+  "lang": "en",
+  "name": "Angelsong",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "92d8b956-87db-43e4-bbb5-436ba01b5714",
+  "id": "2c597b1d-d8b5-4922-a3f2-1f173a73ea2a",
+  "lang": "en",
+  "name": "Bant Battlemage",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{G}, {T}: Target creature gains trample until end of turn.\n{U}, {T}: Target creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "40216d09-ae4d-4a41-b3f6-1a8035093045",
+  "id": "b9be1142-3ba8-4915-9541-757e59ed046c",
+  "lang": "en",
+  "name": "Battlegrace Angel",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever a creature you control attacks alone, it gains lifelink until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Exalted"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "956250da-532a-4457-8696-73915be56943",
+  "id": "c5e54ce5-b496-4669-af2b-04a41ba20423",
+  "lang": "en",
+  "name": "Cradle of Vitality",
+  "collector_number": "7",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you gain life, you may pay {1}{W}. If you do, put a +1/+1 counter on target creature for each 1 life you gained.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "91fc862d-fdde-45ea-a05d-30d38e7a735c",
+  "id": "d3cf0771-10d6-427a-b4e5-3e1d4db14667",
+  "lang": "en",
+  "name": "Dispeller's Capsule",
+  "collector_number": "8",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}{W}, {T}, Sacrifice this artifact: Destroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "eab0d8b9-c66f-402f-b259-f46f15cefd78",
+  "id": "44c52e52-2b1c-4ca8-ab6d-20d97a342704",
+  "lang": "en",
+  "name": "Elspeth, Knight-Errant",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Elspeth",
+  "oracle_text": "+1: Create a 1/1 white Soldier creature token.\n+1: Target creature gets +3/+3 and gains flying until end of turn.\n−8: You get an emblem with \"Artifacts, creatures, enchantments, and lands you control have indestructible.\"",
+  "loyalty": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ec3471ad-b65c-4e35-a7d1-68da9555a9ec",
+  "id": "2aebe7a8-b982-4be4-83ca-3594e8f606b4",
+  "lang": "en",
+  "name": "Ethersworn Canonist",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Human Cleric",
+  "oracle_text": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6c2cf22e-5dbb-4fa9-8ece-17069e6f1d7f",
+  "id": "6fe080bc-e642-4fce-b4ee-bbe25d735673",
+  "lang": "en",
+  "name": "Excommunicate",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature on top of its owner's library.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7ef8df9f-3fab-44fd-b5a9-f57e54dbc38e",
+  "id": "4f718030-cc41-4e0d-a1ca-a33f577dc1fb",
+  "lang": "en",
+  "name": "Guardians of Akrasa",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Defender (This creature can't attack.)\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Exalted",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a358fe8f-6ec2-4b42-8851-ef65308ccb1d",
+  "id": "5343e6f2-7db7-4731-8e1b-70bf74316a79",
+  "lang": "en",
+  "name": "Gustrider Exuberant",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flying\nSacrifice this creature: Creatures you control with power 5 or greater gain flying until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "cc7d99e8-f9dc-47d3-b6c0-e9308d33c3c0",
+  "id": "712c64bc-ba0c-4bab-9329-54805f4efa8a",
+  "lang": "en",
+  "name": "Invincible Hymn",
+  "collector_number": "14",
+  "mana_cost": "{6}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Count the number of cards in your library. Your life total becomes that number.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "633e91ea-84d4-42ca-a8eb-603db340ebe7",
+  "id": "1d56e2bf-1937-42c1-8f61-1fd93e84cef7",
+  "lang": "en",
+  "name": "Knight of the Skyward Eye",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{3}{G}: This creature gets +3/+3 until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7d0efc64-151f-45b4-8c0b-c32609f9d862",
+  "id": "642c6354-4dab-45c9-a1a6-57bd16f16e30",
+  "lang": "en",
+  "name": "Knight of the White Orchid",
+  "collector_number": "16",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike\nWhen this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "611f1714-a8bb-4ce4-a810-4d26fe64e358",
+  "id": "02ef25ce-4d6a-45ff-8b6b-fd5c29307099",
+  "lang": "en",
+  "name": "Knight-Captain of Eos",
+  "collector_number": "17",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "When this creature enters, create two 1/1 white Soldier creature tokens.\n{W}, Sacrifice a Soldier: Prevent all combat damage that would be dealt this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "236f318e-9bd1-4eb0-8b19-af015b3a74ea",
+  "id": "b76e9580-9154-476b-923f-b23bf55db026",
+  "lang": "en",
+  "name": "Marble Chalice",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: You gain 1 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "09373283-a5c1-4d8e-ad25-19cd55b1e869",
+  "id": "4ad9f9d5-62c1-4dae-a2c8-5552210a70a4",
+  "lang": "en",
+  "name": "Metallurgeon",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Human Artificer",
+  "oracle_text": "{W}, {T}: Regenerate target artifact.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "bd9b9772-f5f9-4c6b-913e-7193bea5d0a7",
+  "id": "895c270d-84d8-4c7f-9df3-5a595e113dd7",
+  "lang": "en",
+  "name": "Oblivion Ring",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile another target nonland permanent.\nWhen this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b9c8b929-f3ee-457f-9cbc-9de18eb69dc5",
+  "id": "1a30ee26-5f78-4ac2-9105-1baa9ece8a21",
+  "lang": "en",
+  "name": "Ranger of Eos",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier Ranger",
+  "oracle_text": "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6eefa487-1542-4d24-80bd-4893d9d908c8",
+  "id": "5b3b0908-5408-41fd-8e69-2bc785e19304",
+  "lang": "en",
+  "name": "Resounding Silence",
+  "collector_number": "22",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target attacking creature.\nCycling {5}{G}{W}{U} ({5}{G}{W}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, exile up to two target attacking creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3bc82914-1524-4d57-8b38-9788867a4046",
+  "id": "4ab62812-acc5-4b4b-97d3-106e399d69da",
+  "lang": "en",
+  "name": "Rockcaster Platoon",
+  "collector_number": "23",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Rhino Soldier",
+  "oracle_text": "{4}{G}: This creature deals 2 damage to each creature with flying and each player.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6ee9802a-7a44-49c7-93d9-f75c4d42e71e",
+  "id": "1da1a2d5-d1fe-4aa2-aa83-64d6c269f7bc",
+  "lang": "en",
+  "name": "Sanctum Gargoyle",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying\nWhen this creature enters, you may return target artifact card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "78541a40-c27a-49c0-aa3e-5a48b97065f0",
+  "id": "b8993b57-3060-45ca-80ed-3366784ec61d",
+  "lang": "en",
+  "name": "Scourglass",
+  "collector_number": "25",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Destroy all permanents except for artifacts and lands. Activate only during your upkeep.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f9921c9e-3248-488d-ad7b-8b064c5387e7",
+  "id": "d07e2d4c-a33b-42b1-9576-2269d137a868",
+  "lang": "en",
+  "name": "Sighted-Caste Sorcerer",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{U}: This creature gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b68e99df-7899-493e-9453-59da14ff7de4",
+  "id": "4b22520d-c495-4528-9b24-4aa19e046a9e",
+  "lang": "en",
+  "name": "Sigiled Paladin",
+  "collector_number": "27",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Exalted",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "42946216-59e2-46dc-b770-5e604512f949",
+  "id": "3d2e8701-f2c3-4cc1-ac81-ba1987d80fec",
+  "lang": "en",
+  "name": "Soul's Grace",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain life equal to target creature's power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3518e273-bd92-46bc-b361-da52c670dfe1",
+  "id": "9d44447e-09d1-450f-907f-42f79b004fe7",
+  "lang": "en",
+  "name": "Sunseed Nurturer",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid Wizard",
+  "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may gain 2 life.\n{T}: Add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0ce31ff1-6cfe-4b34-bd02-7d727934e754",
+  "id": "198363f2-1a19-4954-b527-6d10ac277719",
+  "lang": "en",
+  "name": "Welkin Guide",
+  "collector_number": "30",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying\nWhen this creature enters, target creature gets +2/+2 and gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "07237694-b5d5-4c92-a429-55e343b8dd1c",
+  "id": "ddbbc7dc-efdf-46e8-bf19-0daa4034f6ec",
+  "lang": "en",
+  "name": "Yoked Plowbeast",
+  "collector_number": "31",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Cycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "8ef3dd68-f6a1-43b9-8837-40b326019b1b",
+  "id": "0206c951-e38f-43ae-b4d2-0c71b6ccf8b1",
+  "lang": "en",
+  "name": "Call to Heel",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Its controller draws a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "479f56c2-8256-4325-909a-bf460505dbc5",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "44d30168-8203-4a8e-a11f-b4a068231e55",
+  "id": "8e63626d-f55c-4155-9712-511f591c0614",
+  "lang": "en",
+  "name": "Cathartic Adept",
+  "collector_number": "34",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Target player mills a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "95500513-5519-4131-bb89-42383289f2bd",
+  "id": "7f71ec76-47e1-4f55-bc57-e7b1c88baedd",
+  "lang": "en",
+  "name": "Cloudheath Drake",
+  "collector_number": "35",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Drake",
+  "oracle_text": "Flying\n{1}{W}: This creature gains vigilance until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c062bd12-34cf-4177-92d4-8ce91206989d",
+  "id": "2d5b820c-fd07-4e1f-9451-da9267347acd",
+  "lang": "en",
+  "name": "Coma Veil",
+  "collector_number": "36",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact or creature\nEnchanted permanent doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4e694613-e2e1-4ae3-baa8-f372259e91cf",
+  "id": "39ae12ff-8039-4aac-aa50-f879376888a1",
+  "lang": "en",
+  "name": "Courier's Capsule",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}{U}, {T}, Sacrifice this artifact: Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3edac7df-2a88-4718-865e-703dff9c972e",
+  "id": "6ef9a534-8938-4f73-aa62-dd4d81a18cc1",
+  "lang": "en",
+  "name": "Covenant of Minds",
+  "collector_number": "38",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top three cards of your library. Target opponent may choose to put those cards into your hand. If they don't, put those cards into your graveyard and draw five cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "19055292-1a79-413e-8056-7d4aec9839ed",
+  "id": "86c1ff65-8ad5-42e0-9e4c-1caf83ab86e0",
+  "lang": "en",
+  "name": "Dawnray Archer",
+  "collector_number": "39",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{W}, {T}: This creature deals 1 damage to target attacking or blocking creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2551f383-7308-4670-9fda-406b20e372a5",
+  "id": "2cac0076-8bd5-4fe2-bac8-fd102688fdcb",
+  "lang": "en",
+  "name": "Esper Battlemage",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Wizard",
+  "oracle_text": "{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn.\n{B}, {T}: Target creature gets -1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "8d7194f7-1525-4f6e-b974-b947a254f437",
+  "id": "d60731c6-7a25-4f2b-8ed1-2469a2d300c6",
+  "lang": "en",
+  "name": "Etherium Astrolabe",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Flash\n{B}, {T}, Sacrifice an artifact: Draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "96b87445-6362-4a17-91b2-cbf203fd03fd",
+  "id": "0d050f2d-bd65-4ab9-9ea6-9deba91b2792",
+  "lang": "en",
+  "name": "Etherium Sculptor",
+  "collector_number": "42",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Vedalken Artificer",
+  "oracle_text": "Artifact spells you cast cost {1} less to cast.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "55765934-07be-4f03-a2e8-8292c0b601ae",
+  "id": "7e4becff-8280-4e29-a370-bf82fb6734d5",
+  "lang": "en",
+  "name": "Fatestitcher",
+  "collector_number": "43",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "{T}: You may tap or untap another target permanent.\nUnearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d6e78c6a-7555-4818-8054-1cdc0fca92e6",
+  "id": "08790aaf-0142-4b20-89cf-cdaffeea4582",
+  "lang": "en",
+  "name": "Filigree Sages",
+  "collector_number": "44",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Vedalken Wizard",
+  "oracle_text": "{2}{U}: Untap target artifact.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e3b8d70b-17aa-4a31-a4f9-319907d088c2",
+  "id": "bbadf982-f22e-4f4f-b5c9-ac387f25c15f",
+  "lang": "en",
+  "name": "Gather Specimens",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "If a creature would enter the battlefield under an opponent's control this turn, it enters under your control instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "acc07d0d-141b-4169-9643-6f20739e91be",
+  "id": "f55b1b92-575e-4b6f-9179-21d0bc1acd11",
+  "lang": "en",
+  "name": "Jhessian Lookout",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "fb51bafe-5a70-4910-a42e-ef75d9dd2f0a",
+  "id": "150cf865-79e2-4f74-a872-44e1e5bc73c4",
+  "lang": "en",
+  "name": "Kathari Screecher",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nUnearth {2}{U} ({2}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Unearth"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "edf459c0-53e4-47e8-8098-105656f9b49c",
+  "id": "97e04b01-ba98-4b69-976e-9ab8be3b5f7a",
+  "lang": "en",
+  "name": "Kederekt Leviathan",
+  "collector_number": "48",
+  "mana_cost": "{6}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "When this creature enters, return all other nonland permanents to their owners' hands.\nUnearth {6}{U} ({6}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "181e6b3e-c33e-49e7-acb8-67473289a856",
+  "id": "322cdf67-5b36-43f9-99b3-f0e24d423314",
+  "lang": "en",
+  "name": "Master of Etherium",
+  "collector_number": "49",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Vedalken Wizard",
+  "oracle_text": "Master of Etherium's power and toughness are each equal to the number of artifacts you control.\nOther artifact creatures you control get +1/+1.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f4a96881-586d-44ad-b427-5cdf8988f9a1",
+  "id": "26fcee4c-58f4-43c6-832b-ca04ded704c7",
+  "lang": "en",
+  "name": "Memory Erosion",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent casts a spell, that player mills two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5794b58e-f3b6-4637-b288-283b3a72a718",
+  "id": "55c84e9f-ccbb-4fbc-98e1-4072968a1f8a",
+  "lang": "en",
+  "name": "Mindlock Orb",
+  "collector_number": "51",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Players can't search libraries.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ccfe72b2-8a9a-4ad6-ab1d-676bb376b0ac",
+  "id": "d3b681c8-6d20-4e43-95f8-e83d34626145",
+  "lang": "en",
+  "name": "Outrider of Jhess",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "22d57bc8-e473-47c5-8e48-c0fb98e66948",
+  "id": "273e2198-5549-4e82-8580-8769284d729d",
+  "lang": "en",
+  "name": "Protomatter Powder",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}{W}, {T}, Sacrifice this artifact: Return target artifact card from your graveyard to the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7e607fc7-ec22-4249-8936-70a026f9996d",
+  "id": "f3eca679-076d-42f0-9ec0-b8116a94e373",
+  "lang": "en",
+  "name": "Resounding Wave",
+  "collector_number": "54",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent to its owner's hand.\nCycling {5}{W}{U}{B} ({5}{W}{U}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, return two target permanents to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9ebc0144-fc45-4de7-b3d8-ef8cf2e211ae",
+  "id": "1722d394-ef72-4265-bc5b-eed7b91f5cb4",
+  "lang": "en",
+  "name": "Sharding Sphinx",
+  "collector_number": "55",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Sphinx",
+  "oracle_text": "Flying\nWhenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9e862e4a-254d-4d39-b2cf-4beed6db761f",
+  "id": "ac7ac7c8-8e01-4f80-a3fa-d533cb594d7c",
+  "lang": "en",
+  "name": "Skill Borrower",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Wizard",
+  "oracle_text": "Play with the top card of your library revealed.\nAs long as the top card of your library is an artifact or creature card, this creature has all activated abilities of that card. (If any of the abilities use that card's name, use this creature's name instead.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "cfdae813-7241-4f6c-99f0-c772af34af91",
+  "id": "d6870203-ece9-4fe0-912b-2dcf685f3eb0",
+  "lang": "en",
+  "name": "Spell Snip",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {1}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6452873b-1bb2-44b3-b630-88f15962b6e8",
+  "id": "bd7e2501-2d36-41eb-a77a-747b62affc09",
+  "lang": "en",
+  "name": "Sphinx's Herald",
+  "collector_number": "58",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Vedalken Wizard",
+  "oracle_text": "{2}{U}, {T}, Sacrifice a white creature, a blue creature, and a black creature: Search your library for a card named Sphinx Sovereign, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6410e2bb-5ae6-4190-8b4a-6b2d5c9dff8d",
+  "id": "71b02044-f3b4-425c-8e6c-697fff2c4ef7",
+  "lang": "en",
+  "name": "Steelclad Serpent",
+  "collector_number": "59",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Serpent",
+  "oracle_text": "This creature can't attack unless you control another artifact.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4aeafdf3-7828-4114-8c74-3bd46357caec",
+  "id": "3b214b6f-4734-4200-8467-92d7e3469b5d",
+  "lang": "en",
+  "name": "Tezzeret the Seeker",
+  "collector_number": "60",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Tezzeret",
+  "oracle_text": "+1: Untap up to two target artifacts.\n−X: Search your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.\n−5: Artifacts you control become artifact creatures with base power and toughness 5/5 until end of turn.",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a3bf84b3-b28a-4531-95d9-d2967ade670b",
+  "id": "59ff8324-42b8-4eeb-8d0b-ea679c984933",
+  "lang": "en",
+  "name": "Tortoise Formation",
+  "collector_number": "61",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control gain shroud until end of turn. (They can't be the targets of spells or abilities.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e132bba0-40c5-4095-99a3-02cad520ca99",
+  "id": "c0198220-073f-4479-a1c4-1bd626891e28",
+  "lang": "en",
+  "name": "Vectis Silencers",
+  "collector_number": "62",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Rogue",
+  "oracle_text": "{2}{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy that creature.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+  "id": "0a4ce4a1-65e3-4b40-be35-8fc55a968ec8",
+  "lang": "en",
+  "name": "Ad Nauseam",
+  "collector_number": "63",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "41e250e6-8e38-4cbc-ae66-98800a5feba8",
+  "id": "b260fbe1-21cb-4a66-aca3-e504b67ed712",
+  "lang": "en",
+  "name": "Archdemon of Unx",
+  "collector_number": "64",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a non-Zombie creature, then create a 2/2 black Zombie creature token.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c1cb870a-8c1f-435c-b678-e456c4d2d627",
+  "id": "fef85030-d591-407d-8045-c595326dd6fa",
+  "lang": "en",
+  "name": "Banewasp Affliction",
+  "collector_number": "65",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature dies, that creature's controller loses life equal to its toughness.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "8ec6b0f1-8928-457c-adf0-c74a28edc86f",
+  "id": "7f42bdeb-5a51-4303-96d8-9722f95d2905",
+  "lang": "en",
+  "name": "Blister Beetle",
+  "collector_number": "66",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "When this creature enters, target creature gets -1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0c936582-d4c0-4da8-bc7e-49da5a433939",
+  "id": "d4a4b3a3-b7ae-4210-8037-098fdf5808d0",
+  "lang": "en",
+  "name": "Bone Splinters",
+  "collector_number": "67",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDestroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f39e2611-c837-4ad7-b3a8-1ee48b74777c",
+  "id": "feecfe75-ca1e-4e89-af2f-0e4ed2df1ead",
+  "lang": "en",
+  "name": "Corpse Connoisseur",
+  "collector_number": "68",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "When this creature enters, you may search your library for a creature card, put that card into your graveyard, then shuffle.\nUnearth {3}{B} ({3}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d696aba9-ef3e-4f81-821a-c1df51431b8a",
+  "id": "972891e6-6a23-40df-af22-adf8cd7ea582",
+  "lang": "en",
+  "name": "Cunning Lethemancer",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "At the beginning of your upkeep, each player discards a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "99024aa8-5687-4d38-8a4b-feef42d6c1ff",
+  "id": "4d59b5e5-fc16-4f1a-9f17-f42908473531",
+  "lang": "en",
+  "name": "Death Baron",
+  "collector_number": "70",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b7ad11dc-c962-4034-b15a-a080c6fff75f",
+  "id": "de74fa19-943e-4606-a793-ab5ccbe8db4a",
+  "lang": "en",
+  "name": "Deathgreeter",
+  "collector_number": "71",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Whenever another creature dies, you may gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9f4e4d6e-bb1d-41d6-9184-3cac45197285",
+  "id": "f5aa309e-5df3-4419-9e9c-3fd928c1e360",
+  "lang": "en",
+  "name": "Demon's Herald",
+  "collector_number": "72",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{B}, {T}, Sacrifice a blue creature, a black creature, and a red creature: Search your library for a card named Prince of Thralls, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ecc5467d-d327-4a9c-b935-09afbea111dc",
+  "id": "e7771eba-bc2d-40f2-bab4-5e9cc4fe8f34",
+  "lang": "en",
+  "name": "Dreg Reaver",
+  "collector_number": "73",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "be9d1346-4416-4ade-ae84-7a4121e0bd12",
+  "id": "4b65b7ad-4ab0-4622-81f4-434254625a1e",
+  "lang": "en",
+  "name": "Dregscape Zombie",
+  "collector_number": "74",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Unearth {B} ({B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c9cd266c-7ecf-4beb-b9da-69b88f33abd3",
+  "id": "48185059-fff9-47b0-9774-ad37dee345ed",
+  "lang": "en",
+  "name": "Executioner's Capsule",
+  "collector_number": "75",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}{B}, {T}, Sacrifice this artifact: Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4b1bf05e-753e-4350-a913-894cf3cecc0c",
+  "id": "f71e4391-04a8-4df8-9d52-3a3480bcd5b6",
+  "lang": "en",
+  "name": "Fleshbag Marauder",
+  "collector_number": "76",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6860cde7-ee8e-4a4d-baed-9dc4a1220e36",
+  "id": "2e030fb1-12a8-4c28-836f-8097ec753271",
+  "lang": "en",
+  "name": "Glaze Fiend",
+  "collector_number": "77",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Illusion",
+  "oracle_text": "Flying\nWhenever another artifact you control enters, this creature gets +2/+2 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "89838d28-6026-417d-9ec3-0081911291fb",
+  "id": "4dbd260c-a625-42a4-8192-27e42e18ac0f",
+  "lang": "en",
+  "name": "Grixis Battlemage",
+  "collector_number": "78",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}, {T}: Draw a card, then discard a card.\n{R}, {T}: Target creature can't block this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c85fc672-12d8-4ab0-b18d-ccd590ac063c",
+  "id": "0b79ec57-7c45-4ef9-9051-449d473b65ea",
+  "lang": "en",
+  "name": "Immortal Coil",
+  "collector_number": "79",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Exile two cards from your graveyard: Draw a card.\nIf damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.\nWhen there are no cards in your graveyard, you lose the game.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d6850616-7db5-4141-9ab0-ae8d1f08114f",
+  "id": "fb9dd080-5e13-4334-8614-8eec41ae89c2",
+  "lang": "en",
+  "name": "Infest",
+  "collector_number": "80",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3e070d7a-6a1e-4cce-b196-73f4052c049c",
+  "id": "3686eb57-e9c8-480f-8ab4-2894e1b5fe20",
+  "lang": "en",
+  "name": "Onyx Goblet",
+  "collector_number": "81",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Target player loses 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "06494c26-3822-43ee-bedf-611c9ec7cc6b",
+  "id": "cc6ee904-95ca-4ec3-ad7d-ee084aa0c00f",
+  "lang": "en",
+  "name": "Puppet Conjurer",
+  "collector_number": "82",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Human Wizard",
+  "oracle_text": "{U}, {T}: Create a 0/1 blue Homunculus artifact creature token.\nAt the beginning of your upkeep, sacrifice a Homunculus.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "287d5a5d-e477-4d5b-815a-d83c73f4792d",
+  "id": "64d27eb7-2d3b-4daf-9cf6-c254fdacceb0",
+  "lang": "en",
+  "name": "Resounding Scream",
+  "collector_number": "83",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards a card at random.\nCycling {5}{U}{B}{R} ({5}{U}{B}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, target player discards two cards at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "823cd586-92db-4e44-ba1f-394b2404cafc",
+  "id": "2b02c538-c2f9-47ef-9a07-8a41fe172d10",
+  "lang": "en",
+  "name": "Salvage Titan",
+  "collector_number": "84",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "You may sacrifice three artifacts rather than pay this spell's mana cost.\nExile three artifact cards from your graveyard: Return this card from your graveyard to your hand.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7d51b860-f7a4-4b13-a83c-134931ae7baf",
+  "id": "30b7806f-c28f-40d4-b79e-f5a7725db298",
+  "lang": "en",
+  "name": "Scavenger Drake",
+  "collector_number": "85",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhenever another creature dies, you may put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7681ea90-be9d-4a43-845e-ba051b438429",
+  "id": "19ccd8c7-7472-47df-9d3e-1b5fb1431118",
+  "lang": "en",
+  "name": "Shadowfeed",
+  "collector_number": "86",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target card from a graveyard. You gain 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c5e2ed91-edd2-47ec-809e-3e4a4245e2ce",
+  "id": "157e5763-4892-47e4-8fd5-f576844c0a0d",
+  "lang": "en",
+  "name": "Shore Snapper",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{U}: This creature gains islandwalk until end of turn. (It can't be blocked as long as defending player controls an Island.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5bcb63b4-6236-45c5-884d-188f8f5e8f02",
+  "id": "a3e7e593-e5b0-4348-b8e5-20173d41aa39",
+  "lang": "en",
+  "name": "Skeletal Kathari",
+  "collector_number": "88",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Skeleton",
+  "oracle_text": "Flying\n{B}, Sacrifice a creature: Regenerate this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "82bc2ee1-9b51-4b3b-804b-1b4e8aab9a4f",
+  "id": "fa1903f8-2863-4203-9552-a75759fa8c94",
+  "lang": "en",
+  "name": "Tar Fiend",
+  "collector_number": "89",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nWhen this creature enters, target player discards a card for each creature it devoured.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "dd7df06c-9434-46ce-893c-80081fbc2df7",
+  "id": "7ab9a62a-5503-430d-8b67-061a46b5c22c",
+  "lang": "en",
+  "name": "Undead Leotau",
+  "collector_number": "90",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Cat",
+  "oracle_text": "{R}: This creature gets +1/-1 until end of turn.\nUnearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "705d89f6-13a8-4f40-a01a-3d5d0ce4f34e",
+  "id": "b6402470-d829-4b9a-840c-1f97d6fd786f",
+  "lang": "en",
+  "name": "Vein Drinker",
+  "collector_number": "91",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\n{R}, {T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "77630700-3828-4063-95a7-f6283f0f9da5",
+  "id": "6d6d2d84-7141-4485-8379-b3c71af47cd1",
+  "lang": "en",
+  "name": "Viscera Dragger",
+  "collector_number": "92",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Ogre Warrior",
+  "oracle_text": "Cycling {2} ({2}, Discard this card: Draw a card.)\nUnearth {1}{B} ({1}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unearth",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7c683855-f32e-42f9-8681-c3335d5eaf79",
+  "id": "89e39677-5e04-45af-8f4c-1d4b6e737213",
+  "lang": "en",
+  "name": "Bloodpyre Elemental",
+  "collector_number": "93",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Sacrifice this creature: It deals 4 damage to target creature. Activate only as a sorcery.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b59da333-e658-447e-a8bd-8c0124d8b905",
+  "id": "8769e8f6-15ad-4f1b-bb4d-848ae6b7549e",
+  "lang": "en",
+  "name": "Bloodthorn Taunter",
+  "collector_number": "94",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Haste\n{T}: Target creature with power 5 or greater gains haste until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "86a7dba7-aff9-4086-b149-03eee812249f",
+  "id": "88866ce7-0b81-4b6c-a17e-ce5e51a0f2da",
+  "lang": "en",
+  "name": "Caldera Hellion",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hellion",
+  "oracle_text": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)\nWhen this creature enters, it deals 3 damage to each creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0c572396-4e53-4c86-9b04-f41341dcea05",
+  "id": "38a2d4ba-7bd0-4852-aad3-dfdaf5368e3e",
+  "lang": "en",
+  "name": "Crucible of Fire",
+  "collector_number": "96",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Dragon creatures you control get +3/+3.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+  "id": "9eab4120-e7d8-4132-a304-30b88e3175e2",
+  "lang": "en",
+  "name": "Dragon Fodder",
+  "collector_number": "97",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "85a38b39-5806-4df9-95cc-8d608e2b5e47",
+  "id": "2d5873e8-ba15-4a24-aab8-91f1f390d821",
+  "lang": "en",
+  "name": "Dragon's Herald",
+  "collector_number": "98",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "{2}{R}, {T}, Sacrifice a black creature, a red creature, and a green creature: Search your library for a card named Hellkite Overlord, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f8c0c555-c750-4842-8924-d634206bbb81",
+  "id": "c5c08845-d195-447e-9e4d-020dcab5f80f",
+  "lang": "en",
+  "name": "Exuberant Firestoker",
+  "collector_number": "99",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid Shaman",
+  "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may have this creature deal 2 damage to target player or planeswalker.\n{T}: Add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3180ee4f-66d7-4b73-bc10-9ee0c790ec18",
+  "id": "5544b26b-0bc4-4c1b-9616-613e9bf08557",
+  "lang": "en",
+  "name": "Flameblast Dragon",
+  "collector_number": "100",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d1255776-b88b-4f05-9b71-ff89a2eba453",
+  "id": "d039402e-2c74-4bea-b360-b93979b52698",
+  "lang": "en",
+  "name": "Goblin Assault",
+  "collector_number": "101",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, create a 1/1 red Goblin creature token with haste.\nGoblin creatures attack each combat if able.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "356e2df2-2b41-4d9d-8723-3e6a17a090e8",
+  "id": "1afa1475-797d-4cdc-93d6-e186c25e0bf5",
+  "lang": "en",
+  "name": "Goblin Mountaineer",
+  "collector_number": "102",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Scout",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5aad3485-47c1-4d87-b340-61d7003cd786",
+  "id": "848f6c49-0913-4f12-886d-8b6defe8bfab",
+  "lang": "en",
+  "name": "Hell's Thunder",
+  "collector_number": "103",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying, haste\nAt the beginning of the end step, sacrifice this creature.\nUnearth {4}{R} ({4}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Unearth",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7c4fc524-4734-4fb8-a5ca-ac2617242c3f",
+  "id": "4b8b8b90-cb6e-4910-bc40-d96b78b0d70c",
+  "lang": "en",
+  "name": "Hissing Iguanar",
+  "collector_number": "104",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Whenever another creature dies, you may have this creature deal 1 damage to target player or planeswalker.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "94190aaf-db91-4a3c-a2a7-e90868e856ff",
+  "id": "5ad3381e-ae2f-40cf-8a7b-62375e9f453e",
+  "lang": "en",
+  "name": "Incurable Ogre",
+  "collector_number": "105",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Mutant",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d2567448-f8a5-4bf3-9804-f5aac3b645ce",
+  "id": "ee8c962f-11b0-48f7-bbba-a2212e41990f",
+  "lang": "en",
+  "name": "Jund Battlemage",
+  "collector_number": "106",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{B}, {T}: Target player loses 1 life.\n{G}, {T}: Create a 1/1 green Saproling creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4a2a7eca-3477-4858-9dab-ba80d4d704cd",
+  "id": "8fc1ad4c-b394-48b9-9a5a-ec9f42bf6a00",
+  "lang": "en",
+  "name": "Lightning Talons",
+  "collector_number": "107",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "fe16f1ab-58b4-4452-abe4-cbd9addd348f",
+  "id": "708ec768-f455-48e4-b834-e0a2b3768c45",
+  "lang": "en",
+  "name": "Magma Spray",
+  "collector_number": "108",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Magma Spray deals 2 damage to target creature. If that creature would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ef048ecc-581d-4a17-91fd-edf7d7733ef9",
+  "id": "352c3c86-1662-4055-b814-026826632cff",
+  "lang": "en",
+  "name": "Predator Dragon",
+  "collector_number": "109",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste\nDevour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste",
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b0e1d26e-2fa1-4826-bfe9-01b0bd2c138b",
+  "id": "680b7955-d939-4195-aba8-b46a8c925616",
+  "lang": "en",
+  "name": "Resounding Thunder",
+  "collector_number": "110",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Resounding Thunder deals 3 damage to any target.\nCycling {5}{B}{R}{G} ({5}{B}{R}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, it deals 6 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "562aaf81-e70a-401d-a638-bb7ce4f40626",
+  "id": "4275a8dd-f777-4160-b773-9a868e743218",
+  "lang": "en",
+  "name": "Ridge Rannet",
+  "collector_number": "111",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Cycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c848a9d8-40d5-498d-9da9-e71a9ddeb5ab",
+  "id": "d4f26025-8777-41a2-a871-ea8d1af164ae",
+  "lang": "en",
+  "name": "Rockslide Elemental",
+  "collector_number": "112",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "First strike\nWhenever another creature dies, you may put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3ee65210-547f-4375-8f9a-3484d963339f",
+  "id": "976e2ba9-8d23-4aca-8b50-4beb598d4a60",
+  "lang": "en",
+  "name": "Scourge Devil",
+  "collector_number": "113",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "When this creature enters, creatures you control get +1/+0 until end of turn.\nUnearth {2}{R} ({2}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2a4cde8f-38e0-439b-9928-95ab23317f70",
+  "id": "96c7f048-3e2b-4e97-a900-36da9b6ee2a8",
+  "lang": "en",
+  "name": "Skeletonize",
+  "collector_number": "114",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Skeletonize deals 3 damage to target creature. When a creature dealt damage this way dies this turn, create a 1/1 black Skeleton creature token with \"{B}: Regenerate this token.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "62d7ed6e-c386-477e-b155-982c3790f842",
+  "id": "e59a0305-65f8-45c4-859e-6c73544dfa3e",
+  "lang": "en",
+  "name": "Soul's Fire",
+  "collector_number": "115",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control deals damage equal to its power to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "83d9a5a2-09b0-44bf-b0b8-82a5fc53b00a",
+  "id": "e7987de9-d812-4615-845a-3a90572d9b44",
+  "lang": "en",
+  "name": "Thorn-Thrash Viashino",
+  "collector_number": "116",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\n{G}: This creature gains trample until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "aef6c5b3-824f-4b7d-9671-1ed61d547717",
+  "id": "5552da28-01a3-4277-9e69-b297c3874ea4",
+  "lang": "en",
+  "name": "Thunder-Thrash Elder",
+  "collector_number": "117",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a85e893c-6027-42eb-8d05-14c745cc8c95",
+  "id": "b9451a62-31a4-4aaf-beef-2bf149f25ae3",
+  "lang": "en",
+  "name": "Viashino Skeleton",
+  "collector_number": "118",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard Skeleton",
+  "oracle_text": "{1}{B}, Discard a card: Regenerate this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9707ac4f-6493-47fe-9c31-4daf469b5c6e",
+  "id": "d040791e-eee4-4eef-ace1-507216a5d268",
+  "lang": "en",
+  "name": "Vicious Shadows",
+  "collector_number": "119",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature dies, you may have this enchantment deal damage to target player equal to the number of cards in that player's hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "1c329131-bef2-41c6-823a-136c110ff0ad",
+  "id": "bf290e2f-2c78-4cf5-8925-0c598ec0d60e",
+  "lang": "en",
+  "name": "Vithian Stinger",
+  "collector_number": "120",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.\nUnearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "37985fef-696e-4c6b-9a60-29c5051b5a25",
+  "id": "0ec1f1fa-41c9-4bc0-9171-902cd456aa73",
+  "lang": "en",
+  "name": "Volcanic Submersion",
+  "collector_number": "121",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or land.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "fca2fcab-4f17-448d-bf6d-f6c913159df8",
+  "id": "797e3faa-9573-4639-be99-517708c06218",
+  "lang": "en",
+  "name": "Where Ancients Tread",
+  "collector_number": "122",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control with power 5 or greater enters, you may have this enchantment deal 5 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7020dc51-8271-40a3-9c4c-ebd40c0b08b2",
+  "id": "946e08b5-1c99-467c-abba-07ddede07a6c",
+  "lang": "en",
+  "name": "Algae Gharial",
+  "collector_number": "123",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Crocodile",
+  "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nWhenever another creature dies, you may put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Shroud"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "967c509f-dbde-44ee-93fa-a01376f34b99",
+  "id": "b51e84d7-bf9f-454f-bdcd-a2458b1b5b33",
+  "lang": "en",
+  "name": "Behemoth's Herald",
+  "collector_number": "124",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{2}{G}, {T}, Sacrifice a red creature, a green creature, and a white creature: Search your library for a card named Godsire, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4a1b8db2-8814-45b3-ab8a-a1c8522d7fa1",
+  "id": "34748acb-7045-42b6-a93f-a3f11a1bc839",
+  "lang": "en",
+  "name": "Cavern Thoctar",
+  "collector_number": "125",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{1}{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "cc1cb63e-5811-44ab-af50-37a96f79fc78",
+  "id": "a3776b1c-4a3f-43b9-962e-64010f286ba5",
+  "lang": "en",
+  "name": "Court Archers",
+  "collector_number": "126",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Exalted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2d425f5d-326f-46f8-ab84-852b01db4adb",
+  "id": "b3afaab6-4768-4852-a0b6-4e6a0295bde7",
+  "lang": "en",
+  "name": "Cylian Elf",
+  "collector_number": "127",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "8d7933c4-4c74-492f-a9cd-50b339a4b29e",
+  "id": "de32bf78-73c2-4cd4-b3b3-ef8be53e1e5e",
+  "lang": "en",
+  "name": "Druid of the Anima",
+  "collector_number": "128",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {R}, {G}, or {W}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3aab84f2-731c-4079-9623-0b0c433442c3",
+  "id": "9d83b664-a17e-4a48-8b9a-bd3af2d9cd87",
+  "lang": "en",
+  "name": "Drumhunter",
+  "collector_number": "129",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Druid Warrior",
+  "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may draw a card.\n{T}: Add {C}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "id": "faccfa5f-4d89-4a86-92d7-36cb5a16c5c9",
+  "lang": "en",
+  "name": "Elvish Visionary",
+  "collector_number": "130",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31",
+  "id": "46f76986-e9fb-4c51-b946-880b501775b0",
+  "lang": "en",
+  "name": "Feral Hydra",
+  "collector_number": "131",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Hydra Beast",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "34f9c2a9-ca7c-4a02-aec5-e8f407d09580",
+  "id": "1850be87-54de-49b3-a407-6fb2b278b25c",
+  "lang": "en",
+  "name": "Gift of the Gargantuan",
+  "collector_number": "132",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top four cards of your library. You may reveal a creature card and/or a land card from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3094f214-5aa8-4003-8a1e-035485dfb978",
+  "id": "032059cb-c1ad-4cc9-a89d-d68289800312",
+  "lang": "en",
+  "name": "Godtoucher",
+  "collector_number": "133",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Cleric",
+  "oracle_text": "{1}{W}, {T}: Prevent all damage that would be dealt to target creature with power 5 or greater this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a585186c-d7c2-4f8b-acdc-c5f9ab950398",
+  "id": "5f46870b-3d8d-4aae-8d59-6bd88a50b37c",
+  "lang": "en",
+  "name": "Jungle Weaver",
+  "collector_number": "134",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a30241b4-5e92-44cd-b19b-7d6d59e95ada",
+  "id": "bcb023a2-e929-47e9-bd58-cbc6f241e7a4",
+  "lang": "en",
+  "name": "Keeper of Progenitus",
+  "collector_number": "135",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Whenever a player taps a Mountain, Forest, or Plains for mana, that player adds one mana of any type that land produced.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c8f8fbf0-4f51-4a5c-82f9-99917513df6d",
+  "id": "d62047f2-a41f-44b5-a6bc-28e35fad093b",
+  "lang": "en",
+  "name": "Lush Growth",
+  "collector_number": "136",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a Mountain, Forest, and Plains.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e7f038af-977a-42ff-bebb-718b7490188a",
+  "id": "8ee66318-4dbb-49a3-a3c8-ee0e1a9f02b7",
+  "lang": "en",
+  "name": "Mighty Emergence",
+  "collector_number": "137",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control with power 5 or greater enters, you may put two +1/+1 counters on it.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9061e2ae-7385-494a-a511-0b6531d1fe0e",
+  "id": "c48d2cc1-9868-4509-a541-728faf355b6d",
+  "lang": "en",
+  "name": "Manaplasm",
+  "collector_number": "138",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Whenever you cast a spell, this creature gets +X/+X until end of turn, where X is that spell's mana value.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a41b610e-125d-4921-81f9-6391f9214d12",
+  "id": "05afd921-ef3b-40fe-a1a8-582ee94ed3f0",
+  "lang": "en",
+  "name": "Mosstodon",
+  "collector_number": "139",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Plant Elephant",
+  "oracle_text": "{1}: Target creature with power 5 or greater gains trample until end of turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+  "id": "15360a16-b785-4ffe-bfa8-6c7f6a37455d",
+  "lang": "en",
+  "name": "Mycoloth",
+  "collector_number": "140",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nAt the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+  "id": "7531879b-d5fd-4b60-b838-733883571473",
+  "lang": "en",
+  "name": "Naturalize",
+  "collector_number": "141",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "db4d2580-50f4-4986-8091-769b4d2f6d72",
+  "id": "4fe73f62-2e80-4d5f-b7b5-c54c895a3e4d",
+  "lang": "en",
+  "name": "Naya Battlemage",
+  "collector_number": "142",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{R}, {T}: Target creature gets +2/+0 until end of turn.\n{W}, {T}: Tap target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ed1e065d-93b8-4017-9e12-427443548fc5",
+  "id": "623e57ed-7ed7-4283-b48f-77ecacad70b0",
+  "lang": "en",
+  "name": "Ooze Garden",
+  "collector_number": "143",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{G}, Sacrifice a non-Ooze creature: Create an X/X green Ooze creature token, where X is the sacrificed creature's power. Activate only as a sorcery.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "40ad5a52-37ad-4524-be06-9e263a907d31",
+  "id": "217bf237-a758-4500-b221-5e88fed9d0fc",
+  "lang": "en",
+  "name": "Resounding Roar",
+  "collector_number": "144",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.\nCycling {5}{R}{G}{W} ({5}{R}{G}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature gets +6/+6 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e1b7db10-58a1-46fc-ac6c-287393ed96c2",
+  "id": "8aaae6a3-ae3c-4b7e-82e8-69147f61ee18",
+  "lang": "en",
+  "name": "Rhox Charger",
+  "collector_number": "145",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Rhino Soldier",
+  "oracle_text": "Trample\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Exalted",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "891e9a08-35ec-422f-87a8-1f3f5c705699",
+  "id": "cad80819-22d4-43a8-97b2-7cf20f61bca5",
+  "lang": "en",
+  "name": "Sacellum Godspeaker",
+  "collector_number": "146",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Reveal any number of creature cards with power 5 or greater from your hand. Add {G} for each card revealed this way.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0e608f48-d3a6-422c-839d-f06bb8a32014",
+  "id": "0367fac8-6990-4544-ac7d-ed363b55a9cf",
+  "lang": "en",
+  "name": "Savage Hunger",
+  "collector_number": "147",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+0 and has trample.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "66cdbd34-a864-4c39-acac-9fb26ef4adf9",
+  "id": "b5178576-573d-4da8-97ae-a684e1e95fa4",
+  "lang": "en",
+  "name": "Skullmulcher",
+  "collector_number": "148",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)\nWhen this creature enters, draw a card for each creature it devoured.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a3538a5e-3d08-4c61-bcb4-ef1f5e5b659d",
+  "id": "77ef536d-d55b-447a-b6ab-04123f1cfaa3",
+  "lang": "en",
+  "name": "Soul's Might",
+  "collector_number": "149",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put X +1/+1 counters on target creature, where X is that creature's power.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "025f8db8-11d1-4c59-8e1f-004c9c843fd8",
+  "id": "132367ee-22e9-48e2-82e0-62ad9aaa62f3",
+  "lang": "en",
+  "name": "Spearbreaker Behemoth",
+  "collector_number": "150",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Indestructible\n{1}: Target creature with power 5 or greater gains indestructible until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e5868cf5-9fdc-442d-95cb-3bc5e2727981",
+  "id": "6d0952ed-efc7-4ff5-a233-e64c0f11119b",
+  "lang": "en",
+  "name": "Topan Ascetic",
+  "collector_number": "151",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Tap an untapped creature you control: This creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "35d3d96a-d303-4bf5-b972-f311331ec07a",
+  "id": "5eb18038-eb6a-4d27-ba52-52a1cee6b512",
+  "lang": "en",
+  "name": "Wild Nacatl",
+  "collector_number": "152",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "This creature gets +1/+1 as long as you control a Mountain.\nThis creature gets +1/+1 as long as you control a Plains.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "377c217b-ddad-4e1a-9122-f347113d3dfa",
+  "id": "e246294f-7614-48e9-a655-647faf0bf697",
+  "lang": "en",
+  "name": "Agony Warp",
+  "collector_number": "153",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-0 until end of turn.\nTarget creature gets -0/-3 until end of turn.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f953afdf-96f7-4851-994c-1617e8f5e5c9",
+  "id": "8fc108a3-15e5-44ab-a6e2-182b309f9c0c",
+  "lang": "en",
+  "name": "Ajani Vengeant",
+  "collector_number": "154",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Ajani",
+  "oracle_text": "+1: Target permanent doesn't untap during its controller's next untap step.\n−2: Ajani deals 3 damage to any target and you gain 3 life.\n−7: Destroy all lands target player controls.",
+  "loyalty": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "324889d6-c857-41ed-bb60-408809fc9964",
+  "id": "65b65c87-b084-44aa-b841-411a3c73e234",
+  "lang": "en",
+  "name": "Bant Charm",
+  "collector_number": "155",
+  "mana_cost": "{G}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target artifact.\n• Put target creature on the bottom of its owner's library.\n• Counter target instant spell.",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a6496440-dc0c-4d9b-bf37-f537b6f0187b",
+  "id": "3c05e8a2-b7d0-4f24-b2ae-8e4db30e5842",
+  "lang": "en",
+  "name": "Blightning",
+  "collector_number": "156",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Blightning deals 3 damage to target player or planeswalker. That player or that planeswalker's controller discards two cards.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "031ddf1e-afcf-4b09-8859-4df0f0ab5dcf",
+  "id": "fb468da0-b72b-4b46-994a-20677206ffb7",
+  "lang": "en",
+  "name": "Blood Cultist",
+  "collector_number": "157",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: This creature deals 1 damage to target creature.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "13f63b98-40b0-499b-bb5d-640b95a6ea1c",
+  "id": "e7468876-f401-4a75-81c0-bed09cdda3e1",
+  "lang": "en",
+  "name": "Branching Bolt",
+  "collector_number": "158",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one or both —\n• Branching Bolt deals 3 damage to target creature with flying.\n• Branching Bolt deals 3 damage to target creature without flying.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a9d58cad-c1c2-4bd2-80f2-da9ce60801df",
+  "id": "593409fd-26ef-463e-9101-ec5ad53dfd67",
+  "lang": "en",
+  "name": "Brilliant Ultimatum",
+  "collector_number": "159",
+  "mana_cost": "{W}{W}{U}{U}{U}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile the top five cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost.",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "86529f12-6f0f-4b0d-96f1-785474f6763a",
+  "id": "aea1360e-7c6b-400c-893a-82d93e53101e",
+  "lang": "en",
+  "name": "Broodmate Dragon",
+  "collector_number": "160",
+  "mana_cost": "{3}{B}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, create a 4/4 red Dragon creature token with flying.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "363f5ed8-a7a0-4cde-b09d-9baa26bad347",
+  "id": "bbae0fe2-5d52-434c-8ad1-4a5e42f4b7c4",
+  "lang": "en",
+  "name": "Bull Cerodon",
+  "collector_number": "161",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance, haste",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "89599a64-19fc-47ad-a116-3ce0a10fa546",
+  "id": "f14c7b9e-eb80-4842-8aa3-1d0c46d9677e",
+  "lang": "en",
+  "name": "Carrion Thrash",
+  "collector_number": "162",
+  "mana_cost": "{2}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "When this creature dies, you may pay {2}. If you do, return another target creature card from your graveyard to your hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5fbd39e9-8736-4722-bb9b-6a7da8e47c84",
+  "id": "39e8bf21-0baf-4ee9-b224-b9eee50df280",
+  "lang": "en",
+  "name": "Clarion Ultimatum",
+  "collector_number": "163",
+  "mana_cost": "{G}{G}{W}{W}{W}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "01294ac9-1a06-4ee8-b3b1-db1f07c9d94e",
+  "id": "0d267804-23de-4521-ae64-4dd5cd836c6c",
+  "lang": "en",
+  "name": "Cruel Ultimatum",
+  "collector_number": "164",
+  "mana_cost": "{U}{U}{B}{B}{B}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent sacrifices a creature of their choice, discards three cards, then loses 5 life. You return a creature card from your graveyard to your hand, draw three cards, then gain 5 life.",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2b6aaa8b-b90d-459f-95d4-9e00ee134f8e",
+  "id": "c4885a83-9410-4c88-b45e-1e1626fe90ea",
+  "lang": "en",
+  "name": "Deft Duelist",
+  "collector_number": "165",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "First strike\nShroud (This creature can't be the target of spells or abilities.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Shroud",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3a105959-dfce-4202-b37f-ae635dfcb30b",
+  "id": "43b789ea-df50-49a5-bd64-3b74b4042f83",
+  "lang": "en",
+  "name": "Empyrial Archangel",
+  "collector_number": "166",
+  "mana_cost": "{4}{G}{W}{W}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nShroud (This creature can't be the target of spells or abilities.)\nAll damage that would be dealt to you is dealt to this creature instead.",
+  "power": "5",
+  "toughness": "8",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Shroud"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d40ea3d9-8c48-4846-b1f4-99018d4fd789",
+  "id": "a3d70a07-8d91-462c-aa96-901cc9a81531",
+  "lang": "en",
+  "name": "Esper Charm",
+  "collector_number": "167",
+  "mana_cost": "{W}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target enchantment.\n• Draw two cards.\n• Target player discards two cards.",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "343a258e-ea46-4acb-8543-9f869e43bc59",
+  "id": "70db6085-9707-4902-966d-b13bb6a0f62f",
+  "lang": "en",
+  "name": "Fire-Field Ogre",
+  "collector_number": "168",
+  "mana_cost": "{1}{U}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Mutant",
+  "oracle_text": "First strike\nUnearth {U}{B}{R} ({U}{B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "First strike",
+   "Unearth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d5142292-446a-413b-85a0-be8a59cec1f8",
+  "id": "76fd1253-1af1-42a7-9875-4d6ac9ce722c",
+  "lang": "en",
+  "name": "Goblin Deathraiders",
+  "collector_number": "169",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "4252d7f4-c582-4a21-b3af-829c84cb0b09",
+  "id": "e2539ff7-2b7d-47e3-bd77-3138a6c42d2b",
+  "lang": "en",
+  "name": "Godsire",
+  "collector_number": "170",
+  "mana_cost": "{4}{R}{G}{G}{W}",
+  "cmc": 8.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance\n{T}: Create an 8/8 Beast creature token that's red, green, and white.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "387ae7be-1cb5-4ae8-bb63-edf4941945a9",
+  "id": "a98a6695-44ce-445f-b476-e18a0b5dd8f2",
+  "lang": "en",
+  "name": "Grixis Charm",
+  "collector_number": "171",
+  "mana_cost": "{U}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Return target permanent to its owner's hand.\n• Target creature gets -4/-4 until end of turn.\n• Creatures you control get +2/+0 until end of turn.",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "1d05e441-84d4-482f-95a8-7842e776cad2",
+  "id": "89185829-5c93-4fd9-8c56-11820be6a970",
+  "lang": "en",
+  "name": "Hellkite Overlord",
+  "collector_number": "172",
+  "mana_cost": "{4}{B}{R}{R}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, trample, haste\n{R}: This creature gets +1/+0 until end of turn.\n{B}{G}: Regenerate this creature.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "945ac15c-780b-44a9-8a8e-011cf1c30876",
+  "id": "98e43870-4bed-4d76-a633-a6326c736d22",
+  "lang": "en",
+  "name": "Hindering Light",
+  "collector_number": "173",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell that targets you or a permanent you control.\nDraw a card.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6ec8dc98-adc7-4fc3-94e5-31037235ceab",
+  "id": "1761d867-2eb0-406b-b175-97a90c457844",
+  "lang": "en",
+  "name": "Jhessian Infiltrator",
+  "collector_number": "174",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7bd2ac13-d598-4cf1-a483-2a6878aed93b",
+  "id": "7a0ddf00-926c-4283-a8b2-daa02fa99b8b",
+  "lang": "en",
+  "name": "Jund Charm",
+  "collector_number": "175",
+  "mana_cost": "{B}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Exile target player's graveyard.\n• Jund Charm deals 2 damage to each creature.\n• Put two +1/+1 counters on target creature.",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0f8e0b2c-f1a5-40ad-b8d8-7c06a012e909",
+  "id": "701498e5-1d4d-42f4-9dd0-5d4cf78f0e68",
+  "lang": "en",
+  "name": "Kederekt Creeper",
+  "collector_number": "176",
+  "mana_cost": "{U}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Menace",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "779d3e58-de06-44be-98f8-f05f7711ecb2",
+  "id": "993b094f-1d43-4240-9333-398464fc1ac6",
+  "lang": "en",
+  "name": "Kiss of the Amesha",
+  "collector_number": "177",
+  "mana_cost": "{4}{W}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains 7 life and draws two cards.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6343cf6f-b1e3-49ce-8933-8fe6c9dc83f3",
+  "id": "d485fe46-ed24-4b55-8ddc-ac2fdf4eec93",
+  "lang": "en",
+  "name": "Kresh the Bloodbraided",
+  "collector_number": "178",
+  "mana_cost": "{2}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7f546d54-584d-4bec-8fbb-1ea2f8ab277e",
+  "id": "316b1fd1-5ec4-4bdc-938b-cbace1bb3f42",
+  "lang": "en",
+  "name": "Mayael the Anima",
+  "collector_number": "179",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Shaman",
+  "oracle_text": "{3}{R}{G}{W}, {T}: Look at the top five cards of your library. You may put a creature card with power 5 or greater from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "20cc0f3e-de69-4e5f-88b3-ae7e6c6b5996",
+  "id": "47748c3a-c60a-4f2e-9eb8-2675c067bb9c",
+  "lang": "en",
+  "name": "Naya Charm",
+  "collector_number": "180",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Naya Charm deals 3 damage to target creature.\n• Return target card from a graveyard to its owner's hand.\n• Tap all creatures target player controls.",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ad08952a-bcae-41d6-8093-c18535dad7d5",
+  "id": "1dc3ea5f-1261-4f27-a87a-2b4475ad6a4b",
+  "lang": "en",
+  "name": "Necrogenesis",
+  "collector_number": "181",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}: Exile target creature card from a graveyard. Create a 1/1 green Saproling creature token.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e7f3b4bb-ebf5-4e59-8f0b-aa26f78e9edc",
+  "id": "56d6e8a2-d1b0-4aae-95f5-6ecc5718d454",
+  "lang": "en",
+  "name": "Prince of Thralls",
+  "collector_number": "182",
+  "mana_cost": "{4}{U}{B}{B}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Whenever a permanent an opponent controls is put into a graveyard, put that card onto the battlefield under your control unless that opponent pays 3 life.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0fc56124-bdcd-4f4f-886f-0fafcf8003bc",
+  "id": "9bc37d01-ffe5-4dfe-b59e-204df82d1d36",
+  "lang": "en",
+  "name": "Punish Ignorance",
+  "collector_number": "183",
+  "mana_cost": "{W}{U}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Its controller loses 3 life and you gain 3 life.",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "cbd106fb-c9c5-4c5e-8801-619b7c8ff5a6",
+  "id": "be4e1284-eea2-4fc4-99e4-ed53176939ba",
+  "lang": "en",
+  "name": "Qasali Ambusher",
+  "collector_number": "184",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "Reach\nIf a creature is attacking you and you control a Forest and a Plains, you may cast this creature without paying its mana cost and as though it had flash.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c6e17443-2379-419d-8c32-13ea9bf52993",
+  "id": "249c188d-c11d-46f7-a2d8-a67df4ba401b",
+  "lang": "en",
+  "name": "Rafiq of the Many",
+  "collector_number": "185",
+  "mana_cost": "{1}{G}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever a creature you control attacks alone, it gains double strike until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Exalted"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "8dbb4a8f-78e9-4ceb-824d-bb67bdf939db",
+  "id": "d1995ab8-7382-4c2a-b8c7-8b9272cab4fb",
+  "lang": "en",
+  "name": "Rakeclaw Gargantuan",
+  "collector_number": "186",
+  "mana_cost": "{2}{R}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{1}: Target creature with power 5 or greater gains first strike until end of turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "90646d77-9b35-4f87-94ee-255c9f150456",
+  "id": "da3ecfc6-1f9e-443e-a445-51df518025a5",
+  "lang": "en",
+  "name": "Realm Razer",
+  "collector_number": "187",
+  "mana_cost": "{3}{R}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, exile all lands.\nWhen this creature leaves the battlefield, return the exiled cards to the battlefield tapped under their owners' control.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5c05c350-1b11-4dda-9de6-01c7e0f07ffc",
+  "id": "19fb67e1-b791-4246-aebc-49fcf0f92c6c",
+  "lang": "en",
+  "name": "Rhox War Monk",
+  "collector_number": "188",
+  "mana_cost": "{G}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rhino Monk",
+  "oracle_text": "Lifelink",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "5d45fa1f-110c-4bc8-a0fc-ed04556cf639",
+  "id": "8d61c4a0-054b-479e-82d9-dc60c5c708e2",
+  "lang": "en",
+  "name": "Rip-Clan Crasher",
+  "collector_number": "189",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Haste",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d8053319-b2a0-4df3-9787-3591d12cf1b9",
+  "id": "16b4527e-e449-45d0-a551-634e2ceb21c4",
+  "lang": "en",
+  "name": "Sangrite Surge",
+  "collector_number": "190",
+  "mana_cost": "{4}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+3 and gains double strike until end of turn.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "d902074a-2a2b-42b7-a1e5-750862c64fbe",
+  "id": "ce89ded2-db31-43c0-b00c-999d5d3fa5c6",
+  "lang": "en",
+  "name": "Sarkhan Vol",
+  "collector_number": "191",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Sarkhan",
+  "oracle_text": "+1: Creatures you control get +1/+1 and gain haste until end of turn.\n−2: Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.\n−6: Create five 4/4 red Dragon creature tokens with flying.",
+  "loyalty": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "eccc1230-df5a-44a0-859b-9e1e0d176dff",
+  "id": "c6ca8f2a-ee0e-4708-97d8-c1836d824d4e",
+  "lang": "en",
+  "name": "Sedraxis Specter",
+  "collector_number": "192",
+  "mana_cost": "{U}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player discards a card.\nUnearth {1}{B} ({1}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Unearth"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "48054407-b5e1-431c-ad03-c12a31d0d9a8",
+  "id": "70206cff-9f54-4e27-982c-b0093a51d358",
+  "lang": "en",
+  "name": "Sedris, the Traitor King",
+  "collector_number": "193",
+  "mana_cost": "{3}{U}{B}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Zombie Warrior",
+  "oracle_text": "Each creature card in your graveyard has unearth {2}{B}. ({2}{B}: Return the card to the battlefield. The creature gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "037e7fc9-3aa6-484c-a2c8-43009e45f1d8",
+  "id": "6589eaa8-95ec-4c97-8155-185487560ae6",
+  "lang": "en",
+  "name": "Sharuum the Hegemon",
+  "collector_number": "194",
+  "mana_cost": "{3}{W}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Artifact Creature — Sphinx",
+  "oracle_text": "Flying\nWhen Sharuum enters, you may return target artifact card from your graveyard to the battlefield.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "87b5d197-4400-47ff-89a7-9aeeb7c9a0b4",
+  "id": "8ae9ce20-d283-4d29-8140-bc4cf8de66df",
+  "lang": "en",
+  "name": "Sigil Blessing",
+  "collector_number": "195",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature you control gets +3/+3 and other creatures you control get +1/+1.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "41907508-9ffc-4e01-969a-4f9c35cdf548",
+  "id": "d0fc130e-57ed-40a7-a9ba-d689e7dc3698",
+  "lang": "en",
+  "name": "Sphinx Sovereign",
+  "collector_number": "196",
+  "mana_cost": "{4}{W}{U}{U}{B}",
+  "cmc": 8.0,
+  "type_line": "Artifact Creature — Sphinx",
+  "oracle_text": "Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ea74e89e-0724-4744-a6c9-e35c415624fb",
+  "id": "8950df86-1e27-4b6b-8b5c-25298a3bda85",
+  "lang": "en",
+  "name": "Sprouting Thrinax",
+  "collector_number": "197",
+  "mana_cost": "{B}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "When this creature dies, create three 1/1 green Saproling creature tokens.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "ca5d0a56-69c1-4bdb-95f0-af0dec3604a5",
+  "id": "92e21ff9-0030-4e53-8ddf-86d8e78e347f",
+  "lang": "en",
+  "name": "Steward of Valeron",
+  "collector_number": "198",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Druid Knight",
+  "oracle_text": "Vigilance\n{T}: Add {G}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b50c865b-705f-489e-9ffc-ba8060ba262f",
+  "id": "62d559e0-ae4e-4e21-bd3b-726fffb87d2b",
+  "lang": "en",
+  "name": "Stoic Angel",
+  "collector_number": "199",
+  "mana_cost": "{1}{G}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, vigilance\nPlayers can't untap more than one creature during their untap steps.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "c68627b1-025c-48c9-9646-98eb2d268e71",
+  "id": "10affb59-7c57-4b72-892b-d813f385f4a9",
+  "lang": "en",
+  "name": "Swerve",
+  "collector_number": "200",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the target of target spell with a single target.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "06ada754-da78-4eda-8be7-3ac4f06115c4",
+  "id": "8c9af048-43c2-44ff-9ca0-2a81609a4e91",
+  "lang": "en",
+  "name": "Thoughtcutter Agent",
+  "collector_number": "201",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Human Rogue",
+  "oracle_text": "{U}{B}, {T}: Target player loses 1 life and reveals their hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "51b55057-8b14-4277-894b-4813b4f7eb39",
+  "id": "1abecc77-07f2-43e4-8585-0a8199cdcf01",
+  "lang": "en",
+  "name": "Tidehollow Sculler",
+  "collector_number": "202",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Zombie",
+  "oracle_text": "When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "19a39cc5-2134-4dee-932c-81389806c57b",
+  "id": "4aafc65d-faa8-4bfe-83ac-7714c969022b",
+  "lang": "en",
+  "name": "Tidehollow Strix",
+  "collector_number": "203",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0cd28580-d718-4d0b-96e3-a836c2911c27",
+  "id": "8d28fd77-1f7c-47b4-b9ff-55835a7f2526",
+  "lang": "en",
+  "name": "Titanic Ultimatum",
+  "collector_number": "204",
+  "mana_cost": "{R}{R}{G}{G}{G}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink.",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "681ca1eb-2ef5-4d60-b834-58bd9b5a47b8",
+  "id": "10504d1b-8d3e-411a-bf40-51a8e7a863a0",
+  "lang": "en",
+  "name": "Tower Gargoyle",
+  "collector_number": "205",
+  "mana_cost": "{1}{W}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a04cfcc5-7bb4-4352-ad8d-9d625585e656",
+  "id": "7e6ac9ce-e163-426f-8fbd-5ee1ec177dc1",
+  "lang": "en",
+  "name": "Violent Ultimatum",
+  "collector_number": "206",
+  "mana_cost": "{B}{B}{R}{R}{R}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy three target permanents.",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "113d6c3c-3492-47aa-81d1-359d852d8d0a",
+  "id": "e75ebcb4-5db8-4c72-9f65-8ee8f2c893ea",
+  "lang": "en",
+  "name": "Waveskimmer Aven",
+  "collector_number": "207",
+  "mana_cost": "{2}{G}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Exalted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2f051ee4-9f2e-414d-b763-5fd78f2d4e1b",
+  "id": "9aba0e7d-9146-402f-898e-16a0ff08d368",
+  "lang": "en",
+  "name": "Windwright Mage",
+  "collector_number": "208",
+  "mana_cost": "{W}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Wizard",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nThis creature has flying as long as an artifact card is in your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "220bfa3b-0e17-4350-a967-cfcf05b754ef",
+  "id": "7d5907d5-ae5c-4c9d-a5df-61f1c94f979d",
+  "lang": "en",
+  "name": "Woolly Thoctar",
+  "collector_number": "209",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e81da4a7-4b03-4107-b7d9-4b635faa615d",
+  "id": "78aa9a89-b7bf-49bc-a6e8-793d52120a22",
+  "lang": "en",
+  "name": "Lich's Mirror",
+  "collector_number": "210",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "If you would lose the game, instead shuffle your hand, your graveyard, and all permanents you own into your library, then draw seven cards and your life total becomes 20.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0124977f-06e6-430a-a874-f7d05883a97c",
+  "id": "5d2a48f9-4f14-4d19-b3dc-3bf3fafac32d",
+  "lang": "en",
+  "name": "Minion Reflector",
+  "collector_number": "211",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a nontoken creature you control enters, you may pay {2}. If you do, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, sacrifice this permanent.\"",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3f96dfd3-975a-4595-95c1-d2f04a86cb37",
+  "id": "0cefe6ab-c018-4b87-8948-295a28f63cb1",
+  "lang": "en",
+  "name": "Obelisk of Bant",
+  "collector_number": "212",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {G}, {W}, or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "9da963f6-734b-4d3c-a3be-dd5cca2c7b19",
+  "id": "19869e75-0925-45dc-b5d9-6968fbfb35b5",
+  "lang": "en",
+  "name": "Obelisk of Esper",
+  "collector_number": "213",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {W}, {U}, or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "e193ae18-91a0-4870-b8a1-f8dedf744708",
+  "id": "5200e41f-fe10-4c39-ab12-c6e13fb81a3d",
+  "lang": "en",
+  "name": "Obelisk of Grixis",
+  "collector_number": "214",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {U}, {B}, or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "eb0be178-55f9-4743-8128-34bc86f134ec",
+  "id": "ffe1a49a-5c1c-4274-a2ed-9a8a44abfaa6",
+  "lang": "en",
+  "name": "Obelisk of Jund",
+  "collector_number": "215",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B}, {R}, or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "02e81bb8-ba80-4483-9b9f-973dcae0fc9d",
+  "id": "df6317b0-15fd-4924-9302-41bed2354546",
+  "lang": "en",
+  "name": "Obelisk of Naya",
+  "collector_number": "216",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {R}, {G}, or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0ff0a309-9b4a-4f9e-9ea6-c4d07906ebec",
+  "id": "e90d1b27-fb90-4649-a905-f8e90d4a1852",
+  "lang": "en",
+  "name": "Quietus Spike",
+  "collector_number": "217",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has deathtouch.\nWhenever equipped creature deals combat damage to a player, that player loses half their life, rounded up.\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6a9c3401-570c-41cb-a605-75dfa57d6ab7",
+  "id": "90c41192-64ef-43aa-9af0-75f0d3f56688",
+  "lang": "en",
+  "name": "Relic of Progenitus",
+  "collector_number": "218",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Target player exiles a card from their graveyard.\n{1}, Exile this artifact: Exile all graveyards. Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "3aa3526b-bd06-417f-af29-5a9ff0844923",
+  "id": "a4ac2d98-bc5d-4823-9903-b880988ff0f4",
+  "lang": "en",
+  "name": "Sigil of Distinction",
+  "collector_number": "219",
+  "mana_cost": "{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "This Equipment enters with X charge counters on it.\nEquipped creature gets +1/+1 for each charge counter on this Equipment.\nEquip—Remove a charge counter from this Equipment.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7d7cf15c-06b9-4062-a1eb-32614c458a3b",
+  "id": "6edc0681-4252-4d3d-baf3-f03c22af1208",
+  "lang": "en",
+  "name": "Arcane Sanctum",
+  "collector_number": "220",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}, {U}, or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "0a1d817d-dce8-4e83-a380-909f7c9eee46",
+  "id": "b22c6b34-0066-47f8-8062-9363c024fa56",
+  "lang": "en",
+  "name": "Bant Panorama",
+  "collector_number": "221",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "7190debf-708b-4f41-9714-0d0a5bd5a74e",
+  "id": "94da8e38-77a4-4d25-9e1f-f33c246f60c8",
+  "lang": "en",
+  "name": "Crumbling Necropolis",
+  "collector_number": "222",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}, {B}, or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "6b9cd3d0-4316-4945-b960-12f51052d260",
+  "id": "03324b45-dd69-45d2-a1c0-e3cc4cf1eaf5",
+  "lang": "en",
+  "name": "Esper Panorama",
+  "collector_number": "223",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "743f4488-fef1-4f4d-b745-d2de92423e00",
+  "id": "ca30ea9e-9302-4dd0-a572-b5c6e6894851",
+  "lang": "en",
+  "name": "Grixis Panorama",
+  "collector_number": "224",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "f39f33ac-074d-442d-ae4c-1d694ee315f3",
+  "id": "a2b31fcd-43eb-44ad-b63e-4f2e6984963c",
+  "lang": "en",
+  "name": "Jund Panorama",
+  "collector_number": "225",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2e69537c-c898-4e13-a72d-ce3957a90304",
+  "id": "e4f0d262-cbfe-42d2-9066-0b48a38995d6",
+  "lang": "en",
+  "name": "Jungle Shrine",
+  "collector_number": "226",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}, {G}, or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "71e28800-c42c-48c0-95e5-0296be54a4e8",
+  "id": "fba31e86-0924-424d-b4e3-41a878e3e0e1",
+  "lang": "en",
+  "name": "Naya Panorama",
+  "collector_number": "227",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic Mountain, Forest, or Plains card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a3292406-3f49-42d6-a547-e43dd5797f84",
+  "id": "f6bcded3-6eea-4533-a855-e03d4c4620d6",
+  "lang": "en",
+  "name": "Savage Lands",
+  "collector_number": "228",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}, {R}, or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "2ae77795-6a80-498b-bf69-6fd612f601e4",
+  "id": "c1995d2a-4550-4c84-ad44-183b06579e98",
+  "lang": "en",
+  "name": "Seaside Citadel",
+  "collector_number": "229",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}, {W}, or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U",
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "e94e2710-7b95-46d0-8261-0afa6b192e70",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "230",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "2fdcf679-4269-4ed9-84f1-1ac7a513f475",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "234",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "45cbe554-ffdc-4de6-bf27-57790b71effb",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "7c2cc19c-84ce-4c0b-b56f-7a2b3878a26e",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "12495cfa-ab19-4e9e-a49e-a94499f664a2",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ala",
+  "set_name": "Shards of Alara"
+ }
+]

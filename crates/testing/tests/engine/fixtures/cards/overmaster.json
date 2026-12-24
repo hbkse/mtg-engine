@@ -1,0 +1,80 @@
+{
+  "oracle_id": "acc842a4-26e8-435a-b717-c1043b581ff8",
+  "name": "Overmaster",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "NextSpellThisTurn": {
+                "spells": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                },
+                "ability": {
+                  "Static": {
+                    "Cant": [
+                      {
+                        "SpellCountered": {
+                          "by": "Any",
+                          "what": {
+                            "zone": "Stack",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

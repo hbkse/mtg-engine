@@ -1,0 +1,83 @@
+{
+  "oracle_id": "cf402270-ebc6-481b-b478-0e3acab7002a",
+  "name": "Elementalist Adept",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Wizard"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Not": {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 1
+            },
+            "toughness": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

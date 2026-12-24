@@ -1,0 +1,98 @@
+{
+  "oracle_id": "bd6823fb-a696-4e6d-9c5e-3b55dfe03730",
+  "name": "Forcefield",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    "Attacking",
+                    "Unblocked",
+                    "ChoosableDamageSource"
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "DamageShield": {
+                "to": {
+                  "Players": "Controller"
+                },
+                "source": "LastChosen",
+                "recheck": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    "Attacking",
+                    "Unblocked"
+                  ]
+                },
+                "combat": true,
+                "next_only": true,
+                "action": {
+                  "PreventAllBut": 1
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}: The next time an unblocked creature of your choice would deal combat damage to you this turn, prevent all but 1 of that damage.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

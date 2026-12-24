@@ -1,0 +1,119 @@
+{
+  "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8",
+  "name": "Tekuthal, Inquiry Dominus",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Phyrexian",
+    "Horror"
+  ],
+  "power": 3,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Proliferate": {
+              "who": "You"
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                },
+                {
+                  "Phyrexian": "Blue"
+                },
+                {
+                  "Phyrexian": "Blue"
+                }
+              ]
+            }
+          },
+          {
+            "RemoveCountersFrom": {
+              "from": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Creature",
+                      "Planeswalker"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Not": {
+                      "Source": "Itself"
+                    }
+                  }
+                ]
+              },
+              "count": {
+                "Fixed": 3
+              }
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": {
+              "Named": "indestructible"
+            },
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

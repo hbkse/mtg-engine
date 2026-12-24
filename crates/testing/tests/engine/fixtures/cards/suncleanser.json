@@ -1,0 +1,195 @@
+{
+  "oracle_id": "437661f7-a32f-45c9-a006-05a1e38ee8d9",
+  "name": "Suncleanser",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Cleric"
+  ],
+  "power": 1,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "RemoveAllCounters": {
+                    "Target": 0
+                  }
+                },
+                {
+                  "ForAsLongAs": {
+                    "condition": "SourceRemainsOnBattlefield",
+                    "effect": {
+                      "Continuous": {
+                        "what": {
+                          "Target": 0
+                        },
+                        "kind": {
+                          "GainAbility": {
+                            "Static": {
+                              "Cant": [
+                                {
+                                  "CountersPut": {
+                                    "on": {
+                                      "zone": "Battlefield",
+                                      "all": [
+                                        {
+                                          "Source": "Itself"
+                                        }
+                                      ]
+                                    },
+                                    "counter": null
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "until_end_of_turn": true
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Opponent"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "LoseAllCounters": {
+                    "Target": 0
+                  }
+                },
+                {
+                  "ForAsLongAs": {
+                    "condition": "SourceRemainsOnBattlefield",
+                    "effect": {
+                      "GrantPlayerAbilities": {
+                        "player": {
+                          "Target": 0
+                        },
+                        "abilities": [
+                          {
+                            "Static": {
+                              "Cant": [
+                                {
+                                  "CountersPut": {
+                                    "on": {
+                                      "zone": "Battlefield",
+                                      "all": [
+                                        {
+                                          "AnyOf": []
+                                        }
+                                      ]
+                                    },
+                                    "counter": null,
+                                    "on_players": "You"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, choose one —\n• Remove all counters from target creature. It can't have counters put on it for as long as this creature remains on the battlefield.\n• Target opponent loses all counters. That player can't get counters for as long as this creature remains on the battlefield.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

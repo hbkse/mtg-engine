@@ -1,0 +1,75 @@
+{
+  "oracle_id": "651c967c-8f71-4eb5-b22f-545e55ea050e",
+  "name": "Carnelian Orb of Dragonkind",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Red"
+              ]
+            },
+            "restriction": null,
+            "rider": {
+              "SpellGainsKeyword": {
+                "spells": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Subtype": [
+                        "Dragon"
+                      ]
+                    }
+                  ]
+                },
+                "keyword": "Haste"
+              }
+            },
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

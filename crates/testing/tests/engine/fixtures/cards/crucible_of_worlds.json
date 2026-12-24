@@ -1,0 +1,47 @@
+{
+  "oracle_id": "33c722cf-b4bf-431f-aefd-ee96241a7fbf",
+  "name": "Crucible of Worlds",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

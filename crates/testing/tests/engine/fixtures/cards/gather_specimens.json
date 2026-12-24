@@ -1,0 +1,73 @@
+{
+  "oracle_id": "e3b8d70b-17aa-4a31-a4f9-319907d088c2",
+  "name": "Gather Specimens",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": {
+                  "Replace": {
+                    "event": {
+                      "Enters": {
+                        "what": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Controller": "Opponent"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "instead": "EntersUnderYourControl"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

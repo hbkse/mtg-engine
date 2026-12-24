@@ -1,0 +1,98 @@
+{
+  "oracle_id": "b68394ee-e6d7-4db9-8b1e-d8f1fa71ea47",
+  "name": "Mutavault",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": {
+              "Characteristics": {
+                "set_types": null,
+                "add_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "all_creature_types": true,
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [],
+                "set_base_pt": [
+                  2,
+                  2
+                ],
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

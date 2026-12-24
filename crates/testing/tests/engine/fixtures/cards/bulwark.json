@@ -1,0 +1,116 @@
+{
+  "oracle_id": "259da825-02f7-4e72-8f44-01683330f457",
+  "name": "Bulwark",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Target": 0
+            },
+            "amount": {
+              "Minus": [
+                {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Hand",
+                        "all": [
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Hand",
+                        "all": [
+                          {
+                            "Controller": {
+                              "TargetPlayer": 0
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, this enchantment deals X damage to target opponent, where X is the number of cards in your hand minus the number of cards in that player's hand.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

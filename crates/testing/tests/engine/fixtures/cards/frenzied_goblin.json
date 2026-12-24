@@ -1,0 +1,124 @@
+{
+  "oracle_id": "6ac470a1-c2be-4971-a5ca-10bb189ebe4d",
+  "name": "Frenzied Goblin",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin",
+    "Berserker"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Colored": "Red"
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        },
+                        "restriction": "CantBlock"
+                      }
+                    }
+                  }
+                ],
+                "about": {
+                  "Target": 0
+                }
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature attacks, you may pay {R}. If you do, target creature can't block this turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

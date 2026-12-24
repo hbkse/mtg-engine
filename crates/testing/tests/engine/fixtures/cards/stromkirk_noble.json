@@ -1,0 +1,105 @@
+{
+  "oracle_id": "c55909d3-1f67-4a4a-9d53-8513d6cf96d8",
+  "name": "Stromkirk Noble",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire",
+    "Noble"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "CantBeBlockedBy": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Subtype": [
+                    "Human"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

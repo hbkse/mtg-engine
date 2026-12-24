@@ -1,0 +1,6576 @@
+[
+ {
+  "oracle_id": "629fe1be-272d-465f-b9b1-2ce177410f13",
+  "id": "e882c9f9-bf30-46b6-bedc-379d2c80e5cb",
+  "lang": "en",
+  "name": "+2 Mace",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9a17452d-3adb-42ec-99f8-0083740cefa0",
+  "id": "fc45c9d4-ecc7-4a9d-9efe-f4b7d697dd97",
+  "lang": "en",
+  "name": "Arborea Pegasus",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying\nWhen this creature enters, target creature gets +1/+1 and gains flying until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "02a7d95a-0a45-4aa3-b5b8-01c0b36462d8",
+  "id": "cc040492-7fb7-4fdb-aafe-8179e5f2b28c",
+  "lang": "en",
+  "name": "Blink Dog",
+  "collector_number": "3",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Double strike\nTeleport — {3}{W}: This creature phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "046add85-952f-46ac-974a-463d2a7d3fd4",
+  "id": "a1899bb1-dd8e-4437-8ea3-4ad637eabf2b",
+  "lang": "en",
+  "name": "The Book of Exalted Deeds",
+  "collector_number": "4",
+  "mana_cost": "{W}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Book",
+  "oracle_text": "At the beginning of your end step, if you gained 3 or more life this turn, create a 3/3 white Angel creature token with flying.\n{W}{W}{W}, {T}, Exile The Book of Exalted Deeds: Put an enlightened counter on target Angel. It gains \"You can't lose the game and your opponents can't win the game.\" Activate only as a sorcery.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "be030639-cbc9-416b-b0ca-1a76439791d8",
+  "id": "f2d68812-8862-4e34-a992-7d6bbadaf316",
+  "lang": "en",
+  "name": "Celestial Unicorn",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "Whenever you gain life, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f0ead7f5-5c82-40fd-8e89-3e3c5d31fbad",
+  "id": "47ce8b7e-d8e1-489a-a69e-99089eeb8739",
+  "lang": "en",
+  "name": "Cleric Class",
+  "collector_number": "6",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nIf you would gain life, you gain that much life plus 1 instead.\n{3}{W}: Level 2\nWhenever you gain life, put a +1/+1 counter on target creature you control.\n{4}{W}: Level 3\nWhen this Class becomes level 3, return target creature card from your graveyard to the battlefield. You gain life equal to that creature's toughness.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e1e84b14-c521-4eb7-92ed-bde1131e8662",
+  "id": "297bf274-d13d-4b75-b251-2d004b16b431",
+  "lang": "en",
+  "name": "Cloister Gargoyle",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nAs long as you've completed a dungeon, this creature gets +3/+0 and has flying.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "da3b12d1-8867-4063-b50d-3b2f5ce0549f",
+  "id": "9c3d7824-1297-408c-a11f-0622cab9c4c3",
+  "lang": "en",
+  "name": "Dancing Sword",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+1.\nWhen equipped creature dies, you may have this Equipment become a 2/1 Construct artifact creature with flying and ward {1}. If you do, it isn't an Equipment.\nEquip {1}",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0146f430-da82-48d3-a576-c2b05101797f",
+  "id": "c00856f7-fef5-4ba5-9079-59a81d452c82",
+  "lang": "en",
+  "name": "Dawnbringer Cleric",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• Cure Wounds — You gain 2 life.\n• Dispel Magic — Destroy target enchantment.\n• Gentle Repose — Exile target card from a graveyard.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a1c8b833-8c74-4f95-8a47-1dd41ef99361",
+  "id": "53df7b80-71bf-4013-ad44-f76eae8ac81b",
+  "lang": "en",
+  "name": "Delver's Torch",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "00bcbeb5-196a-4a54-ac8d-dec708e68d01",
+  "id": "3620ed96-1d15-4942-b9e5-9f9a64b0cab4",
+  "lang": "en",
+  "name": "Devoted Paladin",
+  "collector_number": "11",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Orc Knight",
+  "oracle_text": "Beacon of Hope — When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3b06b242-caed-4c8f-b5ab-30e86061286e",
+  "id": "6b8d0852-4df3-4b29-830d-c6975265ef53",
+  "lang": "en",
+  "name": "Divine Smite",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature or planeswalker an opponent controls phases out. If that permanent is black, exile it instead. (If it phases out, treat it and anything attached to it as though they don't exist until its controller's next turn.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3e5d3574-cc92-434a-a210-fcda906391c8",
+  "id": "9e5e6b78-3e99-49f5-9eaf-bbb2e9789fbe",
+  "lang": "en",
+  "name": "Dragon's Disciple",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "As this creature enters, you may reveal a Dragon card from your hand. If you do or if you control a Dragon, this creature enters with a +1/+1 counter on it.\nDragons you control have ward {1}. (Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3db19689-73bb-48b2-a464-63615eb6bba0",
+  "id": "2404a028-05f5-469b-80e0-e820721ff266",
+  "lang": "en",
+  "name": "Dwarfhold Champion",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Warrior",
+  "oracle_text": "As long as this creature is equipped, it gets +0/+2.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bc328acc-8521-4581-88c3-99a7cb2c1cdb",
+  "id": "cdc86e78-8911-4a0d-ba3a-7802f8d991ef",
+  "lang": "en",
+  "name": "Flumph",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Jellyfish",
+  "oracle_text": "Defender, flying\nWhenever this creature is dealt damage, you and target opponent each draw a card.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "16201410-86e9-40a7-88a6-c6c2fb2ea6bd",
+  "id": "388722ad-dcc6-41b9-afd8-a93be91b30e0",
+  "lang": "en",
+  "name": "Gloom Stalker",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Ranger",
+  "oracle_text": "As long as you've completed a dungeon, this creature has double strike.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1f3dbc53-4075-40b8-b70d-ce74d3ff5f6d",
+  "id": "8ca4ffff-404e-4e8e-8fd6-4e64d4828fc7",
+  "lang": "en",
+  "name": "Grand Master of Flowers",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Bahamut",
+  "oracle_text": "As long as Grand Master of Flowers has seven or more loyalty counters on him, he's a 7/7 Dragon God creature with flying and indestructible.\n+1: Target creature without first strike, double strike, or vigilance can't attack or block until your next turn.\n+1: Search your library and/or graveyard for a card named Monk of the Open Hand, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "loyalty": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8e04a5e0-e22c-430b-a39a-c9f38e16ea86",
+  "id": "08e3dda1-a1d3-48c9-8c81-da7eae20ac8a",
+  "lang": "en",
+  "name": "Guardian of Faith",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit Knight",
+  "oracle_text": "Flash\nVigilance\nWhen this creature enters, any number of other target creatures you control phase out. (Treat them and anything attached to them as though they don't exist until their controller's next turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "00d11662-9d10-4915-b80c-c1ad54b4e71b",
+  "id": "f10f1687-fb20-4ad2-bad7-52e4470b35e4",
+  "lang": "en",
+  "name": "Half-Elf Monk",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Elf Monk",
+  "oracle_text": "Vigilance\nStunning Strike — {1}{W}, {T}: Tap target creature.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1dc2c213-72f6-4112-96a8-bf6ad553c707",
+  "id": "26b0e68a-9d4e-42ea-8dac-c47cbed0c6ad",
+  "lang": "en",
+  "name": "Icingdeath, Frost Tyrant",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying, vigilance\nWhen Icingdeath, Frost Tyrant dies, create Icingdeath, Frost Tongue, a legendary white Equipment artifact token with \"Equipped creature gets +2/+0,\" \"Whenever equipped creature attacks, tap target creature defending player controls,\" and equip {2}.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f3988b96-9e00-445c-b3e1-6b2df9b13dac",
+  "id": "2ad29773-7c1b-410d-9f69-7aa751f6ebca",
+  "lang": "en",
+  "name": "Ingenious Smith",
+  "collector_number": "21",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature enters, look at the top four cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nWhenever one or more artifacts you control enter, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a5575201-0d73-43c4-9290-940bbaefc61b",
+  "id": "de169d64-8242-4f57-980e-47f901fd57ab",
+  "lang": "en",
+  "name": "Keen-Eared Sentry",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)\nEach opponent can't venture into the dungeon more than once each turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "cc6a83c7-e645-4a53-9550-be79b42cd851",
+  "id": "f408c5e4-e18d-4e4d-959a-f41df4c3019c",
+  "lang": "en",
+  "name": "Loyal Warhound",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Vigilance\nWhen this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0a5e6223-ca31-4605-9c33-9ce492aaf556",
+  "id": "0556f0d9-50d2-4c67-8522-de366d96500a",
+  "lang": "en",
+  "name": "Minimus Containment",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant nonland permanent\nEnchanted permanent is a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other abilities. (If it was a creature, it's no longer a creature.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2d3998fc-a68a-4923-a456-b3e43ab6decb",
+  "id": "d934765f-f490-4e8d-843d-b2b559ee0418",
+  "lang": "en",
+  "name": "Monk of the Open Hand",
+  "collector_number": "25",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Monk",
+  "oracle_text": "Flurry of Blows — Whenever you cast your second spell each turn, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "89ed0598-a3ee-4d14-9a35-25e0dd80d9fb",
+  "id": "2b7fea79-9600-41d2-84d2-34a61a08a0d4",
+  "lang": "en",
+  "name": "Moon-Blessed Cleric",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Elf Cleric",
+  "oracle_text": "Divine Intervention — When this creature enters, you may search your library for an enchantment card, reveal it, then shuffle and put that card on top.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0e3f9345-d986-4d60-a343-45598ab59aff",
+  "id": "878a0d8c-11c1-4c65-9051-78e036ac496f",
+  "lang": "en",
+  "name": "Nadaar, Selfless Paladin",
+  "collector_number": "27",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Dragon Knight",
+  "oracle_text": "Vigilance\nWhenever Nadaar enters or attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\nOther creatures you control get +1/+1 as long as you've completed a dungeon.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Venture into the dungeon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "dbc9ea19-cf68-41d3-88a8-b5ab8df75c5a",
+  "id": "bba1650f-eddf-49a9-820e-489cb8d5b6fa",
+  "lang": "en",
+  "name": "Oswald Fiddlebender",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Gnome Artificer",
+  "oracle_text": "Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ac9d52b2-78a5-4b17-8aaf-1c1cb936a508",
+  "id": "5bf81fb1-7992-4ae9-b1a8-80c31579a2bf",
+  "lang": "en",
+  "name": "Paladin Class",
+  "collector_number": "29",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nSpells your opponents cast during your turn cost {1} more to cast.\n{2}{W}: Level 2\nCreatures you control get +1/+1.\n{4}{W}: Level 3\nWhenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "dc548b03-ef5f-40df-8311-35d4cf26f3c5",
+  "id": "2e13b103-202f-41d7-a855-a6807e5fb4b7",
+  "lang": "en",
+  "name": "Paladin's Shield",
+  "collector_number": "30",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets +0/+2.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9ae30bd5-b638-4647-b59d-ffe08e77c182",
+  "id": "a9e7457a-8ab4-4f3c-a2d8-2da4d81b7470",
+  "lang": "en",
+  "name": "Planar Ally",
+  "collector_number": "31",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "36082b5e-760b-4245-af59-00d308470d1a",
+  "id": "ad447e50-cfb1-40df-ae01-a65c46f2f572",
+  "lang": "en",
+  "name": "Plate Armor",
+  "collector_number": "32",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+3 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {3}. This ability costs {1} less to activate for each other Equipment you control. ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "5e57a8cd-f4f0-40b2-84a0-e002751c0d40",
+  "id": "80fca8c0-ae3e-439e-b202-228b9f360e9a",
+  "lang": "en",
+  "name": "Portable Hole",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "11fb3fee-ae84-4bf3-b834-63d3b8987df3",
+  "id": "d5edb608-c7d7-4fa9-b969-262c9789fc17",
+  "lang": "en",
+  "name": "Potion of Healing",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw a card.\n{W}, {T}, Sacrifice this artifact: You gain 3 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a89b0fd5-84b2-487c-8b03-e78d97276fd3",
+  "id": "b10caff0-701a-48d8-a943-f947482e795a",
+  "lang": "en",
+  "name": "Priest of Ancient Lore",
+  "collector_number": "35",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Cleric",
+  "oracle_text": "When this creature enters, you gain 1 life and draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6bbdf771-75d5-4910-bd16-6232e254f7f6",
+  "id": "926ce53e-8e30-4018-a9e7-7266791b5d27",
+  "lang": "en",
+  "name": "Rally Maneuver",
+  "collector_number": "36",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 and gains first strike until end of turn. Up to one other target creature gets +0/+2 and gains lifelink until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "44924f1e-edc4-481b-93f3-78606d4fd691",
+  "id": "9d7a7744-e49d-4b4e-b6ae-7fc6d2892cef",
+  "lang": "en",
+  "name": "Ranger's Hawk",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{3}, {T}, Tap another untapped creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "5e95618c-4f58-4ae9-9e5e-deffd5e210a4",
+  "id": "a2c06b6e-faf5-467d-bfe1-9ff00be9e2f5",
+  "lang": "en",
+  "name": "Steadfast Paladin",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Knight",
+  "oracle_text": "Lifelink",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c786a0aa-d86f-42c3-a7ea-5cb6ab72b5ec",
+  "id": "90140bc0-4a9c-4422-b07c-3400c7ccde56",
+  "lang": "en",
+  "name": "Teleportation Circle",
+  "collector_number": "39",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, exile up to one target artifact or creature you control, then return that card to the battlefield under its owner's control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1ce7b966-2a10-4250-8c0d-525e73efe2f4",
+  "id": "d8fe33b3-afaf-4a98-ae64-7d7e0eabe993",
+  "lang": "en",
+  "name": "Veteran Dungeoneer",
+  "collector_number": "40",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bb03e682-4525-40d2-8c49-6328f84bd36a",
+  "id": "21e290c4-6c94-472a-9dec-6994aade29c2",
+  "lang": "en",
+  "name": "White Dragon",
+  "collector_number": "41",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nCold Breath — When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "55d94c09-b6aa-4af5-923a-b4efc2a245df",
+  "id": "76e939ab-9d0c-4685-805c-c8bc4e6af163",
+  "lang": "en",
+  "name": "You Hear Something on Watch",
+  "collector_number": "42",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Rouse the Party — Creatures you control get +1/+1 until end of turn.\n• Set Off Traps — This spell deals 5 damage to target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "934ef52e-3e97-418a-bbcf-114badbb2c8a",
+  "id": "726da84a-fdd4-46df-8ba4-f94d582bcce4",
+  "lang": "en",
+  "name": "You're Ambushed on the Road",
+  "collector_number": "43",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Make a Retreat — Return target creature you control to its owner's hand.\n• Stand and Fight — Target creature gets +1/+3 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "753ead8c-f3f8-42fe-931d-79f5ee3ece54",
+  "id": "d9c6401a-e152-4acf-a2ca-75c484f296d5",
+  "lang": "en",
+  "name": "Aberrant Mind Sorcerer",
+  "collector_number": "44",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Elf Shaman Sorcerer",
+  "oracle_text": "Psionic Spells — When this creature enters, choose target instant or sorcery card in your graveyard, then roll a d20.\n1—9 | You may put that card on top of your library.\n10—20 | Return that card to your hand.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6ec2d957-c6d9-469f-8190-8b621c490238",
+  "id": "fba82564-a9a9-4ded-a5fa-0e5fab2a3faa",
+  "lang": "en",
+  "name": "Air-Cult Elemental",
+  "collector_number": "45",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nWhirlwind — When this creature enters, return up to one other target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "19b229c4-1c21-4c7c-a25e-4e8c1cd4ed4b",
+  "id": "dc457520-9947-4f65-bbe7-9b95bd2c23af",
+  "lang": "en",
+  "name": "Arcane Investigator",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "Search the Room — {5}{U}: Roll a d20.\n1—9 | Draw a card.\n10—20 | Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "11f55ec5-b9a3-4670-8afb-31d29478fb59",
+  "id": "b9b1e53f-1384-4860-9944-e68922afc65c",
+  "lang": "en",
+  "name": "Bar the Gate",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature or planeswalker spell. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a4faed58-4b1b-4cab-8a12-4fcd20b320ab",
+  "id": "3317cbf3-13a1-4471-a23c-de429941e8a4",
+  "lang": "en",
+  "name": "The Blackstaff of Waterdeep",
+  "collector_number": "48",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "You may choose not to untap The Blackstaff of Waterdeep during your untap step.\nAnimate Walking Statue — {1}{U}, {T}: Another target nontoken artifact you control becomes a 4/4 artifact creature for as long as The Blackstaff of Waterdeep remains tapped. Activate only as a sorcery.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1d00e54a-5897-43dc-9c38-a0e2ce6a7433",
+  "id": "98dea71b-2778-4374-8ea2-7fa82f0f6110",
+  "lang": "en",
+  "name": "Blue Dragon",
+  "collector_number": "49",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nLightning Breath — When this creature enters, until your next turn, target creature an opponent controls gets -3/-0, up to one other target creature gets -2/-0, and up to one other target creature gets -1/-0.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "cb33edaf-b604-48b8-8b9c-d6e462a8bebb",
+  "id": "4238ad00-af9c-4535-a589-c5afb0d2ec57",
+  "lang": "en",
+  "name": "Charmed Sleep",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "628e59e2-3665-40dd-ba4f-11ab5824de22",
+  "id": "b9784c97-3839-4a4b-ae8a-965844dbeb70",
+  "lang": "en",
+  "name": "Clever Conjurer",
+  "collector_number": "51",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Gnome Wizard",
+  "oracle_text": "Mage Hand — {T}: Untap target permanent not named Clever Conjurer. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a352cc67-eae8-4fa5-abba-507821c4cf47",
+  "id": "a6fefb38-c6f2-43c4-a6b9-ac82f8827bc2",
+  "lang": "en",
+  "name": "Contact Other Plane",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Roll a d20.\n1—9 | Draw two cards.\n10—19 | Scry 2, then draw two cards.\n20 | Scry 3, then draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "eeb50bfc-8443-482b-bfc1-ea96b37809cd",
+  "id": "0a1351ed-b9df-4a6d-aaa1-ec6db673d265",
+  "lang": "en",
+  "name": "Demilich",
+  "collector_number": "53",
+  "mana_cost": "{U}{U}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Skeleton Wizard",
+  "oracle_text": "This spell costs {U} less to cast for each instant and sorcery spell you've cast this turn.\nWhenever this creature attacks, exile up to one target instant or sorcery card from your graveyard. Copy it. You may cast the copy.\nYou may cast this card from your graveyard by exiling four instant and/or sorcery cards from your graveyard in addition to paying its other costs.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7f24c0b7-1d39-48b6-969f-ee97fdf99305",
+  "id": "95d5c36c-bcc8-459c-9f4b-b265ccdb1f06",
+  "lang": "en",
+  "name": "Displacer Beast",
+  "collector_number": "54",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nDisplacement — {3}{U}: Return this creature to its owner's hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f06cecd4-8447-4351-9dfa-861afb84f1e6",
+  "id": "67a42698-bf3b-4352-8178-9c98abfc5b09",
+  "lang": "en",
+  "name": "Djinni Windseer",
+  "collector_number": "55",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nWhen this creature enters, roll a d20.\n1—9 | Scry 1.\n10—19 | Scry 2.\n20 | Scry 3.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a3270e64-38d2-49e5-8a1e-a5e81205776b",
+  "id": "d436ba80-386f-40ad-b0ca-a98cc50de964",
+  "lang": "en",
+  "name": "Dragon Turtle",
+  "collector_number": "56",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dragon Turtle",
+  "oracle_text": "Flash\nDrag Below — When this creature enters, tap it and up to one target creature an opponent controls. They don't untap during their controllers' next untap steps.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "27dbe95e-6274-416a-a45b-a2a0a64d5403",
+  "id": "3baa08ac-9a94-4e22-91bb-c6966cd0a0de",
+  "lang": "en",
+  "name": "Eccentric Apprentice",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Tiefling Wizard",
+  "oracle_text": "Flying\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nAt the beginning of combat on your turn, if you've completed a dungeon, up to one target creature becomes a Bird with base power and toughness 1/1 and flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "b385edc3-c897-48e3-b251-242c77159fa0",
+  "id": "c93e0296-69e0-45e0-a1c2-0214a53c52d0",
+  "lang": "en",
+  "name": "Feywild Trickster",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Gnome Warlock",
+  "oracle_text": "Whenever you roll one or more dice, create a 1/1 blue Faerie Dragon creature token with flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "da1b633f-82b5-4f3e-884c-58c2fe4fcb0f",
+  "id": "f1a91cc6-67e1-4f1b-86e2-eb388a75d6ad",
+  "lang": "en",
+  "name": "Fly",
+  "collector_number": "59",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying and \"Whenever this creature deals combat damage to a player, venture into the dungeon.\" (Enter the first room or advance to the next room.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d22ff377-d282-4a28-9dce-96f25913dc96",
+  "id": "98cca453-4611-4f3d-85d8-d74d260c7598",
+  "lang": "en",
+  "name": "Grazilaxx, Illithid Scholar",
+  "collector_number": "60",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Horror",
+  "oracle_text": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.\nWhenever one or more creatures you control deal combat damage to a player, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bf061d7e-46eb-4037-968c-3cfc5ca94552",
+  "id": "fd4348ec-fdb1-4c3b-bec5-42513c6c0662",
+  "lang": "en",
+  "name": "Guild Thief",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nCunning Action — {3}{U}: This creature can't be blocked this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d5efba91-8400-41a3-91c6-cb5e81f07976",
+  "id": "c3e6025d-d273-4ae4-9929-5e588612f1b3",
+  "lang": "en",
+  "name": "Iymrith, Desert Doom",
+  "collector_number": "62",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying\nIymrith has ward {4} as long as it's untapped.\nWhenever Iymrith deals combat damage to a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8dd473c7-afd9-40f1-bb8e-0a00f4687318",
+  "id": "c29ac797-a186-4224-94e1-9bb9dca4b029",
+  "lang": "en",
+  "name": "Mind Flayer",
+  "collector_number": "63",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Dominate Monster — When this creature enters, gain control of target creature for as long as you control this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6be0bf15-fdcb-4425-9bd8-3c39039cab7d",
+  "id": "2fa5e4c7-12fa-4ec4-bd4b-752e367306c7",
+  "lang": "en",
+  "name": "Mordenkainen",
+  "collector_number": "64",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Mordenkainen",
+  "oracle_text": "+2: Draw two cards, then put a card from your hand on the bottom of your library.\n−2: Create a blue Dog Illusion creature token with \"This token's power and toughness are each equal to twice the number of cards in your hand.\"\n−10: Exchange your hand and library, then shuffle. You get an emblem with \"You have no maximum hand size.\"",
+  "loyalty": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "5ac8c234-030d-4ba1-bc2f-d05761045278",
+  "id": "b6551442-d74c-4f16-a9de-0cfdc88208a5",
+  "lang": "en",
+  "name": "Mordenkainen's Polymorph",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature becomes a Dragon with base power and toughness 4/4 and gains flying. (It loses all other creature types.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "b6003419-1a2a-46f3-b32c-47b825324f78",
+  "id": "c65631b9-ca62-4851-9eca-9c760fb1a177",
+  "lang": "en",
+  "name": "Pixie Guide",
+  "collector_number": "66",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Faerie",
+  "oracle_text": "Flying\nGrant an Advantage — If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "5c615c99-77b7-4bea-9286-1e8d257153fb",
+  "id": "8d84cb72-d0a0-4af0-aded-47e5fb7addef",
+  "lang": "en",
+  "name": "Power of Persuasion",
+  "collector_number": "67",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose target creature an opponent controls, then roll a d20.\n1—9 | Return it to its owner's hand.\n10—19 | Its owner puts it on their choice of the top or bottom of their library.\n20 | Gain control of it until the end of your next turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3de32046-454b-40be-b522-a3d1d5302b10",
+  "id": "7edd5058-a964-4288-937b-84df6e9ba7c4",
+  "lang": "en",
+  "name": "Ray of Frost",
+  "collector_number": "68",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nWhen this Aura enters, if enchanted creature is red, tap it.\nAs long as enchanted creature is red, it loses all abilities.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ec47cf67-2580-464f-8118-7eabea5be11c",
+  "id": "767b499e-3bdb-4809-b430-6e965bd100d4",
+  "lang": "en",
+  "name": "Rimeshield Frost Giant",
+  "collector_number": "69",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant Warrior",
+  "oracle_text": "Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a73e1f0a-8895-4eb2-9780-94951a8f227b",
+  "id": "8f0abdb4-4898-4818-b7e2-24a90f15e49d",
+  "lang": "en",
+  "name": "Scion of Stygia",
+  "collector_number": "70",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Tiefling Shaman",
+  "oracle_text": "Flash\nCone of Cold — When this creature enters, choose target creature an opponent controls, then roll a d20.\n1—9 | Tap that creature.\n10—20 | Tap that creature. It doesn't untap during its controller's next untap step.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a53baf90-8d0c-4900-9f24-893ad31628ec",
+  "id": "3191e400-aa4e-4955-aca0-ecbe63ea240f",
+  "lang": "en",
+  "name": "Secret Door",
+  "collector_number": "71",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender\n{4}{U}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2ebe4c68-87eb-474d-a4c4-0468835b4900",
+  "id": "ab95fe13-c09b-4eed-aeae-fb1c5b6eb476",
+  "lang": "en",
+  "name": "Shocking Grasp",
+  "collector_number": "72",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -2/-0 until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "27cfa916-282d-476c-8ee9-ca7f0d84f551",
+  "id": "122d2635-c4f4-44cd-8f82-37e3016e421e",
+  "lang": "en",
+  "name": "Shortcut Seeker",
+  "collector_number": "73",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "4da64806-8a1d-4926-a168-695df43309cf",
+  "id": "a671ec19-32f4-4fde-8ee0-1224471e79db",
+  "lang": "en",
+  "name": "Silver Raven",
+  "collector_number": "74",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "813c0654-7e3b-435b-b7a5-148f0c36a4be",
+  "id": "045c7c23-d418-42f0-b497-50c39e5321ad",
+  "lang": "en",
+  "name": "Soulknife Spy",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9ad61841-9894-41da-bdd8-248c2ce21b00",
+  "id": "743a0a96-f90a-4852-9a92-848795518e0a",
+  "lang": "en",
+  "name": "Split the Party",
+  "collector_number": "76",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose target player. Return half the creatures they control to their owner's hand, rounded up.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8e0b605f-2095-4189-8c71-9d1ac93db42e",
+  "id": "06ec3c87-d5aa-4f8a-a9bf-ef4e38e21ad1",
+  "lang": "en",
+  "name": "Sudden Insight",
+  "collector_number": "77",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw a card for each different mana value among nonland cards in your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e352f5b9-6406-4914-bc79-f24608be6bc9",
+  "id": "c4932113-904f-427a-9566-509cc008f3ef",
+  "lang": "en",
+  "name": "Tasha's Hideous Laughter",
+  "collector_number": "78",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "17469f58-286e-4410-b717-5908d24eecdd",
+  "id": "33cb9973-c9ce-48f1-9972-651092624751",
+  "lang": "en",
+  "name": "Trickster's Talisman",
+  "collector_number": "79",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Invoke Duplicity — Equipped creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, you may sacrifice Trickster's Talisman. If you do, create a token that's a copy of this creature.\"\nEquip {2}",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8d24e181-74c1-4913-a18a-59378ec7d9e7",
+  "id": "04a1f384-9266-425c-b739-09d74871fc7b",
+  "lang": "en",
+  "name": "True Polymorph",
+  "collector_number": "80",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Target artifact or creature becomes a copy of another target artifact or creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "36f68aa3-9955-46f1-bc87-497f16ef5222",
+  "id": "d1f629fb-b097-4240-8560-ef47f5678f48",
+  "lang": "en",
+  "name": "Wizard Class",
+  "collector_number": "81",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nYou have no maximum hand size.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{4}{U}: Level 3\nWhenever you draw a card, put a +1/+1 counter on target creature you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "740fe41a-16bb-4c97-a03c-f678f15a0a0c",
+  "id": "b6ed0a4c-0234-4341-8dcb-5eea6a9632e7",
+  "lang": "en",
+  "name": "Wizard's Spellbook",
+  "collector_number": "82",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{T}: Exile target instant or sorcery card from a graveyard. Roll a d20. Activate only as a sorcery.\n1—9 | Copy that card. You may cast the copy.\n10—19 | Copy that card. You may cast the copy by paying {1} rather than paying its mana cost.\n20 | Copy each card exiled with this artifact. You may cast any number of the copies without paying their mana costs.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9913da11-07f0-494a-8c47-11629dcb5be2",
+  "id": "ebf9bab7-98a0-4394-90c0-e7c52e14eb37",
+  "lang": "en",
+  "name": "You Come to a River",
+  "collector_number": "83",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Fight the Current — Return target nonland permanent to its owner's hand.\n• Find a Crossing — Target creature gets +1/+0 until end of turn and can't be blocked this turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "41cdeb52-e90f-44f8-94d2-23aa032c4870",
+  "id": "c6704458-6e9e-4795-a56d-25b68fbf9672",
+  "lang": "en",
+  "name": "You Find the Villains' Lair",
+  "collector_number": "84",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Foil Their Scheme — Counter target spell.\n• Learn Their Secrets — Draw two cards, then discard two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "49aa87c7-034b-409d-b37f-50db6a42e533",
+  "id": "30c5fd8e-753a-45e1-bcdd-fb6e072ffbb0",
+  "lang": "en",
+  "name": "You See a Guard Approach",
+  "collector_number": "85",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Distract the Guard — Tap target creature.\n• Hide — Target creature you control gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f0e4dda1-2ffb-4353-a292-dcbc966967b4",
+  "id": "0f51afd9-7093-4aa3-ad5b-7383684d6285",
+  "lang": "en",
+  "name": "Yuan-Ti Malison",
+  "collector_number": "86",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Rogue",
+  "oracle_text": "This creature can't be blocked as long as it's attacking alone.\nWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+  "id": "dd52d0bd-3abd-401c-9f56-ee911613da3b",
+  "lang": "en",
+  "name": "Acererak the Archlich",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Zombie Wizard",
+  "oracle_text": "When Acererak enters, if you haven't completed Tomb of Annihilation, return Acererak to its owner's hand and venture into the dungeon.\nWhenever Acererak attacks, for each opponent, you create a 2/2 black Zombie creature token unless that player sacrifices a creature of their choice.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1e4032f6-9741-4845-9325-781c9e489172",
+  "id": "a5e6b864-58e7-43b9-9d79-1d0361340960",
+  "lang": "en",
+  "name": "Asmodeus the Archfiend",
+  "collector_number": "88",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Devil God",
+  "oracle_text": "Binding Contract — If you would draw a card, exile the top card of your library face down instead.\n{B}{B}{B}: Draw seven cards.\n{B}: Return all cards exiled with Asmodeus to their owner's hand and you lose that much life.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e7645ac4-6e05-426a-a62d-a33b30c33102",
+  "id": "e52d6ef6-d8a3-4288-8917-4c0a179ed4e0",
+  "lang": "en",
+  "name": "Baleful Beholder",
+  "collector_number": "89",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beholder",
+  "oracle_text": "When this creature enters, choose one —\n• Antimagic Cone — Each opponent sacrifices an enchantment of their choice.\n• Fear Ray — Creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ad804712-18ba-49d7-9af2-4361edaa6cf8",
+  "id": "aaca283a-39f1-4ae7-98fb-7821a927ef86",
+  "lang": "en",
+  "name": "Black Dragon",
+  "collector_number": "90",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nAcid Breath — When this creature enters, target creature an opponent controls gets -3/-3 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fcc666bc-6fea-44e0-94bc-462c742db528",
+  "id": "05dcff61-8c48-401f-a31f-5fc53a298356",
+  "lang": "en",
+  "name": "The Book of Vile Darkness",
+  "collector_number": "91",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Book",
+  "oracle_text": "At the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.\n{T}, Exile The Book of Vile Darkness and artifacts you control named Eye of Vecna and Hand of Vecna: Create Vecna, a legendary 8/8 black Zombie God creature token with indestructible and all triggered abilities of the exiled cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "41b2ea88-b3b9-44f0-8886-7b2f37b22ebf",
+  "id": "6f58ea8a-30ac-45b0-a701-8b8d8262cfcf",
+  "lang": "en",
+  "name": "Check for Traps",
+  "collector_number": "92",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If an instant card or a card with flash is exiled this way, they lose 1 life. Otherwise, you lose 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9e107382-f683-44ed-ada1-775d3ac79dd0",
+  "id": "09ac0b2b-d4d3-4977-b241-7788239362de",
+  "lang": "en",
+  "name": "Clattering Skeletons",
+  "collector_number": "93",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "When this creature dies, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "457af74a-02b3-4659-846d-63e482667f34",
+  "id": "7373fe95-ad1c-44b9-8c7f-464ce8cbffc6",
+  "lang": "en",
+  "name": "Deadly Dispute",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "af231505-bd2e-4499-9fd5-f761dde2ecef",
+  "id": "126b2636-030a-4a0e-9307-54c3372afb52",
+  "lang": "en",
+  "name": "Death-Priest of Myrkul",
+  "collector_number": "95",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Tiefling Cleric",
+  "oracle_text": "Skeletons, Vampires, and Zombies you control get +1/+1.\nAt the beginning of your end step, if a creature died this turn, you may pay {1}. If you do, create a 1/1 black Skeleton creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0bbab99f-2ff6-4d48-b7c1-1ab0500c9422",
+  "id": "581e7ac6-65e5-4a16-ab0b-0988c3a3cfea",
+  "lang": "en",
+  "name": "Demogorgon's Clutches",
+  "collector_number": "96",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards two cards, mills two cards, and loses 2 life. (To mill a card, a player puts the top card of their library into their graveyard.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "abf8264e-d020-4939-8092-83469b1a2244",
+  "id": "13c34f2d-2eac-4241-8b23-9cab3268c254",
+  "lang": "en",
+  "name": "Devour Intellect",
+  "collector_number": "97",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards a card. If mana from a Treasure was spent to cast this spell, instead that player reveals their hand, you choose a nonland card from it, then that player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1db76752-31ed-4a16-986a-d0852ba7d812",
+  "id": "bbc06a88-1eb6-4edb-8f03-d8274560cc41",
+  "lang": "en",
+  "name": "Drider",
+  "collector_number": "98",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Spider",
+  "oracle_text": "Reach\nWhenever this creature deals combat damage to a player, create a 2/1 black Spider creature token with reach and menace.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "26b53524-9ec5-4ec9-a1e2-73e78959481b",
+  "id": "4138b66d-cf18-42a5-8522-241bd3969624",
+  "lang": "en",
+  "name": "Dungeon Crawler",
+  "collector_number": "99",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature enters tapped.\nWhenever you complete a dungeon, you may return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1a6fce11-e77c-41f1-9ff7-9a93b18071db",
+  "id": "e6b3f460-92ba-4af0-aad9-cf86615d4177",
+  "lang": "en",
+  "name": "Ebondeath, Dracolich",
+  "collector_number": "100",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Zombie Dragon",
+  "oracle_text": "Flash\nFlying\nEbondeath enters tapped.\nYou may cast this card from your graveyard if a creature not named Ebondeath, Dracolich died this turn.",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0fae0474-25ec-474f-8c7f-9e9061835030",
+  "id": "3f9e5402-690f-497d-ada3-aa41fa900fdd",
+  "lang": "en",
+  "name": "Eyes of the Beholder",
+  "collector_number": "101",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -11/-11 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8cd88e87-6585-437a-bcad-b494fffc0544",
+  "id": "19ff3d76-e985-4d8d-837e-89360cc23824",
+  "lang": "en",
+  "name": "Fates' Reversal",
+  "collector_number": "102",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to one target creature card from your graveyard to your hand. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f718e507-296b-4f22-842b-5fb91322069b",
+  "id": "32af7061-fca6-4a06-be3c-01881e6b96f7",
+  "lang": "en",
+  "name": "Feign Death",
+  "collector_number": "103",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d3564614-4463-4683-83f0-07561ab3431c",
+  "id": "4acaf396-f950-42da-85ab-149ffb31fee6",
+  "lang": "en",
+  "name": "Forsworn Paladin",
+  "collector_number": "104",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Menace\n{1}{B}, {T}, Pay 1 life: Create a Treasure token.\n{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate this ability, that creature also gains deathtouch until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure",
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3c2e2e69-cd44-458f-a5b0-8591baa24e65",
+  "id": "1c472e70-300c-4881-86e7-c5ca690ab9b6",
+  "lang": "en",
+  "name": "Gelatinous Cube",
+  "collector_number": "105",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Engulf — When this creature enters, exile target non-Ooze creature an opponent controls until this creature leaves the battlefield.\nDissolve — {X}{B}: Put target creature card with mana value X exiled with this creature into its owner's graveyard.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8060dc97-9868-4846-85f4-0ef70da2b021",
+  "id": "b98e0ab1-dea8-492b-a712-2057f2b1d020",
+  "lang": "en",
+  "name": "Grim Bounty",
+  "collector_number": "106",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature or planeswalker. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "614feadd-b74f-4d9c-a0a3-3a63724956af",
+  "id": "e339f0f7-a79d-4947-a9c4-b9a0949dd06a",
+  "lang": "en",
+  "name": "Grim Wanderer",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warlock",
+  "oracle_text": "Flash\nTragic Backstory — Cast this spell only if a creature died this turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "25ab42a5-ec1a-4510-b957-1d4f14fa10b0",
+  "id": "baa74204-2593-4468-856d-a5791336126a",
+  "lang": "en",
+  "name": "Herald of Hadar",
+  "collector_number": "108",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Warlock",
+  "oracle_text": "Circle of Death — {5}{B}: Roll a d20.\n1—9 | Each opponent loses 2 life.\n10—19 | Each opponent loses 2 life and you gain 2 life.\n20 | Each opponent loses 2 life and you gain 2 life. Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f3a0f155-05d8-465c-b0ef-35aa12e93013",
+  "id": "c23cbf01-90d0-4962-92d5-5e1566e8ef4b",
+  "lang": "en",
+  "name": "Hired Hexblade",
+  "collector_number": "109",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warlock",
+  "oracle_text": "When this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1a04f70c-288d-4010-a6d5-24e9778b9b45",
+  "id": "b723d9cd-05f5-4894-9f2b-52a434a3019c",
+  "lang": "en",
+  "name": "Hoard Robber",
+  "collector_number": "110",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Tiefling Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8a825e4c-4a87-4b8d-84f7-3e50b896d7cb",
+  "id": "9f88de61-8dee-46b3-91b2-d4cdb4db36bf",
+  "lang": "en",
+  "name": "Lightfoot Rogue",
+  "collector_number": "111",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Halfling Rogue",
+  "oracle_text": "Sneak Attack — Whenever this creature attacks, roll a d20.\n1—9 | This creature gains deathtouch until end of turn.\n10—19 | It gets +1/+0 and gains deathtouch until end of turn.\n20 | It gets +3/+0 and gains first strike and deathtouch until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7a8edf45-206e-4d0e-bd69-06f1ca70d17c",
+  "id": "420a5689-d73e-4dda-82fd-8b8897ff5b55",
+  "lang": "en",
+  "name": "Lolth, Spider Queen",
+  "collector_number": "112",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Lolth",
+  "oracle_text": "Whenever a creature you control dies, put a loyalty counter on Lolth.\n0: You draw a card and you lose 1 life.\n−3: Create two 2/1 black Spider creature tokens with reach and menace.\n−8: You get an emblem with \"Whenever an opponent is dealt combat damage by one or more creatures you control, if that player lost less than 8 life this turn, they lose life equal to the difference.\"",
+  "loyalty": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fe35b55e-52ae-428e-b27e-817ee78b5d8c",
+  "id": "3b3d9117-724a-4b67-be27-142b9c283788",
+  "lang": "en",
+  "name": "Manticore",
+  "collector_number": "113",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Manticore",
+  "oracle_text": "Flash\nFlying\nTail Spikes — When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ea935885-acbc-450d-a3ad-f80c09e12ce7",
+  "id": "395b6ce4-143f-4eed-b565-98aa3d6208ef",
+  "lang": "en",
+  "name": "Power Word Kill",
+  "collector_number": "114",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target non-Angel, non-Demon, non-Devil, non-Dragon creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d60c8cfe-435c-419e-a44b-b47d49d1afef",
+  "id": "7293f9b4-565a-4065-940b-543f76ebecae",
+  "lang": "en",
+  "name": "Precipitous Drop",
+  "collector_number": "115",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nEnchanted creature gets -2/-2. It gets -5/-5 instead as long as you've completed a dungeon.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "647e5639-6339-48af-af96-e48729e1cad3",
+  "id": "ff5d948b-fd89-4b90-9b63-ad7da13b5f0e",
+  "lang": "en",
+  "name": "Ray of Enfeeblement",
+  "collector_number": "116",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-1 until end of turn. If that creature is white, it gets -4/-4 until end of turn instead.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bc2ea8c8-5360-4256-91c5-d821b5e59c0f",
+  "id": "93b68168-e77d-4745-9393-726ef9fb72ec",
+  "lang": "en",
+  "name": "Reaper's Talisman",
+  "collector_number": "117",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Whenever equipped creature attacks, it gains deathtouch until end of turn.\nWhenever equipped creature attacks alone, defending player loses 2 life and you gain 2 life.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "04936cc9-c915-4182-b84a-3491d26be548",
+  "id": "5b302bc8-683f-4a26-ab86-87eaa19dce4d",
+  "lang": "en",
+  "name": "Sepulcher Ghoul",
+  "collector_number": "118",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Sacrifice another creature: This creature gets +2/+2 until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e5e6229a-3422-4afd-9a87-86daa2d31d3a",
+  "id": "d96198a7-dd19-4940-bf8f-23135011fc84",
+  "lang": "en",
+  "name": "Shambling Ghast",
+  "collector_number": "119",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature dies, choose one —\n• Target creature an opponent controls gets -1/-1 until end of turn.\n• Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "64ed5c35-8185-4e68-8028-b7b632ef5828",
+  "id": "2bbb8865-dc37-4d56-9a2d-a92f7462c338",
+  "lang": "en",
+  "name": "Skullport Merchant",
+  "collector_number": "120",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Citizen",
+  "oracle_text": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{1}{B}, Sacrifice another creature or a Treasure: Draw a card.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "b96399f9-c0ba-4507-be13-65cf716b7757",
+  "id": "3d2315a9-584b-4c59-af43-dd38bcb6c322",
+  "lang": "en",
+  "name": "Sphere of Annihilation",
+  "collector_number": "121",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with X void counters on it.\nAt the beginning of your upkeep, exile this artifact, all creatures and planeswalkers with mana value less than or equal to the number of void counters on it, and all creature and planeswalker cards in graveyards with mana value less than or equal to the number of void counters on it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7fe361ef-a168-4847-92a2-21c1661aac06",
+  "id": "f50b922e-32dd-4645-b6f4-c07d1a0c70fc",
+  "lang": "en",
+  "name": "Thieves' Tools",
+  "collector_number": "122",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquipped creature can't be blocked as long as its power is 3 or less.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "33cee4b4-3d80-46f1-9223-49ed785891a1",
+  "id": "b8975c72-b2ec-4c5f-86a4-4e1e3bb41c15",
+  "lang": "en",
+  "name": "Vampire Spawn",
+  "collector_number": "123",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "When this creature enters, each opponent loses 2 life and you gain 2 life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "61bfab3f-d8f0-4ff5-9ddf-3fd605070c8f",
+  "id": "7adbe69f-326d-4b4f-850f-c57a1860d17c",
+  "lang": "en",
+  "name": "Vorpal Sword",
+  "collector_number": "124",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0 and has deathtouch.\n{5}{B}{B}{B}: Until end of turn, this Equipment gains \"Whenever equipped creature deals combat damage to a player, that player loses the game.\"\nEquip {B}{B}",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "766c2c67-d1ee-44ff-b9bb-355361646ef1",
+  "id": "b7faf899-96b7-454e-b634-6684c2d72f26",
+  "lang": "en",
+  "name": "Warlock Class",
+  "collector_number": "125",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nAt the beginning of your end step, if a creature died this turn, each opponent loses 1 life.\n{1}{B}: Level 2\nWhen this Class becomes level 2, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.\n{6}{B}: Level 3\nAt the beginning of your end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2df30a75-4957-4eab-8b0b-4c973f00642d",
+  "id": "e757cc7d-b9cc-4ef1-80c9-a22755a6d271",
+  "lang": "en",
+  "name": "Westgate Regent",
+  "collector_number": "126",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nWard—Discard a card. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card.)\nWhenever this creature deals combat damage to a player, put that many +1/+1 counters on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0a07a676-890f-49a2-9a2d-17d7b1dc6868",
+  "id": "f62abe9c-7599-433b-a964-10d6641f3586",
+  "lang": "en",
+  "name": "Wight",
+  "collector_number": "127",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Soldier",
+  "oracle_text": "This creature enters tapped.\nLife Drain — Whenever a creature dealt damage by this creature this turn dies, create a tapped 2/2 black Zombie creature token and exile that card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8ef06396-861d-4599-9976-6e5c04575456",
+  "id": "a7e0e09c-ed43-4a37-85f2-c60bdfdb2624",
+  "lang": "en",
+  "name": "Yuan-Ti Fang-Blade",
+  "collector_number": "128",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake Rogue",
+  "oracle_text": "Deathtouch\nWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Venture into the dungeon",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0898fb77-d304-496c-8f2e-1cfe50cc5507",
+  "id": "d4dbed36-190c-4748-b282-409a2fb5d134",
+  "lang": "en",
+  "name": "Zombie Ogre",
+  "collector_number": "129",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Ogre",
+  "oracle_text": "At the beginning of your end step, if a creature died this turn, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2b51bbb3-1514-4a79-861f-b9cec9f0ec1b",
+  "id": "4177f57e-c239-47e8-ae50-5f593f6d54ec",
+  "lang": "en",
+  "name": "Armory Veteran",
+  "collector_number": "130",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "As long as this creature is equipped, it has menace. (It can't be blocked except by two or more creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "59faa1b9-17aa-4f2c-a8f8-17ab50392b36",
+  "id": "647c2269-bdc7-4455-9158-73abbff6e50e",
+  "lang": "en",
+  "name": "Barbarian Class",
+  "collector_number": "131",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nIf you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.\n{1}{R}: Level 2\nWhenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.\n{2}{R}: Level 3\nCreatures you control have haste.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e74c4001-d958-4d2b-b57d-c3601f01580c",
+  "id": "9766a427-2bb3-4028-a502-d1194cdc93aa",
+  "lang": "en",
+  "name": "Battle Cry Goblin",
+  "collector_number": "132",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Pack tactics"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6f6601bc-cb12-4054-9027-e4a0ebdae1a3",
+  "id": "db6d9913-3d4f-4f47-ba3a-6586a50ddbd7",
+  "lang": "en",
+  "name": "Boots of Speed",
+  "collector_number": "133",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has haste.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "256ab1e2-0c6a-41c1-ba01-021f3c90cfa2",
+  "id": "3658e65b-df54-4327-9104-c2f3dd65df85",
+  "lang": "en",
+  "name": "Brazen Dwarf",
+  "collector_number": "134",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Shaman",
+  "oracle_text": "Whenever you roll one or more dice, this creature deals 1 damage to each opponent.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "51a0d1c2-ff29-4ac9-84a2-ad4f566fee8d",
+  "id": "66e2d723-3fa0-4411-8f98-e4e6b3a5e6df",
+  "lang": "en",
+  "name": "Burning Hands",
+  "collector_number": "135",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Burning Hands deals 2 damage to target creature or planeswalker. If that permanent is green, Burning Hands deals 6 damage instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ea9031de-6169-4b1c-9390-7fdaf876c7cd",
+  "id": "7b9bb587-f732-42c9-a2a7-152629889997",
+  "lang": "en",
+  "name": "Chaos Channeler",
+  "collector_number": "136",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Wild Magic Surge — Whenever this creature attacks, roll a d20.\n1—9 | Exile the top card of your library. You may play it this turn.\n10—19 | Exile the top two cards of your library. You may play them this turn.\n20 | Exile the top three cards of your library. You may play them this turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "992e6845-1c6c-4b74-839c-317823bde15b",
+  "id": "d2e9aaaf-0b51-4721-b75c-923892a41743",
+  "lang": "en",
+  "name": "Critical Hit",
+  "collector_number": "137",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains double strike until end of turn.\nWhen you roll a natural 20, return this card from your graveyard to your hand. (A natural 20 is a roll that displays 20 on the die.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8d57dadb-c689-4691-b331-aba15daf46ff",
+  "id": "e87459aa-af8f-4bd2-a310-151353083a2e",
+  "lang": "en",
+  "name": "Delina, Wild Mage",
+  "collector_number": "138",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Shaman",
+  "oracle_text": "Whenever Delina attacks, choose target creature you control, then roll a d20.\n1—14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has \"At end of combat, exile this token.\"\n15—20 | Create one of those tokens. You may roll again.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7237d607-2613-4786-96d6-55792c2e02b9",
+  "id": "9666987a-5267-46d3-9b00-31baa92a9cbc",
+  "lang": "en",
+  "name": "Dragon's Fire",
+  "collector_number": "139",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand or choose a Dragon you control.\nDragon's Fire deals 3 damage to target creature or planeswalker. If you revealed a Dragon card or chose a Dragon as you cast this spell, Dragon's Fire deals damage equal to the power of that card or creature instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7ceec1fd-4af5-40d4-9d17-424e21889d64",
+  "id": "c304118a-c83b-490a-b0e2-721734a996ee",
+  "lang": "en",
+  "name": "Dueling Rapier",
+  "collector_number": "140",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+0.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Equip",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "043d8dee-379f-4706-ad47-0bb562717007",
+  "id": "fa05f317-b2f8-4eea-951b-0c374774764b",
+  "lang": "en",
+  "name": "Earth-Cult Elemental",
+  "collector_number": "141",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Siege Monster — When this creature enters, roll a d20.\n1—9 | Each player sacrifices a permanent of their choice.\n10—19 | Each opponent sacrifices a permanent of their choice.\n20 | Each opponent sacrifices two permanents of their choice.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "927d74c4-afe0-4856-9a02-c3fca9535c2f",
+  "id": "57a46987-f05a-4b83-af56-f18000874e65",
+  "lang": "en",
+  "name": "Farideh's Fireball",
+  "collector_number": "142",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Farideh's Fireball deals 5 damage to target creature or planeswalker. Roll a d20.\n1—9 | Farideh's Fireball deals 2 damage to each player.\n10—20 | Farideh's Fireball deals 2 damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f3d935cd-d582-464a-a13b-bb84a53da4a1",
+  "id": "32d3f766-4098-4023-9a23-e9ff6722b66d",
+  "lang": "en",
+  "name": "Flameskull",
+  "collector_number": "143",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "Flying\nThis creature can't block.\nRejuvenation — When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards. (If you cast Flameskull this way, you can't play the other card, and vice versa.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e35c8206-98d0-44ab-8770-823a5ff7ab72",
+  "id": "d32b3f1b-40cb-413d-adb9-0809e4a2abdd",
+  "lang": "en",
+  "name": "Goblin Javelineer",
+  "collector_number": "144",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Haste\nWhenever this creature becomes blocked, it deals 1 damage to target creature blocking it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "61ff247e-a119-4f35-af62-2645d6762bba",
+  "id": "998f3785-c806-4848-adcb-d89ea51159c5",
+  "lang": "en",
+  "name": "Goblin Morningstar",
+  "collector_number": "145",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has trample.\nEquip {1}{R}\nWhen this Equipment enters, roll a d20.\n1—9 | Create a 1/1 red Goblin creature token.\n10—20 | Create a 1/1 red Goblin creature token, then attach this Equipment to it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "faeee3a7-c66c-48d8-a994-12377d3bb729",
+  "id": "df39eaac-b13f-4cb3-960d-8f7a0d590663",
+  "lang": "en",
+  "name": "Hoarding Ogre",
+  "collector_number": "146",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "Whenever this creature attacks, roll a d20.\n1—9 | Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n10—19 | Create two Treasure tokens.\n20 | Create three Treasure tokens.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "43fea418-db6f-4953-89d1-6873b2ca41a8",
+  "id": "09e9dc36-f2d8-4384-98cb-e44c00b02433",
+  "lang": "en",
+  "name": "Hobgoblin Bandit Lord",
+  "collector_number": "147",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Rogue",
+  "oracle_text": "Other Goblins you control get +1/+1.\n{R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "4d92b3d3-d34b-430f-af6a-db512d204d06",
+  "id": "f7c0aa86-fd3b-4e0f-9d37-ce1ea8922243",
+  "lang": "en",
+  "name": "Hobgoblin Captain",
+  "collector_number": "148",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Barbarian",
+  "oracle_text": "Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, this creature gains first strike until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Pack tactics"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c336eb5b-e185-4d4b-b106-3a641ba9aad1",
+  "id": "f55d43d4-5f63-45c3-b8f8-0aebd23750a5",
+  "lang": "en",
+  "name": "Hulking Bugbear",
+  "collector_number": "149",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fa5dad0b-8e23-4b88-b383-849f7318e01f",
+  "id": "29d5fd00-c616-4079-a91e-4da0bcaf9120",
+  "lang": "en",
+  "name": "Improvised Weaponry",
+  "collector_number": "150",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Improvised Weaponry deals 2 damage to any target. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "cd54438d-7f9d-4d80-b15b-0f0bf4becc15",
+  "id": "c788c6a6-20d9-4a93-a898-330b085226c4",
+  "lang": "en",
+  "name": "Inferno of the Star Mounts",
+  "collector_number": "151",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "This spell can't be countered.\nFlying, haste\n{R}: Inferno of the Star Mounts gets +1/+0 until end of turn. When its power becomes 20 this way, it deals 20 damage to any target.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f666a990-bd9c-4160-9770-4758fd40ca92",
+  "id": "ff5219c0-fb43-47b1-b682-131ba7c70990",
+  "lang": "en",
+  "name": "Jaded Sell-Sword",
+  "collector_number": "152",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon Warrior",
+  "oracle_text": "When this creature enters, if mana from a Treasure was spent to cast it, it gains first strike and haste until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d3278ddb-c198-450d-946e-8547e5c96dd1",
+  "id": "222102d0-fed3-41fd-87b0-f6d22766d7fd",
+  "lang": "en",
+  "name": "Kick in the Door",
+  "collector_number": "153",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature. That creature gains haste until end of turn and can't be blocked by Walls this turn. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e48b8d78-3f8b-4bf8-853a-76c435bc31f0",
+  "id": "c814ac58-8826-48cd-8209-4af6803866e3",
+  "lang": "en",
+  "name": "Magic Missile",
+  "collector_number": "154",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell can't be countered.\nMagic Missile deals 3 damage divided as you choose among one, two, or three targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3e7bd846-7295-4590-a419-c97cd2526bc1",
+  "id": "b8f5e669-4e69-4763-bbb9-e9685bde912c",
+  "lang": "en",
+  "name": "Meteor Swarm",
+  "collector_number": "155",
+  "mana_cost": "{X}{R}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Meteor Swarm deals 8 damage divided as you choose among X target creatures and/or planeswalkers.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "058062c7-071b-4b14-903d-ae8d2876b37f",
+  "id": "ffd0a827-778b-48c3-bb85-4b4acef351d6",
+  "lang": "en",
+  "name": "Minion of the Mighty",
+  "collector_number": "156",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kobold",
+  "oracle_text": "Menace\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Pack tactics",
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d9c36ed5-629c-4709-bff5-2f10fcde608a",
+  "id": "9a1c2cdd-353c-4747-bf0e-b995dd37ffca",
+  "lang": "en",
+  "name": "Orb of Dragonkind",
+  "collector_number": "157",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.\n{R}, {T}, Sacrifice this artifact: Look at the top seven cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "da2d27f7-cced-4118-bddc-41712e37e916",
+  "id": "d875881c-c285-47f1-8a37-e4a0239d47ec",
+  "lang": "en",
+  "name": "Plundering Barbarian",
+  "collector_number": "158",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Barbarian",
+  "oracle_text": "When this creature enters, choose one —\n• Smash the Chest — Destroy target artifact.\n• Pry It Open — Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f25b97f9-8ca2-40f7-9d55-47fa8bb2054e",
+  "id": "47634528-cc34-406a-8572-812a41d6a86a",
+  "lang": "en",
+  "name": "Price of Loyalty",
+  "collector_number": "159",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If mana from a Treasure was spent to cast this spell, that creature gets +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ff6e4346-463c-445d-8f72-11cb35dd99ee",
+  "id": "7cf57369-b8e2-481c-89d4-c83c617499a3",
+  "lang": "en",
+  "name": "Red Dragon",
+  "collector_number": "160",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nFire Breath — When this creature enters, it deals 4 damage to each opponent.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3da90ae6-a8cc-4633-bf49-7413ce91b697",
+  "id": "6a7c6b2c-9ba0-4fc1-9922-0988acf2dfde",
+  "lang": "en",
+  "name": "Rust Monster",
+  "collector_number": "161",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "First strike\nSacrifice an artifact: This creature gets +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6a038dec-2d9c-4422-a0f3-94bf70e55217",
+  "id": "623c1d1b-69a4-4bc4-b388-17a7600fd960",
+  "lang": "en",
+  "name": "Swarming Goblins",
+  "collector_number": "162",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, roll a d20.\n1—9 | Create a 1/1 red Goblin creature token.\n10—19 | Create two of those tokens.\n20 | Create three of those tokens.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d5b4e9fd-3df6-4d1d-8135-d7c8615b05a7",
+  "id": "46e0c229-aa31-4c79-bafe-28a8d8e64c61",
+  "lang": "en",
+  "name": "Tiger-Tribe Hunter",
+  "collector_number": "163",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "Trample\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to target creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Pack tactics",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "498c10c9-253d-4b15-b48c-1509381b17e8",
+  "id": "bae6a5fb-39f5-4cf8-85f7-661cb4570507",
+  "lang": "en",
+  "name": "Unexpected Windfall",
+  "collector_number": "164",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3e0d39e2-d99f-4729-899b-c7bcd2b53615",
+  "id": "89bc162c-bdf1-43f7-882f-d8cee4f3f415",
+  "lang": "en",
+  "name": "Valor Singer",
+  "collector_number": "165",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Tiefling Bard",
+  "oracle_text": "Combat Inspiration — At the beginning of combat on your turn, target creature you control gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2ccbf0ee-c856-4f67-8579-811fe8571a2e",
+  "id": "3ed021d2-e2bc-44b3-8934-4bd02e0a42ec",
+  "lang": "en",
+  "name": "Wish",
+  "collector_number": "166",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may play a card you own from outside the game this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "11d8fab8-93af-4291-80bd-cf9436e99f4b",
+  "id": "f73fdf76-e3a6-49d0-bfb0-4b7cdbd4271e",
+  "lang": "en",
+  "name": "Xorn",
+  "collector_number": "167",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "e0945337-1833-4545-a83f-fca673e7f0d0",
+  "id": "0e893613-423e-409b-9334-292bd252405b",
+  "lang": "en",
+  "name": "You Come to the Gnoll Camp",
+  "collector_number": "168",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Intimidate Them — Up to two target creatures can't block this turn.\n• Fend Them Off — Target creature gets +3/+1 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "467c526a-02a7-405d-98de-c632ea83519b",
+  "id": "0f2a95ae-feb2-42c3-99b4-9ea7a491d326",
+  "lang": "en",
+  "name": "You Find Some Prisoners",
+  "collector_number": "169",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Break Their Chains — Destroy target artifact.\n• Interrogate Them — Exile the top three cards of target opponent's library. Choose one of them. Until the end of your next turn, you may play that card, and you may spend mana as though it were mana of any color to cast it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "77d016e3-f652-4827-b49a-8044f6d2d45b",
+  "id": "b69e7200-96ea-4455-83cc-0a497d56efe5",
+  "lang": "en",
+  "name": "You See a Pair of Goblins",
+  "collector_number": "170",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Charge Them — Creatures you control get +2/+0 until end of turn.\n• Befriend Them — Create two 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fb1c507d-ef94-438e-bee5-29eb48dc8e70",
+  "id": "9c6da066-accb-4c09-9acb-4de263dadad3",
+  "lang": "en",
+  "name": "Zalto, Fire Giant Duke",
+  "collector_number": "171",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Giant Barbarian",
+  "oracle_text": "Trample\nWhenever Zalto is dealt damage, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "7",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Venture into the dungeon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "04ddb495-e9b0-47bf-b892-c7ae7b87c10c",
+  "id": "7be5b866-d479-4698-98b2-87a973f6b8f6",
+  "lang": "en",
+  "name": "Zariel, Archduke of Avernus",
+  "collector_number": "172",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Zariel",
+  "oracle_text": "+1: Creatures you control get +1/+0 and gain haste until end of turn.\n0: Create a 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\"\n−6: You get an emblem with \"At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase.\"",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "4e690b82-9877-41f2-9dcd-cffdb6e3cd64",
+  "id": "206a9e7b-45c1-4213-8fc4-27d90e2ab0e9",
+  "lang": "en",
+  "name": "Bulette",
+  "collector_number": "173",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "At the beginning of your end step, if a creature died this turn, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a5f10b54-10db-4c92-a596-8afea4e470f5",
+  "id": "092cab70-c771-4c96-a5ce-22f2e32e3ea8",
+  "lang": "en",
+  "name": "Bull's Strength",
+  "collector_number": "174",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains trample until end of turn. Untap it.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a3acb58d-3fb1-4602-8575-d78b716b0ea5",
+  "id": "213726e4-e2f5-4e52-b05a-21c4bab9927c",
+  "lang": "en",
+  "name": "Choose Your Weapon",
+  "collector_number": "175",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Two-Weapon Fighting — Double target creature's power and toughness until end of turn.\n• Archery — This spell deals 5 damage to target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1c857fa4-e823-494d-9ea4-7eb9e719c9b6",
+  "id": "be6fdec0-a2c4-4da2-ae14-961185eaee66",
+  "lang": "en",
+  "name": "Circle of Dreams Druid",
+  "collector_number": "176",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G} for each creature you control.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "90569b99-8b63-4d2e-b7de-b578b8adbdcb",
+  "id": "700c9ed8-6bfe-4f1e-855a-5f31e0d2fc9b",
+  "lang": "en",
+  "name": "Circle of the Moon Druid",
+  "collector_number": "177",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Elf Druid",
+  "oracle_text": "Bear Form — During your turn, this creature is a Bear with base power and toughness 4/2. (It loses all other creature types.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "256cc907-2a13-4f43-9d37-2e52034cdaf4",
+  "id": "2a7e501d-943e-4e6d-9d8e-6bedc32a0dd8",
+  "lang": "en",
+  "name": "Compelled Duel",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+3 until end of turn and must be blocked this turn if able.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d558b465-75c6-450e-b1f2-5843ad67de71",
+  "id": "4ab4769d-31ba-40d3-9375-494b93f01183",
+  "lang": "en",
+  "name": "Dire Wolf Prowler",
+  "collector_number": "179",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "{1}{G}: This creature gets +2/+2 and gains haste until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "dcbcbf42-4654-487a-acad-21f2606d229b",
+  "id": "09278e95-eaae-4cd4-a0d8-a2d15b0abb58",
+  "lang": "en",
+  "name": "Druid Class",
+  "collector_number": "180",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nLandfall — Whenever a land you control enters, you gain 1 life.\n{2}{G}: Level 2\nYou may play an additional land on each of your turns.\n{4}{G}: Level 3\nWhen this Class becomes level 3, target land you control becomes a creature with haste and \"This creature's power and toughness are each equal to the number of lands you control.\" It's still a land.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d0375311-b0ea-4870-bc2c-4894da088dc3",
+  "id": "bab81bc0-0369-469e-9296-6d9681697b21",
+  "lang": "en",
+  "name": "Ellywick Tumblestrum",
+  "collector_number": "181",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Ellywick",
+  "oracle_text": "+1: Venture into the dungeon. (Enter the first room or advance to the next room.)\n−2: Look at the top six cards of your library. You may reveal a creature card from among them and put it into your hand. If it's legendary, you gain 3 life. Put the rest on the bottom of your library in a random order.\n−7: You get an emblem with \"Creatures you control have trample and haste and get +2/+2 for each differently named dungeon you've completed.\"",
+  "loyalty": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "27083627-a5d0-4fc6-9e66-fa44803ef080",
+  "id": "f6898737-957f-44a6-bef7-fb196658176f",
+  "lang": "en",
+  "name": "Elturgard Ranger",
+  "collector_number": "182",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Elf Ranger",
+  "oracle_text": "Reach\nWhen this creature enters, create a 2/2 green Wolf creature token.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "860eb9eb-c318-4eae-9b54-088f667115ec",
+  "id": "5afe37a0-ccc3-467a-b787-304465b38355",
+  "lang": "en",
+  "name": "Find the Path",
+  "collector_number": "183",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen this Aura enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nEnchanted land has \"{T}: Add {G}{G}.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "66e66543-1f56-4e62-9183-3804843db101",
+  "id": "728e9567-2585-4c03-99a5-3e84fd8044d2",
+  "lang": "en",
+  "name": "Froghemoth",
+  "collector_number": "184",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Frog Horror",
+  "oracle_text": "Trample, haste\nWhenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9e445336-8b1e-4642-b8bc-aa460ad79a3f",
+  "id": "1d0634cb-e973-4f05-965e-d39b09fe57a9",
+  "lang": "en",
+  "name": "Gnoll Hunter",
+  "collector_number": "185",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Gnoll",
+  "oracle_text": "Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Pack tactics"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c2a4c6c7-e5b4-4cc8-91d8-5de8cc95ed00",
+  "id": "45804134-cc04-4587-9674-2c884964083d",
+  "lang": "en",
+  "name": "Green Dragon",
+  "collector_number": "186",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nPoison Breath — When this creature enters, until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "05c5752a-6ccb-45ff-bb85-5f89efd5944b",
+  "id": "b69315cc-c230-4704-9d66-411f624f3e49",
+  "lang": "en",
+  "name": "Hill Giant Herdgorger",
+  "collector_number": "187",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "When this creature enters, you gain 3 life.",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7def9bfe-6a59-4300-8134-fce7508dca38",
+  "id": "62023c58-8b94-4a81-a259-a047e1edd342",
+  "lang": "en",
+  "name": "Hunter's Mark",
+  "collector_number": "188",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {3} less to cast if it targets a blue permanent you don't control.\nThis spell can't be countered.\nTarget creature you control gets +1/+1 until end of turn. Then it deals damage equal to its power to target creature or planeswalker you don't control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "88443470-f696-4f9b-b34d-50be8f1d4bc2",
+  "id": "0b33db66-d205-4164-b168-6084df562ebb",
+  "lang": "en",
+  "name": "Inspiring Bard",
+  "collector_number": "189",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Bard",
+  "oracle_text": "When this creature enters, choose one —\n• Bardic Inspiration — Target creature gets +2/+2 until end of turn.\n• Song of Rest — You gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d79755c4-3c61-4fc8-8eb7-fbdc23951748",
+  "id": "d58486dc-3e78-4649-89c7-46f6210ff80f",
+  "lang": "en",
+  "name": "Instrument of the Bards",
+  "collector_number": "190",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "At the beginning of your upkeep, you may put a harmony counter on Instrument of the Bards.\n{3}{G}, {T}: Search your library for a creature card with mana value equal to the number of harmony counters on Instrument of the Bards, reveal it, and put it into your hand. If that card is legendary, create a Treasure token. Then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ff8d3532-bf4f-4209-ac01-351ddc9b9423",
+  "id": "30b00777-d921-4264-9faf-5c048b656210",
+  "lang": "en",
+  "name": "Intrepid Outlander",
+  "collector_number": "191",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc Ranger",
+  "oracle_text": "Reach\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Pack tactics",
+   "Reach",
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d360ce89-d80d-4be6-be8c-7e7758cd5840",
+  "id": "50ac66df-760d-495d-a067-13114071b7b8",
+  "lang": "en",
+  "name": "Loathsome Troll",
+  "collector_number": "192",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "{3}{G}: Roll a d20. Activate only if this card is in your graveyard.\n1—9 | Put this card on top of your library.\n10—19 | Return this card to your hand.\n20 | Return this card to the battlefield tapped.",
+  "power": "6",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fc8df5c8-fda6-454c-a1ac-21c6e3d75b9c",
+  "id": "0615e930-3b6b-4b2f-a09c-0730d491545c",
+  "lang": "en",
+  "name": "Long Rest",
+  "collector_number": "193",
+  "mana_cost": "{X}{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return X target cards with different mana values from your graveyard to your hand. If eight or more cards were returned to your hand this way, your life total becomes equal to your starting life total. Exile Long Rest.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "61f3e964-6bea-4543-992e-3e36404bf628",
+  "id": "2cce25d7-3f22-48ce-9428-184e661696b9",
+  "lang": "en",
+  "name": "Lurking Roper",
+  "collector_number": "194",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "This creature doesn't untap during your untap step.\nWhenever you gain life, untap this creature.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a6e654fb-3567-4b92-ae9b-d064bba7112a",
+  "id": "e64d7cc7-bbdd-4db3-906e-a2f7672e0f67",
+  "lang": "en",
+  "name": "Neverwinter Dryad",
+  "collector_number": "195",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2b757d32-09a3-49cd-ada4-84b5335178ce",
+  "id": "9f23cfb7-c6b6-4f04-abba-5b2a6117ea12",
+  "lang": "en",
+  "name": "Ochre Jelly",
+  "collector_number": "196",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Trample\nThis creature enters with X +1/+1 counters on it.\nSplit — When this creature dies, if it had two or more +1/+1 counters on it, create a token that's a copy of it at the beginning of the next end step. The token enters with half that many +1/+1 counters on it, rounded down.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "dff3f4c7-f792-4ca3-9b0a-0738e70664d9",
+  "id": "77ceba8b-de19-4db8-b5a7-f5df49bf241f",
+  "lang": "en",
+  "name": "Old Gnawbone",
+  "collector_number": "197",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying\nWhenever a creature you control deals combat damage to a player, create that many Treasure tokens.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying",
+   "Treasure"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "0fab815f-bccf-40ef-95e9-ba64b137fb8c",
+  "id": "30e8a00f-8131-470d-8072-4c23b812281a",
+  "lang": "en",
+  "name": "Owlbear",
+  "collector_number": "198",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Bear",
+  "oracle_text": "Trample\nKeen Senses — When this creature enters, draw a card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "85bde6ac-3dd4-4946-8b57-24f57e3eae2b",
+  "id": "4be85ceb-be98-43ce-9565-a72990797437",
+  "lang": "en",
+  "name": "Plummet",
+  "collector_number": "199",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "da785227-cf8a-4d44-9e7c-fc909ea868f2",
+  "id": "096d3c0c-98e2-4cfc-a6e1-fddb0359c63f",
+  "lang": "en",
+  "name": "Prosperous Innkeeper",
+  "collector_number": "200",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Halfling Citizen",
+  "oracle_text": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever another creature you control enters, you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "179cc807-5150-4513-88b2-73cb05009b7d",
+  "id": "e419d58b-6241-4892-9080-f6894ac7ba89",
+  "lang": "en",
+  "name": "Purple Worm",
+  "collector_number": "201",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Worm",
+  "oracle_text": "This spell costs {2} less to cast if a creature died this turn.\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+  "power": "8",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d1586808-efc2-469a-8384-ba4acf231e69",
+  "id": "7ca392ca-3219-4694-9a74-aa079c76b91e",
+  "lang": "en",
+  "name": "Ranger Class",
+  "collector_number": "202",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a 2/2 green Wolf creature token.\n{1}{G}: Level 2\nWhenever you attack, put a +1/+1 counter on target attacking creature.\n{3}{G}: Level 3\nYou may look at the top card of your library any time.\nYou may cast creature spells from the top of your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "4b9abe7f-050f-4d0a-bc01-f442164f95de",
+  "id": "34c99b32-353c-4930-a6ee-3fb44cf70253",
+  "lang": "en",
+  "name": "Ranger's Longbow",
+  "collector_number": "203",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+1 and has reach.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6fd9ece7-366f-45c7-a8ea-edb4ca637a06",
+  "id": "6cb05274-5a94-44e3-889a-667cba1da033",
+  "lang": "en",
+  "name": "Scaled Herbalist",
+  "collector_number": "204",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Druid",
+  "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c29713ee-57e9-40b4-8ca3-a4cc6ede0f46",
+  "id": "10dfdfd4-8621-40ef-a60f-74e9c107bbaf",
+  "lang": "en",
+  "name": "Spoils of the Hunt",
+  "collector_number": "205",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+0 until end of turn for each mana from a Treasure that was spent to cast this spell. Then that creature deals damage equal to its power to target creature an opponent controls.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ae9f4b85-46ed-4a1a-ada4-54ce56f41815",
+  "id": "c7d608fb-35b0-498e-988a-f53986b59dd2",
+  "lang": "en",
+  "name": "Sylvan Shepherd",
+  "collector_number": "206",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Vigilance\nWhenever this creature attacks, roll a d20.\n1—9 | You gain 1 life.\n10—19 | You gain 2 life.\n20 | You gain 5 life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bfd66214-e576-4a7e-8559-4e4e51d56b98",
+  "id": "8a26fa15-d81f-4152-ae33-e91aa276b3fc",
+  "lang": "en",
+  "name": "The Tarrasque",
+  "collector_number": "207",
+  "mana_cost": "{6}{G}{G}{G}",
+  "cmc": 9.0,
+  "type_line": "Legendary Creature — Dinosaur",
+  "oracle_text": "The Tarrasque has haste and ward {10} as long as it was cast.\nWhenever The Tarrasque attacks, it fights target creature defending player controls.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3b61b6da-44ed-4766-8134-fca37afd3f2a",
+  "id": "ed220158-e4e3-4d46-8098-7b940a923ce9",
+  "lang": "en",
+  "name": "Underdark Basilisk",
+  "collector_number": "208",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Basilisk",
+  "oracle_text": "Deathtouch",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bd751b25-9ea7-4ce4-b532-48be281c6da9",
+  "id": "e3bd3ea9-f06d-4df7-8b8d-ac6a0e591b09",
+  "lang": "en",
+  "name": "Varis, Silverymoon Ranger",
+  "collector_number": "209",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Elf Ranger",
+  "oracle_text": "Reach, ward {1}\nWhenever you cast a creature or planeswalker spell, venture into the dungeon. This ability triggers only once each turn. (To venture into the dungeon, enter the first room or advance to the next room.)\nWhenever you complete a dungeon, create a 2/2 green Wolf creature token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Ward",
+   "Venture into the dungeon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1a304703-6b48-4f3f-bd41-7f10ce0a751c",
+  "id": "d3c7f123-31c8-469b-85e5-d20c4d21b2a0",
+  "lang": "en",
+  "name": "Wandering Troubadour",
+  "collector_number": "210",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon Bard",
+  "oracle_text": "At the beginning of your end step, if you had a land enter the battlefield under your control this turn, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "086a911f-9ed4-4260-ae46-58c9333b95f5",
+  "id": "e88e6b39-bb4d-4d69-8007-d42f31bcbc29",
+  "lang": "en",
+  "name": "Werewolf Pack Leader",
+  "collector_number": "211",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Werewolf",
+  "oracle_text": "Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, draw a card.\n{3}{G}: Until end of turn, this creature has base power and toughness 5/3, gains trample, and is a Werewolf.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Pack tactics"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "99f4a22a-ba33-43f0-bc58-9df8388706cd",
+  "id": "ec9738f1-b2e7-45a5-b235-290256aabed0",
+  "lang": "en",
+  "name": "Wild Shape",
+  "collector_number": "212",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one. Until end of turn, target creature you control has that base power and toughness, becomes that creature type, and gains that ability.\n• 1/3 Turtle with hexproof.\n• 1/5 Spider with reach.\n• 3/3 Elephant with trample.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "aa7b41ba-08eb-40b8-a8d5-e67dc09c88ba",
+  "id": "efb5671a-942a-4730-9756-32fe600e0528",
+  "lang": "en",
+  "name": "You Find a Cursed Idol",
+  "collector_number": "213",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Smash It — Destroy target artifact.\n• Lift the Curse — Destroy target enchantment.\n• Steal Its Eyes — Create a Treasure token and venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Treasure",
+   "Venture into the dungeon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "88e5300d-8339-41cb-85bf-325909116b61",
+  "id": "f9ae7693-a6b5-42f8-9f05-c0643b95a710",
+  "lang": "en",
+  "name": "You Happen On a Glade",
+  "collector_number": "214",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Journey On — Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n• Make Camp — Return target permanent card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c735077a-fae8-4c5f-a5bf-35969696460c",
+  "id": "593aa59a-4025-4df8-9f27-188fc7712fde",
+  "lang": "en",
+  "name": "You Meet in a Tavern",
+  "collector_number": "215",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Form a Party — Look at the top five cards of your library. You may reveal any number of creature cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.\n• Start a Brawl — Creatures you control get +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a361fdd1-7f97-4aed-8e24-ab2a03387f73",
+  "id": "67a76010-d932-4727-8b5e-b8e2d14e1362",
+  "lang": "en",
+  "name": "Adult Gold Dragon",
+  "collector_number": "216",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, lifelink, haste",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "5bbc3ad0-4865-43f0-8baf-e7f4af5db656",
+  "id": "37d6343a-c514-4ca6-a415-62d1a473ae20",
+  "lang": "en",
+  "name": "Bard Class",
+  "collector_number": "217",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nLegendary creatures you control enter with an additional +1/+1 counter on them.\n{R}{G}: Level 2\nLegendary spells you cast cost {R}{G} less to cast. This effect reduces only the amount of colored mana you pay.\n{3}{R}{G}: Level 3\nWhenever you cast a legendary spell, exile the top two cards of your library. You may play them this turn.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c16d5daf-4995-4342-815c-a6b29d594f26",
+  "id": "6896c311-5593-4437-b945-43ade9665e43",
+  "lang": "en",
+  "name": "Barrowin of Clan Undurr",
+  "collector_number": "218",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dwarf Cleric",
+  "oracle_text": "When Barrowin enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nWhenever Barrowin attacks, return up to one creature card with mana value 3 or less from your graveyard to the battlefield if you've completed a dungeon.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ea7de96f-db69-421d-a951-ffaeac140379",
+  "id": "53e1eb00-412e-4c25-bc7b-6d074330fd97",
+  "lang": "en",
+  "name": "Bruenor Battlehammer",
+  "collector_number": "219",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dwarf Warrior",
+  "oracle_text": "Each creature you control gets +2/+0 for each Equipment attached to it.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1e939df0-d421-42b7-b642-88b3555fd8df",
+  "id": "46e3259e-93c2-48c0-8b96-835cdb883383",
+  "lang": "en",
+  "name": "Drizzt Do'Urden",
+  "collector_number": "220",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Elf Ranger",
+  "oracle_text": "Double strike\nWhen Drizzt enters, create Guenhwyvar, a legendary 4/1 green Cat creature token with trample.\nWhenever a creature dies, if it had power greater than Drizzt's power, put a number of +1/+1 counters on Drizzt equal to the difference.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "faf5c18c-2642-4df3-a21f-3b237527e6a6",
+  "id": "1b2ff142-029b-4446-960a-2ff200fb9aee",
+  "lang": "en",
+  "name": "Farideh, Devil's Chosen",
+  "collector_number": "221",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Tiefling Warlock",
+  "oracle_text": "Dark One's Own Luck — Whenever you roll one or more dice, Farideh gains flying and menace until end of turn. If any of those results was 10 or higher, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "8a280ba8-6b7b-46dd-9c2b-6d0027cfff30",
+  "id": "d54a8329-b940-42c9-8ace-1d74407d14cb",
+  "lang": "en",
+  "name": "Fighter Class",
+  "collector_number": "222",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\n{1}{R}{W}: Level 2\nEquip abilities you activate cost {2} less to activate.\n{3}{R}{W}: Level 3\nWhenever a creature you control attacks, up to one target creature blocks it this combat if able.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "cedeea30-b580-4ea7-bbc3-7358fed8ae61",
+  "id": "3c8b248e-1460-4650-9721-85c134c21b89",
+  "lang": "en",
+  "name": "Gretchen Titchwillow",
+  "collector_number": "223",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Halfling Druid",
+  "oracle_text": "{2}{G}{U}: Draw a card. You may put a land card from your hand onto the battlefield.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "c7371040-160c-4502-b7f9-77b7f54cc020",
+  "id": "47b8eb2e-73ac-4ad6-9ab6-4f8da7b41020",
+  "lang": "en",
+  "name": "Hama Pashar, Ruin Seeker",
+  "collector_number": "224",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Room abilities of dungeons you own trigger an additional time.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "4fca09ac-8134-43d9-a84b-686db5e2bf69",
+  "id": "e45e9552-7737-4c61-89b0-5a3bec3c8f34",
+  "lang": "en",
+  "name": "Kalain, Reclusive Painter",
+  "collector_number": "225",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Elf Bard",
+  "oracle_text": "When Kalain enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nOther creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "77212081-0b49-4d92-9c5a-1f21e6907fce",
+  "id": "75f4d622-2d50-4e6e-87a5-5a1cc65d6919",
+  "lang": "en",
+  "name": "Krydle of Baldur's Gate",
+  "collector_number": "226",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Elf Rogue",
+  "oracle_text": "Whenever Krydle deals combat damage to a player, that player loses 1 life and mills a card, then you gain 1 life and scry 1.\nWhenever you attack, you may pay {2}. If you do, target creature can't be blocked this turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill",
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "2cd10c6c-f946-457e-9175-92501322f7a5",
+  "id": "72405607-a60e-42af-b523-64008d3f89b9",
+  "lang": "en",
+  "name": "Minsc, Beloved Ranger",
+  "collector_number": "227",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Ranger",
+  "oracle_text": "When Minsc enters, create Boo, a legendary 1/1 red Hamster creature token with trample and haste.\n{X}: Until end of turn, target creature you control has base power and toughness X/X and becomes a Giant in addition to its other types. Activate only as a sorcery.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "65b28ec7-1099-4f9d-8d57-2ffd8a5b0e91",
+  "id": "b2edd708-46ee-4963-b7e6-b631616d78fe",
+  "lang": "en",
+  "name": "Monk Class",
+  "collector_number": "228",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nThe second spell you cast each turn costs {1} less to cast.\n{W}{U}: Level 2\nWhen this Class becomes level 2, return up to one target nonland permanent to its owner's hand.\n{1}{W}{U}: Level 3\nAt the beginning of your upkeep, exile the top card of your library. For as long as it remains exiled, it has \"You may cast this card from exile as long as you've cast another spell this turn.\"",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "9d02b5e1-bd29-45ad-b11d-f2cd21c48979",
+  "id": "91f5c6d3-fb04-4a2e-87b6-9ed2314085a8",
+  "lang": "en",
+  "name": "Orcus, Prince of Undeath",
+  "collector_number": "229",
+  "mana_cost": "{X}{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying, trample\nWhen Orcus enters, choose one —\n• Each other creature gets -X/-X until end of turn. You lose X life.\n• Return up to X target creature cards with total mana value X or less from your graveyard to the battlefield. They gain haste until end of turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "76f0f39a-ce1b-4935-a6b8-5c4e1a27ab24",
+  "id": "0727f65b-cfbe-47d5-87c6-239cf8d93ca6",
+  "lang": "en",
+  "name": "Rogue Class",
+  "collector_number": "230",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control deals combat damage to a player, exile the top card of that player's library face down. You may look at it for as long as it remains exiled.\n{1}{U}{B}: Level 2\nCreatures you control have menace.\n{2}{U}{B}: Level 3\nYou may play cards exiled with this Class, and you may spend mana as though it were mana of any color to cast those spells.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "fb29737c-2dfa-4139-988b-29dc8b829c08",
+  "id": "60ca5fef-af21-4e2b-9efa-61e08a638a1f",
+  "lang": "en",
+  "name": "Shessra, Death's Whisper",
+  "collector_number": "231",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Elf Warlock",
+  "oracle_text": "Bewitching Whispers — When Shessra enters, target creature blocks this turn if able.\nWhispers of the Grave — At the beginning of your end step, if a creature died this turn, you may pay 2 life. If you do, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "93ab7462-ceef-4bc7-a9fe-8af8ceb78e1c",
+  "id": "3768ac68-0d87-4f99-aa77-2d009df0a567",
+  "lang": "en",
+  "name": "Skeletal Swarming",
+  "collector_number": "232",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each Skeleton you control has trample, attacks each combat if able, and gets +X/+0, where X is the number of other Skeletons you control.\nAt the beginning of your end step, create a tapped 1/1 black Skeleton creature token. If a creature died this turn, create two of those tokens instead.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "19ba0f2d-4de3-49a0-be7d-da0aa220cd8a",
+  "id": "f754b385-a28d-48de-a91f-2b4f33cc47f7",
+  "lang": "en",
+  "name": "Sorcerer Class",
+  "collector_number": "233",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Class",
+  "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, draw two cards, then discard two cards.\n{U}{R}: Level 2\nCreatures you control have \"{T}: Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level.\"\n{3}{U}{R}: Level 3\nWhenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "class",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d53ef172-8c26-4469-94c6-bf7fe4d48dbf",
+  "id": "5fe57856-9d35-470e-9138-360b02ac0c90",
+  "lang": "en",
+  "name": "Targ Nar, Demon-Fang Gnoll",
+  "collector_number": "234",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Gnoll",
+  "oracle_text": "Pack tactics — Whenever Targ Nar attacks, if you attacked with creatures with total power 6 or greater this combat, attacking creatures get +1/+0 until end of turn.\n{2}{R}{G}: Double Targ Nar's power and toughness until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Pack tactics",
+   "Double"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f00e4df1-13fb-4514-8abb-92954068689a",
+  "id": "6dd0b9b0-55f4-4ce7-a916-6f23687f3fe4",
+  "lang": "en",
+  "name": "Tiamat",
+  "collector_number": "235",
+  "mana_cost": "{2}{W}{U}{B}{R}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Dragon God",
+  "oracle_text": "Flying\nWhen Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "cd10ebc9-9f6c-4da2-9a86-263902002ebc",
+  "id": "f6a4b54c-a8fa-464e-a3dd-f3f3a08606f5",
+  "lang": "en",
+  "name": "Trelasarra, Moon Dancer",
+  "collector_number": "236",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Elf Cleric",
+  "oracle_text": "Whenever you gain life, put a +1/+1 counter on Trelasarra and scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "6aac0ae4-d9a7-4c40-a39e-229186c84d74",
+  "id": "214d3167-4eea-42a1-a464-ddff59843142",
+  "lang": "en",
+  "name": "Triumphant Adventurer",
+  "collector_number": "237",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Deathtouch\nDuring your turn, this creature has first strike.\nWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Venture into the dungeon",
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f105960e-6609-4192-afc0-e243013b7cc1",
+  "id": "c9ae01f9-7461-47b4-aa1e-93bd6ff1bf9e",
+  "lang": "en",
+  "name": "Volo, Guide to Monsters",
+  "collector_number": "238",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1a168ba5-8e11-41dd-8f8a-8cb23bbde056",
+  "id": "5bc58050-a615-4090-9cf5-cd49ccb4e2c6",
+  "lang": "en",
+  "name": "Xanathar, Guild Kingpin",
+  "collector_number": "239",
+  "mana_cost": "{4}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Beholder",
+  "oracle_text": "At the beginning of your upkeep, choose target opponent. Until end of turn, that player can't cast spells, you may look at the top card of their library any time, you may play the top card of their library, and you may spend mana as though it were mana of any color to cast spells this way.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "63c04040-e109-494e-baa6-c639a6c9a996",
+  "id": "6ea5e4e9-491b-4c80-8801-f4cd5225c601",
+  "lang": "en",
+  "name": "Bag of Holding",
+  "collector_number": "240",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you discard a card, exile that card from your graveyard.\n{2}, {T}: Draw a card, then discard a card.\n{4}, {T}, Sacrifice this artifact: Return all cards exiled with this artifact to their owner's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "91df4cf5-d7ec-4fcd-87ed-e075ef6ceba9",
+  "id": "feddbdc6-0757-43cb-bb41-dc83c6cf42ea",
+  "lang": "en",
+  "name": "The Deck of Many Things",
+  "collector_number": "241",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{2}, {T}: Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.\n1—9 | Return a card at random from your graveyard to your hand.\n10—19 | Draw two cards.\n20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "20f1bba5-d398-4d6e-a76a-75e29df42aec",
+  "id": "028506ad-ad36-44e5-b488-d038e2d2445f",
+  "lang": "en",
+  "name": "Dungeon Map",
+  "collector_number": "242",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "371a7bbf-5890-46d8-ae57-f020c103b465",
+  "id": "b91e2431-500e-441a-881d-094ebef62283",
+  "lang": "en",
+  "name": "Eye of Vecna",
+  "collector_number": "243",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "When Eye of Vecna enters, you draw a card and you lose 2 life.\nAt the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "66aa6905-86f9-4800-988d-ffebafd4a9dc",
+  "id": "ba7ebe7b-732f-4245-a194-e087c3878f61",
+  "lang": "en",
+  "name": "Fifty Feet of Rope",
+  "collector_number": "244",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Climb Over — {T}: Target Wall can't block this turn.\nTie Up — {3}, {T}: Target creature doesn't untap during its controller's next untap step.\nRappel Down — {4}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "843f3373-b8ef-416c-9163-aa1aa6b4a51d",
+  "id": "e840aef6-eec4-40dd-bbc4-6fd0b2b57805",
+  "lang": "en",
+  "name": "Greataxe",
+  "collector_number": "245",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +4/+0.\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3b7f0dd3-5b4c-4ac0-a43a-ddc62a44663e",
+  "id": "ddd0beb7-80dc-4665-bab2-747c795d97db",
+  "lang": "en",
+  "name": "Hand of Vecna",
+  "collector_number": "246",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "At the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.\nEquip—Pay 1 life for each card in your hand.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "43990801-ed4a-49ff-a96e-03faa302214f",
+  "id": "5ae24ef5-b12c-48ee-935a-00e048fb8d0f",
+  "lang": "en",
+  "name": "Iron Golem",
+  "collector_number": "247",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Vigilance\nThis creature attacks or blocks each combat if able.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "7a6ce270-c261-422f-845f-11c22602a274",
+  "id": "e62d4e76-cdb0-48c7-aa1c-b1f514057b68",
+  "lang": "en",
+  "name": "Leather Armor",
+  "collector_number": "248",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +0/+1 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {0}. Activate only once each turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "ba8156cd-2e78-4763-b61d-8bc85b2f3657",
+  "id": "9da96aab-cf84-4150-b9d0-a4b84fcf585f",
+  "lang": "en",
+  "name": "Mimic",
+  "collector_number": "249",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color.\n{2}: This artifact becomes a Shapeshifter artifact creature with base power and toughness 3/3 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d895df97-e7e7-4f15-a79b-0ce8f1a252d3",
+  "id": "ab6b0291-00f8-45bf-9f3a-ee43739c2b77",
+  "lang": "en",
+  "name": "Spare Dagger",
+  "collector_number": "250",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has \"Whenever this creature attacks, you may sacrifice Spare Dagger. When you do, this creature deals 1 damage to any target.\"\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a0aa1aa1-f011-4c65-9886-95521947beef",
+  "id": "59fbf45a-23b4-4d06-abd9-4cc3895cb29d",
+  "lang": "en",
+  "name": "Spiked Pit Trap",
+  "collector_number": "251",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Flash\n{5}, {T}, Sacrifice this artifact: Choose target creature, then roll a d20.\n1—9 | This artifact deals 5 damage to that creature.\n10—20 | This artifact deals 5 damage to that creature. Create a Treasure token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Treasure",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3df26058-c58d-4869-ae32-922d28c3aca2",
+  "id": "6ecbeb07-0f45-49bf-9a12-f4ca09969122",
+  "lang": "en",
+  "name": "Treasure Chest",
+  "collector_number": "252",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, Sacrifice this artifact: Roll a d20.\n1 | Trapped! — You lose 3 life.\n2—9 | Create five Treasure tokens.\n10—19 | You gain 3 life and draw three cards.\n20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "1e4146d2-cfa0-4f5e-9761-3c83519b90c3",
+  "id": "bdb41396-5008-4a5f-92ca-54ecac42e926",
+  "lang": "en",
+  "name": "Cave of the Frost Dragon",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {W}.\n{4}{W}: This land becomes a 3/4 white Dragon creature with flying until end of turn. It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f451b8f0-1ff5-4e8d-9f30-9352d83ed687",
+  "id": "f231caf8-56c0-4719-a90d-5e5efbee3148",
+  "lang": "en",
+  "name": "Den of the Bugbear",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {R}.\n{3}{R}: Until end of turn, this land becomes a 3/2 red Goblin creature with \"Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "f086a63c-0c62-4674-bd27-82e7aed12b1a",
+  "id": "f4cccdbc-f4f4-42b6-9747-6ef703ff949a",
+  "lang": "en",
+  "name": "Dungeon Descent",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Venture into the dungeon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "id": "71afb548-691d-4c72-b369-85f9b451c71d",
+  "lang": "en",
+  "name": "Evolving Wilds",
+  "collector_number": "256",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "087c8c0e-a91c-4e3c-8387-9312db01f343",
+  "id": "bf8f052d-8840-4905-a807-9a305f4fd8f7",
+  "lang": "en",
+  "name": "Hall of Storm Giants",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {U}.\n{5}{U}: Until end of turn, this land becomes a 7/7 blue Giant creature with ward {3}. It's still a land. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "d17163d4-dd43-4de6-b7cf-576448160b7f",
+  "id": "9eb391dc-0378-4793-a5de-899b09792a4b",
+  "lang": "en",
+  "name": "Hive of the Eye Tyrant",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {B}.\n{3}{B}: Until end of turn, this land becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "126e9140-2c05-4c00-8b01-5653456c736a",
+  "id": "b670bb0f-680f-4036-bdb6-ac73e866a398",
+  "lang": "en",
+  "name": "Lair of the Hydra",
+  "collector_number": "259",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {G}.\n{X}{G}: Until end of turn, this land becomes an X/X green Hydra creature. It's still a land. X can't be 0.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "169a26d2-7bc9-4403-9c92-98d4bd5ca4f3",
+  "id": "0c79b3c6-ccbe-48ae-a1f7-ddfd37ecdbf5",
+  "lang": "en",
+  "name": "Temple of the Dragon Queen",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.\nAs this land enters, choose a color.\n{T}: Add one mana of the chosen color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "3c43efd6-b1a8-452c-ae20-9a936c3340ab",
+  "id": "a0931eb3-b403-4b1a-ad46-a7b0a51bb9a4",
+  "lang": "en",
+  "name": "Treasure Vault",
+  "collector_number": "261",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "{T}: Add {C}.\n{X}{X}, {T}, Sacrifice this land: Create X Treasure tokens.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "879f7f54-25a3-440b-848d-0e780277a681",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "262",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "9e70c602-cb80-472b-9c8d-9625de084fe7",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "266",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "ab950987-d88c-4326-98f4-1b1195788921",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "270",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "edabc558-2c54-4c7b-a6fa-1e75ddcf12f9",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "274",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "b6a46b11-3225-45aa-b54e-4d19d81b51cf",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "278",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "afr",
+  "set_name": "Adventures in the Forgotten Realms"
+ }
+]

@@ -1,0 +1,737 @@
+[
+ {
+  "oracle_id": "3aaf906a-e749-4e86-ac79-97650b92f271",
+  "id": "96b0ffdf-351e-4b89-92f2-79b20420b3bc",
+  "lang": "en",
+  "name": "Eldrazi Spawn",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "6788478d-e157-4483-be09-9edb3f841431",
+  "id": "7d400b41-813d-4a63-848f-5eb4db4bf3bb",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "c06d8d9d-a157-482e-9c9a-463745d7bf61",
+  "id": "4c5e0caa-a043-41de-acbf-cdf3a6b6ab18",
+  "lang": "en",
+  "name": "Contract",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, it gets +2/+0 until end of turn if it's attacking one of your opponents. Otherwise, its controller loses 2 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "a8d85b98-8390-412f-9542-2f1e2890235d",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "246d7a00-288d-448e-9b77-8af41e40a44d",
+  "id": "f130171f-a3e2-4dac-806a-1f2c428ac9fc",
+  "lang": "en",
+  "name": "Pegasus",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "6f5a5786-e2be-4bb0-b971-81d1d5cc8f52",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "ec406831-a1d0-4e41-bd09-f76d0ba206ae",
+  "id": "f6469938-5af9-4f0a-9f2e-603c833e48ba",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "d23c9257-f0fc-40fb-ab35-4be57979568a",
+  "id": "ca7e566f-5eb4-4f0f-bf87-5788c57ba1e4",
+  "lang": "en",
+  "name": "Phyrexian Myr",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Myr",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "a1c2af93-83c0-4974-b4db-abf95981d4e3",
+  "id": "65c65445-1016-4fd3-963e-1c9eb252d4a6",
+  "lang": "en",
+  "name": "Phyrexian Germ",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "9acbc363-827c-4146-a004-81be179a8c28",
+  "id": "80244f4b-3361-4776-a72b-1b0d70c7e855",
+  "lang": "en",
+  "name": "Rogue",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rogue",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "c02feaa1-8540-4948-b92f-01a719218c2b",
+  "id": "62340bbb-cff0-48c1-8854-235340e80477",
+  "lang": "en",
+  "name": "Snake",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Snake",
+  "oracle_text": "Deathtouch",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "888fef82-b8be-434a-9be2-609e1ded9a5e",
+  "id": "b0d6fd21-48f0-4151-9671-762c25d95592",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Decayed"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "33b8ab7a-1c27-46f0-a682-7c9d7e9f43a6",
+  "id": "44b7c73d-80a0-4a27-b0a2-317164362449",
+  "lang": "en",
+  "name": "Dragon Illusion",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon Illusion",
+  "oracle_text": "Flying, haste",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "5871be0a-0fd6-441d-8f9e-76c66b5bd8bc",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "11734409-b03b-4905-af83-261f29a96bc2",
+  "id": "32ffd1ae-8ce6-4e84-a496-ffcfdd0460bc",
+  "lang": "en",
+  "name": "Boar",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Boar",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "8653c69b-99a9-4881-a14c-68ba928c34d5",
+  "id": "42e98a20-325e-476f-8297-cbe8e09d85b2",
+  "lang": "en",
+  "name": "Frog Lizard",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Frog Lizard",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "81183cc6-d39c-4e51-a982-2351588987aa",
+  "id": "2646dda1-05f0-49e4-b610-19205784b3b0",
+  "lang": "en",
+  "name": "Fungus Beast",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fungus Beast",
+  "oracle_text": "Trample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "248ade83-ac57-42d6-985c-1e4cc3639f36",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "57094a2f-4c1b-4f96-bc06-3798a0c09125",
+  "id": "fe42cba4-e00f-4e34-8e26-99721727dced",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying, haste",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "f81c047d-de36-4aed-806b-f14a290771a4",
+  "id": "8ba20bb4-a476-448d-bb39-23f8dd59e5a8",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "e1cab9f5-a094-4df4-9094-71bebf91956f",
+  "id": "222b8394-20e7-4808-8eec-cb048f548055",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "fbdbff76-c1ea-47ea-bfcc-7c64c23dad70",
+  "id": "b2ef67fc-b544-4fb3-8362-a29d4533fdd7",
+  "lang": "en",
+  "name": "Inkling",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Inkling",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "37c4adc8-7455-4725-95fb-169a8b0254e5",
+  "id": "c72ceae7-72d6-41dc-82cc-b86e845d7aa6",
+  "lang": "en",
+  "name": "Pest",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pest",
+  "oracle_text": "When this creature dies, you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "19d20151-ecb4-4627-aa80-3086ad77b4a5",
+  "id": "c990db6b-e1f2-4802-b8b1-80a8b768be0e",
+  "lang": "en",
+  "name": "Primo, the Indivisible",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Fractal",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "994879c3-48a7-4da5-9a42-46561fafdd69",
+  "id": "5a9c5b21-c770-4fc0-b205-d96862e6be3e",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "318d6000-b6e0-4ef0-ad58-d470f4a271e6",
+  "id": "9f5ddcda-dcf0-468d-a5db-011e1b6ccab1",
+  "lang": "en",
+  "name": "Worm",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Worm",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "da1fca2e-4ea7-4c5f-bd58-f9529dfb6f37",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "b9d38c75-c69f-45cd-a745-03ac7513491b",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "73d60ab9-1c38-4592-a5b5-ab84788bcc84",
+  "id": "0f6a6dc8-1c3c-45d2-be4f-bfab58a5a66f",
+  "lang": "en",
+  "name": "City's Blessing",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ },
+ {
+  "oracle_id": "f4f184ef-f456-47d8-9012-095629a5ea4d",
+  "id": "0eb1e449-d7ce-4d87-a589-7ae5e3f0951d",
+  "lang": "en",
+  "name": "Manifest",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down manifested creature with this reminder card.\nA manifested creature card can be turned face up any time for its mana cost. A face-down card can also be turned face up for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tsoc",
+  "set_name": "Secrets of Strixhaven Commander Tokens"
+ }
+]

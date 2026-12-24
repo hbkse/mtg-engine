@@ -1,0 +1,57 @@
+{
+  "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+  "name": "Glorious Anthem",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

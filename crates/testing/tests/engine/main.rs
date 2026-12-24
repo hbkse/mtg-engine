@@ -1,0 +1,288 @@
+//! The engine suite: the tests whose subject is the engine. One module per
+//! rule topic (`rules_<topic>`, each test citing the rules it checks), and
+//! the engine's other tests (casting, combat, the client queries,
+//! serialization, the schema, ...). The card definitions' own tests are the
+//! card suite (`tests/cards/`). The harness both use is
+//! `mtg_engine_testing` (`crates/testing/src/`).
+//!
+//! It runs on `mtg_engine_core` alone, without the card store: the cards
+//! it plays with are fixtures (`cards`, over `fixtures/`, which `cargo run
+//! --example engine_fixtures` generates from the store), so a card edit
+//! neither rebuilds nor reruns it. A test naming a card the fixtures lack
+//! fails to compile (`cards::ids::X`) or to find it (by name): regenerate
+//! them.
+//!
+//! Run some of them with filters (a file is `<file>::`, a test its name):
+//! `cargo test --test engine -- <file>:: <name> ...`.
+
+// The tests name the engine as the card suite does (`mtg_engine::...`).
+extern crate mtg_engine_core as mtg_engine;
+
+mod cards;
+// Generated; written as `engine_fixtures` writes it.
+#[rustfmt::skip]
+mod fixtures;
+
+/// The shared harness (`crates/testing/src/lib.rs`).
+mod common {
+    pub use mtg_engine_testing::*;
+}
+
+use mtg_engine_testing::queries_common;
+
+mod attachments;
+mod card_table;
+mod casting;
+mod choices;
+mod client_text;
+mod combat;
+mod copy_and_earthbend;
+mod effects;
+mod free_and_discounted;
+mod game_flow;
+mod last_known_filters;
+mod mana;
+mod planeswalkers;
+mod queries_abilities;
+mod queries_casting;
+mod queries_decisions;
+mod queries_effects;
+mod queries_labels;
+mod queries_playable;
+mod queries_stack;
+mod queries_targets;
+mod replacement_ordering;
+mod replacement_prevention;
+mod rules_abilities;
+mod rules_ability_zones;
+mod rules_activating;
+mod rules_adventures;
+mod rules_afflict;
+mod rules_afterlife;
+mod rules_aftermath;
+mod rules_alternative_costs;
+mod rules_amplify;
+mod rules_apnap;
+mod rules_as_enters_effects;
+mod rules_ascend;
+mod rules_assimilate;
+mod rules_assist;
+mod rules_attacking;
+mod rules_auras;
+mod rules_awaken;
+mod rules_backup;
+mod rules_banding;
+mod rules_battles;
+mod rules_beam_me_up;
+mod rules_bestow;
+mod rules_blitz;
+mod rules_blocking;
+mod rules_bolster;
+mod rules_bushido_provoke_soulshift;
+mod rules_buyback;
+mod rules_card_parts;
+mod rules_card_types;
+mod rules_case;
+mod rules_casting;
+mod rules_casting_from_other_zones;
+mod rules_champion;
+mod rules_cipher;
+mod rules_clash;
+mod rules_classes;
+mod rules_cleave;
+mod rules_coins;
+mod rules_collect_evidence;
+mod rules_colors;
+mod rules_combat_damage;
+mod rules_combat_keywords;
+mod rules_combat_restrictions;
+mod rules_combat_triggers;
+mod rules_companion;
+mod rules_conformance_actions;
+mod rules_conformance_basics;
+mod rules_conformance_costs;
+mod rules_conformance_damage;
+mod rules_conformance_effects;
+mod rules_conformance_game;
+mod rules_conformance_keywords;
+mod rules_conformance_layers;
+mod rules_conformance_lookback;
+mod rules_conformance_objects;
+mod rules_conformance_targets;
+mod rules_conformance_triggers_combat;
+mod rules_conformance_turn;
+mod rules_control;
+mod rules_controlling_another_player;
+mod rules_convert;
+mod rules_copy_abilities;
+mod rules_copy_and_choices;
+mod rules_copying_named_cards;
+mod rules_costs;
+mod rules_countering;
+mod rules_countering_abilities;
+mod rules_counters;
+mod rules_craft;
+mod rules_crime;
+mod rules_cumulative_upkeep;
+mod rules_dash;
+mod rules_day_night;
+mod rules_demonstrate;
+mod rules_descend;
+mod rules_detain;
+mod rules_dethrone;
+mod rules_devoid;
+mod rules_dice;
+mod rules_dilemma;
+mod rules_disturb;
+mod rules_double_faced;
+mod rules_drawing;
+mod rules_dredge;
+mod rules_dungeons;
+mod rules_durations;
+mod rules_echo;
+mod rules_effects;
+mod rules_emerge;
+mod rules_encore;
+mod rules_energy;
+mod rules_enlist;
+mod rules_enters_only_if;
+mod rules_entwine;
+mod rules_equipment;
+mod rules_escalate;
+mod rules_escape;
+mod rules_eternalize;
+mod rules_events;
+mod rules_evolve;
+mod rules_exert;
+mod rules_exhaust;
+mod rules_exploit;
+mod rules_fabricate;
+mod rules_face_down;
+mod rules_fading;
+mod rules_fateseal;
+mod rules_flip_cards;
+mod rules_freerunning;
+mod rules_fuse;
+mod rules_gained_abilities;
+mod rules_game_end;
+mod rules_general;
+mod rules_general_misc;
+mod rules_goad;
+mod rules_graft;
+mod rules_gravestorm;
+mod rules_graveyard_order;
+mod rules_haunt;
+mod rules_hidden_information;
+mod rules_incubate;
+mod rules_initiative;
+mod rules_keyword_actions;
+mod rules_keyword_activated_abilities;
+mod rules_keywords;
+mod rules_kicker_targets;
+mod rules_layers;
+mod rules_level_up;
+mod rules_life_and_damage;
+mod rules_linked_abilities;
+mod rules_living_weapon;
+mod rules_look_back_triggers;
+mod rules_loyalty;
+mod rules_madness;
+mod rules_mana;
+mod rules_meld;
+mod rules_melee;
+mod rules_mentor;
+mod rules_modes;
+mod rules_modular;
+mod rules_monarch;
+mod rules_monstrosity;
+mod rules_multikicker;
+mod rules_mutate;
+mod rules_myriad;
+mod rules_object_filters;
+mod rules_offering;
+mod rules_omens;
+mod rules_outlast;
+mod rules_overload;
+mod rules_partner;
+mod rules_party;
+mod rules_phasing;
+mod rules_player_choices;
+mod rules_plot;
+mod rules_populate;
+mod rules_preparation;
+mod rules_prevention;
+mod rules_prototype;
+mod rules_prowl;
+mod rules_rad_counters;
+mod rules_ravenous;
+mod rules_rebound;
+mod rules_reconfigure;
+mod rules_recover;
+mod rules_remembered_spell;
+mod rules_replacement;
+mod rules_replacement_choices;
+mod rules_replicate;
+mod rules_restarting_the_game;
+mod rules_retrace;
+mod rules_ring;
+mod rules_ripple;
+mod rules_roles;
+mod rules_rooms;
+mod rules_sagas;
+mod rules_scavenge;
+mod rules_searching;
+mod rules_soulbond;
+mod rules_special_actions;
+mod rules_spectacle;
+mod rules_speed;
+mod rules_spell_statics;
+mod rules_splice;
+mod rules_split_cards;
+mod rules_spree;
+mod rules_squad;
+mod rules_static_abilities;
+mod rules_station;
+mod rules_storm;
+mod rules_sunburst;
+mod rules_support;
+mod rules_surge;
+mod rules_suspend;
+mod rules_tapping_to_pay;
+mod rules_targeting_restrictions;
+mod rules_targets;
+mod rules_text_changing;
+mod rules_text_changing_types;
+mod rules_time_travel;
+mod rules_tokens;
+mod rules_toxic;
+mod rules_training;
+mod rules_tribute;
+mod rules_triggered_abilities;
+mod rules_triggered_mana_and_state_triggers;
+mod rules_turn_structure;
+mod rules_unearth;
+mod rules_unleash;
+mod rules_untap_step;
+mod rules_until_returns;
+mod rules_vanishing;
+mod rules_vehicles_and_mounts;
+mod rules_villainous_choice;
+mod rules_voting;
+mod rules_x_and_copies;
+mod rules_zone_change_events;
+mod rules_zones;
+mod scenario;
+mod schema;
+mod serialization;
+mod sets;
+mod solver;
+mod state_based_actions;
+mod static_and_layers;
+mod targeting;
+mod tokens_with_abilities;
+mod trigger_ordering;
+mod trigger_rules;
+mod triggers;
+mod turn_structure;
+mod unknown_cards;
+mod zones;

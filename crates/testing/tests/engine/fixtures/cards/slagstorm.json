@@ -1,0 +1,81 @@
+{
+  "oracle_id": "2ed1879a-83b8-48df-a6d2-fe28e912b4c5",
+  "name": "Slagstorm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Players": "EachPlayer"
+                },
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          }
+        ],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

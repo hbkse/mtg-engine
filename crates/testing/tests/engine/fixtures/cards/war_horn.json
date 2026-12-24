@@ -1,0 +1,50 @@
+{
+  "oracle_id": "99bc739e-c745-47d8-8401-2f34b6becd85",
+  "name": "War Horn",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              "Attacking",
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 0
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

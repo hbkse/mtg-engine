@@ -1,0 +1,108 @@
+[
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "7b226475-c85c-4b78-9d6a-70cc9545bc31",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tnph",
+  "set_name": "New Phyrexia Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "feeae905-e456-4598-b3de-b339397983bf",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tnph",
+  "set_name": "New Phyrexia Tokens"
+ },
+ {
+  "oracle_id": "9859c54d-695b-4bb1-940e-cfd1c3301e89",
+  "id": "fe9e8d3b-ebc0-448b-bd14-a9f418e196e7",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tnph",
+  "set_name": "New Phyrexia Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "5c087beb-99c0-403e-bb44-33cfc549a831",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tnph",
+  "set_name": "New Phyrexia Tokens"
+ },
+ {
+  "oracle_id": "60acebe2-e1e5-478a-ab88-6a9c1409bca5",
+  "id": "470618f6-f67f-44c6-a086-285632508915",
+  "lang": "en",
+  "name": "Poison Counter",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(A player with ten or more poison counters loses the game.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "tnph",
+  "set_name": "New Phyrexia Tokens"
+ }
+]

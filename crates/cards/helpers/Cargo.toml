@@ -1,0 +1,20 @@
+[package]
+name = "mtg-engine-card-helpers"
+description = "Builders several card or token definitions share; every shard of the card store depends on it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mtg_engine_card_helpers"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+mtg-engine-core.workspace = true
+
+[build-dependencies]
+# build.rs writes src/token_ids.rs (the tokens the helpers name).
+mtg-engine-card-build.workspace = true

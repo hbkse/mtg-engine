@@ -1,0 +1,93 @@
+[
+ {
+  "oracle_id": "bb8ac1fb-fcab-464e-a9c3-3c1641da4e5e",
+  "id": "c6071fed-39c1-4f3b-a821-1611aedd8054",
+  "lang": "en",
+  "name": "Gremlin",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Gremlin",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "taer",
+  "set_name": "Aether Revolt Tokens"
+ },
+ {
+  "oracle_id": "e2a98673-a9c2-4579-b962-080405bbb661",
+  "id": "1ebc91a9-23e0-4ca1-bc6d-e710ad2efb31",
+  "lang": "en",
+  "name": "Ragavan",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Monkey",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "taer",
+  "set_name": "Aether Revolt Tokens"
+ },
+ {
+  "oracle_id": "95020317-49d3-463a-a3c1-d492bd4fc86e",
+  "id": "9616ca53-ea6a-4fc1-8e01-94e0fb47e5ed",
+  "lang": "en",
+  "name": "Etherium Cell",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "taer",
+  "set_name": "Aether Revolt Tokens"
+ },
+ {
+  "oracle_id": "3a54dd28-d52d-479b-b783-49a848302cd6",
+  "id": "5f136537-1ebe-4018-b406-44ef32ceef04",
+  "lang": "en",
+  "name": "Tezzeret the Schemer Emblem",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Tezzeret",
+  "oracle_text": "At the beginning of combat on your turn, target artifact you control becomes an artifact creature with base power and toughness 5/5.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "taer",
+  "set_name": "Aether Revolt Tokens"
+ }
+]

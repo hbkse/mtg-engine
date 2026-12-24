@@ -1,0 +1,371 @@
+{
+  "oracle_id": "814f06aa-b48e-4c7f-b4cd-595d89176d0e",
+  "name": "Rise // Fall",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ReturnToHand": "EachTarget"
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseAtRandom": {
+                "among": {
+                  "Matching": {
+                    "zone": "Hand",
+                    "all": [
+                      {
+                        "Owner": {
+                          "TargetPlayer": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                "filter": {
+                  "zone": "Hand",
+                  "all": [
+                    {
+                      "Owner": {
+                        "TargetPlayer": 0
+                      }
+                    }
+                  ]
+                },
+                "count": 2
+              }
+            },
+            {
+              "Reveal": "LastChosen"
+            },
+            {
+              "DiscardObjects": {
+                "Matching": {
+                  "zone": "Hand",
+                  "all": [
+                    {
+                      "Owner": {
+                        "TargetPlayer": 0
+                      }
+                    },
+                    {
+                      "Not": {
+                        "Type": [
+                          "Land"
+                        ]
+                      }
+                    },
+                    {
+                      "Last": "Chosen"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "814f06aa-b48e-4c7f-b4cd-595d89176d0e",
+      "name": "Rise",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      },
+      "colors": [
+        "Blue",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              },
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": true,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "ReturnToHand": "EachTarget"
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "814f06aa-b48e-4c7f-b4cd-595d89176d0e",
+      "name": "Fall",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Black"
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Any"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseAtRandom": {
+                    "among": {
+                      "Matching": {
+                        "zone": "Hand",
+                        "all": [
+                          {
+                            "Owner": {
+                              "TargetPlayer": 0
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "filter": {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Owner": {
+                            "TargetPlayer": 0
+                          }
+                        }
+                      ]
+                    },
+                    "count": 2
+                  }
+                },
+                {
+                  "Reveal": "LastChosen"
+                },
+                {
+                  "DiscardObjects": {
+                    "Matching": {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Owner": {
+                            "TargetPlayer": 0
+                          }
+                        },
+                        {
+                          "Not": {
+                            "Type": [
+                              "Land"
+                            ]
+                          }
+                        },
+                        {
+                          "Last": "Chosen"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

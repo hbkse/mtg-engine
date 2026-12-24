@@ -1,0 +1,531 @@
+{
+  "oracle_id": "a7df5dc0-2564-4288-bc53-59affd896f79",
+  "name": "Catch // Release",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": []
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GainControl": {
+                "what": {
+                  "Target": 0
+                },
+                "player": "Controller",
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Untap": {
+                "Target": 0
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Haste"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayer",
+                "effect": {
+                  "ChooseObjects": {
+                    "chooser": "ThatPlayer",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Controller": "ThatPlayer"
+                        },
+                        {
+                          "AnyOf": [
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Artifact"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Creature"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Enchantment"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Land"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Planeswalker"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 5
+                    },
+                    "add_to_chosen": true,
+                    "per_type": false,
+                    "together": [
+                      {
+                        "EachMatchesADifferent": [
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Artifact"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Enchantment"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Land"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Planeswalker"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Sacrifice": {
+                "what": "LastChosen",
+                "player": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Fuse"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "a7df5dc0-2564-4288-bc53-59affd896f79",
+      "name": "Catch",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Blue",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": []
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "GainControl": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "player": "Controller",
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Untap": {
+                    "Target": 0
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Haste"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "a7df5dc0-2564-4288-bc53-59affd896f79",
+      "name": "Release",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 4
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "ForEachPlayer": {
+                    "players": "EachPlayer",
+                    "effect": {
+                      "ChooseObjects": {
+                        "chooser": "ThatPlayer",
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Controller": "ThatPlayer"
+                            },
+                            {
+                              "AnyOf": [
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Artifact"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Creature"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Enchantment"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Land"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Planeswalker"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "count": {
+                          "Fixed": 5
+                        },
+                        "add_to_chosen": true,
+                        "per_type": false,
+                        "together": [
+                          {
+                            "EachMatchesADifferent": [
+                              {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Artifact"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Enchantment"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Land"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Planeswalker"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Sacrifice": {
+                    "what": "LastChosen",
+                    "player": null
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        },
+        {
+          "Keyword": "Fuse"
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

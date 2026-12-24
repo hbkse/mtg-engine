@@ -1,0 +1,107 @@
+{
+  "oracle_id": "f6abdf34-cfdc-465c-b067-cdebb659406e",
+  "name": "Elfsworn Giant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Giant"
+  ],
+  "power": 5,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+              "name": "Elf Warrior Token",
+              "mana_cost": null,
+              "colors": [
+                "Green"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Elf",
+                "Warrior"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "19"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Landfall — Whenever a land you control enters, create a 1/1 green Elf Warrior creature token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

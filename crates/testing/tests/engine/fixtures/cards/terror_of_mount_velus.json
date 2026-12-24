@@ -1,0 +1,95 @@
+{
+  "oracle_id": "8161248c-16a3-47db-a3ae-cdfd878d49e0",
+  "name": "Terror of Mount Velus",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "DoubleStrike"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "kind": {
+              "GainAbility": {
+                "Keyword": "DoubleStrike"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, creatures you control gain double strike until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

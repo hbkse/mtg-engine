@@ -1,0 +1,101 @@
+{
+  "oracle_id": "2aa2f96b-5784-4767-b9ea-b8d9222cb1de",
+  "name": "Aladdin's Lamp",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 10
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                "X"
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": {
+                  "Replace": {
+                    "event": {
+                      "Draw": {
+                        "who": "You",
+                        "condition": null
+                      }
+                    },
+                    "instead": {
+                      "NextTimeOnly": {
+                        "Effect": {
+                          "Sequence": [
+                            {
+                              "ChooseCards": {
+                                "chooser": "Controller",
+                                "from": {
+                                  "TopOfLibraryAmount": "X"
+                                },
+                                "filter": {
+                                  "zone": "Library",
+                                  "all": []
+                                },
+                                "min": 1,
+                                "max": 1,
+                                "destination": "TopOfLibrary",
+                                "rest": "BottomOfLibraryRandomOrder"
+                              }
+                            },
+                            {
+                              "DrawCards": {
+                                "player": "Controller",
+                                "count": {
+                                  "Fixed": 1
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": {
+          "AmountAtLeast": {
+            "amount": "X",
+            "n": 1
+          }
+        },
+        "text": "{X}, {T}: The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

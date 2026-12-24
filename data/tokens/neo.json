@@ -1,0 +1,458 @@
+[
+ {
+  "oracle_id": "425c9e23-3227-44a5-8e10-0cf4d0967799",
+  "id": "be84f259-2809-48c9-9c70-861437f08c23",
+  "lang": "en",
+  "name": "Pilot",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pilot",
+  "oracle_text": "This creature crews Vehicles as though its power were 2 greater.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "6a7a9dff-ff9e-4005-a17f-6ea0c11c1d5a",
+  "id": "ca20548f-6324-4858-adbe-87303ff1ca52",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "acdaf04d-19ef-4132-a3b6-5a99f0b5165f",
+  "id": "f68e5337-6e44-4f8f-a102-2f97b433beea",
+  "lang": "en",
+  "name": "Samurai",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Samurai",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "e91f412a-6626-44fc-a735-a2cce5225622",
+  "id": "14eb629e-f09f-4deb-b434-7615a3010a4d",
+  "lang": "en",
+  "name": "Ninja",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ninja",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "11aa75c3-a259-4fb0-b65c-3c1339c0479b",
+  "id": "695f72ea-13e6-40ab-afc7-55657701c82d",
+  "lang": "en",
+  "name": "Rat Rogue",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat Rogue",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "74658c70-caa8-4172-8a65-055d327668f9",
+  "id": "cbafdfc0-380a-482b-b5f8-a7a00ecf8da6",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "6e8925e1-0226-4081-9e96-b95d23c20061",
+  "id": "a4c06e08-2026-471d-a6d0-bbb0f040420a",
+  "lang": "en",
+  "name": "Dragon Spirit",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon Spirit",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "4ece8767-a2e0-42fc-aadf-86a4ae863343",
+  "id": "0d9461c3-f545-4efb-926e-759961db0495",
+  "lang": "en",
+  "name": "Goblin Shaman",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin Shaman",
+  "oracle_text": "Whenever this creature attacks, create a Treasure token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "647d1202-e40a-4e44-b08a-f1bbe5b8bf4b",
+  "id": "c20e427c-efa5-476c-aa33-e3149648d207",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "eafd0d76-6fac-4e30-8b2f-6869bbf630d7",
+  "id": "86dd086e-c757-4a6a-8838-51860f2095f8",
+  "lang": "en",
+  "name": "Human Monk",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Monk",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "5b3db849-0402-4143-ae14-854c25af360e",
+  "id": "0f48aaab-dd6e-4bcc-a8fb-d31dd4a098ba",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "d3d44e63-8a98-4930-911d-57f7f725ffce",
+  "id": "d237377d-b79b-4f27-a142-e2c1756e0d94",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "dc206edd-f3f3-478e-b321-e050269c6d3a",
+  "id": "fbb5b3f9-0012-4deb-b795-c377cdfe546b",
+  "lang": "en",
+  "name": "Keimi",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Frog",
+  "oracle_text": "Whenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "a4fecf0a-a7b3-49e4-bbb2-9690dff5a8f4",
+  "id": "0281825d-9d38-4b56-b522-a8d3cf8c77c9",
+  "lang": "en",
+  "name": "Mechtitan",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Artifact Creature — Construct",
+  "oracle_text": "Mechtitan is all colors.\nFlying, vigilance, trample, lifelink, haste",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Vigilance",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "180881c9-5ae7-4810-a17a-06b5994a48a1",
+  "id": "2770f887-7e96-44d1-864a-8c0504a39785",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "94de5091-d6ba-43c4-95b6-cec223be2fe1",
+  "id": "992cb1e0-e846-4710-b49e-a748e4ebffa5",
+  "lang": "en",
+  "name": "Tamiyo's Notebook",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Artifact",
+  "oracle_text": "Spells you cast cost {2} less to cast.\n{T}: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "6911181d-573b-41eb-96a4-799c96e008fc",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "897fa48c-c905-479b-92ae-c131aa0f50b5",
+  "id": "df296190-e51b-44a7-ae83-279fee3151a5",
+  "lang": "en",
+  "name": "Kaito Shizuki Emblem",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ },
+ {
+  "oracle_id": "064b0e1a-3423-49eb-97f0-7d8690e38d4e",
+  "id": "bdb4fa32-18dd-4530-a529-5477e45413dd",
+  "lang": "en",
+  "name": "Tezzeret, Betrayer of Flesh Emblem",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever an artifact you control becomes tapped, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tneo",
+  "set_name": "Kamigawa: Neon Dynasty Tokens"
+ }
+]

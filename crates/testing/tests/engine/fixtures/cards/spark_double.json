@@ -1,0 +1,77 @@
+{
+  "oracle_id": "8dcb35e5-ae44-455f-86e3-4a77d496ff34",
+  "name": "Spark Double",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Illusion"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature",
+                  "Planeswalker"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [],
+            "not_legendary": true,
+            "counters_if": [
+              [
+                {
+                  "CopyIs": "Creature"
+                },
+                "PlusOnePlusOne",
+                1
+              ],
+              [
+                {
+                  "CopyIs": "Planeswalker"
+                },
+                "Loyalty",
+                1
+              ]
+            ],
+            "keep_color": false,
+            "add_abilities": []
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

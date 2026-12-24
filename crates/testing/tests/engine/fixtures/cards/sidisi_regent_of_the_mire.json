@@ -1,0 +1,127 @@
+{
+  "oracle_id": "72074972-418d-4dce-83cf-ce8cf310fc42",
+  "name": "Sidisi, Regent of the Mire",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Zombie",
+    "Snake",
+    "Warlock"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          {
+            "SacrificeMatching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                },
+                {
+                  "Not": {
+                    "Source": "Itself"
+                  }
+                },
+                {
+                  "ManaValueAmount": {
+                    "min": "X",
+                    "max": "X"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "ManaValueAmount": {
+                      "min": {
+                        "Plus": [
+                          "X",
+                          1
+                        ]
+                      },
+                      "max": {
+                        "Plus": [
+                          "X",
+                          1
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PutOntoBattlefield": {
+            "what": {
+              "Target": 0
+            },
+            "owner_controls": false,
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Sacrifice a creature you control with mana value X other than Sidisi: Return target creature card with mana value X plus 1 from your graveyard to the battlefield. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

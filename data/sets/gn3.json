@@ -1,0 +1,2997 @@
+[
+ {
+  "oracle_id": "acb0fa6a-89c8-4957-881e-c61659e86f97",
+  "id": "bc883e4e-e5f5-4823-ac2a-9ff8b7772926",
+  "lang": "en",
+  "name": "Zamriel, Seraph of Steel",
+  "collector_number": "1",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying\nDuring your turn, equipped creatures you control have indestructible.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "2494daad-c81d-4a80-ba5d-e7011af8de46",
+  "id": "2743136b-3610-4c43-8ed7-a00b1f58a874",
+  "lang": "en",
+  "name": "Maeve, Insidious Singer",
+  "collector_number": "2",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Siren",
+  "oracle_text": "{2}{U}: Goad target creature. Whenever that creature attacks one of your opponents this turn, you draw a card. (A goaded creature attacks each combat if able and attacks a player other than you if able, until your next turn.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "1d704c2f-cd24-4a04-a51a-da7984dcd358",
+  "id": "42679318-e5c4-4aa4-8097-97552defc8bf",
+  "lang": "en",
+  "name": "Vogar, Necropolis Tyrant",
+  "collector_number": "3",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Zombie Giant",
+  "oracle_text": "Menace\nWhenever another creature dies during your turn, put a +1/+1 counter on Vogar.\nWhen Vogar dies, draw a card for each +1/+1 counter on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3d04aa8c-7bff-42c6-bed3-0b18d2cb1529",
+  "id": "6e1ca513-2151-4daa-b442-c52c7838a863",
+  "lang": "en",
+  "name": "Nogi, Draco-Zealot",
+  "collector_number": "4",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Kobold Shaman",
+  "oracle_text": "Dragon spells you cast cost {1} less to cast.\nWhenever Nogi attacks, if you control three or more Dragons, until end of turn, Nogi becomes a Dragon with base power and toughness 5/5 and gains flying.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ef6eb92f-93e6-40e4-a7a6-8e826bb6a5e0",
+  "id": "c2c3e33c-8893-436e-ab3a-f8c2ae8b2527",
+  "lang": "en",
+  "name": "Imaryll, Elfhame Elite",
+  "collector_number": "5",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "Whenever Imaryll attacks, it gets +X/+X until end of turn, where X is the number of other Elves you control.\nYou may have Imaryll assign its combat damage as though it weren't blocked.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ab28a801-6ab1-4db2-8ae2-c24bb4c10ebb",
+  "id": "8b5a7c8c-5017-4dc7-8bf4-3b179f53fdf7",
+  "lang": "en",
+  "name": "Ancestral Blade",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, create a 1/1 white Soldier creature token, then attach this Equipment to it.\nEquipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "9f560b83-32d4-4bb4-a956-8f5db18599db",
+  "id": "6cde5f9d-2ff0-4679-8475-8079464e5e51",
+  "lang": "en",
+  "name": "Banisher Priest",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "9f2af06d-8fb7-4276-bb92-3559a6d1fa18",
+  "id": "d7bb3047-b3fc-4e02-9e19-09d473bb30cb",
+  "lang": "en",
+  "name": "Captain of the Watch",
+  "collector_number": "8",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nOther Soldier creatures you control get +1/+1 and have vigilance.\nWhen this creature enters, create three 1/1 white Soldier creature tokens.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "4b6377da-83e7-4519-9582-16a9c16b8faa",
+  "id": "cd8eca21-218c-408d-bfd5-e1f776a51278",
+  "lang": "en",
+  "name": "Danitha Capashen, Paragon",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "First strike, vigilance, lifelink\nAura and Equipment spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "efd8dc6c-8233-45b2-99bd-e38ca2e0b35f",
+  "id": "5c7c573d-bed8-4444-a2bb-a301f2671f00",
+  "lang": "en",
+  "name": "Forbidding Spirit",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit Cleric",
+  "oracle_text": "When this creature enters, until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays {2} for each of those creatures.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "56940b6c-90ab-491b-a88a-4cd4a8adfbdb",
+  "id": "04796d21-ae2f-44a6-851e-5325992518cc",
+  "lang": "en",
+  "name": "Heavenly Blademaster",
+  "collector_number": "11",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, double strike\nWhen this creature enters, you may attach any number of Auras and Equipment you control to it.\nOther creatures you control get +1/+1 for each Aura and Equipment attached to this creature.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "c2157f2c-a3a4-47aa-b33e-b2c65e11c2e5",
+  "id": "b58c6d1b-f96b-4dc7-bd12-11cf3d8a4818",
+  "lang": "en",
+  "name": "Kitesail Apprentice",
+  "collector_number": "12",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "As long as this creature is equipped, it gets +1/+1 and has flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "758dd2fd-d3ec-4782-9a60-12b0d79719da",
+  "id": "2e176ad2-f51f-4932-a1b0-53c039757e0b",
+  "lang": "en",
+  "name": "Kor Duelist",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "As long as this creature is equipped, it has double strike. (It deals both first-strike and regular combat damage.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "8ae3562f-28b7-4462-96ed-be0cf7052ccc",
+  "id": "540f3ddf-7512-42a0-ba22-b58453747346",
+  "lang": "en",
+  "name": "Kor Outfitter",
+  "collector_number": "14",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "When this creature enters, you may attach target Equipment you control to target creature you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+  "id": "bc2bd8b8-2598-450f-a422-1b89797013f1",
+  "lang": "en",
+  "name": "Path to Exile",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f67084bb-07f8-420a-ad6e-9ab9842d3ee6",
+  "id": "5c1fe64c-2c7a-4c1a-b0cd-cfdd095a146b",
+  "lang": "en",
+  "name": "Pilgrim of the Ages",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.\n{6}: Return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "3b6ddff0-543a-493d-9ff9-8afa45ff96c7",
+  "lang": "en",
+  "name": "Serra Angel",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "40ff84c7-cd72-49a6-86ba-a8d23c819ee7",
+  "id": "9aefddd7-c1c0-477b-af95-6f42db5ca133",
+  "lang": "en",
+  "name": "Strength of Arms",
+  "collector_number": "18",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn. If you control an Equipment, create a 1/1 white Human Soldier creature token.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+  "id": "6431a83f-715f-449d-a985-60b5cea68dac",
+  "lang": "en",
+  "name": "Swords to Plowshares",
+  "collector_number": "19",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "1f938353-9081-4dc1-b8e7-d18ece038bd4",
+  "id": "9cb1d3d3-1260-451a-ac52-a06f68f3446d",
+  "lang": "en",
+  "name": "Valorous Stance",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)\n• Destroy target creature with toughness 4 or greater.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "1e7bddbd-e448-4aea-9d18-b44bd45837c5",
+  "id": "9834686c-6cc5-4d22-a3b7-706e4e4c9590",
+  "lang": "en",
+  "name": "Vow of Duty",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "620d7146-b5b3-487c-a24b-f36b10f48df4",
+  "id": "7f8b6019-5c05-4bbe-84bd-b0e5b2c91c66",
+  "lang": "en",
+  "name": "Angler Drake",
+  "collector_number": "22",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature enters, you may return target creature to its owner's hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "a09da13e-f8a3-410e-941a-9912d2cfe7de",
+  "id": "81f9680b-236d-4502-87b6-06a0b784ab2f",
+  "lang": "en",
+  "name": "Angler Turtle",
+  "collector_number": "23",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "Hexproof\nCreatures your opponents control attack each combat if able.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "916cb70f-3b06-48ed-972d-75f805aa0892",
+  "id": "c60cc298-8de7-4f32-8b0c-f0932e2faa77",
+  "lang": "en",
+  "name": "Brineborn Cutthroat",
+  "collector_number": "24",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Pirate",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever you cast a spell during an opponent's turn, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "id": "47973a25-a600-49ed-b92e-83cdd65be1e3",
+  "lang": "en",
+  "name": "Counterspell",
+  "collector_number": "25",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f21ce158-2925-4658-ab7b-b73718d31965",
+  "id": "dd783664-827a-4512-af34-45687a2ebdfd",
+  "lang": "en",
+  "name": "Diluvian Primordial",
+  "collector_number": "26",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "Flying\nWhen this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "437b2dab-15e0-4b9a-a204-58622d37a3b3",
+  "id": "693de6f6-ae72-4179-8568-c54008580bc2",
+  "lang": "en",
+  "name": "Fact or Fiction",
+  "collector_number": "27",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3a2bb47d-228d-499e-a34b-9e10d99e9b2c",
+  "id": "d7fb3de4-b6c2-4c5e-b677-053eee001eb8",
+  "lang": "en",
+  "name": "Fog Bank",
+  "collector_number": "28",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying\nPrevent all combat damage that would be dealt to and dealt by this creature.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ad3add32-cb87-4cd4-8c36-a737a897a8c8",
+  "id": "db140b50-8407-4ce2-a594-7c0245242dd1",
+  "lang": "en",
+  "name": "Illusory Ambusher",
+  "collector_number": "29",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cat Illusion",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever this creature is dealt damage, draw that many cards.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01",
+  "id": "c9d518a9-ee23-49b2-af54-3de669a1bd53",
+  "lang": "en",
+  "name": "Impulse",
+  "collector_number": "30",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "146de263-fece-4a00-ab67-35dc934165d8",
+  "id": "1702dc76-b0ff-49ba-a6d3-ea81c31216aa",
+  "lang": "en",
+  "name": "Jeering Homunculus",
+  "collector_number": "31",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Homunculus",
+  "oracle_text": "When this creature enters, you may goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "dcd4da46-5438-4454-8b1b-43ca51bda1f9",
+  "id": "ba2c4793-4b40-4dc3-a119-a86852d19a0c",
+  "lang": "en",
+  "name": "Murmuring Mystic",
+  "collector_number": "32",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion creature token with flying.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "8b886623-5c96-48dd-a3d2-fd5865c58ff5",
+  "id": "70d10f5c-b2b0-4143-95b5-f71395f1ac1e",
+  "lang": "en",
+  "name": "Plea for Power",
+  "collector_number": "33",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Will of the council"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "275d0b90-a8d6-4388-b7db-34615287f532",
+  "id": "f660ca44-2536-4046-9f0f-66480981385d",
+  "lang": "en",
+  "name": "Precognitive Perception",
+  "collector_number": "34",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards.\nAddendum — If you cast this spell during your main phase, instead scry 3, then draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Addendum"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b1a23235-3076-475c-a68a-db29cf2a9dba",
+  "id": "8981dc01-0175-4988-a4e0-bad4ddbce0ae",
+  "lang": "en",
+  "name": "Pull from Tomorrow",
+  "collector_number": "35",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw X cards, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "6f7ef1d1-c441-41ba-b7d6-6b7727ffcf04",
+  "id": "57434f63-c463-4bf7-832f-ef2b29a9fd0c",
+  "lang": "en",
+  "name": "Repulse",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "290faa28-450e-4797-9a8f-642d8af3f82a",
+  "id": "d9a4263b-5ffb-4ab7-bd88-1796725eeba0",
+  "lang": "en",
+  "name": "Run Away Together",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose two target creatures controlled by different players. Return those creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b333c194-d285-4dfb-984c-57b7e88393af",
+  "id": "20412cb2-905f-4b4d-a40d-c7666d338c9b",
+  "lang": "en",
+  "name": "Sea Gate Oracle",
+  "collector_number": "38",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "5f725d51-e133-488c-9ca9-1c7b0523b5bd",
+  "id": "14cc0679-50eb-43e7-8816-62dcbae222da",
+  "lang": "en",
+  "name": "Split Decision",
+  "collector_number": "39",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Will of the council — Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Will of the council"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "75325029-e6f1-44af-88b2-53cc2b7233c0",
+  "id": "fe64b0a3-ab59-44c5-84d0-0647a0572d5d",
+  "lang": "en",
+  "name": "Supreme Will",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target spell unless its controller pays {3}.\n• Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "43355ac4-bf8c-48f6-a322-fafbc9d132d1",
+  "id": "20842e77-5707-4eff-ac82-336eecaa1d96",
+  "lang": "en",
+  "name": "Talrand's Invocation",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/2 blue Drake creature tokens with flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "81fe554a-5257-446c-ad53-ee45bf5edb40",
+  "id": "0f11931a-77f1-405f-a5d3-77f94d8ff832",
+  "lang": "en",
+  "name": "Vow of Flight",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has flying, and can't attack you or planeswalkers you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "67631753-f37a-4f41-a6e6-1edead385acc",
+  "id": "04db8160-9d2f-424f-a30e-b0b5706240db",
+  "lang": "en",
+  "name": "Bloodsoaked Altar",
+  "collector_number": "43",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Pay 2 life, Discard a card, Sacrifice a creature: Create a 5/5 black Demon creature token with flying. Activate only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "0287d541-3f73-4c8b-9a77-87f99898758d",
+  "id": "0cf0da97-5ba2-4f08-91f4-bcfa6fc38ae9",
+  "lang": "en",
+  "name": "Bushmeat Poacher",
+  "collector_number": "44",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{1}, {T}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness. Draw a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "2e55fc03-779c-4a71-beb7-aa0ade738c24",
+  "id": "d77f5e95-1aa5-4b43-b859-b565c0447763",
+  "lang": "en",
+  "name": "Demon of Loathing",
+  "collector_number": "45",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying, trample\nWhenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "d185c829-ef12-403a-a071-7520a0293d4a",
+  "id": "0ffec5f8-c06b-485b-9cc7-76a298994066",
+  "lang": "en",
+  "name": "Demonic Embrace",
+  "collector_number": "46",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+1, has flying, and is a Demon in addition to its other types.\nYou may cast this card from your graveyard by paying 3 life and discarding a card in addition to paying its other costs.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa",
+  "id": "7a06a6a8-34ad-464f-8311-eea6eada332e",
+  "lang": "en",
+  "name": "Doom Blade",
+  "collector_number": "47",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "11cb509d-21af-48f1-b355-135ebd3e4bd1",
+  "id": "73096e6f-3866-4f30-98cb-1f24d4d9132a",
+  "lang": "en",
+  "name": "Doomed Dissenter",
+  "collector_number": "48",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "When this creature dies, create a 2/2 black Zombie creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ea2dce18-195e-4681-a687-f9819edaf9fc",
+  "id": "7dbd10e0-7f00-43df-b65a-4f74e837f440",
+  "lang": "en",
+  "name": "Dusk Legion Zealot",
+  "collector_number": "49",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Soldier",
+  "oracle_text": "When this creature enters, you draw a card and you lose 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "4b1bf05e-753e-4350-a913-894cf3cecc0c",
+  "id": "f81c71e3-8e3b-422f-8459-515c856f4feb",
+  "lang": "en",
+  "name": "Fleshbag Marauder",
+  "collector_number": "50",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "95ccb4a6-6e45-4c00-b7c6-25384022c02f",
+  "id": "d2d5b087-2356-48ec-b863-daa7f3fc305d",
+  "lang": "en",
+  "name": "Gavony Unhallowed",
+  "collector_number": "51",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Whenever another creature you control dies, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "0c6a6587-2b3f-40d1-a5f2-06128da0d52e",
+  "id": "d1151568-82ed-45b9-bde5-c2b291a6369d",
+  "lang": "en",
+  "name": "Gifted Aetherborn",
+  "collector_number": "52",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Aetherborn Vampire",
+  "oracle_text": "Deathtouch, lifelink",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "7ceec1c7-c1f9-4d47-a203-6ee98c5d30d2",
+  "id": "0c6db849-8217-4657-95cf-210b31af89ed",
+  "lang": "en",
+  "name": "Gravewaker",
+  "collector_number": "53",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{5}{B}{B}: Return target creature card from your graveyard to the battlefield tapped.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "bd104c7e-311e-4b03-98d3-5f20f3a99d26",
+  "id": "6a3d244f-72ba-4ec1-97fc-78fc6b015b4f",
+  "lang": "en",
+  "name": "Liliana's Mastery",
+  "collector_number": "54",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Zombies you control get +1/+1.\nWhen this enchantment enters, create two 2/2 black Zombie creature tokens.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3f372107-6c52-4f1f-8bf0-7b3fa21b2cae",
+  "id": "278e6f9e-a6e1-45bb-8574-14f5012e1b19",
+  "lang": "en",
+  "name": "Lord of the Accursed",
+  "collector_number": "55",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Other Zombies you control get +1/+1.\n{1}{B}, {T}: All Zombies gain menace until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "dda4b515-49c0-43fe-9f6a-36defa326bb1",
+  "id": "604b4377-7161-4d51-ab10-18de5416be44",
+  "lang": "en",
+  "name": "Maalfeld Twins",
+  "collector_number": "56",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature dies, create two 2/2 black Zombie creature tokens.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ce87e5ed-2562-4563-9a5b-bd53c04ec4a5",
+  "id": "0ca7ee5d-085e-4420-a365-fcc5104448e5",
+  "lang": "en",
+  "name": "Moan of the Unhallowed",
+  "collector_number": "57",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/2 black Zombie creature tokens.\nFlashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "441cdd7d-6c4c-4a91-a118-7eaa35276660",
+  "id": "e1b078a6-ca26-4379-8e1d-8eede199f3a6",
+  "lang": "en",
+  "name": "Priest of the Blood Rite",
+  "collector_number": "58",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, create a 5/5 black Demon creature token with flying.\nAt the beginning of your upkeep, you lose 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "7b459306-149b-4f43-abc1-2dd70c748c0e",
+  "id": "10e3b637-c85c-458d-81ec-bc6522725248",
+  "lang": "en",
+  "name": "Ravenous Chupacabra",
+  "collector_number": "59",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast Horror",
+  "oracle_text": "When this creature enters, destroy target creature an opponent controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5",
+  "id": "c095b168-bd1a-4375-ab23-6f36a909a167",
+  "lang": "en",
+  "name": "Reassembling Skeleton",
+  "collector_number": "60",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "{1}{B}: Return this card from your graveyard to the battlefield tapped.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+  "id": "0bc5b585-6bff-4027-88fa-3eecc6d598f6",
+  "lang": "en",
+  "name": "Sign in Blood",
+  "collector_number": "61",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws two cards and loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "65756e6d-9825-4ed6-91c4-79f1e3bd4ae5",
+  "id": "bdaa795c-4906-4693-adf6-9e583deb0aa1",
+  "lang": "en",
+  "name": "Supernatural Stamina",
+  "collector_number": "62",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "7c209753-121b-4859-944b-4e33f885e777",
+  "id": "1022bb8a-5cf1-4da9-9751-f20111be9288",
+  "lang": "en",
+  "name": "Vilis, Broker of Blood",
+  "collector_number": "63",
+  "mana_cost": "{5}{B}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying\n{B}, Pay 2 life: Target creature gets -1/-1 until end of turn.\nWhenever you lose life, draw that many cards. (Damage causes loss of life.)",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "365548fb-5acc-4a8a-b20b-26d28b7d029f",
+  "id": "f990e5c1-7df4-4eaf-a01b-67f858064e5e",
+  "lang": "en",
+  "name": "Village Rites",
+  "collector_number": "64",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "237b87f4-783b-40ac-9fcf-4ae76a33229d",
+  "id": "1cc1c022-4d88-4f17-965d-9593a9febd3c",
+  "lang": "en",
+  "name": "Vow of Torment",
+  "collector_number": "65",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has menace, and can't attack you or planeswalkers you control. (It can't be blocked except by two or more creatures.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+  "id": "7edf88fb-a4ba-40d4-af93-81ffbeedb29c",
+  "lang": "en",
+  "name": "Abrade",
+  "collector_number": "67",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Abrade deals 3 damage to target creature.\n• Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "de672a4b-07eb-4be8-a03f-23dfbb7ac0fa",
+  "id": "d97053c4-4d75-40e5-b031-a3ee140b80e3",
+  "lang": "en",
+  "name": "Ancient Hellkite",
+  "collector_number": "68",
+  "mana_cost": "{4}{R}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature deals 1 damage to target creature defending player controls. Activate only if this creature is attacking.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "0596920f-9946-42f4-a03b-24aab67f9f1b",
+  "id": "341bfcf4-5a9b-4a71-afd8-07bd6fb9a949",
+  "lang": "en",
+  "name": "Blaze",
+  "collector_number": "69",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Blaze deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "0c572396-4e53-4c86-9b04-f41341dcea05",
+  "id": "72b983fd-a8b0-48e5-9149-f87802ce9b28",
+  "lang": "en",
+  "name": "Crucible of Fire",
+  "collector_number": "70",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Dragon creatures you control get +3/+3.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "8f561498-66e7-4cbf-8cb9-e6fd4717993d",
+  "id": "f08da31b-86c3-4d6e-a0ef-df38cfe4b13b",
+  "lang": "en",
+  "name": "Dragon Egg",
+  "collector_number": "71",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dragon Egg",
+  "oracle_text": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\"",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3f48f6a7-906d-4287-8440-06bfabc93b89",
+  "id": "d3e40095-b836-4a7f-8a0f-4b43bb166381",
+  "lang": "en",
+  "name": "Dragon Hatchling",
+  "collector_number": "72",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "eab71e4e-27c3-4c41-b95f-259c1d14b97a",
+  "id": "4a062cb2-47a9-400d-bb8d-b2bee0ac6bf0",
+  "lang": "en",
+  "name": "Dragon Mage",
+  "collector_number": "73",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon Wizard",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b9bacb46-fd1d-459b-81c2-d7d08fe73848",
+  "id": "4b346178-64f8-49bc-bb50-fa1e2004ae18",
+  "lang": "en",
+  "name": "Dragon Tempest",
+  "collector_number": "74",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "6a29f36b-7911-4d84-a3ae-546b131d5159",
+  "id": "c981d1e0-ed78-492e-ab5b-ca69f28b834f",
+  "lang": "en",
+  "name": "Dragonspeaker Shaman",
+  "collector_number": "75",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Barbarian Shaman",
+  "oracle_text": "Dragon spells you cast cost {2} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "060deaff-44d6-4f03-9568-bcb7add80255",
+  "id": "0c44510f-03f6-4a26-a034-f7117700f6fc",
+  "lang": "en",
+  "name": "Drakuseth, Maw of Flames",
+  "collector_number": "76",
+  "mana_cost": "{4}{R}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying\nWhenever Drakuseth attacks, Drakuseth deals 4 damage to any target and 3 damage to each of up to two other targets.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3180ee4f-66d7-4b73-bc10-9ee0c790ec18",
+  "id": "6721009d-509d-45ae-a0fc-fee8d6b7a15c",
+  "lang": "en",
+  "name": "Flameblast Dragon",
+  "collector_number": "77",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b215196a-3716-451f-bdbd-d16c05ace5b4",
+  "id": "693c475a-55b5-4706-97bb-feb775ffb955",
+  "lang": "en",
+  "name": "Flametongue Kavu",
+  "collector_number": "78",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kavu",
+  "oracle_text": "When this creature enters, it deals 4 damage to target creature.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+  "id": "8c67e00a-a52c-4b7d-bc9c-90a34f343440",
+  "lang": "en",
+  "name": "Furnace Whelp",
+  "collector_number": "79",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "df67597f-42a8-4fa7-b426-d7db8b384445",
+  "id": "a8316055-6e67-4481-8dc6-9255e77fde0a",
+  "lang": "en",
+  "name": "Goblin Motivator",
+  "collector_number": "80",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{T}: Target creature gains haste until end of turn. (It can attack and {T} this turn.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "df366871-8ed7-4183-8b0c-414ca361a711",
+  "id": "83cb2b6c-4f9d-4297-99d7-a533a3021cf3",
+  "lang": "en",
+  "name": "Kargan Dragonrider",
+  "collector_number": "81",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "As long as you control a Dragon, this creature has flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "9d834f1b-a4b5-4676-bb6d-2ffc6b3bccd2",
+  "id": "6ef9795d-0936-4ebf-891e-3bfc4b6b0aeb",
+  "lang": "en",
+  "name": "Knollspine Dragon",
+  "collector_number": "82",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.",
+  "power": "7",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+  "id": "a6de74d2-0668-49c6-a385-bf706bfed8f7",
+  "lang": "en",
+  "name": "Lightning Bolt",
+  "collector_number": "83",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "a8dba58b-2956-492e-ae30-49db2ae68e53",
+  "id": "fd805298-9dbf-4294-a0f9-b3532167c341",
+  "lang": "en",
+  "name": "Mana Geyser",
+  "collector_number": "84",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Add {R} for each tapped land your opponents control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "0944ec2e-1dd9-459f-8f1d-667242cf52fe",
+  "id": "e9351661-67fa-4290-aa65-d5d5bc97b04e",
+  "lang": "en",
+  "name": "Rapacious Dragon",
+  "collector_number": "85",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "58f83528-9110-4895-b5ea-51b90af30a8d",
+  "id": "a2c132cd-73a5-419d-bc88-04f53dc51844",
+  "lang": "en",
+  "name": "Seize the Spoils",
+  "collector_number": "86",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+  "id": "8beb06f5-05e1-461e-927f-906d38d9448c",
+  "lang": "en",
+  "name": "Shivan Dragon",
+  "collector_number": "87",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "bfed67f3-70d2-49c2-8f25-16e4d10fa5be",
+  "id": "ca055a00-e224-4e37-9ddb-07eac63cea39",
+  "lang": "en",
+  "name": "Vow of Lightning",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and can't attack you or planeswalkers you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+  "id": "f194f0cf-43a7-4288-b597-6f67b96057fc",
+  "lang": "en",
+  "name": "Beast Whisperer",
+  "collector_number": "89",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Whenever you cast a creature spell, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "5e316864-d55c-496f-8f46-773567896864",
+  "id": "055d6cad-5373-49db-94f9-eaf7903d5a56",
+  "lang": "en",
+  "name": "Broken Wings",
+  "collector_number": "90",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact, enchantment, or creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "3d4a7dd3-9258-4bd1-adc4-08f0205e196a",
+  "id": "596ad1d2-89f6-4777-8eea-f4dfc96166b9",
+  "lang": "en",
+  "name": "Dwynen's Elite",
+  "collector_number": "91",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "When this creature enters, if you control another Elf, create a 1/1 green Elf Warrior creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "a2373025-20c1-4416-91f7-e51f68dbd146",
+  "id": "331915f6-d6df-443e-a821-3970825164c3",
+  "lang": "en",
+  "name": "Elven Ambush",
+  "collector_number": "92",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create a 1/1 green Elf Warrior creature token for each Elf you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "6e2c2423-d854-4478-99e6-64f29851f026",
+  "id": "3b2e11ff-4fc5-4f94-b460-943b653acfb2",
+  "lang": "en",
+  "name": "Elvish Archdruid",
+  "collector_number": "93",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Other Elf creatures you control get +1/+1.\n{T}: Add {G} for each Elf you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "71d14755-b81d-4aec-b94d-1637884a5844",
+  "id": "694312e6-9fda-47b1-8d1a-a37f58fa613c",
+  "lang": "en",
+  "name": "Elvish Rejuvenator",
+  "collector_number": "94",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "When this creature enters, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f557697a-4c1b-44f6-a989-4879bbe26eb5",
+  "id": "00d39d68-f4d8-46ee-ad52-1b7a57bc6321",
+  "lang": "en",
+  "name": "Elvish Skysweeper",
+  "collector_number": "95",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "{4}{G}, Sacrifice a creature: Destroy target creature with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "id": "e61e6c18-c1eb-4826-9f29-3be48afd99aa",
+  "lang": "en",
+  "name": "Elvish Visionary",
+  "collector_number": "96",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "69b52907-8aff-4f2a-a391-7d1ab2669b5c",
+  "id": "2717de97-fbcf-4c88-b7c0-cc6ea778d0ce",
+  "lang": "en",
+  "name": "End-Raze Forerunners",
+  "collector_number": "97",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "Vigilance, trample, haste\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "e6e38bd4-e6dc-400b-8e08-956726842dc4",
+  "id": "b3a692e0-2e58-4a38-b99e-53c8c245e8bc",
+  "lang": "en",
+  "name": "Immaculate Magistrate",
+  "collector_number": "98",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{T}: Put a +1/+1 counter on target creature for each Elf you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "9264c198-76c7-4ac0-9334-37c691de1b54",
+  "id": "07554910-a145-4c6a-b686-d1b5ce46f126",
+  "lang": "en",
+  "name": "Invigorate",
+  "collector_number": "99",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life.\nTarget creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "7854f475-5470-4f2b-99df-af9026895595",
+  "id": "44f13d49-0908-4cc4-8c8a-f6f19411ea15",
+  "lang": "en",
+  "name": "Joraga Visionary",
+  "collector_number": "100",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+  "id": "d1c46614-d8e1-4ab0-b226-d591c4df257a",
+  "lang": "en",
+  "name": "Llanowar Elves",
+  "collector_number": "101",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "cfd0f0e6-1bbf-4450-97d2-c54907abb7e4",
+  "id": "c53d8be8-8a16-4d2d-b0cf-dae5c8e7af89",
+  "lang": "en",
+  "name": "Llanowar Tribe",
+  "collector_number": "102",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}{G}{G}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "204f9afe-c20b-4933-b5cd-aa572784762a",
+  "id": "4fa75c96-5f0b-4546-a988-5ccf82adb5a9",
+  "lang": "en",
+  "name": "Overrun",
+  "collector_number": "103",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +3/+3 and gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "6d5dc34b-3eea-4b77-8db7-94bc30b14c4c",
+  "id": "1bc94eac-a96e-4a7b-8594-a1b5fb921f3a",
+  "lang": "en",
+  "name": "Rabid Bite",
+  "collector_number": "104",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "4b1befff-48fa-47a3-832e-bdaf43495c02",
+  "id": "dd7659b5-830f-47ef-8efe-aa8d6b8c7679",
+  "lang": "en",
+  "name": "Ram Through",
+  "collector_number": "105",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control. If the creature you control has trample, excess damage is dealt to that creature's controller instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "e6e4a8bd-5c40-4654-8de1-0da9afed90fd",
+  "id": "ed560182-a9de-4e1e-b4dc-6b1db9de6737",
+  "lang": "en",
+  "name": "Regrowth",
+  "collector_number": "106",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ba310102-8272-4d64-a00b-9e7346cb5f46",
+  "id": "1dfbdbdf-d46b-47e3-bfc7-39250ed2afea",
+  "lang": "en",
+  "name": "Sylvan Messenger",
+  "collector_number": "107",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, reveal the top four cards of your library. Put all Elf cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "aef07e62-ac7f-4a5b-9732-136052d88a06",
+  "id": "b98c434b-1c86-453f-9289-11b9ee32e1c8",
+  "lang": "en",
+  "name": "Taunting Elf",
+  "collector_number": "108",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "All creatures able to block this creature do so.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "2b761ce6-4fb1-4f22-b51c-d9f25f62b39a",
+  "id": "e5198c82-e2df-41e0-8b04-47d567fff10a",
+  "lang": "en",
+  "name": "Thorn Lieutenant",
+  "collector_number": "109",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Whenever this creature becomes the target of a spell or ability an opponent controls, create a 1/1 green Elf Warrior creature token.\n{5}{G}: This creature gets +4/+4 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b5ba87f5-3589-4a8b-ad65-2ae2523e98e8",
+  "id": "dc4f3348-11a2-411f-946f-8daba46f72b8",
+  "lang": "en",
+  "name": "Thornweald Archer",
+  "collector_number": "110",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "569a65fb-e35f-4388-ab49-f57be46b4889",
+  "id": "3a25b2d3-076a-410e-a298-51b8fdc413d2",
+  "lang": "en",
+  "name": "Vow of Wildness",
+  "collector_number": "111",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3, has trample, and can't attack you or planeswalkers you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "ff19f10c-777c-4688-b1ab-99e53afaf629",
+  "id": "787dcbe4-a24c-47f2-b514-9316b20bc4ed",
+  "lang": "en",
+  "name": "Wirewood Pride",
+  "collector_number": "112",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "d0a1f39b-cda4-4925-83f8-2161f575edfb",
+  "id": "738a81f8-78b5-4908-9f53-fb2d0ea9fcf7",
+  "lang": "en",
+  "name": "Argentum Armor",
+  "collector_number": "113",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +6/+6.\nWhenever equipped creature attacks, destroy target permanent.\nEquip {6}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b2747459-05ec-42a6-81be-e97e182bc778",
+  "id": "d879ab8a-c4c5-4f73-bdef-de79c85efec1",
+  "lang": "en",
+  "name": "Bloodthirsty Blade",
+  "collector_number": "114",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)\n{1}: Attach this Equipment to target creature an opponent controls. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0",
+  "id": "70f2d10f-0114-4d20-a520-374cfc7ec4c0",
+  "lang": "en",
+  "name": "Colossus Hammer",
+  "collector_number": "115",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +10/+10 and loses flying.\nEquip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "51024f9a-6c6e-4555-a156-92b32255a0c9",
+  "id": "89bf6c85-d0c5-4919-b6bd-906da922605d",
+  "lang": "en",
+  "name": "Greatsword",
+  "collector_number": "116",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+0.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "75269a31-3819-4410-8bb7-10de16810a5e",
+  "id": "23592833-6d33-4f1e-8138-2f17e43163b1",
+  "lang": "en",
+  "name": "Howling Golem",
+  "collector_number": "117",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Whenever this creature attacks or blocks, each player draws a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "d99bcf62-db93-40db-8844-3d0af0756a0c",
+  "id": "22422b00-d3c1-4668-8196-02678890ff75",
+  "lang": "en",
+  "name": "Moonsilver Spear",
+  "collector_number": "118",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has first strike.\nWhenever equipped creature attacks, create a 4/4 white Angel creature token with flying.\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "f72e8ccb-a6fb-4161-bfa1-69c94cc5d49a",
+  "id": "d5764f5e-e601-4644-bce0-a89aff54f65e",
+  "lang": "en",
+  "name": "Ring of Thune",
+  "collector_number": "119",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has vigilance. (Attacking doesn't cause it to tap.)\nAt the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's white.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "e366afb3-c447-4bde-b358-41c8568142d5",
+  "id": "63cc937e-cfed-4d19-8393-537350c88cfc",
+  "lang": "en",
+  "name": "Sword of Vengeance",
+  "collector_number": "120",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "394fae8f-3757-4e08-b97c-5d7c451f4e72",
+  "id": "d38483d9-9797-45d0-9a24-bc254bb0c804",
+  "lang": "en",
+  "name": "Trusty Machete",
+  "collector_number": "121",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+1.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "6fdefa6c-4eee-4fe4-ab22-9e65acc55e3d",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "122",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "61c20adf-5564-4516-9dd7-ee3a213be025",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "125",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "aa3eee77-3dc3-4438-a485-ba0fee6f5357",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "128",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "47ce4367-0e70-477b-8ff4-4b204d81981c",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "131",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "586ad230-fb4b-4b34-8d5c-633726496634",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "134",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gn3",
+  "set_name": "Game Night: Free-for-All"
+ }
+]

@@ -1,0 +1,228 @@
+{
+  "oracle_id": "ada48353-4c86-44d6-83a5-e7e3c703b948",
+  "name": "Redcap Gutter-Dweller",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin",
+    "Warrior"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Menace"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "b2580667-88dc-4916-a64c-3080956b24bc",
+              "name": "Rat Token",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Rat"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Static": {
+                    "Restriction": {
+                      "filter": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      },
+                      "restriction": "CantBlock"
+                    }
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "30"
+              }
+            },
+            "count": {
+              "Fixed": 2
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, create two 1/1 black Rat creature tokens with \"This token can't block.\"",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Sacrifice": {
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Source": "Itself"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "then": {
+              "Sequence": [
+                {
+                  "PutCounters": {
+                    "on": "This",
+                    "counter": "PlusOnePlusOne",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                {
+                  "Sequence": [
+                    {
+                      "Sequence": [
+                        "StartNaming",
+                        {
+                          "Exile": {
+                            "what": {
+                              "TopOfLibrary": {
+                                "of": "Controller",
+                                "count": {
+                                  "Fixed": 1
+                                }
+                              }
+                            },
+                            "until_source_leaves": false
+                          }
+                        },
+                        {
+                          "Name": "exiled"
+                        }
+                      ]
+                    },
+                    {
+                      "MayPlay": {
+                        "what": {
+                          "Called": "exiled"
+                        },
+                        "choose": null,
+                        "until": "EndOfTurn",
+                        "free": false,
+                        "cast_only": false,
+                        "terms": {
+                          "player": null,
+                          "any_mana": false,
+                          "extra_generic": 0,
+                          "lands_enter_tapped": false,
+                          "exiled_instead_of_graveyard": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature and exile the top card of your library. You may play that card this turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

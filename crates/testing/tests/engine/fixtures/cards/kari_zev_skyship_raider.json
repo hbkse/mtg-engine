@@ -1,0 +1,124 @@
+{
+  "oracle_id": "786baa29-afd4-40f0-95c8-920a972b9175",
+  "name": "Kari Zev, Skyship Raider",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Pirate"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Keyword": "Menace"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "e2a98673-a9c2-4579-b962-080405bbb661",
+                  "name": "Ragavan",
+                  "mana_cost": null,
+                  "colors": [
+                    "Red"
+                  ],
+                  "supertypes": [
+                    "Legendary"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Monkey"
+                  ],
+                  "power": 2,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "taer",
+                    "collector_number": "2"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": true
+              }
+            },
+            {
+              "PutIntoCombatAttacking": "LastMoved"
+            },
+            {
+              "Delayed": {
+                "at": "EndOfCombat",
+                "effect": {
+                  "Exile": {
+                    "what": "LastMoved",
+                    "until_source_leaves": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

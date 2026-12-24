@@ -1,0 +1,171 @@
+{
+  "oracle_id": "23cda76b-6e47-4922-a38d-93f7aae1eb00",
+  "name": "Dirgur Island Dragon",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 2
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward {2}",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "23cda76b-6e47-4922-a38d-93f7aae1eb00",
+    "name": "Skimming Strike",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 1
+        },
+        {
+          "Colored": "Blue"
+        }
+      ]
+    },
+    "colors": [
+      "Blue"
+    ],
+    "supertypes": [],
+    "types": [
+      "Instant"
+    ],
+    "subtypes": [
+      "Omen"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": true,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Sequence": [
+              {
+                "Tap": {
+                  "Target": 0
+                }
+              },
+              {
+                "DrawCards": {
+                  "player": "Controller",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "oracle_id": "ae93854b-c808-44cb-b0be-7d1035c597d7",
+  "name": "Response // Resurgence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Red",
+          "White"
+        ]
+      },
+      {
+        "Hybrid": [
+          "Red",
+          "White"
+        ]
+      },
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant",
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  "InCombat"
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Target": 0
+            },
+            "amount": {
+              "Fixed": 5
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "FirstStrike"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Vigilance"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "AdditionalCombatAndMainPhase": {}
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "ae93854b-c808-44cb-b0be-7d1035c597d7",
+      "name": "Response",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Hybrid": [
+              "Red",
+              "White"
+            ]
+          },
+          {
+            "Hybrid": [
+              "Red",
+              "White"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      "InCombat"
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 5
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "ae93854b-c808-44cb-b0be-7d1035c597d7",
+      "name": "Resurgence",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 3
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "FirstStrike"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Vigilance"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "AdditionalCombatAndMainPhase": {}
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a",
+  "name": "Fire // Ice",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 2
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 2
+            }
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": "EachTarget",
+            "amount": "Listings"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": []
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Tap": {
+                "Target": 0
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a",
+      "name": "Fire",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": "AnyTarget",
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": true,
+                "divide_total": {
+                  "Fixed": 2
+                },
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false,
+                "max_count": {
+                  "Fixed": 2
+                }
+              }
+            ],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": "EachTarget",
+                "amount": "Listings"
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a",
+      "name": "Ice",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": []
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "Tap": {
+                    "Target": 0
+                  }
+                },
+                {
+                  "DrawCards": {
+                    "player": "Controller",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

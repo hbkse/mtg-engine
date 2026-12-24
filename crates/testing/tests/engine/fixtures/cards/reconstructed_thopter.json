@@ -1,0 +1,41 @@
+{
+  "oracle_id": "c87ff8e8-a3da-4848-9881-fbc896acf7c5",
+  "name": "Reconstructed Thopter",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Thopter"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Unearth": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

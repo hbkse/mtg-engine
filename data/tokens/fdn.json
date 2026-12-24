@@ -1,0 +1,787 @@
+[
+ {
+  "oracle_id": "5ae6251d-cef9-4fb7-bdcd-e870a062f042",
+  "id": "2885d54c-9fb2-4f01-8937-54f8ac1ce5bc",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "6788478d-e157-4483-be09-9edb3f841431",
+  "id": "d16213b5-c0da-4a24-9f2e-b9432652859e",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "06af3d5a-7b38-42f6-822f-da4e04a7f265",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "99221882-ed7b-454b-8f08-3c7579612ce3",
+  "id": "0d287806-07bb-4709-9260-b9ef34fe2a13",
+  "lang": "en",
+  "name": "Knight",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Knight",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "fee35fc4-a5b5-4c2c-8c6a-62dad166ea72",
+  "id": "63ae4f9c-ad6e-4d6a-89f1-653916bf5373",
+  "lang": "en",
+  "name": "Rabbit",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rabbit",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "d093322e-a717-4e2d-8199-fa560792bcf6",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "278adad2-49a6-4baa-8dbe-93474545eef7",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "9e266374-80f1-458a-9417-16220d2a013a",
+  "id": "f4a73034-e20f-4e7e-ac15-3460b1e9c69b",
+  "lang": "en",
+  "name": "Drake",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "03fc0cae-a6d3-4fae-995d-038eb32c48ac",
+  "id": "d1c0556e-ba3c-4a8e-b704-8eaa7c4dba1c",
+  "lang": "en",
+  "name": "Faerie",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "bdb03306-355c-41e5-96bc-f60483e59b2a",
+  "id": "44057462-40b7-4709-afac-2ce03d53d525",
+  "lang": "en",
+  "name": "Fish",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fish",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "3e8443aa-7c50-4776-8e8c-eea82c7da0f1",
+  "id": "cef25434-cd23-4dcf-b77e-36e648a8de23",
+  "lang": "en",
+  "name": "Koma's Coil",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Serpent",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "2589ab29-8c24-4e8e-80a6-b697df27d350",
+  "id": "aeec04b1-475c-4e55-b72f-327ea5258146",
+  "lang": "en",
+  "name": "Ninja",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ninja",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "d62af1d2-d524-4db2-97ac-217f5b72d09c",
+  "id": "26c478f7-b426-4055-8d06-e5782226c826",
+  "lang": "en",
+  "name": "Scion of the Deep",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Octopus",
+  "oracle_text": "",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "7c753b68-b519-43ba-9c58-4902f4850626",
+  "id": "5cad84b0-2bbf-479c-ae46-f725892d04d1",
+  "lang": "en",
+  "name": "Rat",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "e29a360b-11fd-42ba-82ba-de8f7e136c20",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "c8790543-9399-4312-9b15-aa8a45c8fec7",
+  "id": "55c6be20-b65a-4b1e-8133-4c2d88c1f6f9",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "60fe4897-6760-4c5a-8074-c92bd64df52b",
+  "id": "a5d4dd3b-0a5f-4d2c-aa6b-3c47e71e8c39",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "70f8a1de-cd4c-4afa-bf03-0245d375d42e",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "315c45f4-7bc9-45d5-bbf5-2533cf80af60",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "eb1cf857-5738-4c11-824a-f8efed7594af",
+  "id": "1b8d8730-d6bd-4525-96e9-0513ed02de37",
+  "lang": "en",
+  "name": "Raccoon",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Raccoon",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "ff591c1f-732b-432d-b458-4f19c8f707c5",
+  "id": "59c2cbd7-79bb-4d93-b2b6-5d3abe88a012",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "6f1077f8-9e2a-4155-a7f0-4604bc0f94e8",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "21210145-8edd-41f5-9a64-9f0b5be79864",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "49d4e201-8ef2-4fde-b478-ea5c46521535",
+  "id": "bfe4b1d5-f252-48fe-b4a1-7fbbc2523cf1",
+  "lang": "en",
+  "name": "Kaito, Cunning Infiltrator Emblem",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "de4fe6a3-0ea4-4745-9028-59e078331633",
+  "id": "a804d502-1092-4ff3-93d9-d1b0ac0f07d5",
+  "lang": "en",
+  "name": "Vivien Reid Emblem",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Vivien",
+  "oracle_text": "Creatures you control get +2/+2 and have vigilance, trample, and indestructible.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "fc586e46-b7d0-4c84-8678-3542cd390de1",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "65742c00-2809-4085-a950-8f93845c03d2",
+  "id": "86701490-17ac-4253-810d-6cfd7a46594c",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "8050907b-4007-4478-8ebd-25b8b2bf85c3",
+  "id": "322ef76e-e0f0-48d7-a6ad-5d4c1c9ccb2e",
+  "lang": "en",
+  "name": "Cat Beast",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Beast",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "791a992f-6f67-41a0-8100-a4a6401e6148",
+  "id": "5d8da5b2-7e02-494b-8686-c5845286d0b9",
+  "lang": "en",
+  "name": "Dog",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dog",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "b2580667-88dc-4916-a64c-3080956b24bc",
+  "id": "7384238b-cffb-4946-96de-dc6b7a37b979",
+  "lang": "en",
+  "name": "Rat",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat",
+  "oracle_text": "This token can't block.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "b43340e3-bb76-4501-8db2-040b7cae33b7",
+  "id": "01e437a1-6d74-4006-8598-06284444c837",
+  "lang": "en",
+  "name": "Phyrexian Goblin",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "ca697323-bdc8-4fa0-a0ba-c2dd4deff68c",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "21bd6fb3-f60c-49cc-8854-6a20a1e1d9c7",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfdn",
+  "set_name": "Foundations Tokens"
+ }
+]

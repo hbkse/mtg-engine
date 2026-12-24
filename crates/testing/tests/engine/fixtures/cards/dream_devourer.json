@@ -1,0 +1,97 @@
+{
+  "oracle_id": "0ff7440b-b831-40a9-81c4-99d77bf93b8d",
+  "name": "Dream Devourer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Demon",
+    "Cleric"
+  ],
+  "power": 0,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Hand",
+            "all": [
+              {
+                "Owner": "You"
+              },
+              {
+                "Not": {
+                  "Type": [
+                    "Land"
+                  ]
+                }
+              },
+              {
+                "Not": {
+                  "WithKeywordAbility": "Foretell"
+                }
+              }
+            ]
+          },
+          "ability": {
+            "Foretell": {
+              "ItsManaCostLess": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Foretold",
+            "when": [
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 2
+            },
+            "toughness": {
+              "Fixed": 0
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you foretell a card, this creature gets +2/+0 until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,65 @@
+{
+  "oracle_id": "f7f76f39-a0de-4bda-86b6-0f291892fcec",
+  "name": "Yawgmoth's Bargain",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "SkipStep": {
+          "who": "You",
+          "step": "Draw"
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "PayLife": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Pay 1 life: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

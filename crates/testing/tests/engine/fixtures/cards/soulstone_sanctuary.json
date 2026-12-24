@@ -1,0 +1,102 @@
+{
+  "oracle_id": "3c0f99b8-0222-4fac-932a-eb5d77826564",
+  "name": "Soulstone Sanctuary",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": {
+              "Characteristics": {
+                "set_types": null,
+                "add_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "all_creature_types": true,
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [
+                  {
+                    "Keyword": "Vigilance"
+                  }
+                ],
+                "set_base_pt": [
+                  3,
+                  3
+                ],
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            },
+            "until_end_of_turn": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{4}: This land becomes a 3/3 creature with vigilance and all creature types. It's still a land.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

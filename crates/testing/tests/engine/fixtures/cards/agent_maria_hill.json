@@ -1,0 +1,88 @@
+{
+  "oracle_id": "a2d90efe-80f2-4069-b135-a8bd00ccd2b0",
+  "name": "Agent Maria Hill",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Spy",
+    "Hero"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Tapped",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "TappedToPay": [
+                  "Teamwork"
+                ]
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Agent Maria Hill becomes tapped to pay a teamwork cost, put a +1/+1 counter on her and draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

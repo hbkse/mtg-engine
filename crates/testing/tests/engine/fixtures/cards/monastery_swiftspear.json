@@ -1,0 +1,80 @@
+{
+  "oracle_id": "dafd2713-d1bc-474b-b390-d2ff20b5375e",
+  "name": "Monastery Swiftspear",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Monk"
+  ],
+  "power": 1,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Not": {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 1
+            },
+            "toughness": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

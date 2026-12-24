@@ -1,0 +1,159 @@
+{
+  "oracle_id": "fcb6c6d4-ea8d-49cf-b6df-377084bdb757",
+  "name": "Immersturm Predator",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire",
+    "Dragon"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Tapped",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": []
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "Target": 0
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature becomes tapped, exile up to one target card from a graveyard and put a +1/+1 counter on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "SacrificeMatching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                },
+                {
+                  "Not": {
+                    "Source": "Itself"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Indestructible"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Tap": "This"
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Sacrifice another creature: This creature gains indestructible until end of turn. Tap it.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

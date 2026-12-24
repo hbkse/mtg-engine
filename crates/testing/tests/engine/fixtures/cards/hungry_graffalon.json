@@ -1,0 +1,139 @@
+{
+  "oracle_id": "9494c499-6ead-491f-aeb0-6dbfac4d960c",
+  "name": "Hungry Graffalon",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Giraffe"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": []
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "All": [
+            {
+              "Matches": {
+                "what": "This",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    },
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Any": [
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Minus": [
+                        {
+                          "Quantity": {
+                            "of": "Triggering",
+                            "what": "ManaSpentToCast"
+                          }
+                        },
+                        {
+                          "Quantity": {
+                            "of": "This",
+                            "what": "Power"
+                          }
+                        }
+                      ]
+                    },
+                    "n": 1
+                  }
+                },
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Minus": [
+                        {
+                          "Quantity": {
+                            "of": "Triggering",
+                            "what": "ManaSpentToCast"
+                          }
+                        },
+                        {
+                          "Quantity": {
+                            "of": "This",
+                            "what": "Toughness"
+                          }
+                        }
+                      ]
+                    },
+                    "n": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

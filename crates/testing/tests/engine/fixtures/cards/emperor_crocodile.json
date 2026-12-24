@@ -1,0 +1,93 @@
+{
+  "oracle_id": "26eb7ee3-c0b6-4be0-bc80-92952f55a6f9",
+  "name": "Emperor Crocodile",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Crocodile"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "State": {
+            "Not": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          },
+                          {
+                            "Not": {
+                              "Source": "Itself"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            }
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sacrifice": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            },
+            "player": "Controller"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When you control no other creatures, sacrifice this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

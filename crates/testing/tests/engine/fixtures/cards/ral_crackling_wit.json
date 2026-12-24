@@ -1,0 +1,335 @@
+{
+  "oracle_id": "3c970f43-17da-4187-a084-efd53b579067",
+  "name": "Ral, Crackling Wit",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Ral"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 4,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Not": {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "Loyalty",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you cast a noncreature spell, put a loyalty counter on Ral.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "6c1bb10e-b083-4978-ab0a-6f6a6b5bcf2c",
+              "name": "Otter Token",
+              "mana_cost": null,
+              "colors": [
+                "Blue",
+                "Red"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Otter"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Triggered": {
+                    "trigger": {
+                      "On": {
+                        "kind": "SpellCast",
+                        "when": [
+                          {
+                            "Player": "You"
+                          },
+                          {
+                            "Object": {
+                              "zone": "Stack",
+                              "all": [
+                                {
+                                  "Not": {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "condition": null,
+                    "targets": [],
+                    "effect": {
+                      "Pump": {
+                        "what": "This",
+                        "power": {
+                          "Fixed": 1
+                        },
+                        "toughness": {
+                          "Fixed": 1
+                        }
+                      }
+                    },
+                    "modes": [],
+                    "once_per_turn": false,
+                    "modes_once": false,
+                    "choose": 0,
+                    "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+                    "do_only_once_each_turn": false,
+                    "choose_up_to": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tblb",
+                "collector_number": "25"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Create a 1/1 blue and red Otter creature token with prowess.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -3
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "Discard": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−3: Draw three cards, then discard two cards.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -10
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "CreateEmblem": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "SpellsYouCastHave": {
+                        "spells": {
+                          "zone": "Stack",
+                          "all": [
+                            {
+                              "Type": [
+                                "Instant",
+                                "Sorcery"
+                              ]
+                            }
+                          ]
+                        },
+                        "ability": {
+                          "Triggered": {
+                            "trigger": {
+                              "On": {
+                                "kind": "SpellCast",
+                                "when": [
+                                  {
+                                    "Player": "You"
+                                  },
+                                  {
+                                    "Object": {
+                                      "zone": "Stack",
+                                      "all": [
+                                        {
+                                          "Source": "Itself"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "condition": null,
+                            "targets": [],
+                            "effect": {
+                              "CopySpell": {
+                                "spells": "Triggering",
+                                "count": {
+                                  "CountEvents": {
+                                    "event": {
+                                      "kind": "SpellCast",
+                                      "when": [
+                                        {
+                                          "CastBefore": "Triggering"
+                                        }
+                                      ]
+                                    },
+                                    "window": "ThisTurn"
+                                  }
+                                },
+                                "except": {
+                                  "name": null,
+                                  "power_toughness": null,
+                                  "add_types": [],
+                                  "add_subtypes": [],
+                                  "not_legendary": false,
+                                  "counters_if": [],
+                                  "keep_color": false,
+                                  "add_abilities": []
+                                }
+                              }
+                            },
+                            "modes": [],
+                            "once_per_turn": false,
+                            "modes_once": false,
+                            "choose": 0,
+                            "text": "Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+                            "do_only_once_each_turn": false,
+                            "choose_up_to": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−10: Draw three cards. You get an emblem with \"Instant and sorcery spells you cast have storm.\"",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

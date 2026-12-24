@@ -1,0 +1,199 @@
+{
+  "oracle_id": "dd25cab9-15cc-40f5-9b68-8f345dd7e952",
+  "name": "Master of the Wild Hunt",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Shaman"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+              "name": "Wolf Token",
+              "mana_cost": null,
+              "colors": [
+                "Green"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Wolf"
+              ],
+              "power": 2,
+              "toughness": 2,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tm10",
+                "collector_number": "7"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, create a 2/2 green Wolf creature token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Tap": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Subtype": [
+                        "Wolf"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": "Tapped"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "DealDamage": {
+                "from": "LastTapped",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Quantity": {
+                    "of": "DamageSource",
+                    "what": "Power"
+                  }
+                }
+              }
+            },
+            {
+              "ChosenBy": {
+                "chooser": {
+                  "ControllerOfTarget": 0
+                },
+                "effect": {
+                  "DivideDamage": {
+                    "from": {
+                      "Target": 0
+                    },
+                    "among": "LastTapped",
+                    "amount": {
+                      "Quantity": {
+                        "of": {
+                          "Target": 0
+                        },
+                        "what": "Power"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

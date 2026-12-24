@@ -1,0 +1,55 @@
+{
+  "oracle_id": "b1631e9c-a993-4d44-b009-b2624d79560c",
+  "name": "Voice of All",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "Color",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Source": "ChosenColor"
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

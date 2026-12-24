@@ -1,0 +1,348 @@
+[
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "36cd5f96-5683-4959-b973-37f3c2fcf9bf",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "1e76f0e3-9411-401d-ab38-9c3c64769483",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "246d7a00-288d-448e-9b77-8af41e40a44d",
+  "id": "dee1c2ee-d92e-409a-995a-b4c91620c918",
+  "lang": "en",
+  "name": "Pegasus",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "fcd2cb28-287f-4159-8d77-853293372438",
+  "id": "c3365aea-823d-44a9-94d3-ed2a31d85f34",
+  "lang": "en",
+  "name": "Kraken",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kraken",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "cbd16f0c-273b-4ba5-be1a-b9744ec4d461",
+  "id": "ab1c23b2-ac39-46b1-aa2b-7d6cbedba767",
+  "lang": "en",
+  "name": "Reflection",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Reflection",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "82adaeee-e011-49db-af53-fda6c2b192d5",
+  "id": "7b9f04f7-587e-4774-8aaa-09e8520efacb",
+  "lang": "en",
+  "name": "Tentacle",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Tentacle",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "6b3e6b4d-d798-4c6a-8a09-255be2a6df2c",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "8b611a6f-4595-40fd-b180-e6a46c89b2da",
+  "id": "60466c78-155e-442b-8022-795e1e9de8df",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Trample, haste",
+  "power": "*",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "fe5006d4-d0c5-4708-9ba0-00d9218e6739",
+  "id": "903e30f3-580e-4a14-989b-ae0632363407",
+  "lang": "en",
+  "name": "Satyr",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Satyr",
+  "oracle_text": "This creature can't block.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "56f28541-9711-42cd-9c83-993a81af96b6",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+  "id": "411f4bf6-7f09-4e24-b483-0068d2f974e5",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "c0c02361-9f45-48f6-83c5-aac57694ee2a",
+  "id": "c528581f-f671-45ae-8d7a-ae26a4e62ceb",
+  "lang": "en",
+  "name": "Nightmare",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Nightmare",
+  "oracle_text": "Whenever this creature attacks or blocks, each opponent exiles the top two cards of their library.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "5aa757d8-db7a-4a60-b63e-c9777c141953",
+  "id": "2c315a76-9561-426e-b726-288424a5069b",
+  "lang": "en",
+  "name": "Gold",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Gold",
+  "oracle_text": "Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ },
+ {
+  "oracle_id": "a6108a42-15fd-4e24-80d0-eadd19bc9afc",
+  "id": "dbdd5d53-65e7-42c3-a325-791f11335e62",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Wall",
+  "oracle_text": "Defender",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tthb",
+  "set_name": "Theros Beyond Death Tokens"
+ }
+]

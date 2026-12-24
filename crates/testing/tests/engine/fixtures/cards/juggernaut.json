@@ -1,0 +1,73 @@
+{
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "name": "Juggernaut",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Juggernaut"
+  ],
+  "power": 5,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": "AttacksEachCombatIfAble"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "CantBeBlockedBy": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Subtype": [
+                    "Wall"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

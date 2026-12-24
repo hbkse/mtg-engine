@@ -1,0 +1,68 @@
+{
+  "oracle_id": "dd70d439-bd60-43d1-ac26-13b744cc4a37",
+  "name": "Accorder's Shield",
+  "mana_cost": {
+    "symbols": []
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 3
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 0
+          },
+          "toughness": {
+            "Fixed": 3
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Vigilance"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

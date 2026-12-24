@@ -1,0 +1,62 @@
+{
+  "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6",
+  "name": "Doubling Season",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "TokensCreated": {
+              "by": "You",
+              "what": null
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "CountersPut": {
+              "on": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "counter": null
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

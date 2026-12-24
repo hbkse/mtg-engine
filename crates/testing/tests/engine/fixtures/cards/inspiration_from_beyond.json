@@ -1,0 +1,87 @@
+{
+  "oracle_id": "be87e410-4302-43ee-b880-56eedf2b3648",
+  "name": "Inspiration from Beyond",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Mill": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": "Graveyard",
+                "filter": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "Hand",
+                "rest": "Stay"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Flashback": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 5
+            },
+            {
+              "Colored": "Blue"
+            },
+            {
+              "Colored": "Blue"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

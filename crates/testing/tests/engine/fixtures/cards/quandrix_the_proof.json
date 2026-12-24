@@ -1,0 +1,338 @@
+{
+  "oracle_id": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a",
+  "name": "Quandrix, the Proof",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elder",
+    "Dragon"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ExileFromTopUntil": {
+                "player": "Controller",
+                "until": {
+                  "Matching": {
+                    "zone": "Any",
+                    "all": [
+                      {
+                        "Not": {
+                          "Type": [
+                            "Land"
+                          ]
+                        }
+                      },
+                      {
+                        "ManaValueAmount": {
+                          "min": null,
+                          "max": {
+                            "Plus": [
+                              {
+                                "Quantity": {
+                                  "of": "This",
+                                  "what": "ManaValue"
+                                }
+                              },
+                              -1
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "AsYouCascade",
+            {
+              "CastIfAble": {
+                "what": {
+                  "Matching": {
+                    "zone": "Exile",
+                    "all": [
+                      {
+                        "Last": "Moved"
+                      },
+                      {
+                        "AnyOf": [
+                          {
+                            "zone": "Any",
+                            "all": [
+                              {
+                                "Not": {
+                                  "Type": [
+                                    "Land"
+                                  ]
+                                }
+                              },
+                              {
+                                "ManaValueAmount": {
+                                  "min": null,
+                                  "max": {
+                                    "Plus": [
+                                      {
+                                        "Quantity": {
+                                          "of": "This",
+                                          "what": "ManaValue"
+                                        }
+                                      },
+                                      -1
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "player": "Controller",
+                "free": true,
+                "optional": true,
+                "exiled_instead_of_graveyard": false
+              }
+            },
+            {
+              "PutIntoLibrary": {
+                "what": {
+                  "Matching": {
+                    "zone": "Exile",
+                    "all": [
+                      {
+                        "Last": "Moved"
+                      }
+                    ]
+                  }
+                },
+                "position": "BottomInRandomOrder"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "SpellsYouCastHave": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              },
+              "CastFromHand"
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "SpellCast",
+                  "when": [
+                    {
+                      "Player": "You"
+                    },
+                    {
+                      "Object": {
+                        "zone": "Stack",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "Sequence": [
+                  {
+                    "ExileFromTopUntil": {
+                      "player": "Controller",
+                      "until": {
+                        "Matching": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Not": {
+                                "Type": [
+                                  "Land"
+                                ]
+                              }
+                            },
+                            {
+                              "ManaValueAmount": {
+                                "min": null,
+                                "max": {
+                                  "Plus": [
+                                    {
+                                      "Quantity": {
+                                        "of": "This",
+                                        "what": "ManaValue"
+                                      }
+                                    },
+                                    -1
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "AsYouCascade",
+                  {
+                    "CastIfAble": {
+                      "what": {
+                        "Matching": {
+                          "zone": "Exile",
+                          "all": [
+                            {
+                              "Last": "Moved"
+                            },
+                            {
+                              "AnyOf": [
+                                {
+                                  "zone": "Any",
+                                  "all": [
+                                    {
+                                      "Not": {
+                                        "Type": [
+                                          "Land"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "ManaValueAmount": {
+                                        "min": null,
+                                        "max": {
+                                          "Plus": [
+                                            {
+                                              "Quantity": {
+                                                "of": "This",
+                                                "what": "ManaValue"
+                                              }
+                                            },
+                                            -1
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "player": "Controller",
+                      "free": true,
+                      "optional": true,
+                      "exiled_instead_of_graveyard": false
+                    }
+                  },
+                  {
+                    "PutIntoLibrary": {
+                      "what": {
+                        "Matching": {
+                          "zone": "Exile",
+                          "all": [
+                            {
+                              "Last": "Moved"
+                            }
+                          ]
+                        }
+                      },
+                      "position": "BottomInRandomOrder"
+                    }
+                  }
+                ]
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,40 @@
+{
+  "oracle_id": "8a802eae-abfb-47fd-8458-1689055531ef",
+  "name": "Siege Wurm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wurm"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Convoke"
+    },
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

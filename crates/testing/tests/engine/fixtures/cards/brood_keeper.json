@@ -1,0 +1,146 @@
+{
+  "oracle_id": "c123f45d-a8db-405f-93ef-7227e826790c",
+  "name": "Brood Keeper",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Shaman"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "BecameAttached",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Source": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Aura"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+              "name": "Dragon Token",
+              "mana_cost": null,
+              "colors": [
+                "Red"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Dragon"
+              ],
+              "power": 2,
+              "toughness": 2,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Flying"
+                },
+                {
+                  "Activated": {
+                    "costs": [
+                      {
+                        "Mana": {
+                          "symbols": [
+                            {
+                              "Colored": "Red"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "Pump": {
+                        "what": "This",
+                        "power": {
+                          "Fixed": 1
+                        },
+                        "toughness": {
+                          "Fixed": 0
+                        }
+                      }
+                    },
+                    "mana_ability": false,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": "{R}: This creature gets +1/+0 until end of turn.",
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tm15",
+                "collector_number": "7"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

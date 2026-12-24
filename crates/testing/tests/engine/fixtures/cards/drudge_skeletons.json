@@ -1,0 +1,61 @@
+{
+  "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+  "name": "Drudge Skeletons",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Skeleton"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Colored": "Black"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": "RegenerationShield",
+            "until_end_of_turn": true
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{B}: Regenerate this creature.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

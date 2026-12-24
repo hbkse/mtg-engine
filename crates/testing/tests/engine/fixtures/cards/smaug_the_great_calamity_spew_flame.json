@@ -1,0 +1,113 @@
+{
+  "oracle_id": "fc75cfec-e1f6-4cb5-8a3c-2f7b2c39c03f",
+  "name": "Smaug, the Great Calamity",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "fc75cfec-e1f6-4cb5-8a3c-2f7b2c39c03f",
+    "name": "Spew Flame",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 4
+        },
+        {
+          "Colored": "Red"
+        }
+      ]
+    },
+    "colors": [
+      "Red"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "DealDamage": {
+              "from": "This",
+              "to": {
+                "Target": 0
+              },
+              "amount": {
+                "Fixed": 5
+              }
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

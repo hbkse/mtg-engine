@@ -1,0 +1,125 @@
+{
+  "oracle_id": "efc12acf-ffef-40a6-b2ce-fe93e89ad840",
+  "name": "Plague of Vermin",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "RepeatWhile": {
+                "effect": {
+                  "ForEachPlayer": {
+                    "players": "EachPlayerStartingWithYou",
+                    "effect": {
+                      "PayOrElse": {
+                        "payer": "ThatPlayer",
+                        "cost": "AnyAmountOfLife",
+                        "then": null,
+                        "otherwise": null
+                      }
+                    }
+                  }
+                },
+                "condition": {
+                  "Happened": {
+                    "event": {
+                      "kind": "LifeLost",
+                      "when": [
+                        {
+                          "Player": "Any"
+                        },
+                        "LifePaid"
+                      ]
+                    },
+                    "window": "ThisProcess"
+                  }
+                }
+              }
+            },
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayerStartingWithYou",
+                "effect": {
+                  "CreateTokens": {
+                    "player": "ThatPlayer",
+                    "token": {
+                      "oracle_id": "7c753b68-b519-43ba-9c58-4902f4850626",
+                      "name": "Rat Token",
+                      "mana_cost": null,
+                      "colors": [
+                        "Black"
+                      ],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Rat"
+                      ],
+                      "power": 1,
+                      "toughness": 1,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "tshm",
+                        "collector_number": "3"
+                      }
+                    },
+                    "count": {
+                      "SumEvents": {
+                        "event": {
+                          "kind": "LifeLost",
+                          "when": [
+                            {
+                              "Player": "Any"
+                            },
+                            "LifePaid",
+                            {
+                              "PlayerIs": "ThatPlayer"
+                            }
+                          ]
+                        },
+                        "window": "ThisResolution"
+                      }
+                    },
+                    "tapped": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

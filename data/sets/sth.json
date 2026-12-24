@@ -1,0 +1,3365 @@
+[
+ {
+  "oracle_id": "c664df64-0103-462b-a0f8-c483b152974a",
+  "id": "79ed559a-9a88-43d2-85d1-4bbec038f71e",
+  "lang": "en",
+  "name": "Bandage",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next 1 damage that would be dealt to any target this turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "93d20859-249f-47ae-8f6d-095228e7b6e9",
+  "id": "155fc239-c2eb-41cc-9a0a-2414da3c3d7b",
+  "lang": "en",
+  "name": "Calming Licid",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Licid",
+  "oracle_text": "{W}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {W} to end this effect.\nEnchanted creature can't attack.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a8c0b41b-916c-4da9-9c39-a058c91a78f4",
+  "id": "afaf277e-b430-4c96-880c-ae654973478c",
+  "lang": "en",
+  "name": "Change of Heart",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget creature can't attack this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "fa7efcef-a688-4e25-a823-4d53b2e96508",
+  "id": "848672be-b1cd-40ef-a7ed-ce1620aebd2e",
+  "lang": "en",
+  "name": "Contemplation",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a spell, you gain 1 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "4374b6b1-e691-4823-802d-8de8530aa461",
+  "id": "190332b3-6a1c-4c25-af61-d8923fc9a0c3",
+  "lang": "en",
+  "name": "Conviction",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+3.\n{W}: Return this Aura to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a116329a-343e-4f10-a122-38bf8b5ac2c8",
+  "id": "5be86f1f-c85a-4396-aa16-a39fbf493c96",
+  "lang": "en",
+  "name": "Hidden Retreat",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Put a card from your hand on top of your library: Prevent all damage that would be dealt by target instant or sorcery spell this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "4ba82d8e-1857-40a9-8b42-5d8348c68859",
+  "id": "35c44137-ddcc-42fa-baff-a0c3785b84ee",
+  "lang": "en",
+  "name": "Honor Guard",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{W}: This creature gets +0/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ef49dc78-9fd9-4cf8-af10-5a6b8ef7fc57",
+  "id": "e7cd99c2-6d4a-48e8-8848-6fdc0788525d",
+  "lang": "en",
+  "name": "Lancers en-Kor",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "Trample\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b8d395a3-0bfe-45c3-bb3a-820d4f235b88",
+  "id": "b3a03c68-0ebe-488a-8e6c-7cbf7a448416",
+  "lang": "en",
+  "name": "Nomads en-Kor",
+  "collector_number": "9",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Nomad Soldier",
+  "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "7f5124a4-9ffd-475a-8b77-3ff59a9871a1",
+  "id": "eaa577b1-2604-4065-a973-166521682a86",
+  "lang": "en",
+  "name": "Pursuit of Knowledge",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If you would draw a card, you may put a study counter on this enchantment instead.\nRemove three study counters from this enchantment, Sacrifice this enchantment: Draw seven cards.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "7ce533d0-8b6e-46d8-b21e-a2932bdffb67",
+  "id": "dd27e9c9-0a47-4fa3-9da5-1993f20305c2",
+  "lang": "en",
+  "name": "Rolling Stones",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Wall creatures can attack as though they didn't have defender.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b18e773c-611b-4c18-8b2d-8d3a7e5ddc93",
+  "id": "37ae4b01-a9c1-4eec-9204-78cb2508e0df",
+  "lang": "en",
+  "name": "Sacred Ground",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, return that card to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a524ae69-2594-467d-af0a-27b9984d4300",
+  "id": "3b21aa2e-df36-4101-89b6-515858f2ab88",
+  "lang": "en",
+  "name": "Samite Blessing",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: The next time a source of your choice would deal damage to target creature this turn, prevent that damage.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "04eb4fc0-0cc5-44f1-af5a-44579125d5c2",
+  "id": "20454d36-d98d-4421-b3aa-d2dd4b368d84",
+  "lang": "en",
+  "name": "Scapegoat",
+  "collector_number": "14",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nReturn any number of target creatures you control to their owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "4d9d5dbb-25ab-41a5-a277-3ee5f9ef579b",
+  "id": "a9a13c4c-d5c0-4947-bb68-d2e9611bcdea",
+  "lang": "en",
+  "name": "Shaman en-Kor",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Cleric Shaman",
+  "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "877ab494-da90-4c26-a184-c6ba64ec30b5",
+  "id": "afb86621-1a6e-4d56-ab0e-531105775c56",
+  "lang": "en",
+  "name": "Skyshroud Falcon",
+  "collector_number": "16",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying, vigilance",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "367379f2-e1e4-48e7-b2c0-1003de55adbe",
+  "id": "14f165ad-cfe6-4a5d-8073-a70969494855",
+  "lang": "en",
+  "name": "Smite",
+  "collector_number": "17",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target blocked creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "765017e5-b43d-4c77-a9a9-0fcf0c0cd098",
+  "id": "a112edf3-c976-426c-a407-e86255586e41",
+  "lang": "en",
+  "name": "Soltari Champion",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Soltari Soldier",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks, other creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Shadow"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "f066174a-a959-4365-920f-c04506d94a5a",
+  "id": "f8adc368-ede3-4b1c-af93-a5e0f2e24d83",
+  "lang": "en",
+  "name": "Spirit en-Kor",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kor Spirit",
+  "oracle_text": "Flying\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "9cefff18-96b1-4090-93cc-1ca981a58fbd",
+  "id": "e4bff910-24ab-45a0-b014-30bef6263c38",
+  "lang": "en",
+  "name": "Temper",
+  "collector_number": "20",
+  "mana_cost": "{X}{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next X damage that would be dealt to target creature this turn. For each 1 damage prevented this way, put a +1/+1 counter on that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "5c5cfa6d-857f-44a9-80f7-46f016ef71e4",
+  "id": "704b8be3-4ed8-4e94-aa66-c7187a299088",
+  "lang": "en",
+  "name": "Venerable Monk",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk Cleric",
+  "oracle_text": "When this creature enters, you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "1374ac18-01bd-452f-af72-a5f96285ed69",
+  "id": "2f237426-a657-4234-9f79-0a06558eeb39",
+  "lang": "en",
+  "name": "Wall of Essence",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, you gain that much life.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "1245b165-e26f-4839-8468-2e95148fc6f6",
+  "id": "16a9ca33-3e9b-4ed9-b503-a1c09c17ca8b",
+  "lang": "en",
+  "name": "Warrior en-Kor",
+  "collector_number": "23",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Warrior Knight",
+  "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "97140551-341a-40a1-93fe-0fcaa0c3be33",
+  "id": "81d2c6e3-e556-4cc6-94b6-fdbc62d6853e",
+  "lang": "en",
+  "name": "Warrior Angel",
+  "collector_number": "24",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel Warrior",
+  "oracle_text": "Flying\nWhenever this creature deals damage, you gain that much life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ef2a24f5-ce5e-4054-843a-2cae0c66318a",
+  "id": "fcd3b7a7-c5e8-4179-ade3-31625620f3a9",
+  "lang": "en",
+  "name": "Youthful Knight",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "9e1a6481-f460-4551-96e8-30b289f2cb92",
+  "id": "938d6c51-903b-4e0b-8702-291666581f2a",
+  "lang": "en",
+  "name": "Cloud Spirit",
+  "collector_number": "26",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "811c8364-fafb-49c8-a5bf-7b6cdfceb475",
+  "id": "c1fa8e60-c32f-4586-b133-224f0aec3355",
+  "lang": "en",
+  "name": "Contempt",
+  "collector_number": "27",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature attacks, return it and this Aura to their owners' hands at end of combat.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d901e17f-a5f4-49d9-8a6d-ab771949af24",
+  "id": "ff4a22d9-007b-4eb7-af9e-b5c2cae36238",
+  "lang": "en",
+  "name": "Dream Halls",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b56c5b39-2465-4a25-b806-bb84866e576f",
+  "id": "1444f76b-c876-4166-b957-b17313221fea",
+  "lang": "en",
+  "name": "Dream Prowler",
+  "collector_number": "29",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "This creature can't be blocked as long as it's attacking alone.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "fdd94383-b573-439a-8e1c-925af887c5a6",
+  "id": "1cb8ae53-a53f-4a0f-94f7-559aca041797",
+  "lang": "en",
+  "name": "Evacuation",
+  "collector_number": "30",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a07b8619-224d-46d0-a17a-38d04aba574e",
+  "id": "0148f3ca-4dba-4408-86d0-1190c387ee69",
+  "lang": "en",
+  "name": "Gliding Licid",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Licid",
+  "oracle_text": "{U}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {U} to end this effect.\nEnchanted creature has flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ce176172-6c7b-40b0-a6d0-68e9c32b3402",
+  "id": "854627ab-38bd-4894-94d8-9ef51a57579c",
+  "lang": "en",
+  "name": "Hammerhead Shark",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Shark",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "11eb31d9-cbcb-4ec5-abab-dfa646addbba",
+  "id": "e3ce5dbc-3597-42e8-859a-cac105c8102e",
+  "lang": "en",
+  "name": "Hesitation",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When a player casts a spell, sacrifice this enchantment and counter that spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "1e943e04-e213-4781-b1a7-935aad8790e1",
+  "id": "7e55f653-0952-4713-8d43-ca50acff9e3b",
+  "lang": "en",
+  "name": "Intruder Alarm",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures don't untap during their controllers' untap steps.\nWhenever a creature enters, untap all creatures.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "e89a3ce0-6b38-4326-a7af-8575af371baa",
+  "id": "0841423d-7a27-4bc5-9ac2-0ba47648c6f1",
+  "lang": "en",
+  "name": "Leap",
+  "collector_number": "35",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains flying until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "c61fe162-2202-4e56-9ba0-393547f9875f",
+  "id": "abcaf16d-aa02-43e2-aa38-bb1835d47a05",
+  "lang": "en",
+  "name": "Mana Leak",
+  "collector_number": "36",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {3}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "f1a16f6d-ea11-485e-8c5b-7f919a731fe0",
+  "id": "09891c87-eb74-4174-ad46-11a7f79de859",
+  "lang": "en",
+  "name": "Mask of the Mimic",
+  "collector_number": "37",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card with the same name as target nontoken creature, put that card onto the battlefield, then shuffle.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ea43372f-b0a7-4d1b-be3e-a4a738b06d59",
+  "id": "4da50979-1f5d-48d1-9406-dfc785273c04",
+  "lang": "en",
+  "name": "Mind Games",
+  "collector_number": "38",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback {2}{U} (You may pay an additional {2}{U} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTap target artifact, creature, or land.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "5b4a400b-435d-4140-984b-65f034c6a9fc",
+  "id": "b438802b-629a-42c8-824d-f081a1619f68",
+  "lang": "en",
+  "name": "Ransack",
+  "collector_number": "39",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of target player's library. Put any number of them on the bottom of that library in any order and the rest on top of the library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "9769ed80-b546-49f5-9329-689e619dabdd",
+  "id": "bb6ca66e-1116-4739-8375-87af99e9bba5",
+  "lang": "en",
+  "name": "Rebound",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the target of target spell that targets only a player. The new target must be a player.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "96381388-1e82-411c-8290-1f3e909d3b5f",
+  "id": "21a9242f-0516-4dae-8cbc-1f7f78931782",
+  "lang": "en",
+  "name": "Reins of Power",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap all creatures you control and all creatures target opponent controls. You and that opponent each gain control of all creatures the other controls until end of turn. Those creatures gain haste until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "6e060984-2015-4dc4-b53d-ab6bf2abdacc",
+  "id": "bf5b23da-9ba8-4b43-a5c9-51e1fc253913",
+  "lang": "en",
+  "name": "Sift",
+  "collector_number": "42",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "4baa8f05-1ef8-4770-8c66-ef5f0f02a717",
+  "id": "02a20067-4ac2-4688-b8e8-3463185c4a41",
+  "lang": "en",
+  "name": "Silver Wyvern",
+  "collector_number": "43",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\n{U}: Change the target of target spell or ability that targets only this creature. The new target must be a creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "53599f89-1598-4d3d-8aa7-75b397b258eb",
+  "id": "c881c388-430f-4a4b-9cd1-fba0a2bc2cd6",
+  "lang": "en",
+  "name": "Spindrift Drake",
+  "collector_number": "44",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you pay {U}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "c304777a-39a9-4a2a-8cec-8116afb34c5b",
+  "id": "ae4cc2f5-3a50-40c8-87ea-6b92f081f55c",
+  "lang": "en",
+  "name": "Thalakos Deceiver",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Thalakos Wizard",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks and isn't blocked, you may sacrifice it. If you do, gain control of target creature. (This effect lasts indefinitely.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Shadow"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "be738992-77fe-498d-b219-e5da4ce5bf07",
+  "id": "8737440b-0bf0-483f-895b-aa24da2b9cfe",
+  "lang": "en",
+  "name": "Tidal Surge",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap up to three target creatures without flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "9a1bc869-08a1-4a70-9c9f-2e02e47cd95b",
+  "id": "ab89a30a-ac4d-4a5e-bbff-a02366bc9cf6",
+  "lang": "en",
+  "name": "Tidal Warrior",
+  "collector_number": "47",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Warrior",
+  "oracle_text": "{T}: Target land becomes an Island until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "16e9a4ee-0398-4e76-bc7e-dd2d52056aaf",
+  "id": "ec89ee13-34ef-41c8-8fe4-0a6b21df2032",
+  "lang": "en",
+  "name": "Volrath's Shapeshifter",
+  "collector_number": "48",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Shapeshifter",
+  "oracle_text": "As long as the top card of your graveyard is a creature card, this creature has the full text of that card and has the text \"{2}: Discard a card.\" (This creature has that card's name, mana cost, color, types, abilities, power, and toughness.)\n{2}: Discard a card.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "286e7ef1-d763-4b48-8603-a161dcf7efbc",
+  "id": "bd2f906d-b127-400a-809b-449f1e7f647b",
+  "lang": "en",
+  "name": "Walking Dream",
+  "collector_number": "49",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "This creature can't be blocked.\nThis creature doesn't untap during your untap step if an opponent controls two or more creatures.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
+  "id": "4638d815-fb86-490c-84d6-777a1c6131d6",
+  "lang": "en",
+  "name": "Wall of Tears",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "91e6fb47-59e4-4616-b8dd-3a7e30070074",
+  "id": "91f05fc3-da6e-45d4-8566-f4e7bdce1fe5",
+  "lang": "en",
+  "name": "Bottomless Pit",
+  "collector_number": "51",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, that player discards a card at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d87e580f-eca1-4f91-962b-82d684cba5e7",
+  "id": "04013bc6-7774-400b-a6af-de755b4c324d",
+  "lang": "en",
+  "name": "Brush with Death",
+  "collector_number": "52",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {2}{B}{B} (You may pay an additional {2}{B}{B} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget opponent loses 2 life. You gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "bf044267-92b9-4983-964f-2bc4ecf76bce",
+  "id": "c0896ae6-fe96-44e8-ba62-a6d3fc1aae4f",
+  "lang": "en",
+  "name": "Cannibalize",
+  "collector_number": "53",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose two target creatures controlled by the same player. Exile one of those creatures and put two +1/+1 counters on the other.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "503ddd47-4b0c-4a2a-b77a-fb321044b438",
+  "id": "c12c6548-20e6-4697-ba26-e711590f9e28",
+  "lang": "en",
+  "name": "Corrupting Licid",
+  "collector_number": "54",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Licid",
+  "oracle_text": "{B}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {B} to end this effect.\nEnchanted creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "e1b74ef7-ab6b-4d40-8087-3f3a448b7e0a",
+  "id": "88a9b76d-6ce1-40d4-bc04-7ae6237f5eaf",
+  "lang": "en",
+  "name": "Crovax the Cursed",
+  "collector_number": "55",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Vampire Noble",
+  "oracle_text": "Crovax enters with four +1/+1 counters on it.\nAt the beginning of your upkeep, you may sacrifice a creature. If you do, put a +1/+1 counter on Crovax. If you don't, remove a +1/+1 counter from Crovax.\n{B}: Crovax gains flying until end of turn.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3aa64915-8b1b-4414-b11e-d2078c1732a5",
+  "id": "6d83770e-16ff-49c6-b4e7-eb7fc566eef8",
+  "lang": "en",
+  "name": "Dauthi Trapper",
+  "collector_number": "56",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dauthi Minion",
+  "oracle_text": "{T}: Target creature gains shadow until end of turn. (It can block or be blocked by only creatures with shadow.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3ebaa91f-5cbf-4a82-9759-9bd4d93a3e87",
+  "id": "7478a471-3bd2-4038-a4eb-70c38a43afa9",
+  "lang": "en",
+  "name": "Death Stroke",
+  "collector_number": "57",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "953a1a07-1bf2-480e-81a3-f2d5f19f6df5",
+  "id": "6a818483-de47-454d-bb24-3410aa95289c",
+  "lang": "en",
+  "name": "Dungeon Shade",
+  "collector_number": "58",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shade Spirit",
+  "oracle_text": "Flying\n{B}: This creature gets +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "25c04be3-f2e0-4f45-a1ca-9e75ffffa9b5",
+  "id": "e35ab62e-d6c6-448c-bbe0-42abe5780adc",
+  "lang": "en",
+  "name": "Foul Imp",
+  "collector_number": "59",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nWhen this creature enters, you lose 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "6f4ac4a4-53ec-4bc9-8f5c-d4b801d867b2",
+  "id": "940536be-fce1-4a90-9126-195815a43e0f",
+  "lang": "en",
+  "name": "Grave Pact",
+  "collector_number": "60",
+  "mana_cost": "{1}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control dies, each other player sacrifices a creature of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "c53d6d3e-64e3-48b9-afab-3bde3164888f",
+  "id": "3132c128-e0bd-4524-9526-914b3c7181fc",
+  "lang": "en",
+  "name": "Lab Rats",
+  "collector_number": "61",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {4} (You may pay an additional {4} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate a 1/1 black Rat creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "633ad9e2-9f55-4a1c-9248-661ad4b0e1dc",
+  "id": "4eacd05b-078a-468c-b137-a802346d348a",
+  "lang": "en",
+  "name": "Megrim",
+  "collector_number": "62",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent discards a card, this enchantment deals 2 damage to that player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "4f424d94-1544-4086-a57d-2add17332094",
+  "id": "92bd531c-fdd1-4a22-816e-258b2975c1a3",
+  "lang": "en",
+  "name": "Mind Peel",
+  "collector_number": "63",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {2}{B}{B} (You may pay an additional {2}{B}{B} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget player discards a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "efb42ccc-6fed-47f0-84b4-e2a9a42e4dfa",
+  "id": "ebe796e1-97f9-469a-a6b6-a09161058e12",
+  "lang": "en",
+  "name": "Mindwarper",
+  "collector_number": "64",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature enters with three +1/+1 counters on it.\n{2}{B}, Remove a +1/+1 counter from this creature: Target player discards a card. Activate only as a sorcery.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "fc759e09-34b2-4004-8474-a6500dd1280c",
+  "id": "270a26ce-3435-4fef-bc34-abbc6f1cf3f4",
+  "lang": "en",
+  "name": "Morgue Thrull",
+  "collector_number": "65",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Sacrifice this creature: Mill three cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "8bd2af55-5a48-4300-a893-ae6cd548db24",
+  "id": "860f46ea-6fd0-456d-971d-8d1eccc7fa60",
+  "lang": "en",
+  "name": "Mortuary",
+  "collector_number": "66",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature is put into your graveyard from the battlefield, put that card on top of your library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "0f2504b0-bd5a-4b61-b8bb-c8b20aa1e26e",
+  "id": "ed8c028e-6656-47ef-97fb-de99f8833d5f",
+  "lang": "en",
+  "name": "Rabid Rats",
+  "collector_number": "67",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "{T}: Target blocking creature gets -1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "05fc62d3-9b3c-409a-a623-9f81f395a5a0",
+  "id": "0da40601-b6a3-47ca-b5b6-8fdbdf81f3d4",
+  "lang": "en",
+  "name": "Revenant",
+  "collector_number": "68",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nRevenant's power and toughness are each equal to the number of creature cards in your graveyard.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "fe249f27-db6c-4826-836e-a04efb1a3eaa",
+  "id": "ab726e7d-171f-48b2-9652-545e17913330",
+  "lang": "en",
+  "name": "Serpent Warrior",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake Warrior",
+  "oracle_text": "When this creature enters, you lose 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "88782913-bfba-4300-b26c-405e6a45537c",
+  "id": "57af1b3f-661a-4b02-be08-0ec721d7cab8",
+  "lang": "en",
+  "name": "Skeleton Scavengers",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "This creature enters with a +1/+1 counter on it.\nPay {1} for each +1/+1 counter on this creature: Regenerate this creature. When it regenerates this way, put a +1/+1 counter on it.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "35826db0-b6ff-47b5-be16-c5b878d9e842",
+  "id": "cc0f043c-efb3-4392-ae25-b3ec180b0cb2",
+  "lang": "en",
+  "name": "Stronghold Assassin",
+  "collector_number": "71",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Zombie Assassin",
+  "oracle_text": "{T}, Sacrifice a creature: Destroy target nonblack creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "7a2b134d-9d7e-4d43-98fc-c776fc4bad45",
+  "id": "6171c210-01b5-45a9-9dd3-dbf96a33a750",
+  "lang": "en",
+  "name": "Stronghold Taskmaster",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant Minion",
+  "oracle_text": "Other black creatures get -1/-1.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b53ec6e6-fcc9-4471-88c5-7ad0fbd7bbea",
+  "id": "fe74a415-ea8f-4f16-8889-ae649f1483b2",
+  "lang": "en",
+  "name": "Torment",
+  "collector_number": "73",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -3/-0.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "fa9dfcf7-069c-4441-9ea0-133de47ecada",
+  "id": "1754b92b-d6f9-4503-af01-dee03f72a048",
+  "lang": "en",
+  "name": "Tortured Existence",
+  "collector_number": "74",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{B}, Discard a creature card: Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "2c85c9ea-c3fd-4981-a65c-4405bd87764e",
+  "id": "bca2c333-405f-4c1b-a02a-f1fadb3e1d29",
+  "lang": "en",
+  "name": "Wall of Souls",
+  "collector_number": "75",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, it deals that much damage to target opponent or planeswalker.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "2ddbbe65-f928-4b8e-8c4c-a9ce82e2594d",
+  "id": "5c5bdb8c-2a2e-47cf-a502-2d62f9ada3fa",
+  "lang": "en",
+  "name": "Amok",
+  "collector_number": "76",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}, Discard a card at random: Put a +1/+1 counter on target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "893c88cb-72ba-4f54-809c-bfac4d6efb74",
+  "id": "d5e50a1d-b9f5-4a03-a1c2-ca45ace53a52",
+  "lang": "en",
+  "name": "Convulsing Licid",
+  "collector_number": "77",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Licid",
+  "oracle_text": "{R}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {R} to end this effect.\nEnchanted creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3ebd9c8d-c840-4c2e-ace6-352a68d1c20f",
+  "id": "ea3cf964-88f6-4e62-97ce-cf0e179a53fb",
+  "lang": "en",
+  "name": "Craven Giant",
+  "collector_number": "78",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "This creature can't block.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d47a7aa5-3b64-4ff8-bb10-e46a34d1993c",
+  "id": "90af852f-57a2-4a00-82dc-7c0f23899361",
+  "lang": "en",
+  "name": "Duct Crawler",
+  "collector_number": "79",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "{1}{R}: Target creature can't block this creature this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "1d5f0a1c-88e0-4603-97af-8ed47766812e",
+  "id": "79075361-e6ee-4cc9-990b-88fef27bbb1c",
+  "lang": "en",
+  "name": "Fanning the Flames",
+  "collector_number": "80",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nFanning the Flames deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "cee8ec5f-e36d-4bca-9b19-cb33113835b1",
+  "id": "e069d90a-e7d9-4967-a872-0dd8a0a9934a",
+  "lang": "en",
+  "name": "Flame Wave",
+  "collector_number": "81",
+  "mana_cost": "{3}{R}{R}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Flame Wave deals 4 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "24227761-b50e-4b9e-93a2-e82d053b3e3d",
+  "id": "6b144452-2e91-4e46-abe9-ed76b39f8314",
+  "lang": "en",
+  "name": "Fling",
+  "collector_number": "82",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "77a77622-dc5b-4ff2-a98b-732d44c8856e",
+  "id": "ab9781fd-10c9-4790-8279-51c3cc6653cf",
+  "lang": "en",
+  "name": "Flowstone Blade",
+  "collector_number": "83",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{R}: Enchanted creature gets +1/-1 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "69ea4ef2-794d-4c76-904f-0435b0efd6a0",
+  "id": "680ccbc7-aa97-4f01-9d26-0df184af3c3e",
+  "lang": "en",
+  "name": "Flowstone Hellion",
+  "collector_number": "84",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hellion Beast",
+  "oracle_text": "Haste\n{0}: This creature gets +1/-1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ea205569-b5a0-4c86-b825-67cd48d3b2e8",
+  "id": "a3165251-6ac6-4294-8bca-595c362f4ceb",
+  "lang": "en",
+  "name": "Flowstone Mauler",
+  "collector_number": "85",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\n{R}: This creature gets +1/-1 until end of turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "e72ae9ab-7405-4ea7-b075-42d0ddc352db",
+  "id": "6f2b70a5-db13-4c3f-829d-d4b9e0a16245",
+  "lang": "en",
+  "name": "Flowstone Shambler",
+  "collector_number": "86",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{R}: This creature gets +1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "86b33d25-6123-439c-9026-a4e835b48562",
+  "id": "b6a79dc7-ce46-41f7-9375-8d12afe6355a",
+  "lang": "en",
+  "name": "Furnace Spirit",
+  "collector_number": "87",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Haste\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "400285bb-ded9-4018-a7ea-3e6f4d24b900",
+  "id": "8dbb98db-f2ee-446f-9170-dd05b1a7dbd8",
+  "lang": "en",
+  "name": "Heat of Battle",
+  "collector_number": "88",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature blocks, this enchantment deals 1 damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "db9c0d94-9fa5-4f07-be48-23e19d2f3d68",
+  "id": "f52c2f83-9535-4ee5-9964-5cc01e617981",
+  "lang": "en",
+  "name": "Invasion Plans",
+  "collector_number": "89",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All creatures block each combat if able.\nThe attacking player chooses how each creature blocks each combat.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "0ff97869-f27c-4379-92fd-605062aa5418",
+  "id": "b790d789-bb21-4119-a0e3-43af9bef8acc",
+  "lang": "en",
+  "name": "Mob Justice",
+  "collector_number": "90",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Mob Justice deals damage to target player or planeswalker equal to the number of creatures you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "69812cd2-9885-45ed-9d79-658597bfeb8b",
+  "id": "16064ad4-eec2-4c32-b66d-a2bdb1a6191f",
+  "lang": "en",
+  "name": "Mogg Bombers",
+  "collector_number": "91",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When another creature enters, sacrifice this creature and it deals 3 damage to target player or planeswalker.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b92fc9c1-7264-4894-90b8-a193039489c5",
+  "id": "1b1b384e-a7d5-4b5f-87d5-95ac1a6c6320",
+  "lang": "en",
+  "name": "Mogg Flunkies",
+  "collector_number": "92",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "This creature can't attack or block alone.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "cfd61b53-83c6-4886-8503-ddcb92dc7f85",
+  "id": "5a91aa6f-cb2f-4aad-9415-bba4eb9b76ca",
+  "lang": "en",
+  "name": "Mogg Infestation",
+  "collector_number": "93",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures target player controls. For each creature that died this way, that player creates two 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "53b86704-4f16-498e-8c2c-e661cb85eb9c",
+  "id": "ddd33c58-f25d-4117-a266-75a91e9ddc75",
+  "lang": "en",
+  "name": "Mogg Maniac",
+  "collector_number": "94",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to target opponent or planeswalker.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "59dbc873-72d9-4e7b-9442-2c7b8e8523e1",
+  "id": "d45eea06-806b-4163-ac86-de6ed6d1a91e",
+  "lang": "en",
+  "name": "Ruination",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all nonbasic lands.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "2effcd1c-5833-4e0e-bb67-2d2ffb22a014",
+  "id": "e6f1edb8-fff4-4f84-944c-fa5a032f4fb1",
+  "lang": "en",
+  "name": "Seething Anger",
+  "collector_number": "96",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget creature gets +3/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3b629793-0efb-4d60-9d82-38b7b400abfd",
+  "id": "fe6a6d56-e73f-4dc6-a7df-d105010e52ab",
+  "lang": "en",
+  "name": "Shard Phoenix",
+  "collector_number": "97",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nSacrifice this creature: It deals 2 damage to each creature without flying.\n{R}{R}{R}: Return this card from your graveyard to your hand. Activate only during your upkeep.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+  "id": "f9b2ff2a-6dfe-4635-8da2-22d525e82b94",
+  "lang": "en",
+  "name": "Shock",
+  "collector_number": "98",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "67a7bfa4-5004-4838-874d-03fa11f051d0",
+  "id": "38c25d65-16bd-4628-b6ec-9e5495818277",
+  "lang": "en",
+  "name": "Spitting Hydra",
+  "collector_number": "99",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with four +1/+1 counters on it.\n{1}{R}, Remove a +1/+1 counter from this creature: It deals 1 damage to target creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "19ed5429-5631-4a36-a69c-ab35860160b6",
+  "id": "0bb37bcd-0bbd-4f3f-9623-803885750344",
+  "lang": "en",
+  "name": "Wall of Razors",
+  "collector_number": "100",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFirst strike",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "5563427d-ffdc-4bea-ad7d-1605894b8a6c",
+  "id": "59612c02-6028-4953-ac4d-aca94b0ce4b9",
+  "lang": "en",
+  "name": "Awakening",
+  "collector_number": "101",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each upkeep, untap all creatures and lands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "88cf4c1a-5863-45fc-b76d-7ad33b175b2b",
+  "id": "fa9af8e5-bc97-4704-ae5c-e3d2d5b72586",
+  "lang": "en",
+  "name": "Burgeoning",
+  "collector_number": "102",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "97b386da-4bc0-4c39-a5cc-17e441c45127",
+  "id": "ae10e7fe-ee51-4c39-86ec-503324d19f6c",
+  "lang": "en",
+  "name": "Carnassid",
+  "collector_number": "103",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\n{1}{G}: Regenerate this creature.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "c850a29e-dc40-4ab6-89f1-d501a1a350d1",
+  "id": "97a8a5fe-0391-489b-9556-0a1bf7e1900d",
+  "lang": "en",
+  "name": "Constant Mists",
+  "collector_number": "104",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nPrevent all combat damage that would be dealt this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "c10fd7a6-360f-43d6-a4ef-d990c97cb2f6",
+  "id": "283146fd-2307-4019-b23d-7fb1893dc46c",
+  "lang": "en",
+  "name": "Crossbow Ambush",
+  "collector_number": "105",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control gain reach until end of turn. (They can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "755dbf29-7484-444f-b5df-29ec4b4bbc82",
+  "id": "daba8742-c246-4e64-8af1-8f4ebcdc4b5f",
+  "lang": "en",
+  "name": "Elven Rite",
+  "collector_number": "106",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Distribute two +1/+1 counters among one or two target creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "68879437-bbe2-4e99-b17b-ddec30bfd3d0",
+  "id": "29d43e8f-a914-44ed-bbd3-3746fb4ea6da",
+  "lang": "en",
+  "name": "Endangered Armodon",
+  "collector_number": "107",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "When you control a creature with toughness 2 or less, sacrifice this creature.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "16f6438d-2a29-41cb-bf0c-4d02bd66112b",
+  "id": "3efc0622-ac2c-4722-ba05-961cc98c5940",
+  "lang": "en",
+  "name": "Hermit Druid",
+  "collector_number": "108",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that card into your hand and all other cards revealed this way into your graveyard.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "effe239e-ade0-4ee2-99d7-f93b2f5ef585",
+  "id": "454d6938-b87a-46b1-99d8-74573544ac5b",
+  "lang": "en",
+  "name": "Lowland Basilisk",
+  "collector_number": "109",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Basilisk",
+  "oracle_text": "Whenever this creature deals damage to a creature, destroy that creature at end of combat.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "12c03a03-36bf-487e-b8be-e55399525da5",
+  "id": "4cf9e9a9-325a-4010-acb8-1406adcaeca9",
+  "lang": "en",
+  "name": "Mulch",
+  "collector_number": "110",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "e6ccebf4-f4f0-404f-a634-4d751ef9c8aa",
+  "id": "bb9179f5-c3e0-4499-9cfb-6cb7e8329a59",
+  "lang": "en",
+  "name": "Overgrowth",
+  "collector_number": "111",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}{G}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d6464ee4-23fc-4d68-bbda-3b53772015d1",
+  "id": "e78026e4-edb8-4f55-bd80-4152f4dfb461",
+  "lang": "en",
+  "name": "Primal Rage",
+  "collector_number": "112",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "731821b1-89fd-4166-94b8-35a1364e4d9d",
+  "id": "fa3c58f1-5276-420e-8c09-d256492ee87b",
+  "lang": "en",
+  "name": "Provoke",
+  "collector_number": "113",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap target creature you don't control. That creature blocks this turn if able.\nDraw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "42641a05-a6b6-4856-a72c-54181b97c190",
+  "id": "485aeabb-4a9b-4d88-80ad-83e31da6804b",
+  "lang": "en",
+  "name": "Skyshroud Archer",
+  "collector_number": "114",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "{T}: Target creature with flying gets -1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b5a40cd8-e1f9-4294-99ef-26fb455d4f95",
+  "id": "d5197937-023c-412c-bf2c-b8e811ca04e1",
+  "lang": "en",
+  "name": "Skyshroud Troopers",
+  "collector_number": "115",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Druid Warrior",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b7b738e1-298d-489d-9939-efe1c983f0ae",
+  "id": "f7e11ef7-18a9-4ab1-981e-b337b1488ebd",
+  "lang": "en",
+  "name": "Spike Breeder",
+  "collector_number": "116",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spike",
+  "oracle_text": "This creature enters with three +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.\n{2}, Remove a +1/+1 counter from this creature: Create a 1/1 green Spike creature token.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "15902a15-090a-44e6-b8d2-59e0f26ed46f",
+  "id": "a6ea4703-8521-4576-8405-4b923e0a9522",
+  "lang": "en",
+  "name": "Spike Colony",
+  "collector_number": "117",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spike",
+  "oracle_text": "This creature enters with four +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "5b147eab-39dd-4c2a-8f59-d778037788aa",
+  "id": "3751b2ae-a234-4691-984b-2f9f6b1cd1df",
+  "lang": "en",
+  "name": "Spike Feeder",
+  "collector_number": "118",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spike",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.\nRemove a +1/+1 counter from this creature: You gain 2 life.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a34d1845-e02f-4795-b445-d73366c2baea",
+  "id": "aa45664c-ac39-40f8-9f56-cf25ed60a84a",
+  "lang": "en",
+  "name": "Spike Soldier",
+  "collector_number": "119",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spike Soldier",
+  "oracle_text": "This creature enters with three +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.\nRemove a +1/+1 counter from this creature: This creature gets +2/+2 until end of turn.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d7fcf43a-191f-4f44-aade-0cf89079a0c5",
+  "id": "2713de6c-b754-435c-8d11-5215fd602a40",
+  "lang": "en",
+  "name": "Spike Worker",
+  "collector_number": "120",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spike",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "05425f2f-7228-4bf5-8fe1-6fe99107e8e0",
+  "id": "113fad70-36bc-4ab7-962a-cda3bddd02fc",
+  "lang": "en",
+  "name": "Spined Wurm",
+  "collector_number": "121",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3b2206ed-55e9-4735-b969-59d9e089bb10",
+  "id": "da7f3e0b-0600-4451-b621-e40c902a16cb",
+  "lang": "en",
+  "name": "Tempting Licid",
+  "collector_number": "122",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Licid",
+  "oracle_text": "{G}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {G} to end this effect.\nAll creatures able to block enchanted creature do so.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "68845200-5346-473d-becd-27315879443d",
+  "id": "7079bf55-4827-4b8b-a178-8c7b903d93b9",
+  "lang": "en",
+  "name": "Verdant Touch",
+  "collector_number": "123",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget land becomes a 2/2 creature that's still a land. (This effect lasts indefinitely.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ff99337e-410c-43af-9475-7995d690bcef",
+  "id": "7d74f7d8-10eb-4082-9b07-41de13359b8c",
+  "lang": "en",
+  "name": "Volrath's Gardens",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}, Tap an untapped creature you control: You gain 2 life. Activate only as a sorcery.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f",
+  "id": "7eb4a1a3-efcf-4c9a-ad1f-0a3f8f2b456f",
+  "lang": "en",
+  "name": "Wall of Blossoms",
+  "collector_number": "125",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "a149eeb1-007c-435d-9d55-34af205090e0",
+  "id": "2d92c3f7-a589-4c87-aa17-0d9707605ff4",
+  "lang": "en",
+  "name": "Acidic Sliver",
+  "collector_number": "126",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: This permanent deals 2 damage to any target.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "ba3aa1eb-722a-47d3-83be-96daddb50265",
+  "id": "06551990-713c-4b8b-bebb-4e849babb5bb",
+  "lang": "en",
+  "name": "Crystalline Sliver",
+  "collector_number": "127",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have shroud. (They can't be the targets of spells or abilities.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "edb8a6d6-9e25-4048-a842-e854eece42c2",
+  "id": "94934d64-6518-4c5e-90d9-a3bf23b8973f",
+  "lang": "en",
+  "name": "Hibernation Sliver",
+  "collector_number": "128",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have \"Pay 2 life: Return this permanent to its owner's hand.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b8376cca-ea96-478a-8e98-c4482031300a",
+  "id": "235c0ece-aed0-4120-99cc-5d0e28fa70ab",
+  "lang": "en",
+  "name": "Sliver Queen",
+  "collector_number": "129",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Sliver",
+  "oracle_text": "{2}: Create a 1/1 colorless Sliver creature token.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "eed9c168-1c78-43c6-a814-9b80054d1373",
+  "id": "9a8a9442-7b08-4cc8-94ec-bddb8feab1a8",
+  "lang": "en",
+  "name": "Spined Sliver",
+  "collector_number": "130",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver becomes blocked, that Sliver gets +1/+1 until end of turn for each creature blocking it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "bd803b1c-1370-40db-a6c6-abad4b3d1602",
+  "id": "5e58908e-7095-4fb9-b7cb-a67d12f33b8a",
+  "lang": "en",
+  "name": "Victual Sliver",
+  "collector_number": "131",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: You gain 4 life.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "d4e7a9f5-5228-4e41-8f58-6e7453fe68dc",
+  "id": "ff312dd7-456c-4ce5-9614-e2cbe3c2219c",
+  "lang": "en",
+  "name": "Bullwhip",
+  "collector_number": "132",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: This artifact deals 1 damage to target creature. That creature attacks this turn if able.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+  "id": "27d838a1-2739-45f7-a856-6202334fa76a",
+  "lang": "en",
+  "name": "Ensnaring Bridge",
+  "collector_number": "133",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creatures with power greater than the number of cards in your hand can't attack.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "8f8ebf49-37c5-4da0-9cee-84ad22ab5d37",
+  "id": "0ed17325-6d2f-404e-b13f-d2d419d522b7",
+  "lang": "en",
+  "name": "Heartstone",
+  "collector_number": "134",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "b8181d53-1954-4f46-8670-8696440208e8",
+  "id": "950660f9-b185-4979-a08b-cce4ec6ce07d",
+  "lang": "en",
+  "name": "Horn of Greed",
+  "collector_number": "135",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player plays a land, that player draws a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "595ae6f1-e66a-4774-943a-9d5368f4a3b4",
+  "id": "51e9afeb-4d27-441c-b379-3dfe974053b8",
+  "lang": "en",
+  "name": "Hornet Cannon",
+  "collector_number": "136",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Create a 1/1 colorless Insect artifact creature token with flying and haste named Hornet. Destroy it at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "29cb8f47-7bb5-4881-98ef-59fc858cf9d7",
+  "id": "1c675814-094c-45d4-93ee-0f50b4755e79",
+  "lang": "en",
+  "name": "Jinxed Ring",
+  "collector_number": "137",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a nontoken permanent is put into your graveyard from the battlefield, this artifact deals 1 damage to you.\nSacrifice a creature: Target opponent gains control of this artifact. (This effect lasts indefinitely.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "f3c5978a-70fa-431f-933b-b954bd0db0ea",
+  "id": "28028830-83ed-45e2-b495-3b9ad9d3e988",
+  "lang": "en",
+  "name": "Mox Diamond",
+  "collector_number": "138",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "6230c179-0263-4fa4-b0ff-f2cb621de147",
+  "id": "a4de4af2-fa75-4a87-b0e1-0117727917a5",
+  "lang": "en",
+  "name": "Portcullis",
+  "collector_number": "139",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature enters, if there are two or more other creatures on the battlefield, exile that creature. Return that card to the battlefield under its owner's control when this artifact leaves the battlefield.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "7c852dfe-8238-461e-814e-9667807f2cf5",
+  "id": "49b7a950-bf79-46fa-8b29-b7856b38e0fd",
+  "lang": "en",
+  "name": "Shifting Wall",
+  "collector_number": "140",
+  "mana_cost": "{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nThis creature enters with X +1/+1 counters on it.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "3c756eda-4fc1-4766-99be-32d8c9f35262",
+  "id": "401678d7-11dc-47ec-be28-4facdd949bc1",
+  "lang": "en",
+  "name": "Sword of the Chosen",
+  "collector_number": "141",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{T}: Target legendary creature gets +2/+2 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "f2a6e26c-6bd6-4fca-ba9f-d52d01fc03ef",
+  "id": "23e9e60a-5718-460d-b031-b47d6f6715d1",
+  "lang": "en",
+  "name": "Volrath's Laboratory",
+  "collector_number": "142",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a color and a creature type.\n{5}, {T}: Create a 2/2 creature token of the chosen color and type.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "sth",
+  "set_name": "Stronghold"
+ },
+ {
+  "oracle_id": "73b8cf90-3c71-4f8b-a29f-61894b7f27c9",
+  "id": "43bf015b-152e-4d67-b773-e75fb2487a32",
+  "lang": "en",
+  "name": "Volrath's Stronghold",
+  "collector_number": "143",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {C}.\n{1}{B}, {T}: Put target creature card from your graveyard on top of your library.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "sth",
+  "set_name": "Stronghold"
+ }
+]

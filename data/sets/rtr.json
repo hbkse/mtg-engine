@@ -1,0 +1,6344 @@
+[
+ {
+  "oracle_id": "f4ce6078-8c7b-4f68-b324-13130c63a983",
+  "id": "f10d82f7-7759-457e-a9bb-f9a5bd968f82",
+  "lang": "en",
+  "name": "Angel of Serenity",
+  "collector_number": "1",
+  "mana_cost": "{4}{W}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhen this creature enters, you may exile up to three other target creatures from the battlefield and/or creature cards from graveyards.\nWhen this creature leaves the battlefield, return the exiled cards to their owners' hands.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "96c67950-df59-430c-94fd-234086c6c8f2",
+  "id": "c03498c1-b7f7-41fb-8e2a-1c087d4e9990",
+  "lang": "en",
+  "name": "Armory Guard",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "This creature has vigilance as long as you control a Gate.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "81728b98-8cf9-4734-a318-69184bb4d15c",
+  "id": "498f74a2-7e5e-4082-97e7-b938d703f869",
+  "lang": "en",
+  "name": "Arrest",
+  "collector_number": "3",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6c29add6-8524-4a33-9f2e-f792032dd6cd",
+  "id": "696678ff-44dc-4fe4-bf17-024e86cd0220",
+  "lang": "en",
+  "name": "Avenging Arrow",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature that dealt damage this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3f2a27a1-f9cf-4dac-a248-5c6af4de3722",
+  "id": "199f7563-563e-483c-8317-5380a83db955",
+  "lang": "en",
+  "name": "Azorius Arrester",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "cba0eae3-73ea-4ea9-87bf-1015e490da90",
+  "id": "9f56272e-c05e-446b-8871-e3783dd29a8b",
+  "lang": "en",
+  "name": "Azorius Justiciar",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1de561c7-4ff4-4eb9-8cbe-a29f568e786a",
+  "id": "b07bb2fe-3a9b-47d0-864b-99a662d9544b",
+  "lang": "en",
+  "name": "Bazaar Krovod",
+  "collector_number": "7",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever this creature attacks, another target attacking creature gets +0/+2 until end of turn. Untap that creature.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "93c35f9e-3346-4269-b1af-df9f216bfd7a",
+  "id": "f0333d0b-ae42-48aa-83d8-a4f2c7483a46",
+  "lang": "en",
+  "name": "Concordia Pegasus",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "dbba75f5-2404-4bd5-982b-f6c4effa5316",
+  "id": "76960e65-e5c7-4414-b9a5-37d7b2ded4a0",
+  "lang": "en",
+  "name": "Ethereal Armor",
+  "collector_number": "9",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9697cd05-474e-46f3-8bcc-d4b6fb2059a1",
+  "id": "befef095-3429-4dd7-aa01-2f7f619675d4",
+  "lang": "en",
+  "name": "Eyes in the Skies",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create a 1/1 white Bird creature token with flying, then populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "2f810936-2ba6-4c2b-84a0-ff4c1deb026b",
+  "id": "a42d3066-f4ec-4d28-83ab-e48141206c72",
+  "lang": "en",
+  "name": "Fencing Ace",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b9212596-3f65-41c9-9ee8-1f4cec7f0ecf",
+  "id": "657b242c-46cb-44d1-86fd-fb2485144a5b",
+  "lang": "en",
+  "name": "Keening Apparition",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Sacrifice this creature: Destroy target enchantment.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9ba6cec6-97bf-4a83-9ffa-77e187d0945b",
+  "id": "122d821f-c8dd-4a3c-a6d7-b42fe5491f02",
+  "lang": "en",
+  "name": "Knightly Valor",
+  "collector_number": "13",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, create a 2/2 white Knight creature token with vigilance. (Attacking doesn't cause it to tap.)\nEnchanted creature gets +2/+2 and has vigilance.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "dfcf9f38-eb26-4033-b7c0-45ed29417aa5",
+  "id": "21078b6f-a39d-4ec8-879e-ad10d97c3ff6",
+  "lang": "en",
+  "name": "Martial Law",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f38fe1e9-8997-4b63-9109-7513034bac88",
+  "id": "fdfd37ca-e4c9-4674-a75f-15d8ebcce72b",
+  "lang": "en",
+  "name": "Palisade Giant",
+  "collector_number": "15",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "All damage that would be dealt to you and other permanents you control is dealt to this creature instead.",
+  "power": "2",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b800c3e5-4ed9-4603-a987-d830e90cf25e",
+  "id": "11f42791-070a-4e3a-91c8-b801980abb76",
+  "lang": "en",
+  "name": "Phantom General",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit Soldier",
+  "oracle_text": "Creature tokens you control get +1/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3c75234b-e367-46da-8454-be4315f9b9de",
+  "id": "5f1f6178-4071-401f-bd0d-cac0c5967661",
+  "lang": "en",
+  "name": "Precinct Captain",
+  "collector_number": "17",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike\nWhenever this creature deals combat damage to a player, create a 1/1 white Soldier creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "087f9ad7-e74f-40e2-8102-1ed2925d0418",
+  "id": "37c2b1d1-faa0-40fd-82f4-216604ce7635",
+  "lang": "en",
+  "name": "Rest in Peace",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile all graveyards.\nIf a card or token would be put into a graveyard from anywhere, exile it instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "04046ae4-5c51-434b-930c-f3b1d348bf4b",
+  "id": "deccfa48-b8df-4dcc-ba1b-920f8352def7",
+  "lang": "en",
+  "name": "Rootborn Defenses",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Populate. Creatures you control gain indestructible until end of turn. (To populate, create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b4b397a9-85cb-4bdf-8c2e-a151a02a4208",
+  "id": "e6250b31-8592-48b2-a877-3637c9ee7d49",
+  "lang": "en",
+  "name": "Security Blockade",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen this Aura enters, create a 2/2 white Knight creature token with vigilance.\nEnchanted land has \"{T}: Prevent the next 1 damage that would be dealt to you this turn.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "29e8d973-0233-446e-b587-1c7508352642",
+  "id": "9c34c1f5-d509-4c66-ba41-c7958ef5ee44",
+  "lang": "en",
+  "name": "Selesnya Sentry",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elephant Soldier",
+  "oracle_text": "{5}{G}: Regenerate this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "87e4c6ff-f83f-412b-9d23-aac7a57ef6db",
+  "id": "2a41edbe-4c5a-4535-a082-235dc3ffe60a",
+  "lang": "en",
+  "name": "Seller of Songbirds",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "When this creature enters, create a 1/1 white Bird creature token with flying.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "60ff5af4-eb95-4544-9f63-d42c22112486",
+  "id": "77e546ce-f498-4136-9015-bb262c301716",
+  "lang": "en",
+  "name": "Soul Tithe",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant nonland permanent\nAt the beginning of the upkeep of enchanted permanent's controller, that player sacrifices it unless they pay {X}, where X is its mana value.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "92f6c063-a740-4c3c-a60a-569fd298854d",
+  "id": "ce3bd0d8-7e44-4cf2-9012-8ff0bc39417f",
+  "lang": "en",
+  "name": "Sphere of Safety",
+  "collector_number": "24",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0f51ab3d-aae9-4d8d-a881-e8835dcd7866",
+  "id": "1388ce6e-8199-46c1-8ee3-71266b0929bf",
+  "lang": "en",
+  "name": "Sunspire Griffin",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d363e135-0a76-4d0e-b3b7-3293944f392c",
+  "id": "a94801ba-0295-4611-abda-4c6508d69cc3",
+  "lang": "en",
+  "name": "Swift Justice",
+  "collector_number": "26",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gets +1/+0 and gains first strike and lifelink.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a939f01b-afce-4d92-a897-1a6dc3d788c6",
+  "id": "797e45d1-d17d-40c0-bfdf-ec533784e676",
+  "lang": "en",
+  "name": "Trained Caracal",
+  "collector_number": "27",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "97cf544e-ffbf-4730-8cd2-4f1d5be933f2",
+  "id": "d707bdb1-1f8c-4cc0-be01-496f3f03b878",
+  "lang": "en",
+  "name": "Trostani's Judgment",
+  "collector_number": "28",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature, then populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3517abe3-eb18-49af-9f1c-b372d2039d99",
+  "id": "af643949-7a9b-4195-8ab8-d43b1928b85a",
+  "lang": "en",
+  "name": "Aquus Steed",
+  "collector_number": "29",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{2}{U}, {T}: Target creature gets -2/-0 until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "2dfad8c3-1973-4fc8-971d-f66cacd88070",
+  "id": "d998847b-323d-406a-b08e-0da66edcc7b3",
+  "lang": "en",
+  "name": "Blustersquall",
+  "collector_number": "30",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap target creature you don't control.\nOverload {3}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "fd994a26-65ff-43be-8d52-476e887d3ed2",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "31",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "474db5db-914e-474d-b0c2-7987d5986dc3",
+  "id": "1a757425-3cf2-4aca-b415-5ec2d5f753fe",
+  "lang": "en",
+  "name": "Chronic Flooding",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land becomes tapped, its controller mills three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "427ba80d-cfdf-4651-a1eb-89a2125a9217",
+  "id": "a7c2ea6e-7d29-4526-b135-9bbb1eed9d4a",
+  "lang": "en",
+  "name": "Conjured Currency",
+  "collector_number": "33",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you may exchange control of this enchantment and target permanent you neither own nor control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "82184f0a-54a1-4ae0-9b99-2b3450c6e544",
+  "id": "8c8875a3-9f56-4947-9655-aa5d95f06de0",
+  "lang": "en",
+  "name": "Crosstown Courier",
+  "collector_number": "34",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vedalken",
+  "oracle_text": "Whenever this creature deals combat damage to a player, that player mills that many cards.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+  "id": "205c4689-8b02-4d40-9274-3c1fcafa8b82",
+  "lang": "en",
+  "name": "Cyclonic Rift",
+  "collector_number": "35",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent you don't control to its owner's hand.\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6d7be242-a072-40ce-b540-95880506cccd",
+  "id": "08d4a8d7-c136-472f-8146-a1100701ca4f",
+  "lang": "en",
+  "name": "Dispel",
+  "collector_number": "36",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8a960cc2-3802-42bc-ba28-941bfe9743be",
+  "id": "5c31221f-3753-4d5c-905a-6b558ab648ae",
+  "lang": "en",
+  "name": "Doorkeeper",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Homunculus",
+  "oracle_text": "Defender\n{2}{U}, {T}: Target player mills X cards, where X is the number of creatures you control with defender.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "46537bac-b1eb-4c02-ba43-6c6b16c7729c",
+  "id": "e8408a52-d34a-4e03-9312-700dec75d844",
+  "lang": "en",
+  "name": "Downsize",
+  "collector_number": "38",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you don't control gets -4/-0 until end of turn.\nOverload {2}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0d78ba2c-4de0-47d9-b1b9-13dc9de8844b",
+  "id": "7dfddc9d-85f6-4b37-9973-14c69f6818ec",
+  "lang": "en",
+  "name": "Faerie Impostor",
+  "collector_number": "39",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Faerie Rogue",
+  "oracle_text": "Flying\nWhen this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a09cce6f-c957-49d7-af99-a7b2bce786e8",
+  "id": "884afdb3-0d5f-45a1-b57e-6c3760aa0031",
+  "lang": "en",
+  "name": "Hover Barrier",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion Wall",
+  "oracle_text": "Defender, flying",
+  "power": "0",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6f6bb2dd-c888-43bd-b9ef-8bd451ab669b",
+  "id": "5342ec3c-9d26-474a-9df5-c21ac90bb233",
+  "lang": "en",
+  "name": "Inaction Injunction",
+  "collector_number": "41",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8f32ceb2-92c2-4dde-bf73-40bb79c3fcef",
+  "id": "e3cf9dc0-0a12-459c-88e2-97ed94653058",
+  "lang": "en",
+  "name": "Inspiration",
+  "collector_number": "42",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5101fa05-3cca-499c-8c48-198ba0f8c672",
+  "id": "019ba84d-d236-45c5-a8ad-75def7736d0c",
+  "lang": "en",
+  "name": "Isperia's Skywatch",
+  "collector_number": "43",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vedalken Knight",
+  "oracle_text": "Flying\nWhen this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Detain"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "2274c7ae-5a40-4fd4-a4ac-6f56b23034e4",
+  "id": "d4df3a38-678e-42dc-a3fd-d1d399368f07",
+  "lang": "en",
+  "name": "Jace, Architect of Thought",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "+1: Until your next turn, whenever a creature an opponent controls attacks, it gets -1/-0 until end of turn.\n−2: Reveal the top three cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other on the bottom of your library in any order.\n−8: For each player, search that player's library for a nonland card and exile it, then that player shuffles. You may cast those cards without paying their mana costs.",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "02d998a6-0afd-4be1-a209-05618fcc43ea",
+  "id": "d9859344-4efc-4b87-a3fb-147e496cee68",
+  "lang": "en",
+  "name": "Mizzium Skin",
+  "collector_number": "45",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +0/+1 and gains hexproof until end of turn.\nOverload {1}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c1459d75-2bc2-4dae-8c7e-4e759a4dffc9",
+  "id": "3dfd97b3-d83e-406f-af45-40eec6347462",
+  "lang": "en",
+  "name": "Paralyzing Grasp",
+  "collector_number": "46",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5f928e54-3027-4f2f-9fef-d63b9ca416aa",
+  "id": "59b09c16-f611-4c90-a990-e22bf46bd0e2",
+  "lang": "en",
+  "name": "Psychic Spiral",
+  "collector_number": "47",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Shuffle all cards from your graveyard into your library. Target player mills that many cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "cc300649-ae50-47e7-ad0f-ffbdffddb989",
+  "id": "749961e6-b135-4629-ae9d-124de0d70db9",
+  "lang": "en",
+  "name": "Runewing",
+  "collector_number": "48",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature dies, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "fe1b0b19-0994-4bc7-ab6c-d1419d274f40",
+  "id": "9cd77575-fedc-45b1-a53b-dfed0f34c875",
+  "lang": "en",
+  "name": "Search the City",
+  "collector_number": "49",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile the top five cards of your library.\nWhenever you play a card with the same name as one of the exiled cards, you may put one of those cards with that name into its owner's hand. Then if there are no cards exiled with this enchantment, sacrifice it. If you do, take an extra turn after this one.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9bc6d4ac-6fca-4574-9cd8-10a5528575b3",
+  "id": "5839556c-6635-44c4-96ed-666e4466b929",
+  "lang": "en",
+  "name": "Skyline Predator",
+  "collector_number": "50",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e67e3cf1-6da9-4b52-a945-47bf54f69ffa",
+  "id": "32602ed9-c0a7-4498-a333-235eaae628df",
+  "lang": "en",
+  "name": "Soulsworn Spirit",
+  "collector_number": "51",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked.\nWhen this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "690df8d2-9538-4c51-b730-cee09ad0ef1c",
+  "id": "31a0cae5-925f-4d00-a4da-1db8bae5511b",
+  "lang": "en",
+  "name": "Sphinx of the Chimes",
+  "collector_number": "52",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nDiscard two nonland cards with the same name: Draw four cards.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8f9535f2-f00c-40d3-9997-d1c0ece15f9f",
+  "id": "30ae7001-4d0f-4160-b41c-2fcb83fdb60b",
+  "lang": "en",
+  "name": "Stealer of Secrets",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "318f7f70-e374-40ef-8afb-3389c10461d8",
+  "id": "ba6f218f-83b0-4b68-a00f-0327cd79f32a",
+  "lang": "en",
+  "name": "Syncopate",
+  "collector_number": "54",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "4fee183e-973e-4be7-bb68-3e1c0c6bfb5b",
+  "id": "5d759d6f-daf0-47f4-8a35-81c9d6437495",
+  "lang": "en",
+  "name": "Tower Drake",
+  "collector_number": "55",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\n{W}: This creature gets +0/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6686b897-64a9-4482-9563-57c88bc83d71",
+  "id": "23723bc7-a68e-4810-bc87-60df916cbb8a",
+  "lang": "en",
+  "name": "Voidwielder",
+  "collector_number": "56",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may return target creature to its owner's hand.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1ad6339d-6206-49bf-bf97-05e6d3bcaab7",
+  "id": "f796e320-9898-45d4-9d7a-6d35de53c9ab",
+  "lang": "en",
+  "name": "Assassin's Strike",
+  "collector_number": "57",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Its controller discards a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1b0b5264-2810-4ac5-8b2e-8abbf4016287",
+  "id": "53b36fba-6a0e-4f03-8bee-03919062537f",
+  "lang": "en",
+  "name": "Catacomb Slug",
+  "collector_number": "58",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Slug",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c6a2e410-b182-48d1-aeb2-bc8de27e9cd2",
+  "id": "013d5260-f906-4f6a-97ed-725197743b60",
+  "lang": "en",
+  "name": "Cremate",
+  "collector_number": "59",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target card from a graveyard.\nDraw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "894979ba-e4c7-4914-b0d3-133cbaed38c2",
+  "id": "70639887-bdba-4879-a3f8-c716f97fc325",
+  "lang": "en",
+  "name": "Daggerdrome Imp",
+  "collector_number": "60",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7191f765-6e66-4bc4-8aa8-85280ac61d1e",
+  "id": "2167cc6d-ddb5-4f13-8905-a0c5123b852a",
+  "lang": "en",
+  "name": "Dark Revenant",
+  "collector_number": "61",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature dies, put it on top of its owner's library.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5cee3505-0291-4f1b-9e5f-2909a31acd8e",
+  "id": "909a0a38-2c22-4b49-8938-1a8162c077e6",
+  "lang": "en",
+  "name": "Dead Reveler",
+  "collector_number": "62",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unleash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ef75be00-1a88-47a1-a1ae-fe2c9881a798",
+  "id": "8242fade-754c-4404-b3fb-f3cccf84b3b6",
+  "lang": "en",
+  "name": "Desecration Demon",
+  "collector_number": "63",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nAt the beginning of each combat, any opponent may sacrifice a creature of their choice. If a player does, tap this creature and put a +1/+1 counter on it.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "79aa86f5-bee4-498c-a0cd-719c05b136b2",
+  "id": "bca53097-108d-457e-831c-e3d6cb499a41",
+  "lang": "en",
+  "name": "Destroy the Evidence",
+  "collector_number": "64",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Its controller reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "13aeccd5-cca2-4249-904d-d5516f977440",
+  "id": "e150896e-8745-42ac-894b-8f42a92bd7a7",
+  "lang": "en",
+  "name": "Deviant Glee",
+  "collector_number": "65",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 and has \"{R}: This creature gains trample until end of turn.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b6d39905-e074-4517-b806-d081d1069f74",
+  "id": "4d7251f3-df66-4611-a84c-1897f74431f7",
+  "lang": "en",
+  "name": "Drainpipe Vermin",
+  "collector_number": "66",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "When this creature dies, you may pay {B}. If you do, target player discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "892c8fd1-9553-4ced-84ec-9fc35c314c76",
+  "id": "47b38c68-8e72-4afc-bb5e-0b40880fdda9",
+  "lang": "en",
+  "name": "Grave Betrayal",
+  "collector_number": "67",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you don't control dies, return it to the battlefield under your control with an additional +1/+1 counter on it at the beginning of the next end step. That creature is a black Zombie in addition to its other colors and types.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1adcc4a8-b2dd-4d9a-bded-188b81c84a10",
+  "id": "1a5ae3f5-5466-4058-a2cd-1a036cb38a8e",
+  "lang": "en",
+  "name": "Grim Roustabout",
+  "collector_number": "68",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\n{1}{B}: Regenerate this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Unleash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f713a6b4-bd9c-4bc3-9e00-26ecf16e4a92",
+  "id": "53f29821-902e-41bc-97a2-6fc7a710cbdb",
+  "lang": "en",
+  "name": "Launch Party",
+  "collector_number": "69",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDestroy target creature. Its controller loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+  "id": "5261ab4b-dfe7-4761-a71c-44a893fc4a69",
+  "lang": "en",
+  "name": "Mind Rot",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "33c3a6be-8cae-4de8-9d9b-43216d727e93",
+  "id": "b421dcc9-0299-416d-86bc-c70ef49bcf98",
+  "lang": "en",
+  "name": "Necropolis Regent",
+  "collector_number": "71",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nWhenever a creature you control deals combat damage to a player, put that many +1/+1 counters on it.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "08d27af8-7178-4694-8621-fabac54c8f0a",
+  "id": "9a96c83d-96d9-4f8f-8020-77990130ad81",
+  "lang": "en",
+  "name": "Ogre Jailbreaker",
+  "collector_number": "72",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Rogue",
+  "oracle_text": "Defender\nThis creature can attack as though it didn't have defender as long as you control a Gate.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5632c2df-71e6-41b7-b8f5-c683812cc0e2",
+  "id": "170693f5-13db-4191-99b1-e527ffb5b88e",
+  "lang": "en",
+  "name": "Pack Rat",
+  "collector_number": "73",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "Pack Rat's power and toughness are each equal to the number of Rats you control.\n{2}{B}, Discard a card: Create a token that's a copy of this creature.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3ba3405d-8c9a-4a80-811d-529cd3cb657f",
+  "id": "2c101171-a988-4c1d-9954-634e2f1c6f01",
+  "lang": "en",
+  "name": "Perilous Shadow",
+  "collector_number": "74",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Shade",
+  "oracle_text": "{1}{B}: This creature gets +2/+2 until end of turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5d111adc-a91a-437d-8aac-3b246e980bd8",
+  "id": "0ae7ba14-c901-4266-ae31-812e001916d3",
+  "lang": "en",
+  "name": "Sewer Shambler",
+  "collector_number": "75",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nScavenge {2}{B} ({2}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scavenge",
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9e3f5d0b-103f-40e2-beb5-26b1fcb136f3",
+  "id": "dfd08894-2534-4114-9365-40809ba95eb2",
+  "lang": "en",
+  "name": "Shrieking Affliction",
+  "collector_number": "76",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0cf742c1-feb5-4108-9976-37fa58528212",
+  "id": "6f0fea13-63cf-4574-8752-3c357eee4524",
+  "lang": "en",
+  "name": "Slum Reaper",
+  "collector_number": "77",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "aad212b2-57ba-4e70-869b-636842eb7a88",
+  "id": "7b562269-e6ec-4f8d-844e-26b272248d9d",
+  "lang": "en",
+  "name": "Stab Wound",
+  "collector_number": "78",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -2/-2.\nAt the beginning of the upkeep of enchanted creature's controller, that player loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "81674138-08d0-4126-9e6d-27f6e7dd2403",
+  "id": "47240ed3-f256-45fb-ab38-7b07e672d2ed",
+  "lang": "en",
+  "name": "Tavern Swindler",
+  "collector_number": "79",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0dfbee5a-0dc6-4f5b-abbd-9d8601de7107",
+  "id": "1998135c-7b7f-402b-a8a5-4f4af131b1bc",
+  "lang": "en",
+  "name": "Terrus Wurm",
+  "collector_number": "80",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Zombie Wurm",
+  "oracle_text": "Scavenge {6}{B} ({6}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scavenge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f13f5705-e3e0-4e1e-a5b3-61e04e23a374",
+  "id": "a9f32204-eda7-4184-92e5-9da8b15b2359",
+  "lang": "en",
+  "name": "Thrill-Kill Assassin",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "Deathtouch\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unleash",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d740453b-d8f8-48d0-8c50-72a7cdb791b5",
+  "id": "d2b4912a-83a2-4870-8fac-81fa79da2830",
+  "lang": "en",
+  "name": "Ultimate Price",
+  "collector_number": "82",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target monocolored creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "39c10798-9dfc-47a2-9da3-b4038509aebe",
+  "id": "19c52e3b-b3b8-4243-96fe-fa4c8eea7c59",
+  "lang": "en",
+  "name": "Underworld Connections",
+  "collector_number": "83",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}, Pay 1 life: Draw a card.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e29012bb-4a1d-409e-8db9-50920fdf68a2",
+  "id": "adcbd7ee-8958-46fe-abb0-e899e7d2e654",
+  "lang": "en",
+  "name": "Zanikev Locust",
+  "collector_number": "84",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nScavenge {2}{B}{B} ({2}{B}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Scavenge"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "762f891e-5d88-42b0-8abf-c69f3421011b",
+  "id": "ae12fd10-c13e-4777-a233-96204ec75ac1",
+  "lang": "en",
+  "name": "Annihilating Fire",
+  "collector_number": "85",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Annihilating Fire deals 3 damage to any target. If a creature dealt damage this way would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ab9f03b4-eb67-4709-904d-abf4d491f0ee",
+  "id": "1f61b1a3-4b3b-4490-a9dc-17aac258cbda",
+  "lang": "en",
+  "name": "Ash Zealot",
+  "collector_number": "86",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "First strike, haste\nWhenever a player casts a spell from a graveyard, this creature deals 3 damage to that player.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b9dd5841-7e4b-40bf-9969-e8fb5df46763",
+  "id": "a7b40f74-893f-4bfc-87b2-7f8df4c912d8",
+  "lang": "en",
+  "name": "Batterhorn",
+  "collector_number": "87",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, you may destroy target artifact.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "667dae0b-5006-4e38-be80-eae79c2a2a95",
+  "id": "5da4a644-9809-4591-9007-6b70b5f9d923",
+  "lang": "en",
+  "name": "Bellows Lizard",
+  "collector_number": "88",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "{1}{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5f83fd2f-c4cb-4bcf-a4db-0238df251740",
+  "id": "a8c468cd-1255-4257-9a69-c6b40a27c427",
+  "lang": "en",
+  "name": "Bloodfray Giant",
+  "collector_number": "89",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Trample\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Unleash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "31e99241-592d-4be4-9ef3-6dde522b1885",
+  "id": "c70a702a-c9be-4bee-9087-22b5905f783a",
+  "lang": "en",
+  "name": "Chaos Imps",
+  "collector_number": "90",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\nThis creature has trample as long as it has a +1/+1 counter on it.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Unleash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6d4ed1f2-0918-444c-95ef-d58beb5aa216",
+  "id": "4e038376-801f-454e-a635-0e2d58ccbf7c",
+  "lang": "en",
+  "name": "Cobblebrute",
+  "collector_number": "91",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "61869f52-51a8-4126-af06-5f5c3d80c28c",
+  "id": "e612a032-39be-44cd-a78c-29f89dc384b0",
+  "lang": "en",
+  "name": "Dynacharge",
+  "collector_number": "92",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +2/+0 until end of turn.\nOverload {2}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "99fd4b51-1698-4168-9366-a6ea2df22361",
+  "id": "5ed81ee8-d5e4-4127-876e-9bff81f9c726",
+  "lang": "en",
+  "name": "Electrickery",
+  "collector_number": "93",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Electrickery deals 1 damage to target creature you don't control.\nOverload {1}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5eae77d0-7653-4b07-a701-aabea13991bf",
+  "id": "3a3e2b45-b086-4ffd-aa1a-1d03046e0d61",
+  "lang": "en",
+  "name": "Explosive Impact",
+  "collector_number": "94",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Explosive Impact deals 5 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9ccb6ce8-ccb6-4809-a1cc-cebd38744815",
+  "id": "e4ec8ada-09a6-449a-ac4a-7d3acbd08014",
+  "lang": "en",
+  "name": "Goblin Rally",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create four 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "dbe3e317-3c39-4b38-ae06-eae02a910c37",
+  "id": "56ba132f-95fc-4b99-a1dc-ebe6f622bb41",
+  "lang": "en",
+  "name": "Gore-House Chainwalker",
+  "collector_number": "96",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Unleash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "fc5d0e18-2d10-47df-9742-2ea6c6d44431",
+  "id": "8e622878-0aea-4401-873e-d34bf05ee98d",
+  "lang": "en",
+  "name": "Guild Feud",
+  "collector_number": "97",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c6bdaf76-6a03-4695-9c4b-f040e73435af",
+  "id": "9d8590ea-512c-4e09-97cc-7f07d0706f2b",
+  "lang": "en",
+  "name": "Guttersnipe",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, this creature deals 2 damage to each opponent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "84dffb4b-02d7-48e4-9a95-43f88cd52bf3",
+  "id": "b9d4aa15-a3c2-42a3-a87a-443e7dd20c04",
+  "lang": "en",
+  "name": "Lobber Crew",
+  "collector_number": "99",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Defender\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast a multicolored spell, untap this creature.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7576bfba-eb4f-4d3e-aec5-52daee84d1d6",
+  "id": "e22959dc-8759-454e-80b9-623a799af354",
+  "lang": "en",
+  "name": "Minotaur Aggressor",
+  "collector_number": "100",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Minotaur Berserker",
+  "oracle_text": "First strike, haste",
+  "power": "6",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "48ddba1e-2ad7-463f-9307-d2379a800e51",
+  "id": "d4ded88d-2688-4f5e-a8b2-16216cf9c792",
+  "lang": "en",
+  "name": "Mizzium Mortars",
+  "collector_number": "101",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Mizzium Mortars deals 4 damage to target creature you don't control.\nOverload {3}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "cdce8b86-81e3-443c-af91-f6b4f62f5b59",
+  "id": "37a6290c-a0a8-4032-972b-84a7eef04dae",
+  "lang": "en",
+  "name": "Pursuit of Flight",
+  "collector_number": "102",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has \"{U}: This creature gains flying until end of turn.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8da5c156-3688-4d6e-b5c4-95c082d1b426",
+  "id": "6cff95b7-79eb-4796-9a01-31ff355681ab",
+  "lang": "en",
+  "name": "Pyroconvergence",
+  "collector_number": "103",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a multicolored spell, this enchantment deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b7093835-0f84-4ea4-b228-2e39bd2642ab",
+  "id": "15d13d35-b5f7-4d3d-a1fa-84178b28acae",
+  "lang": "en",
+  "name": "Racecourse Fury",
+  "collector_number": "104",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: Target creature gains haste until end of turn.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3baee36b-d64f-448c-ae45-c1ec124c92ec",
+  "id": "7c511805-3392-4033-8679-811711a0aaca",
+  "lang": "en",
+  "name": "Splatter Thug",
+  "collector_number": "105",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "First strike\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Unleash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "95385d84-550c-4d6c-a889-62bdbc1d518d",
+  "id": "9a19d3b8-80d0-480f-8900-47be527d0e53",
+  "lang": "en",
+  "name": "Street Spasm",
+  "collector_number": "106",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Street Spasm deals X damage to target creature without flying you don't control.\nOverload {X}{X}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "35df2d01-2f9f-49a7-8fa1-cfaa52e5c7b6",
+  "id": "a6e750f9-ad86-4d60-98a3-78d11cd52cd1",
+  "lang": "en",
+  "name": "Survey the Wreckage",
+  "collector_number": "107",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Create a 1/1 red Goblin creature token.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ee11cecc-4772-4bb2-9af8-a2a99eb037f9",
+  "id": "44af9170-bd99-4fde-b673-62d988312b2d",
+  "lang": "en",
+  "name": "Tenement Crasher",
+  "collector_number": "108",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Haste",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "92d2df7e-9f5c-4c28-a891-b69010bc0001",
+  "id": "d4456951-844a-4847-b933-c32cfafbfef0",
+  "lang": "en",
+  "name": "Traitorous Instinct",
+  "collector_number": "109",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gets +2/+0 and gains haste.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "05a6a571-643e-429e-8e5c-1c3f8b0dc746",
+  "id": "f17c6478-dd80-4854-9560-bfc5ef597872",
+  "lang": "en",
+  "name": "Utvara Hellkite",
+  "collector_number": "110",
+  "mana_cost": "{6}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3567c3c8-b3c7-45b7-935b-b1fdbc973720",
+  "id": "5925c559-3e3c-481b-ba95-20a405cbffce",
+  "lang": "en",
+  "name": "Vandalblast",
+  "collector_number": "111",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact you don't control.\nOverload {4}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "18b09c2d-20cb-40e9-8209-8a1ec2edde97",
+  "id": "bf4c2d22-9c36-42cc-854d-f96410bb5cf1",
+  "lang": "en",
+  "name": "Viashino Racketeer",
+  "collector_number": "112",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard Rogue",
+  "oracle_text": "When this creature enters, you may discard a card. If you do, draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6bac1495-16cf-4e1e-9126-482f85322c78",
+  "id": "ec3c023c-037e-495a-b7df-32be42a75f36",
+  "lang": "en",
+  "name": "Aerial Predation",
+  "collector_number": "113",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying. You gain 2 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "2ceb76e2-1692-48fc-ab20-9587d1374172",
+  "id": "f99dc8ff-932c-4d56-9253-99ce9e145306",
+  "lang": "en",
+  "name": "Archweaver",
+  "collector_number": "114",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach, trample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "060e0378-e335-4b3d-82aa-ae36639339f6",
+  "id": "725584fe-9e97-4020-89b1-5e5b45a5beb2",
+  "lang": "en",
+  "name": "Axebane Guardian",
+  "collector_number": "115",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Defender\n{T}: Add X mana in any combination of colors, where X is the number of creatures you control with defender.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a45d7135-c042-40d9-818c-74fa1c7af8ad",
+  "id": "bfce7c02-ccc3-44cd-8087-627eaa6a072e",
+  "lang": "en",
+  "name": "Axebane Stag",
+  "collector_number": "116",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "6dfcc4bb-7cd5-4b3e-ad79-3c246a3af2a8",
+  "id": "59bd1534-52d1-4946-b430-d26f039a9067",
+  "lang": "en",
+  "name": "Brushstrider",
+  "collector_number": "117",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b47fd32d-1a56-414f-9d91-ddd46d4b5ac7",
+  "id": "08598b2b-6fd2-4a1d-8d74-7ca6d93ad382",
+  "lang": "en",
+  "name": "Centaur's Herald",
+  "collector_number": "118",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "{2}{G}, Sacrifice this creature: Create a 3/3 green Centaur creature token.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0765c18b-25a0-4f79-aa1e-7adba7f5c91e",
+  "id": "214dc9c1-154d-4c35-845d-dd2928f1e142",
+  "lang": "en",
+  "name": "Chorus of Might",
+  "collector_number": "119",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gets +1/+1 for each creature you control and gains trample.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1498f5a1-6df7-4f80-9470-c93528b64a9c",
+  "id": "6ad03e99-25d3-4a09-819b-9192dfd8c9d2",
+  "lang": "en",
+  "name": "Deadbridge Goliath",
+  "collector_number": "120",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Scavenge {4}{G}{G} ({4}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scavenge"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d0db5996-f749-48d2-8fb3-a69104113828",
+  "id": "fa82c57d-4bb9-407c-b973-7abc793b6f47",
+  "lang": "en",
+  "name": "Death's Presence",
+  "collector_number": "121",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control dies, put X +1/+1 counters on target creature you control, where X is the power of the creature that died.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f5126c01-f765-44f4-9ced-0fc157f8b897",
+  "id": "e4812e81-beca-4afc-b2f2-24d5ab27abff",
+  "lang": "en",
+  "name": "Drudge Beetle",
+  "collector_number": "122",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Scavenge {5}{G} ({5}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scavenge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "fde7645a-5f02-4d5f-b38c-8390f325899e",
+  "id": "83b35961-f4d5-4e14-a793-335147110627",
+  "lang": "en",
+  "name": "Druid's Deliverance",
+  "collector_number": "123",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt to you this turn. Populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0f539127-535f-4e0d-abaa-e884521098d2",
+  "id": "5dabcc2f-7536-44e3-a495-bbfc526fdc5d",
+  "lang": "en",
+  "name": "Gatecreeper Vine",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant",
+  "oracle_text": "Defender\nWhen this creature enters, you may search your library for a basic land card or a Gate card, reveal it, put it into your hand, then shuffle.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+  "id": "7b1f6503-e4b2-4085-92cd-e9c522b4b10d",
+  "lang": "en",
+  "name": "Giant Growth",
+  "collector_number": "125",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "765a12fc-9b66-4bb7-88f6-6e7bd2d2f8c7",
+  "id": "465d8a63-0ced-4aec-be34-2098b72c8af6",
+  "lang": "en",
+  "name": "Gobbling Ooze",
+  "collector_number": "126",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "{G}, Sacrifice another creature: Put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "9fb2eb66-d33b-40e8-9d0d-06d73650a9ac",
+  "id": "511a42a8-71ce-476f-98fa-fc0dc822edcf",
+  "lang": "en",
+  "name": "Golgari Decoy",
+  "collector_number": "127",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Rogue",
+  "oracle_text": "All creatures able to block this creature do so.\nScavenge {3}{G}{G} ({3}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scavenge"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8c069834-ed89-4298-989b-e67036d56196",
+  "id": "7b8d33ed-9ca2-41d1-ba35-fdeb5b88ad44",
+  "lang": "en",
+  "name": "Horncaller's Chant",
+  "collector_number": "128",
+  "mana_cost": "{7}{G}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 4/4 green Rhino creature token with trample, then populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "55195474-c7ea-4c0a-b504-af15e64ec7e9",
+  "id": "2f319d57-7a54-4b10-86d4-58d7b3994844",
+  "lang": "en",
+  "name": "Korozda Monitor",
+  "collector_number": "129",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Trample\nScavenge {5}{G}{G} ({5}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scavenge",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7c699180-d18e-4599-acd1-27b951d82136",
+  "id": "d7592d88-64e8-4a31-b00a-f65d4b1867fc",
+  "lang": "en",
+  "name": "Mana Bloom",
+  "collector_number": "130",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "This enchantment enters with X charge counters on it.\nRemove a charge counter from this enchantment: Add one mana of any color. Activate only once each turn.\nAt the beginning of your upkeep, if this enchantment has no charge counters on it, return it to its owner's hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1fa94925-04e5-4073-91af-1857dbc09991",
+  "id": "08274d1b-52b7-46c1-8f93-7631d2e21def",
+  "lang": "en",
+  "name": "Oak Street Innkeeper",
+  "collector_number": "131",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "During turns other than yours, tapped creatures you control have hexproof.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "33e87ab4-f680-4463-a48d-289fed7e196e",
+  "id": "51daaf9b-d8a8-49a6-94e1-0c8be2c6188b",
+  "lang": "en",
+  "name": "Rubbleback Rhino",
+  "collector_number": "132",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rhino",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0acbc9a6-0de0-4096-b35c-1a586a1312ea",
+  "id": "0fa74aae-e857-410c-8836-953c8623d0b0",
+  "lang": "en",
+  "name": "Savage Surge",
+  "collector_number": "133",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn. Untap that creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7537b482-7626-4b65-8b67-53b99baf1872",
+  "id": "b6f52ac7-933f-4b31-8576-338f5dcf4285",
+  "lang": "en",
+  "name": "Seek the Horizon",
+  "collector_number": "134",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e01c8122-9159-4f28-ac6c-338bd889650e",
+  "id": "44a439e8-d586-4995-abfc-3dee5c860968",
+  "lang": "en",
+  "name": "Slime Molding",
+  "collector_number": "135",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create an X/X green Ooze creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "fef48e69-ab4d-4364-be41-7560440afc18",
+  "id": "a2517d74-0589-49dc-88f1-1fc02b27bc9d",
+  "lang": "en",
+  "name": "Stonefare Crocodile",
+  "collector_number": "136",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Crocodile",
+  "oracle_text": "{2}{B}: This creature gains lifelink until end of turn. (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "78bc8b7c-ca94-485c-b7bf-53c3724b7339",
+  "id": "c6049e92-6c52-44be-a3c7-aa8e8bf9c10a",
+  "lang": "en",
+  "name": "Towering Indrik",
+  "collector_number": "137",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "2772e3cc-10e0-420f-b183-71ebaf3580e1",
+  "id": "393c230f-5bc3-4b71-b5ac-81d5ce227df5",
+  "lang": "en",
+  "name": "Urban Burgeoning",
+  "collector_number": "138",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"Untap this land during each other player's untap step.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "52058c39-4edf-40f5-af18-e6de93f302a3",
+  "id": "a4d4ef98-949b-49db-b4f9-a070f8b4ff47",
+  "lang": "en",
+  "name": "Wild Beastmaster",
+  "collector_number": "139",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Whenever this creature attacks, each other creature you control gets +X/+X until end of turn, where X is this creature's power.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "254f87cc-e0c2-484d-b5e8-1ea8c366990c",
+  "id": "543d55cb-3a6b-4620-af25-10ae74ed32c4",
+  "lang": "en",
+  "name": "Worldspine Wurm",
+  "collector_number": "140",
+  "mana_cost": "{8}{G}{G}{G}",
+  "cmc": 11.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Trample\nWhen this creature dies, create three 5/5 green Wurm creature tokens with trample.\nWhen Worldspine Wurm is put into a graveyard from anywhere, shuffle it into its owner's library.",
+  "power": "15",
+  "toughness": "15",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "1c747fe2-289e-492a-a846-aa77707e2dc3",
+  "id": "3b1e92b4-6e53-4dba-a572-c67e01965ac5",
+  "lang": "en",
+  "name": "Abrupt Decay",
+  "collector_number": "141",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nDestroy target nonland permanent with mana value 3 or less.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "27ecb717-6251-4066-b57e-7070e9e44bbf",
+  "id": "bf91d847-4a87-4a65-8d6d-e20d538c5cec",
+  "lang": "en",
+  "name": "Archon of the Triumvirate",
+  "collector_number": "142",
+  "mana_cost": "{5}{W}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Archon",
+  "oracle_text": "Flying\nWhenever this creature attacks, detain up to two target nonland permanents your opponents control. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Detain"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "33598888-0367-4085-9415-f4e21da08354",
+  "id": "50cb4bf3-70d1-4acc-a1fb-49f4ea74ca16",
+  "lang": "en",
+  "name": "Armada Wurm",
+  "collector_number": "143",
+  "mana_cost": "{2}{G}{G}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Trample\nWhen this creature enters, create a 5/5 green Wurm creature token with trample.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c0c96c7a-02d8-40cb-a08b-4a2a3b631eef",
+  "id": "9580a40b-b413-4f0d-9b38-13903a9d367d",
+  "lang": "en",
+  "name": "Auger Spree",
+  "collector_number": "144",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/-4 until end of turn.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e7592863-4aee-47b3-9abf-4b863ab0b6ec",
+  "id": "26adc211-d089-4102-91e5-225bbeb5f382",
+  "lang": "en",
+  "name": "Azorius Charm",
+  "collector_number": "145",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Creatures you control gain lifelink until end of turn.\n• Draw a card.\n• Put target attacking or blocking creature on top of its owner's library.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e1635acd-ed1e-4038-a11a-6518df285253",
+  "id": "c6df8f4d-a07a-4664-878d-efec8b2affb9",
+  "lang": "en",
+  "name": "Call of the Conclave",
+  "collector_number": "146",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Centaur creature token.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "34ae5b49-f8bf-4aa8-bb62-92d6d3118b26",
+  "id": "d8ada7ce-c693-48f0-a6e3-766f61d93370",
+  "lang": "en",
+  "name": "Carnival Hellsteed",
+  "collector_number": "147",
+  "mana_cost": "{4}{B}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Nightmare Horse",
+  "oracle_text": "First strike, haste\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Haste",
+   "Unleash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ff435f84-73ab-4a16-8af6-6576af4e4edb",
+  "id": "833835d1-9beb-4ad8-b675-7adebdbd7d82",
+  "lang": "en",
+  "name": "Centaur Healer",
+  "collector_number": "148",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur Cleric",
+  "oracle_text": "When this creature enters, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "daf22b20-3d87-429c-99fe-2f3d4c6fee24",
+  "id": "dbfc2748-351f-4b5d-8a7e-bc51851578bb",
+  "lang": "en",
+  "name": "Chemister's Trick",
+  "collector_number": "149",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you don't control gets -2/-0 until end of turn and attacks this turn if able.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7f7049e8-49ed-46da-89f7-1e40aefb3b0c",
+  "id": "53c84c4d-e6d6-4eac-9d14-5b6cba914c3d",
+  "lang": "en",
+  "name": "Collective Blessing",
+  "collector_number": "150",
+  "mana_cost": "{3}{G}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control get +3/+3.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d52e9255-62e7-479f-8def-e92b96efdb89",
+  "id": "59965953-1522-4103-9a6c-5534205d34d9",
+  "lang": "en",
+  "name": "Common Bond",
+  "collector_number": "151",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature.\nPut a +1/+1 counter on target creature.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ca0cc02b-b106-4eca-9388-d4b48dd3be49",
+  "id": "b35a8efe-2a3e-4060-9134-d4150e4bdf28",
+  "lang": "en",
+  "name": "Corpsejack Menace",
+  "collector_number": "152",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8c983da8-1436-4c06-af9c-91b72cab48c1",
+  "id": "94e4b773-40a4-4272-85dd-f728ada22748",
+  "lang": "en",
+  "name": "Counterflux",
+  "collector_number": "153",
+  "mana_cost": "{U}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nCounter target spell you don't control.\nOverload {1}{U}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "23674648-d1a0-437d-8a0b-4173c75b4507",
+  "id": "f027ceb0-5d2b-4cf6-87ad-e6b9b1e20634",
+  "lang": "en",
+  "name": "Coursers' Accord",
+  "collector_number": "154",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Centaur creature token, then populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0a0b376d-7824-4ba5-8bc9-bc0be12800c5",
+  "id": "afee5464-83b7-4d7a-b407-9ee7de21535b",
+  "lang": "en",
+  "name": "Detention Sphere",
+  "collector_number": "155",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, you may exile target nonland permanent not named Detention Sphere and all other permanents with the same name as that permanent.\nWhen this enchantment leaves the battlefield, return the exiled cards to the battlefield under their owner's control.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a5386844-ea24-48ee-9337-ae10bcfddfb9",
+  "id": "041afd23-1ecc-4cca-9244-fe42203ad689",
+  "lang": "en",
+  "name": "Dramatic Rescue",
+  "collector_number": "156",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. You gain 2 life.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d685799f-cc1a-40d6-9df6-d05b8b1f5b13",
+  "id": "a83945c6-4dc6-4d9a-9bc2-2d4a264e5422",
+  "lang": "en",
+  "name": "Dreadbore",
+  "collector_number": "157",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature or planeswalker.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "71358110-4e28-4794-befa-ea6e27e720ef",
+  "id": "28d42d6a-e9a0-449e-9b31-436c09b7c1ba",
+  "lang": "en",
+  "name": "Dreg Mangler",
+  "collector_number": "158",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Plant Zombie",
+  "oracle_text": "Haste\nScavenge {3}{B}{G} ({3}{B}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Scavenge",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "08bc10fd-8901-4836-ad4d-a867e1bcba77",
+  "id": "42f0b68a-de4b-4c0c-98ac-a812017f88a7",
+  "lang": "en",
+  "name": "Epic Experiment",
+  "collector_number": "159",
+  "mana_cost": "{X}{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile the top X cards of your library. You may cast instant and sorcery spells with mana value X or less from among them without paying their mana costs. Then put all cards exiled this way that weren't cast into your graveyard.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f51ed0b4-c144-458e-b97c-618b9e1cf25d",
+  "id": "a98609dc-ea90-4c7e-a191-5e5d0ba16847",
+  "lang": "en",
+  "name": "Essence Backlash",
+  "collector_number": "160",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell. Essence Backlash deals damage equal to that spell's power to its controller.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5ad33099-0392-4f68-a4c5-7fa3ef2d473e",
+  "id": "64f42848-963b-4b16-aeec-66d0f349758b",
+  "lang": "en",
+  "name": "Fall of the Gavel",
+  "collector_number": "161",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. You gain 5 life.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bf5765e0-def0-4ddf-9cd7-083feae71660",
+  "id": "9cb5cb63-e7ec-4fc3-a389-4d8b5a4b96b9",
+  "lang": "en",
+  "name": "Firemind's Foresight",
+  "collector_number": "162",
+  "mana_cost": "{5}{U}{R}",
+  "cmc": 7.0,
+  "type_line": "Instant",
+  "oracle_text": "Search your library for an instant card with mana value 3, reveal it, and put it into your hand. Then repeat this process for instant cards with mana values 2 and 1. Then shuffle.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "81f06f84-1580-43c0-89d5-08d34541a519",
+  "id": "79fb620f-4057-4f60-94b9-56ab855be974",
+  "lang": "en",
+  "name": "Goblin Electromancer",
+  "collector_number": "163",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Wizard",
+  "oracle_text": "Instant and sorcery spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f0ab7166-9fcf-46e5-af2c-b7f628db4789",
+  "id": "48fce388-eefc-4234-8dd9-1260c1ba97eb",
+  "lang": "en",
+  "name": "Golgari Charm",
+  "collector_number": "164",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• All creatures get -1/-1 until end of turn.\n• Destroy target enchantment.\n• Regenerate each creature you control.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a89ebf63-63c9-42cd-98b4-ec852cd9b0a8",
+  "id": "dcb5eb2a-ae7a-4416-970c-6e9306689c88",
+  "lang": "en",
+  "name": "Grisly Salvage",
+  "collector_number": "165",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal the top five cards of your library. You may put a creature or land card from among them into your hand. Put the rest into your graveyard.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "af0dd100-67f0-4d7c-a65b-b2c7149288f7",
+  "id": "04560623-c768-4273-a40d-7e3f39e832cf",
+  "lang": "en",
+  "name": "Havoc Festival",
+  "collector_number": "166",
+  "mana_cost": "{4}{B}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players can't gain life.\nAt the beginning of each player's upkeep, that player loses half their life, rounded up.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e13c1703-1184-4a8c-9310-f11e4e673597",
+  "id": "4984a089-84af-4387-9a0d-819b119b5565",
+  "lang": "en",
+  "name": "Hellhole Flailer",
+  "collector_number": "167",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\n{2}{B}{R}, Sacrifice this creature: It deals damage equal to its power to target player or planeswalker.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Unleash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "beab66e0-2b6c-478f-ba42-8c0c216a527e",
+  "id": "99b56515-f688-495c-b721-2b9abc6628c2",
+  "lang": "en",
+  "name": "Heroes' Reunion",
+  "collector_number": "168",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player gains 7 life.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bd73581c-c4bd-46cb-8004-75aeafa24288",
+  "id": "dd775231-e1e0-41e2-ad9a-0726624f57f9",
+  "lang": "en",
+  "name": "Hussar Patrol",
+  "collector_number": "169",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nVigilance",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e1bf20b0-2bd7-4a0f-9a02-41e43bd44641",
+  "id": "f024b19a-923a-4313-be06-e743d3fbab46",
+  "lang": "en",
+  "name": "Hypersonic Dragon",
+  "collector_number": "170",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste\nYou may cast sorcery spells as though they had flash. (You may cast them any time you could cast an instant.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c46718dc-24dc-4b77-b455-aa4c89570b8d",
+  "id": "b2cce2d4-3944-4ff0-98e8-80f19697f108",
+  "lang": "en",
+  "name": "Isperia, Supreme Judge",
+  "collector_number": "171",
+  "mana_cost": "{2}{W}{W}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Sphinx",
+  "oracle_text": "Flying\nWhenever a creature attacks you or a planeswalker you control, you may draw a card.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a07698f6-5ad5-49a3-9da2-f82d407f5cd7",
+  "id": "1e3a5af6-5423-442b-a207-364e97a871d8",
+  "lang": "en",
+  "name": "Izzet Charm",
+  "collector_number": "172",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target noncreature spell unless its controller pays {2}.\n• Izzet Charm deals 2 damage to target creature.\n• Draw two cards, then discard two cards.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d63adbed-07d3-44e4-83f8-1cbdfc186df4",
+  "id": "190ac2fe-532d-4d7e-9d74-07ae6850aac8",
+  "lang": "en",
+  "name": "Izzet Staticaster",
+  "collector_number": "173",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nHaste\n{T}: This creature deals 1 damage to target creature and each other creature with the same name as that creature.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Haste",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "87e65e36-9483-49fe-b644-2caca092107f",
+  "id": "02ef18d1-fd05-4dbc-9fa7-a383799b34e9",
+  "lang": "en",
+  "name": "Jarad, Golgari Lich Lord",
+  "collector_number": "174",
+  "mana_cost": "{B}{B}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Zombie Elf",
+  "oracle_text": "Jarad gets +1/+1 for each creature card in your graveyard.\n{1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power.\nSacrifice a Swamp and a Forest: Return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "93036f4e-f553-4cc7-a747-6cd087b0994c",
+  "id": "c59171ce-7dc6-4dd9-a124-3c2c3028d93d",
+  "lang": "en",
+  "name": "Jarad's Orders",
+  "collector_number": "175",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two creature cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b209b4ae-ceba-4a98-b307-222d3c78f8a1",
+  "id": "761c16aa-d4a7-492d-9275-98d0e07de45a",
+  "lang": "en",
+  "name": "Korozda Guildmage",
+  "collector_number": "176",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{1}{B}{G}: Target creature gets +1/+1 and gains intimidate until end of turn. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)\n{2}{B}{G}, Sacrifice a nontoken creature: Create X 1/1 green Saproling creature tokens, where X is the sacrificed creature's toughness.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "61b1d7e5-6155-4204-b110-35a890551ec8",
+  "id": "3b628197-f26c-457a-b9a4-c1f1d3e02f3d",
+  "lang": "en",
+  "name": "Lotleth Troll",
+  "collector_number": "177",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Troll",
+  "oracle_text": "Trample\nDiscard a creature card: Put a +1/+1 counter on this creature.\n{B}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688",
+  "id": "69247168-2bfb-4cce-a2a6-61459a0fbce4",
+  "lang": "en",
+  "name": "Loxodon Smiter",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elephant Soldier",
+  "oracle_text": "This spell can't be countered.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "191ec087-7817-4c56-b2d5-66de5c663536",
+  "id": "11cbeb3b-1579-4318-a024-4a2c06896eaf",
+  "lang": "en",
+  "name": "Lyev Skyknight",
+  "collector_number": "179",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Flying\nWhen this creature enters, detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Detain"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "4243baf6-9ac2-4f87-988d-3ebf5e177f3b",
+  "id": "881728ce-4b18-410e-9cdb-4d439ce0b21d",
+  "lang": "en",
+  "name": "Mercurial Chemister",
+  "collector_number": "180",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}, {T}: Draw two cards.\n{R}, {T}, Discard a card: This creature deals damage to target creature equal to the discarded card's mana value.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5912d4b7-d18d-4619-a96b-d2615200971f",
+  "id": "698b47d1-c72e-4dc3-b28b-7421e0163f22",
+  "lang": "en",
+  "name": "New Prahv Guildmage",
+  "collector_number": "181",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{W}{U}: Target creature gains flying until end of turn.\n{3}{W}{U}: Detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Detain"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d04356f1-0e1a-4689-8e54-f88c4c6dd936",
+  "id": "9d3fde47-8d9e-4a84-b8a5-dcfe0c1d443c",
+  "lang": "en",
+  "name": "Nivix Guildmage",
+  "collector_number": "182",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}{U}{R}: Draw a card, then discard a card.\n{2}{U}{R}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "899d58dc-60b2-4013-9f91-c1888c585d66",
+  "id": "c345e475-8095-41b5-90b4-771fcf80b939",
+  "lang": "en",
+  "name": "Niv-Mizzet, Dracogenius",
+  "collector_number": "183",
+  "mana_cost": "{2}{U}{U}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Dragon Wizard",
+  "oracle_text": "Flying\nWhenever Niv-Mizzet deals damage to a player, you may draw a card.\n{U}{R}: Niv-Mizzet deals 1 damage to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "5e62b51d-faec-4aa0-9504-cf2c282d08ea",
+  "id": "0fcd4394-d22d-4eec-ad73-ffaf10ad60de",
+  "lang": "en",
+  "name": "Rakdos Charm",
+  "collector_number": "184",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Exile target player's graveyard.\n• Destroy target artifact.\n• Each creature deals 1 damage to its controller.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8f4c7419-bbbe-4ddc-83ae-fd9ea3e86c3d",
+  "id": "bb36840a-3f85-4fca-87ab-379dfce8e542",
+  "lang": "en",
+  "name": "Rakdos Ragemutt",
+  "collector_number": "185",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "Lifelink, haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f8ce8573-7c87-4f47-a0d4-14bd335f2c1d",
+  "id": "6b54fbe8-324a-4066-bed1-dda1dca319fc",
+  "lang": "en",
+  "name": "Rakdos Ringleader",
+  "collector_number": "186",
+  "mana_cost": "{4}{B}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "First strike\nWhenever this creature deals combat damage to a player, that player discards a card at random.\n{B}: Regenerate this creature.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "143a269a-b9ee-48ba-bd7b-4aa46eb36778",
+  "id": "04f3db71-802f-488c-b40d-ac90df2d660a",
+  "lang": "en",
+  "name": "Rakdos, Lord of Riots",
+  "collector_number": "187",
+  "mana_cost": "{B}{B}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "You can't cast Rakdos unless an opponent lost life this turn.\nFlying, trample\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "52d1d575-3e7f-4df1-8c89-aee0cac03aca",
+  "id": "d72981c0-1632-4d64-9341-2a76047d9b36",
+  "lang": "en",
+  "name": "Rakdos's Return",
+  "collector_number": "188",
+  "mana_cost": "{X}{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Rakdos's Return deals X damage to target opponent or planeswalker. That player or that planeswalker's controller discards X cards.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "386faeef-f5cc-4ef9-b8cb-6ef06b33cbd0",
+  "id": "6695e5bb-56a9-49ab-8940-72336e845875",
+  "lang": "en",
+  "name": "Righteous Authority",
+  "collector_number": "189",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each card in its controller's hand.\nAt the beginning of the draw step of enchanted creature's controller, that player draws an additional card.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a2198d36-4e8c-4d64-bda5-a95d85398155",
+  "id": "a0b6c136-2bbe-48c1-ac53-2a8221b96936",
+  "lang": "en",
+  "name": "Risen Sanctuary",
+  "collector_number": "190",
+  "mana_cost": "{5}{G}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Vigilance",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ed1a1c04-1b2b-4616-abb2-8bd19c47b589",
+  "id": "115d504f-3aec-4374-8cd8-732d56c448f2",
+  "lang": "en",
+  "name": "Rites of Reaping",
+  "collector_number": "191",
+  "mana_cost": "{4}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+3 until end of turn. Another target creature gets -3/-3 until end of turn.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "cb88ada9-d3bf-4f0a-817a-c41f0ea9cc78",
+  "id": "eb737465-5de8-4015-befe-2bf386da2a89",
+  "lang": "en",
+  "name": "Rix Maadi Guildmage",
+  "collector_number": "192",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{B}{R}: Target blocking creature gets -1/-1 until end of turn.\n{B}{R}: Target player who lost life this turn loses 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "27744033-5cb6-4d26-ad76-f4b4f1c0466c",
+  "id": "d55f625a-6e9e-40ba-ae46-cf6bafc0a41b",
+  "lang": "en",
+  "name": "Search Warrant",
+  "collector_number": "193",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You gain life equal to the number of cards in that player's hand.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a1a49639-bcc4-4522-8862-c9fb13d40880",
+  "id": "a9848eab-1d3a-4ab0-adf6-c20858aa3afb",
+  "lang": "en",
+  "name": "Selesnya Charm",
+  "collector_number": "194",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target creature gets +2/+2 and gains trample until end of turn.\n• Exile target creature with power 5 or greater.\n• Create a 2/2 white Knight creature token with vigilance.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d29d59f1-e00c-4217-8185-2085a4142e3b",
+  "id": "1c8efb23-bac0-41d2-b4ee-27a6b1fe3134",
+  "lang": "en",
+  "name": "Skull Rend",
+  "collector_number": "195",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b7564801-e35c-4d5c-afa9-99b33b35309c",
+  "id": "60601296-2229-4c48-94cc-1903926750ce",
+  "lang": "en",
+  "name": "Skymark Roc",
+  "collector_number": "196",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may return target creature defending player controls with toughness 2 or less to its owner's hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c38c7899-b774-489b-9eb7-084522635a3f",
+  "id": "bf37391d-db35-40a7-908a-abb53895793c",
+  "lang": "en",
+  "name": "Slaughter Games",
+  "collector_number": "197",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell can't be countered.\nChoose a nonland card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. Then that player shuffles.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bb5ea7c7-741a-4edd-9696-b9881b70afe0",
+  "id": "7b6dbadf-a6f7-4876-9c3f-44e4a33b2bee",
+  "lang": "en",
+  "name": "Sluiceway Scorpion",
+  "collector_number": "198",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Scorpion",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nScavenge {1}{B}{G} ({1}{B}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Scavenge",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "39d4373b-35b4-4ceb-b4d5-9ca474365eb0",
+  "id": "6196e702-7f76-49db-8ee4-bd343359d498",
+  "lang": "en",
+  "name": "Spawn of Rix Maadi",
+  "collector_number": "199",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Unleash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "71d83fca-e40e-4d0e-956d-d0d6da9cc472",
+  "id": "404d9413-ef57-4b6e-8584-48a1dc7fe6f1",
+  "lang": "en",
+  "name": "Sphinx's Revelation",
+  "collector_number": "200",
+  "mana_cost": "{X}{W}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain X life and draw X cards.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0230de18-8d15-4cfa-9d42-7ccddd9f9570",
+  "id": "4e9648f9-7a67-4717-bca1-861d1f7fed43",
+  "lang": "en",
+  "name": "Supreme Verdict",
+  "collector_number": "201",
+  "mana_cost": "{1}{W}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell can't be countered.\nDestroy all creatures.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d5b4876f-d28d-40dc-be7f-2c4f4c0bd6b3",
+  "id": "e438c718-ac18-45d5-824e-5b697c5f0692",
+  "lang": "en",
+  "name": "Teleportal",
+  "collector_number": "202",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "faad0f02-da5b-47f4-9634-0ea6ee2ff4f6",
+  "id": "d90514aa-e356-4502-9e0e-76ab7644a07a",
+  "lang": "en",
+  "name": "Thoughtflare",
+  "collector_number": "203",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw four cards, then discard two cards.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e99d6c5c-b029-4cd1-bd7a-6f8ea91eb4a7",
+  "id": "a2c0e00b-2290-493f-a3fc-3b9bff2830cc",
+  "lang": "en",
+  "name": "Treasured Find",
+  "collector_number": "204",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand. Exile Treasured Find.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8661d773-3b92-4fcf-8ffc-aced1ff7be8a",
+  "id": "6d224279-83f3-4a29-9fd9-86b72407b87a",
+  "lang": "en",
+  "name": "Trestle Troll",
+  "collector_number": "205",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "Defender\nReach (This creature can block creatures with flying.)\n{1}{B}{G}: Regenerate this creature.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e94ef397-f5c5-4b8d-ae27-528352fa1d1e",
+  "id": "9d1d9d86-5666-4e59-9766-137657b4e040",
+  "lang": "en",
+  "name": "Trostani, Selesnya's Voice",
+  "collector_number": "206",
+  "mana_cost": "{G}{G}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dryad",
+  "oracle_text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "da6f79ec-5f7e-4099-89c5-6d2bfc14d957",
+  "id": "e54f8e61-550f-4493-b8ba-65f81b2457d3",
+  "lang": "en",
+  "name": "Vitu-Ghazi Guildmage",
+  "collector_number": "207",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dryad Shaman",
+  "oracle_text": "{4}{G}{W}: Create a 3/3 green Centaur creature token.\n{2}{G}{W}: Populate. (Create a token that's a copy of a creature token you control.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "0d2bbce0-8c27-4b82-ab62-51a0c3cfc9b0",
+  "id": "8971938c-cd26-4b83-96d7-1408cd0b0de6",
+  "lang": "en",
+  "name": "Vraska the Unseen",
+  "collector_number": "208",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Vraska",
+  "oracle_text": "+1: Until your next turn, whenever a creature deals combat damage to Vraska, destroy that creature.\n−3: Destroy target nonland permanent.\n−7: Create three 1/1 black Assassin creature tokens with \"Whenever this token deals combat damage to a player, that player loses the game.\"",
+  "loyalty": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "c0525645-9b5a-488d-b4d1-e80f16a1e4e1",
+  "id": "2125e6aa-f916-4dfa-a9fe-82bb546012af",
+  "lang": "en",
+  "name": "Wayfaring Temple",
+  "collector_number": "209",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Wayfaring Temple's power and toughness are each equal to the number of creatures you control.\nWhenever this creature deals combat damage to a player, populate. (Create a token that's a copy of a creature token you control.)",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "45aeac84-4705-4179-be3f-b31bde844ea0",
+  "id": "61e82934-546b-4734-a715-b22ace4c5a9b",
+  "lang": "en",
+  "name": "Azor's Elocutors",
+  "collector_number": "210",
+  "mana_cost": "{3}{W/U}{W/U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "At the beginning of your upkeep, put a filibuster counter on this creature. Then if this creature has five or more filibuster counters on it, you win the game.\nWhenever a source deals damage to you, remove a filibuster counter from this creature.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bf9b24e1-60d4-4739-808a-535336e191c2",
+  "id": "d2a8e716-ea33-4ae2-9ff8-5e78b0e50459",
+  "lang": "en",
+  "name": "Blistercoil Weird",
+  "collector_number": "211",
+  "mana_cost": "{U/R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Weird",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. Untap it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f5d62baa-648d-4030-87f9-e795ed665084",
+  "id": "8ffd77d7-3fe6-4493-96eb-f62183c0358d",
+  "lang": "en",
+  "name": "Cryptborn Horror",
+  "collector_number": "212",
+  "mana_cost": "{1}{B/R}{B/R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Trample\nThis creature enters with X +1/+1 counters on it, where X is the total life lost by your opponents this turn.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "22f1a4a4-c423-4d1c-8775-0ed604a9fa51",
+  "id": "70496f16-c4c0-4c03-beef-454eb4824cd1",
+  "lang": "en",
+  "name": "Deathrite Shaman",
+  "collector_number": "213",
+  "mana_cost": "{B/G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{T}: Exile target land card from a graveyard. Add one mana of any color. (Activate only as an instant.)\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b8ca5877-ac9e-4b15-8c23-c70f61b01895",
+  "id": "2bb8cb8c-0d03-4cbf-b7f2-a97324817698",
+  "lang": "en",
+  "name": "Dryad Militant",
+  "collector_number": "214",
+  "mana_cost": "{G/W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dryad Soldier",
+  "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nIf an instant or sorcery card would be put into a graveyard from anywhere, exile it instead.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f667b4b6-c97f-47fa-9146-c5c1f3f47e92",
+  "id": "ba5a68d3-6bc9-4de8-bc06-e1106cf9b3d4",
+  "lang": "en",
+  "name": "Frostburn Weird",
+  "collector_number": "215",
+  "mana_cost": "{U/R}{U/R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Weird",
+  "oracle_text": "{U/R}: This creature gets +1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f1534fbf-eab6-4f12-8037-e71d6861b636",
+  "id": "d44058ba-3419-4777-8d59-05dea5e864e1",
+  "lang": "en",
+  "name": "Golgari Longlegs",
+  "collector_number": "216",
+  "mana_cost": "{3}{B/G}{B/G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bec6fb31-60a3-432f-ba36-aebf172f8b27",
+  "id": "12f31616-1249-4964-b81a-4435405a2449",
+  "lang": "en",
+  "name": "Growing Ranks",
+  "collector_number": "217",
+  "mana_cost": "{2}{G/W}{G/W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "22b7975c-37a5-4895-b209-bdeeec0c6aea",
+  "id": "0fc51899-3970-416b-b7de-fadbc9678955",
+  "lang": "en",
+  "name": "Judge's Familiar",
+  "collector_number": "218",
+  "mana_cost": "{W/U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nSacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d2f9a8a0-509b-4c24-a8cc-f27f77c9eefd",
+  "id": "b1892003-2e4c-43bd-8a37-3a97a76f113a",
+  "lang": "en",
+  "name": "Nivmagus Elemental",
+  "collector_number": "219",
+  "mana_cost": "{U/R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Exile an instant or sorcery spell you control: Put two +1/+1 counters on this creature. (That spell won't resolve.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "763a2d27-52a8-43d9-b649-0f6c0cf87a07",
+  "id": "5f873c0b-e779-4f09-8e9c-94a1765eb5da",
+  "lang": "en",
+  "name": "Rakdos Cackler",
+  "collector_number": "220",
+  "mana_cost": "{B/R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Unleash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "e900b2b5-4bb2-482d-89ee-b5bbaf246698",
+  "id": "06899549-5534-4d11-86c1-afd1796e18b1",
+  "lang": "en",
+  "name": "Rakdos Shred-Freak",
+  "collector_number": "221",
+  "mana_cost": "{B/R}{B/R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "Haste",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "4b6966f6-052f-4d1d-a3bf-1d3cc91c71d4",
+  "id": "d9327905-a254-4885-8310-69fc153ec52f",
+  "lang": "en",
+  "name": "Slitherhead",
+  "collector_number": "222",
+  "mana_cost": "{B/G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Plant Zombie",
+  "oracle_text": "Scavenge {0} ({0}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Scavenge"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a2a380d8-4df7-4357-862c-ed3fb795db6c",
+  "id": "14d5048e-cb76-48c4-8a95-70dcc14775f6",
+  "lang": "en",
+  "name": "Sundering Growth",
+  "collector_number": "223",
+  "mana_cost": "{G/W}{G/W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Populate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ae2329a1-e37b-44aa-8766-077910fa1197",
+  "id": "dfc61748-029f-4bae-a7ec-e08b7059226d",
+  "lang": "en",
+  "name": "Vassal Soul",
+  "collector_number": "224",
+  "mana_cost": "{1}{W/U}{W/U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "7266b491-54e6-4393-a448-d5ae99d965c6",
+  "id": "23a05db7-dcae-4180-8ad1-60ba6fb30816",
+  "lang": "en",
+  "name": "Azorius Keyrune",
+  "collector_number": "225",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {W} or {U}.\n{W}{U}: This artifact becomes a 2/2 white and blue Bird artifact creature with flying until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "539f5396-d99a-417d-a84c-dff7930b5900",
+  "id": "57f4e0f0-13d1-43ed-8d95-13cff94a26e7",
+  "lang": "en",
+  "name": "Chromatic Lantern",
+  "collector_number": "226",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Lands you control have \"{T}: Add one mana of any color.\"\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "79441673-6e43-41bc-936c-958dbb9d92da",
+  "id": "29c9247e-05f4-44bb-86e3-90a60e880374",
+  "lang": "en",
+  "name": "Civic Saber",
+  "collector_number": "227",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 for each of its colors.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ef7b11ab-24e7-4e7c-91a7-920bade6e60b",
+  "id": "8f7b632b-ee20-4082-8376-1dae53f91b70",
+  "lang": "en",
+  "name": "Codex Shredder",
+  "collector_number": "228",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Target player mills a card. (They put the top card of their library into their graveyard.)\n{5}, {T}, Sacrifice this artifact: Return target card from your graveyard to your hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ec970eba-230a-4c41-874a-4a74abf3214e",
+  "id": "913b803f-ba82-4660-86be-49677d1e32c9",
+  "lang": "en",
+  "name": "Golgari Keyrune",
+  "collector_number": "229",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B} or {G}.\n{B}{G}: This artifact becomes a 2/2 black and green Insect artifact creature with deathtouch until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "8b8c0285-424f-4a82-bfb6-17752cfa71dd",
+  "id": "83e4e83b-cbb8-4efd-b6c4-4459a29177ac",
+  "lang": "en",
+  "name": "Izzet Keyrune",
+  "collector_number": "230",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {U} or {R}.\n{U}{R}: Until end of turn, this artifact becomes a 2/1 blue and red Elemental artifact creature.\nWhenever this artifact deals combat damage to a player, you may draw a card. If you do, discard a card.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+  "id": "786c1e91-9d75-46a3-9e0d-56d29fcb01a7",
+  "lang": "en",
+  "name": "Pithing Needle",
+  "collector_number": "231",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "3986b284-f943-4570-ba26-3419910feeef",
+  "id": "f6124b4c-49a1-42e3-a6ff-62de231c7823",
+  "lang": "en",
+  "name": "Rakdos Keyrune",
+  "collector_number": "232",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B} or {R}.\n{B}{R}: This artifact becomes a 3/1 black and red Devil artifact creature with first strike until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "d4ecee6d-b23f-48e7-b7e5-347027225709",
+  "id": "1645eafd-cd17-463a-9d7e-42f5f7b5196f",
+  "lang": "en",
+  "name": "Selesnya Keyrune",
+  "collector_number": "233",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {G} or {W}.\n{G}{W}: This artifact becomes a 3/3 green and white Wolf artifact creature until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "613d1a33-9fe5-48db-8277-955a055a787e",
+  "id": "4a62827a-183f-4bef-b6ce-20a4577f6d30",
+  "lang": "en",
+  "name": "Street Sweeper",
+  "collector_number": "234",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Whenever this creature attacks, destroy all Auras attached to target land.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "71ce7034-1400-4e7c-9ef3-37baed669faf",
+  "id": "6b006384-6fb6-4129-b1d2-7674d1141f8f",
+  "lang": "en",
+  "name": "Tablet of the Guilds",
+  "collector_number": "235",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose two colors.\nWhenever you cast a spell, if it's at least one of the chosen colors, you gain 1 life for each of the chosen colors it is.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ba47a07e-890c-411a-9fd0-947c2f738da2",
+  "id": "5055ed18-b234-4702-92eb-4d483431ff47",
+  "lang": "en",
+  "name": "Volatile Rig",
+  "collector_number": "236",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Trample\nThis creature attacks each combat if able.\nWhenever this creature is dealt damage, flip a coin. If you lose the flip, sacrifice this creature.\nWhen this creature dies, flip a coin. If you lose the flip, it deals 4 damage to each creature and each player.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "ad1712d8-809f-410c-8b91-ffe6fb8a69a1",
+  "id": "984e37df-0734-493a-a958-f519a0c98580",
+  "lang": "en",
+  "name": "Azorius Guildgate",
+  "collector_number": "237",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "43985bbc-a0f6-4812-984e-392bc8562633",
+  "id": "8bd5828b-8dcd-4ce6-b834-ebe9cbaa12d1",
+  "lang": "en",
+  "name": "Blood Crypt",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "oracle_text": "({T}: Add {B} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "fa2da325-6859-45bb-b185-35526b01bcc1",
+  "id": "8fe2fd1a-f7d3-48b4-bad8-be5ee45d6121",
+  "lang": "en",
+  "name": "Golgari Guildgate",
+  "collector_number": "239",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f746612a-fbed-44ca-b2cc-5928e10cf4bb",
+  "id": "3cf60ca0-e01f-499c-8d04-d59050f38c33",
+  "lang": "en",
+  "name": "Grove of the Guardian",
+  "collector_number": "240",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f1750962-a87c-49f6-b731-02ae971ac6ea",
+  "id": "af7091c9-5f98-4078-a42b-c9e057346d9b",
+  "lang": "en",
+  "name": "Hallowed Fountain",
+  "collector_number": "241",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Island",
+  "oracle_text": "({T}: Add {W} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bf75a3d1-f184-4b48-a913-21caee1db084",
+  "id": "6951d84f-2d3c-4203-8d31-e08f4bc707f0",
+  "lang": "en",
+  "name": "Izzet Guildgate",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "975ec9a3-6f20-4177-8211-82526e092538",
+  "id": "1c7d50d6-b63a-4d8c-88fa-1d78ae693a45",
+  "lang": "en",
+  "name": "Overgrown Tomb",
+  "collector_number": "243",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "361f534b-39d1-4421-b5a8-d3813c62f86d",
+  "id": "207048f5-268b-4cdb-b4e7-c8282cac1b28",
+  "lang": "en",
+  "name": "Rakdos Guildgate",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+  "id": "f416e36a-15cb-43c8-b27f-82f65a95ddef",
+  "lang": "en",
+  "name": "Rogue's Passage",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}: Target creature can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "75b235d3-595a-4859-be45-9559d8445db5",
+  "id": "ff61d4e4-3c8c-48f7-a994-ec2317bbd9a0",
+  "lang": "en",
+  "name": "Selesnya Guildgate",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "17039058-822d-409f-938c-b727a366ba63",
+  "id": "de911c88-f5c8-4955-9fa5-1f28a9b17236",
+  "lang": "en",
+  "name": "Steam Vents",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Mountain",
+  "oracle_text": "({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "f413a83d-a40d-434c-b20a-4c707c0527fa",
+  "id": "b821e604-f9fd-47a4-b5ff-bfb5022834c2",
+  "lang": "en",
+  "name": "Temple Garden",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Plains",
+  "oracle_text": "({T}: Add {G} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "98334bfa-c516-4c20-bdc5-9e32e7127adc",
+  "id": "90ce8115-41fe-44c2-8719-741ba87bcb17",
+  "lang": "en",
+  "name": "Transguild Promenade",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, sacrifice it unless you pay {1}.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "ac754820-343e-4c01-bcfa-89fa5c8c7e1d",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "78f35064-c662-48ff-a2a9-d26f594500f5",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "2d8c3f29-121e-42d1-be21-29f403f97708",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "3b4a196f-de7e-4100-ad65-56cf8b0a8b23",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "265",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "f00849dd-c1ba-4171-a503-603fe77c0a43",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "270",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "rtr",
+  "set_name": "Return to Ravnica"
+ }
+]

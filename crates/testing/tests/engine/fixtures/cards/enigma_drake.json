@@ -1,0 +1,68 @@
+{
+  "oracle_id": "62007675-8a0d-4211-83b2-0daf3641dedc",
+  "name": "Enigma Drake",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Drake"
+  ],
+  "power": null,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          },
+          "toughness": {
+            "Fixed": 4
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,52 @@
+{
+  "oracle_id": "7c779721-cd1b-4696-9ae9-68ccc284ed2a",
+  "name": "Aetherize",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "ReturnToHand": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                "Attacking"
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

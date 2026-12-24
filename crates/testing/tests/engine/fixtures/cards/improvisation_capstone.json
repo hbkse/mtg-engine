@@ -1,0 +1,74 @@
+{
+  "oracle_id": "fd4f0315-567a-4cc5-bc7e-88a9d2cee910",
+  "name": "Improvisation Capstone",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [
+    "Lesson"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Paradigm"
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ExileFromTopUntil": {
+                "player": "Controller",
+                "until": {
+                  "TotalManaValueAtLeast": {
+                    "Fixed": 4
+                  }
+                }
+              }
+            },
+            {
+              "CastAnyNumber": {
+                "what": {
+                  "Matching": {
+                    "zone": "Exile",
+                    "all": [
+                      {
+                        "Last": "Moved"
+                      }
+                    ]
+                  }
+                },
+                "free": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,124 @@
+{
+  "oracle_id": "e921839f-9d91-41a9-bc89-016af3c757aa",
+  "name": "Consult the Star Charts",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Kicker": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": "Kicked",
+            "then": {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": {
+                  "TopOfLibraryAmount": {
+                    "Aggregate": {
+                      "over": {
+                        "Matching": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Land"
+                              ]
+                            },
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        }
+                      },
+                      "what": "Count"
+                    }
+                  }
+                },
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "min": 2,
+                "max": 2,
+                "destination": "Hand",
+                "rest": "BottomOfLibraryRandomOrder"
+              }
+            },
+            "otherwise": {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": {
+                  "TopOfLibraryAmount": {
+                    "Aggregate": {
+                      "over": {
+                        "Matching": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Land"
+                              ]
+                            },
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        }
+                      },
+                      "what": "Count"
+                    }
+                  }
+                },
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "Hand",
+                "rest": "BottomOfLibraryRandomOrder"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

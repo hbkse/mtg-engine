@@ -1,0 +1,98 @@
+{
+  "oracle_id": "28fa9211-96bb-4fef-81bf-8f58114a8df7",
+  "name": "Iridescent Angel",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "White"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Blue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Black"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Red"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Green"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

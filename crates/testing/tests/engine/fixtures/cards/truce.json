@@ -1,0 +1,87 @@
+{
+  "oracle_id": "fe4aa72b-f176-461a-aca0-1519721609b2",
+  "name": "Truce",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "ForEachPlayer": {
+            "players": "EachPlayer",
+            "effect": {
+              "ChosenBy": {
+                "chooser": "ThatPlayer",
+                "effect": {
+                  "ChoiceOf": [
+                    {
+                      "DrawCards": {
+                        "player": "ThatPlayer",
+                        "count": {
+                          "Fixed": 2
+                        }
+                      }
+                    },
+                    {
+                      "Sequence": [
+                        {
+                          "DrawCards": {
+                            "player": "ThatPlayer",
+                            "count": {
+                              "Fixed": 1
+                            }
+                          }
+                        },
+                        {
+                          "GainLife": {
+                            "player": "ThatPlayer",
+                            "amount": {
+                              "Fixed": 2
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "GainLife": {
+                        "player": "ThatPlayer",
+                        "amount": {
+                          "Fixed": 4
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

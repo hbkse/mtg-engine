@@ -1,0 +1,79 @@
+{
+  "oracle_id": "eaaf7c30-f463-4115-a40e-7dc717063413",
+  "name": "Reverse Damage",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    "ChoosableDamageSource"
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "DamageShield": {
+                "to": {
+                  "Players": "Controller"
+                },
+                "source": "LastChosen",
+                "recheck": {
+                  "zone": "Any",
+                  "all": []
+                },
+                "next_only": true,
+                "action": "Prevent",
+                "then": {
+                  "GainLife": {
+                    "player": "Controller",
+                    "amount": "EventAmount"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

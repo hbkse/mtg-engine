@@ -1,0 +1,227 @@
+{
+  "oracle_id": "4f452ce7-1166-4810-afed-ea5e156a6f52",
+  "name": "Aurelia's Vindicator",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 4,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 2
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward {2}",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    },
+    {
+      "Disguise": {
+        "symbols": [
+          "X",
+          {
+            "Generic": 3
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "TurnedFaceUp",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Not": {
+                      "Source": "Itself"
+                    }
+                  },
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Graveyard",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": "X"
+          }
+        ],
+        "effect": {
+          "ExileWithSource": "EachTarget"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature is turned face up, exile up to X other target creatures from the battlefield and/or creature cards from graveyards.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ReturnToHand": "ExiledWithThis"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature leaves the battlefield, return the exiled cards to their owners' hands.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

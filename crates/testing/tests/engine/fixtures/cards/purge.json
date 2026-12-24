@@ -1,0 +1,127 @@
+{
+  "oracle_id": "d06f0f7c-0270-44be-991a-a5ebbddb0900",
+  "name": "Purge",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Type": [
+                              "Artifact"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Color": [
+                              "Black"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        },
+                        "restriction": "CantBeRegenerated"
+                      }
+                    }
+                  }
+                ],
+                "about": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "Destroy": {
+                "Target": 0
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

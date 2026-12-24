@@ -1,0 +1,125 @@
+{
+  "oracle_id": "d5be0ff6-39d9-4f9f-a028-e62dc38463f2",
+  "name": "Gonti, Lord of Luxury",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Aetherborn",
+    "Rogue"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Deathtouch"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": {
+                  "TopOfLibraryOf": {
+                    "of": {
+                      "Target": 0
+                    },
+                    "count": 4
+                  }
+                },
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "ExileFaceDown",
+                "rest": "BottomOfLibraryRandomOrder"
+              }
+            },
+            {
+              "MayPlay": {
+                "what": "LastMoved",
+                "choose": null,
+                "until": "WhileExiled",
+                "free": false,
+                "cast_only": true,
+                "terms": {
+                  "player": null,
+                  "any_mana": true,
+                  "extra_generic": 0,
+                  "lands_enter_tapped": false,
+                  "exiled_instead_of_graveyard": false
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When Gonti enters, look at the top four cards of target opponent's library, exile one of them face down, then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

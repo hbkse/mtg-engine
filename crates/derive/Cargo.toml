@@ -1,0 +1,16 @@
+[package]
+name = "mtg-engine-derive"
+version = "0.1.0"
+edition = "2024"
+description = "Derives the engine's walk over its card vocabulary (mtg_engine_core::walk)"
+license = "MIT"
+
+[lib]
+proc-macro = true
+test = false
+doctest = false
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = "3"

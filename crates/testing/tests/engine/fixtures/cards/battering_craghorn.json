@@ -1,0 +1,56 @@
+{
+  "oracle_id": "a084bca4-fe72-443e-adf4-ab5456c7e699",
+  "name": "Battering Craghorn",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goat",
+    "Beast"
+  ],
+  "power": 3,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Morph": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 1
+            },
+            {
+              "Colored": "Red"
+            },
+            {
+              "Colored": "Red"
+            }
+          ]
+        },
+        "mega": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

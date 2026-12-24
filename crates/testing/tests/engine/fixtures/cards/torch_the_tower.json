@@ -1,0 +1,179 @@
+{
+  "oracle_id": "10d33e95-3e5d-447e-ba4a-acd3c33b4045",
+  "name": "Torch the Tower",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "OptionalAdditionalCost": {
+        "SacrificeMatching": {
+          "zone": "Battlefield",
+          "all": [
+            {
+              "Controller": "You"
+            },
+            {
+              "AnyOf": [
+                {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Type": [
+                        "Artifact",
+                        "Enchantment"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "zone": "Any",
+                  "all": [
+                    "Token"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature",
+                      "Planeswalker"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "If": {
+                "condition": "AdditionalCostPaid",
+                "then": {
+                  "Sequence": [
+                    {
+                      "DealDamage": {
+                        "from": "This",
+                        "to": {
+                          "Target": 0
+                        },
+                        "amount": {
+                          "Fixed": 3
+                        }
+                      }
+                    },
+                    {
+                      "Scry": {
+                        "Fixed": 1
+                      }
+                    }
+                  ]
+                },
+                "otherwise": {
+                  "DealDamage": {
+                    "from": "This",
+                    "to": {
+                      "Target": 0
+                    },
+                    "amount": {
+                      "Fixed": 2
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "Matches": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "DamagedByIt"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "Replace": {
+                            "event": {
+                              "PutIntoGraveyard": {
+                                "what": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Source": "WhatItsAbout"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "instead": "Exile"
+                          }
+                        }
+                      }
+                    ],
+                    "about": {
+                      "Target": 0
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

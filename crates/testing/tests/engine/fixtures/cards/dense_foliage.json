@@ -1,0 +1,49 @@
+{
+  "oracle_id": "fb1369aa-25a2-4e2a-9cbe-6cfe7e238b1b",
+  "name": "Dense Foliage",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CantBeTargeted": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "spells": {
+            "zone": "Stack",
+            "all": []
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

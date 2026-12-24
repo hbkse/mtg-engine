@@ -1,0 +1,54 @@
+{
+  "oracle_id": "013ca531-1ff7-4efc-a280-4bc3ab574072",
+  "name": "Mocking Sprite",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Faerie",
+    "Rogue"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "CostReduction": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              }
+            ]
+          },
+          "amount": 1,
+          "per": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

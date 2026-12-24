@@ -1,0 +1,148 @@
+{
+  "oracle_id": "2227bab2-36a0-47f1-a797-7b82323eca9d",
+  "name": "Death Pulse",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Target": 0
+            },
+            "power": {
+              "Fixed": -4
+            },
+            "toughness": {
+              "Fixed": -4
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Cycling": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 1
+            },
+            {
+              "Colored": "Black"
+            },
+            {
+              "Colored": "Black"
+            }
+          ]
+        },
+        "typecycling": null
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": "CycleThis",
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": -1
+                },
+                "toughness": {
+                  "Fixed": -1
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When you cycle this card, you may have target creature get -1/-1 until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

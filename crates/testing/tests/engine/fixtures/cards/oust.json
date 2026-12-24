@@ -1,0 +1,81 @@
+{
+  "oracle_id": "efc12fda-054b-466a-a863-06cf54878172",
+  "name": "Oust",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "PutIntoLibrary": {
+                "what": {
+                  "Target": 0
+                },
+                "position": {
+                  "NthFromTop": 2
+                }
+              }
+            },
+            {
+              "GainLife": {
+                "player": {
+                  "ControllerOfTarget": 0
+                },
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

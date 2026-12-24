@@ -1,0 +1,268 @@
+{
+  "oracle_id": "c2db05e0-879b-43e4-9009-37a95fd848dc",
+  "name": "Overlord of the Boilerbilges",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature",
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Avatar",
+    "Horror"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Impending": {
+        "count": 4,
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 2
+            },
+            {
+              "Colored": "Red"
+            },
+            {
+              "Colored": "Red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": {
+            "Named": "time"
+          },
+          "count": {
+            "Fixed": 4
+          },
+          "condition": {
+            "AlternativeCostPaid": "Impending"
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "All": [
+              {
+                "AlternativeCostPaid": "Impending"
+              },
+              {
+                "Matches": {
+                  "what": "This",
+                  "filter": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Counter": {
+                          "Named": "time"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "ability": {
+            "SetCharacteristics": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "changes": {
+                "set_types": null,
+                "add_types": [],
+                "lose_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [],
+                "set_base_pt": null,
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "End"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "All": [
+            {
+              "AlternativeCostPaid": "Impending"
+            },
+            {
+              "Matches": {
+                "what": "This",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Counter": {
+                        "Named": "time"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "targets": [],
+        "effect": {
+          "RemoveCounters": {
+            "from": "This",
+            "counter": {
+              "Named": "time"
+            },
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Impending 4—{2}{R}{R}",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "AnyOf": [
+            {
+              "On": {
+                "kind": "Entered",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "On": {
+                "kind": "Attacked",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Target": 0
+            },
+            "amount": {
+              "Fixed": 4
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this permanent enters or attacks, it deals 4 damage to any target.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

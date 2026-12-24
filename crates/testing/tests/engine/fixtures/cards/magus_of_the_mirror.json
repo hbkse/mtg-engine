@@ -1,0 +1,80 @@
+{
+  "oracle_id": "f587676e-d45f-4b1d-be2c-b404d8f55fb3",
+  "name": "Magus of the Mirror",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Wizard"
+  ],
+  "power": 4,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          "SacrificeThis"
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ExchangeLifeTotals": {
+            "a": "Controller",
+            "b": {
+              "Target": 0
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": {
+          "All": [
+            "YourTurn",
+            {
+              "DuringStep": "Upkeep"
+            }
+          ]
+        },
+        "text": "{T}, Sacrifice this creature: Exchange life totals with target opponent. Activate only during your upkeep.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,205 @@
+{
+  "oracle_id": "186b4def-4fff-4a2b-bcbf-5318b0ac5fa9",
+  "name": "Garruk Wildspeaker",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Garruk"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 3,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 2
+            },
+            "exact_count": true
+          }
+        ],
+        "effect": {
+          "Untap": "EachTarget"
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Untap two target lands.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+              "name": "Beast Token",
+              "mana_cost": null,
+              "colors": [
+                "Green"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Beast"
+              ],
+              "power": 3,
+              "toughness": 3,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tm10",
+                "collector_number": "5"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−1: Create a 3/3 green Beast creature token.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -4
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "power": {
+                  "Fixed": 3
+                },
+                "toughness": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Trample"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−4: Creatures you control get +3/+3 and gain trample until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

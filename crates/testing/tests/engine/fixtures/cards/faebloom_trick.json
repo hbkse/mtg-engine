@@ -1,0 +1,115 @@
+{
+  "oracle_id": "903d114b-1899-4e67-bee3-af0673850388",
+  "name": "Faebloom Trick",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "03fc0cae-a6d3-4fae-995d-038eb32c48ac",
+                  "name": "Faerie Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Blue"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Faerie"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tfdn",
+                    "collector_number": "9"
+                  }
+                },
+                "count": {
+                  "Fixed": 2
+                },
+                "tapped": false
+              }
+            },
+            {
+              "ReflexiveTrigger": {
+                "targets": [
+                  {
+                    "filter": {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "Opponent"
+                          }
+                        ]
+                      }
+                    },
+                    "optional": false,
+                    "different_controller_from": null,
+                    "any_number": false,
+                    "separate_word": false,
+                    "same_zone_as": null,
+                    "attached_to_target": null,
+                    "distinct_controllers": false,
+                    "one_per_card_type": false
+                  }
+                ],
+                "effect": {
+                  "Tap": {
+                    "Target": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

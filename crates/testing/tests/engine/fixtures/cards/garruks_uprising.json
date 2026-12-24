@@ -1,0 +1,168 @@
+{
+  "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+  "name": "Garruk's Uprising",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Power": {
+                          "min": 4,
+                          "max": null
+                        }
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "n": 1
+          }
+        },
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Trample"
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Power": {
+                        "min": 4,
+                        "max": null
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control with power 4 or greater enters, draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,74 @@
+{
+  "oracle_id": "0440f85f-8128-4399-9a3d-51f39e196c96",
+  "name": "Illuminated Folio",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Book"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap",
+          {
+            "RevealCards": {
+              "filter": {
+                "zone": "Hand",
+                "all": []
+              },
+              "count": {
+                "Fixed": 2
+              },
+              "together": [
+                {
+                  "Share": "Color"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}, Reveal two cards from your hand that share a color: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,35 @@
+{
+  "oracle_id": "d097b223-c558-4592-abb9-44dc8eb52a61",
+  "name": "Sickle Ripper",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental",
+    "Warrior"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Wither"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

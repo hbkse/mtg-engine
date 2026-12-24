@@ -1,0 +1,202 @@
+{
+  "oracle_id": "40f66e21-5b60-4e42-927d-65397e7ad544",
+  "name": "Citadel Siege",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "AnchorWord",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AnchorWordChosen": 0
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "ability": {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "StepBegan",
+                      "when": [
+                        {
+                          "Step": "BeginningOfCombat"
+                        },
+                        {
+                          "Player": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [
+                    {
+                      "filter": {
+                        "Object": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        }
+                      },
+                      "optional": false,
+                      "different_controller_from": null,
+                      "any_number": false,
+                      "separate_word": false,
+                      "same_zone_as": null,
+                      "attached_to_target": null,
+                      "distinct_controllers": false,
+                      "one_per_card_type": false
+                    }
+                  ],
+                  "effect": {
+                    "PutCounters": {
+                      "on": {
+                        "Target": 0
+                      },
+                      "counter": "PlusOnePlusOne",
+                      "count": {
+                        "Fixed": 2
+                      }
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": "At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.",
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AnchorWordChosen": 1
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "ability": {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "StepBegan",
+                      "when": [
+                        {
+                          "Step": "BeginningOfCombat"
+                        },
+                        {
+                          "Player": "Opponent"
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [
+                    {
+                      "filter": {
+                        "Object": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Controller": "TriggeringPlayer"
+                            }
+                          ]
+                        }
+                      },
+                      "optional": false,
+                      "different_controller_from": null,
+                      "any_number": false,
+                      "separate_word": false,
+                      "same_zone_as": null,
+                      "attached_to_target": null,
+                      "distinct_controllers": false,
+                      "one_per_card_type": false
+                    }
+                  ],
+                  "effect": {
+                    "Tap": {
+                      "Target": 0
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": "At the beginning of combat on each opponent's turn, tap target creature that player controls.",
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

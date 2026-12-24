@@ -1,0 +1,100 @@
+{
+  "oracle_id": "f8d227b6-1627-4ea1-b815-887094497abf",
+  "name": "Probe",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Kicker": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "kicked": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "Discard": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": "Kicked",
+                "then": {
+                  "Discard": {
+                    "player": {
+                      "Target": 0
+                    },
+                    "count": {
+                      "Fixed": 2
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

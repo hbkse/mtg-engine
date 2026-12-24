@@ -1,0 +1,57 @@
+{
+  "oracle_id": "bb9e77c0-eb94-4bba-9b71-1935be280b75",
+  "name": "Masako the Humorless",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Advisor"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Static": {
+        "BlockAsThoughUntapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              "Tapped"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

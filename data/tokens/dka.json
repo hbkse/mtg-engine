@@ -1,0 +1,88 @@
+[
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "bd5cd362-34f9-445f-85e1-9f6694f0f90a",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdka",
+  "set_name": "Dark Ascension Tokens"
+ },
+ {
+  "oracle_id": "2496fe9a-9fd4-4c52-b5ca-39d6333eb333",
+  "id": "0d6abdaa-7be5-48a1-acc9-b3cba4c10619",
+  "lang": "en",
+  "name": "Vampire",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire",
+  "oracle_text": "Lifelink",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdka",
+  "set_name": "Dark Ascension Tokens"
+ },
+ {
+  "oracle_id": "b34f4427-836d-4e8a-bb7c-1df41f0ea6b0",
+  "id": "327ddaaf-b6a7-4c80-9b38-5ab68181b3d6",
+  "lang": "en",
+  "name": "Sorin, Lord of Innistrad Emblem",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Sorin",
+  "oracle_text": "Creatures you control get +1/+0.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tdka",
+  "set_name": "Dark Ascension Tokens"
+ },
+ {
+  "oracle_id": "23e9c096-46aa-4f45-abdf-31e5b07ec133",
+  "id": "825c61e7-bf33-45ea-af78-97ab3bc96753",
+  "lang": "en",
+  "name": "Dark Ascension Checklist",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(You can mark this card to represent a double-faced card in your library or hand.)\n☐ Loyal Cathar {W}{W}\n☐ Soul Seizer {3}{U}{U}\n☐ Chosen of Markov {2}{B}\n☐ Ravenous Demon {3}{B}{B}\n☐ Afflicted Deserter {3}{R}\n☐ Hinterland Hermit {1}{R}\n☐ Mondronen Shaman {3}{R}\n☐ Lambholt Elder {2}{G}\n☐ Scorned Villager {1}{G}\n☐ Wolfbitten Captive {G}\n☐ Huntmaster of the Fells {2}{R}{G}\n☐ Chalice of Life {3}\n☐ Elbrus, the Binding Blade {7}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdka",
+  "set_name": "Dark Ascension Tokens"
+ }
+]

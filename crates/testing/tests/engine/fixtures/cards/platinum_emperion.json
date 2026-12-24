@@ -1,0 +1,43 @@
+{
+  "oracle_id": "bcd2f70c-36c2-44b2-9d4b-1000e9bb62b6",
+  "name": "Platinum Emperion",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 8
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Golem"
+  ],
+  "power": 8,
+  "toughness": 8,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "LifeGained": {
+              "who": "You"
+            }
+          },
+          {
+            "LifeLost": {
+              "who": "You"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

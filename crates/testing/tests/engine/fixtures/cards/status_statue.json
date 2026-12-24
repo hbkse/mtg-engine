@@ -1,0 +1,302 @@
+{
+  "oracle_id": "df7d4964-35a2-42f7-a4f5-05122f78cbba",
+  "name": "Status // Statue",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Black",
+          "Green"
+        ]
+      },
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": 1
+                },
+                "toughness": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Deathtouch"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Creature",
+                      "Enchantment"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Destroy": {
+            "Target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "df7d4964-35a2-42f7-a4f5-05122f78cbba",
+      "name": "Status",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Hybrid": [
+              "Black",
+              "Green"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "Pump": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "power": {
+                      "Fixed": 1
+                    },
+                    "toughness": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Deathtouch"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "df7d4964-35a2-42f7-a4f5-05122f78cbba",
+      "name": "Statue",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Black"
+          },
+          {
+            "Colored": "Green"
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact",
+                          "Creature",
+                          "Enchantment"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

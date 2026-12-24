@@ -1,0 +1,645 @@
+[
+ {
+  "oracle_id": "6bfd69dd-99e0-4b01-b9ef-a7d3876f2629",
+  "id": "82d35a61-3c87-405d-b857-cf43067cb1c4",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "24141a1f-a678-4daf-b9c6-328504b530f6",
+  "id": "e4a64831-eec5-4fc9-8904-19523af3ca42",
+  "lang": "en",
+  "name": "Hero",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Hero",
+  "oracle_text": "Vigilance",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "ecd686bf-d14b-491c-b0c5-88fc8f0472f9",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "5ef2f34e-0ff2-4157-9d4a-73ecf4cd449b",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "ea3afc88-eb2c-451e-b2c4-d8b1fe3dd428",
+  "id": "71211c95-8698-4570-abf7-3579988a329e",
+  "lang": "en",
+  "name": "Leviathan",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Leviathan",
+  "oracle_text": "Hexproof (This token can't be the target of spells or abilities your opponents control.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "4998e2fe-1537-40bb-a4d7-f668a5b8975f",
+  "id": "834fef59-eaf0-4ea3-88e9-cbde4dff4243",
+  "lang": "en",
+  "name": "Merfolk",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "63fc8035-d673-4ff7-87bf-cc15ffeac693",
+  "id": "905bbfdf-17c4-4493-a842-3112947d8e13",
+  "lang": "en",
+  "name": "Redwing",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Bird Scout",
+  "oracle_text": "Flying\nWhenever Redwing attacks, surveil 1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "c1910174-22a1-47b2-9288-db1c3bbf4732",
+  "id": "d911f8c6-88a5-4f66-a400-4df72b49c351",
+  "lang": "en",
+  "name": "Galactus",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Elder Alien",
+  "oracle_text": "Flying, trample\nWhenever Galactus attacks, destroy target land.",
+  "power": "16",
+  "toughness": "16",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "4ca04338-08e4-411e-a891-36ab9c320236",
+  "id": "4a51b6a0-9a54-4f01-b959-0a28c15d103f",
+  "lang": "en",
+  "name": "Villain",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Villain",
+  "oracle_text": "Menace",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "043649a9-1e76-48c0-9ba2-e7690d764d62",
+  "id": "d656b085-fb86-4d2f-a4fc-b65f6ed9f001",
+  "lang": "en",
+  "name": "The Void",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Horror Villain",
+  "oracle_text": "Flying, indestructible\nThe Void attacks each combat if able.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "f3d6022e-2859-470a-98c4-2526af81519f",
+  "id": "eca87cbb-5958-4775-93ce-b1d4c7ef3a99",
+  "lang": "en",
+  "name": "Alien",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Alien",
+  "oracle_text": "Haste\nThis token attacks each combat if able.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "e5aa36ec-5f3a-405d-9a65-5a56a44dcee3",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "26457778-9e7e-4de8-b5a9-78990b1fca13",
+  "id": "57bcf5f4-da1e-4b6a-85ef-aad91d2276cf",
+  "lang": "en",
+  "name": "Moloid",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Minion",
+  "oracle_text": "Whenever this token attacks, you may mill a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "67f21c0c-2083-4eda-9dc3-cc8aee42289f",
+  "id": "fd0474f3-682d-4c6d-b902-84f3250aa269",
+  "lang": "en",
+  "name": "Squirrel",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squirrel",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "26ada256-e5fc-4c1d-966f-eae96c4673b8",
+  "id": "4d1ca2ed-c987-4f92-ad7b-991d7a64d145",
+  "lang": "en",
+  "name": "The Tiger God",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Cat God",
+  "oracle_text": "The Tiger God can't be blocked by more than one creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "661c82bc-03b7-4048-b555-944313682c38",
+  "id": "8ff55043-379e-400c-9847-30b75e4a1322",
+  "lang": "en",
+  "name": "Zabu",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Cat",
+  "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on Zabu.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "5e644586-888f-4e2e-8d66-8aa02bd79ec1",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "92069d86-ecc2-4924-8b44-730a69da37d9",
+  "id": "452680b5-5032-413a-bb5a-3fc8cfe88be9",
+  "lang": "en",
+  "name": "Doombot",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot Villain",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "39389acc-cfa7-4a44-9d46-45be7dd72564",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "38176df1-77f3-4cc9-b7b3-d576c71af14e",
+  "id": "8eb1de03-fc45-45bd-bd1f-5b164104426e",
+  "lang": "en",
+  "name": "Robot Villain",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot Villain",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "c949b3f6-c042-4323-b36c-7f10391c8610",
+  "id": "da23a10f-7ac6-4cdc-a35c-ef6bba6b6b6f",
+  "lang": "en",
+  "name": "Sturdy Shield",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+2.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "f909bd95-58a1-4299-9570-87724145fc85",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "70205fb6-7722-4974-a8c6-8909dbb1c96d",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "4998e2fe-1537-40bb-a4d7-f668a5b8975f",
+  "id": "7f7a4f95-f12b-4c28-a6f7-f3c64364abba",
+  "lang": "en",
+  "name": "Merfolk",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "4ca04338-08e4-411e-a891-36ab9c320236",
+  "id": "cd76092f-0f5e-4890-996c-33f4f47c659c",
+  "lang": "en",
+  "name": "Villain",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Villain",
+  "oracle_text": "Menace",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "38176df1-77f3-4cc9-b7b3-d576c71af14e",
+  "id": "957221ab-3614-446c-b436-f4f620d91a9c",
+  "lang": "en",
+  "name": "Robot Villain",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot Villain",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "cec5cc8b-bc15-415a-bde6-6c783f8d0b0b",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmsh",
+  "set_name": "Marvel Super Heroes Tokens"
+ }
+]

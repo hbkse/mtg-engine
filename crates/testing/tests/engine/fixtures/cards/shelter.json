@@ -1,0 +1,100 @@
+{
+  "oracle_id": "c1909d70-d8f4-4c54-8587-0a910f123238",
+  "name": "Shelter",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "ChooseColor",
+                {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "ProtectionFrom": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "ChosenColor"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

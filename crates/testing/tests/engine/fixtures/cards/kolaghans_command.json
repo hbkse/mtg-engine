@@ -1,0 +1,163 @@
+{
+  "oracle_id": "45f1e957-09f0-4d46-8e32-238f26060a87",
+  "name": "Kolaghan's Command",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "ReturnToHand": {
+                "Target": 0
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Any"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Discard": {
+                "player": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Destroy": {
+                "Target": 0
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": "AnyTarget",
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 2
+                }
+              }
+            }
+          }
+        ],
+        "choose": 2,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

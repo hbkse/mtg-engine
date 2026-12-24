@@ -1,0 +1,163 @@
+{
+  "oracle_id": "dfec65a0-6fb6-463d-aa62-e84a427db217",
+  "name": "Arahbo, the First Fang",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Avatar"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Subtype": [
+                  "Cat"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "AnyOf": [
+                        {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Source": "Itself"
+                            }
+                          ]
+                        },
+                        {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Subtype": [
+                                "Cat"
+                              ]
+                            },
+                            {
+                              "Not": "Token"
+                            },
+                            {
+                              "Not": {
+                                "Source": "Itself"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "5ae6251d-cef9-4fb7-bdcd-e870a062f042",
+              "name": "Cat Token",
+              "mana_cost": null,
+              "colors": [
+                "White"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Cat"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "1"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Arahbo or another nontoken Cat you control enters, create a 1/1 white Cat creature token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

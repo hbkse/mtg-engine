@@ -1,0 +1,116 @@
+{
+  "oracle_id": "ddd649f4-dbaf-48ec-8ff7-95581257772d",
+  "name": "Isochron Scepter",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "HandOf": "Controller"
+            },
+            "filter": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "Type": [
+                    "Instant"
+                  ]
+                },
+                {
+                  "ManaValue": {
+                    "min": null,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "ExileWithSource",
+            "rest": "Stay"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Imprint — When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "CastCopyOf": {
+                "what": "ExiledWithThis",
+                "free": true
+              }
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

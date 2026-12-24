@@ -1,0 +1,32 @@
+use crate::helpers::*;
+use crate::ids::GUSTCLOAK_RUNNER;
+use mtg_engine_core::ability::*;
+use mtg_engine_core::card::*;
+use mtg_engine_core::effect::*;
+use mtg_engine_core::target::*;
+
+// Gustcloak Runner: Whenever this creature becomes blocked, you may untap it and remove it from combat.
+pub fn card() -> CardDefinition {
+    CardDefinition::creature(
+        GUSTCLOAK_RUNNER,
+        "Gustcloak Runner",
+        "{W}",
+        &["Human", "Soldier"],
+        1,
+        1,
+    )
+    .with_ability(
+        Ability::triggered(
+            Trigger::BecomesBlocked {
+                what: ObjectFilter::attached_self(),
+                each_creature: false,
+                by: None,
+            },
+            vec![],
+            may_untap_and_leave_combat(Objects::This),
+        )
+        .with_text(
+            "Whenever this creature becomes blocked, you may untap it and remove it from combat.",
+        ),
+    )
+}

@@ -1,0 +1,25 @@
+[package]
+name = "mtg-engine-solver"
+version = "0.1.0"
+edition = "2024"
+description = "An exact solver for \"win this turn\" lethal puzzles: every legal line from a saved position, by the replay rule of the client that shows them"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mtg_engine_solver"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+# On core alone (like crates/testing), so it builds for wasm too; the
+# program supplies the cards (the `solve` example links the card store
+# through the facade).
+mtg-engine-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# The facade: links the card store, so saved puzzles load.
+mtg-engine = { path = "../.." }

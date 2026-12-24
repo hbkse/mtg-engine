@@ -1,0 +1,50 @@
+{
+  "oracle_id": "0ee28549-5909-4372-8376-34010b7b6654",
+  "name": "Fear of Isolation",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature",
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Nightmare"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "ReturnMatching": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "count": 1
+        }
+      }
+    },
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

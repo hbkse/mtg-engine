@@ -1,0 +1,66 @@
+{
+  "oracle_id": "14e23074-95b8-4477-b981-6231c19bacdc",
+  "name": "Evermind",
+  "mana_cost": null,
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [
+    "Arcane"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Splice": {
+        "onto": {
+          "zone": "Stack",
+          "all": [
+            {
+              "Subtype": [
+                "Arcane"
+              ]
+            }
+          ]
+        },
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                },
+                {
+                  "Colored": "Blue"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

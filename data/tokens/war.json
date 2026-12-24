@@ -1,0 +1,467 @@
+[
+ {
+  "oracle_id": "399bc553-11f7-413c-83c5-4b022fc6b3de",
+  "id": "243d7514-35a9-446b-be0d-a5b6b4001291",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "29ff8699-53d8-413b-8a3c-0e3ea1e13ff0",
+  "id": "b16b81e0-5525-4be3-96db-807146fdc5b3",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "01e023e5-38bc-4203-aecb-6b2de54b03ea",
+  "id": "ca11c711-93fe-45ca-b393-3851148defc4",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "445f23a7-2a2a-4fa5-9810-560501e08748",
+  "id": "e8ae8c31-70cb-44e1-a105-f4d29f1f9356",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "3e211a1b-7115-422b-bcb5-3d6c005afd7f",
+  "id": "7b0b95ce-4821-4955-a27c-93471240f54b",
+  "lang": "en",
+  "name": "Wizard",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wizard",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "3d16f64b-db92-4468-81f9-409d16304b96",
+  "id": "b7e997ac-5a4a-4555-9b37-06c25a5db356",
+  "lang": "en",
+  "name": "Assassin",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Assassin",
+  "oracle_text": "Deathtouch\nWhenever this creature deals damage to a planeswalker, destroy that planeswalker.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "935d1421-0d26-468f-aa86-488b0ba25e77",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "2f4b7c63-8430-4ca4-baee-dc958d5bd22f",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "3f3f2ad9-d362-4602-8e49-b44c0659c112",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "12742d1f-eb2e-4262-88e2-403c9ae6c431",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "77eeeb35-2f73-4956-8f5c-e50554758a72",
+  "id": "2e06aa97-1611-4af6-8bad-32051927fcfd",
+  "lang": "en",
+  "name": "Zombie Warrior",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Warrior",
+  "oracle_text": "Vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "02d1dc2f-625e-4be3-9daf-e48c44bc9bf7",
+  "id": "72dc3d65-1729-4541-9dc3-bd673e9bdc5d",
+  "lang": "en",
+  "name": "Devil",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "c8790543-9399-4312-9b15-aa8a45c8fec7",
+  "id": "a195b254-bc3c-4259-9219-5a9e085d7947",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "c0861b13-6cf8-4078-9178-e223a4041a8b",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+  "id": "551f3219-3e98-4354-abcd-db22c3253105",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "40eb1ffc-edab-4500-936a-2eac96a18172",
+  "id": "de7ba875-f77b-404f-8b75-4ba6f81da410",
+  "lang": "en",
+  "name": "Citizen",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Citizen",
+  "oracle_text": "This creature is all colors.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "fe640667-a015-4b42-83a0-6522dad5f898",
+  "id": "39475e91-1e71-4546-ae4a-47ea66e47536",
+  "lang": "en",
+  "name": "Voja, Friend to Elves",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Wolf",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "b6ca7bd1-d72e-4260-8b52-997ee1377279",
+  "id": "761507d5-d36a-4123-a074-95d7f6ffb4c5",
+  "lang": "en",
+  "name": "Servo",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Servo",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ },
+ {
+  "oracle_id": "accd547d-b603-4a5f-8a7e-0e5d1a2ef5f8",
+  "id": "56b191fe-7a92-4d08-91a4-036699d08bc4",
+  "lang": "en",
+  "name": "Nissa, Who Shakes the World Emblem",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Nissa",
+  "oracle_text": "Lands you control have indestructible.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "twar",
+  "set_name": "War of the Spark Tokens"
+ }
+]

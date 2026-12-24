@@ -1,0 +1,31 @@
+use crate::ids::ORCISH_CANNONEERS;
+use mtg_engine_core::ability::{Ability, Cost};
+use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::effect::{Amount, DamageTo, Effect, Objects, PlayerRef};
+use mtg_engine_core::target::TargetSpec;
+
+// Orcish Cannoneers: {T}: This creature deals 2 damage to any target and 3 damage to you.
+pub fn card() -> CardDefinition {
+    CardDefinition::creature(
+        ORCISH_CANNONEERS,
+        "Orcish Cannoneers",
+        "{1}{R}{R}",
+        &["Orc", "Warrior"],
+        1,
+        3,
+    )
+    .with_ability(
+        Ability::activated(
+            vec![Cost::Tap],
+            vec![TargetSpec::any_target()],
+            Effect::damage_at_once(
+                Objects::This,
+                vec![
+                    (DamageTo::Target(0), Amount::Fixed(2)),
+                    (DamageTo::Players(PlayerRef::Controller), Amount::Fixed(3)),
+                ],
+            ),
+        )
+        .with_text("{T}: This creature deals 2 damage to any target and 3 damage to you."),
+    )
+}

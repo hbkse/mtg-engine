@@ -1,0 +1,88 @@
+{
+  "oracle_id": "a1ed0f7e-56c3-4866-89c4-77b81a952955",
+  "name": "Remove",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CastOnly": {
+        "All": [
+          {
+            "DuringStep": "DeclareAttackers"
+          },
+          {
+            "Happened": {
+              "event": {
+                "kind": "Attacked",
+                "when": [
+                  {
+                    "Player": "Any"
+                  },
+                  {
+                    "ObjectAttackedPlayer": "Controller"
+                  }
+                ]
+              },
+              "window": "ThisStep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  "Attacking"
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ReturnToHand": {
+            "Target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

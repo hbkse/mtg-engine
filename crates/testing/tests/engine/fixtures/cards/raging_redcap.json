@@ -1,0 +1,35 @@
+{
+  "oracle_id": "679841ad-f3ac-48e2-ba11-2cf6d78642b4",
+  "name": "Raging Redcap",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin",
+    "Knight"
+  ],
+  "power": 1,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "DoubleStrike"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,1437 @@
+[
+ {
+  "oracle_id": "43296f8b-58d9-446e-a538-1c4921552c41",
+  "id": "ecbeac44-9392-4522-8ff5-87079386bd0a",
+  "lang": "en",
+  "name": "Highcliff Felidar",
+  "collector_number": "1",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "Vigilance\nWhen this creature enters, for each opponent, choose a creature with the greatest power among creatures that player controls. Destroy those creatures.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "e6284fb3-7cf8-4730-b156-10085b70b0e8",
+  "id": "0faa9eea-fbf1-41f7-9def-1ec3d5134a53",
+  "lang": "en",
+  "name": "Sphinx of Enlightenment",
+  "collector_number": "2",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhen this creature enters, target opponent draws a card and you draw three cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "7264d3b3-fd46-4ea3-a85d-f0b068c331ad",
+  "id": "17b2ed72-d0f0-4d8d-bb5e-dce08d157466",
+  "lang": "en",
+  "name": "Calculating Lich",
+  "collector_number": "3",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "Menace\nWhenever a creature attacks one of your opponents, that player loses 1 life.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "ab0dfae5-b9d4-417b-8a0d-2525ae3a73b9",
+  "id": "acb3ce9b-ee4f-410a-8db3-e87aeb0a4444",
+  "lang": "en",
+  "name": "Fiendish Duo",
+  "collector_number": "4",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nIf a source would deal damage to an opponent, it deals double that damage to that player instead.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "cd6250ae-9079-4a62-8a70-0d94fbac21bc",
+  "id": "dbcdbf7a-9294-47ad-9f93-c16b78c7463a",
+  "lang": "en",
+  "name": "Earthshaker Giant",
+  "collector_number": "5",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Druid",
+  "oracle_text": "Trample\nWhen this creature enters, other creatures you control get +3/+3 and gain trample until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "a38b672f-4739-4b7e-8958-2a455510656e",
+  "id": "6193e89a-7108-4f2b-8570-164904d4b11f",
+  "lang": "en",
+  "name": "Consul's Lieutenant",
+  "collector_number": "6",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhenever this creature attacks, if it's renowned, other attacking creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "060c7999-ab81-4e37-af65-7cd219b693c8",
+  "id": "0cf7800a-ff70-4308-b3a2-1ea48e53a1f8",
+  "lang": "en",
+  "name": "Fiend Binder",
+  "collector_number": "7",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, tap target creature defending player controls.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "ccfddb1a-1b7f-44f9-89c4-1907e27e1c4a",
+  "id": "b861a011-ec5a-471f-b2a3-d8af52af07b4",
+  "lang": "en",
+  "name": "Kytheon's Irregulars",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\n{W}{W}: Tap target creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "593caa15-e1d1-477f-bbb4-124d7a7b81f3",
+  "id": "f0f53a0a-8d12-4271-afaf-7445573a4296",
+  "lang": "en",
+  "name": "Mighty Leap",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains flying until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "4d36ea21-e8cb-442d-ba3f-c399289ac208",
+  "id": "b251797c-8ba7-4011-ad6d-a67f2aabb7d3",
+  "lang": "en",
+  "name": "Patron of the Valiant",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhen this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "97e088a3-65eb-42f5-85b8-6aeb770a3f56",
+  "id": "04c0d1a1-4010-440d-b0b4-3daa4290ffa6",
+  "lang": "en",
+  "name": "Relief Captain",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kor Knight Ally",
+  "oracle_text": "When this creature enters, support 3. (Put a +1/+1 counter on each of up to three other target creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "85eddd5e-1117-4d58-ac47-ba651050550f",
+  "id": "a23eda79-b3d2-473b-beda-ac5e983e7f21",
+  "lang": "en",
+  "name": "Steppe Glider",
+  "collector_number": "12",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying, vigilance\n{1}{W}: Target creature with a +1/+1 counter on it gains flying and vigilance until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "c60b8edd-aa3f-48ea-b202-d10599f91d9d",
+  "id": "b39ac13b-f3fb-48c6-bb45-066149db371f",
+  "lang": "en",
+  "name": "Take Vengeance",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "9e2cd0d5-1537-412b-9ecd-989ab4ac2700",
+  "id": "f5b27274-b3f0-4d94-9534-4e495ba53921",
+  "lang": "en",
+  "name": "Topan Freeblade",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "7da0e5de-3e4c-420a-8685-991206100b9d",
+  "id": "119836fe-70e5-4000-81b7-21e410cc04ab",
+  "lang": "en",
+  "name": "Zetalpa, Primal Dawn",
+  "collector_number": "15",
+  "mana_cost": "{6}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Elder Dinosaur",
+  "oracle_text": "Flying, double strike, vigilance, trample, indestructible",
+  "power": "4",
+  "toughness": "8",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Indestructible",
+   "Vigilance",
+   "Trample",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "ad5f9a18-89a5-4bcb-9cd7-5399ffd252d3",
+  "id": "28911e7b-0435-4393-a651-dc6eb53c7d98",
+  "lang": "en",
+  "name": "Aven Wind Mage",
+  "collector_number": "16",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\nWhenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1",
+  "id": "05846389-4ee3-4e41-a6dd-0809bfc299f8",
+  "lang": "en",
+  "name": "Claustrophobia",
+  "collector_number": "17",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "0f26c04a-9bf7-4cbd-a95f-73ee4a3b1af1",
+  "id": "bad1b1ee-cb01-4f2c-993c-d88f75ebda19",
+  "lang": "en",
+  "name": "Cryptic Serpent",
+  "collector_number": "18",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "This spell costs {1} less to cast for each instant and sorcery card in your graveyard.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "6e09ceaf-9005-4b06-ac5a-5e2250d4b663",
+  "id": "e46c7d04-977a-449b-9088-38e07bf62314",
+  "lang": "en",
+  "name": "Decision Paralysis",
+  "collector_number": "19",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "da46904c-8fb8-44c2-b2ab-775a1cc12ec3",
+  "id": "30de9083-8702-471c-92e7-5cf89936a208",
+  "lang": "en",
+  "name": "Dramatic Reversal",
+  "collector_number": "20",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap all nonland permanents you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "a3d4ed7c-c586-4581-96dc-977636d27583",
+  "id": "cdbcb537-86fb-4649-859d-c9da12327f85",
+  "lang": "en",
+  "name": "Engulf the Shore",
+  "collector_number": "21",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Return to their owners' hands all creatures with toughness less than or equal to the number of Islands you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "3006d992-2714-4264-a4c3-953b67dc7347",
+  "id": "b8907a45-0136-49f5-8f6a-285a77ac283e",
+  "lang": "en",
+  "name": "Galestrike",
+  "collector_number": "22",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target tapped creature to its owner's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
+  "id": "cfd602d4-0dc4-48bf-a163-c0066b3f1439",
+  "lang": "en",
+  "name": "Rise from the Tides",
+  "collector_number": "23",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "c52cfb41-18f3-4e73-b5e7-d75baf74e578",
+  "id": "4c54cdaa-d72f-4613-adaf-d4353703ef3e",
+  "lang": "en",
+  "name": "River's Rebuke",
+  "collector_number": "24",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all nonland permanents target player controls to their owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "3e400e13-6cae-45e6-b5cc-5b5f9d74dec5",
+  "id": "c0b5b645-c90d-43aa-996d-03a1d575bdd6",
+  "lang": "en",
+  "name": "Salvager of Secrets",
+  "collector_number": "25",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "When this creature enters, return target instant or sorcery card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "8f3cba20-e7a4-47f4-8bce-90168ce9cc5c",
+  "id": "709bcbca-7238-4c31-8d9e-ec0d54d0b298",
+  "lang": "en",
+  "name": "Accursed Horde",
+  "collector_number": "26",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "{1}{B}: Target attacking Zombie gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "7b813e46-34f6-4918-97a7-a4b2a2464e86",
+  "id": "45a4010d-6a27-4ab5-aff6-e658b39f44b1",
+  "lang": "en",
+  "name": "Carrion Screecher",
+  "collector_number": "27",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Bird",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "a4ffe297-5e82-43f9-91a4-7aa3d8dd3b4a",
+  "id": "1b9454d4-b91c-4c66-af71-32c96395765a",
+  "lang": "en",
+  "name": "Crow of Dark Tidings",
+  "collector_number": "28",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Bird",
+  "oracle_text": "Flying\nWhen this creature enters or dies, mill two cards. (Put the top two cards of your library into your graveyard.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "95ccb4a6-6e45-4c00-b7c6-25384022c02f",
+  "id": "186ed5a8-12d4-4b47-aa7f-5c6c86543008",
+  "lang": "en",
+  "name": "Gavony Unhallowed",
+  "collector_number": "29",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Whenever another creature you control dies, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "494c819d-7d73-432b-8c96-4cb9dcd31094",
+  "id": "ad52255d-4188-41ca-a767-7a77cd5aa288",
+  "lang": "en",
+  "name": "Grasp of Darkness",
+  "collector_number": "30",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-4 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "bd104c7e-311e-4b03-98d3-5f20f3a99d26",
+  "id": "f1c1c21f-fbbd-442d-b79f-6c42db9072e7",
+  "lang": "en",
+  "name": "Liliana's Mastery",
+  "collector_number": "31",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Zombies you control get +1/+1.\nWhen this enchantment enters, create two 2/2 black Zombie creature tokens.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "3f372107-6c52-4f1f-8bf0-7b3fa21b2cae",
+  "id": "0dc3a3ce-03d3-4d7f-a3dd-3e1a53ed878e",
+  "lang": "en",
+  "name": "Lord of the Accursed",
+  "collector_number": "32",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Other Zombies you control get +1/+1.\n{1}{B}, {T}: All Zombies gain menace until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "4e769107-0f32-4181-9e57-ffebc2228d3a",
+  "id": "ac837b09-80d8-46b5-86bd-9ab0416ef7e2",
+  "lang": "en",
+  "name": "Rise from the Grave",
+  "collector_number": "33",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "066e7379-d439-41cb-a8c9-60964040b110",
+  "id": "4c006ad5-db2b-42c6-8018-660e08f18f50",
+  "lang": "en",
+  "name": "Tattered Mummy",
+  "collector_number": "34",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Jackal",
+  "oracle_text": "When this creature dies, each opponent loses 2 life.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "4229140f-fa5b-4727-a16a-cbbd756d979e",
+  "id": "ee13d6f1-66bb-433d-9250-f18aa30fa4fc",
+  "lang": "en",
+  "name": "Torgaar, Famine Incarnate",
+  "collector_number": "35",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\nWhen Torgaar enters, up to one target player's life total becomes half their starting life total, rounded down.",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "05b6f9e3-9acd-43a6-acff-caa811aaf0a1",
+  "id": "f6ba0c10-6707-40f4-8f01-387532df9958",
+  "lang": "en",
+  "name": "Akoum Hellkite",
+  "collector_number": "36",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nLandfall — Whenever a land you control enters, this creature deals 1 damage to any target. If that land is a Mountain, this creature deals 2 damage instead.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landfall",
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "b7a16caa-96e0-40c5-8fcb-81e06d26f92a",
+  "id": "6f40427d-231c-4baa-b1ed-4a2200dd5186",
+  "lang": "en",
+  "name": "Brute Strength",
+  "collector_number": "37",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "e6ae536a-95c0-495d-98b8-200b3564dd79",
+  "id": "e1f2e0c4-0ac2-42e8-ab45-148f6123ee58",
+  "lang": "en",
+  "name": "Destructive Tampering",
+  "collector_number": "38",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Destroy target artifact.\n• Creatures without flying can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "8f561498-66e7-4cbf-8cb9-e6fd4717993d",
+  "id": "59ecbddc-2d75-44e5-b427-470ca126a42d",
+  "lang": "en",
+  "name": "Dragon Egg",
+  "collector_number": "39",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dragon Egg",
+  "oracle_text": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\"",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "df366871-8ed7-4183-8b0c-414ca361a711",
+  "id": "b1e4503d-7375-44e9-a96b-237384884028",
+  "lang": "en",
+  "name": "Kargan Dragonrider",
+  "collector_number": "40",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "As long as you control a Dragon, this creature has flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "15fef45d-f1a9-49b2-abaa-fe77bb9d1afd",
+  "id": "51967207-7a15-4017-95e1-8573be36681d",
+  "lang": "en",
+  "name": "Lathliss, Dragon Queen",
+  "collector_number": "41",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying\nWhenever another nontoken Dragon you control enters, create a 5/5 red Dragon creature token with flying.\n{1}{R}: Dragons you control get +1/+0 until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+  "id": "116d6679-2834-4cfe-a848-846c17f1af42",
+  "lang": "en",
+  "name": "Lightning Strike",
+  "collector_number": "42",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Strike deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "1817acd5-5ed0-47b8-8e56-4715a488867e",
+  "id": "be9e2163-c6b4-4931-9e9a-08898c784890",
+  "lang": "en",
+  "name": "Sparktongue Dragon",
+  "collector_number": "43",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, you may pay {2}{R}. When you do, it deals 3 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "a96d0496-babc-4774-9b72-bea9d2b22743",
+  "id": "f88b3d06-1925-406e-a908-6960fc38162e",
+  "lang": "en",
+  "name": "Voldaren Duelist",
+  "collector_number": "44",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Haste\nWhen this creature enters, target creature can't block this turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "2911d52f-7faf-455a-acdf-77269c9ee8ce",
+  "id": "1fe6dd47-92f9-4dbe-8747-352023377e07",
+  "lang": "en",
+  "name": "Zealot of the God-Pharaoh",
+  "collector_number": "45",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Archer",
+  "oracle_text": "{4}{R}: This creature deals 2 damage to target opponent or planeswalker.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "86c0ddaa-6926-450d-949a-6c89f43c71c2",
+  "id": "44c7792e-39e4-486e-827b-b0d01cd15bc3",
+  "lang": "en",
+  "name": "Crested Herdcaller",
+  "collector_number": "46",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample\nWhen this creature enters, create a 3/3 green Dinosaur creature token with trample.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "b0b6be0c-41cf-4757-9f0e-87227b6ba6b3",
+  "id": "49c1eefd-a050-4b12-999e-5c40934f989a",
+  "lang": "en",
+  "name": "Ghalta, Primal Hunger",
+  "collector_number": "47",
+  "mana_cost": "{10}{G}{G}",
+  "cmc": 12.0,
+  "type_line": "Legendary Creature — Elder Dinosaur",
+  "oracle_text": "This spell costs {X} less to cast, where X is the total power of creatures you control.\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "12",
+  "toughness": "12",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "94399b1f-e66a-422e-ae41-6013fe741e8c",
+  "id": "b7e16e48-25f0-4099-9892-09586561ebc3",
+  "lang": "en",
+  "name": "Grazing Whiptail",
+  "collector_number": "48",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Reach",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "2a86b70b-34ca-45df-8aa1-c3fb2da72dc3",
+  "id": "08df7e63-65d6-4e42-8699-7510453d3100",
+  "lang": "en",
+  "name": "Ranging Raptors",
+  "collector_number": "49",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Enrage — Whenever this creature is dealt damage, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enrage"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "80bb9ce4-1f3c-42ca-b75f-9a6b2f42073b",
+  "id": "f678f9df-45fc-45ce-9c1b-69f70b632fb8",
+  "lang": "en",
+  "name": "Ripjaw Raptor",
+  "collector_number": "50",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Enrage — Whenever this creature is dealt damage, draw a card.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enrage"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "021ce403-cbfa-4d69-a6e9-473d58bd477a",
+  "id": "1dc24c93-2670-47c0-bb15-d1fff0fd19eb",
+  "lang": "en",
+  "name": "Spidery Grasp",
+  "collector_number": "51",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap target creature. It gets +2/+4 and gains reach until end of turn. (It can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "006bbd8b-2007-419d-8b84-9ff73f2f95b7",
+  "id": "8aef082b-b245-463d-84e5-ed1672845492",
+  "lang": "en",
+  "name": "Thunderherd Migration",
+  "collector_number": "52",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, reveal a Dinosaur card from your hand or pay {1}.\nSearch your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "c9db31d7-00cf-4200-a11f-74cc2d9e843e",
+  "id": "b2bb01d2-8427-4cca-8589-4b2ca7d0800b",
+  "lang": "en",
+  "name": "Thundering Spineback",
+  "collector_number": "53",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Other Dinosaurs you control get +1/+1.\n{5}{G}: Create a 3/3 green Dinosaur creature token with trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "75269a31-3819-4410-8bb7-10de16810a5e",
+  "id": "5e635346-63e1-4e71-be1d-bd53afbaa037",
+  "lang": "en",
+  "name": "Howling Golem",
+  "collector_number": "54",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Whenever this creature attacks or blocks, each player draws a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "b5626933-5b62-4389-ac99-334ad71b7a78",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "55",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "ab1c5293-873e-469c-a538-de236467d0e6",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "57",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "99e144bb-5350-40d5-8287-59468d2712c2",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "59",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "43579693-4b97-42dc-831e-4fc9597e29c0",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "61",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "207879b4-f92a-4331-88f3-05f532a8a8e8",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "63",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gn2",
+  "set_name": "Game Night 2019"
+ }
+]

@@ -1,0 +1,163 @@
+{
+  "oracle_id": "6ebdc9f3-6b23-4716-8011-48f00d7e30c8",
+  "name": "Mimic Vat",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Not": "Token"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "If": {
+                "condition": {
+                  "Matches": {
+                    "what": "Triggering",
+                    "filter": {
+                      "zone": "Graveyard",
+                      "all": []
+                    }
+                  }
+                },
+                "then": {
+                  "Sequence": [
+                    {
+                      "PutIntoGraveyard": "ExiledWithThis"
+                    },
+                    {
+                      "ExileWithSource": "Triggering"
+                    }
+                  ]
+                },
+                "otherwise": null
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 3
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokenCopies": {
+                "of": "ExiledWithThis",
+                "count": {
+                  "Fixed": 1
+                },
+                "extra": [],
+                "extra_subtypes": [],
+                "except": {
+                  "name": null,
+                  "power_toughness": null,
+                  "add_types": [],
+                  "add_subtypes": [],
+                  "not_legendary": false,
+                  "counters_if": [],
+                  "keep_color": false,
+                  "add_abilities": []
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": "LastMoved",
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Haste"
+                  }
+                },
+                "until_end_of_turn": false
+              }
+            },
+            {
+              "Delayed": {
+                "at": "NextEndStep",
+                "effect": {
+                  "Exile": {
+                    "what": "LastMoved",
+                    "until_source_leaves": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{3}, {T}: Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

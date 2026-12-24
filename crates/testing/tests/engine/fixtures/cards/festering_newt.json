@@ -1,0 +1,148 @@
+{
+  "oracle_id": "5887922e-d1fb-44e2-9498-2065ce8ac870",
+  "name": "Festering Newt",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Salamander"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "If": {
+            "condition": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Name": "Bogbrew Witch"
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            },
+            "then": {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": -4
+                },
+                "toughness": {
+                  "Fixed": -4
+                }
+              }
+            },
+            "otherwise": {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": -1
+                },
+                "toughness": {
+                  "Fixed": -1
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, target creature an opponent controls gets -1/-1 until end of turn. That creature gets -4/-4 instead if you control a creature named Bogbrew Witch.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

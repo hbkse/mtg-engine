@@ -1,0 +1,6364 @@
+[
+ {
+  "oracle_id": "1b44fe0a-4a99-4166-b0b3-102b36b54ffa",
+  "id": "8f5427b1-f1c2-4bb3-8736-701667ac2256",
+  "lang": "en",
+  "name": "Abzan Battle Priest",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has lifelink.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8b972819-507a-40a9-ab1f-1a674ea56083",
+  "id": "21ee4f3c-dc94-4156-b0ed-60fe6310451a",
+  "lang": "en",
+  "name": "Abzan Falconer",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has flying.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8a4028cd-6004-4fb0-a044-0bee662a78e1",
+  "id": "22d2a844-17fc-4628-9591-684555e98f7b",
+  "lang": "en",
+  "name": "Ainok Bond-Kin",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dog Soldier",
+  "oracle_text": "Outlast {1}{W} ({1}{W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has first strike.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "640fa591-ba79-4148-86a6-9de994a9e67c",
+  "id": "ad1ce529-06ed-4e85-9988-8c8b58401ed5",
+  "lang": "en",
+  "name": "Alabaster Kirin",
+  "collector_number": "4",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kirin",
+  "oracle_text": "Flying, vigilance",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4e89bd75-f59d-4f08-be51-5660fbbba3c2",
+  "id": "ef9c2b8a-148c-4393-b691-e333ad11c44e",
+  "lang": "en",
+  "name": "Brave the Sands",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have vigilance.\nEach creature you control can block an additional creature each combat.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+  "id": "ce43a2df-4305-4ab1-ae45-96cca597650e",
+  "lang": "en",
+  "name": "Dazzling Ramparts",
+  "collector_number": "6",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f8c2d9c5-6fe6-4698-9972-83cdd625d94b",
+  "id": "39ec83fa-5cb4-4633-8827-36d874a2d2e7",
+  "lang": "en",
+  "name": "Defiant Strike",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+0 until end of turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7b2e2c4b-b8fd-440c-8a79-de6532022745",
+  "id": "80a53ed7-a7b7-40d8-9239-cf6f205dbc59",
+  "lang": "en",
+  "name": "End Hostilities",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures and all permanents attached to creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c2ceb15c-5d02-4cf4-a7c9-c1a40b7ca667",
+  "id": "d1dd0e10-2ad7-467f-8d4b-c70b95bf2e9c",
+  "lang": "en",
+  "name": "Erase",
+  "collector_number": "9",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "2038f505-7b03-4c63-bc44-c5139729dd05",
+  "id": "b6173466-30db-4b95-a556-dd69e03b731e",
+  "lang": "en",
+  "name": "Feat of Resistance",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "487de0df-0496-4b5d-8050-27b8e617582b",
+  "id": "edb2b284-f79c-41eb-a25f-4710d4a5228f",
+  "lang": "en",
+  "name": "Firehoof Cavalry",
+  "collector_number": "11",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "{3}{R}: This creature gets +2/+0 and gains trample until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "889d1056-4d3d-42f0-96f2-16529a4a94e3",
+  "id": "e8bf6ed4-48f3-419f-bafd-d1ee4d798482",
+  "lang": "en",
+  "name": "Herald of Anafenza",
+  "collector_number": "12",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Outlast {2}{W} ({2}{W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nWhenever you activate this creature's outlast ability, create a 1/1 white Warrior creature token.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f0e7d147-379e-45b7-bfc4-d926637e060d",
+  "id": "db5f4bab-f918-4b42-b82c-cfcf5ff0c58a",
+  "lang": "en",
+  "name": "High Sentinels of Arashin",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nThis creature gets +1/+1 for each other creature you control with a +1/+1 counter on it.\n{3}{W}: Put a +1/+1 counter on target creature.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c8ebfc8b-3cee-491b-a568-8a8dcb22541d",
+  "id": "9007c528-0107-40fd-a97e-e5576f297eb2",
+  "lang": "en",
+  "name": "Jeskai Student",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e1ce32c7-a882-4d3a-9fd6-e5e2943382fb",
+  "id": "f30d4136-78a3-4760-83af-d365cc97d118",
+  "lang": "en",
+  "name": "Kill Shot",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "acff2573-cf8a-4aee-96a3-28721a4128f6",
+  "id": "f1d1cdfa-834c-4028-8036-c4bfb7da071b",
+  "lang": "en",
+  "name": "Mardu Hateblade",
+  "collector_number": "16",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f9ea5b9e-a23d-48cf-8601-56e79ca844f9",
+  "id": "23426221-30a8-4be2-9c70-f0eb022edad7",
+  "lang": "en",
+  "name": "Mardu Hordechief",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Raid — When this creature enters, if you attacked this turn, create a 1/1 white Warrior creature token.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "aca9df28-2df6-477c-b5b8-8e1863c84356",
+  "id": "e8455229-6fec-4843-b888-e701c09620af",
+  "lang": "en",
+  "name": "Master of Pearls",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Morph {3}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, creatures you control get +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e203a201-2567-4684-ae9f-fd4e91c6dc37",
+  "id": "0d47d8aa-59c8-4e2c-bb48-328ae924dbb3",
+  "lang": "en",
+  "name": "Rush of Battle",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +2/+1 until end of turn. Warrior creatures you control gain lifelink until end of turn. (Damage dealt by those Warriors also causes their controller to gain that much life.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "589d1c6e-5808-424c-a6e4-dadef90d119e",
+  "id": "3cc7b4c3-647e-48da-86f8-f55e3e990ac1",
+  "lang": "en",
+  "name": "Sage-Eye Harrier",
+  "collector_number": "20",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Warrior",
+  "oracle_text": "Flying\nMorph {3}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b101943b-23f1-450f-a722-13761dc33419",
+  "id": "2c5ee84d-e5b9-4103-8ba7-ccd79a272c0f",
+  "lang": "en",
+  "name": "Salt Road Patrol",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Outlast {1}{W} ({1}{W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e206842f-139b-490d-bc10-d365705ac720",
+  "id": "3c17e350-44f7-4413-ad24-7c5d6616effd",
+  "lang": "en",
+  "name": "Seeker of the Way",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever you cast a noncreature spell, this creature gains lifelink until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a49a9418-72d1-4ab1-89d9-a1f65ae23d35",
+  "id": "fbd17ef9-9f1b-4937-a60a-d7175f04eef2",
+  "lang": "en",
+  "name": "Siegecraft",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+4.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "649512ed-4908-450a-9652-b2c80df5e24d",
+  "id": "1405bb2e-2204-43ab-82a3-5d0c8537325a",
+  "lang": "en",
+  "name": "Smite the Monstrous",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with power 4 or greater.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "baf8310f-5baf-459e-95ae-6b43a1d47e24",
+  "id": "ba5c9628-1801-43d9-8bb4-4cca168510b2",
+  "lang": "en",
+  "name": "Suspension Field",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, you may exile target creature with toughness 3 or greater until this enchantment leaves the battlefield. (That creature returns under its owner's control.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "61e2d557-f08d-489b-94c8-aff87e5189f9",
+  "id": "fc783f49-f58a-4783-87b4-4dbc7e896f2e",
+  "lang": "en",
+  "name": "Take Up Arms",
+  "collector_number": "26",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Create three 1/1 white Warrior creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9ace6510-7876-48e4-9cae-1c24f2229e03",
+  "id": "dcb3c08e-b591-421a-898a-533021cbabd2",
+  "lang": "en",
+  "name": "Timely Hordemate",
+  "collector_number": "27",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Raid — When this creature enters, if you attacked this turn, return target creature card with mana value 2 or less from your graveyard to the battlefield.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "359c6272-fcb5-4d3f-a4b5-4209e354a044",
+  "id": "229919ef-e39f-4bdc-bcc5-46224a3eb7b4",
+  "lang": "en",
+  "name": "Venerable Lammasu",
+  "collector_number": "28",
+  "mana_cost": "{6}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Lammasu",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4792a05e-b557-4132-8303-235feefe0d99",
+  "id": "652109b9-d607-42b6-945d-0c0dd5bba89c",
+  "lang": "en",
+  "name": "War Behemoth",
+  "collector_number": "29",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Morph {4}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "92cf18ab-dd7b-4bc8-8b85-a81b8cb5192c",
+  "id": "a8684039-e4d9-4e48-9a41-7ccf4a795507",
+  "lang": "en",
+  "name": "Watcher of the Roost",
+  "collector_number": "30",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nMorph—Reveal a white card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you gain 2 life.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5badc2e8-a7d6-48c7-b594-65db953d9d57",
+  "id": "25f0f6a2-b392-45e6-97c4-4f00016144d3",
+  "lang": "en",
+  "name": "Wingmate Roc",
+  "collector_number": "31",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nRaid — When this creature enters, if you attacked this turn, create a 3/4 white Bird creature token with flying.\nWhenever this creature attacks, you gain 1 life for each attacking creature.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Raid"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "88ce2017-83a6-4b55-afba-371875bf2172",
+  "id": "9b588355-c349-458d-aeb7-0e2780caa3f9",
+  "lang": "en",
+  "name": "Blinding Spray",
+  "collector_number": "32",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures your opponents control get -4/-0 until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "9f540dcb-8d0b-4d33-8c0d-893fa5db54eb",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d4ec0df9-a4a3-48cf-a0aa-b1aea5c49142",
+  "id": "cd8fffd3-81ad-47e3-a27b-d8059f2b506f",
+  "lang": "en",
+  "name": "Clever Impersonator",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any nonland permanent on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4459117a-d11c-44f4-9aac-caefc5b2d6f2",
+  "id": "acf53a79-7573-43c2-bd3a-93abea58ba80",
+  "lang": "en",
+  "name": "Crippling Chill",
+  "collector_number": "35",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap target creature. It doesn't untap during its controller's next untap step.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f8b17b89-26ce-4208-874a-9e1d66514640",
+  "id": "5c18c2d8-995c-4736-bdef-464abcd1d31a",
+  "lang": "en",
+  "name": "Dig Through Time",
+  "collector_number": "36",
+  "mana_cost": "{6}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Instant",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nLook at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "11e02134-7b1a-46a4-a89e-7539dd1efada",
+  "id": "180425c9-1898-48d4-9932-ddfb1a28e6b0",
+  "lang": "en",
+  "name": "Disdainful Stroke",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value 4 or greater.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ca588f4e-4d2f-4aae-84de-be9862e13f1c",
+  "id": "9ff29b2c-2156-45fd-a2dd-655b8d208197",
+  "lang": "en",
+  "name": "Dragon's Eye Savants",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph—Reveal a blue card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, look at target opponent's hand.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e12bba04-b10f-4bbd-959c-560f31630951",
+  "id": "88e07226-f180-4972-b7f8-90c743d45fb8",
+  "lang": "en",
+  "name": "Embodiment of Spring",
+  "collector_number": "39",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{1}{G}, {T}, Sacrifice this creature: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4770ec88-bc7b-457e-8f67-ae46e2cf4caa",
+  "id": "dda70b3e-4b70-404e-a579-41dd126be084",
+  "lang": "en",
+  "name": "Force Away",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.\nFerocious — If you control a creature with power 4 or greater, you may draw a card. If you do, discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "49d06291-c8cb-4e22-b178-d0598582b2ee",
+  "id": "8821c7b9-702b-416f-b006-941ad57f9e11",
+  "lang": "en",
+  "name": "Glacial Stalker",
+  "collector_number": "41",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f49302c5-8510-4360-841c-a59f53f87e0b",
+  "id": "b098f029-6b5d-49e4-9a81-f497ebbdb5ce",
+  "lang": "en",
+  "name": "Icy Blast",
+  "collector_number": "42",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap X target creatures.\nFerocious — If you control a creature with power 4 or greater, those creatures don't untap during their controllers' next untap steps.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "dfbd5ad1-0f68-4219-95c4-98f674f321be",
+  "id": "bff9907c-4090-4dcc-aaf5-bc2a8dacce8b",
+  "lang": "en",
+  "name": "Jeskai Elder",
+  "collector_number": "43",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c35f4b80-90b6-467a-a666-1cc3437d49ab",
+  "id": "66356e38-38e1-4b09-80c2-be26007ff99c",
+  "lang": "en",
+  "name": "Jeskai Windscout",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Scout",
+  "oracle_text": "Flying\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c01411e0-77b2-4e65-a369-5dbe13745769",
+  "id": "0e15117f-f05e-4c5d-9ef5-98f21f4d7529",
+  "lang": "en",
+  "name": "Kheru Spellsnatcher",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Snake Wizard",
+  "oracle_text": "Morph {4}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. You may cast that card without paying its mana cost for as long as it remains exiled.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9af9c353-6b71-46e7-8815-a920e012dbb8",
+  "id": "8003a31f-7662-4e9e-8165-1ceea04fdf20",
+  "lang": "en",
+  "name": "Mistfire Weaver",
+  "collector_number": "46",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Djinn Wizard",
+  "oracle_text": "Flying\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature you control gains hexproof until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fd05f23e-8974-445d-9059-d706a3740d89",
+  "id": "e53c0e50-4b0b-43d8-80c0-2c216722c87a",
+  "lang": "en",
+  "name": "Monastery Flock",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Defender, flying\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "530853b4-68a0-4814-b0aa-ffeb5585cd43",
+  "id": "7b5de843-e05d-43b5-a5d0-a737484fbd71",
+  "lang": "en",
+  "name": "Mystic of the Hidden Way",
+  "collector_number": "48",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "This creature can't be blocked.\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b7ae125c-955b-4cfd-9aeb-e6572c0d4d3d",
+  "id": "fbee4d2f-6b41-4717-a1c6-831034452bec",
+  "lang": "en",
+  "name": "Pearl Lake Ancient",
+  "collector_number": "49",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Flash\nThis spell can't be countered.\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nReturn three lands you control to their owner's hand: Return this creature to its owner's hand.",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess",
+   "Flash"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f87dfde4-8c57-4543-826c-6b3cf9c11b90",
+  "id": "5dc7c9d5-904e-4ab6-9773-5c4f1c6d34c4",
+  "lang": "en",
+  "name": "Quiet Contemplation",
+  "collector_number": "50",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a noncreature spell, you may pay {1}. If you do, tap target creature an opponent controls and it doesn't untap during its controller's next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f9221367-24a5-41a3-8943-c6a3cb5d605d",
+  "id": "c210b102-8a94-4b5e-858a-777fa8ad18b9",
+  "lang": "en",
+  "name": "Riverwheel Aerialists",
+  "collector_number": "51",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Djinn Monk",
+  "oracle_text": "Flying\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3fb2dbb3-e064-44bf-a8b6-10d58b1174d5",
+  "id": "8110eb0a-63dc-43df-b55a-9241f45b1cc6",
+  "lang": "en",
+  "name": "Scaldkin",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\n{2}{R}, Sacrifice this creature: It deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9d49cef5-8f9c-46cd-aa5e-7861fc1dcaa4",
+  "id": "5e370939-831b-4c42-8291-8ffb0b6c1af7",
+  "lang": "en",
+  "name": "Scion of Glaciers",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{U}: This creature gets +1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f27f51e1-b881-4639-9d36-47cdf2a61117",
+  "id": "cdad122d-a872-449f-9a7c-0f054b711d11",
+  "lang": "en",
+  "name": "Set Adrift",
+  "collector_number": "54",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nPut target nonland permanent on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "dad07f8c-1f24-4f56-b8a6-7c4b82e27e0f",
+  "id": "670f24e1-dec9-42e6-b762-c447366ed16c",
+  "lang": "en",
+  "name": "Singing Bell Strike",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nEnchanted creature has \"{6}: Untap this creature.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3adc3af3-5086-4d61-b38c-c1dddeaeebe6",
+  "id": "6f8626c4-306f-4e9d-8840-2bb73fe87e87",
+  "lang": "en",
+  "name": "Stubborn Denial",
+  "collector_number": "56",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell unless its controller pays {1}.\nFerocious — If you control a creature with power 4 or greater, counter that spell instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d9c57520-9827-4b8b-8f81-43cca4227c60",
+  "id": "87f4b533-7113-4b36-9c7a-e4cf798c88a9",
+  "lang": "en",
+  "name": "Taigam's Scheming",
+  "collector_number": "57",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Surveil 5. (Look at the top five cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "81b50d34-d778-4606-80de-0e0780610d1f",
+  "id": "249b453c-0d5b-4af9-aaec-ebd2f19c5d23",
+  "lang": "en",
+  "name": "Thousand Winds",
+  "collector_number": "58",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nMorph {5}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, return all other tapped creatures to their owners' hands.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5b6bdf5a-2742-4851-92cd-a857a3852836",
+  "id": "7a59d4b1-6cf4-44ec-8a96-1bb7094fea21",
+  "lang": "en",
+  "name": "Treasure Cruise",
+  "collector_number": "59",
+  "mana_cost": "{7}{U}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "77636154-962f-4ca8-85e7-c0c9c0c3cd2d",
+  "id": "9dd58503-d269-4756-a71c-a6a2bfb1658d",
+  "lang": "en",
+  "name": "Waterwhirl",
+  "collector_number": "60",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Return up to two target creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ff568a29-e31a-4bc3-b8a3-8fa56f91d52d",
+  "id": "a4a1f9c1-25a3-465f-b3d8-98f0867c9bb6",
+  "lang": "en",
+  "name": "Weave Fate",
+  "collector_number": "61",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8a50b8f7-1af8-4e00-9734-66a87e05cc6f",
+  "id": "f71a86e0-d15a-4fba-94f6-bfbaade8d837",
+  "lang": "en",
+  "name": "Wetland Sambar",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "0c7e261f-45d5-4c86-8cba-9b6edce8ef49",
+  "id": "51c9bd9c-900a-48a1-9cfe-2f8d031af6b8",
+  "lang": "en",
+  "name": "Whirlwind Adept",
+  "collector_number": "63",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Djinn Monk",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess",
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e1e5ad8c-d425-44ad-a8f6-e9290667f6f5",
+  "id": "a1939b5d-e24f-4e4b-b4c5-8bdb232d8926",
+  "lang": "en",
+  "name": "Bellowing Saddlebrute",
+  "collector_number": "64",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "Raid — When this creature enters, you lose 4 life unless you attacked this turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f3e025ce-6114-42d0-842f-73366c853657",
+  "id": "e42f5aa9-2a47-47c3-ab87-dc25735b0e54",
+  "lang": "en",
+  "name": "Bitter Revelation",
+  "collector_number": "65",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top four cards of your library. Put two of them into your hand and the rest into your graveyard. You lose 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cad09970-14c8-4d80-82fe-6c855efb0191",
+  "id": "34bc9bb0-5ec1-400f-89e7-b450980a3391",
+  "lang": "en",
+  "name": "Bloodsoaked Champion",
+  "collector_number": "66",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "This creature can't block.\nRaid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "09f3d60c-34ee-41ec-a047-fe2140b11950",
+  "id": "ff25a19a-8f98-47ef-847c-ba526c82b290",
+  "lang": "en",
+  "name": "Dead Drop",
+  "collector_number": "67",
+  "mana_cost": "{9}{B}",
+  "cmc": 10.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTarget player sacrifices two creatures of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "52eab77d-9a07-4e14-8872-72681d3b3d0e",
+  "id": "09b2b263-34db-4961-bf41-1eaaba3701da",
+  "lang": "en",
+  "name": "Debilitating Injury",
+  "collector_number": "68",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -2/-2.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b13b40f1-1b1f-40e8-989b-ef24dc05007a",
+  "id": "64216ce3-945e-42d8-9127-cf11c687da67",
+  "lang": "en",
+  "name": "Despise",
+  "collector_number": "69",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "192603a4-720e-4c53-bee5-4f2826c1ed7f",
+  "id": "2d8bd496-632d-4d6d-a529-f35cf3222de7",
+  "lang": "en",
+  "name": "Disowned Ancestor",
+  "collector_number": "70",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spirit Warrior",
+  "oracle_text": "Outlast {1}{B} ({1}{B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c8f958da-3a31-4064-9a78-66e9b65b85ab",
+  "id": "d5f83b3a-ce34-4179-8745-059181dd79b8",
+  "lang": "en",
+  "name": "Dutiful Return",
+  "collector_number": "71",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creature cards from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "089d91cf-ed7a-4859-8967-cad975a5127e",
+  "id": "e94b1ac7-dd7b-46a1-a74e-aa0563bab3cd",
+  "lang": "en",
+  "name": "Empty the Pits",
+  "collector_number": "72",
+  "mana_cost": "{X}{X}{B}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nCreate X tapped 2/2 black Zombie creature tokens.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "72aef1d8-11df-4bc2-af83-907b05df73a8",
+  "id": "cf1fe2bf-1640-4781-87b4-09a1f7d35831",
+  "lang": "en",
+  "name": "Grim Haruspex",
+  "collector_number": "73",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhenever another nontoken creature you control dies, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fc1256e9-eb92-43b6-abfc-ce19d910a929",
+  "id": "a7492918-b3c6-468f-9484-d73f0a27b37b",
+  "lang": "en",
+  "name": "Gurmag Swiftwing",
+  "collector_number": "74",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bat",
+  "oracle_text": "Flying, first strike, haste",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "511e35cd-2e19-4803-a404-b790af0cea60",
+  "id": "baf15cd4-13be-48e7-b3f5-a5106eb02c45",
+  "lang": "en",
+  "name": "Kheru Bloodsucker",
+  "collector_number": "75",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Whenever a creature you control with toughness 4 or greater dies, each opponent loses 2 life and you gain 2 life.\n{2}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8c8c9f16-a3d0-49f2-a95b-dfef756de0b3",
+  "id": "e8b10468-18b8-4321-a791-0cbd18ea9c4d",
+  "lang": "en",
+  "name": "Kheru Dreadmaw",
+  "collector_number": "76",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Crocodile",
+  "oracle_text": "Defender\n{1}{G}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8e34f487-aa75-4afb-af75-3349de456c79",
+  "id": "57f38391-ffb7-4420-9a38-f791627b12b3",
+  "lang": "en",
+  "name": "Krumar Bond-Kin",
+  "collector_number": "77",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "Morph {4}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "2a87e3a9-10e3-4b00-aeb9-d3336b2fa3b3",
+  "id": "dd3ca5e7-96f3-4326-9315-34bb396a054c",
+  "lang": "en",
+  "name": "Mardu Skullhunter",
+  "collector_number": "78",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "This creature enters tapped.\nRaid — When this creature enters, if you attacked this turn, target opponent discards a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "56a8554c-d427-44ca-a01d-9e12c89acd1e",
+  "id": "fe8589b2-9527-46ba-bf9e-0dec7d84d5d2",
+  "lang": "en",
+  "name": "Mer-Ek Nightblade",
+  "collector_number": "79",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Orc Assassin",
+  "oracle_text": "Outlast {B} ({B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has deathtouch.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1a668556-da98-4f1e-b1f7-26b7d63357a1",
+  "id": "b781cbcf-dbba-41c1-be02-2396b824a217",
+  "lang": "en",
+  "name": "Molting Snakeskin",
+  "collector_number": "80",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has \"{2}{B}: Regenerate this creature.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c0ce7d5a-68fd-41f3-b5ba-a1a178cee9ec",
+  "id": "b2dadff2-883f-4134-a881-be145cdcbd84",
+  "lang": "en",
+  "name": "Murderous Cut",
+  "collector_number": "81",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDestroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bb714bc6-9f32-42f6-9064-f28a383675b5",
+  "id": "093426d2-29e0-49e4-b02a-a70cce3b25d5",
+  "lang": "en",
+  "name": "Necropolis Fiend",
+  "collector_number": "82",
+  "mana_cost": "{7}{B}{B}",
+  "cmc": 9.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying\n{X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Delve"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "45fd14b9-d66a-452d-add4-36f512fff9c2",
+  "id": "cd3e423e-cb62-43e1-9d0c-e702f823c8e1",
+  "lang": "en",
+  "name": "Raiders' Spoils",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control get +1/+0.\nWhenever a Warrior you control deals combat damage to a player, you may pay 1 life. If you do, draw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e753f50d-64ed-4822-a301-57659ee378b6",
+  "id": "ae62a43e-36ce-471e-93f1-21fe674858b5",
+  "lang": "en",
+  "name": "Rakshasa's Secret",
+  "collector_number": "84",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards two cards. You mill two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "550b8bee-1773-427b-b300-aaceff243e11",
+  "id": "0d3ee29d-b374-471d-80c3-bcad7a4226e6",
+  "lang": "en",
+  "name": "Retribution of the Ancients",
+  "collector_number": "85",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f009ef70-d718-45cf-bb22-e560484bbfe5",
+  "id": "005b9fec-66de-4079-88e0-c7de7e22d18e",
+  "lang": "en",
+  "name": "Rite of the Serpent",
+  "collector_number": "86",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. If that creature had a +1/+1 counter on it, create a 1/1 green Snake creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d6e90e75-ef12-49d0-8dd8-0c6cb718ce28",
+  "id": "1564a20a-0e57-4ced-9eda-7acff74274e7",
+  "lang": "en",
+  "name": "Rotting Mastodon",
+  "collector_number": "87",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Elephant",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "8",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cfbcd70b-d3a9-47e9-a8b3-b8134d00dff8",
+  "id": "c9c67b11-a82e-4a25-88a4-5771ab5c4f00",
+  "lang": "en",
+  "name": "Ruthless Ripper",
+  "collector_number": "88",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "Deathtouch\nMorph—Reveal a black card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target player loses 2 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cd17bd00-90b1-4b89-9368-2d8735159e47",
+  "id": "459ca25c-775f-4110-8d70-59720692ab27",
+  "lang": "en",
+  "name": "Shambling Attendants",
+  "collector_number": "89",
+  "mana_cost": "{7}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Delve",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9b183d76-1dee-4ecf-9226-e1aa600b1247",
+  "id": "e6e02a99-da37-4cea-9182-39ccb1e35ee9",
+  "lang": "en",
+  "name": "Sidisi's Pet",
+  "collector_number": "90",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Ape",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nMorph {1}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "837f72a9-9522-46e9-a48c-c6ff6d0bbe67",
+  "id": "2cb8e423-f7e7-4ac3-acc2-2a3722e409e7",
+  "lang": "en",
+  "name": "Sultai Scavenger",
+  "collector_number": "91",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Warrior",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Delve"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "767e4aa9-527f-425f-bffb-6d842e1fbb74",
+  "id": "cbd36319-e05d-4a9e-a6d4-48fba9111648",
+  "lang": "en",
+  "name": "Swarm of Bloodflies",
+  "collector_number": "92",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nThis creature enters with two +1/+1 counters on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "01823ab7-b9f6-48bc-b45c-9b0fabc6f657",
+  "id": "b6b71c00-3f38-47dc-90bc-6464d346c098",
+  "lang": "en",
+  "name": "Throttle",
+  "collector_number": "93",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-4 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "00bcfbaf-cd31-4688-973e-4238749051b7",
+  "id": "a232d196-490d-4712-b2a2-466751b28d11",
+  "lang": "en",
+  "name": "Unyielding Krumar",
+  "collector_number": "94",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "{1}{W}: This creature gains first strike until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9d08af23-9f4a-4097-9abc-3b17475ab744",
+  "id": "e20d6dfd-5f7b-4c71-89e6-8f996d85801d",
+  "lang": "en",
+  "name": "Act of Treason",
+  "collector_number": "95",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bf84a598-12d3-406d-8eeb-40592e782b87",
+  "id": "0ff9400d-4842-471f-bf7e-3b21df352e0a",
+  "lang": "en",
+  "name": "Ainok Tracker",
+  "collector_number": "96",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dog Scout",
+  "oracle_text": "First strike\nMorph {4}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982",
+  "id": "35c7c392-6782-40c8-bb24-6aad24f14660",
+  "lang": "en",
+  "name": "Arc Lightning",
+  "collector_number": "97",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Arc Lightning deals 3 damage divided as you choose among one, two, or three targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a0ce2f5a-9c0b-4801-9105-72f84d8a4a1f",
+  "id": "c57534fb-2591-4003-aeec-6452faa4a759",
+  "lang": "en",
+  "name": "Arrow Storm",
+  "collector_number": "98",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Arrow Storm deals 4 damage to any target.\nRaid — If you attacked this turn, instead Arrow Storm deals 5 damage to that permanent or player and the damage can't be prevented.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fb2d7c3d-b68f-410e-9a73-cfcbfe702ade",
+  "id": "4a53752c-5689-4939-9a8b-bf59d88d7c6b",
+  "lang": "en",
+  "name": "Ashcloud Phoenix",
+  "collector_number": "99",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying\nWhen this creature dies, return it to the battlefield face down under your control.\nMorph {4}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, it deals 2 damage to each player.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "71a756f3-cd1e-4047-90ac-eda096b90647",
+  "id": "2eb1a9f7-32ba-48fd-a7f7-788b0ec052c6",
+  "lang": "en",
+  "name": "Barrage of Boulders",
+  "collector_number": "100",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Barrage of Boulders deals 1 damage to each creature you don't control.\nFerocious — If you control a creature with power 4 or greater, creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "341cf654-faf7-4db9-bd9a-70783f1ccff0",
+  "id": "0742564e-f7a7-4107-b9ed-63703ca4702c",
+  "lang": "en",
+  "name": "Bloodfire Expert",
+  "collector_number": "101",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Efreet Monk",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "2c47319a-4062-4aec-b68a-e8e8f023cf86",
+  "id": "4836fb70-a8f3-44ed-bae4-890ef7d07f88",
+  "lang": "en",
+  "name": "Bloodfire Mentor",
+  "collector_number": "102",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Efreet Shaman",
+  "oracle_text": "{2}{U}, {T}: Draw a card, then discard a card.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cfe4d707-41b3-4897-b13a-dcae8f1f3350",
+  "id": "9ba5e7bf-2ad8-4061-937a-ef1e9b63da3d",
+  "lang": "en",
+  "name": "Bring Low",
+  "collector_number": "103",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Bring Low deals 3 damage to target creature. If that creature has a +1/+1 counter on it, Bring Low deals 5 damage to it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "65dcad6b-9a87-4313-bc71-682e1de262d0",
+  "id": "f4b24e40-c0f0-4472-973e-d3b0e88fc93e",
+  "lang": "en",
+  "name": "Burn Away",
+  "collector_number": "104",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Burn Away deals 6 damage to target creature. When that creature dies this turn, exile its controller's graveyard.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a744c5d7-c903-446a-bb30-30788058d9db",
+  "id": "ef6c56d1-6eca-43be-9834-0478bea67b48",
+  "lang": "en",
+  "name": "Canyon Lurkers",
+  "collector_number": "105",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Morph {3}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b8cf8614-14f4-4c20-9697-2e5ea34e0039",
+  "id": "95dde66b-b4a1-4a1e-8c9e-0bec4790b1e5",
+  "lang": "en",
+  "name": "Crater's Claws",
+  "collector_number": "106",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Crater's Claws deals X damage to any target.\nFerocious — Crater's Claws deals X plus 2 damage instead if you control a creature with power 4 or greater.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1e83a750-bf86-468e-8342-2c4eb7700dfd",
+  "id": "0269d5bd-d8aa-465b-bfe9-6703937f933c",
+  "lang": "en",
+  "name": "Dragon Grip",
+  "collector_number": "107",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Ferocious — If you control a creature with power 4 or greater, you may cast this spell as though it had flash. (You may cast it any time you could cast an instant.)\nEnchant creature\nEnchanted creature gets +2/+0 and has first strike.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Ferocious",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d150f456-c33a-4b19-ac73-b1d818d5db8f",
+  "id": "646edf58-4bc5-4d87-af68-b8b006ccb806",
+  "lang": "en",
+  "name": "Dragon-Style Twins",
+  "collector_number": "108",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Double strike\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4885354f-0b77-47b6-b8f7-00753804436f",
+  "id": "a9d80e96-3956-4408-84fb-5f94a364eb41",
+  "lang": "en",
+  "name": "Goblinslide",
+  "collector_number": "109",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a noncreature spell, you may pay {1}. If you do, create a 1/1 red Goblin creature token with haste.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fb7f45eb-c134-4493-af05-e3b14d80e48c",
+  "id": "53926b92-adf0-4bb2-873f-103d9a1bdda8",
+  "lang": "en",
+  "name": "Horde Ambusher",
+  "collector_number": "110",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "Whenever this creature blocks, it deals 1 damage to you.\nMorph—Reveal a red card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature can't block this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a6450b8e-eb18-431c-9eb7-7daf107978b2",
+  "id": "a5c1bf52-2737-423a-b340-07448afcaea6",
+  "lang": "en",
+  "name": "Hordeling Outburst",
+  "collector_number": "111",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create three 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "76d9c310-9d06-43e8-87a9-fb03318a6cb8",
+  "id": "5db4baf3-f0dc-4b27-8323-a76764332590",
+  "lang": "en",
+  "name": "Howl of the Horde",
+  "collector_number": "112",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\nRaid — If you attacked this turn, when you next cast an instant or sorcery spell this turn, copy that spell an additional time. You may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "170adfe9-ffbe-40b1-b665-e756e7eb0302",
+  "id": "72777ccf-1cd8-45e8-8dfb-0a42550b5607",
+  "lang": "en",
+  "name": "Jeering Instigator",
+  "collector_number": "113",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Rogue",
+  "oracle_text": "Morph {2}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, if it's your turn, gain control of another target creature until end of turn. Untap that creature. It gains haste until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1b5c2ba0-3df7-4394-a3f1-8e8330d7ac81",
+  "id": "0f786a1d-4703-4bac-abba-632506d2726c",
+  "lang": "en",
+  "name": "Leaping Master",
+  "collector_number": "114",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "{2}{W}: This creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "352844c5-2160-4787-97f1-9cd0fed060eb",
+  "id": "cbf7a797-f32a-4ed2-b835-a356120f5817",
+  "lang": "en",
+  "name": "Mardu Blazebringer",
+  "collector_number": "115",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "When this creature attacks or blocks, sacrifice it at end of combat.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e4b15cba-9cd7-422d-9ca6-39243bf67dca",
+  "id": "d17b6eee-da22-48aa-ba8a-cbd1a3389bcb",
+  "lang": "en",
+  "name": "Mardu Heart-Piercer",
+  "collector_number": "116",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fe9e9e2e-f304-4da3-a257-6886b0b1896b",
+  "id": "1381ae25-0d44-4d06-beae-48e4bbb4bb45",
+  "lang": "en",
+  "name": "Mardu Warshrieker",
+  "collector_number": "117",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Orc Shaman",
+  "oracle_text": "Raid — When this creature enters, if you attacked this turn, add {R}{W}{B}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "dafd2713-d1bc-474b-b390-d2ff20b5375e",
+  "id": "b81c6c8b-a9cf-4866-89ba-7f8ad077b836",
+  "lang": "en",
+  "name": "Monastery Swiftspear",
+  "collector_number": "118",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Haste\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "80c26f58-04b0-4db0-b84e-9b136609abe0",
+  "id": "c58064fd-4d8b-4f54-812f-0bb1d7e2ddc2",
+  "lang": "en",
+  "name": "Sarkhan, the Dragonspeaker",
+  "collector_number": "119",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Sarkhan",
+  "oracle_text": "+1: Until end of turn, Sarkhan becomes a legendary 4/4 red Dragon creature with flying, indestructible, and haste. (He doesn't lose loyalty while he's not a planeswalker.)\n−3: Sarkhan deals 4 damage to target creature.\n−6: You get an emblem with \"At the beginning of your draw step, draw two additional cards\" and \"At the beginning of your end step, discard your hand.\"",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "84d32e68-72b9-432d-a023-7bc6a26b8ad0",
+  "id": "2c4ecaa0-a85f-4771-a829-1ab440b29165",
+  "lang": "en",
+  "name": "Shatter",
+  "collector_number": "120",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c63a9a3d-13df-4a94-a8e1-18071c351a8d",
+  "id": "f7f998fb-4518-4a0c-8b1e-55393b6ff9c4",
+  "lang": "en",
+  "name": "Summit Prowler",
+  "collector_number": "121",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Yeti",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8c54fd75-e89f-490e-90dd-788f22b6e316",
+  "id": "2dc3120c-7e04-4c4a-af16-da264593a1d1",
+  "lang": "en",
+  "name": "Swift Kick",
+  "collector_number": "122",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+0 until end of turn. It fights target creature you don't control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f307b5b4-e949-4f69-8dc7-856e33a45a16",
+  "id": "25af9ac1-a03b-4be7-b726-fb66427b1caa",
+  "lang": "en",
+  "name": "Tormenting Voice",
+  "collector_number": "123",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d3b408e7-4d39-47a3-b00c-846903f8ae77",
+  "id": "eb6deef5-876f-4c81-8af5-6e91e0c4656a",
+  "lang": "en",
+  "name": "Trumpet Blast",
+  "collector_number": "124",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "aad16b50-a866-4871-843f-ec8813ad5dfd",
+  "id": "8543adbd-0dd1-47d3-ac41-2ec72d6a5d35",
+  "lang": "en",
+  "name": "Valley Dasher",
+  "collector_number": "125",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "Haste\nThis creature attacks each combat if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "448c84f9-712b-4970-8719-2ab9c2a59d20",
+  "id": "e8d1714b-ff65-4c5c-ad21-b469f2c72286",
+  "lang": "en",
+  "name": "War-Name Aspirant",
+  "collector_number": "126",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn.\nThis creature can't be blocked by creatures with power 1 or less.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Raid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "86e3c86c-d50e-4aa9-b080-f68b6afee87c",
+  "id": "38bbf983-df71-4403-86f3-2e86aa8765b8",
+  "lang": "en",
+  "name": "Alpine Grizzly",
+  "collector_number": "127",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9df1c48b-52a8-47d7-8315-272fecf1a8a0",
+  "id": "64ac0667-8ecc-4034-89bb-dce0af531014",
+  "lang": "en",
+  "name": "Archers' Parapet",
+  "collector_number": "128",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\n{1}{B}, {T}: Each opponent loses 1 life.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "53dc9795-d26a-4821-afad-8d77d279ffe3",
+  "id": "803a6ac7-9327-4c2f-b023-93f5f65f83b8",
+  "lang": "en",
+  "name": "Awaken the Bear",
+  "collector_number": "129",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 and gains trample until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "40e5b83e-5f53-4b15-8bfd-c0c0b8355a6f",
+  "id": "5e17b65e-56c3-4e12-a774-780514dfd8ba",
+  "lang": "en",
+  "name": "Become Immense",
+  "collector_number": "130",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTarget creature gets +6/+6 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "629b3aee-b8fd-495a-a988-815a0aaf3e82",
+  "id": "5aadb382-f912-4ccb-98bc-1abdef733126",
+  "lang": "en",
+  "name": "Dragonscale Boon",
+  "collector_number": "131",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Put two +1/+1 counters on target creature and untap it.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f70f1f2e-7277-4bc9-b0bb-b44a1da2c62f",
+  "id": "52f7c53d-0b53-400f-aa67-967547f3e394",
+  "lang": "en",
+  "name": "Feed the Clan",
+  "collector_number": "132",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 5 life.\nFerocious — You gain 10 life instead if you control a creature with power 4 or greater.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+  "id": "7dcdf1db-bfaf-4160-8003-1fa2e56b00dc",
+  "lang": "en",
+  "name": "Hardened Scales",
+  "collector_number": "133",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "35cb88aa-6ed9-4a2d-9bbc-5937e1df4f4a",
+  "id": "0995e041-fe90-4459-8c70-fd9851ecf830",
+  "lang": "en",
+  "name": "Heir of the Wilds",
+  "collector_number": "134",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Deathtouch\nFerocious — Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ferocious",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "0e0d40a6-e0a4-4fb2-be72-314f7d66b7eb",
+  "id": "7fbb10a9-486a-4b9a-b3f5-c17f661af2b2",
+  "lang": "en",
+  "name": "Highland Game",
+  "collector_number": "135",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "When this creature dies, you gain 2 life.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "637ddd65-112d-40f7-9bab-a61724d9165c",
+  "id": "9d7e651f-4187-44c5-99bf-34042d6dd9a2",
+  "lang": "en",
+  "name": "Hooded Hydra",
+  "collector_number": "136",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a 1/1 green Snake creature token for each +1/+1 counter on it.\nMorph {3}{G}{G}\nAs this creature is turned face up, put five +1/+1 counters on it.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "70e35385-6129-4bd1-861c-df04469566b7",
+  "id": "090d678c-f0e4-4757-8900-93dfe67aefe9",
+  "lang": "en",
+  "name": "Hooting Mandrills",
+  "collector_number": "137",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Ape",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTrample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Delve",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "802ff367-e52e-4f79-aa0f-96c45fe477a0",
+  "id": "bcc7d833-f71b-4ec4-aad1-07b7583bad64",
+  "lang": "en",
+  "name": "Incremental Growth",
+  "collector_number": "138",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature, two +1/+1 counters on another target creature, and three +1/+1 counters on a third target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1ea9517a-c2ed-4aec-8fd3-e603b0e7dec9",
+  "id": "dfddafbc-590b-4610-894a-b91335a60528",
+  "lang": "en",
+  "name": "Kin-Tree Warden",
+  "collector_number": "139",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "{2}: Regenerate this creature.\nMorph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c153e202-1d93-4044-b457-b8ebd5b36ec3",
+  "id": "dd9edd62-dc18-4887-a020-4464e31b79c2",
+  "lang": "en",
+  "name": "Longshot Squad",
+  "collector_number": "140",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dog Archer",
+  "oracle_text": "Outlast {1}{G} ({1}{G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has reach. (A creature with reach can block creatures with flying.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "45154dc6-ff0a-4e99-8528-689757d1778e",
+  "id": "a945b43d-39bc-4ce4-be03-0109e1a681b1",
+  "lang": "en",
+  "name": "Meandering Towershell",
+  "collector_number": "141",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.",
+  "power": "5",
+  "toughness": "9",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+  "id": "b129b44e-a1ce-41f2-a0cf-b6c879c7cbbd",
+  "lang": "en",
+  "name": "Naturalize",
+  "collector_number": "142",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4c92b862-34c7-4195-bee3-bcc0cafad140",
+  "id": "93a49d9c-8fe7-494b-9a26-cf4bde71e420",
+  "lang": "en",
+  "name": "Pine Walker",
+  "collector_number": "143",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Morph {4}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhenever this creature or another creature you control is turned face up, untap that creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "84c9d8b8-8dd9-41fc-a2b6-af1ffb9090f9",
+  "id": "4fb6c2e0-eeaa-4d60-aab7-2b8c739a9278",
+  "lang": "en",
+  "name": "Rattleclaw Mystic",
+  "collector_number": "144",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{T}: Add {G}, {U}, or {R}.\nMorph {2} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, add {G}{U}{R}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9d83a1d3-ef0f-4134-a38b-c992d396592b",
+  "id": "83456f8f-8a1a-403c-816b-25e454ba1edf",
+  "lang": "en",
+  "name": "Roar of Challenge",
+  "collector_number": "145",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures able to block target creature this turn do so.\nFerocious — That creature gains indestructible until end of turn if you control a creature with power 4 or greater.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cf8a8482-e243-4155-bc21-a1e474c6f1e7",
+  "id": "3a26baca-467e-4d94-873e-f266bebd5fd8",
+  "lang": "en",
+  "name": "Sagu Archer",
+  "collector_number": "146",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Snake Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nMorph {4}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3ca58e01-21c6-4314-ab3d-280ba6f9f509",
+  "id": "6c6b50dc-244a-4df5-a9a9-5a2b8f30d40c",
+  "lang": "en",
+  "name": "Savage Punch",
+  "collector_number": "147",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control fights target creature you don't control.\nFerocious — The creature you control gets +2/+2 until end of turn before it fights if you control a creature with power 4 or greater.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ferocious",
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "08781f2a-0d43-495c-aac8-7ff7a2e5752f",
+  "id": "eb15c6c7-8fe6-496c-9977-3e7942b920c4",
+  "lang": "en",
+  "name": "Scout the Borders",
+  "collector_number": "148",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top five cards of your library. You may put a creature or land card from among them into your hand. Put the rest into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b0060b32-b856-4ff7-a113-cec2dc8f8dc6",
+  "id": "3689a7f1-9713-412e-a030-9cba463c170e",
+  "lang": "en",
+  "name": "See the Unwritten",
+  "collector_number": "149",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. Put the rest into your graveyard.\nFerocious — If you control a creature with power 4 or greater, you may put two creature cards onto the battlefield instead of one.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Ferocious"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7537b482-7626-4b65-8b67-53b99baf1872",
+  "id": "d5269292-11be-4647-9074-7ce8115bf36f",
+  "lang": "en",
+  "name": "Seek the Horizon",
+  "collector_number": "150",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "387a5937-cdbd-4e8e-8efb-4d444aa9cbc9",
+  "id": "1916a2d9-4747-4118-b1b2-7a5ce492e3fc",
+  "lang": "en",
+  "name": "Smoke Teller",
+  "collector_number": "151",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{1}{U}: Look at target face-down creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "df621822-c811-40fa-99c1-ea9920bcd2e2",
+  "id": "7f3b2ef3-551d-4782-8dce-a923c0e2965e",
+  "lang": "en",
+  "name": "Sultai Flayer",
+  "collector_number": "152",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Snake Shaman",
+  "oracle_text": "Whenever a creature you control with toughness 4 or greater dies, you gain 4 life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a0665c10-e652-4608-920b-66206c0e5905",
+  "id": "f77258fc-8683-4656-84a3-4df4ea2a8435",
+  "lang": "en",
+  "name": "Temur Charger",
+  "collector_number": "153",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Horse",
+  "oracle_text": "Morph—Reveal a green card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gains trample until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "0e09aaba-5c32-4a45-8a07-b69e873510ef",
+  "id": "6149685f-cb05-4c1f-95a4-3810505d1a95",
+  "lang": "en",
+  "name": "Trail of Mystery",
+  "collector_number": "154",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a face-down creature you control enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nWhenever a permanent you control is turned face up, if it's a creature, it gets +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bba11c0e-01a3-45ad-8de4-2148cf660ba8",
+  "id": "2d511407-0c1e-4342-a578-ca557c6886fd",
+  "lang": "en",
+  "name": "Tusked Colossodon",
+  "collector_number": "155",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "aa149597-087a-4e1f-953c-2cd04e90a93b",
+  "id": "b341cc65-d316-41bb-95b8-294afa019a71",
+  "lang": "en",
+  "name": "Tuskguard Captain",
+  "collector_number": "156",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has trample.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9969b822-2ead-4956-bac2-875ffd90e872",
+  "id": "154dc31c-ac9d-4b78-b92b-e7bacc532915",
+  "lang": "en",
+  "name": "Windstorm",
+  "collector_number": "157",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Windstorm deals X damage to each creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b588df7a-64d8-449e-b573-13badc8cdf56",
+  "id": "a890c55a-8746-4233-b75a-19cc760c1e8e",
+  "lang": "en",
+  "name": "Woolly Loxodon",
+  "collector_number": "158",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elephant Warrior",
+  "oracle_text": "Morph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3d98af5f-7a0b-4a5a-b3e4-f3c9d150c993",
+  "id": "7df9759e-1072-4a6a-be57-f73b15bf3847",
+  "lang": "en",
+  "name": "Abomination of Gudul",
+  "collector_number": "159",
+  "mana_cost": "{3}{B}{G}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.\nMorph {2}{B}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3b7d4206-0d88-407b-ace5-d5d28881bf95",
+  "id": "9af53a53-d30a-4289-a043-953cd81ee241",
+  "lang": "en",
+  "name": "Abzan Ascendancy",
+  "collector_number": "160",
+  "mana_cost": "{W}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, put a +1/+1 counter on each creature you control.\nWhenever a nontoken creature you control dies, create a 1/1 white Spirit creature token with flying.",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4137a22c-f793-4e27-a9b2-72740a6e2121",
+  "id": "8f7b7598-35b0-4bb5-8347-8c868500f846",
+  "lang": "en",
+  "name": "Abzan Charm",
+  "collector_number": "161",
+  "mana_cost": "{W}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Exile target creature with power 3 or greater.\n• You draw two cards and you lose 2 life.\n• Distribute two +1/+1 counters among one or two target creatures.",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "85b2fb89-5ebe-4c13-bc12-38d1417e5880",
+  "id": "1b7f7158-4a31-4a1c-bf3b-574c0b09276a",
+  "lang": "en",
+  "name": "Abzan Guide",
+  "collector_number": "162",
+  "mana_cost": "{3}{W}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nMorph {2}{W}{B}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ebfafabc-5255-4024-be59-7403bdb16ee4",
+  "id": "c8b432a7-53da-4480-b571-e6feb1364a3a",
+  "lang": "en",
+  "name": "Anafenza, the Foremost",
+  "collector_number": "163",
+  "mana_cost": "{W}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Whenever Anafenza attacks, put a +1/+1 counter on another target tapped creature you control.\nIf a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "22052572-0b7d-4dd8-84a8-e2658f77b85e",
+  "id": "6c5bb5d2-181a-44ea-9b56-87f8d96bf634",
+  "lang": "en",
+  "name": "Ankle Shanker",
+  "collector_number": "164",
+  "mana_cost": "{2}{R}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin Berserker",
+  "oracle_text": "Haste\nWhenever this creature attacks, creatures you control gain first strike and deathtouch until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3b93427c-5b40-4119-96ae-7dce3ca2bbb9",
+  "id": "a5c69876-809d-4af3-9fd6-3bac41541dad",
+  "lang": "en",
+  "name": "Armament Corps",
+  "collector_number": "165",
+  "mana_cost": "{2}{W}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, distribute two +1/+1 counters among one or two target creatures you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ccad8b03-5ff1-4895-94e0-0c96883cb875",
+  "id": "408e3f12-53d5-45f4-8ccc-6c00f8a9c6fe",
+  "lang": "en",
+  "name": "Avalanche Tusker",
+  "collector_number": "166",
+  "mana_cost": "{2}{G}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant Warrior",
+  "oracle_text": "Whenever this creature attacks, target creature defending player controls blocks it this combat if able.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "930248b3-44e6-4c0b-bd7d-4b48323a7272",
+  "id": "d6912c5b-6aff-4506-96ca-acb5ce660322",
+  "lang": "en",
+  "name": "Bear's Companion",
+  "collector_number": "167",
+  "mana_cost": "{2}{G}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, create a 4/4 green Bear creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1ff93e62-6ae0-4438-a88e-ae6fd7d91e41",
+  "id": "4c76027b-9c8d-4181-9311-270fed0212e3",
+  "lang": "en",
+  "name": "Butcher of the Horde",
+  "collector_number": "168",
+  "mana_cost": "{1}{R}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nSacrifice another creature: This creature gains your choice of vigilance, lifelink, or haste until end of turn.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "636a9364-54a6-4f67-ad96-731646e8bde7",
+  "id": "28822a9a-97fa-4784-ad97-072fcfc7b9ed",
+  "lang": "en",
+  "name": "Chief of the Edge",
+  "collector_number": "169",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Other Warrior creatures you control get +1/+0.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "32e4de02-8437-4ffc-acc9-a3736652d282",
+  "id": "a227b8cc-cbe5-4955-ad1b-a354704a82e8",
+  "lang": "en",
+  "name": "Chief of the Scale",
+  "collector_number": "170",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Other Warrior creatures you control get +0/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ee81f37b-2a81-46d7-8d2f-9091123846c4",
+  "id": "f83c7d53-2599-42a9-ae96-a2699c5164cb",
+  "lang": "en",
+  "name": "Crackling Doom",
+  "collector_number": "171",
+  "mana_cost": "{R}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Crackling Doom deals 2 damage to each opponent. Each opponent sacrifices a creature with the greatest power among creatures that player controls.",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "0842cc1d-de1e-4fb7-a54b-78a4c8f40d3e",
+  "id": "92096311-a3fa-41fc-b7a9-71ac2310f7fe",
+  "lang": "en",
+  "name": "Death Frenzy",
+  "collector_number": "172",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get -2/-2 until end of turn. Whenever a creature dies this turn, you gain 1 life.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+  "id": "32374918-1bcb-4516-96af-f27da752517e",
+  "lang": "en",
+  "name": "Deflecting Palm",
+  "collector_number": "173",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "14104a52-c4e8-4755-8196-7fa5c5a35f36",
+  "id": "d076ea5f-630a-4670-9b15-29fd2cececd2",
+  "lang": "en",
+  "name": "Duneblast",
+  "collector_number": "174",
+  "mana_cost": "{4}{W}{B}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose up to one creature. Destroy the rest.",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "882a9dc9-b1bb-4be8-850f-e28bad8f5840",
+  "id": "8986cb2e-76e0-41f3-8810-3d11c39a527a",
+  "lang": "en",
+  "name": "Efreet Weaponmaster",
+  "collector_number": "175",
+  "mana_cost": "{3}{U}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Efreet Monk",
+  "oracle_text": "First strike\nWhen this creature enters or is turned face up, another target creature you control gets +3/+0 until end of turn.\nMorph {2}{U}{R}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Morph",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "44cf99b0-8a5e-4df9-abc5-552f8b838c56",
+  "id": "f1ba7efe-ae5a-4d11-b535-1c2e5e6f5982",
+  "lang": "en",
+  "name": "Flying Crane Technique",
+  "collector_number": "176",
+  "mana_cost": "{3}{U}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap all creatures you control. They gain flying and double strike until end of turn.",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "6adff11d-5126-4a4b-b182-e2700d406995",
+  "id": "60d3708b-dd40-4515-bf8f-36cbc5de6b67",
+  "lang": "en",
+  "name": "Highspire Mantis",
+  "collector_number": "177",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying, trample",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9fb901db-1ff7-4a8d-8233-fe7e3dee7fd1",
+  "id": "ecdee089-8e89-4c99-9390-e8f4c189cffb",
+  "lang": "en",
+  "name": "Icefeather Aven",
+  "collector_number": "178",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Shaman",
+  "oracle_text": "Flying\nMorph {1}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may return another target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "10ae7744-5f98-4d6f-993a-ffb2a34b23e7",
+  "id": "75a8df73-0141-4c07-87d8-b1f34a4b374b",
+  "lang": "en",
+  "name": "Ivorytusk Fortress",
+  "collector_number": "179",
+  "mana_cost": "{2}{W}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Untap each creature you control with a +1/+1 counter on it during each other player's untap step.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c3c802ba-dfbb-4f63-ae9a-e29c2e30013d",
+  "id": "ca9c2522-5606-4bbd-863d-f0ab0a612b4e",
+  "lang": "en",
+  "name": "Jeskai Ascendancy",
+  "collector_number": "180",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn. Untap those creatures.\nWhenever you cast a noncreature spell, you may draw a card. If you do, discard a card.",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "2a9a05b4-1910-4f97-a0fe-0f57017f6df0",
+  "id": "ca268705-ef04-4bf1-8a5d-866bb3e5bb61",
+  "lang": "en",
+  "name": "Jeskai Charm",
+  "collector_number": "181",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Put target creature on top of its owner's library.\n• Jeskai Charm deals 4 damage to target opponent or planeswalker.\n• Creatures you control get +1/+1 and gain lifelink until end of turn.",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7e4cbfd1-2393-4643-bc05-022d06b30210",
+  "id": "e7fbca8d-34a3-4df1-986a-36fca142a758",
+  "lang": "en",
+  "name": "Kheru Lich Lord",
+  "collector_number": "182",
+  "mana_cost": "{3}{B}{G}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "At the beginning of your upkeep, you may pay {2}{B}. If you do, return a creature card at random from your graveyard to the battlefield. It gains flying, trample, and haste. Exile that card at the beginning of your next end step. If it would leave the battlefield, exile it instead of putting it anywhere else.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fbb74ff8-7381-4de9-bf62-e5d181a187bc",
+  "id": "926b49a1-f220-41ab-8c67-8354a91a15e8",
+  "lang": "en",
+  "name": "Kin-Tree Invocation",
+  "collector_number": "183",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create an X/X black and green Spirit Warrior creature token, where X is the greatest toughness among creatures you control.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5c1a0a7a-dea4-4b8e-b9c0-8c19942a01ef",
+  "id": "82d5ce46-7118-4ede-ba1d-c387e7ce16e7",
+  "lang": "en",
+  "name": "Mantis Rider",
+  "collector_number": "184",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Flying, vigilance, haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "aa1de5ce-ddd4-4c1f-8c52-0311f4419e7b",
+  "id": "02bc2415-b1d1-467a-9578-3948dda166cf",
+  "lang": "en",
+  "name": "Mardu Ascendancy",
+  "collector_number": "185",
+  "mana_cost": "{R}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken creature you control attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\nSacrifice this enchantment: Creatures you control get +0/+3 until end of turn.",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "147eabab-9d93-4cf4-811b-0efa3b84c5b5",
+  "id": "c35fb7a3-7c7f-4470-b1ad-5b8709a608e6",
+  "lang": "en",
+  "name": "Mardu Charm",
+  "collector_number": "186",
+  "mana_cost": "{R}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Mardu Charm deals 4 damage to target creature.\n• Create two 1/1 white Warrior creature tokens. They gain first strike until end of turn.\n• Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "10177654-c342-4537-a141-887a3fef13e8",
+  "id": "d6341345-55a6-43f3-915a-c03afea92ec3",
+  "lang": "en",
+  "name": "Mardu Roughrider",
+  "collector_number": "187",
+  "mana_cost": "{2}{R}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "Whenever this creature attacks, target creature can't block this turn.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "909a10f5-a607-474f-8b8b-0176fd840650",
+  "id": "704743a8-27d6-4db9-8fe1-f65f5f3a955f",
+  "lang": "en",
+  "name": "Master the Way",
+  "collector_number": "188",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card. Master the Way deals damage to any target equal to the number of cards in your hand.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4682c39e-c21a-4c8b-bc63-9cbac59dc563",
+  "id": "557e8303-a021-4257-b41a-7d25f04618c8",
+  "lang": "en",
+  "name": "Mindswipe",
+  "collector_number": "189",
+  "mana_cost": "{X}{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}. Mindswipe deals X damage to that spell's controller.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "aeaf7768-ed67-487d-8506-e667babb88ba",
+  "id": "f210adb7-b389-4672-a3eb-0ced9bfe190c",
+  "lang": "en",
+  "name": "Narset, Enlightened Master",
+  "collector_number": "190",
+  "mana_cost": "{3}{U}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Monk",
+  "oracle_text": "First strike, hexproof\nWhenever Narset attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Hexproof",
+   "First strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8cfb5181-8ab7-484b-8821-a62c561f762f",
+  "id": "192d77ef-e8b5-44e2-842b-2c1f342c1e69",
+  "lang": "en",
+  "name": "Ponyback Brigade",
+  "collector_number": "191",
+  "mana_cost": "{3}{R}{W}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "When this creature enters or is turned face up, create three 1/1 red Goblin creature tokens.\nMorph {2}{R}{W}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "acdc17cf-8f8c-42ee-bede-481ce00cf4bf",
+  "id": "ab4e0b33-dad1-4443-a7c7-a7bab067d04a",
+  "lang": "en",
+  "name": "Rakshasa Deathdealer",
+  "collector_number": "192",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "{B}{G}: This creature gets +2/+2 until end of turn.\n{B}{G}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9bdef081-1408-4125-82c3-04296dee05d5",
+  "id": "cb39e674-919d-4db6-9ac1-cfa1cca02207",
+  "lang": "en",
+  "name": "Rakshasa Vizier",
+  "collector_number": "193",
+  "mana_cost": "{2}{B}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Whenever one or more cards are put into exile from your graveyard, put that many +1/+1 counters on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9d136448-7331-4a61-b2ad-cfeb23dfa464",
+  "id": "3bc9a434-9617-4a20-88f0-355b20f2c538",
+  "lang": "en",
+  "name": "Ride Down",
+  "collector_number": "194",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target blocking creature. Creatures that were blocked by that creature this combat gain trample until end of turn.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "02c741d0-99d3-48e5-9846-0fea5a0a29fe",
+  "id": "297c336b-3f70-4518-b1f1-7b773774895d",
+  "lang": "en",
+  "name": "Sage of the Inward Eye",
+  "collector_number": "195",
+  "mana_cost": "{2}{U}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Djinn Wizard",
+  "oracle_text": "Flying\nWhenever you cast a noncreature spell, creatures you control gain lifelink until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8d877ee9-1751-48a1-9f2f-02897dae153b",
+  "id": "4c64af58-963d-497b-ab95-104839d96b94",
+  "lang": "en",
+  "name": "Sagu Mauler",
+  "collector_number": "196",
+  "mana_cost": "{4}{G}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample, hexproof\nMorph {3}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Morph",
+   "Hexproof",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5a4fabfe-a641-49b7-8134-9d9edeb8bf1b",
+  "id": "4c9dddd3-7c8d-4669-8298-58149b142b8a",
+  "lang": "en",
+  "name": "Savage Knuckleblade",
+  "collector_number": "197",
+  "mana_cost": "{G}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "{2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.\n{2}{U}: Return this creature to its owner's hand.\n{R}: This creature gains haste until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7d0d7480-fddf-4841-bc2a-239e03f97f60",
+  "id": "01589046-a969-400f-b4ac-90cbbb814504",
+  "lang": "en",
+  "name": "Secret Plans",
+  "collector_number": "198",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Face-down creatures you control get +0/+1.\nWhenever a permanent you control is turned face up, draw a card.",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3fad7072-21e3-446e-a28f-615038c8bfea",
+  "id": "ffa2b070-952e-4242-83bb-3e73135ceeeb",
+  "lang": "en",
+  "name": "Sidisi, Brood Tyrant",
+  "collector_number": "199",
+  "mana_cost": "{1}{B}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Snake Shaman",
+  "oracle_text": "Whenever Sidisi enters or attacks, mill three cards.\nWhenever one or more creature cards are put into your graveyard from your library, create a 2/2 black Zombie creature token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e1087ce2-e3c2-4ab1-bd08-1dc9ab70f12f",
+  "id": "9011126a-20bd-4c86-a63b-1691f79ac247",
+  "lang": "en",
+  "name": "Siege Rhino",
+  "collector_number": "200",
+  "mana_cost": "{1}{W}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Rhino",
+  "oracle_text": "Trample\nWhen this creature enters, each opponent loses 3 life and you gain 3 life.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "3d5a753b-ed2d-4646-ade3-5daeba2a7270",
+  "id": "f5d9aa9b-1ed4-46db-89d1-6c9593c29f55",
+  "lang": "en",
+  "name": "Snowhorn Rider",
+  "collector_number": "201",
+  "mana_cost": "{3}{G}{U}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Trample\nMorph {2}{G}{U}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Morph",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "1f1f1ae7-dd00-4825-832e-3a049cf8ce73",
+  "id": "da1a9643-34d6-4b4b-b896-2d4626eca40a",
+  "lang": "en",
+  "name": "Sorin, Solemn Visitor",
+  "collector_number": "202",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Sorin",
+  "oracle_text": "+1: Until your next turn, creatures you control get +1/+0 and gain lifelink.\n−2: Create a 2/2 black Vampire creature token with flying.\n−6: You get an emblem with \"At the beginning of each opponent's upkeep, that player sacrifices a creature of their choice.\"",
+  "loyalty": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "06e92ab3-c781-4f32-9ada-09a388047067",
+  "id": "3314d77a-039f-43e4-a457-6ceba20c0ffe",
+  "lang": "en",
+  "name": "Sultai Ascendancy",
+  "collector_number": "203",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "46ed38d1-e642-4cea-99ed-a9c17fd982b1",
+  "id": "993c9028-9b1b-4903-81b2-3cf4f37b7229",
+  "lang": "en",
+  "name": "Sultai Charm",
+  "collector_number": "204",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target monocolored creature.\n• Destroy target artifact or enchantment.\n• Draw two cards, then discard a card.",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5fe127e0-ee38-4f80-969b-13e84712a26f",
+  "id": "ae0de2c9-957e-41ee-8899-b93e6f1091dc",
+  "lang": "en",
+  "name": "Sultai Soothsayer",
+  "collector_number": "205",
+  "mana_cost": "{2}{B}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Snake Shaman",
+  "oracle_text": "When this creature enters, look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7c766365-82c2-46d6-8521-42e73129f4ef",
+  "id": "03032d89-caca-43ff-b2ea-028e376c829c",
+  "lang": "en",
+  "name": "Surrak Dragonclaw",
+  "collector_number": "206",
+  "mana_cost": "{2}{G}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Flash\nThis spell can't be countered.\nCreature spells you control can't be countered.\nOther creatures you control have trample.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e68dc47c-692f-4420-9799-eee104017273",
+  "id": "11746bf1-d813-4ade-8ce4-9935cebef856",
+  "lang": "en",
+  "name": "Temur Ascendancy",
+  "collector_number": "207",
+  "mana_cost": "{G}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have haste.\nWhenever a creature you control with power 4 or greater enters, you may draw a card.",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "418bc6c8-972b-4f07-aac0-8d003b9c1b17",
+  "id": "e2ee3e36-a849-42b0-b84b-027a08427c35",
+  "lang": "en",
+  "name": "Temur Charm",
+  "collector_number": "208",
+  "mana_cost": "{G}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target creature you control gets +1/+1 until end of turn. It fights target creature you don't control.\n• Counter target spell unless its controller pays {3}.\n• Creatures with power 3 or less can't block this turn.",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d64adb26-62c4-44aa-bc2e-d05bd1cf657b",
+  "id": "2bb37bd9-10a0-48d5-87f0-23a03b5c1072",
+  "lang": "en",
+  "name": "Trap Essence",
+  "collector_number": "209",
+  "mana_cost": "{G}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell. Put two +1/+1 counters on up to one target creature.",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "cba94732-1f1f-4ffd-9aba-45db990043fa",
+  "id": "39643107-8873-42f6-9b4d-b546a0a976ba",
+  "lang": "en",
+  "name": "Utter End",
+  "collector_number": "210",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target nonland permanent.",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f2fae95d-074b-4c0c-99cd-f9385a424c05",
+  "id": "0610e69b-8b7c-40e4-bb10-28ee4411f861",
+  "lang": "en",
+  "name": "Villainous Wealth",
+  "collector_number": "211",
+  "mana_cost": "{X}{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5342ce88-4afc-431c-814a-054e5fca4b9e",
+  "id": "04135bf7-2bcf-4a92-80f0-6d5eefca551b",
+  "lang": "en",
+  "name": "Warden of the Eye",
+  "collector_number": "212",
+  "mana_cost": "{2}{U}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Djinn Wizard",
+  "oracle_text": "When this creature enters, return target noncreature, nonland card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8d3a0b81-1895-47a8-87a3-3e4093cbd951",
+  "id": "b8924ab9-fa55-4348-b67d-b2b9e48a357a",
+  "lang": "en",
+  "name": "Winterflame",
+  "collector_number": "213",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one or both —\n• Tap target creature.\n• Winterflame deals 2 damage to target creature.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "6c48d888-9f5d-43f4-adbd-61dbdba09260",
+  "id": "13f4bafe-0d21-47ba-8f16-0274107d618c",
+  "lang": "en",
+  "name": "Zurgo Helmsmasher",
+  "collector_number": "214",
+  "mana_cost": "{2}{R}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Orc Warrior",
+  "oracle_text": "Haste\nZurgo attacks each combat if able.\nDuring your turn, Zurgo has indestructible.\nWhenever a creature dealt damage by Zurgo this turn dies, put a +1/+1 counter on Zurgo.",
+  "power": "7",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "46535f8e-1bcd-4588-ac6c-a4bc89c379c8",
+  "id": "7855528a-ede9-49a9-8749-795a004fd927",
+  "lang": "en",
+  "name": "Abzan Banner",
+  "collector_number": "215",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {W}, {B}, or {G}.\n{W}{B}{G}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "c3aafcdd-c890-4971-b8a9-5bfcad794c0b",
+  "id": "8d59d264-87ee-4305-bffb-110549331a82",
+  "lang": "en",
+  "name": "Altar of the Brood",
+  "collector_number": "216",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever another permanent you control enters, each opponent mills a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bb2cc0f4-6abd-48d6-b442-76eafbfd2309",
+  "id": "7f9951f1-ca51-44a2-8480-602df466f0ab",
+  "lang": "en",
+  "name": "Briber's Purse",
+  "collector_number": "217",
+  "mana_cost": "{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with X gem counters on it.\n{1}, {T}, Remove a gem counter from this artifact: Target creature can't attack or block this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "260f95c5-4058-4627-981f-98b9eafc2265",
+  "id": "1284b15f-2a70-48d6-89d3-e787af3f07eb",
+  "lang": "en",
+  "name": "Cranial Archive",
+  "collector_number": "218",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, Exile this artifact: Target player shuffles their graveyard into their library. Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "93e40d56-18fd-42e1-a598-636aab79b836",
+  "id": "d508e6a6-034c-424d-993e-7354ce212f13",
+  "lang": "en",
+  "name": "Dragon Throne of Tarkir",
+  "collector_number": "219",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipped creature has defender and \"{2}, {T}: Other creatures you control gain trample and get +X/+X until end of turn, where X is this creature's power.\"\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "093b1d8d-c836-4e9b-855b-4020361aa6ac",
+  "id": "711145d8-5178-4fdc-8494-4ab680f55b1a",
+  "lang": "en",
+  "name": "Ghostfire Blade",
+  "collector_number": "220",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2.\nEquip {3}\nThis Equipment's equip ability costs {2} less to activate if it targets a colorless creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ebe9dad7-d74d-4fa8-b17a-88ff79209379",
+  "id": "48168005-65cc-43dc-9d45-17ea5dd4848f",
+  "lang": "en",
+  "name": "Heart-Piercer Bow",
+  "collector_number": "221",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Whenever equipped creature attacks, this Equipment deals 1 damage to target creature defending player controls.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fda10ef2-f431-4d9b-96a4-4db4c98d2b0c",
+  "id": "684dc050-a66b-4364-9880-56f383db6c0a",
+  "lang": "en",
+  "name": "Jeskai Banner",
+  "collector_number": "222",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {U}, {R}, or {W}.\n{U}{R}{W}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "7df50107-25d8-47dc-9a13-27b257cfbf6f",
+  "id": "3c82e2b8-f0f6-44da-83ee-8a671344ac62",
+  "lang": "en",
+  "name": "Lens of Clarity",
+  "collector_number": "223",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may look at the top card of your library and at face-down creatures you don't control any time.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "9805b7b3-086a-4c91-810f-52c8f8f95f6a",
+  "id": "fe10c56d-a8e1-495d-a03a-0b920b44182f",
+  "lang": "en",
+  "name": "Mardu Banner",
+  "collector_number": "224",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {R}, {W}, or {B}.\n{R}{W}{B}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "93b139a5-2678-46a5-b8eb-45344ee3290a",
+  "id": "1695cf35-8f7c-4674-bfd3-43520b13d084",
+  "lang": "en",
+  "name": "Sultai Banner",
+  "collector_number": "225",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B}, {G}, or {U}.\n{B}{G}{U}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "8a35f23d-f59a-4677-9736-035c60c22a2b",
+  "id": "9990bdff-c27a-447f-b530-d8b7614fe9a0",
+  "lang": "en",
+  "name": "Temur Banner",
+  "collector_number": "226",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {G}, {U}, or {R}.\n{G}{U}{R}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fe2afa18-54d0-4595-af27-256398793a42",
+  "id": "94002868-a48a-4ea8-bfce-17257078f5db",
+  "lang": "en",
+  "name": "Ugin's Nexus",
+  "collector_number": "227",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "If a player would begin an extra turn, that player skips that turn instead.\nIf Ugin's Nexus would be put into a graveyard from the battlefield, instead exile it and take an extra turn after this one.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "afeb9de8-7030-4797-a9c8-5a99de3c410f",
+  "id": "763ac4c4-af2d-4b71-9fb3-244c96f93860",
+  "lang": "en",
+  "name": "Witness of the Ages",
+  "collector_number": "228",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Morph {5} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "64e29bfc-9313-4e8c-808c-bc27f6b018a6",
+  "id": "15a7b30a-c59f-4a87-9e8a-b29daea27422",
+  "lang": "en",
+  "name": "Bloodfell Caves",
+  "collector_number": "229",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57",
+  "id": "7f430794-0d86-4f6a-97e0-4bbb6716d613",
+  "lang": "en",
+  "name": "Bloodstained Mire",
+  "collector_number": "230",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "45429b2c-be3b-4b2e-9bab-a059ccbda8cd",
+  "id": "a32a1c0b-f6ea-475a-aa01-3618ea7d8647",
+  "lang": "en",
+  "name": "Blossoming Sands",
+  "collector_number": "231",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "865a2194-fca0-446e-aae3-ca475cd66e00",
+  "id": "63742780-47ee-4a66-993a-69e06c14967d",
+  "lang": "en",
+  "name": "Dismal Backwater",
+  "collector_number": "232",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+  "id": "8c2996d9-3287-4480-8c04-7a378e37e3cf",
+  "lang": "en",
+  "name": "Flooded Strand",
+  "collector_number": "233",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "e4cf6c2f-0f1e-4980-9ef9-e4eabcae42a9",
+  "id": "e4335951-e73e-45cb-b2a5-6e9d14ba87ee",
+  "lang": "en",
+  "name": "Frontier Bivouac",
+  "collector_number": "234",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}, {U}, or {R}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca",
+  "id": "fea27aa7-7fcf-4198-b03a-5034a03ba81f",
+  "lang": "en",
+  "name": "Jungle Hollow",
+  "collector_number": "235",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "834b8f71-9a45-42ae-9e99-e749fa6fb45e",
+  "id": "bae51d77-e06b-4e5a-9543-a17dd0b2a333",
+  "lang": "en",
+  "name": "Mystic Monastery",
+  "collector_number": "236",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}, {R}, or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "4619de7e-3d6e-4c6b-8e6e-e24db324839d",
+  "id": "fb6ae4a5-227d-465b-9e99-bae158b7d410",
+  "lang": "en",
+  "name": "Nomad Outpost",
+  "collector_number": "237",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}, {W}, or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "f9e7e855-1e3b-42d3-91b0-64ba8b5b8982",
+  "id": "21326575-80b9-4a4e-a93c-6880ec6575d5",
+  "lang": "en",
+  "name": "Opulent Palace",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}, {G}, or {U}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ef86989d-ce80-4e55-aece-7d11710eeffa",
+  "id": "ff2f5f58-9a95-4ca6-93a0-813738f0072f",
+  "lang": "en",
+  "name": "Polluted Delta",
+  "collector_number": "239",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "6c922206-6e68-4dcd-9559-88da1074f2c4",
+  "id": "501ce6cb-0324-4cca-bc79-903cefe1ac1f",
+  "lang": "en",
+  "name": "Rugged Highlands",
+  "collector_number": "240",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "544dbabd-cbfc-40da-a5ba-2fea9cddb453",
+  "id": "2dd40d90-c939-458a-9a98-27d10da6ff2f",
+  "lang": "en",
+  "name": "Sandsteppe Citadel",
+  "collector_number": "241",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}, {B}, or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "d37f858e-03c8-4594-9b92-cd03699a1591",
+  "id": "0824a960-dd89-45c5-90f0-3ec9eb47d9ce",
+  "lang": "en",
+  "name": "Scoured Barrens",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "2f4ad084-2062-44c0-9975-15f100204531",
+  "id": "e782d005-a563-4738-978a-73a3465de78f",
+  "lang": "en",
+  "name": "Swiftwater Cliffs",
+  "collector_number": "243",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "ec96cde2-f1e6-495c-94e2-3e8ae79e556c",
+  "id": "9e57abd9-e864-4047-a3c8-618952071858",
+  "lang": "en",
+  "name": "Thornwood Falls",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "22f6391e-2634-440f-af1b-9581d1bff818",
+  "id": "eb6be7ab-8fad-4606-b623-f2188219d60b",
+  "lang": "en",
+  "name": "Tomb of the Spirit Dragon",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: You gain 1 life for each colorless creature you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "5d641bf6-0f93-4189-8dc1-ec7ea446dade",
+  "id": "0f840bd2-c4f5-4ac4-918c-91b4feeb8783",
+  "lang": "en",
+  "name": "Tranquil Cove",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b0af0c54-2a59-4075-8543-d41ff20c4c87",
+  "id": "3b296781-78ac-411f-88fc-2d924ad22986",
+  "lang": "en",
+  "name": "Wind-Scarred Crag",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "29737a60-3ebd-40d9-b935-c4f54b90d45d",
+  "id": "e7b28650-cddc-4878-b1d1-b5a764f4df49",
+  "lang": "en",
+  "name": "Windswept Heath",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "6587a463-a108-4854-b6d1-944e89b8c8a4",
+  "id": "a8503cca-7e7d-44c4-8587-81376b396398",
+  "lang": "en",
+  "name": "Wooded Foothills",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "2576dc74-1847-44b8-aef9-9d74f333b9cc",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "9c010ca5-b609-4ae9-8c23-adf5723a9daa",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "09d7e861-8dda-4073-bfd6-4ade3bca5cff",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "802b1bb0-6c73-481a-ac3e-7d4e1682b4c2",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "262",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "3e5342f9-3f91-48e4-bfd1-49fbf9ca89cf",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "266",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ktk",
+  "set_name": "Khans of Tarkir"
+ }
+]

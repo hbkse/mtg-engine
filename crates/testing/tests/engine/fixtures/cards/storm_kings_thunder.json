@@ -1,0 +1,74 @@
+{
+  "oracle_id": "f5c5f462-10fa-422a-90da-07f46257f22f",
+  "name": "Storm King's Thunder",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": {
+              "YouNextCast": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Type": [
+                      "Instant",
+                      "Sorcery"
+                    ]
+                  }
+                ]
+              }
+            },
+            "effect": {
+              "CopySpell": {
+                "spells": "Triggering",
+                "count": "X",
+                "except": {
+                  "name": null,
+                  "power_toughness": null,
+                  "add_types": [],
+                  "add_subtypes": [],
+                  "not_legendary": false,
+                  "counters_if": [],
+                  "keep_color": false,
+                  "add_abilities": []
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

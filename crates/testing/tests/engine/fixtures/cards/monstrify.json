@@ -1,0 +1,89 @@
+{
+  "oracle_id": "0f58f791-469a-4a22-996e-4906c0914858",
+  "name": "Monstrify",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CastFromGraveyardWithCosts": [
+        {
+          "DiscardMatching": {
+            "zone": "Hand",
+            "all": [
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Target": 0
+            },
+            "power": {
+              "Fixed": 4
+            },
+            "toughness": {
+              "Fixed": 4
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

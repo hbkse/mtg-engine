@@ -1,0 +1,56 @@
+{
+  "oracle_id": "f2074c37-6e76-4460-9666-010c7f38ae66",
+  "name": "Karplusan Strider",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Yeti"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CantBeTargeted": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Color": [
+                  "Blue",
+                  "Black"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

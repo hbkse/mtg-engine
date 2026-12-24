@@ -1,0 +1,422 @@
+{
+  "oracle_id": "d2ea2605-0ca0-4782-851d-e706bd0114e4",
+  "name": "Tomb of Annihilation",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Dungeon"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 0
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "LoseLife": {
+            "player": "EachPlayer",
+            "amount": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Trapped Entry — Each player loses 1 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 1
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ForEachPlayer": {
+            "players": "EachPlayer",
+            "effect": {
+              "PayOrElse": {
+                "payer": "ThatPlayer",
+                "cost": {
+                  "Discard": {
+                    "count": 1
+                  }
+                },
+                "then": null,
+                "otherwise": {
+                  "LoseLife": {
+                    "player": "ThatPlayer",
+                    "amount": {
+                      "Fixed": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Veils of Fear — Each player loses 2 life unless they discard a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 2
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ForEachPlayer": {
+            "players": "EachPlayer",
+            "effect": {
+              "PayOrElse": {
+                "payer": "ThatPlayer",
+                "cost": {
+                  "Sacrifice": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature",
+                            "Artifact",
+                            "Land"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": null,
+                "otherwise": {
+                  "LoseLife": {
+                    "player": "ThatPlayer",
+                    "amount": {
+                      "Fixed": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Sandfall Cell — Each player loses 2 life unless they sacrifice a creature, artifact, or land of their choice.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 3
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Discard": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Last": "Chosen"
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Artifact"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Last": "Chosen"
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "add_to_chosen": true,
+                "per_type": false
+              }
+            },
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Last": "Chosen"
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "add_to_chosen": true,
+                "per_type": false
+              }
+            },
+            {
+              "Sacrifice": {
+                "what": "LastChosen",
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Oubliette — Discard a card and sacrifice a creature, an artifact, and a land.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 4
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "37ad0793-3b77-4da5-a9b3-9186204c627b",
+              "name": "The Atropal",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [
+                "Legendary"
+              ],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "God",
+                "Horror"
+              ],
+              "power": 4,
+              "toughness": 4,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Deathtouch"
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tafr",
+                "collector_number": "5"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Cradle of the Death God — Create The Atropal, a legendary 4/4 black God Horror creature token with deathtouch.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "rooms": [
+    {
+      "name": "Trapped Entry",
+      "next": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Veils of Fear",
+      "next": [
+        2
+      ]
+    },
+    {
+      "name": "Sandfall Cell",
+      "next": [
+        4
+      ]
+    },
+    {
+      "name": "Oubliette",
+      "next": [
+        4
+      ]
+    },
+    {
+      "name": "Cradle of the Death God"
+    }
+  ]
+}

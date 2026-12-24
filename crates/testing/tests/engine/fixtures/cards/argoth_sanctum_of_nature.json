@@ -1,0 +1,182 @@
+{
+  "oracle_id": "62648946-1708-48f4-ba40-c057563ab11b",
+  "name": "Argoth, Sanctum of Nature",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "Not": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Supertype": [
+                              "Legendary"
+                            ]
+                          },
+                          {
+                            "Color": [
+                              "Green"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            }
+          },
+          "ability": {
+            "EntersTapped": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Green"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "Green"
+                },
+                {
+                  "Colored": "Green"
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "a62a374d-ccdd-418d-9bcd-5ca8bf9b05e8",
+                  "name": "Bear Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Green"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Bear"
+                  ],
+                  "power": 2,
+                  "toughness": 2,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tbro",
+                    "collector_number": "2"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "Mill": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}{G}{G}, {T}: Create a 2/2 green Bear creature token, then mill three cards. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "42bccda5-1754-4619-b94f-7a72f934a718",
+      "melds_into": "43230d70-4d60-4ceb-bb45-fbc043280652"
+    }
+  }
+}

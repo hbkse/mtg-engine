@@ -1,0 +1,68 @@
+{
+  "oracle_id": "87bc6be7-4734-4a11-806e-e9e4f5616fe0",
+  "name": "Carrion Ants",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Insect"
+  ],
+  "power": 0,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 1
+            },
+            "toughness": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}: This creature gets +1/+1 until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

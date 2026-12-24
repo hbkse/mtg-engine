@@ -1,0 +1,107 @@
+{
+  "oracle_id": "e2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce",
+  "name": "Jeweled Amulet",
+  "mana_cost": {
+    "symbols": []
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": {
+                  "Named": "charge"
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "NoteManaSpent"
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": {
+          "Not": {
+            "AmountAtLeast": {
+              "amount": {
+                "Quantity": {
+                  "of": "This",
+                  "what": {
+                    "Counters": {
+                      "Named": "charge"
+                    }
+                  }
+                }
+              },
+              "n": 1
+            }
+          }
+        },
+        "text": "{1}, {T}: Put a charge counter on this artifact. Note the type of mana spent to pay this activation cost. Activate only if there are no charge counters on this artifact.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          {
+            "RemoveCounters": {
+              "counter": {
+                "Named": "charge"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": "NotedType",
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

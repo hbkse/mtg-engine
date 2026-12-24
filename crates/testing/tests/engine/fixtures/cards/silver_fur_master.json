@@ -1,0 +1,93 @@
+{
+  "oracle_id": "60ec735d-c9be-4776-beb7-f603ae22edbf",
+  "name": "Silver-Fur Master",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Rat",
+    "Ninja"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Ninjutsu": {
+        "symbols": [
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "KeywordAbilitiesCostLess": {
+          "keyword": "Ninjutsu",
+          "filter": {
+            "zone": "Any",
+            "all": []
+          },
+          "amount": 1
+        }
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              },
+              {
+                "Subtype": [
+                  "Ninja",
+                  "Rogue"
+                ]
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

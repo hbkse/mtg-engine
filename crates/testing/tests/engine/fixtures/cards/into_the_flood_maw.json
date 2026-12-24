@@ -1,0 +1,129 @@
+{
+  "oracle_id": "8cb36a67-9206-4665-a03f-64f52ba559c4",
+  "name": "Into the Flood Maw",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Gift": {
+        "gift": "TappedFish",
+        "effect": {
+          "CreateTokens": {
+            "player": "GiftRecipient",
+            "token": {
+              "oracle_id": "bdb03306-355c-41e5-96bc-f60483e59b2a",
+              "name": "Fish Token",
+              "mana_cost": null,
+              "colors": [
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": true
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Not": {
+                      "Type": [
+                        "Land"
+                      ]
+                    }
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ReturnToHand": {
+            "Target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

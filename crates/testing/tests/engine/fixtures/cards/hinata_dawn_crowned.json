@@ -1,0 +1,74 @@
+{
+  "oracle_id": "aee473c7-c659-421c-96b5-05f57ca2ed97",
+  "name": "Hinata, Dawn-Crowned",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Kirin",
+    "Spirit"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Static": {
+        "CostReductionBy": {
+          "spells": {
+            "zone": "Stack",
+            "all": []
+          },
+          "amount": "TargetsChosen"
+        }
+      }
+    },
+    {
+      "Static": {
+        "CostIncreaseBy": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Controller": "Opponent"
+              }
+            ]
+          },
+          "amount": "TargetsChosen"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

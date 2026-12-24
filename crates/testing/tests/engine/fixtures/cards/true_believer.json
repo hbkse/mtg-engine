@@ -1,0 +1,39 @@
+{
+  "oracle_id": "5a0cd4dd-2212-4408-819e-0cb7c150418b",
+  "name": "True Believer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Cleric"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "YouHave": {
+          "Keyword": "Shroud"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

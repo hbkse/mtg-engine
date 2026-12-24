@@ -1,0 +1,115 @@
+[
+ {
+  "oracle_id": "12326d23-1fb5-4084-a23a-d6e2c90ea36c",
+  "id": "2f989fda-2e54-427c-9154-4820c48abb02",
+  "lang": "en",
+  "name": "Arena",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "phpr",
+  "set_name": "HarperPrism Book Promos"
+ },
+ {
+  "oracle_id": "2482f98a-eadf-450d-9e73-fc441b572862",
+  "id": "b0da11d4-3603-4f59-8f61-7204bf04e165",
+  "lang": "en",
+  "name": "Sewers of Estark",
+  "collector_number": "2",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose target creature. If it's attacking, it can't be blocked this turn. If it's blocking, prevent all combat damage that would be dealt this combat by it and each creature it's blocking.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "phpr",
+  "set_name": "HarperPrism Book Promos"
+ },
+ {
+  "oracle_id": "b3d40cf7-a529-4bd0-8df7-231630a49bb8",
+  "id": "e105e6c0-2d75-4ebe-beca-e7b4101f87f6",
+  "lang": "en",
+  "name": "Windseeker Centaur",
+  "collector_number": "3",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "phpr",
+  "set_name": "HarperPrism Book Promos"
+ },
+ {
+  "oracle_id": "a4109138-5d69-4510-a228-7c1f88c0c8c0",
+  "id": "6b1ac9c5-5f9f-445e-8e4b-b53ed9984958",
+  "lang": "en",
+  "name": "Giant Badger",
+  "collector_number": "4",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Badger",
+  "oracle_text": "Whenever this creature blocks, it gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "phpr",
+  "set_name": "HarperPrism Book Promos"
+ },
+ {
+  "oracle_id": "2c63e4e1-89d2-4bc6-a232-94e75c4b1c8a",
+  "id": "160cf235-6463-4e16-a426-8b5be76b10d2",
+  "lang": "en",
+  "name": "Mana Crypt",
+  "collector_number": "5",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, flip a coin. If you lose the flip, this artifact deals 3 damage to you.\n{T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "phpr",
+  "set_name": "HarperPrism Book Promos"
+ }
+]

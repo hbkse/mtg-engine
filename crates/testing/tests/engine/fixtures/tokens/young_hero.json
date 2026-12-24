@@ -1,0 +1,106 @@
+{
+  "oracle_id": "81fcd0b5-6ee2-58c0-baac-7b1a47b199a0",
+  "name": "Young Hero",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura",
+    "Role"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "Attacked",
+                  "when": [
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "Matches": {
+                  "what": "This",
+                  "filter": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Toughness": {
+                          "min": null,
+                          "max": 3
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "targets": [],
+              "effect": {
+                "PutCounters": {
+                  "on": "This",
+                  "counter": "PlusOnePlusOne",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Whenever this creature attacks, if its toughness is 3 or less, put a +1/+1 counter on it.",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

@@ -1,0 +1,237 @@
+//! An exact solver for "win this turn" lethal puzzles, by the
+//! rules a client that offers them plays by ("the client" below).
+//!
+//! A puzzle is a saved `GameState` in which player 0 must make player 1
+//! lose by the end of player 0's end step. The opponent never gets priority
+//! (`ApplyFlags::auto_pass`) and only declares blockers, by a fixed policy.
+//! So solving one is single-agent, deterministic planning: the solver
+//! searches every line the player can play from the start, by the client's
+//! replay rule, and reports every winning line up to equivalence (or that
+//! there is none), whether the stored solutions are among them, and which
+//! cards appear in no win.
+//!
+//! # Use
+//!
+//! ```text
+//! cargo run --release -p mtg-engine-solver --example solve -- <puzzle.json>... [--secs 60] [--threads 8] [--table-mb 1024]
+//! ```
+//!
+//! prints, per puzzle, whether it has a win, whether the search was
+//! **exhaustive** (a proof), the distinct winning lines (each as one
+//! representative), whether each stored solution was found, and the hand
+//! cards in no winning line. `--check-moves` checks that each step of the
+//! stored solutions is among the moves generated; `--replay` only replays
+//! them. The library: [`Puzzle::from_json`], then
+//! `Search::new(start, Options).run()` → [`Report`] (serializable). For a
+//! build without threads or a clock (wasm), `Options::inline` runs one
+//! worker on the calling thread, with a node budget (`max_nodes`) and
+//! `time_limit: Duration::MAX`.
+//!
+//! # Modules
+//!
+//! - [`play`]: the client's play loop: `act` (apply with the opponent auto-passing, then
+//!   `settle`), the deadline hold, the outcome, trigger reordering, replay.
+//! - [`blocking`]: the opponent's blocking policy, with its priorities
+//!   and tie-break order.
+//! - [`moves`]: every legal action of the player in a state, from the
+//!   engine's queries, each checked with `apply`; [`targets`], [`costs`] and
+//!   [`payments`] enumerate the choices an action carries.
+//! - [`canon`]: the canonical key of a state for the transposition table.
+//! - [`table`]: the transposition table, in a fixed amount of memory.
+//! - [`search`]: the depth-first search with the shared table, workers in
+//!   parallel, and the report.
+//! - [`describe`]: actions in words, line signatures.
+//!
+//! # Equivalence and pruning: what is searched, and why it is enough
+//!
+//! The search never cuts a line short except where the rules make its
+//! outcome known, and merges or leaves out a line only when another line
+//! searched reaches the same states. Each rule, with its argument:
+//!
+//! 1. **Transposition table** (`canon`, `table`). A state is searched once
+//!    while its entry is in the table (an evicted one is searched again:
+//!    see "Memory" below). Its key
+//!    is its whole serialized form (every field, so new engine fields are
+//!    covered) without the log and the per-`apply` inputs and outputs
+//!    (`replacement_choices`, `replacement_order`), with object ids and
+//!    timestamps renumbered by rank and the allocation counters left out.
+//!    Sound because the engine only compares ids and timestamps (equality,
+//!    order) and new ones are always above every one in use: two states with
+//!    one key have the same futures, renumbered. Zone orders (battlefield,
+//!    hand, library, graveyard, stack) and the event history are kept as
+//!    they are: the blocking policy's tie-break reads the battlefield order,
+//!    and the engine reads the history in order ("the most recent ...").
+//! 2. **Deadline**: a move that takes the game past the end step is a loss, so the search never goes past it; a finished game
+//!    is a leaf.
+//! 3. **Cycles**: a state met again on the current line is cut; a line
+//!    through a loop does nothing the line without it doesn't. (A state
+//!    whose result depended on such a cut is marked incomplete.)
+//! 4. **Payments up to equivalence** (`payments`): interchangeable mana
+//!    sources (equal permanents but for identity, not creatures, nothing
+//!    attached, same effects on them) are used first-of-class; only minimal
+//!    sets of sources (tapping an extra one is the same as activating it on
+//!    its own first, a move of its own); every choice of which pool units
+//!    pay when two or more kinds are there to choose from. The order of
+//!    interchangeable sources on the battlefield is read only for creatures
+//!    (the blocking tie-break), which they are not.
+//! 5. **Mana abilities on their own** (`moves::Gen::floats`): an activation
+//!    that triggers, costs more than tapping, or changes anything but its
+//!    source's tapped status and the pool is always a move. A *pure* one
+//!    commutes with every action that neither touches its source nor reads
+//!    the pool, and its mana is otherwise only spent by a payment that can
+//!    tap the source itself (rule 4), so it is a move only where it can
+//!    matter: before the top of the stack resolves when floating and
+//!    resolving don't commute (tried: both orders compared), when a move's
+//!    costs name the source, and everywhere when some card in the game asks
+//!    for a *tapped* permanent (`Context::full_floats`, from the cards'
+//!    definitions). Assumed: a permanent tapped for mana that's never spent
+//!    is no better than untapped otherwise.
+//! 6. **Simultaneous choices in one order**: a declaration of attackers,
+//!    a set of objects chosen, a set of targets for one slot and the mana
+//!    sources of a payment are generated in one order (the candidates'),
+//!    as the rules make them simultaneous; the engine records their events
+//!    in list order, which no rule reads.
+//! 7. **Trigger and replacement orders**: every order of the player's
+//!    triggered abilities put on the stack together (603.3b; at most 5040,
+//!    else a gap) and of replacement effects where the engine lists the
+//!    choice (616.1e) is a separate child.
+//! 8. **X** runs from 0 up to the mana the player can make (each source
+//!    measured), and on while some payment is found (a larger X only costs
+//!    more).
+//! 9. **Duplicates**: children with the same key are searched once.
+//! 10. **Creature types up to renaming** (`moves::up_to_equivalence`):
+//!     "choose a creature type" (as a permanent enters, or as an effect
+//!     resolves) is answered with every type named anywhere in the game
+//!     (the state, every object's definitions, the card table: what the
+//!     game's cards can bring in), every type the engine's own rules name
+//!     (the tokens of amass, embalm, ...; the party), and one type named
+//!     nowhere. Creature types are only compared for equality, with names
+//!     read from those places (a type chosen earlier is in the state), so
+//!     two types named nowhere are interchangeable: renaming one into the
+//!     other maps every line from either choice onto a line from the
+//!     other. (Assumed: no definition the rules fetch later from the
+//!     registry, outside the card table, names it.)
+//!
+//! 11. **Mana spent up to its types** (`canon::Canon`): when no card the
+//!     game can bring in reads the types or sources of the mana spent on
+//!     something (converge, adamant, sunburst, "if mana from a Treasure was
+//!     spent", ...: `moves::reads_mana_spent`), the records of it are keyed
+//!     by their length only, so paying a generic cost with each color a
+//!     source can make is one state. The engine reads those records only
+//!     through the quantities and effects cards name, and their length;
+//!     a card fetched during the search outside the start's card table that
+//!     reads them is a gap.
+//!
+//! Everything the generator can't enumerate exactly is recorded as a gap
+//! (`gaps::Gaps`: a card name to choose, multikicker past 4, a decision of
+//! the opponent's other than blocks, over 5040 trigger orders, ...), and a
+//! search with any gap, or cut by the time or node limit, is not a proof.
+//! Two gaps are deliberate. An ability that costs nothing to activate (no
+//! mana, no other cost: Dark Maze's "{0}: ...") can be activated again and
+//! again, each time adding an effect, so its states never repeat and the
+//! search would never end; past 3 activations of one ability in a turn
+//! such activations are left out (`moves::Gen::cap_free_repeats`). And a
+//! line is searched to at most 200 steps (`Options::max_depth`, five times
+//! the longest stored solution): a loop the player can keep choosing to go
+//! round, each turn of it changing the state (Phyrexian
+//! Vindicator's prevented damage redirected to itself by Gideon's
+//! Sacrifice, targeting you, again and again; the history grows each
+//! time), never repeats a state, so the cycle check never cuts it.
+//!
+//! # Memory
+//!
+//! A search runs in bounded memory, whatever its time limit:
+//!
+//! - The transposition table (`table`) holds at most `Options::table_bytes`
+//!   (`solve --table-mb`, default 1024 MB, and never more than a quarter of
+//!   the memory available): fixed-size shards, each evicting, once full,
+//!   the five eighths of its entries least worth keeping (not wins before
+//!   wins, then the fewest states searched below them; never the start).
+//!   Sound: an entry is a memo of what the search found below a state, and
+//!   a state without one is searched again, finding the same (the engine
+//!   is deterministic, the key is the whole state up to renumbering), so an
+//!   eviction costs time, never a wrong answer; a proof is still every line
+//!   searched. What it can cost is report detail: an evicted win's lines
+//!   (`Report::evicted_wins`, then `signatures_truncated`). An entry is
+//!   49 bytes, so 1024 MB holds about 14 million states; lost leaves aren't
+//!   kept at all (judging one costs nothing).
+//! - Along its line a worker keeps each state's unsearched moves with the
+//!   states the generator applied them to (to check them): at most 2000
+//!   such states per worker (`search::HELD_STATES`), past which a state's
+//!   moves are applied again when searched; and lines are at most
+//!   `max_depth` long.
+//! - A hunter's memo of expanded states keeps at most 2000 children; the
+//!   report's signature memo at most a quarter of the table's budget (past
+//!   it, `signatures_truncated`).
+//!
+//! # Order, and the hunting workers
+//!
+//! The order the moves of a state are searched in never changes what an
+//! exhaustive search finds, only how soon a win turns up: with the stack
+//! empty, passing comes last (a line does what it can in a step before
+//! leaving it); with spells or abilities on the stack, passing (letting
+//! the top resolve) comes first; declarations of attackers with the most
+//! attackers first (`search::order_moves`).
+//!
+//! Of several worker threads, every third from the second on *hunts*
+//! (`Options::hunters`), in one of two ways, alternately (the first, third,
+//! ... hunter deepens; the second, fourth, ... plays random lines):
+//!
+//! - **Deepening** (`Worker::deepen`): every line with at most 1, then 2,
+//!   3, ... actions taken by choice (casting, activating, playing a land,
+//!   attacking with something; passing and answering decisions are free),
+//!   depth first, each hunter in its own order, remembering the states that
+//!   failed with each budget. A solution of a few actions is found once
+//!   every line of that many actions has been tried, however large the
+//!   rest of the tree is (a depth-first search can spend its whole time
+//!   limit inside the first move's subtree).
+//! - **Random lines** (`Worker::hunt`): lines from the start, one after
+//!   another, half the time towards the most damage dealt and threatened,
+//!   else at random, each line passing more or less readily.
+//!
+//! Hunters settle nothing in the shared table but the won and lost leaves
+//! they reach, so they never make a search exhaustive, nor stop one being
+//! so; their wins are real (each line is played by the replay rule) and
+//! are reported with the others. Once a win is found, the hunters join the
+//! exhaustive search.
+//!
+//! # Checking the port
+//!
+//! `solve --replay` plays a file's stored solutions through [`play`] and
+//! [`blocking`]: each must win. `solve --check-moves` looks for each of
+//! their steps among the generated moves: the only ones to differ are
+//! those the rules above leave out (the order inside one action, rule 6;
+//! an interchangeable land, rule 4; past the trigger orders cap, rule 7).
+//!
+//! # What the moves are
+//!
+//! Casts of every card in the player's hand, the graveyards, exile, the
+//! command zone and the top of each library, in every way `cast_info`
+//! describes (faces, adventure, halves, fuse, prototype, cleave, overload,
+//! bestow, disturb, every alternative cost, kicker and other optional
+//! costs, modes, X, targets, additional costs, payments); activations
+//! `can_activate` allows, with every mode, X, target and cost; land plays;
+//! plot, foretell, suspend, turning face up, unlocking, special actions;
+//! mana abilities on their own (rule 5); and every answer to each decision
+//! (attacks: every subset of attackers and what each attacks, exert,
+//! enlist, bands; damage assignment: every division; objects, targets, options,
+//! piles, orders, ...). Each is checked with `apply`.
+
+pub mod blocking;
+pub mod canon;
+pub mod costs;
+pub mod describe;
+pub mod gaps;
+pub mod moves;
+pub mod offered;
+pub mod payments;
+pub mod play;
+pub mod prof;
+pub mod puzzle;
+pub mod search;
+pub mod table;
+pub mod targets;
+
+pub use play::{After, LineStep, Outcome, Refused};
+pub use puzzle::{Puzzle, WinKind};
+pub use search::{Options, Report, Search};

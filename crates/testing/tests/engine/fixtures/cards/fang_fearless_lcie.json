@@ -1,0 +1,93 @@
+{
+  "oracle_id": "04ac8b2c-95e9-40e9-8cc0-af9b075a94c0",
+  "name": "Fang, Fearless l'Cie",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Warrior"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "OneOrMore": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Owner": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "LoseLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": true,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever one or more cards leave your graveyard, you draw a card and you lose 1 life. This ability triggers only once each turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "577725ae-290f-4081-8352-3317521a096f",
+      "melds_into": "14b839ef-80b1-4e7d-b2fd-38e973899cde"
+    }
+  }
+}

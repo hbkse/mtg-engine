@@ -1,0 +1,70 @@
+{
+  "oracle_id": "6d6f82d6-bbf3-57f6-a3a1-d0e53da8dbe0",
+  "name": "Monster",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura",
+    "Role"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Trample"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

@@ -1,0 +1,289 @@
+{
+  "oracle_id": "60e59923-ecd9-457e-b772-693138e05ab2",
+  "name": "Hide // Seek",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Enchantment"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PutIntoLibrary": {
+            "what": {
+              "Target": 0
+            },
+            "position": "Bottom"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": {
+                  "LibraryOf": {
+                    "Target": 0
+                  }
+                },
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "Exile",
+                "rest": "ShuffleLibrary"
+              }
+            },
+            {
+              "GainLife": {
+                "player": "Controller",
+                "amount": {
+                  "Quantity": {
+                    "of": "LastMoved",
+                    "what": "ManaValue"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "60e59923-ecd9-457e-b772-693138e05ab2",
+      "name": "Hide",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact",
+                          "Enchantment"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "PutIntoLibrary": {
+                "what": {
+                  "Target": 0
+                },
+                "position": "Bottom"
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "60e59923-ecd9-457e-b772-693138e05ab2",
+      "name": "Seek",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Opponent"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseCards": {
+                    "chooser": "Controller",
+                    "from": {
+                      "LibraryOf": {
+                        "Target": 0
+                      }
+                    },
+                    "filter": {
+                      "zone": "Library",
+                      "all": []
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "destination": "Exile",
+                    "rest": "ShuffleLibrary"
+                  }
+                },
+                {
+                  "GainLife": {
+                    "player": "Controller",
+                    "amount": {
+                      "Quantity": {
+                        "of": "LastMoved",
+                        "what": "ManaValue"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

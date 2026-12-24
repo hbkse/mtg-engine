@@ -1,0 +1,89 @@
+{
+  "oracle_id": "dba35ac5-7ad3-488a-a006-6b9a1d54eea5",
+  "name": "Loxodon Warhammer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 3
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 3
+          },
+          "toughness": {
+            "Fixed": 0
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Trample"
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Lifelink"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,131 @@
+{
+  "oracle_id": "8a0e35ac-6c03-4922-b3b4-e419419fe3d7",
+  "name": "Bofur, Reliable Guardian",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dwarf",
+    "Scout"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Lifelink"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "8a0e35ac-6c03-4922-b3b4-e419419fe3d7",
+    "name": "Concerted Care",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 1
+        },
+        {
+          "Colored": "White"
+        }
+      ]
+    },
+    "colors": [
+      "White"
+    ],
+    "supertypes": [],
+    "types": [
+      "Instant"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Artifact",
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Sequence": [
+              {
+                "Continuous": {
+                  "what": {
+                    "Target": 0
+                  },
+                  "kind": {
+                    "GainAbility": {
+                      "Keyword": "Hexproof"
+                    }
+                  },
+                  "until_end_of_turn": true
+                }
+              },
+              {
+                "Continuous": {
+                  "what": {
+                    "Target": 0
+                  },
+                  "kind": {
+                    "GainAbility": {
+                      "Keyword": "Indestructible"
+                    }
+                  },
+                  "until_end_of_turn": true
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

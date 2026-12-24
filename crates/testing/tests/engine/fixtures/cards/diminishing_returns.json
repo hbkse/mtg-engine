@@ -1,0 +1,122 @@
+{
+  "oracle_id": "f9b02a7c-c122-4282-90e2-81fcfa663193",
+  "name": "Diminishing Returns",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayer",
+                "effect": {
+                  "PutIntoLibrary": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Any",
+                        "all": [
+                          {
+                            "AnyOf": [
+                              {
+                                "zone": "Hand",
+                                "all": [
+                                  {
+                                    "Owner": "ThatPlayer"
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Graveyard",
+                                "all": [
+                                  {
+                                    "Owner": "ThatPlayer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "position": "Shuffled"
+                  }
+                }
+              }
+            },
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": {
+                      "Fixed": 10
+                    }
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayer",
+                "effect": {
+                  "ChosenBy": {
+                    "chooser": "ThatPlayer",
+                    "effect": {
+                      "Sequence": [
+                        {
+                          "ChooseNumber": {
+                            "min": 0,
+                            "max": {
+                              "Fixed": 7
+                            }
+                          }
+                        },
+                        {
+                          "DrawCards": {
+                            "player": "ThatPlayer",
+                            "count": "ChosenNumber"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

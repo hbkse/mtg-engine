@@ -1,0 +1,47 @@
+{
+  "oracle_id": "ff01b408-6d17-40a3-9efd-a1b341ec1307",
+  "name": "Concordant Crossroads",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "World"
+  ],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Haste"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

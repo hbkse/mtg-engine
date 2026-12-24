@@ -1,0 +1,63 @@
+{
+  "oracle_id": "91da73fe-d028-43d7-bf75-f7ef30b45664",
+  "name": "Powerstone Token",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Powerstone"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": {
+              "spells": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact"
+                    ]
+                  }
+                ]
+              },
+              "abilities_of": {
+                "zone": "Any",
+                "all": []
+              },
+              "other_costs": true
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

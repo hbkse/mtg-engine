@@ -1,0 +1,130 @@
+{
+  "oracle_id": "2679d0dd-ba30-4a1c-b6a0-b3ac6c790496",
+  "name": "Boros Charm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [
+              {
+                "filter": "PlayerOrPlaneswalker",
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 4
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Indestructible"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "DoubleStrike"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          }
+        ],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

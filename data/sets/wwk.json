@@ -1,0 +1,3468 @@
+[
+ {
+  "oracle_id": "78a7bb30-fc60-410c-b086-862b5521c1aa",
+  "id": "5feddbd0-3d29-4428-b70d-107c1e26930d",
+  "lang": "en",
+  "name": "Admonition Angel",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nLandfall — Whenever a land you control enters, you may exile target nonland permanent other than this creature.\nWhen this creature leaves the battlefield, return all cards exiled with it to the battlefield under their owners' control.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landfall",
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c025d558-aae8-4146-923b-a98035025a42",
+  "id": "b9f038f0-6f50-4f89-855c-6bbd68d84436",
+  "lang": "en",
+  "name": "Apex Hawks",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Multikicker {1}{W} (You may pay an additional {1}{W} any number of times as you cast this spell.)\nFlying\nThis creature enters with a +1/+1 counter on it for each time it was kicked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Multikicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "434e58f4-4237-454f-a2d0-61885c9aafaa",
+  "id": "1f7dfcf6-c41b-48d6-a3b4-4b4a7bed82eb",
+  "lang": "en",
+  "name": "Archon of Redemption",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Archon",
+  "oracle_text": "Flying\nWhenever this creature or another creature you control with flying enters, you may gain life equal to that creature's power.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "46762944-8364-45c4-8008-e693e97ddc46",
+  "id": "2f540b83-67fd-4630-a461-69bc84b88ed3",
+  "lang": "en",
+  "name": "Battle Hurda",
+  "collector_number": "4",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "First strike",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "314748a6-4e7f-4afb-b77e-5ef366e02b90",
+  "id": "1739550d-3bd8-421b-b2a9-95dd3bff2ce2",
+  "lang": "en",
+  "name": "Fledgling Griffin",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Landfall — Whenever a land you control enters, this creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "44154004-e50e-45d1-bde0-ba6e3354067c",
+  "id": "dc20b710-6d09-4080-acd5-e88ad98460a9",
+  "lang": "en",
+  "name": "Guardian Zendikon",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 2/6 white Wall creature with defender. It's still a land.\nWhen enchanted land dies, return that card to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "e9ad9df4-2fd6-4a22-b861-0a8d28f2fe10",
+  "id": "22700453-e1aa-43d1-9b51-cda8a37fc00d",
+  "lang": "en",
+  "name": "Hada Freeblade",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier Ally",
+  "oracle_text": "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "abbfbe50-4caf-48d0-b8f1-f2c9212bcd2f",
+  "id": "6c2c308c-e681-4eba-8b62-bcc95f1e8548",
+  "lang": "en",
+  "name": "Iona's Judgment",
+  "collector_number": "8",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target creature or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "aa16307a-9c1f-4538-872c-95206e2b7a6e",
+  "id": "e27e2eb4-d48b-43c3-bd19-e1748f310c54",
+  "lang": "en",
+  "name": "Join the Ranks",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create two 1/1 white Soldier Ally creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c2157f2c-a3a4-47aa-b33e-b2c65e11c2e5",
+  "id": "88e2315e-41d9-4e46-bee4-c8f92e91e2a9",
+  "lang": "en",
+  "name": "Kitesail Apprentice",
+  "collector_number": "10",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "As long as this creature is equipped, it gets +1/+1 and has flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "fb37ff1c-7461-4a16-b27f-6eef0db937fe",
+  "id": "bc3b88ad-9d65-4873-8527-8f420570aad3",
+  "lang": "en",
+  "name": "Kor Firewalker",
+  "collector_number": "11",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Soldier",
+  "oracle_text": "Protection from red\nWhenever a player casts a red spell, you may gain 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "7f31aa43-cf75-4488-b47f-e16e923a2d01",
+  "id": "79d0234f-d712-4ac3-bd3b-10f9c530e167",
+  "lang": "en",
+  "name": "Lightkeeper of Emeria",
+  "collector_number": "12",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Multikicker {W} (You may pay an additional {W} any number of times as you cast this spell.)\nFlying\nWhen this creature enters, you gain 2 life for each time it was kicked.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "18961e25-3feb-4dba-a77f-240a4d664ecb",
+  "id": "4edfbb5f-6cb4-4971-b159-ee5f875ba260",
+  "lang": "en",
+  "name": "Loam Lion",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature gets +1/+2 as long as you control a Forest.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "7b2eb6f2-bd13-4eb6-b91a-c0fa8f3d96af",
+  "id": "0b0c439a-25e4-4ff7-8080-b3be59d5dbe6",
+  "lang": "en",
+  "name": "Marsh Threader",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Scout",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "41fb2b0e-d0a0-4e47-a6f3-fc9860ade65a",
+  "id": "f38b1b7a-2f20-4a82-b143-7aeafc686dee",
+  "lang": "en",
+  "name": "Marshal's Anthem",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Multikicker {1}{W} (You may pay an additional {1}{W} any number of times as you cast this spell.)\nCreatures you control get +1/+1.\nWhen this enchantment enters, return up to X target creature cards from your graveyard to the battlefield, where X is the number of times this enchantment was kicked.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "05608055-d97a-4c8f-833d-47b3dd1ea255",
+  "id": "4e532309-5cf9-4d12-b673-f9baad30b800",
+  "lang": "en",
+  "name": "Perimeter Captain",
+  "collector_number": "16",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Defender\nWhenever a creature you control with defender blocks, you may gain 2 life.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0fc0554d-da45-49d2-941b-3f6c6458e823",
+  "id": "bcdceb36-fd36-4315-8ebe-9b8fc3777428",
+  "lang": "en",
+  "name": "Refraction Trap",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "If an opponent cast a red instant or sorcery spell this turn, you may pay {W} rather than pay this spell's mana cost.\nPrevent the next 3 damage that a source of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, Refraction Trap deals that much damage to any target.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c7f08962-6c54-4fd5-a55e-7513e758af32",
+  "id": "75eb8537-42c9-41d5-be0a-1186bc8dee0b",
+  "lang": "en",
+  "name": "Rest for the Weary",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player gains 4 life.\nLandfall — If you had a land enter the battlefield under your control this turn, that player gains 8 life instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "169705c3-32c1-4628-b108-c37ca5f27e24",
+  "id": "f0b60f10-0997-46ec-8914-f5cdde76cf75",
+  "lang": "en",
+  "name": "Ruin Ghost",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "{W}, {T}: Exile target land you control, then return it to the battlefield under your control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "358789f9-7d87-411d-919e-d597da665cbd",
+  "id": "19557351-b65f-4b04-b971-66abdc07000a",
+  "lang": "en",
+  "name": "Stoneforge Mystic",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Artificer",
+  "oracle_text": "When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\n{1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "98914c0e-967f-4c8b-bd74-e2ce15c7fe95",
+  "id": "4f5212f4-f04c-4ca3-b254-654bb263829b",
+  "lang": "en",
+  "name": "Talus Paladin",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight Ally",
+  "oracle_text": "Whenever this creature or another Ally you control enters, you may have Allies you control gain lifelink until end of turn, and you may put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a5ce8125-da02-48b0-83cd-871c934352b0",
+  "id": "9bad0759-4132-42b5-9a26-0fcf321a60e0",
+  "lang": "en",
+  "name": "Terra Eternal",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All lands have indestructible.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "efee0ca0-0897-4972-99c4-432561b6e9f8",
+  "id": "783f220b-f860-4ebb-a424-22598bdd6fae",
+  "lang": "en",
+  "name": "Veteran's Reflexes",
+  "collector_number": "23",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn. Untap that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3a0dd318-9523-4740-b0aa-a911032e3851",
+  "id": "99f31a77-a4a9-4783-8885-c44552379ae6",
+  "lang": "en",
+  "name": "Aether Tradewinds",
+  "collector_number": "24",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent you control and target permanent you don't control to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "36593200-e53c-46e4-a04e-8deec8273c65",
+  "id": "aec0c914-1188-45c9-a68c-c3b915dbebf7",
+  "lang": "en",
+  "name": "Calcite Snapper",
+  "collector_number": "25",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nLandfall — Whenever a land you control enters, you may switch this creature's power and toughness until end of turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Shroud",
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "6d7be242-a072-40ce-b540-95880506cccd",
+  "id": "f178d0cc-5dd1-41ab-a2e8-218ece6f2a86",
+  "lang": "en",
+  "name": "Dispel",
+  "collector_number": "26",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "27c84b2e-fc66-45a6-a5ad-d3ef204d5077",
+  "id": "5af0ef2e-4273-432a-8d03-3480165f1be7",
+  "lang": "en",
+  "name": "Enclave Elite",
+  "collector_number": "27",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "Multikicker {1}{U} (You may pay an additional {1}{U} any number of times as you cast this spell.)\nIslandwalk (This creature can't be blocked as long as defending player controls an Island.)\nThis creature enters with a +1/+1 counter on it for each time it was kicked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Multikicker",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "73115500-4468-43b3-9151-13e3da9050c5",
+  "id": "864a792b-ad04-4892-92d9-0f6abe3759e8",
+  "lang": "en",
+  "name": "Goliath Sphinx",
+  "collector_number": "28",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying",
+  "power": "8",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "fd3e37c9-93bf-4f3e-a279-22afbffd8d43",
+  "id": "d147dce7-b2dd-426a-9ff7-843d50bb8b01",
+  "lang": "en",
+  "name": "Halimar Excavator",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard Ally",
+  "oracle_text": "Whenever this creature or another Ally you control enters, target player mills X cards, where X is the number of Allies you control.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "9c724912-5afd-4813-affb-4dbda64fd4ee",
+  "id": "022f07c5-c644-41cd-9434-a57068f73ab2",
+  "lang": "en",
+  "name": "Horizon Drake",
+  "collector_number": "30",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying, protection from lands",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "7f77a84e-5a4b-4834-aefa-3cecc175ae8e",
+  "id": "0e606072-a3aa-4300-ba90-ec92a721fa76",
+  "lang": "en",
+  "name": "Jace, the Mind Sculptor",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "+2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.\n0: Draw three cards, then put two cards from your hand on top of your library in any order.\n−1: Return target creature to its owner's hand.\n−12: Exile all cards from target player's library, then that player shuffles their hand into their library.",
+  "loyalty": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0b0c02eb-4d9e-4fea-bad6-9ef5d7bb5295",
+  "id": "587f91f6-b46e-4dd5-a86d-1048054dd3c0",
+  "lang": "en",
+  "name": "Jwari Shapeshifter",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Shapeshifter Ally",
+  "oracle_text": "You may have this creature enter as a copy of any Ally creature on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3708eaae-9306-46b2-ae41-7ce6c50be3c7",
+  "id": "1907b1e9-ae1e-43fb-9033-3c4322277fff",
+  "lang": "en",
+  "name": "Mysteries of the Deep",
+  "collector_number": "33",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw two cards.\nLandfall — If you had a land enter the battlefield under your control this turn, draw three cards instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "f037b319-e559-42ad-bcfe-d43d07ce05e7",
+  "id": "03b6dc43-62d3-4572-a2e1-b0e67dcc21c7",
+  "lang": "en",
+  "name": "Permafrost Trap",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "If an opponent had a green creature enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "434807c5-5948-4181-a46c-2c834d0a2f0b",
+  "id": "77983bbf-6761-4126-82b4-bdcdd6b8e1dc",
+  "lang": "en",
+  "name": "Quest for Ula's Temple",
+  "collector_number": "35",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you may look at the top card of your library. If it's a creature card, you may reveal it and put a quest counter on this enchantment.\nAt the beginning of each end step, if there are three or more quest counters on this enchantment, you may put a Kraken, Leviathan, Octopus, or Serpent creature card from your hand onto the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "74231a46-7e2d-497f-ae66-b40f8989551c",
+  "id": "6ae04d82-56f5-4c72-b1c1-40c7d9640b7c",
+  "lang": "en",
+  "name": "Sejiri Merfolk",
+  "collector_number": "36",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "As long as you control a Plains, this creature has first strike and lifelink. (Damage dealt by a creature with lifelink also causes its controller to gain that much life.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3cfb4977-5b6d-4220-9c54-70920b3087ed",
+  "id": "555063cc-99ad-4014-b17b-c4c6b40d2e81",
+  "lang": "en",
+  "name": "Selective Memory",
+  "collector_number": "37",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for any number of nonland cards, exile them, then shuffle.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "01003192-8927-4e55-8dd9-e9e088a3fbe4",
+  "id": "4b748d8b-898f-4b55-bc33-f5bbbc823c45",
+  "lang": "en",
+  "name": "Spell Contortion",
+  "collector_number": "38",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Multikicker {1}{U} (You may pay an additional {1}{U} any number of times as you cast this spell.)\nCounter target spell unless its controller pays {2}. Draw a card for each time Spell Contortion was kicked.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "d48fd4b7-b60c-4932-abed-a8df1184db25",
+  "id": "88ec4dc0-09ae-437d-a7d6-cb27c2cb7590",
+  "lang": "en",
+  "name": "Surrakar Banisher",
+  "collector_number": "39",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Surrakar",
+  "oracle_text": "When this creature enters, you may return target tapped creature to its owner's hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a9a84fbb-0972-4a3d-bdae-a3b01219b35d",
+  "id": "3bfcbeab-7a1e-4dcf-99bf-98f42c2b6a6f",
+  "lang": "en",
+  "name": "Thada Adel, Acquisitor",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Merfolk Rogue",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever Thada Adel deals combat damage to a player, search that player's library for an artifact card and exile it. Then that player shuffles. Until end of turn, you may play that card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "bda87ca2-91d0-48fa-bb82-a3396f0438ac",
+  "id": "f23e758d-c9a4-4f8e-b366-634f8c451b61",
+  "lang": "en",
+  "name": "Tideforce Elemental",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{U}, {T}: You may tap or untap another target creature.\nLandfall — Whenever a land you control enters, you may untap this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "05079479-86a6-4041-a395-83d325b6ddb7",
+  "id": "ce73b174-2448-4914-bca3-70564191da16",
+  "lang": "en",
+  "name": "Treasure Hunt",
+  "collector_number": "42",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal cards from the top of your library until you reveal a nonland card, then put all cards revealed this way into your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "321fd970-a259-448d-bd98-e85e386174f9",
+  "id": "267f18b9-efe7-4ff4-9932-7fbb3cfe5436",
+  "lang": "en",
+  "name": "Twitch",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "You may tap or untap target artifact, creature, or land.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "29ae5540-5fdf-48be-86ba-b4db0fe19f6c",
+  "id": "bf09358e-099a-4115-807e-48ceb024d186",
+  "lang": "en",
+  "name": "Vapor Snare",
+  "collector_number": "44",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your upkeep, sacrifice this Aura unless you return a land you control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b2e68a8c-cf07-4c2c-8e23-7602a8ccf831",
+  "id": "6f6fb960-58cb-42db-975f-fd9329e852fd",
+  "lang": "en",
+  "name": "Voyager Drake",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Multikicker {U} (You may pay an additional {U} any number of times as you cast this spell.)\nFlying\nWhen this creature enters, up to X target creatures gain flying until end of turn, where X is the number of times this creature was kicked.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "d6786f80-818c-433d-8978-81814171dd39",
+  "id": "bbaae63e-6269-4aca-aa45-956f6bf4e112",
+  "lang": "en",
+  "name": "Wind Zendikon",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 2/2 blue Elemental creature with flying. It's still a land.\nWhen enchanted land dies, return that card to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "7282f643-191b-41be-9f6f-82360c915d6d",
+  "id": "aee68b52-6377-419b-b772-2af1e57cbe5d",
+  "lang": "en",
+  "name": "Abyssal Persecutor",
+  "collector_number": "47",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying, trample\nYou can't win the game and your opponents can't lose the game.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "9c462cd8-36f9-4e39-adf3-310ad4d76051",
+  "id": "c592ef76-d612-4cfe-b906-0e63c44d36f8",
+  "lang": "en",
+  "name": "Agadeem Occultist",
+  "collector_number": "48",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman Ally",
+  "oracle_text": "{T}: Put target creature card from an opponent's graveyard onto the battlefield under your control if its mana value is less than or equal to the number of Allies you control.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0c201f79-9eca-48c8-88ba-a20fa6918a07",
+  "id": "7b247681-1cf6-42a0-ad44-76261c690596",
+  "lang": "en",
+  "name": "Anowon, the Ruin Sage",
+  "collector_number": "49",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Vampire Shaman",
+  "oracle_text": "At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "93e1d3a6-e12f-4a0a-be0f-fbf568d89f1a",
+  "id": "5b5445e2-1fa8-4c66-b441-892a76675810",
+  "lang": "en",
+  "name": "Bloodhusk Ritualist",
+  "collector_number": "50",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Shaman",
+  "oracle_text": "Multikicker {B} (You may pay an additional {B} any number of times as you cast this spell.)\nWhen this creature enters, target opponent discards a card for each time it was kicked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a1d82070-3198-4ead-9431-d90661e29741",
+  "id": "33e0aa67-0ea9-4c50-8297-369ab486fd0f",
+  "lang": "en",
+  "name": "Bojuka Brigand",
+  "collector_number": "51",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior Ally",
+  "oracle_text": "This creature can't block.\nWhenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ae150b53-7c4e-48ce-abcf-cfe1e68bb4d5",
+  "id": "0c841c3e-e0d1-49d7-bcec-3c45f73c13c5",
+  "lang": "en",
+  "name": "Brink of Disaster",
+  "collector_number": "52",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature or land\nWhen enchanted permanent becomes tapped, destroy it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a85197ab-dc94-4b72-9716-8dbdbbe90ff8",
+  "id": "73131341-0fde-4eca-aefa-ce69c933af07",
+  "lang": "en",
+  "name": "Butcher of Malakir",
+  "collector_number": "53",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Flying\nWhenever this creature or another creature you control dies, each opponent sacrifices a creature of their choice.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "91c83b1e-32d9-4bb4-9a71-05fbb0cb8134",
+  "id": "80076580-23f1-4008-ab91-9dad8c806cfa",
+  "lang": "en",
+  "name": "Caustic Crawler",
+  "collector_number": "54",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Landfall — Whenever a land you control enters, you may have target creature get -1/-1 until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3902048e-b7bf-4676-be92-e590bc76c729",
+  "id": "0ce7d93d-3998-4486-b277-e4f91f6e3feb",
+  "lang": "en",
+  "name": "Corrupted Zendikon",
+  "collector_number": "55",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 3/3 black Ooze creature. It's still a land.\nWhen enchanted land dies, return that card to its owner's hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "2a4b77f0-81ac-48a6-961b-bd63e99f74cf",
+  "id": "ad16a3b8-e99e-47ed-92ce-ef42310f9f46",
+  "lang": "en",
+  "name": "Dead Reckoning",
+  "collector_number": "56",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may put target creature card from your graveyard on top of your library. If you do, Dead Reckoning deals damage equal to that card's power to target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "e08722b3-0f79-4c82-b298-603e04a37857",
+  "id": "16e040c3-bf42-4a5b-aeb3-5dc9921151e5",
+  "lang": "en",
+  "name": "Death's Shadow",
+  "collector_number": "57",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "This creature gets -X/-X, where X is your life total.",
+  "power": "13",
+  "toughness": "13",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "376d90f6-2ceb-4d9e-a04d-3dd5bafd1e8b",
+  "id": "bd4e933b-de65-4089-877f-c598004b8e7e",
+  "lang": "en",
+  "name": "Jagwasp Swarm",
+  "collector_number": "58",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "77e319da-d782-4258-bf0e-626755e5adc9",
+  "id": "f1efd1dd-903c-47a0-b746-5571a3ea1755",
+  "lang": "en",
+  "name": "Kalastria Highborn",
+  "collector_number": "59",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Shaman",
+  "oracle_text": "Whenever this creature or another Vampire you control dies, you may pay {B}. If you do, target player loses 2 life and you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3e0756d8-c2bd-40f1-a281-0828c5a2da03",
+  "id": "9d6976c2-f2a0-4993-a428-9469ada5ca37",
+  "lang": "en",
+  "name": "Mire's Toll",
+  "collector_number": "60",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals a number of cards from their hand equal to the number of Swamps you control. You choose one of them. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "1c6f95fd-f8d0-4d22-aa21-29e5c70b2f85",
+  "id": "20a9f5cb-3139-4c6e-a2d4-69e1659b8db2",
+  "lang": "en",
+  "name": "Nemesis Trap",
+  "collector_number": "61",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "If a white creature is attacking, you may pay {B}{B} rather than pay this spell's mana cost.\nExile target attacking creature. Create a token that's a copy of that creature. Exile it at the beginning of the next end step.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "f916f689-a314-4952-8107-41c4c2f2e811",
+  "id": "4604a63c-ebe0-420f-968e-3ffc7641ce22",
+  "lang": "en",
+  "name": "Pulse Tracker",
+  "collector_number": "62",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Whenever this creature attacks, each opponent loses 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "1d28ed9a-cc4e-48d9-a1a6-7504fc6cc56d",
+  "id": "d6f0220f-6120-433a-b37f-f655f25322c5",
+  "lang": "en",
+  "name": "Quag Vampires",
+  "collector_number": "63",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Multikicker {1}{B} (You may pay an additional {1}{B} any number of times as you cast this spell.)\nSwampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nThis creature enters with a +1/+1 counter on it for each time it was kicked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk",
+   "Multikicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "7f65178e-dd2e-44aa-a68f-f8694e0b250a",
+  "id": "c604a567-71dd-47d9-ae5d-b87b4db98df4",
+  "lang": "en",
+  "name": "Quest for the Nihil Stone",
+  "collector_number": "64",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent discards a card, you may put a quest counter on this enchantment.\nAt the beginning of each opponent's upkeep, if that player has no cards in hand and this enchantment has two or more quest counters on it, you may have that player lose 5 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b7748ad6-a8cd-45e7-a4d6-4ee747722657",
+  "id": "1da2dc92-0352-4757-8249-67f08a2464d1",
+  "lang": "en",
+  "name": "Ruthless Cullblade",
+  "collector_number": "65",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "This creature gets +2/+1 as long as an opponent has 10 or less life.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "458800d3-47b7-4f28-8371-25c8d1e60011",
+  "id": "4170ddd3-53bd-4ec7-82c0-4fb48f400aa5",
+  "lang": "en",
+  "name": "Scrib Nibblers",
+  "collector_number": "66",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "{T}: Exile the top card of target player's library. If it's a land card, you gain 1 life.\nLandfall — Whenever a land you control enters, you may untap this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "02c08d0b-0d76-4533-a7e9-d40c7c4b3450",
+  "id": "17d87345-9f89-4b65-ae9c-a0f46b1e9f31",
+  "lang": "en",
+  "name": "Shoreline Salvager",
+  "collector_number": "67",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Surrakar",
+  "oracle_text": "Whenever this creature deals combat damage to a player, if you control an Island, you may draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "acdf9fb0-96eb-4520-bd4b-b6480c7c9b29",
+  "id": "09b4deea-c077-46ab-898f-41b3907ecf33",
+  "lang": "en",
+  "name": "Smother",
+  "collector_number": "68",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with mana value 3 or less. It can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "4b3bc59c-5439-4ec8-b25e-7493fa1cd3fd",
+  "id": "9beaaa66-0dae-4631-895d-06570834ba7c",
+  "lang": "en",
+  "name": "Tomb Hex",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -2/-2 until end of turn.\nLandfall — If you had a land enter the battlefield under your control this turn, that creature gets -4/-4 until end of turn instead.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c9f2f0ae-5869-43dc-a225-4dfe3d37c166",
+  "id": "b388d4d9-62b6-4174-897e-f933a4badcf9",
+  "lang": "en",
+  "name": "Urge to Feed",
+  "collector_number": "70",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-3 until end of turn. You may tap any number of untapped Vampire creatures you control. If you do, put a +1/+1 counter on each of those Vampires.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "eb448589-28e1-49d4-ba3e-7ddb4341fdc5",
+  "id": "031950b6-110f-4e20-b31b-afe5ffdd6086",
+  "lang": "en",
+  "name": "Akoum Battlesinger",
+  "collector_number": "71",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Berserker Ally",
+  "oracle_text": "Haste\nWhenever this creature or another Ally you control enters, you may have Ally creatures you control get +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "21ad7067-3210-42d6-9009-0784b2834227",
+  "id": "9235ef13-a363-4cab-b69d-39093a621a5c",
+  "lang": "en",
+  "name": "Bazaar Trader",
+  "collector_number": "72",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "{T}: Target player gains control of target artifact, creature, or land you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0140cf53-71ef-4d37-9197-48aab35ca4a2",
+  "id": "9ed55a4d-d99c-44ae-a5b9-fd9d1b8477f9",
+  "lang": "en",
+  "name": "Bull Rush",
+  "collector_number": "73",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "086b2564-9114-4ba2-94fd-b490f98f38a7",
+  "id": "614b9df9-c959-4bdb-91c0-75ae60b724e4",
+  "lang": "en",
+  "name": "Chain Reaction",
+  "collector_number": "74",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "94b86278-bfa6-4be4-8114-09b6c6c85724",
+  "id": "c85fb3ef-be24-4ea4-9f0e-0bb73f8baf90",
+  "lang": "en",
+  "name": "Claws of Valakut",
+  "collector_number": "75",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+0 for each Mountain you control and has first strike.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "9c2b262b-53c0-41a1-8f1a-0c336453d4bf",
+  "id": "58d8b2c8-7afe-4299-b59b-8cd2cdc8d4cb",
+  "lang": "en",
+  "name": "Comet Storm",
+  "collector_number": "76",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Multikicker {1} (You may pay an additional {1} any number of times as you cast this spell.)\nChoose any target, then choose another target for each time this spell was kicked. Comet Storm deals X damage to each of them.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "1253de62-6218-401c-9d98-a5ec8617e0d8",
+  "id": "7335e73e-f6ac-46b7-9029-ef389a9ebe9f",
+  "lang": "en",
+  "name": "Cosi's Ravager",
+  "collector_number": "77",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Landfall — Whenever a land you control enters, you may have this creature deal 1 damage to target player or planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "68a1a67e-9d40-47dd-b282-6c1b15465f62",
+  "id": "fbf140fa-a901-41a5-a10f-f97ccef72fcc",
+  "lang": "en",
+  "name": "Crusher Zendikon",
+  "collector_number": "78",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 4/2 red Beast creature with trample. It's still a land.\nWhen enchanted land dies, return that card to its owner's hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ab4a25d8-e1d0-454e-9d06-f7960a0352bc",
+  "id": "699842c1-6507-48ee-b98b-3774d1f07c76",
+  "lang": "en",
+  "name": "Cunning Sparkmage",
+  "collector_number": "79",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Haste\n{T}: This creature deals 1 damage to any target.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "1d3cfdd3-e16f-4955-9b81-0d6fc981c168",
+  "id": "cbd079fe-83fc-4a9d-8185-dfe620b9d1e0",
+  "lang": "en",
+  "name": "Deathforge Shaman",
+  "collector_number": "80",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ogre Shaman",
+  "oracle_text": "Multikicker {R} (You may pay an additional {R} any number of times as you cast this spell.)\nWhen this creature enters, it deals damage to target player or planeswalker equal to twice the number of times it was kicked.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b6fb79c3-cd32-4045-8177-e52841eea65b",
+  "id": "c2297a4e-3c19-4748-9150-efbd2513066a",
+  "lang": "en",
+  "name": "Dragonmaster Outcast",
+  "collector_number": "81",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a920d37e-e172-41f7-bfbf-c18821dcbed7",
+  "id": "e79787dd-6d2f-4773-aefe-16a4eb93d3cc",
+  "lang": "en",
+  "name": "Goblin Roughrider",
+  "collector_number": "82",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Knight",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "fcfe4750-5311-45d2-8d8e-7b71e69368a2",
+  "id": "9275cb0a-e777-40f8-934a-a3f6e6071ec6",
+  "lang": "en",
+  "name": "Grotag Thrasher",
+  "collector_number": "83",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Whenever this creature attacks, target creature can't block this turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "f8bf3d91-cb50-48ce-88c6-cdcb37b64b57",
+  "id": "09154170-70f5-45ca-8903-027ad04bc98b",
+  "lang": "en",
+  "name": "Kazuul, Tyrant of the Cliffs",
+  "collector_number": "84",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Ogre Warrior",
+  "oracle_text": "Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creature token unless that creature's controller pays {3}.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c02ed1b7-1f8d-4196-a9b6-65e1b5a763d7",
+  "id": "c8b32069-a707-4a4b-8379-c097d829bb90",
+  "lang": "en",
+  "name": "Mordant Dragon",
+  "collector_number": "85",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{1}{R}: This creature gets +1/+0 until end of turn.\nWhenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "2e19baba-2d66-4e3a-b2bf-cb27dce89f44",
+  "id": "e23adb09-d216-47f5-a7d4-cb6a2ce48ada",
+  "lang": "en",
+  "name": "Quest for the Goblin Lord",
+  "collector_number": "86",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a Goblin you control enters, you may put a quest counter on this enchantment.\nAs long as this enchantment has five or more quest counters on it, creatures you control get +2/+0.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "15df3467-c67e-4ae2-9e6f-ffb6ad288a5a",
+  "id": "5d782375-9192-4ed0-bd79-f3404e5a1b01",
+  "lang": "en",
+  "name": "Ricochet Trap",
+  "collector_number": "87",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "If an opponent cast a blue spell this turn, you may pay {R} rather than pay this spell's mana cost.\nChange the target of target spell with a single target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "5e90f187-42fe-4f32-ad75-302e6709192d",
+  "id": "87d3a425-01d1-4001-92f9-8e297dd862b7",
+  "lang": "en",
+  "name": "Roiling Terrain",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land, then Roiling Terrain deals damage to that land's controller equal to the number of land cards in that player's graveyard.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "851a2214-5f87-4e5b-b099-1c5c90784a97",
+  "id": "01fd58c6-5bca-4160-bc1e-63b9cb3996ab",
+  "lang": "en",
+  "name": "Rumbling Aftershocks",
+  "collector_number": "89",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a kicked spell, you may have this enchantment deal damage to any target equal to the number of times that spell was kicked.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "74b08a70-b0bb-4340-98a0-b1d5b7c9d2cc",
+  "id": "301f13dd-39b8-4a93-9c05-3dc4fa1f1c75",
+  "lang": "en",
+  "name": "Searing Blaze",
+  "collector_number": "90",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Searing Blaze deals 1 damage to target player or planeswalker and 1 damage to target creature that player or that planeswalker's controller controls.\nLandfall — If you had a land enter the battlefield under your control this turn, Searing Blaze deals 3 damage to that player or planeswalker and 3 damage to that creature instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "14646c85-12ad-4b99-a2af-e4a790e034ef",
+  "id": "153c1465-9cbc-424b-8147-79e95fd45b3d",
+  "lang": "en",
+  "name": "Skitter of Lizards",
+  "collector_number": "91",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Multikicker {1}{R} (You may pay an additional {1}{R} any number of times as you cast this spell.)\nHaste\nThis creature enters with a +1/+1 counter on it for each time it was kicked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Multikicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c6d39445-dfc2-42c3-afd2-016fdf008f0e",
+  "id": "71790058-3362-421f-b248-a3b2095100eb",
+  "lang": "en",
+  "name": "Slavering Nulls",
+  "collector_number": "92",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Zombie",
+  "oracle_text": "Whenever this creature deals combat damage to a player, if you control a Swamp, you may have that player discard a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "47cd98e2-0eaf-4292-a840-c5e8d035c83c",
+  "id": "44dee4b3-f3c1-4ef5-8dfa-fa10c860be1e",
+  "lang": "en",
+  "name": "Stone Idol Trap",
+  "collector_number": "93",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "This spell costs {1} less to cast for each attacking creature.\nCreate a 6/12 colorless Construct artifact creature token with trample. Exile it at the beginning of your next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "85cf2403-b419-4364-8ac9-67dd1ceddf9e",
+  "id": "d3a84a2a-6384-497a-8ee2-de0fa74fcc80",
+  "lang": "en",
+  "name": "Tuktuk Scrapper",
+  "collector_number": "94",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Artificer Ally",
+  "oracle_text": "Whenever this creature or another Ally you control enters, you may destroy target artifact. If that artifact is put into a graveyard this way, this creature deals damage to that artifact's controller equal to the number of Allies you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "4567a528-75f0-4ea6-b927-3a500caf76ac",
+  "id": "6d32a4ed-6b43-4473-91ec-08cd5414f2f0",
+  "lang": "en",
+  "name": "Arbor Elf",
+  "collector_number": "95",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Untap target Forest.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "4ba5b3f6-503b-43e6-b66e-4f8c55cffed7",
+  "id": "dde073e0-f329-4ab0-8e31-a48929e017ce",
+  "lang": "en",
+  "name": "Avenger of Zendikar",
+  "collector_number": "96",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ef08d371-9d6c-4a2d-a444-d475fbf1b633",
+  "id": "434b99c2-26f5-4d45-8453-77d9dedb7892",
+  "lang": "en",
+  "name": "Bestial Menace",
+  "collector_number": "97",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 1/1 green Snake creature token, a 2/2 green Wolf creature token, and a 3/3 green Elephant creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "5b84101e-7e23-437d-835c-409bc061ecbb",
+  "id": "4fcc34db-60be-4017-adfa-6bdfacec793f",
+  "lang": "en",
+  "name": "Canopy Cover",
+  "collector_number": "98",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't be blocked except by creatures with flying or reach.\nEnchanted creature can't be the target of spells or abilities your opponents control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b8f566ea-8283-4afa-9ac8-737e26419283",
+  "id": "d8f81e8a-e309-4bac-81de-326756cd8901",
+  "lang": "en",
+  "name": "Explore",
+  "collector_number": "99",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may play an additional land this turn.\nDraw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "efbb5b87-d175-477e-a490-85dd98b62de6",
+  "id": "215115fa-50a6-42c0-b3c6-8d18e7f65174",
+  "lang": "en",
+  "name": "Feral Contest",
+  "collector_number": "100",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. Another target creature blocks it this turn if able.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "be6e835c-822e-45ff-a992-249d4d9781dc",
+  "id": "68716387-c5ec-4967-be5f-723783722c64",
+  "lang": "en",
+  "name": "Gnarlid Pack",
+  "collector_number": "101",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)\nThis creature enters with a +1/+1 counter on it for each time it was kicked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0ae0c880-a508-471f-a90b-029c417f6b3b",
+  "id": "e2324d0b-ac63-45e5-ba27-a643c61538c7",
+  "lang": "en",
+  "name": "Grappler Spider",
+  "collector_number": "102",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b0553bf6-ecc1-4d08-9777-19827658355b",
+  "id": "ed04a5a7-f7d0-4dd8-9c23-6a767814316a",
+  "lang": "en",
+  "name": "Graypelt Hunter",
+  "collector_number": "103",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior Ally",
+  "oracle_text": "Trample\nWhenever this creature or another Ally you control enters, you may put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ddbacb74-1f98-4607-a92e-d14973b9d0ef",
+  "id": "4ca76e9a-672f-49eb-86c6-00fac60d3065",
+  "lang": "en",
+  "name": "Groundswell",
+  "collector_number": "104",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn.\nLandfall — If you had a land enter the battlefield under your control this turn, that creature gets +4/+4 until end of turn instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ead985ec-f29f-4a3b-b8b1-061142cc5bd1",
+  "id": "78a538cf-2291-49aa-8429-17d97d454479",
+  "lang": "en",
+  "name": "Harabaz Druid",
+  "collector_number": "105",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Druid Ally",
+  "oracle_text": "{T}: Add X mana of any one color, where X is the number of Allies you control.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "8959a147-75b1-4f4a-a699-cb354ff55e59",
+  "id": "650200df-4408-4d2c-97b0-ef4cd744196c",
+  "lang": "en",
+  "name": "Joraga Warcaller",
+  "collector_number": "106",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)\nThis creature enters with a +1/+1 counter on it for each time it was kicked.\nOther Elf creatures you control get +1/+1 for each +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0ee14128-3bec-4b65-8ee4-619337d4ed45",
+  "id": "55f97b4c-42c7-4986-a150-0b8de11f0537",
+  "lang": "en",
+  "name": "Leatherback Baloth",
+  "collector_number": "107",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "6d4e558e-9109-4918-a082-fdcbaffd516b",
+  "id": "64ae5a91-ac54-4222-832e-d7a740a3f7cb",
+  "lang": "en",
+  "name": "Nature's Claim",
+  "collector_number": "108",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment. Its controller gains 4 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "9da896e1-2256-425b-b801-1ae6f0470559",
+  "id": "694579c6-f739-45df-8adf-b0c540a904a1",
+  "lang": "en",
+  "name": "Omnath, Locus of Mana",
+  "collector_number": "109",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elemental",
+  "oracle_text": "You don't lose unspent green mana as steps and phases end.\nOmnath gets +1/+1 for each unspent green mana you have.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "cba4ab80-09e8-4868-a082-a9a3bade9571",
+  "id": "41b7ad82-1115-4f80-886a-3f59f568423f",
+  "lang": "en",
+  "name": "Quest for Renewal",
+  "collector_number": "110",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.\nAs long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "66ce0ae5-7000-4e4a-891f-f571f0e58cd7",
+  "id": "def592b9-9d8b-4e2d-9b52-e1bc9f4bd019",
+  "lang": "en",
+  "name": "Slingbow Trap",
+  "collector_number": "111",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant — Trap",
+  "oracle_text": "If a black creature with flying is attacking, you may pay {G} rather than pay this spell's mana cost.\nDestroy target attacking creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "bb4e1340-da63-46b8-a5e3-79dfedec3e78",
+  "id": "8860c3d5-8b93-4c52-b374-8814fb8546bd",
+  "lang": "en",
+  "name": "Snapping Creeper",
+  "collector_number": "112",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Plant",
+  "oracle_text": "Landfall — Whenever a land you control enters, this creature gains vigilance until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "132401fb-6754-4190-9c85-1e57e7f63ed6",
+  "id": "b6a06885-08e9-4f5a-8752-fa0945ad7701",
+  "lang": "en",
+  "name": "Strength of the Tajuru",
+  "collector_number": "113",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Multikicker {1} (You may pay an additional {1} any number of times as you cast this spell.)\nChoose target creature, then choose another target creature for each time this spell was kicked. Put X +1/+1 counters on each of them.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "01799149-4bca-417b-9e89-14493fd46c79",
+  "id": "367e7821-44f1-4064-a9a3-d9852c7c235c",
+  "lang": "en",
+  "name": "Summit Apes",
+  "collector_number": "114",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ape",
+  "oracle_text": "As long as you control a Mountain, this creature has menace. (It can't be blocked except by two or more creatures.)",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "17975a20-2c13-4325-be1e-0bcda5063a2d",
+  "id": "e66d2f62-8a4a-4e8d-93e1-5dc802684106",
+  "lang": "en",
+  "name": "Terastodon",
+  "collector_number": "115",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.",
+  "power": "9",
+  "toughness": "9",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0b331f27-0d78-4d22-b546-36c5dec37606",
+  "id": "d5cc40e7-fb31-4540-81a1-d0c0f514c8a8",
+  "lang": "en",
+  "name": "Vastwood Animist",
+  "collector_number": "116",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Shaman Ally",
+  "oracle_text": "{T}: Target land you control becomes an X/X Elemental creature until end of turn, where X is the number of Allies you control. It's still a land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "10172c40-7169-4098-9452-b35797d27065",
+  "id": "9bca11e1-3c75-4dba-b4a2-c77595cc3022",
+  "lang": "en",
+  "name": "Vastwood Zendikon",
+  "collector_number": "117",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a 6/4 green Elemental creature. It's still a land.\nWhen enchanted land dies, return that card to its owner's hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "2f8872fe-84dc-4cda-a253-e7503a5c96a3",
+  "id": "35ffbd5e-113a-4f24-baa1-b65a5082d893",
+  "lang": "en",
+  "name": "Wolfbriar Elemental",
+  "collector_number": "118",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Multikicker {G} (You may pay an additional {G} any number of times as you cast this spell.)\nWhen this creature enters, create a 2/2 green Wolf creature token for each time it was kicked.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "c3aa2554-1cea-45e7-8fc7-1c09bd82fadb",
+  "id": "64733f34-2eb4-4df5-8656-57bdb8b3a983",
+  "lang": "en",
+  "name": "Novablast Wurm",
+  "collector_number": "119",
+  "mana_cost": "{3}{G}{G}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Whenever this creature attacks, destroy all other creatures.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "fd36cc16-d3d9-4c9d-9d28-bbe7e5459d75",
+  "id": "deeb989b-aff4-4232-9ae1-c4f73dacf728",
+  "lang": "en",
+  "name": "Wrexial, the Risen Deep",
+  "collector_number": "120",
+  "mana_cost": "{3}{U}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Kraken",
+  "oracle_text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\nWhenever Wrexial deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.",
+  "power": "5",
+  "toughness": "8",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk",
+   "Islandwalk"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "dba16032-66c1-4ccb-9d65-d41ac550d182",
+  "id": "997bc933-ac30-477b-a4e1-5333b796a99d",
+  "lang": "en",
+  "name": "Amulet of Vigor",
+  "collector_number": "121",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a permanent you control enters tapped, untap it.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe",
+  "id": "55cdba1b-7a80-435f-9cff-b9365f62e311",
+  "lang": "en",
+  "name": "Basilisk Collar",
+  "collector_number": "122",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has deathtouch and lifelink. (Any amount of damage it deals to a creature is enough to destroy it. Damage dealt by this creature also causes you to gain that much life.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "0a79237e-0811-4a8a-bd4d-db3ca91bff22",
+  "id": "1fdcc0c3-4029-4fc3-a486-5d7f45c910bd",
+  "lang": "en",
+  "name": "Everflowing Chalice",
+  "collector_number": "123",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nThis artifact enters with a charge counter on it for each time it was kicked.\n{T}: Add {C} for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "78ba3363-0fc8-42a9-b586-69d0795ca65e",
+  "id": "308c6bc5-701d-4ae8-bb52-c2e2c6956946",
+  "lang": "en",
+  "name": "Hammer of Ruin",
+  "collector_number": "124",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature deals combat damage to a player, you may destroy target Equipment that player controls.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "1b2826ea-a3d5-4b8a-b362-0b0880d1cc48",
+  "id": "c0a36448-ca96-4c10-baf9-89c248c3510b",
+  "lang": "en",
+  "name": "Hedron Rover",
+  "collector_number": "125",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b079f9db-974d-4525-a894-57b754ba9dcc",
+  "id": "217a05a7-557f-4879-8fd1-d6c003f1751e",
+  "lang": "en",
+  "name": "Kitesail",
+  "collector_number": "126",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has flying.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a698c9f5-325a-49f6-8902-eef09f4260c5",
+  "id": "9bb0ee6a-852a-4f1e-8f03-40b6d505bc82",
+  "lang": "en",
+  "name": "Lodestone Golem",
+  "collector_number": "127",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Nonartifact spells cost {1} more to cast.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "66155010-cc2c-449a-85d5-92c95aade514",
+  "id": "cd2a474b-5eac-4e0d-b65c-5610385f2011",
+  "lang": "en",
+  "name": "Pilgrim's Eye",
+  "collector_number": "128",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying\nWhen this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "f2649e48-4252-43f3-bd1e-c4c6fcb0aa3a",
+  "id": "41526ad7-730d-44ad-bd19-e1b8a2717cf7",
+  "lang": "en",
+  "name": "Razor Boomerang",
+  "collector_number": "129",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has \"{T}, Unattach Razor Boomerang: It deals 1 damage to any target. Return Razor Boomerang to its owner's hand.\"\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "9929d7ba-cdc5-4099-a0ee-3a15073336f3",
+  "id": "314cb009-bd0e-40eb-98ea-c6dea8d83dcf",
+  "lang": "en",
+  "name": "Seer's Sundial",
+  "collector_number": "130",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Landfall — Whenever a land you control enters, you may pay {2}. If you do, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "855a4837-7fc8-4b97-afbd-daa88e322c89",
+  "id": "53515042-e729-4a7c-ac3b-36ef70dbbe8d",
+  "lang": "en",
+  "name": "Walking Atlas",
+  "collector_number": "131",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "04b7362d-0490-4cb0-b5d7-2a7732f659ce",
+  "id": "529c38b3-7397-4dac-9859-acd9cd451c32",
+  "lang": "en",
+  "name": "Bojuka Bog",
+  "collector_number": "132",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, exile target player's graveyard.\n{T}: Add {B}.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "876ac6f6-74de-4666-84c6-83d81f054723",
+  "id": "f6929259-2903-4f6f-9b06-42048fd55c6a",
+  "lang": "en",
+  "name": "Celestial Colonnade",
+  "collector_number": "133",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "250cb58b-2924-4dff-92fe-ac0ebbbeb218",
+  "id": "0f427f0b-034c-4821-8758-e395c0042d8a",
+  "lang": "en",
+  "name": "Creeping Tar Pit",
+  "collector_number": "134",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U} or {B}.\n{1}{U}{B}: Until end of turn, this land becomes a 3/2 blue and black Elemental creature. It's still a land. It can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "a9789ce4-69cf-435c-b99a-78a21609830c",
+  "id": "6814d15f-e7a5-4a73-9adc-88a1a4dec6cc",
+  "lang": "en",
+  "name": "Dread Statuary",
+  "collector_number": "135",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}: This land becomes a 4/2 Golem artifact creature until end of turn. It's still a land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "10d13ff6-c4d0-4753-8939-a8a90f0e92bb",
+  "id": "c3b21941-1b7d-4fde-8b1d-7edbd5e5b796",
+  "lang": "en",
+  "name": "Eye of Ugin",
+  "collector_number": "136",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "Colorless Eldrazi spells you cast cost {2} less to cast.\n{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "42d121a2-5266-483a-ab16-e0a8073cd6a3",
+  "id": "c5651e5e-2314-4e3d-a2c8-2579239314e1",
+  "lang": "en",
+  "name": "Halimar Depths",
+  "collector_number": "137",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, look at the top three cards of your library, then put them back in any order.\n{T}: Add {U}.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "b2d5ba45-8674-4428-89db-c2bbbf0bf5c5",
+  "id": "1cc6a5e6-0b73-4488-8954-4b168ce7106d",
+  "lang": "en",
+  "name": "Khalni Garden",
+  "collector_number": "138",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, create a 0/1 green Plant creature token.\n{T}: Add {G}.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "340de307-982a-4b26-9dc0-99113dc766cd",
+  "id": "c7066095-f05a-4f2e-ab9c-47c498608ccb",
+  "lang": "en",
+  "name": "Lavaclaw Reaches",
+  "collector_number": "139",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {R}.\n{1}{B}{R}: Until end of turn, this land becomes a 2/2 black and red Elemental creature with \"{X}: This creature gets +X/+0 until end of turn.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "ef2bb4fa-f292-4d19-aaa4-cfbe445caf45",
+  "id": "4e396df7-9931-43f6-b009-27cf93c4a3e5",
+  "lang": "en",
+  "name": "Quicksand",
+  "collector_number": "140",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Target attacking creature without flying gets -1/-2 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "8d38194e-b607-4ff4-9c19-0e8636d463bf",
+  "id": "cb7b6fb5-4d38-4734-b46f-923322cff24e",
+  "lang": "en",
+  "name": "Raging Ravine",
+  "collector_number": "141",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {G}.\n{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "3dfbf95e-a91b-429c-96e2-95ac777e7027",
+  "id": "668f5732-da88-4d42-9186-70cfef81f689",
+  "lang": "en",
+  "name": "Sejiri Steppe",
+  "collector_number": "142",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, target creature you control gains protection from the color of your choice until end of turn.\n{T}: Add {W}.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "cfa3288d-e521-4a13-bcb3-7950a94e1746",
+  "id": "ad1b05db-4475-49cd-99a3-5e5640c6da9b",
+  "lang": "en",
+  "name": "Smoldering Spires",
+  "collector_number": "143",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, target creature can't block this turn.\n{T}: Add {R}.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "e900f211-dc8b-40f7-a217-1b1462b15c26",
+  "id": "d556d10b-83cc-4736-b269-4ce65aae2837",
+  "lang": "en",
+  "name": "Stirring Wildwood",
+  "collector_number": "144",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.\n{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ },
+ {
+  "oracle_id": "4927150d-7ff6-4232-b20e-d2ea245ac710",
+  "id": "fdcf5c0f-9d18-406d-a930-c179a781264f",
+  "lang": "en",
+  "name": "Tectonic Edge",
+  "collector_number": "145",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Destroy target nonbasic land. Activate only if an opponent controls four or more lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "wwk",
+  "set_name": "Worldwake"
+ }
+]

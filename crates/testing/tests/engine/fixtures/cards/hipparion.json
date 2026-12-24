@@ -1,0 +1,68 @@
+{
+  "oracle_id": "306fd9d2-5ded-4857-90f4-e62d73c6aed2",
+  "name": "Hipparion",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Horse"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CostToBlock": {
+          "blockers": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "cost": {
+            "symbols": [
+              {
+                "Generic": 1
+              }
+            ]
+          },
+          "attackers": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Power": {
+                  "min": 3,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

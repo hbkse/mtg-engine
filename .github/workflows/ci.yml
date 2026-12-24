@@ -1,0 +1,136 @@
+# The light checks, on every pull request and every push to main that changes
+# more than the build pipeline, scripts or docs: what CONTRIBUTING.md asks of
+# an engine change, and of the cards what the change can affect. It publishes
+# nothing: a release does (publish.yml), and runs the check over every card.
+#
+# On GitHub's smallest machines (2 cores, 8 GB, clean each time): about 31
+# machine minutes for an engine change. No build cache: restoring one takes as
+# long as it saves.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Not for changes to the build pipeline, scripts or docs alone.
+    paths-ignore: [".github/**", "scripts/**", "**.md"]
+  pull_request:
+    paths-ignore: [".github/**", "scripts/**", "**.md"]
+  workflow_dispatch:
+  # A release, for a commit these checks haven't passed on.
+  workflow_call:
+
+# A newer push replaces the run of an older one: `cards` covers everything
+# since the last commit that passed, and the other jobs look at the whole.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+permissions:
+  contents: read
+  actions: read
+
+# `bash -eo pipefail` (a step without `shell:` gets `bash -e`).
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # The pinned toolchain, the same in both workflows.
+  RUSTUP_TOOLCHAIN: "1.100.1"
+
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update -c clippy -c rustfmt
+      - name: cargo fmt --all --check
+        run: cargo fmt --all --check
+      - name: cargo clippy --all-targets --workspace (warnings are errors)
+        run: cargo clippy --all-targets --workspace -- -D warnings
+
+  engine:
+    name: engine suite + rules + fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      # Includes the schema test (`schema::`), which fails while
+      # schema/engine.schema.json or schema/engine.d.ts is stale.
+      - name: engine suite (cargo test --test engine)
+        run: cargo test --test engine
+      - name: engine fixtures (engine_fixtures --check)
+        run: cargo run --example engine_fixtures -- --check
+      - name: rules citations (rules_coverage --bogus, --with-skipped)
+        run: scripts/ci/rules-coverage.sh
+
+  wasm:
+    name: wasm build + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: wasm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update -t wasm32-unknown-unknown
+      # With the package's features (`lang-ja`), which include the default build.
+      - name: cargo build --target wasm32-unknown-unknown --features lang-ja
+        run: cargo build --target wasm32-unknown-unknown --features lang-ja
+      # The same features as the build, and an explicit `--target`: cargo
+      # shares host artifacts only between builds that both pass one, so the
+      # card store (a build-dependency, built for the host) builds once for
+      # both steps instead of twice.
+      - name: cargo test --features lang-ja --target x86_64-unknown-linux-gnu (wasm/)
+        run: cargo test --features lang-ja --target x86_64-unknown-linux-gnu
+
+  # The card suite, as far as the changes reach (scripts/ci/card-plan.sh):
+  # the test files that name a changed card, or all of them for the engine;
+  # `smoke_all_cards` over the same cards; `queries_agreement`, which takes
+  # hours over every card, over the cards whose own files changed.
+  cards:
+    name: cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: what the changes affect
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci/card-plan.sh ci >> "$GITHUB_OUTPUT"
+      - name: toolchain
+        if: steps.plan.outputs.tests != ''
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      - name: build the affected binaries
+        if: steps.plan.outputs.tests != ''
+        env:
+          TESTS: ${{ steps.plan.outputs.tests }}
+        run: cargo test --config scripts/ci/card-suite.toml --no-run $TESTS
+      - name: the cards' own tests, and every affected card played
+        if: steps.plan.outputs.tests != ''
+        env:
+          TESTS: ${{ steps.plan.outputs.tests }}
+          CARDS_SET: ${{ steps.plan.outputs.cards_set }}
+        run: >-
+          cargo test --config scripts/ci/card-suite.toml --no-fail-fast $TESTS --
+          --skip queries_agreement::shard_
+      # smoke_all_cards again: with CARDS_SINCE it also looks for leaks of
+      # hidden information, too slow for every affected card.
+      - name: queries_agreement and smoke_all_cards, over the changed cards
+        if: ${{ !cancelled() && steps.plan.outputs.changed_since != '' }}
+        env:
+          CARDS_SINCE: ${{ steps.plan.outputs.changed_since }}
+        run: >-
+          cargo test --config scripts/ci/card-suite.toml --test cards_checks --
+          queries_agreement::shard_ smoke_all_cards::shard_

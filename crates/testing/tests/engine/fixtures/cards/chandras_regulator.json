@@ -1,0 +1,158 @@
+{
+  "oracle_id": "d8c95a86-2f05-44f9-8ed7-b1798eaed42f",
+  "name": "Chandra's Regulator",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "AbilityActivated",
+            "when": [
+              {
+                "Player": "You"
+              },
+              "LoyaltyAbility",
+              {
+                "Source": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Type": [
+                        "Planeswalker"
+                      ]
+                    },
+                    {
+                      "Subtype": [
+                        "Chandra"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 1
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": {
+              "CopyAbility": {
+                "target": "TriggeringOther"
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you activate a loyalty ability of a Chandra planeswalker, you may pay {1}. If you do, copy that ability. You may choose new targets for the copy.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap",
+          {
+            "DiscardMatching": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "AnyOf": [
+                    {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Mountain"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Color": [
+                            "Red"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}, Discard a Mountain card or a red card: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,6741 @@
+[
+ {
+  "oracle_id": "c7a6a165-b709-46e0-ae42-6f69a17c0621",
+  "id": "5c5b4738-20bb-465d-b67e-c6146dce9d0b",
+  "lang": "en",
+  "name": "Animate Wall",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant Wall\nEnchanted Wall can attack as though it didn't have defender.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+  "id": "02c4edfa-7822-40bc-88d1-d051b3a64df1",
+  "lang": "en",
+  "name": "Armageddon",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all lands.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "17fa98cd-ed8f-483f-9525-7e989a82ebb2",
+  "id": "0f2c32a0-ee97-4239-94e3-aabab91dab83",
+  "lang": "en",
+  "name": "Balance",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4c81cfb7-8765-4e28-ae33-4287fa9a86cc",
+  "id": "f62c68d0-9b1e-4abe-991d-a645effeb676",
+  "lang": "en",
+  "name": "Benalish Hero",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7861ac9b-3024-4935-804c-2ca4c5a46bf4",
+  "id": "30d5d3fe-5741-40f7-8f45-dadb818d79b0",
+  "lang": "en",
+  "name": "Black Ward",
+  "collector_number": "5",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from black. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b330ac89-790e-4cc9-96a5-532c48252088",
+  "id": "f78aef20-e3bb-484c-9fa1-d2859408b04a",
+  "lang": "en",
+  "name": "Blaze of Glory",
+  "collector_number": "6",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during combat before blockers are declared.\nTarget creature defending player controls can block any number of creatures this turn. It blocks each attacking creature this turn if able.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5c84d8da-2bfb-4618-89a0-7d9ed604e854",
+  "id": "bcd624c8-f06e-4181-865e-6a14ffc9302f",
+  "lang": "en",
+  "name": "Blessing",
+  "collector_number": "7",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{W}: Enchanted creature gets +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "fc0bf1d0-46a2-4305-ab2e-466d79d60ab2",
+  "id": "aafae6f4-0880-4532-9224-44545bfa5eb4",
+  "lang": "en",
+  "name": "Blue Ward",
+  "collector_number": "8",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from blue. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f3179c3c-7e53-44d2-b579-b9e677efe9d9",
+  "id": "a8ba6b09-b24f-40cb-b219-ad8a1fd6692c",
+  "lang": "en",
+  "name": "Castle",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Untapped creatures you control get +0/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7a5a8414-4da4-4dd0-93ae-210d50f4d6f6",
+  "id": "fa47b4cd-8da4-4544-b011-ba92b7009203",
+  "lang": "en",
+  "name": "Circle of Protection: Black",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a black source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d7572f17-f85d-45c0-ac64-43aac760eafe",
+  "id": "07a86eb1-f6a0-4a4e-bd59-e19e22ec487d",
+  "lang": "en",
+  "name": "Circle of Protection: Blue",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a blue source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "41b0f347-1398-4778-bf3f-4007d8a77162",
+  "id": "e041b0ea-4a57-4950-9f8e-72d6e6ab2968",
+  "lang": "en",
+  "name": "Circle of Protection: Green",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a green source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "df2738fe-9cd1-4347-8808-105fcfde1190",
+  "id": "5de9dc85-d566-4cb0-a2e3-1ed4e5fe2f14",
+  "lang": "en",
+  "name": "Circle of Protection: Red",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5f46f86a-9779-4ed3-99cb-76a03d380598",
+  "id": "671aca82-6c55-43ef-b452-d6a2e706a7ae",
+  "lang": "en",
+  "name": "Circle of Protection: White",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a white source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4627691c-4ed4-4add-9cc3-2e019be2f9fd",
+  "id": "077cf242-f866-497f-a23c-70e1b04a748e",
+  "lang": "en",
+  "name": "Consecrate Land",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has indestructible and can't be enchanted by other Auras.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a24e05fb-dffb-4400-b4ca-22fdde45e7a7",
+  "id": "4d9a5bb5-23cd-4f9a-8c8e-d009fb7bdf59",
+  "lang": "en",
+  "name": "Conversion",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.\nAll Mountains are Plains.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4692740f-be90-459f-8d90-c4ae71771595",
+  "id": "2d5fbd9d-48bf-4600-8ca4-2ce2ca48128e",
+  "lang": "en",
+  "name": "Crusade",
+  "collector_number": "17",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "White creatures get +1/+1.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0544b707-ec67-43e3-a25d-fd7005ab673d",
+  "id": "b119edd8-7801-475e-943a-6cbf10f2d303",
+  "lang": "en",
+  "name": "Death Ward",
+  "collector_number": "18",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Regenerate target creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+  "id": "9d61d0a5-7e92-4413-9121-925e1876b64d",
+  "lang": "en",
+  "name": "Disenchant",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0d71b157-09a0-4fd4-beb9-103117a784ad",
+  "id": "c49ecc66-dccb-4026-8c6e-0b275a635a1f",
+  "lang": "en",
+  "name": "Farmstead",
+  "collector_number": "20",
+  "mana_cost": "{W}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"At the beginning of your upkeep, you may pay {W}{W}. If you do, you gain 1 life.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "727ab7f2-741e-4442-b5cb-e3032549fa87",
+  "id": "a488ce63-1adb-4051-9521-703bad8d02f6",
+  "lang": "en",
+  "name": "Green Ward",
+  "collector_number": "21",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from green. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1a91ca69-e890-41dc-866b-3aabf10c9a9c",
+  "id": "9c4e8259-b369-4b59-85fa-fe9edb1887c5",
+  "lang": "en",
+  "name": "Guardian Angel",
+  "collector_number": "22",
+  "mana_cost": "{X}{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next X damage that would be dealt to any target this turn. Until end of turn, you may pay {1} any time you could cast an instant. If you do, prevent the next 1 damage that would be dealt to that permanent or player this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+  "id": "9c9f2eeb-fea5-4b33-9723-8be3c1914f63",
+  "lang": "en",
+  "name": "Healing Salve",
+  "collector_number": "23",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "912164c2-b4d4-42e3-a10e-903b8c7b2e6d",
+  "id": "6ab1d885-989c-4d71-8139-9e35d2f16d03",
+  "lang": "en",
+  "name": "Holy Armor",
+  "collector_number": "24",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +0/+2.\n{W}: Enchanted creature gets +0/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+  "id": "de989395-50bf-458a-a010-e12abe2e15a6",
+  "lang": "en",
+  "name": "Holy Strength",
+  "collector_number": "25",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7d1769d0-d942-45b3-a31c-2bbe45e68661",
+  "id": "273fb2b6-3d11-4f0d-9fb0-0364353c2060",
+  "lang": "en",
+  "name": "Island Sanctuary",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "fac4da47-f0b2-4b57-9703-e0ed100d3499",
+  "id": "1bea2eb6-dfae-4bdc-9ab3-b2b491c69c59",
+  "lang": "en",
+  "name": "Karma",
+  "collector_number": "27",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, this enchantment deals damage to that player equal to the number of Swamps they control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5960dd01-6797-4c73-b48a-f637b9c288cc",
+  "id": "a7aa3a93-3765-49f0-8ff2-b6843509c34a",
+  "lang": "en",
+  "name": "Lance",
+  "collector_number": "28",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has first strike.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8161f5b8-6aab-4133-ba2c-2e7b5774153e",
+  "id": "55bff46a-6725-4918-9bdf-38efaaf50236",
+  "lang": "en",
+  "name": "Mesa Pegasus",
+  "collector_number": "29",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Banding"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f5975294-508a-453e-893a-2fbea2487d17",
+  "id": "4ba8493c-ae69-48d1-a050-a887ae27c83f",
+  "lang": "en",
+  "name": "Northern Paladin",
+  "collector_number": "30",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{W}{W}, {T}: Destroy target black permanent.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c071be90-0531-40cc-af46-0cbe80c4ddd4",
+  "id": "47024d6d-dc55-4c35-b2bb-1b8bb0ee4e38",
+  "lang": "en",
+  "name": "Pearled Unicorn",
+  "collector_number": "31",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6e49a5b8-6bc4-4c7b-82c1-957f1fb0ca5f",
+  "id": "f7bb9f31-0818-4422-8533-99a4e6845a02",
+  "lang": "en",
+  "name": "Personal Incarnation",
+  "collector_number": "32",
+  "mana_cost": "{3}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar Incarnation",
+  "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to its owner instead. Only this creature's owner may activate this ability.\nWhen this creature dies, its owner loses half their life, rounded up.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3773001a-8868-49ec-a406-298cf72359c2",
+  "id": "af11986e-42bd-4f54-8624-7b34b1783a40",
+  "lang": "en",
+  "name": "Purelace",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes white. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "73f84440-425f-4cf5-b01a-3ae89f1f6e37",
+  "id": "057237bb-e1e6-4bcc-8639-ca0dcdd4846c",
+  "lang": "en",
+  "name": "Red Ward",
+  "collector_number": "34",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from red. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "837417d8-8260-486d-a3ed-3b5711eaf34a",
+  "id": "50e3c741-5095-48a6-bd93-b9c4db265004",
+  "lang": "en",
+  "name": "Resurrection",
+  "collector_number": "35",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eaaf7c30-f463-4115-a40e-7dc717063413",
+  "id": "46cf22e4-cc5c-4723-a9cb-ae7ce7a55a1a",
+  "lang": "en",
+  "name": "Reverse Damage",
+  "collector_number": "36",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3f6b2f76-0364-415e-a6a2-e9e5bf31b745",
+  "id": "b847a2d1-5912-4f88-a68f-06790d0795dc",
+  "lang": "en",
+  "name": "Righteousness",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target blocking creature gets +7/+7 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "95a0ca48-d924-47f4-86ed-42c673ee778c",
+  "id": "3fbfb106-29d8-4065-b306-51dba0ed11a4",
+  "lang": "en",
+  "name": "Samite Healer",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+  "id": "67d1945d-d228-4dc3-a593-859408b2016b",
+  "lang": "en",
+  "name": "Savannah Lions",
+  "collector_number": "39",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "5669f9c8-2e94-47e2-a551-7efff317fb34",
+  "lang": "en",
+  "name": "Serra Angel",
+  "collector_number": "40",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+  "id": "255099be-c64e-4f6a-8463-4fc058d6908d",
+  "lang": "en",
+  "name": "Swords to Plowshares",
+  "collector_number": "41",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+  "id": "d8d888b7-26e2-465d-b5ee-bb2f2af5c621",
+  "lang": "en",
+  "name": "Veteran Bodyguard",
+  "collector_number": "42",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eb098958-50d3-4476-ba74-382033703ff9",
+  "id": "be955e9a-e722-4cd7-8e3d-bab1889c255b",
+  "lang": "en",
+  "name": "Wall of Swords",
+  "collector_number": "43",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ddb021df-ae4a-4ac1-8353-d0b375761714",
+  "id": "a231e0b8-b3e3-4f4a-8baa-c56626b01685",
+  "lang": "en",
+  "name": "White Knight",
+  "collector_number": "44",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "860468b3-625a-4663-a5ae-336ae10fc7d0",
+  "id": "4988dc3e-2ed8-4de3-9d1b-838003c9c9e3",
+  "lang": "en",
+  "name": "White Ward",
+  "collector_number": "45",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from white. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407",
+  "id": "96dd2d61-a43d-4582-b730-71d4fac0fa23",
+  "lang": "en",
+  "name": "Wrath of God",
+  "collector_number": "46",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+  "id": "36a94a6d-26b1-4486-9444-ec366e6f4d6e",
+  "lang": "en",
+  "name": "Air Elemental",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "550c74d4-1fcb-406a-b02a-639a760a4380",
+  "id": "46b0a5c2-ac85-448e-9e87-12fc74fd4147",
+  "lang": "en",
+  "name": "Ancestral Recall",
+  "collector_number": "48",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "2dd7a4dc-902a-4e85-8a3b-c96a898fba86",
+  "id": "cb575b27-d2ca-4d90-a650-dc670484f607",
+  "lang": "en",
+  "name": "Animate Artifact",
+  "collector_number": "49",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nAs long as enchanted artifact isn't a creature, it's an artifact creature with power and toughness each equal to its mana value.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+  "id": "7f07e272-6cc7-46d6-ad5c-473d1021c179",
+  "lang": "en",
+  "name": "Blue Elemental Blast",
+  "collector_number": "50",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target red spell.\n• Destroy target red permanent.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9908e597-9470-4c13-8387-39431b380138",
+  "id": "a5dd8dbb-9538-4786-b20c-0ea2f446f323",
+  "lang": "en",
+  "name": "Braingeyser",
+  "collector_number": "51",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws X cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+  "id": "af53b5fc-c31a-4f26-93bf-0c45c1f4e1e5",
+  "lang": "en",
+  "name": "Clone",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+  "id": "133315bd-3c46-4eff-938e-4dba63631c1b",
+  "lang": "en",
+  "name": "Control Magic",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3",
+  "id": "e24fe07d-1328-4165-b7a0-622b60cec481",
+  "lang": "en",
+  "name": "Copy Artifact",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "id": "9e11bf7c-f439-4529-b29a-d711359807ef",
+  "lang": "en",
+  "name": "Counterspell",
+  "collector_number": "55",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "70492e32-ba4d-4314-b016-892fb15f7a23",
+  "id": "4ce48b24-a65e-42d9-a147-8f89028fada7",
+  "lang": "en",
+  "name": "Creature Bond",
+  "collector_number": "56",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature dies, this Aura deals damage equal to that creature's toughness to the creature's controller.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0669172d-396b-4f5a-9703-129c5c849b55",
+  "id": "9672caeb-5cf8-4b40-a371-005c911a67d9",
+  "lang": "en",
+  "name": "Drain Power",
+  "collector_number": "57",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player activates a mana ability of each land they control. Then that player loses all unspent mana and you add the mana lost this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "2ff92886-5c17-47a4-a02b-a97432d9203e",
+  "id": "644288e8-e0b1-418f-b105-01a557a3e497",
+  "lang": "en",
+  "name": "Feedback",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant enchantment\nAt the beginning of the upkeep of enchanted enchantment's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6a4068b0-fb4f-429c-a94e-47849f3eb7ef",
+  "id": "24584ffa-8ed1-4930-b6d8-ac1d02738ed0",
+  "lang": "en",
+  "name": "Flight",
+  "collector_number": "59",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "de26b0c6-dfb7-45a8-9d7f-f8d45522d675",
+  "id": "dde97b8f-7c10-48d3-8ae2-9f86158973ec",
+  "lang": "en",
+  "name": "Invisibility",
+  "collector_number": "60",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't be blocked except by Walls.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f7518456-45ed-41d4-bd3c-5aacea28eb35",
+  "id": "e51e8a6e-1da8-4e6f-8433-9f0695926f04",
+  "lang": "en",
+  "name": "Jump",
+  "collector_number": "61",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains flying until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "52ac09af-2aa7-4d80-be26-3e6a6efd5c23",
+  "id": "74e7775b-b03b-4fc0-bcd9-3681cce5e70c",
+  "lang": "en",
+  "name": "Lifetap",
+  "collector_number": "62",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a Forest an opponent controls becomes tapped, you gain 1 life.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cc7f290f-ca00-4285-9bdb-4b4402444f30",
+  "id": "27d7ac1f-2243-4c70-95a4-2b7343c8d92d",
+  "lang": "en",
+  "name": "Lord of Atlantis",
+  "collector_number": "63",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cba229fa-9035-405b-b091-3798898a37ee",
+  "id": "0aa81390-4e0b-484b-a5be-a9449cd41860",
+  "lang": "en",
+  "name": "Magical Hack",
+  "collector_number": "64",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one basic land type with another. (For example, you may change \"swampwalk\" to \"plainswalk.\" This effect lasts indefinitely.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c39ea5f9-6ec0-4697-897b-779e326754a7",
+  "id": "083f76c8-3e6d-4de5-b408-2f2394faed5c",
+  "lang": "en",
+  "name": "Mahamoti Djinn",
+  "collector_number": "65",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "48207d1c-448a-4e1b-974a-642dfea75933",
+  "id": "4da4f9a8-024b-4707-b300-ccb11bd87cea",
+  "lang": "en",
+  "name": "Mana Short",
+  "collector_number": "66",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap all lands target player controls and that player loses all unspent mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+  "id": "cca142de-906d-4143-8f77-4acea1f1e6b1",
+  "lang": "en",
+  "name": "Merfolk of the Pearl Trident",
+  "collector_number": "67",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "06a158c6-7e36-49f8-a8e0-a7b7df5fd7ed",
+  "id": "b0c6d792-0abb-474e-8c05-c4e843242ef0",
+  "lang": "en",
+  "name": "Phantasmal Forces",
+  "collector_number": "68",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you pay {U}.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7dcbce46-2973-4a9f-93df-95ac41ce668a",
+  "id": "9c29369c-d909-45a7-be70-3181ddac9728",
+  "lang": "en",
+  "name": "Phantasmal Terrain",
+  "collector_number": "69",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nAs this Aura enters, choose a basic land type.\nEnchanted land is the chosen type.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "bbd30183-524c-4b93-b953-90853ec3f39f",
+  "id": "b0782e90-383b-4aed-8fa0-99c8cf8b2cec",
+  "lang": "en",
+  "name": "Phantom Monster",
+  "collector_number": "70",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c6b3f924-806d-47d3-b044-72b48470196c",
+  "id": "925ce0a7-ae09-4220-9e67-314dbc231c94",
+  "lang": "en",
+  "name": "Pirate Ship",
+  "collector_number": "71",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\n{T}: This creature deals 1 damage to any target.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "dc2f0000-870b-487f-9623-618fc8eb9765",
+  "id": "86fdfb7b-1bcf-485a-be70-0130fc1fceef",
+  "lang": "en",
+  "name": "Power Leak",
+  "collector_number": "72",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant enchantment\nAt the beginning of the upkeep of enchanted enchantment's controller, that player may pay any amount of mana. This Aura deals 2 damage to that player. Prevent X of that damage, where X is the amount of mana that player paid this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "39412e6d-2837-4729-abf9-e64a5ba87e40",
+  "id": "954b04e3-861a-45c9-8897-9cb4a99f04c3",
+  "lang": "en",
+  "name": "Power Sink",
+  "collector_number": "73",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+  "id": "c420abf2-05ec-4623-8a6c-353736a4edeb",
+  "lang": "en",
+  "name": "Prodigal Sorcerer",
+  "collector_number": "74",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7f221ad6-7ec4-483d-a6b5-1456c95c1cad",
+  "id": "73b6b789-00c5-4d72-8fb3-6808bfbf0144",
+  "lang": "en",
+  "name": "Psionic Blast",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Psionic Blast deals 4 damage to any target and 2 damage to you.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a60422e8-f2f4-4c37-a0f4-eedad27eb08c",
+  "id": "e5c8a81f-bf05-4504-ac87-4fd4b41e88c1",
+  "lang": "en",
+  "name": "Psychic Venom",
+  "collector_number": "76",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land becomes tapped, this Aura deals 2 damage to that land's controller.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c16495fc-784d-4bac-9a68-ed437008df73",
+  "id": "11b21f91-51fd-407d-bab2-63c11f23b680",
+  "lang": "en",
+  "name": "Sea Serpent",
+  "collector_number": "77",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "269fc857-a052-4f0a-9759-467ccf42bebb",
+  "id": "00ce03f3-ddc0-4cf3-8f07-551c960e8639",
+  "lang": "en",
+  "name": "Siren's Call",
+  "collector_number": "78",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "99dba614-40d3-41c1-a3b2-edc8777b010f",
+  "id": "fb4da609-6c08-4a18-b7d9-fb2f9b11bab2",
+  "lang": "en",
+  "name": "Sleight of Mind",
+  "collector_number": "79",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one color word with another. (For example, you may change \"target black spell\" to \"target blue spell.\" This effect lasts indefinitely.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "04477339-7ed5-4770-9e5c-6e481ffcc858",
+  "id": "3f599b73-1d55-4acc-8931-f5ab39d1d4e9",
+  "lang": "en",
+  "name": "Spell Blast",
+  "collector_number": "80",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a8cf1379-0195-4e11-b994-481ef1284245",
+  "id": "73c76f5d-d866-4eb7-b2d2-fc6ecf982f8e",
+  "lang": "en",
+  "name": "Stasis",
+  "collector_number": "81",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players skip their untap steps.\nAt the beginning of your upkeep, sacrifice this enchantment unless you pay {U}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cd8ae9f2-edac-473a-8846-c08219e617c3",
+  "id": "92c14d4d-abaa-411a-aaa1-0b79fccee8c1",
+  "lang": "en",
+  "name": "Steal Artifact",
+  "collector_number": "82",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nYou control enchanted artifact.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6452b6a6-6235-46a3-a712-a26592450438",
+  "id": "fc2b2b9e-5abf-4c41-a85c-ef95e6ab84d6",
+  "lang": "en",
+  "name": "Thoughtlace",
+  "collector_number": "83",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes blue. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d0209d3f-3f7e-4fd5-bce5-10bce6f29c86",
+  "id": "54992fda-45a9-4ed1-b380-34d167feec90",
+  "lang": "en",
+  "name": "Time Walk",
+  "collector_number": "84",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Take an extra turn after this one.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c823e687-6311-4c99-974b-fd77d204141a",
+  "id": "09f1958a-50cc-43cc-80e1-988800e44ca8",
+  "lang": "en",
+  "name": "Timetwister",
+  "collector_number": "85",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+  "id": "34bd24da-f156-494e-86cb-80707863e40b",
+  "lang": "en",
+  "name": "Twiddle",
+  "collector_number": "86",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "You may tap or untap target artifact, creature, or land.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+  "id": "686843c8-8c8a-4af6-bca8-e7f7583cc886",
+  "lang": "en",
+  "name": "Unsummon",
+  "collector_number": "87",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "aeaccab9-3e2c-4a40-a483-52c4972b2014",
+  "id": "d18e952b-ab4d-4f90-bf5e-4db490e4e203",
+  "lang": "en",
+  "name": "Vesuvan Doppelganger",
+  "collector_number": "88",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it doesn't copy that creature's color and it has \"At the beginning of your upkeep, you may have this creature become a copy of target creature, except it doesn't copy that creature's color and it has this ability.\"",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4c15889e-3172-413b-b805-a2b7ad05f636",
+  "id": "ca669988-e009-4b3e-af20-ee5885554d34",
+  "lang": "en",
+  "name": "Volcanic Eruption",
+  "collector_number": "89",
+  "mana_cost": "{X}{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy X target Mountains. Volcanic Eruption deals damage to each creature and each player equal to the number of Mountains put into a graveyard this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b2d3da40-e2f7-4480-9da9-33019d6f4071",
+  "id": "71904b59-55dd-4074-9d50-c5bb0fb7266f",
+  "lang": "en",
+  "name": "Wall of Air",
+  "collector_number": "90",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "608cc65c-f99a-4ca3-be24-190d2556b411",
+  "id": "34887689-0adb-4ead-87a5-1d8fd77b6278",
+  "lang": "en",
+  "name": "Wall of Water",
+  "collector_number": "91",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{U}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c470fbe1-0538-46ec-8741-3143f5e78af8",
+  "id": "66f729e2-565b-4cdb-8b6f-0a14babe5680",
+  "lang": "en",
+  "name": "Water Elemental",
+  "collector_number": "92",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+  "id": "20d5059a-60a4-4135-863f-85a48bff8731",
+  "lang": "en",
+  "name": "Animate Dead",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature card in a graveyard\nWhen this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.\nEnchanted creature gets -1/-0.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "fc5d3341-cbce-49e5-93cc-8add92479dca",
+  "id": "bf812f48-633c-46ab-b0c3-4819ab1b4e49",
+  "lang": "en",
+  "name": "Bad Moon",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Black creatures get +1/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9456c5b6-946d-403a-8ed0-dff9f921d98c",
+  "id": "1eced352-d49c-4e91-a368-52904d77a69d",
+  "lang": "en",
+  "name": "Black Knight",
+  "collector_number": "95",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "508248d1-09a4-4e41-a4c9-286618e5061e",
+  "id": "da26289f-e0e6-4aae-8782-ebdbabf39819",
+  "lang": "en",
+  "name": "Bog Wraith",
+  "collector_number": "96",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wraith",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9e0ed4b0-28b5-44be-ab83-f1e8eb07138d",
+  "id": "62f96e43-aebd-4de2-969a-37cd1d62f127",
+  "lang": "en",
+  "name": "Contract from Below",
+  "collector_number": "97",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nDiscard your hand, ante the top card of your library, then draw seven cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0d61239f-28e4-4adb-8f6e-b56e9c8699af",
+  "id": "1eea8122-00c2-4d00-b87b-12eea86b16ba",
+  "lang": "en",
+  "name": "Cursed Land",
+  "collector_number": "98",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nAt the beginning of the upkeep of enchanted land's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+  "id": "0690f724-eb95-416b-b064-f1239e2a30e8",
+  "lang": "en",
+  "name": "Dark Ritual",
+  "collector_number": "99",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Add {B}{B}{B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "74f10b9a-a286-49b2-bfa1-a427ff041bd4",
+  "id": "09b12bcb-a935-48be-a5e8-abbb890e91ca",
+  "lang": "en",
+  "name": "Darkpact",
+  "collector_number": "100",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nYou own target card in the ante. Exchange that card with the top card of your library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "20ae75a7-14ca-4366-af0a-3f3f02159f3f",
+  "id": "c942a9af-e449-4f10-916c-6eb9e944de6a",
+  "lang": "en",
+  "name": "Deathgrip",
+  "collector_number": "101",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{B}{B}: Counter target green spell.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "fb80aaba-352a-4b58-8db2-1e02d542819c",
+  "id": "e16fc59a-17da-462a-86ea-31f8a9ac18a1",
+  "lang": "en",
+  "name": "Deathlace",
+  "collector_number": "102",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes black. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "65a9f643-063f-406a-8d5a-5ebbe0f04c3d",
+  "id": "60f37eac-e8fa-48d3-b936-74461ea1853c",
+  "lang": "en",
+  "name": "Demonic Attorney",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nEach player antes the top card of their library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "2847c8a0-f6aa-4e4a-a7b8-fc116436a264",
+  "id": "dc20c19b-7216-4f23-a3bb-70d4dcd3865e",
+  "lang": "en",
+  "name": "Demonic Hordes",
+  "collector_number": "104",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "{T}: Destroy target land.\nAt the beginning of your upkeep, unless you pay {B}{B}{B}, tap this creature and sacrifice a land of an opponent's choice.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "82004860-e589-4e38-8d61-8c0210e4ea39",
+  "id": "a5e571ef-1645-4584-ab53-e7ea5d443dea",
+  "lang": "en",
+  "name": "Demonic Tutor",
+  "collector_number": "105",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e75ba79f-4cc2-4ede-8641-559ab94e7e36",
+  "id": "9fbc6761-c4fc-4b4c-afb5-94ad4d21bc05",
+  "lang": "en",
+  "name": "Drain Life",
+  "collector_number": "106",
+  "mana_cost": "{X}{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Spend only black mana on X.\nDrain Life deals X damage to any target. You gain life equal to the damage dealt, but not more life than the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+  "id": "b1f3a1b9-d192-49d9-87bb-ca50e99edbd1",
+  "lang": "en",
+  "name": "Drudge Skeletons",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3d8ac41c-0566-48b2-a744-39db2f72272c",
+  "id": "9e995f4b-efd3-4ac7-8fec-adb913294815",
+  "lang": "en",
+  "name": "Evil Presence",
+  "collector_number": "108",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a Swamp.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "355bbe9b-59bf-470f-8600-410af4c7fe18",
+  "id": "67830531-970a-4339-8673-40954376455d",
+  "lang": "en",
+  "name": "Fear",
+  "collector_number": "109",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f75f9006-217d-4ec8-9c35-ceefe1c5ae4e",
+  "id": "89b6a352-40f5-4d7c-b2b6-2617539a1c1c",
+  "lang": "en",
+  "name": "Frozen Shade",
+  "collector_number": "110",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "{B}: This creature gets +1/+1 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4d022f53-b1fb-4071-afcc-0af3214fe604",
+  "id": "640770d9-c0f8-40fd-9467-ebc099a27a4b",
+  "lang": "en",
+  "name": "Gloom",
+  "collector_number": "111",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "White spells cost {3} more to cast.\nActivated abilities of white enchantments cost {3} more to activate.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "403cf6ae-48a9-4ea9-894e-7135cfca4e1b",
+  "id": "f6018459-d09b-489a-81be-933fd7d854c1",
+  "lang": "en",
+  "name": "Howl from Beyond",
+  "collector_number": "112",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+0 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "759af941-f6a3-4726-91f2-9b1e4e55ea71",
+  "id": "edcc56a0-1dc0-4261-8f9c-5a88ce83f9e9",
+  "lang": "en",
+  "name": "Hypnotic Specter",
+  "collector_number": "113",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nWhenever this creature deals damage to an opponent, that player discards a card at random.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5b7515f2-7a5a-4e2a-9784-6cbacd768172",
+  "id": "e5a9c089-0aad-4c14-9bfc-c0b39c976777",
+  "lang": "en",
+  "name": "Lich",
+  "collector_number": "114",
+  "mana_cost": "{B}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, you lose life equal to your life total.\nYou don't lose the game for having 0 or less life.\nIf you would gain life, draw that many cards instead.\nWhenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game.\nWhen this enchantment is put into a graveyard from the battlefield, you lose the game.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ea152809-85a2-4fde-8251-3b1f267e4443",
+  "id": "24626988-81df-44c9-9a8e-ecb9f82c383b",
+  "lang": "en",
+  "name": "Lord of the Pit",
+  "collector_number": "115",
+  "mana_cost": "{4}{B}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a creature other than this creature. If you can't, this creature deals 7 damage to you.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "78f9c223-9982-4282-a496-a6f892f0a5bf",
+  "id": "0cb6cbbe-c3e9-4d14-a6b8-fb74e6a02b33",
+  "lang": "en",
+  "name": "Mind Twist",
+  "collector_number": "116",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards X cards at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c358b9e2-524c-434b-b3fa-74d2aa6d1df7",
+  "id": "38396ae3-a48f-44c7-96bf-ea41b5aaeebc",
+  "lang": "en",
+  "name": "Nether Shadow",
+  "collector_number": "117",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Haste\nAt the beginning of your upkeep, if this card is in your graveyard with three or more creature cards above it, you may put this card onto the battlefield.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c58dfcbf-49e6-4ef0-bd31-ebd81b0cfa41",
+  "id": "576220c3-1e6b-43f3-a47e-5e8246ee7d46",
+  "lang": "en",
+  "name": "Nettling Imp",
+  "collector_number": "118",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "{T}: Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That creature attacks this turn if able. Destroy it at the beginning of the next end step if it didn't attack this turn. Activate only during an opponent's turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "375932e6-1b3e-48dc-8154-9b664c3add34",
+  "id": "fc78dced-27d2-441a-b63b-32356bc33747",
+  "lang": "en",
+  "name": "Nightmare",
+  "collector_number": "119",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Nightmare Horse",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNightmare's power and toughness are each equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e9b4e857-39e5-4a06-89ad-3dd94b3f252a",
+  "id": "106d8401-f0e2-461e-b8ea-16d475db98da",
+  "lang": "en",
+  "name": "Paralyze",
+  "collector_number": "120",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay {4}. If the player does, untap the creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "dafe63ef-f3d6-45e7-877a-573da92ba85e",
+  "id": "1313b7e6-4acb-435a-bde5-1def5e5350ac",
+  "lang": "en",
+  "name": "Pestilence",
+  "collector_number": "121",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "16cf1cf9-6900-406c-a5b4-0e5750f530e0",
+  "id": "995b58e6-5c69-4fdf-9c41-61cef7a610c4",
+  "lang": "en",
+  "name": "Plague Rats",
+  "collector_number": "122",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "Plague Rats's power and toughness are each equal to the number of creatures named Plague Rats on the battlefield.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cbc9c731-181a-4f00-a7b0-eb7e56eac2ea",
+  "id": "0066c7a6-7775-43ba-81cd-35fbc5621bc3",
+  "lang": "en",
+  "name": "Raise Dead",
+  "collector_number": "123",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9ed6f28f-a3db-48c5-9ab0-b90a7fba5f57",
+  "id": "b6e33c5e-6d99-4e7e-b611-4b271a47b4d2",
+  "lang": "en",
+  "name": "Royal Assassin",
+  "collector_number": "124",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "{T}: Destroy target tapped creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "068b3692-411b-44d4-a7e9-005262760cfc",
+  "id": "8abe7d62-6a99-4d1f-9b81-cff0485997a8",
+  "lang": "en",
+  "name": "Sacrifice",
+  "collector_number": "125",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd an amount of {B} equal to the sacrificed creature's mana value.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+  "id": "a30abb09-2f80-46cf-a839-b4dac5c23dce",
+  "lang": "en",
+  "name": "Scathe Zombies",
+  "collector_number": "126",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "68c0c04e-b0d5-4721-83bf-bf18e8b7e680",
+  "id": "e2bfa6bb-cf7b-4a79-83f5-178a633c499e",
+  "lang": "en",
+  "name": "Scavenging Ghoul",
+  "collector_number": "127",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "At the beginning of each end step, put a corpse counter on this creature for each creature that died this turn.\nRemove a corpse counter from this creature: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "749141aa-f6c4-4ad8-b146-406e68ae9b0b",
+  "id": "5fbd5fbb-f689-4ff0-8f23-17e4cb0925a2",
+  "lang": "en",
+  "name": "Sengir Vampire",
+  "collector_number": "128",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "20d69989-7250-40c7-a064-8ed78ccbe556",
+  "id": "5bcda143-55f8-4d02-918f-975d9090d03f",
+  "lang": "en",
+  "name": "Simulacrum",
+  "collector_number": "129",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain life equal to the damage dealt to you this turn. Simulacrum deals damage to target creature you control equal to the damage dealt to you this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5a46ad2a-35b1-4dd5-b7c3-fec36b7c67ab",
+  "id": "52ea4387-f23c-430c-99d6-0248a4ab1713",
+  "lang": "en",
+  "name": "Sinkhole",
+  "collector_number": "130",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b81f041d-98db-4408-9472-c483e4a502bc",
+  "id": "58d8598b-35e5-414f-aee0-52137236f642",
+  "lang": "en",
+  "name": "Terror",
+  "collector_number": "131",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+  "id": "1c1c781d-1f27-40e3-9d79-0ebb6677e835",
+  "lang": "en",
+  "name": "Unholy Strength",
+  "collector_number": "132",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8ffe4986-9e09-4421-ad26-296a4c0df9e4",
+  "id": "7930666c-12ac-420b-8ced-0e924925b075",
+  "lang": "en",
+  "name": "Wall of Bone",
+  "collector_number": "133",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Skeleton Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f4b18451-1f40-48bd-8ca9-eec784ad5dd7",
+  "id": "4a289787-2d30-4e0b-ac97-3767818d0387",
+  "lang": "en",
+  "name": "Warp Artifact",
+  "collector_number": "134",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nAt the beginning of the upkeep of enchanted artifact's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f07a24c0-bf3c-4733-9473-c6be3b16950e",
+  "id": "16137fa6-1b5c-49e7-ad79-dda4b7019a59",
+  "lang": "en",
+  "name": "Weakness",
+  "collector_number": "135",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -2/-1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8b60fcfe-fb90-4a00-a708-25b59bfc9b5a",
+  "id": "4b60630c-f97c-43be-8410-53a68613b735",
+  "lang": "en",
+  "name": "Will-o'-the-Wisp",
+  "collector_number": "136",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e8ad3a77-b293-4d69-b080-27ca9f95d443",
+  "id": "7d37b529-8a41-4177-abef-614f363e69d1",
+  "lang": "en",
+  "name": "Word of Command",
+  "collector_number": "137",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at target opponent's hand and choose a card from it. You control that player until Word of Command finishes resolving. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card. If the chosen card is cast as a spell, you control the player while that spell is resolving.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5446c92f-ff22-4e9b-a2f6-e64c8560c1e0",
+  "id": "a1bfda92-b932-46d8-b549-e2bc2b584a17",
+  "lang": "en",
+  "name": "Zombie Master",
+  "collector_number": "138",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Other Zombie creatures have swampwalk. (They can't be blocked as long as defending player controls a Swamp.)\nOther Zombies have \"{B}: Regenerate this permanent.\"",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d6b9b88b-e31b-4b88-9d53-3df5687804ba",
+  "id": "8795bab7-ced2-4a1d-8c57-636bc4c0a977",
+  "lang": "en",
+  "name": "Burrowing",
+  "collector_number": "139",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has mountainwalk. (It can't be blocked as long as defending player controls a Mountain.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "08842aa3-f923-46e9-a106-f542331e9cc1",
+  "id": "d980e9c0-db88-41f9-8dbf-89f0e1ac6c20",
+  "lang": "en",
+  "name": "Chaoslace",
+  "collector_number": "140",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes red. (Its mana symbols remain unchanged.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "92d6af2f-728e-4e41-87cb-5c90878a2f2f",
+  "id": "cfb3a6b9-a119-49c0-9baf-b552fdd00b28",
+  "lang": "en",
+  "name": "Disintegrate",
+  "collector_number": "141",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "705a1985-ed39-4a4b-812e-a677170b596e",
+  "id": "2e009adf-aded-4d64-ba3e-ddc3448c967a",
+  "lang": "en",
+  "name": "Dragon Whelp",
+  "collector_number": "142",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "caf3c6ec-d17e-497c-8fe7-6f818ce93f96",
+  "id": "e552dfb6-b8a5-419d-b098-5aedc0500684",
+  "lang": "en",
+  "name": "Dwarven Demolition Team",
+  "collector_number": "143",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf",
+  "oracle_text": "{T}: Destroy target Wall.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cfc553cd-3b4c-47a9-bffb-e5790befb32c",
+  "id": "c0de88cf-b9e5-4611-a16f-2787d8d9d269",
+  "lang": "en",
+  "name": "Dwarven Warriors",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Warrior",
+  "oracle_text": "{T}: Target creature with power 2 or less can't be blocked this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3c97c311-7ad5-47ec-b421-f6c3bfbda9fb",
+  "id": "c427e8cc-d908-4b88-931d-a540fc8bfe74",
+  "lang": "en",
+  "name": "Earth Elemental",
+  "collector_number": "145",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e8e35b49-8cfb-4fb5-89aa-8050f15b11bf",
+  "id": "e5955a9d-8a0e-4e57-9433-ed3392b2f308",
+  "lang": "en",
+  "name": "Earthbind",
+  "collector_number": "146",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, if enchanted creature has flying, this Aura deals 2 damage to that creature and this Aura gains \"Enchanted creature loses flying.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9a40614b-50a3-422c-849e-53c8b7d3d204",
+  "id": "86435875-ac92-4348-b41e-19570cf62a1c",
+  "lang": "en",
+  "name": "Earthquake",
+  "collector_number": "147",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Earthquake deals X damage to each creature without flying and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "38c5c952-8153-4d98-89b5-a75260383345",
+  "id": "e4ebc485-f1b7-436d-8c90-9acf2f7d92e5",
+  "lang": "en",
+  "name": "False Orders",
+  "collector_number": "148",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare blockers step.\nRemove target creature defending player controls from combat. Creatures it was blocking that had become blocked by only that creature this combat become unblocked. You may have it block an attacking creature of your choice.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3912d21e-1ebc-4a81-9dc9-f404248d564a",
+  "id": "376cb9e5-89fb-4091-8a20-140bb6de0ef6",
+  "lang": "en",
+  "name": "Fire Elemental",
+  "collector_number": "149",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+  "id": "a285ab2e-836e-45b0-894e-574f733cf3db",
+  "lang": "en",
+  "name": "Fireball",
+  "collector_number": "150",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8603bf74-faab-4910-8e45-0f2e3b318efb",
+  "id": "235e4321-0216-4d6a-a57b-72ebff427b09",
+  "lang": "en",
+  "name": "Firebreathing",
+  "collector_number": "151",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{R}: Enchanted creature gets +1/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c281f436-8c77-48f7-b31c-d40cd7f9ed6a",
+  "id": "5a2a91b9-c45f-4e3d-b3c4-944493bdd86a",
+  "lang": "en",
+  "name": "Flashfires",
+  "collector_number": "152",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Plains.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "50c53ae0-51ba-4046-ac74-87c65e688032",
+  "id": "8144418b-e3e5-459f-8db2-f2e348fba4da",
+  "lang": "en",
+  "name": "Fork",
+  "collector_number": "153",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "10bc98b0-3fdc-46d1-8d3b-6d160e9dd62f",
+  "id": "3fdb52dd-4fc5-4594-b53b-ea169325be0b",
+  "lang": "en",
+  "name": "Goblin Balloon Brigade",
+  "collector_number": "154",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{R}: This creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d236b3fc-0d3f-4d99-875d-e32a33fe5767",
+  "id": "65705a8d-6bb1-4289-b8b0-8546ccc478dc",
+  "lang": "en",
+  "name": "Goblin King",
+  "collector_number": "155",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Other Goblins get +1/+1 and have mountainwalk.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ef5248d4-4cd1-447c-bdcc-78a09a67d923",
+  "id": "affb57f4-273a-425c-a1b3-d0a5407f43d5",
+  "lang": "en",
+  "name": "Granite Gargoyle",
+  "collector_number": "156",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Gargoyle",
+  "oracle_text": "Flying\n{R}: This creature gets +0/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "83c8a3a6-2e1a-4e26-8847-6d066f42d906",
+  "id": "41023495-d3cb-4cb0-b95c-f717480a76a5",
+  "lang": "en",
+  "name": "Gray Ogre",
+  "collector_number": "157",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+  "id": "4905e98f-0c5a-4ec7-b85b-dc2c3549d5d0",
+  "lang": "en",
+  "name": "Hill Giant",
+  "collector_number": "158",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8f1dae40-b307-446e-bbd2-86aa35813871",
+  "id": "8ef29573-99a1-42fc-8941-2466cda2465f",
+  "lang": "en",
+  "name": "Hurloon Minotaur",
+  "collector_number": "159",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c645a616-0d7d-416c-b5f3-057b3a1666a0",
+  "id": "a7be8a25-a744-426e-8e66-7fdff2789af4",
+  "lang": "en",
+  "name": "Ironclaw Orcs",
+  "collector_number": "160",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc",
+  "oracle_text": "This creature can't block creatures with power 2 or greater.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "acc869f8-dcbe-4d57-baa0-3eef4aceb251",
+  "id": "b07deb9b-5b88-4658-8ae8-041568992019",
+  "lang": "en",
+  "name": "Keldon Warlord",
+  "collector_number": "161",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "Keldon Warlord's power and toughness are each equal to the number of non-Wall creatures you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+  "id": "b5d3dcab-2260-479d-9ef6-dfb92d4f6061",
+  "lang": "en",
+  "name": "Lightning Bolt",
+  "collector_number": "162",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "97159138-c34b-416e-b079-5c952383a243",
+  "id": "b44d3087-ced3-40e8-a63b-1733b7e7f34c",
+  "lang": "en",
+  "name": "Mana Flare",
+  "collector_number": "163",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0f1afedd-c60f-454f-b84a-c8117aec0128",
+  "id": "7c01cae0-4d61-4bf7-a145-82d9bb11d816",
+  "lang": "en",
+  "name": "Manabarbs",
+  "collector_number": "164",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a37159df-f6d7-4db6-85de-0ea77f425993",
+  "id": "2fbf039d-0ab9-4c42-a0a3-cbfa3ea1dd6e",
+  "lang": "en",
+  "name": "Mons's Goblin Raiders",
+  "collector_number": "165",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c000811e-bde7-4840-a3bb-9714d5c977eb",
+  "id": "4d2354ee-2ce0-4adb-b48c-0e30b952e545",
+  "lang": "en",
+  "name": "Orcish Artillery",
+  "collector_number": "166",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "{T}: This creature deals 2 damage to any target and 3 damage to you.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0b16a650-68b0-44dc-a9e1-15b7966e0b18",
+  "id": "f2752cf2-9a48-49a8-98ff-2e32a9121d78",
+  "lang": "en",
+  "name": "Orcish Oriflamme",
+  "collector_number": "167",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Attacking creatures you control get +1/+0.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "156b2228-f7b2-4816-b894-c4953a32c05f",
+  "id": "f52eb10a-a9eb-44b7-95ae-12fb551c8fa5",
+  "lang": "en",
+  "name": "Power Surge",
+  "collector_number": "168",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, this enchantment deals X damage to that player, where X is the number of untapped lands they controlled at the beginning of this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a2310312-6e1e-4e34-a351-9aef499a810f",
+  "id": "c14746bb-aa00-4be2-9740-d87f976296d2",
+  "lang": "en",
+  "name": "Raging River",
+  "collector_number": "169",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever one or more creatures you control attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "bb329a5c-b9f9-4973-a53f-090024146325",
+  "id": "4fafd3f9-f7de-4d6e-8824-6b60866fc50f",
+  "lang": "en",
+  "name": "Red Elemental Blast",
+  "collector_number": "170",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target blue spell.\n• Destroy target blue permanent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "01f07ab9-3c3e-4fea-9cd6-543a5b7056b8",
+  "id": "f1b9e3ae-c7e9-455f-abfe-220262719beb",
+  "lang": "en",
+  "name": "Roc of Kher Ridges",
+  "collector_number": "171",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "aff84707-f5f8-4f53-869e-feec78da8d8d",
+  "id": "c17a982d-466d-4fec-b85a-a44161e5dad5",
+  "lang": "en",
+  "name": "Rock Hydra",
+  "collector_number": "172",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nFor each 1 damage that would be dealt to this creature, if it has a +1/+1 counter on it, remove a +1/+1 counter from it and prevent that 1 damage.\n{R}: Prevent the next 1 damage that would be dealt to this creature this turn.\n{R}{R}{R}: Put a +1/+1 counter on this creature. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a6a43190-cca2-4f07-afe9-8af681d777da",
+  "id": "02ec317b-52a6-4490-80e5-a56826b06771",
+  "lang": "en",
+  "name": "Sedge Troll",
+  "collector_number": "173",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "This creature gets +1/+1 as long as you control a Swamp.\n{B}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "84d32e68-72b9-432d-a023-7bc6a26b8ad0",
+  "id": "76ddf3f4-1305-4599-bf4c-f9e148bdda4d",
+  "lang": "en",
+  "name": "Shatter",
+  "collector_number": "174",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+  "id": "5e64822a-6817-4e1e-8155-3e95f8e3763f",
+  "lang": "en",
+  "name": "Shivan Dragon",
+  "collector_number": "175",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8aa97d25-cd51-4ceb-b7eb-af64f0914a8c",
+  "id": "7eb0cb82-d930-43c3-a6d6-f947018d45d6",
+  "lang": "en",
+  "name": "Smoke",
+  "collector_number": "176",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players can't untap more than one creature during their untap steps.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0b8e3f9b-a4da-49a3-8545-ce7a265e5856",
+  "id": "a2b5f545-a87d-4292-880f-5cd2f6755748",
+  "lang": "en",
+  "name": "Stone Giant",
+  "collector_number": "177",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "{T}: Target creature you control with toughness less than this creature's power gains flying until end of turn. Destroy that creature at the beginning of the next end step.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+  "id": "901831ad-1840-4287-b6a0-bea310598dc2",
+  "lang": "en",
+  "name": "Stone Rain",
+  "collector_number": "178",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "80559618-9dd9-4987-b3bc-1a1b5537bbc5",
+  "id": "cc738025-a771-4186-b08c-7b37c0e9713b",
+  "lang": "en",
+  "name": "Tunnel",
+  "collector_number": "179",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target Wall. It can't be regenerated.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "38aa31bd-7145-43b9-9409-463d9ad6cd69",
+  "id": "30fcbb16-f8e7-4f6e-a806-541ef54aa025",
+  "lang": "en",
+  "name": "Two-Headed Giant of Foriys",
+  "collector_number": "180",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Trample\nThis creature can block an additional creature each combat.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d6329dcc-b450-482a-8ee3-45449f7a4b3d",
+  "id": "91f46e9a-6075-4fa5-8f60-f81e2024b13d",
+  "lang": "en",
+  "name": "Uthden Troll",
+  "collector_number": "181",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "{R}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f38c8b47-e8e0-4d2f-b1da-d8d986805a48",
+  "id": "88baaea5-69ec-4756-86c2-9c9d73ca8ef1",
+  "lang": "en",
+  "name": "Wall of Fire",
+  "collector_number": "182",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+  "id": "329ba196-a107-41ac-b02a-5f8b10ecd130",
+  "lang": "en",
+  "name": "Wall of Stone",
+  "collector_number": "183",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "8",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a8abd966-de7b-46a3-8ac7-8747ab35653a",
+  "id": "9052369f-840f-438e-b86d-e2f8d6339585",
+  "lang": "en",
+  "name": "Wheel of Fortune",
+  "collector_number": "184",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player discards their hand, then draws seven cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+  "id": "36f7dc8e-e02a-4ceb-8767-2875f86e6811",
+  "lang": "en",
+  "name": "Aspect of Wolf",
+  "collector_number": "185",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8b67d192-9a05-4a47-82ae-5fc4b7834d88",
+  "id": "88d6f431-a7ea-4508-a52c-86d33e12e4e4",
+  "lang": "en",
+  "name": "Berserk",
+  "collector_number": "186",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only before the combat damage step.\nTarget creature gains trample and gets +X/+0 until end of turn, where X is its power. At the beginning of the next end step, destroy that creature if it attacked this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+  "id": "852d7a68-8682-4073-a44b-f10f5613879c",
+  "lang": "en",
+  "name": "Birds of Paradise",
+  "collector_number": "187",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{T}: Add one mana of any color.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9cf44db4-627a-4197-9588-6da72e41f03d",
+  "id": "2f55ff95-32a3-43ba-82e5-a5a3bc2cc9e5",
+  "lang": "en",
+  "name": "Camouflage",
+  "collector_number": "188",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during your declare attackers step.\nThis turn, instead of declaring blockers, each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures at random. Each creature in a pile that can block the creature that pile is assigned to does so. (Piles can be empty.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d1b815d1-2848-40d4-a555-66822d1becbc",
+  "id": "6fa6468a-335a-467d-aef6-e537af9d5c1c",
+  "lang": "en",
+  "name": "Channel",
+  "collector_number": "189",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "af354337-424c-4c7e-8ca5-6149261368d2",
+  "id": "fc71dd0f-dffe-4671-b9e3-ddec70626688",
+  "lang": "en",
+  "name": "Cockatrice",
+  "collector_number": "190",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cockatrice",
+  "oracle_text": "Flying\nWhenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+  "id": "17d5c1c7-a882-479a-9077-0784e83b462d",
+  "lang": "en",
+  "name": "Craw Wurm",
+  "collector_number": "191",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "534ce8e2-53a1-407c-9881-d3b5347d43c3",
+  "id": "c3240d5e-b3d4-4368-b09b-c309bc935152",
+  "lang": "en",
+  "name": "Elvish Archers",
+  "collector_number": "192",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "First strike",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e27193b7-1a47-4555-865d-b1fd4c6d597f",
+  "id": "f48ed192-c1a1-437a-80dd-647a616b46e3",
+  "lang": "en",
+  "name": "Fastbond",
+  "collector_number": "193",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may play any number of lands on each of your turns.\nWhenever you play a land, if it wasn't the first land you played this turn, this enchantment deals 1 damage to you.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "27e9db49-7af7-4bef-ad4c-bf5dfb92030d",
+  "id": "f4e9597a-4489-47e9-8b15-888acb402ddd",
+  "lang": "en",
+  "name": "Fog",
+  "collector_number": "194",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e3c4c27d-f263-4c69-a4fe-2928136ff68b",
+  "id": "c25a61b3-c828-491c-868d-e4eff770c1bb",
+  "lang": "en",
+  "name": "Force of Nature",
+  "collector_number": "195",
+  "mana_cost": "{2}{G}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of your upkeep, this creature deals 8 damage to you unless you pay {G}{G}{G}{G}.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3e771f5b-2de3-4a1b-8281-ab1f7491e5a1",
+  "id": "75a58f0b-c772-4254-8686-182d26889f9c",
+  "lang": "en",
+  "name": "Fungusaur",
+  "collector_number": "196",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Fungus Dinosaur",
+  "oracle_text": "Whenever this creature is dealt damage, put a +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8d134a60-e1e5-4163-8bdc-36af91567185",
+  "id": "554362d7-97b3-4a55-9292-15e90435088d",
+  "lang": "en",
+  "name": "Gaea's Liege",
+  "collector_number": "197",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "As long as Gaea's Liege isn't attacking, its power and toughness are each equal to the number of Forests you control. As long as Gaea's Liege is attacking, its power and toughness are each equal to the number of Forests defending player controls.\n{T}: Target land becomes a Forest until this creature leaves the battlefield.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+  "id": "755a45bd-8fe6-4e4d-8065-024a2836751b",
+  "lang": "en",
+  "name": "Giant Growth",
+  "collector_number": "198",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "id": "52ea35ce-8aa1-4818-8ad5-7e462452f10e",
+  "lang": "en",
+  "name": "Giant Spider",
+  "collector_number": "199",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+  "id": "e7aa2b93-0a84-4318-bf2d-58164f0a846f",
+  "lang": "en",
+  "name": "Grizzly Bears",
+  "collector_number": "200",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9c021685-4017-49c7-9f58-2ae0243361a0",
+  "id": "b3939f72-1ec6-4b2c-b37e-b1ebb024bb8f",
+  "lang": "en",
+  "name": "Hurricane",
+  "collector_number": "201",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Hurricane deals X damage to each creature with flying and each player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a0b97e33-2d0c-4800-a9f5-9cd9be651ea8",
+  "id": "7c439c5a-b4a5-411b-9e68-fb8438ccdfb0",
+  "lang": "en",
+  "name": "Ice Storm",
+  "collector_number": "202",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8695c3c1-fb4b-4429-ae33-ec186f68796b",
+  "id": "58334cf9-5186-4fba-963c-fffb21f2b8de",
+  "lang": "en",
+  "name": "Instill Energy",
+  "collector_number": "203",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can attack as though it had haste.\n{0}: Untap enchanted creature. Activate only during your turn and only once each turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b7c0bb85-fb87-4c73-bc1b-7b4dc763c7e8",
+  "id": "1d9479ae-2b42-4137-9e62-ef4d7fd17d0c",
+  "lang": "en",
+  "name": "Ironroot Treefolk",
+  "collector_number": "204",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "51ca5965-ae39-4e51-8948-9a230a03f906",
+  "id": "ced83afa-9718-4b8a-961b-394f8595c480",
+  "lang": "en",
+  "name": "Kudzu",
+  "collector_number": "205",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen enchanted land becomes tapped, destroy it. That land's controller may attach this Aura to a land of their choice.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a4ae41c7-9631-407d-8fd3-04f403d940a8",
+  "id": "b58867ec-0b1a-4804-bc2e-1c88d338c29e",
+  "lang": "en",
+  "name": "Ley Druid",
+  "collector_number": "206",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "{T}: Untap target land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "07ae1fe5-5c3e-4d94-b809-8defd2ef44e3",
+  "id": "3715abe2-5a8e-4bf4-ac02-6c755d86bb4c",
+  "lang": "en",
+  "name": "Lifeforce",
+  "collector_number": "207",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{G}{G}: Counter target black spell.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eec1de80-4b3d-481d-a235-c299e0381830",
+  "id": "9379e159-43ac-4bd2-8b33-f3de8e20cfe0",
+  "lang": "en",
+  "name": "Lifelace",
+  "collector_number": "208",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes green. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4ff9af56-ac18-4966-9e48-183e1ca1c2d0",
+  "id": "8bbf6678-f597-407d-9a95-02bbe6c4bcf3",
+  "lang": "en",
+  "name": "Living Artifact",
+  "collector_number": "209",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nWhenever you're dealt damage, put that many vitality counters on this Aura.\nAt the beginning of your upkeep, you may remove a vitality counter from this Aura. If you do, you gain 1 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8f0179fe-6d7d-49cc-ab06-d3b402c6fc8d",
+  "id": "f132acbd-53e5-430a-8f93-8b7469633c0e",
+  "lang": "en",
+  "name": "Living Lands",
+  "collector_number": "210",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All Forests are 1/1 creatures that are still lands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+  "id": "abd80204-e9ba-483f-9b75-a69712545ba9",
+  "lang": "en",
+  "name": "Llanowar Elves",
+  "collector_number": "211",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+  "id": "e31495ab-e6ed-40a6-b82d-aa6092b049e2",
+  "lang": "en",
+  "name": "Lure",
+  "collector_number": "212",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAll creatures able to block enchanted creature do so.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "57f90b30-bcb0-447e-8788-5c5ded187207",
+  "id": "a594299e-fc3a-4d46-bd58-1a9cf7ddbdd7",
+  "lang": "en",
+  "name": "Natural Selection",
+  "collector_number": "213",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top three cards of target player's library, then put them back in any order. You may have that player shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "89390a33-b289-4edd-a114-6616e49a49c2",
+  "id": "42ad2d7f-34a5-4b17-ae11-16b322601d73",
+  "lang": "en",
+  "name": "Regeneration",
+  "collector_number": "214",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\n{G}: Regenerate enchanted creature. (The next time that creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e6e4a8bd-5c40-4654-8de1-0da9afed90fd",
+  "id": "898cd314-9060-4f1c-a821-1d61a292a12b",
+  "lang": "en",
+  "name": "Regrowth",
+  "collector_number": "215",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e",
+  "id": "fafe9639-e9d0-4aa2-8a16-f4ec24c140c0",
+  "lang": "en",
+  "name": "Scryb Sprites",
+  "collector_number": "216",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "998484cc-fefc-4da5-9987-5d6e89599c34",
+  "id": "1ac8bdb0-2dfd-4531-a4d9-420f2f2a90be",
+  "lang": "en",
+  "name": "Shanodin Dryads",
+  "collector_number": "217",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Nymph Dryad",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "9eb2912d-2130-49f2-9529-b58fa5a97a15",
+  "id": "da18a2c9-850e-400d-b0b3-edd8a946e380",
+  "lang": "en",
+  "name": "Stream of Life",
+  "collector_number": "218",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains X life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c4822813-cd81-465d-9fe8-3a4c2dcd31ef",
+  "id": "6321e16b-0b4b-4d36-ab94-97bf5816acf4",
+  "lang": "en",
+  "name": "Thicket Basilisk",
+  "collector_number": "219",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Basilisk",
+  "oracle_text": "Whenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "35d07ac9-b184-4b5f-8192-34b1db042f69",
+  "id": "aa598db8-c0c7-4a9a-bd89-6d3da0d3dfba",
+  "lang": "en",
+  "name": "Timber Wolves",
+  "collector_number": "220",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f671e3c3-cd59-4d06-a1af-5d04892cf74d",
+  "id": "ee21b620-4dfa-4e06-872e-8d8ffce12f76",
+  "lang": "en",
+  "name": "Tranquility",
+  "collector_number": "221",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all enchantments.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ef2b1565-7b02-4cab-9031-beb1701ee929",
+  "id": "1f4b6f5a-1ba2-409d-9b9b-91e2c1470f62",
+  "lang": "en",
+  "name": "Tsunami",
+  "collector_number": "222",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Islands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cd98a31b-cc7e-43f9-982e-109ad9850908",
+  "id": "da3f051c-6be3-4f92-8f66-9f72d75dbcf5",
+  "lang": "en",
+  "name": "Verduran Enchantress",
+  "collector_number": "223",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Whenever you cast an enchantment spell, you may draw a card.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f8d82a00-c10e-4b9e-9642-d05706900a97",
+  "id": "c2fca52b-80b3-4b6b-9a49-110c66557894",
+  "lang": "en",
+  "name": "Wall of Brambles",
+  "collector_number": "224",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{G}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1945e165-7636-4727-89ba-3811251ef175",
+  "id": "cc05a648-7719-4ed3-aa3b-648463ee2869",
+  "lang": "en",
+  "name": "Wall of Ice",
+  "collector_number": "225",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+  "id": "1a5054a4-599d-49df-9a80-77eeed47891f",
+  "lang": "en",
+  "name": "Wall of Wood",
+  "collector_number": "226",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "73bddfdb-d1fb-4038-b676-201f6b82beb0",
+  "id": "393f08a2-7aa8-443f-aab5-4287240e9167",
+  "lang": "en",
+  "name": "Wanderlust",
+  "collector_number": "227",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b2a8fcf9-2ec2-40a9-9955-90f8605b11a3",
+  "id": "9f67175d-ac5c-4947-b243-d5206b552bdc",
+  "lang": "en",
+  "name": "War Mammoth",
+  "collector_number": "228",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5aa12aff-db3c-4be5-822b-3afdf536b33e",
+  "id": "f7f84dc2-5a29-447d-97ab-a10afd9ee538",
+  "lang": "en",
+  "name": "Web",
+  "collector_number": "229",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature gets +0/+2 and has reach. (It can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a",
+  "id": "64f299eb-9cd6-40bc-ad44-22e3aeb5c930",
+  "lang": "en",
+  "name": "Wild Growth",
+  "collector_number": "230",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "63c1eda1-3e6f-4e9c-adf3-a43164df98bb",
+  "id": "a0367e54-eb07-475a-b06b-f869a046a86c",
+  "lang": "en",
+  "name": "Ankh of Mishra",
+  "collector_number": "231",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a land enters, this artifact deals 2 damage to that land's controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6b8cf2a0-b045-4d91-9d91-c602d40c6237",
+  "id": "81d73362-43c1-4dd0-87dd-9aa7ae13ff2f",
+  "lang": "en",
+  "name": "Basalt Monolith",
+  "collector_number": "232",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5089ec1a-f881-4d55-af14-5d996171203b",
+  "id": "b3a69a1c-c80f-4413-a6fd-ae54cabbce28",
+  "lang": "en",
+  "name": "Black Lotus",
+  "collector_number": "233",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Add three mana of any one color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "de7839fb-7040-48ab-a6d4-d1952972943d",
+  "id": "d234f3d7-2f15-4fbf-92db-16c3433d644b",
+  "lang": "en",
+  "name": "Black Vise",
+  "collector_number": "234",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eb228a6c-bceb-45c3-a258-3f209682e1c6",
+  "id": "243c5460-8d4c-47a7-8a9c-ab626daa520a",
+  "lang": "en",
+  "name": "Celestial Prism",
+  "collector_number": "235",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "edb455f4-8dc9-4b7c-b25c-cb51b7dfbb41",
+  "id": "6bec436c-2869-432a-b3cf-633a58af6d4c",
+  "lang": "en",
+  "name": "Chaos Orb",
+  "collector_number": "236",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: If this artifact is on the battlefield, flip it onto the battlefield from a height of at least one foot. If this artifact turns over completely at least once during the flip, destroy all nontoken permanents it touches. Then destroy this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eb97c8db-ac6c-476c-b14d-87785e9c82f0",
+  "id": "6c6efe95-ae57-4ff1-8f8a-0d6f3bd36d9c",
+  "lang": "en",
+  "name": "Clockwork Beast",
+  "collector_number": "237",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Beast",
+  "oracle_text": "This creature enters with seven +1/+0 counters on it.\nAt end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.\n{X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than seven. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1940e56d-0972-4ca4-946c-bbd42dde1dcb",
+  "id": "d4f54af3-7c85-43da-b0ce-df4a44af4736",
+  "lang": "en",
+  "name": "Conservator",
+  "collector_number": "238",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Prevent the next 2 damage that would be dealt to you this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "16d1023b-2162-4010-8bf4-218dbe7c99a0",
+  "id": "93842064-a0a8-4e4d-9c8a-e8a86448d225",
+  "lang": "en",
+  "name": "Copper Tablet",
+  "collector_number": "239",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of each player's upkeep, this artifact deals 1 damage to that player.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e68bc048-1009-46a5-97d6-ec77a18067da",
+  "id": "e44d892f-a975-4062-8a54-5777d2600504",
+  "lang": "en",
+  "name": "Crystal Rod",
+  "collector_number": "240",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a blue spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1edee40f-d153-4d67-aee7-ef08e11e4a79",
+  "id": "00775f44-fbe6-41ee-9977-d13d1fb5b6fb",
+  "lang": "en",
+  "name": "Cyclopean Tomb",
+  "collector_number": "241",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Put a mire counter on target non-Swamp land. That land is a Swamp for as long as it has a mire counter on it. Activate only during your upkeep.\nWhen this artifact is put into a graveyard from the battlefield, at the beginning of each of your upkeeps for the rest of the game, remove all mire counters from a land that a mire counter was put onto with this artifact but that a mire counter has not been removed from with this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1973f1e9-aa14-49dc-bafe-be17b30ba288",
+  "id": "fe8ecaee-0de3-45ee-8428-09dc400d63d8",
+  "lang": "en",
+  "name": "Dingus Egg",
+  "collector_number": "242",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a land is put into a graveyard from the battlefield, this artifact deals 2 damage to that land's controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "cd30a128-4b23-476e-8066-2272fdc395d9",
+  "id": "ae91e07c-ad6d-41d9-bd65-184f92761334",
+  "lang": "en",
+  "name": "Disrupting Scepter",
+  "collector_number": "243",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Target player discards a card. Activate only during your turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "bd6823fb-a696-4e6d-9c5e-3b55dfe03730",
+  "id": "34855fa8-959d-45a2-ad91-8b17019755be",
+  "lang": "en",
+  "name": "Forcefield",
+  "collector_number": "244",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}: The next time an unblocked creature of your choice would deal combat damage to you this turn, prevent all but 1 of that damage.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d38ad188-515e-4865-a0ed-5d0fd4c7b453",
+  "id": "63c0e240-07b0-45fb-90af-f4fce18c604e",
+  "lang": "en",
+  "name": "Gauntlet of Might",
+  "collector_number": "245",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Red creatures get +1/+1.\nWhenever a Mountain is tapped for mana, its controller adds an additional {R}.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "af7fabf4-8d55-4b06-9c21-472f4a5775b4",
+  "id": "eb6953fd-ee48-49dc-9c9c-bfb9a9dc06d0",
+  "lang": "en",
+  "name": "Glasses of Urza",
+  "collector_number": "246",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Look at target player's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "948e3bb7-8265-4e95-acd1-a0c4f22441df",
+  "id": "559d3329-9053-4301-b867-1b49c248fe31",
+  "lang": "en",
+  "name": "Helm of Chatzuk",
+  "collector_number": "247",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Target creature gains banding until end of turn. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding a player controls are blocking or being blocked by a creature, that player divides that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d26b27db-a567-4631-b4b6-7294222fbdd1",
+  "id": "37634ffe-788f-4262-88e8-5ab7c7ca74d6",
+  "lang": "en",
+  "name": "Howling Mine",
+  "collector_number": "248",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+  "id": "d27608e7-6539-4813-95b6-d8847cdc6a12",
+  "lang": "en",
+  "name": "Icy Manipulator",
+  "collector_number": "249",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "05ac866d-0405-4d25-986a-c10fcfc097e6",
+  "id": "61ea96b1-4428-4951-88d4-f79338955981",
+  "lang": "en",
+  "name": "Illusionary Mask",
+  "collector_number": "250",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{X}: You may choose a creature card in your hand whose mana cost could be paid by some amount of, or all of, the mana you spent on {X}. If you do, you may cast that card face down as a 2/2 creature spell without paying its mana cost. If the creature that spell becomes as it resolves has not been turned face up and would assign or deal damage, be dealt damage, or become tapped, instead it's turned face up and assigns or deals damage, is dealt damage, or becomes tapped. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "e9ec67e1-7064-44d4-a1ed-04b7893ffb15",
+  "id": "b08fff47-c3c8-40a9-b3d3-296954aa4ed4",
+  "lang": "en",
+  "name": "Iron Star",
+  "collector_number": "251",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a red spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "8e2017c3-057d-4e30-bd60-f486fddbc6ca",
+  "id": "32516ab8-43be-4207-a7d5-4916933ce155",
+  "lang": "en",
+  "name": "Ivory Cup",
+  "collector_number": "252",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1e105ab7-fb10-4cfd-ac2f-5e11488cf1b0",
+  "id": "eeea32ba-dfe4-4a9b-b403-43c2abc80b78",
+  "lang": "en",
+  "name": "Jade Monolith",
+  "collector_number": "253",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}: The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "96162b22-41e7-4559-aa1b-c18f42abcb52",
+  "id": "985164ba-0c30-42b1-a8b6-3be19251359c",
+  "lang": "en",
+  "name": "Jade Statue",
+  "collector_number": "254",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}: This artifact becomes a 3/6 Golem artifact creature until end of combat. Activate only during combat.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+  "id": "e48b1c51-c0fd-4c08-8631-80f507b04d28",
+  "lang": "en",
+  "name": "Jayemdae Tome",
+  "collector_number": "255",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{4}, {T}: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "id": "870eb49c-f62d-4986-b492-601feb68a307",
+  "lang": "en",
+  "name": "Juggernaut",
+  "collector_number": "256",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d2d477a5-f055-4d47-a852-26e8239f2a01",
+  "id": "0cd2a4f9-8f80-4ee3-8068-73e686d6eeb9",
+  "lang": "en",
+  "name": "Kormus Bell",
+  "collector_number": "257",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "All Swamps are 1/1 black creatures that are still lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "867def48-4be8-4056-bcf1-d6b00450b9a3",
+  "id": "0254bff2-a3a7-434e-980a-2d30355793fc",
+  "lang": "en",
+  "name": "Library of Leng",
+  "collector_number": "258",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "You have no maximum hand size.\nIf an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4844312c-3c9d-4ca1-986d-4ad35e68454e",
+  "id": "0c2cd1c8-8734-4534-ae92-def4d94ef5bc",
+  "lang": "en",
+  "name": "Living Wall",
+  "collector_number": "259",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{1}: Regenerate this creature.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "736892cb-a34b-4bb9-b56c-e26e3db207a2",
+  "id": "a11f55e8-7f86-4ca9-b737-9a920d9cf282",
+  "lang": "en",
+  "name": "Mana Vault",
+  "collector_number": "260",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "5ba73182-30a7-4bad-9cb6-c0feecc2db33",
+  "id": "74b22007-9def-4c0f-921c-555483cc3deb",
+  "lang": "en",
+  "name": "Meekstone",
+  "collector_number": "261",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creatures with power 3 or greater don't untap during their controllers' untap steps.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "376ee366-e082-402f-b4db-6592fcfcacd2",
+  "id": "ea5d9476-76be-48e7-b6a0-49ced25cb092",
+  "lang": "en",
+  "name": "Mox Emerald",
+  "collector_number": "262",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {G}.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0677f49e-f8bf-4349-af52-2ccde9287c2e",
+  "id": "133204e4-fef8-4851-aa50-c96ffa35b802",
+  "lang": "en",
+  "name": "Mox Jet",
+  "collector_number": "263",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B}.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "824597b8-c89a-47ec-8526-7efc6e24ef0e",
+  "id": "4da892c5-071f-416f-9e42-c4bff102eb88",
+  "lang": "en",
+  "name": "Mox Pearl",
+  "collector_number": "264",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {W}.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ed85fa82-e4fa-434b-92a8-36b6075708d1",
+  "id": "fdac742b-16db-4e03-be8f-c600dbd522d5",
+  "lang": "en",
+  "name": "Mox Ruby",
+  "collector_number": "265",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {R}.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "d5ed1233-df87-4b90-8918-13922ec95249",
+  "id": "1eb3178b-dac5-4b34-9d3e-4f5a170d1c87",
+  "lang": "en",
+  "name": "Mox Sapphire",
+  "collector_number": "266",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {U}.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "96230edf-568a-47dd-b877-9d92aa58fac8",
+  "id": "dbb21f21-668a-4d57-8d05-8db11fb82d99",
+  "lang": "en",
+  "name": "Nevinyrral's Disk",
+  "collector_number": "267",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "ac41171e-c454-49e9-9004-c082ae099630",
+  "id": "e9ed6669-e340-46d5-906b-e24e76464e75",
+  "lang": "en",
+  "name": "Obsianus Golem",
+  "collector_number": "268",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c29a04ab-4e14-45d8-a993-3fffd0e2f6eb",
+  "id": "45810c0a-0a35-4bd4-ba66-5a45f8973fa4",
+  "lang": "en",
+  "name": "Rod of Ruin",
+  "collector_number": "269",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: This artifact deals 1 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+  "id": "c0fb91ec-20a8-4c13-9469-18885b1ecca3",
+  "lang": "en",
+  "name": "Sol Ring",
+  "collector_number": "270",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "6021c2d6-d098-4de2-9c7e-4c571f9238f6",
+  "id": "08ba41ec-4fff-4192-80ff-2afcd706ea59",
+  "lang": "en",
+  "name": "Soul Net",
+  "collector_number": "271",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature dies, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "eea64b1f-d6a9-4f72-8612-efab4b124b63",
+  "id": "49fcf47d-0f1d-469e-a8c4-d5c97be7a1ef",
+  "lang": "en",
+  "name": "Sunglasses of Urza",
+  "collector_number": "272",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may spend white mana as though it were red mana.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "87a77482-f286-4fb1-b179-85b2095bb768",
+  "id": "84b83106-a10d-469a-99eb-56110ef34ba1",
+  "lang": "en",
+  "name": "The Hive",
+  "collector_number": "273",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{5}, {T}: Create a 1/1 colorless Insect artifact creature token with flying named Wasp. (It can't be blocked except by creatures with flying or reach.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "f73c7edf-ed2c-41e8-ac83-c83ddd543f14",
+  "id": "655b6265-3030-4c68-af5b-b9e636b1a778",
+  "lang": "en",
+  "name": "Throne of Bone",
+  "collector_number": "274",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a black spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "99d4d99d-cf56-45aa-aa39-a250695612f2",
+  "id": "1164f22f-2706-4f35-9f58-d0eb8c344396",
+  "lang": "en",
+  "name": "Time Vault",
+  "collector_number": "275",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\nThis artifact doesn't untap during your untap step.\nIf you would begin your turn while this artifact is tapped, you may skip that turn instead. If you do, untap this artifact.\n{T}: Take an extra turn after this one.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "1dcbd583-3388-4b34-a7cd-131648aa6abd",
+  "id": "847de6a4-a268-492e-a4d2-5b12237bc130",
+  "lang": "en",
+  "name": "Winter Orb",
+  "collector_number": "276",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "0bd8917c-bec4-4603-bc3f-8e0c2afae56a",
+  "id": "02eee156-54bd-46fc-8804-a73aab87f0ba",
+  "lang": "en",
+  "name": "Wooden Sphere",
+  "collector_number": "277",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a green spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "13ff3222-91cb-4796-a34e-899ed817694c",
+  "id": "a3393436-3426-4903-8f41-7abcbf6c18c2",
+  "lang": "en",
+  "name": "Badlands",
+  "collector_number": "278",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "oracle_text": "({T}: Add {B} or {R}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b",
+  "id": "17db2b6a-eaa8-4a08-9e86-370bbd058574",
+  "lang": "en",
+  "name": "Bayou",
+  "collector_number": "279",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c7a15ca4-085f-4d92-8387-c3711c04c8fa",
+  "id": "fad0bbc4-f760-47a2-aab6-0dbb66ee3a95",
+  "lang": "en",
+  "name": "Plateau",
+  "collector_number": "280",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293",
+  "id": "0e9aeaa8-9a75-4719-992f-cbb316f72175",
+  "lang": "en",
+  "name": "Savannah",
+  "collector_number": "281",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Plains",
+  "oracle_text": "({T}: Add {G} or {W}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c8d95ca8-7d12-4072-aeaf-e20f248c7e39",
+  "id": "8cf99186-3167-4092-8efb-e7448609ceba",
+  "lang": "en",
+  "name": "Scrubland",
+  "collector_number": "282",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Swamp",
+  "oracle_text": "({T}: Add {W} or {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "22e3cf1d-3559-4ce1-954c-8dc815342979",
+  "id": "30ce1bf0-7561-418f-a217-3ce10f28be82",
+  "lang": "en",
+  "name": "Taiga",
+  "collector_number": "283",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "74b7fe23-5d3a-4092-8d78-7c0eba8f6f73",
+  "id": "ac19c5a1-ca13-4443-920b-83b567167ed4",
+  "lang": "en",
+  "name": "Tropical Island",
+  "collector_number": "284",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "02418479-9455-417f-a6a1-004356faff37",
+  "id": "1b93ce48-219c-49ea-9ad0-b7357bea4606",
+  "lang": "en",
+  "name": "Tundra",
+  "collector_number": "285",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Island",
+  "oracle_text": "({T}: Add {W} or {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b",
+  "id": "5e91ce41-053e-4203-8860-49cbf854cc18",
+  "lang": "en",
+  "name": "Underground Sea",
+  "collector_number": "286",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Swamp",
+  "oracle_text": "({T}: Add {U} or {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+  "id": "0324641d-af55-4c53-b4dc-c8262e967da5",
+  "lang": "en",
+  "name": "Volcanic Island",
+  "collector_number": "287",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Mountain",
+  "oracle_text": "({T}: Add {U} or {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "b7331b03-be66-419c-94bc-ed494c042ea3",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "288",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "bff33e91-8e52-43f2-b8ae-603b456b08fc",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "291",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "d1309a80-a761-4b80-8cf1-1a8b83190511",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "294",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "7af9c715-8d72-4eae-b412-fc89138ff588",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "297",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "b5a922eb-49c7-45f0-92bc-671d7a8758f4",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "300",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "leb",
+  "set_name": "Limited Edition Beta"
+ }
+]

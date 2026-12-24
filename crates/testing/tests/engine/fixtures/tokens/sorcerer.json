@@ -1,0 +1,102 @@
+{
+  "oracle_id": "772080c8-5769-5400-8894-a0327a438306",
+  "name": "Sorcerer",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura",
+    "Role"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "Attacked",
+                  "when": [
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "Scry": {
+                  "Fixed": 1
+                }
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Whenever this creature attacks, scry 1.",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

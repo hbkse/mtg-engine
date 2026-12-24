@@ -1,0 +1,135 @@
+{
+  "oracle_id": "0296d57e-e5b9-456f-bb21-eb584adefb4c",
+  "name": "Gollum, Silent Slinker",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Halfling",
+    "Horror"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Menace"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "0296d57e-e5b9-456f-bb21-eb584adefb4c",
+    "name": "Meager Meal",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Colored": "Black"
+        }
+      ]
+    },
+    "colors": [
+      "Black"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": true,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            },
+            {
+              "filter": {
+                "Player": "Any"
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": true,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Sequence": [
+              {
+                "PutCounters": {
+                  "on": {
+                    "Target": 0
+                  },
+                  "counter": "PlusOnePlusOne",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              {
+                "GainLife": {
+                  "player": {
+                    "Target": 1
+                  },
+                  "amount": {
+                    "Fixed": 2
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

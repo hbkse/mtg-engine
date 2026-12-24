@@ -1,0 +1,257 @@
+{
+  "oracle_id": "e8fd428f-7521-4e6a-86b7-835f20ee3c5c",
+  "name": "Kellan, Planar Trailblazer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Faerie",
+    "Scout"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                },
+                {
+                  "Colored": "Red"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "Matches": {
+                "what": "This",
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Scout"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "then": {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": [
+                      "Human",
+                      "Faerie",
+                      "Detective"
+                    ],
+                    "add_subtypes": [],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [
+                      {
+                        "Triggered": {
+                          "trigger": {
+                            "On": {
+                              "kind": "DamageDealt",
+                              "when": [
+                                {
+                                  "Source": {
+                                    "zone": "Battlefield",
+                                    "all": [
+                                      {
+                                        "Source": "Itself"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Combat": true
+                                },
+                                {
+                                  "Player": "Any"
+                                }
+                              ]
+                            }
+                          },
+                          "condition": null,
+                          "targets": [],
+                          "effect": {
+                            "Sequence": [
+                              {
+                                "Exile": {
+                                  "what": {
+                                    "TopOfLibrary": {
+                                      "of": "Controller",
+                                      "count": {
+                                        "Fixed": 1
+                                      }
+                                    }
+                                  },
+                                  "until_source_leaves": false
+                                }
+                              },
+                              {
+                                "MayPlay": {
+                                  "what": "LastMoved",
+                                  "choose": null,
+                                  "until": "EndOfTurn",
+                                  "free": false,
+                                  "cast_only": false,
+                                  "terms": {
+                                    "player": null,
+                                    "any_mana": false,
+                                    "extra_generic": 0,
+                                    "lands_enter_tapped": false,
+                                    "exiled_instead_of_graveyard": false
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "modes": [],
+                          "once_per_turn": false,
+                          "modes_once": false,
+                          "choose": 0,
+                          "text": null,
+                          "do_only_once_each_turn": false,
+                          "choose_up_to": false
+                        }
+                      }
+                    ],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": false
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}{R}: If Kellan is a Scout, it becomes a Human Faerie Detective and gains \"Whenever Kellan deals combat damage to a player, exile the top card of your library. You may play that card this turn.\"",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "Red"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "Matches": {
+                "what": "This",
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Detective"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "then": {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": [
+                      "Human",
+                      "Faerie",
+                      "Rogue"
+                    ],
+                    "add_subtypes": [],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [
+                      {
+                        "Keyword": "DoubleStrike"
+                      }
+                    ],
+                    "set_base_pt": [
+                      3,
+                      2
+                    ],
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": false
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}{R}: If Kellan is a Detective, it becomes a 3/2 Human Faerie Rogue and gains double strike.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

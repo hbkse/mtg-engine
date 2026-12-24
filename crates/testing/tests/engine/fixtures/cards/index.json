@@ -1,0 +1,47 @@
+{
+  "oracle_id": "613b824e-39d1-4c6e-a19c-c915abdc860b",
+  "name": "Index",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "PutIntoLibrary": {
+            "what": {
+              "TopOfLibrary": {
+                "of": "Controller",
+                "count": {
+                  "Fixed": 5
+                }
+              }
+            },
+            "position": "TopInAnyOrder"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

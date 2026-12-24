@@ -1,0 +1,4416 @@
+[
+ {
+  "oracle_id": "18c58328-518f-4228-bb1b-2433f3fb21f2",
+  "id": "a416d54b-ac84-48ac-92f8-eeb348f26016",
+  "lang": "en",
+  "name": "Deceiver of Form",
+  "collector_number": "1",
+  "mana_cost": "{6}{C}",
+  "cmc": 7.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "({C} represents colorless mana.)\nAt the beginning of combat on your turn, reveal the top card of your library. If a creature card is revealed this way, you may have creatures you control other than this creature become copies of that card until end of turn. You may put that card on the bottom of your library.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "cddb3ec4-01a2-4f4d-a690-3486c73c3df8",
+  "id": "311a05b1-042d-47e7-9fd7-6e8abe8fc578",
+  "lang": "en",
+  "name": "Eldrazi Mimic",
+  "collector_number": "2",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Whenever another colorless creature you control enters, you may have this creature's base power and toughness become equal to that creature's power and toughness until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "db1ea6e0-4076-49dd-92f7-7e6d7eb65a27",
+  "id": "6bba7509-db77-414f-926f-1f28a4117831",
+  "lang": "en",
+  "name": "Endbringer",
+  "collector_number": "3",
+  "mana_cost": "{5}{C}",
+  "cmc": 6.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Untap this creature during each other player's untap step.\n{T}: This creature deals 1 damage to any target.\n{C}, {T}: Target creature can't attack or block this turn.\n{C}{C}, {T}: Draw a card.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4c1c1537-e519-4e2f-9bc2-d34b289d4487",
+  "id": "f06fc6e0-b22c-40d3-bb53-d5ec400d921c",
+  "lang": "en",
+  "name": "Kozilek, the Great Distortion",
+  "collector_number": "4",
+  "mana_cost": "{8}{C}{C}",
+  "cmc": 10.0,
+  "type_line": "Legendary Creature — Eldrazi",
+  "oracle_text": "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\nMenace\nDiscard a card with mana value X: Counter target spell with mana value X.",
+  "power": "12",
+  "toughness": "12",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "de5a8edb-c41a-4f3a-9231-c54486ba7739",
+  "id": "b75585bd-fdd8-44d1-8c7c-b96df5fc473e",
+  "lang": "en",
+  "name": "Kozilek's Pathfinder",
+  "collector_number": "5",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "{C}: Target creature can't block this creature this turn. ({C} represents colorless mana.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "38538aff-b6f9-4c30-992e-7fd78da3c44a",
+  "id": "3906b61a-3865-4dfd-ae06-a7d2a608851a",
+  "lang": "en",
+  "name": "Matter Reshaper",
+  "collector_number": "6",
+  "mana_cost": "{2}{C}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "({C} represents colorless mana.)\nWhen this creature dies, reveal the top card of your library. You may put that card onto the battlefield if it's a permanent card with mana value 3 or less. Otherwise, put that card into your hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "17c651c7-da4e-45e9-9a64-fad3e873123d",
+  "id": "52d4b652-a830-4fd4-94bb-c17c227f2928",
+  "lang": "en",
+  "name": "Reality Smasher",
+  "collector_number": "7",
+  "mana_cost": "{4}{C}",
+  "cmc": 5.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "({C} represents colorless mana.)\nTrample, haste\nWhenever this creature becomes the target of a spell an opponent controls, counter that spell unless its controller discards a card.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "7346337e-ac12-4dd2-826d-77ec0013e74f",
+  "id": "4e2acf70-7625-4b77-83c1-0e08436da31f",
+  "lang": "en",
+  "name": "Spatial Contortion",
+  "collector_number": "8",
+  "mana_cost": "{1}{C}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "({C} represents colorless mana.)\nTarget creature gets +3/-3 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "cef7396d-2168-4282-bf38-670ca9eebd91",
+  "id": "bffc360e-db41-48f3-9365-680d55046e04",
+  "lang": "en",
+  "name": "Thought-Knot Seer",
+  "collector_number": "9",
+  "mana_cost": "{3}{C}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "({C} represents colorless mana.)\nWhen this creature enters, target opponent reveals their hand. You choose a nonland card from it and exile that card.\nWhen this creature leaves the battlefield, target opponent draws a card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "fb818376-6e87-4aa3-a050-4b5f82942593",
+  "id": "34f635ac-ad6d-4a13-a08e-64c8e2b9779c",
+  "lang": "en",
+  "name": "Walker of the Wastes",
+  "collector_number": "10",
+  "mana_cost": "{4}{C}",
+  "cmc": 5.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "({C} represents colorless mana.)\nTrample\nThis creature gets +1/+1 for each land you control named Wastes.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "448da389-81db-4931-9cf7-3fde0ce9392f",
+  "id": "c7f517b9-ac10-4710-8ef1-ced1253d5ecf",
+  "lang": "en",
+  "name": "Warden of Geometries",
+  "collector_number": "11",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Vigilance\n{T}: Add {C}. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd",
+  "id": "f2ef4db8-b51c-4f52-84f1-6fee31c4a14c",
+  "lang": "en",
+  "name": "Warping Wail",
+  "collector_number": "12",
+  "mana_cost": "{1}{C}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "({C} represents colorless mana.)\nChoose one —\n• Exile target creature with power or toughness 1 or less.\n• Counter target sorcery spell.\n• Create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9b1f552a-bddc-4fcb-ac67-b4a65b2f48ba",
+  "id": "f0bb1a5c-0f59-4951-827f-fe9df968232d",
+  "lang": "en",
+  "name": "Eldrazi Displacer",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\n{2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control. ({C} represents colorless mana.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "5b38a1e4-a6af-4094-9392-70a87759e20d",
+  "id": "0e54ac79-fbaa-4385-869b-aaf31e33a11f",
+  "lang": "en",
+  "name": "Affa Protector",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier Ally",
+  "oracle_text": "Vigilance",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2baf2ee6-e290-4a2b-89a0-0e725edde06d",
+  "id": "fd7d7c93-5622-45ca-9359-110685d9162c",
+  "lang": "en",
+  "name": "Allied Reinforcements",
+  "collector_number": "15",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/2 white Knight Ally creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "652bfa31-b2eb-4cba-850f-1db02a83bb35",
+  "id": "4719ac60-2cff-4abb-b9cc-b677d3ac945c",
+  "lang": "en",
+  "name": "Call the Gatewatch",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a planeswalker card, reveal it, put it into your hand, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "44db1ff5-7082-4da4-8f4f-4a2d2e3d7666",
+  "id": "f77977e8-25d8-4531-a6fc-8c46e6904670",
+  "lang": "en",
+  "name": "Dazzling Reflection",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain life equal to target creature's power. The next time that creature would deal damage this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "0a44da1d-7914-4592-a00f-7e40e0d07f91",
+  "id": "819d11eb-960b-4116-ba09-f03bff88b4e7",
+  "lang": "en",
+  "name": "Expedition Raptor",
+  "collector_number": "18",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b0f19cba-1339-4518-8320-d7b1dcaf2eb0",
+  "id": "34e9aa86-1a31-4c0f-928d-923f066286b6",
+  "lang": "en",
+  "name": "General Tazri",
+  "collector_number": "19",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Ally",
+  "oracle_text": "When General Tazri enters, you may search your library for an Ally creature card, reveal it, put it into your hand, then shuffle.\n{W}{U}{B}{R}{G}: Ally creatures you control get +X/+X until end of turn, where X is the number of colors among those creatures.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "046b6989-5b56-4b52-a655-109b1eb26a93",
+  "id": "2f468338-bb66-4db0-a883-69095566092b",
+  "lang": "en",
+  "name": "Immolating Glare",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "fc5bde87-231e-424a-a8fa-cd9910a09d43",
+  "id": "a30f26f7-5181-4bf1-9084-5563b4996a3c",
+  "lang": "en",
+  "name": "Iona's Blessing",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has vigilance, and can block an additional creature each combat.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "7c1890cf-36db-4720-a472-9158bdc0d8aa",
+  "id": "1ca698e3-1249-4a08-be04-bae3bd944e99",
+  "lang": "en",
+  "name": "Isolation Zone",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile target creature or enchantment an opponent controls until this enchantment leaves the battlefield. (That permanent returns under its owner's control.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "21083222-12b6-4892-8078-1859140b7cc3",
+  "id": "5ce587ba-f23a-4548-a5b8-fca54984d4b4",
+  "lang": "en",
+  "name": "Kor Scythemaster",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kor Soldier Ally",
+  "oracle_text": "This creature has first strike as long as it's attacking.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "298a71d4-6dc1-444e-9057-0d25aef7fb64",
+  "id": "54938334-ebad-4dde-82e6-8c854aef4a91",
+  "lang": "en",
+  "name": "Kor Sky Climber",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kor Soldier Ally",
+  "oracle_text": "{1}{W}: This creature gains flying until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "64f5689d-504d-40e9-bdb5-36dcefd257e2",
+  "id": "ef0dbb08-d124-46da-bfb1-af7ef4a18179",
+  "lang": "en",
+  "name": "Linvala, the Preserver",
+  "collector_number": "25",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying\nWhen Linvala enters, if an opponent has more life than you, you gain 5 life.\nWhen Linvala enters, if an opponent controls more creatures than you, create a 3/3 white Angel creature token with flying.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "531f78d5-5004-4b02-99c7-b390cb342fd9",
+  "id": "30cace63-91ca-493c-b67f-740fbbf06370",
+  "lang": "en",
+  "name": "Make a Stand",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +1/+0 and gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9f980829-90c1-43e2-a103-915f38317ed0",
+  "id": "a35d3113-6cb7-4b74-94a3-8160d9ac1b89",
+  "lang": "en",
+  "name": "Makindi Aeronaut",
+  "collector_number": "27",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Scout Ally",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "593caa15-e1d1-477f-bbb4-124d7a7b81f3",
+  "id": "4e25089b-5a5f-4cb5-9261-be6cb6b45b22",
+  "lang": "en",
+  "name": "Mighty Leap",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains flying until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "1d7ee372-3a3d-4e23-a1ce-b8b8cdd4bdae",
+  "id": "0dfb21b1-95a5-446d-afc6-aede81ee5a0d",
+  "lang": "en",
+  "name": "Munda's Vanguard",
+  "collector_number": "29",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Kor Knight Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Put a +1/+1 counter on each creature you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "ea168acc-22a1-4ba5-affd-fb813b93535a",
+  "id": "97976ade-c6ec-4068-be6b-953255b86a79",
+  "lang": "en",
+  "name": "Oath of Gideon",
+  "collector_number": "30",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.\nEach planeswalker you control enters with an additional loyalty counter on it.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d011153e-d12a-4eb1-b105-64729e37be12",
+  "id": "9b255d34-04fa-4d3b-9fc1-8f980ef1f054",
+  "lang": "en",
+  "name": "Ondu War Cleric",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: You gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "97e088a3-65eb-42f5-85b8-6aeb770a3f56",
+  "id": "2ecacff4-87b9-4cc1-bfbe-019cfda82d17",
+  "lang": "en",
+  "name": "Relief Captain",
+  "collector_number": "32",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Kor Knight Ally",
+  "oracle_text": "When this creature enters, support 3. (Put a +1/+1 counter on each of up to three other target creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2bad07d2-6284-4f87-9e2e-2e9ec5d2dd57",
+  "id": "76dadfd8-8492-4c55-827c-cd4e6a40ae97",
+  "lang": "en",
+  "name": "Searing Light",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking or blocking creature with power 2 or less.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4ffa7cc8-4774-430d-b898-5bd26366e124",
+  "id": "49d11865-a1ea-4f2e-b7da-31630c6d0272",
+  "lang": "en",
+  "name": "Shoulder to Shoulder",
+  "collector_number": "34",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2d49c50b-3e2d-4e74-9b8a-c2f9a495e470",
+  "id": "5677bd49-69eb-41dc-8e64-2df3b7f5c45f",
+  "lang": "en",
+  "name": "Spawnbinder Mage",
+  "collector_number": "35",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Tap target creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "85eddd5e-1117-4d58-ac47-ba651050550f",
+  "id": "539dbdfe-3e32-409d-8e1e-aeb0c56656a7",
+  "lang": "en",
+  "name": "Steppe Glider",
+  "collector_number": "36",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying, vigilance\n{1}{W}: Target creature with a +1/+1 counter on it gains flying and vigilance until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "8e646a6b-77ba-4f7d-8ee9-b0b084453f77",
+  "id": "e1b98e63-f23d-432a-86ae-f88bdad2f648",
+  "lang": "en",
+  "name": "Stone Haven Outfitter",
+  "collector_number": "37",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Artificer Ally",
+  "oracle_text": "Equipped creatures you control get +1/+1.\nWhenever an equipped creature you control dies, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c3c40f93-7e10-4139-b9e0-b6dfff8b8038",
+  "id": "a5b1ec11-48c3-49d8-9dcd-1da5ffaf9184",
+  "lang": "en",
+  "name": "Stoneforge Acolyte",
+  "collector_number": "38",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Artificer Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Look at the top four cards of your library. You may reveal an Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "8771e241-e69b-4e21-9108-223a9488e9c7",
+  "id": "c99f0dc1-c8cf-4733-a874-5ae57b38258e",
+  "lang": "en",
+  "name": "Wall of Resurgence",
+  "collector_number": "39",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\nWhen this creature enters, you may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's still a land.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e8ebf5cb-3a26-4bbd-812b-414c129e4bb7",
+  "id": "249a7be3-311e-4ce6-97dc-97242463ae23",
+  "lang": "en",
+  "name": "Abstruse Interference",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nCounter target spell unless its controller pays {1}. You create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c924e240-02a0-46b5-b004-d5c42db277ec",
+  "id": "4eb60957-0811-40c3-a92b-cce3e6a94745",
+  "lang": "en",
+  "name": "Blinding Drone",
+  "collector_number": "41",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{C}, {T}: Tap target creature. ({C} represents colorless mana.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6e62d553-d0d0-400e-a423-f0c3c1fdc911",
+  "id": "bbe4bb6f-bec6-49d2-99d7-e3750a0ea03f",
+  "lang": "en",
+  "name": "Cultivator Drone",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{T}: Add {C}. Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a09a4556-8913-495c-8768-e05413c48f0b",
+  "id": "496a22cc-36dd-4d4d-b887-8c4733a29870",
+  "lang": "en",
+  "name": "Deepfathom Skulker",
+  "collector_number": "43",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhenever a creature you control deals combat damage to a player, you may draw a card.\n{3}{C}: Target creature can't be blocked this turn. ({C} represents colorless mana.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b93732e4-7aeb-4c37-a415-2b0ff46e2056",
+  "id": "0ea28dd5-57b0-4255-a3d9-1c190c446f20",
+  "lang": "en",
+  "name": "Dimensional Infiltrator",
+  "collector_number": "44",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nFlash\nFlying\n{1}{C}: Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid",
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "18dcf3db-d6c6-4780-a931-546e71a3ae3f",
+  "id": "85f9b63e-6ecc-4d85-9724-87b8176ae6a6",
+  "lang": "en",
+  "name": "Gravity Negator",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nFlying\nWhenever this creature attacks, you may pay {C}. If you do, another target creature gains flying until end of turn. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6bc82093-0246-4c60-bf30-0b605bef01cd",
+  "id": "03ee2d7e-50ee-4f5a-b787-cf9669a892f3",
+  "lang": "en",
+  "name": "Prophet of Distortion",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{3}{C}: Draw a card. ({C} represents colorless mana.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2516949d-75bb-4aea-a41d-0298bb129471",
+  "id": "2dee6dca-9c7e-4347-bea7-7fecc69e5827",
+  "lang": "en",
+  "name": "Slip Through Space",
+  "collector_number": "47",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Devoid (This card has no color.)\nTarget creature can't be blocked this turn.\nDraw a card.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "13f9a845-d0e9-4790-99e0-b857204ad1da",
+  "id": "46f9eeb2-22f6-4bdb-bbf8-f53774cc6226",
+  "lang": "en",
+  "name": "Thought Harvester",
+  "collector_number": "48",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nFlying\nWhenever you cast a colorless spell, target opponent exiles the top card of their library.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3d9f854e-1ee5-4aa1-a33b-d3ae08f15dd0",
+  "id": "4bf13c5e-3968-48ad-ba08-99ba58873223",
+  "lang": "en",
+  "name": "Void Shatter",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nCounter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6bab6d0a-cd06-45e3-b780-d5354ee2a032",
+  "id": "783794e3-fe0c-4014-ae5a-6c249af23ddc",
+  "lang": "en",
+  "name": "Ancient Crab",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "59b869b9-cb48-4152-ad91-52f582e2df5b",
+  "id": "dd83129b-7e8c-4cc5-a7b3-e0ae221d7ad4",
+  "lang": "en",
+  "name": "Comparative Analysis",
+  "collector_number": "51",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Surge {2}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nTarget player draws two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e3bf1a95-4363-4915-8f43-b423714861ec",
+  "id": "49dd3963-a4d7-4992-b6f8-753996390bbf",
+  "lang": "en",
+  "name": "Containment Membrane",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Surge {U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nEnchant creature\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Surge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4ede153c-89cb-4121-bf23-a1d213d6f238",
+  "id": "be1434e1-a0d6-4028-918b-1e2d17d3a227",
+  "lang": "en",
+  "name": "Crush of Tentacles",
+  "collector_number": "53",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Surge {3}{U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nReturn all nonland permanents to their owners' hands. If this spell's surge cost was paid, create an 8/8 blue Octopus creature token.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4b1c5278-76a9-4c96-b13a-0737aefb79d9",
+  "id": "bff62270-57ed-4706-bedf-11f60ae2da43",
+  "lang": "en",
+  "name": "Cyclone Sire",
+  "collector_number": "54",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nWhen this creature dies, you may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's still a land.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c0307f8d-b39a-4180-8a45-ddc019ee39f6",
+  "id": "3821122c-c495-42b0-b8f6-3f469967f16d",
+  "lang": "en",
+  "name": "Gift of Tusks",
+  "collector_number": "55",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature loses all abilities and becomes a green Elephant with base power and toughness 3/3.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c3c87292-2fc8-4759-b7b6-18a8b539b5d1",
+  "id": "6cf33069-013f-43ab-9a31-e67bb6dc996d",
+  "lang": "en",
+  "name": "Grip of the Roil",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Surge {1}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nTap target creature. It doesn't untap during its controller's next untap step.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "7cdc9df9-ac6c-49c7-a521-921588696b17",
+  "id": "7b3ec511-1b78-46e9-8ec2-fc09abd1b434",
+  "lang": "en",
+  "name": "Hedron Alignment",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Hexproof\nAt the beginning of your upkeep, you may reveal your hand. If you do, you win the game if you own a card named Hedron Alignment in exile, in your hand, in your graveyard, and on the battlefield.\n{1}{U}: Scry 1.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof",
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2db8fc61-13af-4227-83f9-9f426ab978d3",
+  "id": "0a5b059f-2fa3-474f-9c74-6d4021703add",
+  "lang": "en",
+  "name": "Jwar Isle Avenger",
+  "collector_number": "58",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Surge {2}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFlying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Surge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "id": "026c499d-3d5b-4f65-a824-f78f146b82ef",
+  "lang": "en",
+  "name": "Negate",
+  "collector_number": "59",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "dc92b420-8ac7-4478-a287-3d897357be08",
+  "id": "e8e7b007-a14b-40b2-9de7-38545c50a073",
+  "lang": "en",
+  "name": "Oath of Jace",
+  "collector_number": "60",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Jace enters, draw three cards, then discard two cards.\nAt the beginning of your upkeep, scry X, where X is the number of planeswalkers you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "45aa8bdb-54da-4069-bd6c-c63396154464",
+  "id": "33ff1000-1a4e-43f6-aa02-1dbe9fac6901",
+  "lang": "en",
+  "name": "Overwhelming Denial",
+  "collector_number": "61",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Surge {U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nThis spell can't be countered.\nCounter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "77fef82d-e8d0-444b-8d76-68e9b533f38b",
+  "id": "3d878c10-de5e-4224-98ce-d49902b5ab8b",
+  "lang": "en",
+  "name": "Roiling Waters",
+  "collector_number": "62",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creatures your opponents control to their owners' hands. Target player draws two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d4246e4d-390d-4925-a5a8-89cd096a237c",
+  "id": "866f92a3-2738-4e0f-adda-3ff9227dc17a",
+  "lang": "en",
+  "name": "Sphinx of the Final Word",
+  "collector_number": "63",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "This spell can't be countered.\nFlying\nHexproof (This creature can't be the target of spells or abilities your opponents control.)\nInstant and sorcery spells you control can't be countered.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Hexproof"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c6901a89-ac7d-4797-a027-97bb1cf42e60",
+  "id": "75234f6d-a2da-42dd-a668-8db8f341e7f0",
+  "lang": "en",
+  "name": "Sweep Away",
+  "collector_number": "64",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. If that creature is attacking, you may put it on top of its owner's library instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d32cf19d-a974-4161-851d-dcbf37069e26",
+  "id": "0d4ddc45-cd67-4b2c-84d0-4604783fd8e7",
+  "lang": "en",
+  "name": "Umara Entangler",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Rogue Ally",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9fbcae6e-5523-47a3-b0ff-ab7a8bb72822",
+  "id": "6f87292c-0140-44d7-881e-2e8c9ff737a1",
+  "lang": "en",
+  "name": "Unity of Purpose",
+  "collector_number": "66",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)\nUntap each creature you control with a +1/+1 counter on it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d69c8c55-6433-4cc5-bdc7-9722f121b8e2",
+  "id": "50460cce-ee1c-4384-bb0c-d90616e0d2e9",
+  "lang": "en",
+  "name": "Bearer of Silence",
+  "collector_number": "67",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhen you cast this spell, you may pay {1}{C}. If you do, target opponent sacrifices a creature. ({C} represents colorless mana.)\nFlying\nThis creature can't block.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "ebdd0027-3340-459e-a598-dd416e76744f",
+  "id": "e2b26769-4705-4b09-94b4-1063e67041d1",
+  "lang": "en",
+  "name": "Dread Defiler",
+  "collector_number": "68",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\n{3}{C}, Exile a creature card from your graveyard: Target opponent loses life equal to the exiled card's power. ({C} represents colorless mana.)",
+  "power": "6",
+  "toughness": "8",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "19ea37cc-e715-4a3c-87f3-5ed9d44f42d9",
+  "id": "996da623-1c34-4545-a800-648238ea91ae",
+  "lang": "en",
+  "name": "Essence Depleter",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{1}{C}: Target opponent loses 1 life and you gain 1 life. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "cc2d016a-af44-427b-a25a-593274369449",
+  "id": "77899cb2-4d87-4c2d-99ae-1ae75bc5dc86",
+  "lang": "en",
+  "name": "Flaying Tendrils",
+  "collector_number": "70",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Devoid (This card has no color.)\nAll creatures get -2/-2 until end of turn. If a creature would die this turn, exile it instead.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "098e6926-4a6a-4bbb-96bc-1f35cc7982ae",
+  "id": "f8585871-24a2-41d7-ae12-29aabfbc9ccc",
+  "lang": "en",
+  "name": "Havoc Sower",
+  "collector_number": "71",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{1}{C}: This creature gets +2/+1 until end of turn. ({C} represents colorless mana.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "941350ba-30e2-4549-865f-ca1bd7626782",
+  "id": "88c9d8c5-333b-4281-b923-b4a060927bbc",
+  "lang": "en",
+  "name": "Inverter of Truth",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nFlying\nWhen this creature enters, exile all cards from your library face down, then shuffle all cards from your graveyard into your library.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b2b5683b-f8ea-4af6-b847-953ab4a267c4",
+  "id": "a384cd5b-2c6c-4969-bb62-a017e2fc9794",
+  "lang": "en",
+  "name": "Kozilek's Shrieker",
+  "collector_number": "73",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{C}: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {C} represents colorless mana.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6766c5e4-baa7-4db4-a900-c08fbcd98f5d",
+  "id": "d80665ae-fcb2-48fd-95be-8768293bcef7",
+  "lang": "en",
+  "name": "Kozilek's Translator",
+  "collector_number": "74",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nPay 1 life: Add {C}. Activate only once each turn. ({C} represents colorless mana.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "ad3564f5-11f7-456b-8881-4db00a18a2ed",
+  "id": "24e30acf-b30f-4bb3-b80e-dc7e9559da51",
+  "lang": "en",
+  "name": "Oblivion Strike",
+  "collector_number": "75",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Devoid (This card has no color.)\nExile target creature.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6dd887be-484b-4ecc-8c02-8cce7e43ec89",
+  "id": "162f3fb8-75b7-4cd7-9d6c-27dd76197aa5",
+  "lang": "en",
+  "name": "Reaver Drone",
+  "collector_number": "76",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nAt the beginning of your upkeep, you lose 1 life unless you control another colorless creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "688e5e19-8f28-45c4-ace4-a38144f494f1",
+  "id": "be57a5aa-44f1-483f-9274-aa68f5a2bf1f",
+  "lang": "en",
+  "name": "Sifter of Skulls",
+  "collector_number": "77",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhenever another nontoken creature you control dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d816df03-c79b-4c63-913f-41b38afc173c",
+  "id": "eb00fa72-bcda-4081-9048-e13752da8d46",
+  "lang": "en",
+  "name": "Sky Scourer",
+  "collector_number": "78",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nFlying\nWhenever you cast a colorless spell, this creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "047e09c0-cbd9-45ba-9729-bf35ebe24e69",
+  "id": "275b1185-49aa-45ae-8e2d-12aa469a7d77",
+  "lang": "en",
+  "name": "Slaughter Drone",
+  "collector_number": "79",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{C}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it. {C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "63701aa6-d3b8-4af2-96a4-2dec27d6a661",
+  "id": "ac497133-a44a-4acc-ba7e-8fc1fae7e226",
+  "lang": "en",
+  "name": "Unnatural Endurance",
+  "collector_number": "80",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nTarget creature gets +2/+0 until end of turn. Regenerate it.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "66553485-4e9d-4049-9e80-3ac903f8127a",
+  "id": "ec9ed374-54ad-4b81-b071-0b4668feb282",
+  "lang": "en",
+  "name": "Visions of Brutality",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Devoid (This card has no color.)\nEnchant creature\nEnchanted creature can't block.\nWhenever enchanted creature deals damage, its controller loses that much life.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "340d2261-9454-4ab0-827c-49c7e76c7781",
+  "id": "0c06d8ec-55ab-4be9-a470-77c79d643d1f",
+  "lang": "en",
+  "name": "Witness the End",
+  "collector_number": "82",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Devoid (This card has no color.)\nTarget opponent exiles two cards from their hand and loses 2 life.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e2aeac0b-af74-4c47-9ac1-51fbf869c95f",
+  "id": "6b7e6054-c6b8-4b29-83c5-a2e4e295bdf3",
+  "lang": "en",
+  "name": "Corpse Churn",
+  "collector_number": "83",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Mill three cards, then you may return a creature card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "185b3b9f-f798-4ca4-af99-b17a24fcc1c6",
+  "id": "189abe2f-5899-438b-9f54-3c98e50f037a",
+  "lang": "en",
+  "name": "Drana's Chosen",
+  "collector_number": "84",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Shaman Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Create a tapped 2/2 black Zombie creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "494c819d-7d73-432b-8c96-4cb9dcd31094",
+  "id": "7d692236-92e5-460f-a8fc-8f6c73eba30c",
+  "lang": "en",
+  "name": "Grasp of Darkness",
+  "collector_number": "85",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-4 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e1cfd1cb-44a5-429f-a5c1-e6d29bad1c71",
+  "id": "17a278d0-f601-4d57-bc3d-2972f8602a69",
+  "lang": "en",
+  "name": "Kalitas, Traitor of Ghet",
+  "collector_number": "86",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Vampire Warrior",
+  "oracle_text": "Lifelink\nIf a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie creature token.\n{2}{B}, Sacrifice another Vampire or Zombie: Put two +1/+1 counters on Kalitas.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6ebfce76-82a2-4168-bd64-99cf16882dee",
+  "id": "72cb3c2c-5d5a-4c9b-a381-ab4dd477d84d",
+  "lang": "en",
+  "name": "Malakir Soothsayer",
+  "collector_number": "87",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire Shaman Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: You draw a card and you lose 1 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b9d75969-15ac-4509-b95c-a762fc2b99f9",
+  "id": "4afe773b-2987-4001-a0fd-9dca414a9129",
+  "lang": "en",
+  "name": "Null Caller",
+  "collector_number": "88",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Shaman",
+  "oracle_text": "{3}{B}, Exile a creature card from your graveyard: Create a tapped 2/2 black Zombie creature token.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "42e07167-b490-46ad-9b5c-b483a4bb64e3",
+  "id": "1dde9379-b335-400f-9748-a7ca3e293ee0",
+  "lang": "en",
+  "name": "Remorseless Punishment",
+  "collector_number": "89",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or planeswalker of their choice. Repeat this process once.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3621bd8c-c883-462f-ad56-c01deecb2720",
+  "id": "06ee017c-25ae-4668-8cfe-ae3b55e851aa",
+  "lang": "en",
+  "name": "Tar Snare",
+  "collector_number": "90",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "550abd9b-9aae-4812-9bc0-7f131d6dcde8",
+  "id": "595deb86-b6cf-4e4f-a6cf-f5ff128b720d",
+  "lang": "en",
+  "name": "Untamed Hunger",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 and has menace. (It can't be blocked except by two or more creatures.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "cfc50aef-b17b-4fc1-af07-fe43b89689b7",
+  "id": "3ba8e7aa-9a87-410e-b846-5f5c910585cf",
+  "lang": "en",
+  "name": "Vampire Envoy",
+  "collector_number": "92",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Cleric Ally",
+  "oracle_text": "Flying\nWhenever this creature becomes tapped, you gain 1 life.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "017f4471-db5a-4ad0-97b3-b1f12b52578a",
+  "id": "92461f3c-21dc-48a8-b532-9c4e2e1e80b5",
+  "lang": "en",
+  "name": "Zulaport Chainmage",
+  "collector_number": "93",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Shaman Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Target opponent loses 2 life.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "03fde598-5b6b-4c7f-ba13-c06ed1fa918a",
+  "id": "82a42b28-3d1b-4432-b8c9-2d42e4d0e1c5",
+  "lang": "en",
+  "name": "Consuming Sinkhole",
+  "collector_number": "94",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nChoose one —\n• Exile target land creature.\n• Consuming Sinkhole deals 4 damage to target player or planeswalker.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "aa0c6fea-c90c-4b65-aa1e-18e5b34ea6e3",
+  "id": "62f3ec85-552d-4e28-939e-ab2c39e3e9c5",
+  "lang": "en",
+  "name": "Eldrazi Aggressor",
+  "collector_number": "95",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nThis creature has haste as long as you control another colorless creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d09402cb-cf64-493e-a82d-244b31700710",
+  "id": "dfaa8b16-7c12-44e2-8ddb-17608d491c41",
+  "lang": "en",
+  "name": "Eldrazi Obligator",
+  "collector_number": "96",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhen you cast this spell, you may pay {1}{C}. If you do, gain control of target creature until end of turn, untap that creature, and it gains haste until end of turn. ({C} represents colorless mana.)\nHaste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "416f9656-9247-4ef2-971b-1515fc8e031b",
+  "id": "95d9c92d-8b1b-4adc-8015-d50e673b6321",
+  "lang": "en",
+  "name": "Immobilizer Eldrazi",
+  "collector_number": "97",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{2}{C}: Each creature with toughness greater than its power can't block this turn. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6caafe5a-884d-49e8-a62a-7bf609f0ce53",
+  "id": "72765559-0a78-4aa3-827e-cb4612720991",
+  "lang": "en",
+  "name": "Kozilek's Return",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nKozilek's Return deals 2 damage to each creature.\nWhenever you cast an Eldrazi creature spell with mana value 7 or greater, you may exile this card from your graveyard. If you do, this card deals 5 damage to each creature.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "11b529f0-e365-4500-b54a-44e2ac6e709f",
+  "id": "48669993-ad68-499e-8f2e-bc5c651b4b28",
+  "lang": "en",
+  "name": "Maw of Kozilek",
+  "collector_number": "99",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{C}: This creature gets +2/-2 until end of turn. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "21465dcd-c93a-4a2c-ae10-e22ebd5cae2f",
+  "id": "c044168d-cb08-493d-98c1-b66b6149fe5a",
+  "lang": "en",
+  "name": "Reality Hemorrhage",
+  "collector_number": "100",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Devoid (This card has no color.)\nReality Hemorrhage deals 2 damage to any target.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "efae637f-3232-46f2-9839-f3386e2f447d",
+  "id": "6ef4e1e2-7961-47d2-bb55-9168ea201214",
+  "lang": "en",
+  "name": "Akoum Flameseeker",
+  "collector_number": "101",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman Ally",
+  "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Discard a card. If you do, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cohort"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "16df20e2-5228-4543-84b7-74a3170d9d31",
+  "id": "4e269989-bb22-4da4-a374-434a572e8e8f",
+  "lang": "en",
+  "name": "Boulder Salvo",
+  "collector_number": "102",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Surge {1}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nBoulder Salvo deals 4 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b7a16caa-96e0-40c5-8fcb-81e06d26f92a",
+  "id": "ec60192a-19b3-447c-b732-bbcb2d275df6",
+  "lang": "en",
+  "name": "Brute Strength",
+  "collector_number": "103",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "0c2a9131-f3d7-4f71-8bcc-3c169574b2e3",
+  "id": "49fdd0d3-7140-4c12-a41c-37eedd986d9e",
+  "lang": "en",
+  "name": "Chandra, Flamecaller",
+  "collector_number": "104",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "+1: Create two 3/1 red Elemental creature tokens with haste. Exile them at the beginning of the next end step.\n0: Discard all the cards in your hand, then draw that many cards plus one.\n−X: Chandra deals X damage to each creature.",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9e1ad977-2814-4336-93ec-57b7736a629f",
+  "id": "5a069118-42e4-40e3-a2ba-593ac89b9064",
+  "lang": "en",
+  "name": "Cinder Hellion",
+  "collector_number": "105",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hellion",
+  "oracle_text": "Trample\nWhen this creature enters, it deals 2 damage to target opponent or planeswalker.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "ea1fc580-a640-4f49-8f29-405c2830eca8",
+  "id": "432dd78b-9520-4c28-8699-d7ff9c477070",
+  "lang": "en",
+  "name": "Devour in Flames",
+  "collector_number": "106",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, return a land you control to its owner's hand.\nDevour in Flames deals 5 damage to target creature or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "0e8adf34-0834-4027-9cda-18df69239e2b",
+  "id": "92f385d1-a6c5-40b7-bc90-6f71b6f815e7",
+  "lang": "en",
+  "name": "Embodiment of Fury",
+  "collector_number": "107",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Trample\nLand creatures you control have trample.\nLandfall — Whenever a land you control enters, you may have target land you control become a 3/3 Elemental creature with haste until end of turn. It's still a land.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3501a839-eef5-44e4-8637-b5754780454e",
+  "id": "59c65eb7-4353-45ce-9c2e-1791c2804ccf",
+  "lang": "en",
+  "name": "Expedite",
+  "collector_number": "108",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains haste until end of turn.\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "55e564b4-7c08-4109-bd67-da5f31fe002e",
+  "id": "8c21da73-0dad-4b2b-8cc6-61861bed9410",
+  "lang": "en",
+  "name": "Fall of the Titans",
+  "collector_number": "109",
+  "mana_cost": "{X}{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Surge {X}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFall of the Titans deals X damage to each of up to two targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Surge"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "bab0ab8d-74d2-49a3-b258-b93d19925d99",
+  "id": "ddf91a4e-97f7-4189-823d-b619bb3b3d55",
+  "lang": "en",
+  "name": "Goblin Dark-Dwellers",
+  "collector_number": "110",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, you may cast target instant or sorcery card with mana value 3 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "372094f8-86dc-4c78-a5d0-444ffbf02630",
+  "id": "5082e0a1-5c3e-4b8c-ba88-290151564133",
+  "lang": "en",
+  "name": "Goblin Freerunner",
+  "collector_number": "111",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Warrior Ally",
+  "oracle_text": "Surge {1}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nMenace (This creature can't be blocked except by two or more creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace",
+   "Surge"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3b0694ff-aa92-4a2e-a366-69fdf5a57c4b",
+  "id": "6824f48d-6808-4458-a2fd-1ffd0a10d72a",
+  "lang": "en",
+  "name": "Kazuul's Toll Collector",
+  "collector_number": "112",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "{0}: Attach target Equipment you control to this creature. Activate only as a sorcery.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "53a0923f-7da8-4e31-a231-9b275916e2a2",
+  "id": "f570b0cb-2f38-422d-89d6-22c85e085328",
+  "lang": "en",
+  "name": "Oath of Chandra",
+  "collector_number": "113",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Chandra enters, it deals 3 damage to target creature an opponent controls.\nAt the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, Oath of Chandra deals 2 damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a729a684-9171-4ca9-83ad-1d199afad7bb",
+  "id": "69b9eb4b-3ab8-4506-baa4-3a818e7677a3",
+  "lang": "en",
+  "name": "Press into Service",
+  "collector_number": "114",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "87038d1b-0fa9-4604-b119-1de56db30144",
+  "id": "b2c8dad1-278c-4ced-8124-5593b140d361",
+  "lang": "en",
+  "name": "Pyromancer's Assault",
+  "collector_number": "115",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast your second spell each turn, this enchantment deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4fb83127-00cf-4ce7-aedf-cb0b2740c66f",
+  "id": "0405b1b9-976a-4aaf-bec6-fa006decea74",
+  "lang": "en",
+  "name": "Reckless Bushwhacker",
+  "collector_number": "116",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior Ally",
+  "oracle_text": "Surge {1}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nHaste\nWhen this creature enters, if its surge cost was paid, other creatures you control get +1/+0 and gain haste until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Surge"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c8df3d1f-130e-4391-9bec-3f2d345a13fb",
+  "id": "736ad6c8-e275-4644-9d1e-d2d380149839",
+  "lang": "en",
+  "name": "Sparkmage's Gambit",
+  "collector_number": "117",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Sparkmage's Gambit deals 1 damage to each of up to two target creatures. Those creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "fce335fb-bc67-4fa4-8d38-097f2a661332",
+  "id": "db858823-ae8b-4da1-be6f-aee541e008ae",
+  "lang": "en",
+  "name": "Tears of Valakut",
+  "collector_number": "118",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nTears of Valakut deals 5 damage to target creature with flying.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a4ddd9e2-ea59-4bba-bb2f-a655cabbb65c",
+  "id": "f388be9e-332e-4199-9f30-862d631fa26b",
+  "lang": "en",
+  "name": "Tyrant of Valakut",
+  "collector_number": "119",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Surge {3}{R}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFlying\nWhen this creature enters, if its surge cost was paid, it deals 3 damage to any target.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Surge"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d57d1988-5962-4df9-8342-cf04233fd6c7",
+  "id": "f4ad826d-c7e6-4dfd-991f-15d75b87d504",
+  "lang": "en",
+  "name": "Zada's Commando",
+  "collector_number": "120",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Archer Ally",
+  "oracle_text": "First strike\nCohort — {T}, Tap an untapped Ally you control: This creature deals 1 damage to target opponent or planeswalker.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Cohort"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "33899675-0de2-4adb-bf3f-55e18b493015",
+  "id": "a1a644e0-96e5-4b73-873f-1132948cb21f",
+  "lang": "en",
+  "name": "Birthing Hulk",
+  "collector_number": "121",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nWhen this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)\n{1}{C}: Regenerate this creature.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devoid",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "68adbc52-34dd-47c4-bb1c-0c51033fe7cc",
+  "id": "5a0ff591-e4d9-4b62-ac9c-7962fd815226",
+  "lang": "en",
+  "name": "Ruin in Their Wake",
+  "collector_number": "122",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Devoid (This card has no color.)\nSearch your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "fa60f3a6-5834-4059-adea-dd17366b7885",
+  "id": "826a882e-c4bd-4132-b797-9e1aa2d0bce4",
+  "lang": "en",
+  "name": "Scion Summoner",
+  "collector_number": "123",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nWhen this creature enters, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2659cc53-d20d-476f-bc64-4b35a4288d0e",
+  "id": "12bc5b4c-a809-43f0-8848-38812ce865c2",
+  "lang": "en",
+  "name": "Stalking Drone",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\n{C}: This creature gets +1/+2 until end of turn. Activate only once each turn. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a7a88bcc-eac2-4f74-804f-b49d16560184",
+  "id": "f48b0613-127a-4338-aea4-ad0b8aa96d77",
+  "lang": "en",
+  "name": "Vile Redeemer",
+  "collector_number": "125",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nFlash\nWhen you cast this spell, you may pay {C}. If you do, create a 1/1 colorless Eldrazi Scion creature token for each nontoken creature that died under your control this turn. Those tokens have \"Sacrifice this token: Add {C}.\"",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devoid",
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "deeb7e22-b207-42de-b9d4-f790403d52a9",
+  "id": "0020a124-ba76-4d40-84e9-9803268d9f16",
+  "lang": "en",
+  "name": "World Breaker",
+  "collector_number": "126",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhen you cast this spell, exile target artifact, enchantment, or land.\nReach\n{2}{C}, Sacrifice a land: Return this card from your graveyard to your hand. ({C} represents colorless mana.)",
+  "power": "5",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Devoid"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "cb06cf58-3cc6-429a-9bb0-be4b1c53de30",
+  "id": "3f9c87f4-4fa5-4c97-9654-c4acd250f850",
+  "lang": "en",
+  "name": "Baloth Pup",
+  "collector_number": "127",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature has trample as long as it has a +1/+1 counter on it.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d93ba2f2-bf9b-444b-adbb-3835662734e7",
+  "id": "ff50de00-115f-41ed-892b-aac9bd13b9b9",
+  "lang": "en",
+  "name": "Bonds of Mortality",
+  "collector_number": "128",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, draw a card.\n{G}: Creatures your opponents control lose hexproof and indestructible until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "1d614b37-d578-4f35-8fd8-3c7800d5f742",
+  "id": "cbc8957d-769c-4630-9544-56cea8c847c2",
+  "lang": "en",
+  "name": "Canopy Gorger",
+  "collector_number": "129",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d9d3f6fc-5087-451a-94b1-ffe1a5d30f5e",
+  "id": "e194b283-a7d2-4c0a-9ee2-8689a8e911b9",
+  "lang": "en",
+  "name": "Elemental Uprising",
+  "collector_number": "130",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land. It must be blocked this turn if able.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "ee1c7532-dc97-432d-964f-1c4087ab5248",
+  "id": "b034a95d-4f51-4f04-94c2-dad073ea0f35",
+  "lang": "en",
+  "name": "Embodiment of Insight",
+  "collector_number": "131",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Vigilance\nLand creatures you control have vigilance.\nLandfall — Whenever a land you control enters, you may have target land you control become a 3/3 Elemental creature with haste until end of turn. It's still a land.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4d937ea3-bfd4-4cdf-b722-08f2b99ea2a5",
+  "id": "28ffd3f4-a034-4cb2-9270-bdb5197f1bef",
+  "lang": "en",
+  "name": "Gladehart Cavalry",
+  "collector_number": "132",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elf Knight",
+  "oracle_text": "When this creature enters, support 6. (Put a +1/+1 counter on each of up to six other target creatures.)\nWhenever a creature you control with a +1/+1 counter on it dies, you gain 2 life.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "28c44f88-1d47-4894-86ce-4089bd761360",
+  "id": "0bf92744-0acc-4c7e-819c-51b0696facad",
+  "lang": "en",
+  "name": "Harvester Troll",
+  "collector_number": "133",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "When this creature enters, you may sacrifice a creature or land. If you do, put two +1/+1 counters on this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9a50418c-3cdc-4e3e-b02c-6da646093120",
+  "id": "2cdcb985-b0bb-4921-a7e4-3ee6e8f8992b",
+  "lang": "en",
+  "name": "Lead by Example",
+  "collector_number": "134",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "528a19d7-ee79-45a5-b27f-e0bff4213193",
+  "id": "affa9314-0021-445e-9496-349254b16bf8",
+  "lang": "en",
+  "name": "Loam Larva",
+  "collector_number": "135",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "f500f4cc-d5ee-4995-b7b5-96a5f63dfb47",
+  "id": "fdd4bdd5-1673-4f22-b593-41df8ce95a97",
+  "lang": "en",
+  "name": "Natural State",
+  "collector_number": "136",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment with mana value 3 or less.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "0ddb3fa0-447c-40c5-928a-541f3d543014",
+  "id": "456de8f8-f5dc-44fb-81b1-ca653c32be8e",
+  "lang": "en",
+  "name": "Netcaster Spider",
+  "collector_number": "137",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nWhenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b0f36bf7-bdde-4576-9eca-ec02d41326ab",
+  "id": "a600b97b-1851-4b1b-a2af-f80e0307c02c",
+  "lang": "en",
+  "name": "Nissa, Voice of Zendikar",
+  "collector_number": "138",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Nissa",
+  "oracle_text": "+1: Create a 0/1 green Plant creature token.\n−2: Put a +1/+1 counter on each creature you control.\n−7: You gain X life and draw X cards, where X is the number of lands you control.",
+  "loyalty": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "14247820-5ecb-40bd-8dee-0625cc745ec2",
+  "id": "96b263fb-00b5-4050-85e1-cfc4018bb75d",
+  "lang": "en",
+  "name": "Nissa's Judgment",
+  "collector_number": "139",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)\nChoose up to one target creature an opponent controls. Each creature you control with a +1/+1 counter on it deals damage equal to its power to that creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "c4efdbab-711d-4269-9b24-b05d36f7e5c7",
+  "id": "613513ea-55dd-4ae8-93b2-247e468112a6",
+  "lang": "en",
+  "name": "Oath of Nissa",
+  "collector_number": "140",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Nissa enters, look at the top three cards of your library. You may reveal a creature, land, or planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\nYou may spend mana as though it were mana of any color to cast planeswalker spells.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d5b446a4-a761-42f0-acf0-ea0a1a9538d6",
+  "id": "c0c8057f-b45b-4f67-90cd-c808b5e9cbfa",
+  "lang": "en",
+  "name": "Pulse of Murasa",
+  "collector_number": "141",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3d720d55-3df8-40fd-bc93-ad99c1105249",
+  "id": "33df4803-b32d-43ae-ac68-b72e45e10b0c",
+  "lang": "en",
+  "name": "Saddleback Lagac",
+  "collector_number": "142",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "728045bf-0959-44ff-8de9-16ec35fd248f",
+  "id": "ba4736b3-d6ce-4a16-bcb7-67780caeb78c",
+  "lang": "en",
+  "name": "Seed Guardian",
+  "collector_number": "143",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Reach\nWhen this creature dies, create an X/X green Elemental creature token, where X is the number of creature cards in your graveyard.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "beaf7a85-426a-4a33-80c8-33ad01614ad3",
+  "id": "4ad1ff9b-306d-47c3-9334-371e4482370b",
+  "lang": "en",
+  "name": "Sylvan Advocate",
+  "collector_number": "144",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Druid Ally",
+  "oracle_text": "Vigilance\nAs long as you control six or more lands, this creature and land creatures you control get +2/+2.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d8c7cd66-d8bf-4a99-add5-1d5651d4e025",
+  "id": "b073e75b-b432-41a5-a71e-d169fecf774f",
+  "lang": "en",
+  "name": "Tajuru Pathwarden",
+  "collector_number": "145",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Warrior Ally",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "5372445b-5f67-435e-a736-61c6cb4f9c6e",
+  "id": "e0a1fc4b-ec68-4fd1-af0f-6ccc8c6dee89",
+  "lang": "en",
+  "name": "Vines of the Recluse",
+  "collector_number": "146",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+2 and gains reach until end of turn. Untap it. (A creature with reach can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a0af158b-f42a-4022-a438-e0a2e1fd6d9e",
+  "id": "67f02bc3-b565-4a38-8313-eb47ff31db8d",
+  "lang": "en",
+  "name": "Zendikar Resurgent",
+  "collector_number": "147",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you tap a land for mana, add one mana of any type that land produced. (The types of mana are white, blue, black, red, green, and colorless.)\nWhenever you cast a creature spell, draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "9e275428-3562-4ed6-8a49-3bb202a5130a",
+  "id": "3931db42-3773-4aae-b6eb-2209e7312f8c",
+  "lang": "en",
+  "name": "Flayer Drone",
+  "collector_number": "148",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nFirst strike\nWhenever another colorless creature you control enters, target opponent loses 1 life.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Devoid",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "dbcceed6-51a9-4ab4-b9a8-d65140661195",
+  "id": "4a5bf575-6d09-4cb0-8fe0-8e49d2c39fd5",
+  "lang": "en",
+  "name": "Mindmelter",
+  "collector_number": "149",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nThis creature can't be blocked.\n{3}{C}: Target opponent exiles a card from their hand. Activate only as a sorcery. ({C} represents colorless mana.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Devoid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "01d202b9-1ac6-484c-a208-a8bc69bccdb2",
+  "id": "6c2e37e2-a4bd-4f90-9191-3125784a3369",
+  "lang": "en",
+  "name": "Void Grafter",
+  "collector_number": "150",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "Devoid (This card has no color.)\nFlash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, another target creature you control gains hexproof until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Devoid",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e6a35729-edee-4a8c-9aa1-041114d66c69",
+  "id": "e7b5893d-6df6-4cae-ae70-d02d443d1740",
+  "lang": "en",
+  "name": "Ayli, Eternal Pilgrim",
+  "collector_number": "151",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Kor Cleric",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\n{1}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness.\n{1}{W}{B}, Sacrifice another creature: Exile target nonland permanent. Activate only if you have at least 10 life more than your starting life total.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "55a0a40c-cb40-469d-9bf3-9c33b378f4f7",
+  "id": "8811d210-23e2-4318-9730-7ee3b2021c68",
+  "lang": "en",
+  "name": "Baloth Null",
+  "collector_number": "152",
+  "mana_cost": "{4}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Beast",
+  "oracle_text": "When this creature enters, return up to two target creature cards from your graveyard to your hand.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "1915a311-209b-4628-8122-af3055a78fed",
+  "id": "5544247d-1f8f-443f-a4c4-d8461db28a79",
+  "lang": "en",
+  "name": "Cliffhaven Vampire",
+  "collector_number": "153",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Warrior Ally",
+  "oracle_text": "Flying\nWhenever you gain life, each opponent loses 1 life.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "b74082da-435c-4e45-9424-1188ad7ef5b3",
+  "id": "65d920b4-81ab-45be-b763-b6114b879357",
+  "lang": "en",
+  "name": "Joraga Auxiliary",
+  "collector_number": "154",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Soldier Ally",
+  "oracle_text": "{4}{G}{W}: Support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4cd9b48e-5774-4a1c-857f-9f4a92db9b41",
+  "id": "900d3af7-a03f-4173-8a8a-bd146dec9c0f",
+  "lang": "en",
+  "name": "Jori En, Ruin Diver",
+  "collector_number": "155",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Merfolk Wizard",
+  "oracle_text": "Whenever you cast your second spell each turn, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e091718c-0c26-46d9-b694-f95effbac3e5",
+  "id": "d27ff523-0ff3-480d-ae95-ff5e04483e40",
+  "lang": "en",
+  "name": "Mina and Denn, Wildborn",
+  "collector_number": "156",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Ally",
+  "oracle_text": "You may play an additional land on each of your turns.\n{R}{G}, Return a land you control to its owner's hand: Target creature gains trample until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "5398362d-c45e-4d56-a622-8be1124730b9",
+  "id": "9473fe01-83f6-4432-ab01-f7953d2ca904",
+  "lang": "en",
+  "name": "Reflector Mage",
+  "collector_number": "157",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, return target creature an opponent controls to its owner's hand. That creature's owner can't cast spells with the same name as that creature until your next turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6881e3ac-9e3d-49d2-b2ac-63feb6f0f2ff",
+  "id": "91a52252-46b6-42e5-8cb5-c4f823cd0bf5",
+  "lang": "en",
+  "name": "Relentless Hunter",
+  "collector_number": "158",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "{1}{R}{G}: This creature gets +1/+1 and gains trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "32902854-2c64-431e-9d9c-9a23e52afb1b",
+  "id": "7bba1b45-d8ae-42fd-b30f-c904640ab173",
+  "lang": "en",
+  "name": "Stormchaser Mage",
+  "collector_number": "159",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flying, haste\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d193f3b7-d205-4c49-ae52-6a095282e0b3",
+  "id": "7d47bcb1-b028-4be8-9710-7c390cb984ce",
+  "lang": "en",
+  "name": "Weapons Trainer",
+  "collector_number": "160",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier Ally",
+  "oracle_text": "Other creatures you control get +1/+0 as long as you control an Equipment.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "16e555f2-5aa8-4100-a036-eed48db0e84a",
+  "id": "dc3d19ff-b618-4b07-99a8-ea6e7ee72459",
+  "lang": "en",
+  "name": "Bone Saw",
+  "collector_number": "161",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4cacd7de-83ac-4767-b6f2-f5a89f04a0b9",
+  "id": "521ee576-5a51-4353-af38-c461f05d66ce",
+  "lang": "en",
+  "name": "Captain's Claws",
+  "collector_number": "162",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature attacks, create a 1/1 white Kor Ally creature token that's tapped and attacking.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "d5487098-fd24-49af-9634-4827a5c2eac4",
+  "id": "15e54603-af67-497f-afe0-88cfa4d00095",
+  "lang": "en",
+  "name": "Chitinous Cloak",
+  "collector_number": "163",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has menace. (It can't be blocked except by two or more creatures.)\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "0b9a4e06-b21d-4cbe-906f-9dbd08dbe5d3",
+  "id": "9f827f92-1df6-4fd0-aa61-ec2e53476f9c",
+  "lang": "en",
+  "name": "Hedron Crawler",
+  "collector_number": "164",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "4b3dd7e5-e0b5-4773-bb16-37b757ae74d8",
+  "id": "6618a854-7d9c-4e57-b959-4c0259cb4d97",
+  "lang": "en",
+  "name": "Seer's Lantern",
+  "collector_number": "165",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "83db5c28-e172-4a4d-9324-ed5ade5255bc",
+  "id": "ae5b78f5-6a49-4433-a42b-5abf5ea60919",
+  "lang": "en",
+  "name": "Stoneforge Masterwork",
+  "collector_number": "166",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "bd4ad383-8c40-4dda-bc9c-ba8a001d6882",
+  "id": "47c90f49-d1eb-420e-bfb6-b834a496860d",
+  "lang": "en",
+  "name": "Strider Harness",
+  "collector_number": "167",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and has haste.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "f155a05f-9f5e-4875-a407-103b85ce30ee",
+  "id": "949f41a0-9082-4682-88b8-a29fbcb48d5d",
+  "lang": "en",
+  "name": "Cinder Barrens",
+  "collector_number": "168",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "6276a985-7630-476d-a94f-6c6adc88f6c4",
+  "id": "7043e193-8051-4f1b-9633-9c1f250d3607",
+  "lang": "en",
+  "name": "Corrupted Crossroads",
+  "collector_number": "169",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a spell with devoid.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "3c1fe86a-3696-4634-bc26-cd45846529ec",
+  "id": "d491c13c-43e3-4ca3-b888-4edd34dfe14a",
+  "lang": "en",
+  "name": "Crumbling Vestige",
+  "collector_number": "170",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, add one mana of any color.\n{T}: Add {C}. ({C} represents colorless mana.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "7fff5224-c002-4a32-86fe-9a4b18d78b50",
+  "id": "6ef11b54-205a-48e9-92d0-5d416be869ef",
+  "lang": "en",
+  "name": "Hissing Quagmire",
+  "collector_number": "171",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {G}.\n{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e6b77545-de5c-4f4a-b7ea-83498fb33ba8",
+  "id": "cf08c317-6f2d-47e3-ab5b-8af73fd3e404",
+  "lang": "en",
+  "name": "Holdout Settlement",
+  "collector_number": "172",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "2d9663be-c466-4191-85e2-a69ce0965432",
+  "id": "6a5bedf1-92b6-465c-afc2-ce8e150a5e57",
+  "lang": "en",
+  "name": "Meandering River",
+  "collector_number": "173",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "57b86d5c-3269-44bc-a838-3c5439d820d9",
+  "id": "edbea2b5-eed3-464b-9d5c-9591f309f298",
+  "lang": "en",
+  "name": "Mirrorpool",
+  "collector_number": "174",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}{C}, {T}, Sacrifice this land: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\n{4}{C}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "e7bb8160-0a4b-4e46-b196-7a19fb388d8e",
+  "id": "3d73700c-fa62-42be-aaca-5f8a50af20db",
+  "lang": "en",
+  "name": "Needle Spires",
+  "collector_number": "175",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {W}.\n{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "7140f396-1bfa-4b28-ba28-fa15eba74652",
+  "id": "9fed86e5-5631-401b-8820-9685f8296134",
+  "lang": "en",
+  "name": "Ruins of Oran-Rief",
+  "collector_number": "176",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}. ({C} represents colorless mana.)\n{T}: Put a +1/+1 counter on target colorless creature that entered this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "91f34686-cb96-49c0-b4a7-49dd1fd076e2",
+  "id": "cd42576b-9de5-4d77-9d30-1ef5b5a4fd73",
+  "lang": "en",
+  "name": "Sea Gate Wreckage",
+  "collector_number": "177",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)\n{2}{C}, {T}: Draw a card. Activate only if you have no cards in hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "f27d52e6-aab9-4f95-ae46-33d1173bf4fe",
+  "id": "6479a246-21ac-490a-aefb-6ed72aabdb88",
+  "lang": "en",
+  "name": "Submerged Boneyard",
+  "collector_number": "178",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "00b34fab-5a80-4a4d-b6cf-72479197677a",
+  "id": "55d05ff7-f071-4eb3-b10a-203741abdf10",
+  "lang": "en",
+  "name": "Timber Gorge",
+  "collector_number": "179",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "a5478263-47c9-447f-9c7a-c77ce0752947",
+  "id": "42787d2b-3f9d-4c29-9ece-e65544eb1340",
+  "lang": "en",
+  "name": "Tranquil Expanse",
+  "collector_number": "180",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "82c5ec8e-27be-475a-9921-ad61209fd022",
+  "id": "87db92c1-ac17-4e32-840e-7ccbcef31bc6",
+  "lang": "en",
+  "name": "Unknown Shores",
+  "collector_number": "181",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "741c51f1-cfbe-4c29-ac8f-ca6bcd2652f9",
+  "id": "dd0ee251-6c79-499b-8366-c281c989b061",
+  "lang": "en",
+  "name": "Wandering Fumarole",
+  "collector_number": "182",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.\n{2}{U}{R}: Until end of turn, this land becomes a 1/4 blue and red Elemental creature with \"{0}: Switch this creature's power and toughness until end of turn.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ },
+ {
+  "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+  "id": "9cc070d3-4b83-4684-9caf-063e5c473a77",
+  "lang": "en",
+  "name": "Wastes",
+  "collector_number": "183a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land",
+  "oracle_text": "{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ogw",
+  "set_name": "Oath of the Gatewatch"
+ }
+]

@@ -1,0 +1,131 @@
+{
+  "oracle_id": "1bf08ba0-4235-4dea-9722-ed991a3b6044",
+  "name": "Kethis, the Hidden Hand",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Black",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Advisor"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CostReduction": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Supertype": [
+                  "Legendary"
+                ]
+              }
+            ]
+          },
+          "amount": 1,
+          "per": null
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "ExileMatching": {
+              "zone": "Graveyard",
+              "all": [
+                {
+                  "Owner": "You"
+                },
+                {
+                  "Supertype": [
+                    "Legendary"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "ExileMatching": {
+              "zone": "Graveyard",
+              "all": [
+                {
+                  "Owner": "You"
+                },
+                {
+                  "Supertype": [
+                    "Legendary"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "MayPlay": {
+            "what": {
+              "Matching": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Owner": "You"
+                  },
+                  {
+                    "Supertype": [
+                      "Legendary"
+                    ]
+                  }
+                ]
+              }
+            },
+            "choose": null,
+            "until": "EndOfTurn",
+            "free": false,
+            "cast_only": false,
+            "terms": {
+              "player": null,
+              "any_mana": false,
+              "extra_generic": 0,
+              "lands_enter_tapped": false,
+              "exiled_instead_of_graveyard": false
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Exile two legendary cards from your graveyard: Until end of turn, each legendary card in your graveyard gains \"You may play this card from your graveyard.\"",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

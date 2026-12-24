@@ -1,0 +1,725 @@
+{
+  "oracle_id": "21591447-c045-4317-8d0e-705627aa157b",
+  "name": "Coward // Killer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        },
+                        "restriction": "CantBlock"
+                      }
+                    }
+                  }
+                ],
+                "about": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [
+                      "Coward"
+                    ],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Sequence": [
+                {
+                  "Sequence": [
+                    "StartNaming",
+                    {
+                      "ChooseForCounter": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "AnyOf": [
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Controller": "You"
+                                    },
+                                    {
+                                      "Counter": {
+                                        "Named": "time"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Exile",
+                                  "all": [
+                                    {
+                                      "WithKeywordAbility": "Suspend"
+                                    },
+                                    {
+                                      "Counter": {
+                                        "Named": "time"
+                                      }
+                                    },
+                                    {
+                                      "Owner": "You"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "counter": {
+                          "Named": "time"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "time counter added"
+                    }
+                  ]
+                },
+                {
+                  "Sequence": [
+                    "StartNaming",
+                    {
+                      "ChooseForCounter": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "AnyOf": [
+                                {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Controller": "You"
+                                    },
+                                    {
+                                      "Counter": {
+                                        "Named": "time"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "zone": "Exile",
+                                  "all": [
+                                    {
+                                      "WithKeywordAbility": "Suspend"
+                                    },
+                                    {
+                                      "Counter": {
+                                        "Named": "time"
+                                      }
+                                    },
+                                    {
+                                      "Owner": "You"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "Not": {
+                                "Is": {
+                                  "Called": "time counter added"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "counter": {
+                          "Named": "time"
+                        },
+                        "remove": true
+                      }
+                    },
+                    {
+                      "Name": "time counter removed"
+                    }
+                  ]
+                },
+                {
+                  "PutCounters": {
+                    "on": {
+                      "Called": "time counter added"
+                    },
+                    "counter": {
+                      "Named": "time"
+                    },
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                {
+                  "RemoveCounters": {
+                    "from": {
+                      "Called": "time counter removed"
+                    },
+                    "counter": {
+                      "Named": "time"
+                    },
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Each": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "IsTarget": 0
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Shares": {
+                              "quality": "CreatureType",
+                              "with": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "IsTarget": 0
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "amount": {
+              "Fixed": 3
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "21591447-c045-4317-8d0e-705627aa157b",
+      "name": "Coward",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "Restriction": {
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "Source": "WhatItsAbout"
+                                }
+                              ]
+                            },
+                            "restriction": "CantBlock"
+                          }
+                        }
+                      }
+                    ],
+                    "about": {
+                      "Target": 0
+                    }
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "Characteristics": {
+                        "set_types": null,
+                        "add_types": [],
+                        "add_chosen_type": false,
+                        "set_subtypes": null,
+                        "add_subtypes": [
+                          "Coward"
+                        ],
+                        "set_colors": null,
+                        "add_colors": [],
+                        "lose_all_abilities": false,
+                        "add_abilities": [],
+                        "set_base_pt": null,
+                        "set_base_power": null,
+                        "set_base_toughness": null,
+                        "base_pt_from_counters": null,
+                        "set_name": null
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Sequence": [
+                    {
+                      "Sequence": [
+                        "StartNaming",
+                        {
+                          "ChooseForCounter": {
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "AnyOf": [
+                                    {
+                                      "zone": "Battlefield",
+                                      "all": [
+                                        {
+                                          "Controller": "You"
+                                        },
+                                        {
+                                          "Counter": {
+                                            "Named": "time"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "zone": "Exile",
+                                      "all": [
+                                        {
+                                          "WithKeywordAbility": "Suspend"
+                                        },
+                                        {
+                                          "Counter": {
+                                            "Named": "time"
+                                          }
+                                        },
+                                        {
+                                          "Owner": "You"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "counter": {
+                              "Named": "time"
+                            }
+                          }
+                        },
+                        {
+                          "Name": "time counter added"
+                        }
+                      ]
+                    },
+                    {
+                      "Sequence": [
+                        "StartNaming",
+                        {
+                          "ChooseForCounter": {
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "AnyOf": [
+                                    {
+                                      "zone": "Battlefield",
+                                      "all": [
+                                        {
+                                          "Controller": "You"
+                                        },
+                                        {
+                                          "Counter": {
+                                            "Named": "time"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "zone": "Exile",
+                                      "all": [
+                                        {
+                                          "WithKeywordAbility": "Suspend"
+                                        },
+                                        {
+                                          "Counter": {
+                                            "Named": "time"
+                                          }
+                                        },
+                                        {
+                                          "Owner": "You"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "Not": {
+                                    "Is": {
+                                      "Called": "time counter added"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "counter": {
+                              "Named": "time"
+                            },
+                            "remove": true
+                          }
+                        },
+                        {
+                          "Name": "time counter removed"
+                        }
+                      ]
+                    },
+                    {
+                      "PutCounters": {
+                        "on": {
+                          "Called": "time counter added"
+                        },
+                        "counter": {
+                          "Named": "time"
+                        },
+                        "count": {
+                          "Fixed": 1
+                        }
+                      }
+                    },
+                    {
+                      "RemoveCounters": {
+                        "from": {
+                          "Called": "time counter removed"
+                        },
+                        "counter": {
+                          "Named": "time"
+                        },
+                        "count": {
+                          "Fixed": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "21591447-c045-4317-8d0e-705627aa157b",
+      "name": "Killer",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "AnyOf": [
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "IsTarget": 0
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Shares": {
+                                  "quality": "CreatureType",
+                                  "with": {
+                                    "zone": "Battlefield",
+                                    "all": [
+                                      {
+                                        "IsTarget": 0
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

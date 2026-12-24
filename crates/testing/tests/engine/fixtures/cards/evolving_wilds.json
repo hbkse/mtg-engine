@@ -1,0 +1,57 @@
+{
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "name": "Evolving Wilds",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "Search": {
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Land"
+                  ]
+                },
+                {
+                  "Supertype": [
+                    "Basic"
+                  ]
+                }
+              ]
+            },
+            "max": {
+              "Fixed": 1
+            },
+            "destination": "BattlefieldTapped"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

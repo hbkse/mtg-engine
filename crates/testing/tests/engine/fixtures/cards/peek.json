@@ -1,0 +1,77 @@
+{
+  "oracle_id": "873abbf4-c9b5-4b8f-8cd0-613cf3b9b1d5",
+  "name": "Peek",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "LookAt": {
+                "what": {
+                  "Matching": {
+                    "zone": "Hand",
+                    "all": [
+                      {
+                        "Controller": {
+                          "TargetPlayer": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                "player": "Controller"
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

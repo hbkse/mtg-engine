@@ -1,0 +1,23 @@
+[package]
+name = "mtg-engine-card-build"
+description = "What the card store's build scripts share (reading the card data, naming cards, placing a card in its home set's shard), and the `card-store` tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mtg_engine_card_build"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+# `cargo run -p mtg-engine-card-build -- <command>`: where a card's file goes,
+# placing card files in their home set's shard, creating a shard.
+[[bin]]
+name = "card-store"
+path = "src/bin/card_store.rs"
+test = false
+
+[dependencies]
+serde_json.workspace = true

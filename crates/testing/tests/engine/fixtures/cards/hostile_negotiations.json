@@ -1,0 +1,106 @@
+{
+  "oracle_id": "c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4",
+  "name": "Hostile Negotiations",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ExileFaceDown": {
+                "TopOfLibrary": {
+                  "of": "Controller",
+                  "count": {
+                    "Fixed": 3
+                  }
+                }
+              }
+            },
+            {
+              "TrackObjects": "LastMoved"
+            },
+            {
+              "ExileFaceDown": {
+                "TopOfLibrary": {
+                  "of": "Controller",
+                  "count": {
+                    "Fixed": 3
+                  }
+                }
+              }
+            },
+            {
+              "LookAt": {
+                "what": "Tracked",
+                "player": "Controller"
+              }
+            },
+            {
+              "LookAt": {
+                "what": "LastMoved",
+                "player": "Controller"
+              }
+            },
+            {
+              "ChoosePile": {
+                "piles": [
+                  "Tracked",
+                  "LastMoved"
+                ],
+                "chooser": "Controller",
+                "chosen": "FaceUp",
+                "other": "Stay"
+              }
+            },
+            {
+              "ChoosePile": {
+                "piles": [
+                  "Tracked",
+                  "LastMoved"
+                ],
+                "chooser": "EachOpponent",
+                "chosen": "Hand",
+                "other": "Graveyard"
+              }
+            },
+            {
+              "LoseLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,74 @@
+{
+  "oracle_id": "d82929f2-57ad-45be-a834-984437046026",
+  "name": "Super Intelligence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "PlayerIs": "ControllerOfAttached"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Triggering",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of the upkeep of enchanted creature's controller, that player draws a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

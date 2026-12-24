@@ -1,0 +1,60 @@
+{
+  "oracle_id": "ededbdae-d9dc-4206-9335-d7158f2d7700",
+  "name": "Vampiric Tutor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": "Library",
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "TopOfLibrary",
+                "rest": "ShuffleLibrary"
+              }
+            },
+            {
+              "LoseLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 2
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

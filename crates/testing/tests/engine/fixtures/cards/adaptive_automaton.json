@@ -1,0 +1,98 @@
+{
+  "oracle_id": "53c730c6-2f8c-4af8-b400-b9d573a71e60",
+  "name": "Adaptive Automaton",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Construct"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "CreatureType",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [],
+            "add_chosen_type": true,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              },
+              {
+                "Source": "ChosenType"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

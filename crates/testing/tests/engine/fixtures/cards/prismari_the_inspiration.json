@@ -1,0 +1,172 @@
+{
+  "oracle_id": "258f5045-3aa7-4b95-a15f-3172577294a8",
+  "name": "Prismari, the Inspiration",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elder",
+    "Dragon"
+  ],
+  "power": 7,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": []
+                },
+                "life": 5
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward—Pay 5 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    },
+    {
+      "Static": {
+        "SpellsYouCastHave": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "SpellCast",
+                  "when": [
+                    {
+                      "Player": "You"
+                    },
+                    {
+                      "Object": {
+                        "zone": "Stack",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "CopySpell": {
+                  "spells": "Triggering",
+                  "count": {
+                    "CountEvents": {
+                      "event": {
+                        "kind": "SpellCast",
+                        "when": [
+                          {
+                            "CastBefore": "Triggering"
+                          }
+                        ]
+                      },
+                      "window": "ThisTurn"
+                    }
+                  },
+                  "except": {
+                    "name": null,
+                    "power_toughness": null,
+                    "add_types": [],
+                    "add_subtypes": [],
+                    "not_legendary": false,
+                    "counters_if": [],
+                    "keep_color": false,
+                    "add_abilities": []
+                  }
+                }
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

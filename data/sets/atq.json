@@ -1,0 +1,1793 @@
+[
+ {
+  "oracle_id": "4b889ec0-6130-4e31-bb02-03fdabd28bee",
+  "id": "ce83a3cb-467d-44f6-a051-4855c8cf52a6",
+  "lang": "en",
+  "name": "Argivian Archaeologist",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "{W}{W}, {T}: Return target artifact card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "80240b6b-d20d-4dfb-a2c5-c272c3b43a70",
+  "id": "5f604338-5ee4-4c47-ad5a-5c805c96c8de",
+  "lang": "en",
+  "name": "Argivian Blacksmith",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "{T}: Prevent the next 2 damage that would be dealt to target artifact creature this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "9bd3a4bb-cc12-4e5f-a33f-77ab0c7788db",
+  "id": "b3a5101a-ec66-4658-950c-9ad49c29b836",
+  "lang": "en",
+  "name": "Artifact Ward",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't be blocked by artifact creatures.\nPrevent all damage that would be dealt to enchanted creature by artifact sources.\nEnchanted creature can't be the target of abilities from artifact sources.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "2e61e9c0-a2b9-4a24-8cb0-5160accce183",
+  "id": "22ebd5a3-fef8-4097-b038-89a6cb38227d",
+  "lang": "en",
+  "name": "Circle of Protection: Artifacts",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}: The next time an artifact source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "6b2184ce-d6b1-411e-80ac-05a6e5993a39",
+  "id": "12ab9836-bc90-4d92-a86d-b8e1b7671aa7",
+  "lang": "en",
+  "name": "Damping Field",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players can't untap more than one artifact during their untap steps.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "7ca54a23-f8eb-4982-b4ee-7392e2f2a1b3",
+  "id": "bde037b9-4947-4ff7-8ea4-e9f1a7e4ab88",
+  "lang": "en",
+  "name": "Martyrs of Korlis",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by artifacts is dealt to this creature instead.",
+  "power": "1",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "c7076e2c-81f1-44ad-a4dd-45a01802d364",
+  "id": "da7ed8ba-3886-4779-a9b3-6892a7ed3527",
+  "lang": "en",
+  "name": "Reverse Polarity",
+  "collector_number": "7",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain X life, where X is twice the damage dealt to you so far this turn by artifacts.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "24a78116-d5e0-4e30-b192-d8bffe347a0c",
+  "id": "4be2aa3b-207b-4d21-abfb-6788520c7676",
+  "lang": "en",
+  "name": "Drafna's Restoration",
+  "collector_number": "8",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put any number of target artifact cards from target player's graveyard on top of their library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "7a756cd1-29a8-4edf-bb74-fbb5b4020022",
+  "id": "bd1f624b-e8f2-462f-838a-7cb9e8fda988",
+  "lang": "en",
+  "name": "Energy Flux",
+  "collector_number": "9",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All artifacts have \"At the beginning of your upkeep, sacrifice this artifact unless you pay {2}.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477",
+  "id": "f32373dd-06d8-45d1-8777-3b1411bcb30a",
+  "lang": "en",
+  "name": "Hurkyl's Recall",
+  "collector_number": "10",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all artifacts target player owns to their hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "9a8c8d52-1701-4ae0-9d2d-cce4e476673b",
+  "id": "e48bc89e-6da5-43da-b4e0-60d5f850199c",
+  "lang": "en",
+  "name": "Power Artifact",
+  "collector_number": "11",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nEnchanted artifact's activated abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "ad8fb78b-5ca5-4ef1-8c68-ee57d1e32fec",
+  "id": "1aa2d27b-cc25-4baa-86f4-4db45b30e2a4",
+  "lang": "en",
+  "name": "Reconstruction",
+  "collector_number": "12",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target artifact card from your graveyard to your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+  "id": "b4ff60ce-073c-46b8-807c-8b40467b960c",
+  "lang": "en",
+  "name": "Sage of Lat-Nam",
+  "collector_number": "13",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "dbe792f9-22be-4972-b418-99a6190c4421",
+  "id": "6eab6765-eba3-4844-81ca-ae37a6e903df",
+  "lang": "en",
+  "name": "Transmute Artifact",
+  "collector_number": "14",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "5c641df8-97d7-484b-8d0e-790279fd6177",
+  "id": "587d6ac8-fad8-49e0-862e-636e06628ff9",
+  "lang": "en",
+  "name": "Artifact Possession",
+  "collector_number": "15",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nWhenever enchanted artifact becomes tapped or a player activates an ability of enchanted artifact without {T} in its activation cost, this Aura deals 2 damage to that artifact's controller.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "bbb005de-bbba-458e-87c1-912a004e80da",
+  "id": "1f372950-6693-4838-80ef-8fd9aa3e0349",
+  "lang": "en",
+  "name": "Gate to Phyrexia",
+  "collector_number": "16",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Sacrifice a creature: Destroy target artifact. Activate only during your upkeep and only once each turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "cbd2d38b-6402-44b7-ba27-d854268e31d0",
+  "id": "a2f6ef2f-a3a2-4e1f-b7eb-59abc8414114",
+  "lang": "en",
+  "name": "Haunting Wind",
+  "collector_number": "17",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an artifact becomes tapped or a player activates an artifact's ability without {T} in its activation cost, this enchantment deals 1 damage to that artifact's controller.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "407a0761-7ccc-4607-8df6-e744d30a81a0",
+  "id": "21a985a9-5612-4844-982e-fd1aa6249770",
+  "lang": "en",
+  "name": "Phyrexian Gremlins",
+  "collector_number": "18",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Gremlin",
+  "oracle_text": "You may choose not to untap this creature during your untap step.\n{T}: Tap target artifact. It doesn't untap during its controller's untap step for as long as this creature remains tapped.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "cb6465f9-dcf8-4258-aa18-661ad252b58b",
+  "id": "c9fd4054-42fc-4f95-a6f7-369a5da43dd5",
+  "lang": "en",
+  "name": "Priest of Yawgmoth",
+  "collector_number": "19",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Human Cleric",
+  "oracle_text": "{T}, Sacrifice an artifact: Add an amount of {B} equal to the sacrificed artifact's mana value.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "fb8f80cc-6214-4ab9-a9a9-1873ab9feb0c",
+  "id": "5149ffff-d38f-458e-bcfa-a4b6b332a0b4",
+  "lang": "en",
+  "name": "Xenic Poltergeist",
+  "collector_number": "20",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "{T}: Until your next upkeep, target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "6c54fc14-2af8-46e8-a4dc-b2a0a88ef2e1",
+  "id": "04bbd231-0d5f-4cbf-92a7-10d2c5c4b82c",
+  "lang": "en",
+  "name": "Yawgmoth Demon",
+  "collector_number": "21",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Demon",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nFirst strike (This creature deals combat damage before creatures without first strike.)\nAt the beginning of your upkeep, you may sacrifice an artifact. If you don't, tap this creature and it deals 2 damage to you.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "2d4aedc5-31c5-4281-98e1-b0c2233c3c8a",
+  "id": "1506d99d-7b2e-4101-84a5-c950dadb263a",
+  "lang": "en",
+  "name": "Artifact Blast",
+  "collector_number": "22",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target artifact spell.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "3095f2cf-05c3-4381-929f-c526b6fc30a7",
+  "id": "2249fc40-4412-48fd-800a-7ea3678aee3f",
+  "lang": "en",
+  "name": "Atog",
+  "collector_number": "23",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Atog",
+  "oracle_text": "Sacrifice an artifact: This creature gets +2/+2 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "daa90a75-c600-41bd-9311-ec21cf51480b",
+  "id": "ffd7eb90-ae95-49df-898a-9510187bce1c",
+  "lang": "en",
+  "name": "Detonate",
+  "collector_number": "24",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact with mana value X. It can't be regenerated. Detonate deals X damage to that artifact's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "a3541870-3dc9-4571-be98-c0a2b6c468fb",
+  "id": "0848d94a-2704-460f-986b-b192dd6d26b7",
+  "lang": "en",
+  "name": "Dwarven Weaponsmith",
+  "collector_number": "25",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Artificer",
+  "oracle_text": "{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature. Activate only during your upkeep.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "ec85a375-fe38-4b11-af0e-f2b466181dd7",
+  "id": "6669d96e-9a7b-4427-a477-f4e76831f593",
+  "lang": "en",
+  "name": "Goblin Artisans",
+  "collector_number": "26",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "{T}: Flip a coin. If you win the flip, draw a card. If you lose the flip, counter target artifact spell you control that isn't the target of an ability from another creature named Goblin Artisans.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "0ec58835-de2d-4064-89a9-f92db80bc276",
+  "id": "5e34fc6b-5f00-4a22-9ee2-afc1caf99961",
+  "lang": "en",
+  "name": "Orcish Mechanics",
+  "collector_number": "27",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc",
+  "oracle_text": "{T}, Sacrifice an artifact: This creature deals 2 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "96ce2403-4607-440a-92ae-80aceb458c5d",
+  "id": "0987461a-45c0-4956-8627-cd27a7e038d0",
+  "lang": "en",
+  "name": "Shatterstorm",
+  "collector_number": "28",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all artifacts. They can't be regenerated.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "bbf183bc-d502-4432-8202-f29f60c08396",
+  "id": "5712e87a-2381-4f5b-a853-6973841f9bf1",
+  "lang": "en",
+  "name": "Argothian Pixies",
+  "collector_number": "29",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Faerie",
+  "oracle_text": "This creature can't be blocked by artifact creatures.\nPrevent all damage that would be dealt to this creature by artifact creatures.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "f3aaef18-dc32-40d6-b48c-f957aa31247f",
+  "id": "8db8882e-4db6-4e3c-9e9e-8c71d557a071",
+  "lang": "en",
+  "name": "Argothian Treefolk",
+  "collector_number": "30",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Prevent all damage that would be dealt to this creature by artifact sources.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "0d292575-c4ff-427a-953a-abc89e40caa6",
+  "id": "f8a130dc-3b1f-4fae-8459-b26bb5647fec",
+  "lang": "en",
+  "name": "Citanul Druid",
+  "collector_number": "31",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Whenever an opponent casts an artifact spell, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "8d6e39b0-a190-40a0-a8e1-ee82f477376f",
+  "id": "d2101f86-8d3c-4ba8-ac42-bd3df0644280",
+  "lang": "en",
+  "name": "Crumble",
+  "collector_number": "32",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. It can't be regenerated. That artifact's controller gains life equal to its mana value.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "a4b60080-3f80-4aeb-8bd9-7953e77aaf75",
+  "id": "39d763bd-b0a9-46ba-bcd2-9304063446f2",
+  "lang": "en",
+  "name": "Gaea's Avenger",
+  "collector_number": "33",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Gaea's Avenger's power and toughness are each equal to 1 plus the number of artifacts your opponents control.",
+  "power": "1+*",
+  "toughness": "1+*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "877d42be-f74d-4521-87b7-bb59824d0acc",
+  "id": "ae1d7b09-3a1f-410f-b330-04ae768b0455",
+  "lang": "en",
+  "name": "Powerleech",
+  "collector_number": "34",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an artifact an opponent controls becomes tapped or an opponent activates an artifact's ability without {T} in its activation cost, you gain 1 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "30ac0f06-3dd3-4827-8136-4cf8adbf9b12",
+  "id": "583a53af-2e2a-4f3f-8eab-bd874c6ed80a",
+  "lang": "en",
+  "name": "Titania's Song",
+  "collector_number": "35",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "8eca999e-f7f8-4354-b419-2df4249c4361",
+  "id": "b094f8dd-0184-41a2-9767-e848a6e4eac1",
+  "lang": "en",
+  "name": "Amulet of Kroog",
+  "collector_number": "36",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "70d90ef4-0cda-405f-abf1-734fa909efa6",
+  "id": "44a31889-6a8d-450c-a73d-381a7ff28bf9",
+  "lang": "en",
+  "name": "Armageddon Clock",
+  "collector_number": "37",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, put a doom counter on this artifact.\nAt the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.\n{4}: Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "4d18bcba-a346-445e-a182-6cc30b7e066d",
+  "id": "cdcccb0f-ce96-453b-9e82-41d87f52e58b",
+  "lang": "en",
+  "name": "Ashnod's Altar",
+  "collector_number": "38",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Sacrifice a creature: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "b5a390fd-2864-4481-84b4-41e8fac91a80",
+  "id": "aeeec853-dd3f-4ac3-8b20-c07fada8888f",
+  "lang": "en",
+  "name": "Ashnod's Battle Gear",
+  "collector_number": "39",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{2}, {T}: Target creature you control gets +2/-2 for as long as this artifact remains tapped.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "1a8072c9-e2b8-4173-af88-ed0dd64d10fe",
+  "id": "2aa5b289-36ba-49b1-a5ac-f23bf71f8241",
+  "lang": "en",
+  "name": "Ashnod's Transmogrant",
+  "collector_number": "40",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Put a +1/+1 counter on target nonartifact creature. That creature becomes an artifact in addition to its other types.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "e7b91fba-8d96-4040-95e8-f0023b65c497",
+  "id": "f7a69e35-d209-41c0-aa3c-c78414617075",
+  "lang": "en",
+  "name": "Battering Ram",
+  "collector_number": "41",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "At the beginning of combat on your turn, this creature gains banding until end of combat. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's blocking.)\nWhenever this creature becomes blocked by a Wall, destroy that Wall at end of combat.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "a1ab033f-9605-4ca2-a98b-c0b2e1599609",
+  "id": "6fb10552-dd47-4f8a-ac7c-8c2b61e56736",
+  "lang": "en",
+  "name": "Bronze Tablet",
+  "collector_number": "42",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nThis artifact enters tapped.\n{4}, {T}: Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "c7c7bffa-442d-4ba5-b778-ad394c192f27",
+  "id": "35a335bf-7358-460f-b7c9-1e8bc4300f64",
+  "lang": "en",
+  "name": "Candelabra of Tawnos",
+  "collector_number": "43",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{X}, {T}: Untap X target lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "cc1ba59c-bb70-4da9-bbd0-a466075f9053",
+  "id": "64975352-8d35-4d02-94ac-fa0c6ee12409",
+  "lang": "en",
+  "name": "Clay Statue",
+  "collector_number": "44",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "{2}: Regenerate this creature.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "3d5b71d4-ed5e-4c6d-be70-bebbb1475257",
+  "id": "1dea8c2f-4aea-478d-aee7-cba1f74edd6c",
+  "lang": "en",
+  "name": "Clockwork Avian",
+  "collector_number": "45",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying\nThis creature enters with four +1/+0 counters on it.\nAt end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.\n{X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than four. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "9be9625e-b98b-416b-aac4-9f7b2dfbd39d",
+  "id": "067c44e9-1b23-42fd-9acb-daafb62c32a2",
+  "lang": "en",
+  "name": "Colossus of Sardia",
+  "collector_number": "46",
+  "mana_cost": "{9}",
+  "cmc": 9.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nThis creature doesn't untap during your untap step.\n{9}: Untap this creature. Activate only during your upkeep.",
+  "power": "9",
+  "toughness": "9",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "aa2970c8-f2ea-4e06-8b8f-ec89af0012a0",
+  "id": "6c6df9db-0a46-40a5-ae9d-59f47dae9056",
+  "lang": "en",
+  "name": "Coral Helm",
+  "collector_number": "47",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, Discard a card at random: Target creature gets +2/+2 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "4f04603f-8f91-405b-b6ac-d2b66f05e32f",
+  "id": "720d871d-1e7b-482e-bd1e-8ec79519fb86",
+  "lang": "en",
+  "name": "Cursed Rack",
+  "collector_number": "48",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nThe chosen player's maximum hand size is four.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "727a6474-d5b5-42ab-ace3-352d28f499eb",
+  "id": "07793a71-1106-4303-b620-e403bd378020",
+  "lang": "en",
+  "name": "Dragon Engine",
+  "collector_number": "49",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Dragon Construct",
+  "oracle_text": "{2}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+  "id": "bb6af436-bcfd-4d47-a1aa-e84b587a725a",
+  "lang": "en",
+  "name": "Feldon's Cane",
+  "collector_number": "50",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Exile this artifact: Shuffle your graveyard into your library.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "95197f8f-c24e-4d13-a106-7186b3cc59e0",
+  "id": "856be1dd-a20b-49c2-be9d-7db76c7efd8b",
+  "lang": "en",
+  "name": "Golgothian Sylex",
+  "collector_number": "51",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Each nontoken permanent with a name originally printed in the Antiquities expansion is sacrificed by its controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "23f73983-0337-4464-8817-5f7596d65b38",
+  "id": "4c7a7348-c82e-453c-975c-e5365e152a3a",
+  "lang": "en",
+  "name": "Grapeshot Catapult",
+  "collector_number": "52",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{T}: This creature deals 1 damage to target creature with flying.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "d416a4ed-9f16-4a8b-8aee-03c630e1eb6c",
+  "id": "a5f23039-45ca-4c15-af50-bfd40ea26453",
+  "lang": "en",
+  "name": "Ivory Tower",
+  "collector_number": "53",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "32d9fd98-142b-41d2-b8f0-40ae1d4cb991",
+  "id": "5a5b7c5a-ee63-4a1b-9a0f-fb0a309168df",
+  "lang": "en",
+  "name": "Jalum Tome",
+  "collector_number": "54",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{2}, {T}: Draw a card, then discard a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "2f578020-9b39-4c61-8b0b-6d29187e022a",
+  "id": "b28ba599-5299-4831-a118-1712ada10ef6",
+  "lang": "en",
+  "name": "Mightstone",
+  "collector_number": "55",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Attacking creatures get +1/+0.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+  "id": "107646bc-2181-49f4-8821-1eaa46291855",
+  "lang": "en",
+  "name": "Millstone",
+  "collector_number": "56",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Target player mills two cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "18b1f96f-de35-4f0a-8b0e-81576471fd15",
+  "id": "8f6b4652-a1d4-418f-a89b-6a977a920a9e",
+  "lang": "en",
+  "name": "Mishra's War Machine",
+  "collector_number": "57",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)\nAt the beginning of your upkeep, this creature deals 3 damage to you unless you discard a card. If it deals damage to you this way, tap it.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "299ea6dd-79eb-4c25-a05d-ff6fcad663cf",
+  "id": "1ba61ccd-4429-4f7c-b9f3-30867878d88e",
+  "lang": "en",
+  "name": "Obelisk of Undoing",
+  "collector_number": "58",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{6}, {T}: Return target permanent you both own and control to your hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "598f948b-bdd3-490f-b3e9-f0f9dc470522",
+  "id": "d77fe8e2-8438-473e-ace5-01baddd2c4ed",
+  "lang": "en",
+  "name": "Onulet",
+  "collector_number": "59",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+  "id": "59cc9bdb-7cf2-4795-bac7-ffff605c9eb0",
+  "lang": "en",
+  "name": "Ornithopter",
+  "collector_number": "60",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "0",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "dccf2ca8-8c87-41c9-8373-351859396d05",
+  "id": "ab9d0e3f-cf7c-41f8-bcd7-bb08ea8cc2f8",
+  "lang": "en",
+  "name": "Primal Clay",
+  "collector_number": "61",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "As this creature enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Wall artifact creature with defender in addition to its other types. (A creature with defender can't attack.)",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "193c1671-328e-4f9c-836e-055f46c3aab0",
+  "id": "0fd7c711-3ff4-4691-914f-242e6737066c",
+  "lang": "en",
+  "name": "Rakalite",
+  "collector_number": "62",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}: Prevent the next 1 damage that would be dealt to any target this turn. Return this artifact to its owner's hand at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "11720db4-5b6b-49ba-bf31-4d944921d6f1",
+  "id": "d5bb2093-78a8-4a6c-abe7-9a5afc181ec5",
+  "lang": "en",
+  "name": "Rocket Launcher",
+  "collector_number": "63",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}: This artifact deals 1 damage to any target. Destroy this artifact at the beginning of the next end step. Activate only if you've controlled this artifact continuously since the beginning of your most recent turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "82a6d89d-9215-4540-b7d5-26cdd6afb05b",
+  "id": "cc278af4-b60d-41b7-b9d7-36c8aefca1a7",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "64",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "As this creature enters, choose a number between 0 and 7.\nAt the beginning of your upkeep, you may choose a number between 0 and 7.\nShapeshifter's power is equal to the last chosen number and its toughness is equal to 7 minus that number.",
+  "power": "*",
+  "toughness": "7-*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "52c53132-146a-4912-8e0f-1d4d9937fff3",
+  "id": "a6bf858d-bba9-4a16-9045-55384b1de633",
+  "lang": "en",
+  "name": "Staff of Zegon",
+  "collector_number": "65",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Target creature gets -2/-0 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "9a28d53e-c789-47de-8f3e-a251843ac596",
+  "id": "a64d4f93-0c04-4078-aec0-7e9de92f260f",
+  "lang": "en",
+  "name": "Su-Chi",
+  "collector_number": "66",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, add {C}{C}{C}{C}.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "691896d7-9894-4845-be1d-08b053897fdb",
+  "id": "6d7a2718-301f-4191-b348-0c44c7c07d43",
+  "lang": "en",
+  "name": "Tablet of Epityr",
+  "collector_number": "67",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an artifact you control is put into a graveyard from the battlefield, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "05f20087-416f-4928-a0ab-6d0d2ca2ad05",
+  "id": "c27bc1de-8246-4dc8-af51-ec21def9e226",
+  "lang": "en",
+  "name": "Tawnos's Coffin",
+  "collector_number": "68",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{3}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "2138533a-d33c-477a-9765-7369d1ec30b0",
+  "id": "978f09dd-121a-4da5-ba16-5c03fbdce084",
+  "lang": "en",
+  "name": "Tawnos's Wand",
+  "collector_number": "69",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Target creature with power 2 or less can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "f07f98bb-4190-4643-aeb9-c5eaf358c97c",
+  "id": "3035cead-a501-4204-9154-5fd648577d32",
+  "lang": "en",
+  "name": "Tawnos's Weaponry",
+  "collector_number": "70",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{2}, {T}: Target creature gets +1/+1 for as long as this artifact remains tapped.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "85255c26-4e74-4cf0-91a6-78ddba5abdc6",
+  "id": "23eb19f9-2e8f-4bf0-9bf8-868e6da70e2d",
+  "lang": "en",
+  "name": "Tetravus",
+  "collector_number": "71",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Flying\nThis creature enters with three +1/+1 counters on it.\nAt the beginning of your upkeep, you may remove any number of +1/+1 counters from this creature. If you do, create that many 1/1 colorless Tetravite artifact creature tokens. They each have flying and \"This token can't be enchanted.\"\nAt the beginning of your upkeep, you may exile any number of tokens created with this creature. If you do, put that many +1/+1 counters on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "3d873e1d-4fac-42c4-bb31-77e76099e1ef",
+  "id": "ec0686ba-1277-4412-a397-7a6227808311",
+  "lang": "en",
+  "name": "The Rack",
+  "collector_number": "72",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is 3 minus the number of cards in their hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "74f67dcf-5afb-45aa-8d4b-3cdb23f6f2a1",
+  "id": "a79c99e1-722a-44b6-8fa3-2be3f0c193d8",
+  "lang": "en",
+  "name": "Triskelion",
+  "collector_number": "73",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with three +1/+1 counters on it.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "1cfeb5c4-a2d0-4872-a907-a6d484be85a5",
+  "id": "448e1811-fb16-4390-ac22-b7066a4a019c",
+  "lang": "en",
+  "name": "Urza's Avenger",
+  "collector_number": "74",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "{0}: This creature gets -1/-1 and gains your choice of banding, flying, first strike, or trample until end of turn. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "fde25440-1810-46ba-a112-b54091593b66",
+  "id": "f3728537-86d3-42be-9046-90bba1bfafc1",
+  "lang": "en",
+  "name": "Urza's Chalice",
+  "collector_number": "75",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts an artifact spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "57f0c89c-79ad-4786-9497-c7e668620fc0",
+  "id": "438f0c61-a61d-4a9e-b21f-4e86420c7913",
+  "lang": "en",
+  "name": "Urza's Miter",
+  "collector_number": "76",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an artifact you control is put into a graveyard from the battlefield, if it wasn't sacrificed, you may pay {3}. If you do, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "ed836d84-ff1e-4af8-b4b8-314569b3faec",
+  "id": "b1dda179-c49a-4995-ba5a-db93ac43dbe7",
+  "lang": "en",
+  "name": "Wall of Spears",
+  "collector_number": "77",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFirst strike",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "First strike",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "004584f8-fd89-4a3e-9782-c117dbe1532b",
+  "id": "46adf48f-99d2-440e-9129-794584c1ea21",
+  "lang": "en",
+  "name": "Weakstone",
+  "collector_number": "78",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Attacking creatures get -1/-0.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "645571f1-a775-4834-8b79-8852d38c9587",
+  "id": "27cf53e3-76f6-4831-800e-1259394d779d",
+  "lang": "en",
+  "name": "Yotian Soldier",
+  "collector_number": "79",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Soldier",
+  "oracle_text": "Vigilance",
+  "power": "1",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "5963e0ef-e0bc-4611-ad4f-813a4c0eacfb",
+  "id": "a696c5b6-f216-454d-8029-74e84bbd1428",
+  "lang": "en",
+  "name": "Mishra's Factory",
+  "collector_number": "80a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land.\n{T}: Target Assembly-Worker creature gets +1/+1 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "ba284fe6-bb29-455c-8321-9714a0cdc05e",
+  "id": "135de5c7-6ac9-4b68-8f1a-97f120a4b125",
+  "lang": "en",
+  "name": "Mishra's Workshop",
+  "collector_number": "81",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "d21a89eb-7c5b-459a-acc7-12b20b13bf79",
+  "id": "e7880157-7f27-4f1b-9cdc-ab36a6252376",
+  "lang": "en",
+  "name": "Strip Mine",
+  "collector_number": "82a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Destroy target land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+  "id": "ddf85792-470b-4b42-99ac-9cb43a575523",
+  "lang": "en",
+  "name": "Urza's Mine",
+  "collector_number": "83a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Urza's Mine",
+  "oracle_text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "e11966cd-2ee3-4df4-b099-abf42dcdf0db",
+  "id": "94896e0b-859c-47e4-bf27-35ed37b841e0",
+  "lang": "en",
+  "name": "Urza's Power Plant",
+  "collector_number": "84a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Urza's Power-Plant",
+  "oracle_text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ },
+ {
+  "oracle_id": "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+  "id": "8ed85655-fc59-4a57-bcf9-75e1899dff78",
+  "lang": "en",
+  "name": "Urza's Tower",
+  "collector_number": "85a",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Urza's Tower",
+  "oracle_text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "atq",
+  "set_name": "Antiquities"
+ }
+]

@@ -1,0 +1,1523 @@
+//! Mana: the mana abilities a player could activate to pay a cost, and
+//! the search for mana sources that pay for an action (auto-tapping),
+//! which tries each candidate payment with `apply` itself.
+
+use super::abilities::{ManaOptionsPaidWith, mana_options_paid_with};
+use super::combinations;
+use super::costs::{CostChoice, CostChoiceKind, cost_choices, first_payment};
+use super::describe::describe_mana_ability;
+use crate::ability::{Ability, ActivatedAbility, Cost};
+use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment};
+use crate::card::CardType;
+use crate::effect::{Effect, ManaProduce};
+use crate::engine::casting::objects_paid;
+use crate::error::InvalidAction;
+use crate::i18n::tr;
+use crate::ids::{ObjectId, PlayerId};
+use crate::mana::{ManaSymbol, ManaType};
+use crate::state::GameState;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+/// A mana ability the client can list in a `Payment`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct ManaSourceOption {
+    pub object: ObjectId,
+    pub ability: usize,
+    pub name: String,
+    pub description: String,
+    /// For "add one mana of any color"-style abilities: the choices. For
+    /// one adding fixed mana of several types (`produces`), the choices a
+    /// triggered mana ability gives ("add one mana of any type that land
+    /// produced", rule 106.12a), if one does.
+    pub options: Vec<ManaType>,
+    /// For fixed-mana abilities ("{T}: Add {B}"): the mana it adds.
+    pub produces: Vec<ManaType>,
+    /// "Add N mana in any combination of colors" (rule 106.1a): N, the
+    /// number of colors (among `options`) to name in the payment's
+    /// `AdditionalCost::ManaCombination`; 0 for other abilities.
+    pub combination: u32,
+    /// Rule 106.1a: "two mana of any one color and two mana of any other
+    /// color", "two mana of different colors": how much of the `combination`
+    /// is of each color, no color twice (`[2, 2]`, `[1, 1]`); empty when its
+    /// colors are free.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub combination_counts: Vec<u32>,
+    /// Rule 106.12a: with a `combination`: when the colors named for it are
+    /// of several types, one of them is to be chosen too (`ManaSource::
+    /// mana_choice`), the one a triggered mana ability adds ("one mana of any
+    /// type that land produced").
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub asks_type: bool,
+    /// The types the ability itself offers, apart from `options`
+    /// ([`super::AbilityInfo::own_mana_options`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub own_options: Vec<ManaType>,
+    /// Rules 106.3 / 107.4h: the source is a snow permanent, so its mana
+    /// can pay {S}.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub snow: bool,
+    /// "Choose a player. That player adds ..." (rules 605.3a, 106.4): the
+    /// players it may add its mana for, named in the payment's
+    /// `AdditionalCost::ManaAbilityPlayer` (none named: the activator);
+    /// empty when it adds mana for its activator only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub players: Vec<PlayerId>,
+    /// Rule 605.3b: for a mana ability that chooses objects as it resolves
+    /// ("reveal any number of creature cards ... from your hand. Add {G}
+    /// for each card revealed this way"), the objects it may choose, named
+    /// in the payment's `AdditionalCost::ManaAbilityChoice` (none named:
+    /// none chosen); empty otherwise.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub choices: Vec<ObjectId>,
+    /// How many of `choices` it chooses at most (0 when it chooses none).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub choice_count: u32,
+    /// Rules 605.1b / 605.4a: the permanents whose triggered mana ability
+    /// "may add" mana as this taps its source for mana: each does unless
+    /// the payment names it in `AdditionalCost::DeclineTriggeredMana`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub optional_mana_from: Vec<ObjectId>,
+    /// Rules 602.2b / 605.3a: what its own costs need named ("sacrifice a
+    /// creature"), in the payment's `ManaSource::costs`, each with its
+    /// candidates as things stand (as [`super::AbilityInfo::costs`]). Not
+    /// among them in the end: an object another source listed before it, or
+    /// the card being cast, which is on the stack by then (601.2a).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub costs: Vec<CostChoice>,
+    /// Rule 106.7: the types of `options` each object that may pay `costs`
+    /// gives, for "any type the sacrificed land could produce"
+    /// ([`super::AbilityInfo::mana_options_paid_with`]); empty otherwise.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options_paid_with: Vec<ManaOptionsPaidWith>,
+}
+
+impl ManaSourceOption {
+    /// Rule 106.1a: every combination of colors its `combination_counts`
+    /// allow; none when its colors are free.
+    pub fn different_colors(&self) -> Vec<Vec<ManaType>> {
+        match self.combination_counts.is_empty() {
+            true => vec![],
+            false => crate::effect::different_colors(&self.options, &self.combination_counts),
+        }
+    }
+
+    /// Whether activating it needs something named for its own costs
+    /// (`ManaSource::costs`): one that isn't optional, nor "or pay [mana]".
+    pub fn names_objects(&self) -> bool {
+        self.costs.iter().any(|c| {
+            !c.optional
+                && c.mana.is_none()
+                && (c.count > 0 || c.power.is_some_and(|p| p > 0) || c.mana_value.is_some())
+        })
+    }
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// Rule 106.1a: how many mana an "any combination of colors" ability adds
+/// (0 for any other effect); rule 107.3a: with `x`, the X announced for
+/// its cost ("add X mana in any combination of colors"), else the X of its
+/// source.
+pub(crate) fn combination_count(
+    state: &GameState,
+    by: PlayerId,
+    source: ObjectId,
+    ability: &ActivatedAbility,
+    x: Option<u32>,
+) -> u32 {
+    match ability.effect.mana_produced() {
+        // Rule 106.5: with no color to choose ("of its colors", all
+        // colorless), no mana.
+        Some(ManaProduce::AnyCombination { .. })
+            if combination_options(state, by, source, &ability.effect).is_empty() =>
+        {
+            0
+        }
+        // Rule 106.12b: "it produces mana of a color of your choice
+        // instead": that one choice is made (`GameState::mana_choices`).
+        Some(ManaProduce::AnyCombination { .. } | ManaProduce::DifferentColors { .. })
+            if !state.replaced_mana_choices(by, source, ability).is_empty() =>
+        {
+            0
+        }
+        Some(ManaProduce::AnyCombination { count, .. }) => match x {
+            Some(x) => {
+                let mut ctx = crate::state::ResolutionContext::new(by, source);
+                ctx.x = x;
+                crate::engine::resolve::amount(state, &ctx, count).max(0) as u32
+            }
+            None => state.evaluate_amount(count, by, Some(source)).max(0) as u32,
+        },
+        Some(ManaProduce::DifferentColors { counts, .. }) => counts.iter().sum(),
+        _ => 0,
+    }
+}
+
+/// Rule 106.1a: how much of a combination is of each color, no color twice
+/// (`ManaSourceOption::combination_counts`).
+pub(crate) fn combination_counts(effect: &Effect) -> Vec<u32> {
+    match effect.mana_produced() {
+        Some(ManaProduce::DifferentColors { counts, .. }) => counts.clone(),
+        _ => vec![],
+    }
+}
+
+/// Rule 106.1a: the types each mana of an "any combination" ability may
+/// be (the five colors, or the types it names).
+pub(crate) fn combination_options(
+    state: &GameState,
+    by: PlayerId,
+    source: ObjectId,
+    effect: &Effect,
+) -> Vec<ManaType> {
+    match effect.mana_produced() {
+        Some(ManaProduce::AnyCombination {
+            options, colors_of, ..
+        }) => state.combination_types(
+            options,
+            colors_of.as_ref(),
+            crate::engine::asker::Asker::new(by, Some(source)),
+        ),
+        Some(ManaProduce::DifferentColors { options, .. }) => options.clone(),
+        _ => vec![],
+    }
+}
+
+/// The mana abilities `player` could activate to pay a cost: those of
+/// their permanents and those of others' that any player may activate (a
+/// tapped one's only when its cost doesn't tap it, rule
+/// 605.1a: "Sacrifice a Goblin: Add {R}" works while it's tapped), then
+/// those of cards in their hand that function only there (rules 605.1a,
+/// 113.6j: "exile this card from your hand: add {R}").
+///
+/// While an effect has them play a card with mana only from certain sources,
+/// only those.
+pub fn mana_sources(state: &GameState, player: PlayerId) -> Vec<ManaSourceOption> {
+    let _layers = state.layer_session();
+    let only_from = crate::engine::casting::forced_play_mana(state, player);
+    let mut out = vec![];
+    let permanents = state.permanents().map(|o| (o, false));
+    let in_hand = state
+        .player(player)
+        .hand
+        .iter()
+        .filter_map(|id| state.object(*id))
+        .map(|o| (o, true));
+    for (obj, from_hand) in permanents.chain(in_hand) {
+        if only_from.is_some_and(|f| {
+            !crate::engine::targets::object_matches(
+                state,
+                f,
+                obj.id,
+                crate::engine::asker::Asker::new(player, None),
+            )
+        }) {
+            continue;
+        }
+        for (i, a) in state.ability_list(obj.id).iter().enumerate() {
+            let Ability::Activated(a) = a else { continue };
+            // Rule 602.5e: "activate only as an instant": not to pay a cost.
+            if !a.mana_ability || a.only_as_instant || a.functions_only_from_hand() != from_hand {
+                continue;
+            }
+            // Rules 602.2 / 602.1b: its controller, or whoever it says
+            // ("any player may activate this ability").
+            if !from_hand && !crate::engine::casting::is_activator(state, obj, a, player) {
+                continue;
+            }
+            // Rule 602.2b: a tapped permanent can't pay {T} again.
+            if obj.tapped && a.costs.iter().any(|c| matches!(c, Cost::Tap)) {
+                continue;
+            }
+            let combination = combination_count(state, player, obj.id, a, None);
+            // Every kind of mana listed (no `_` arm), so a new one fails to
+            // compile here until someone decides whether the client chooses.
+            let (options, produces) = match a.effect.mana_produced() {
+                // Rule 106.12b: a type a replacement effect has them choose.
+                // Also of an ability whose mana depends on a condition.
+                _ if !state.replaced_mana_choices(player, obj.id, a).is_empty() => {
+                    (state.mana_choices_of_ability(player, obj.id, a), vec![])
+                }
+                // Rule 106.1a: the colors of each mana, named in the payment's
+                // `AdditionalCost::ManaCombination`.
+                Some(ManaProduce::AnyCombination { .. } | ManaProduce::DifferentColors { .. }) => (
+                    combination_options(state, player, obj.id, &a.effect),
+                    vec![],
+                ),
+                // "Add {B} or {R}", "any color", "any one color, N of it",
+                // "any color that ... could produce" (rule 106.7): the
+                // engine lists the choices (`ManaSource::mana_choice`).
+                Some(
+                    ManaProduce::Choice { .. }
+                    | ManaProduce::ChoiceCounted { .. }
+                    | ManaProduce::ChoiceOrChosenColor { .. }
+                    | ManaProduce::CircledColors
+                    | ManaProduce::CouldProduce { .. },
+                ) => (state.mana_choices_of_ability(player, obj.id, a), vec![]),
+                // As replaced (rule 106.12b), when that can come out only
+                // one way.
+                Some(ManaProduce::Fixed(mana)) => {
+                    let mut replaced = crate::engine::replacement::possible_replaced_mana(
+                        state,
+                        obj.id,
+                        player,
+                        a.costs.contains(&Cost::Tap),
+                        mana.clone(),
+                    );
+                    match (replaced.pop_first(), replaced.is_empty()) {
+                        (Some(only), true) => (vec![], only),
+                        _ => (vec![], mana.clone()),
+                    }
+                }
+                // No choice as it's activated: the engine works out the mana
+                // (a hybrid symbol's half, 106.8, is asked as it resolves).
+                Some(
+                    ManaProduce::ChosenColor { .. }
+                    | ManaProduce::NotedType
+                    | ManaProduce::NotedTypeAndAmount
+                    | ManaProduce::Per { .. }
+                    | ManaProduce::OneOfTypesProduced
+                    | ManaProduce::AnyOfTypesProduced { .. }
+                    | ManaProduce::ManaCostOf(_)
+                    | ManaProduce::ColoredSymbolsOf(_)
+                    | ManaProduce::EachColorAmong(_)
+                    | ManaProduce::CommanderColorIdentity
+                    | ManaProduce::Symbols(_),
+                )
+                | None => (vec![], vec![]),
+            };
+            // Rule 106.12a: the type a triggered mana ability adds ("one mana
+            // of any type that land produced"), when it has no other choice.
+            let options = if options.is_empty() && combination == 0 {
+                crate::engine::casting::triggered_type_choices(state, obj.id, a, player, &[])
+            } else {
+                options
+            };
+            let asks_type = combination > 0 && asks_type(state, obj.id, a, player, &options);
+            // Rule 605.3b: a choice it makes as it resolves.
+            let (choices, choice_count) = match crate::engine::casting::mana_ability_choose(a) {
+                Some(Effect::ChooseObjects { filter, count, .. }) => (
+                    state.objects_matching(filter, player, Some(obj.id)),
+                    state.evaluate_amount(count, player, Some(obj.id)).max(0) as u32,
+                ),
+                _ => (vec![], 0),
+            };
+            out.push(ManaSourceOption {
+                object: obj.id,
+                ability: i,
+                name: obj.card.name.clone(),
+                description: describe_mana_ability(a),
+                options,
+                produces,
+                combination,
+                combination_counts: match combination {
+                    0 => vec![],
+                    _ => combination_counts(&a.effect),
+                },
+                asks_type,
+                own_options: state.own_mana_choices(player, obj.id, a),
+                snow: state
+                    .characteristics_arc(obj.id)
+                    .is_some_and(|c| c.supertypes.contains(&crate::card::Supertype::Snow)),
+                players: if crate::engine::casting::chooses_mana_player(a) {
+                    state.players_in_game().collect()
+                } else {
+                    vec![]
+                },
+                choices,
+                choice_count,
+                optional_mana_from: crate::engine::casting::optional_triggered_mana(
+                    state, obj.id, a,
+                ),
+                costs: {
+                    let mut costs = a.costs.clone();
+                    costs.extend(crate::engine::casting::costs_added_to_activation(
+                        state, a, player, obj.id,
+                    ));
+                    cost_choices(state, player, obj.id, &costs)
+                },
+                options_paid_with: mana_options_paid_with(state, player, obj.id, a),
+            });
+        }
+    }
+    out
+}
+
+/// Rule 106.12a: whether a triggered mana ability of "any type that land
+/// produced" asks `player` for one as `ability` adds a combination of
+/// several of `colors`.
+pub(crate) fn asks_type(
+    state: &GameState,
+    source: ObjectId,
+    ability: &ActivatedAbility,
+    player: PlayerId,
+    colors: &[ManaType],
+) -> bool {
+    !crate::engine::casting::triggered_type_choices(state, source, ability, player, colors)
+        .is_empty()
+}
+
+/// The color or type of one mana that a triggered mana ability adds as a
+/// permanent is tapped for mana ([`triggered_mana_asked`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct TriggeredManaAsk {
+    /// The permanent whose ability it is (one listed in
+    /// `optional_mana_from` adds nothing once declined, but keeps its place).
+    pub by: ObjectId,
+    pub options: Vec<ManaType>,
+}
+
+/// Rules 106.1a / 605.3b / 605.4a: what the triggered mana abilities ("its
+/// controller adds an additional one mana of any color") ask for as `player`
+/// activates mana ability `ability` of `source`, with the type
+/// (`mana_choice`) and colors (`combination`) chosen for its own mana: one
+/// for each mana, in the order `AdditionalCost::TriggeredManaChoice` names
+/// them. Any not named there is `mana_choice` where that's an option, else
+/// the engine takes one: a client names them all.
+pub fn triggered_mana_asked(
+    state: &GameState,
+    player: PlayerId,
+    source: ObjectId,
+    ability: usize,
+    mana_choice: Option<ManaType>,
+    combination: &[ManaType],
+) -> Vec<TriggeredManaAsk> {
+    let _layers = state.layer_session();
+    let abilities = state.ability_list(source);
+    let Some(Ability::Activated(a)) = abilities.get(ability) else {
+        return vec![];
+    };
+    crate::engine::casting::triggered_mana_asked(state, source, a, player, mana_choice, combination)
+        .into_iter()
+        .map(|(by, options)| TriggeredManaAsk { by, options })
+        .collect()
+}
+
+/// A way to choose the mana of a mana ability, and of the triggered ones
+/// it sets off.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ManaWay {
+    /// `ManaSource::mana_choice`.
+    pub mana_choice: Option<ManaType>,
+    /// What it names in the payment's `additional`.
+    pub named: Vec<AdditionalCost>,
+}
+
+/// `way`, once for each choice of colors for the triggered mana abilities
+/// that ask for them as `source` is activated that way; just `way` when
+/// none does.
+pub fn with_triggered_mana(
+    state: &GameState,
+    player: PlayerId,
+    source: &ManaSourceOption,
+    combination: &[ManaType],
+    way: ManaWay,
+) -> Vec<ManaWay> {
+    let (object, ability) = (source.object, source.ability);
+    let choice = way.mana_choice;
+    let asked = triggered_mana_asked(state, player, object, ability, choice, combination);
+    if asked.iter().all(|a| a.options.len() < 2) {
+        return vec![way];
+    }
+    let mut all: Vec<Vec<ManaType>> = vec![vec![]];
+    for ask in &asked {
+        all = all
+            .into_iter()
+            .flat_map(|named| {
+                ask.options.iter().map(move |m| {
+                    let mut named = named.clone();
+                    named.push(*m);
+                    named
+                })
+            })
+            .collect();
+    }
+    all.into_iter()
+        .map(|mana| {
+            let mut way = way.clone();
+            way.named.push(AdditionalCost::TriggeredManaChoice {
+                source: object,
+                mana,
+            });
+            way
+        })
+        .collect()
+}
+
+/// How many candidate payments `auto_payment` tries before giving up.
+pub(crate) const AUTO_PAY_BUDGET: usize = 20_000;
+
+/// Finds mana sources that pay for `action` (a `CastSpell`,
+/// `ActivateAbility`, `Plot`, `Foretell`, `Suspend`, `TurnFaceUp` (rule 708.7),
+/// `TakeSpecialAction`, `Unlock`, `PayCost`, or a `DeclareAttackers` /
+/// `DeclareBlockers` with a cost to attack or block, rules 508.1h /
+/// 509.1d), the way a client would auto-tap: mana
+/// already floating first, then the fewest sources, lands before other
+/// permanents. Returns the action with its payment's `mana_sources` filled
+/// in (anything else in the payment is kept), or `Err` with the engine's
+/// reason when no choice of sources works. Each candidate is tried with
+/// `apply`, so what it returns is accepted.
+///
+/// It pays with mana only: the permanents or cards a cost-paying keyword
+/// pays with (convoke, improvise, delve) are the player's choice, named in
+/// the action (`cast_info`'s `costs`) and kept; `cast_action` also tries
+/// them (`find_payment_with_keyword_payers`).
+///
+/// A mana ability whose own cost names objects ("Tap an untapped Elf you
+/// control: Add {G}") is used only when nothing else pays, and one that
+/// gives them up ("Sacrifice a creature: ...", a discard, an exile) never:
+/// the player names it (`ManaSource::costs`).
+pub fn auto_payment(state: &GameState, action: &GameAction) -> Result<GameAction, String> {
+    find_payment(state, action, AUTO_PAY_BUDGET)
+}
+
+/// The payment an action carries, if it has one.
+fn payment_mut(a: &mut GameAction) -> Option<&mut Payment> {
+    match a {
+        GameAction::CastSpell { payment, .. }
+        | GameAction::ActivateAbility { payment, .. }
+        | GameAction::Plot { payment, .. }
+        | GameAction::Foretell { payment, .. }
+        | GameAction::Suspend { payment, .. }
+        | GameAction::TurnFaceUp { payment, .. }
+        | GameAction::TakeSpecialAction { payment, .. }
+        | GameAction::PutCompanionIntoHand { payment, .. }
+        | GameAction::Unlock { payment, .. }
+        | GameAction::DeclareAttackers { payment, .. }
+        | GameAction::DeclareBlockers { payment, .. } => Some(payment),
+        GameAction::PayCost {
+            payment: Some(payment),
+            ..
+        } => Some(payment),
+        // No payment. Listed one by one (no `_` arm) so an action gaining a
+        // payment fails to compile here until it's auto-paid too.
+        GameAction::PayCost { payment: None, .. }
+        | GameAction::PassPriority { .. }
+        | GameAction::PlayLand { .. }
+        | GameAction::AssignCombatDamage { .. }
+        | GameAction::ChooseObjects { .. }
+        | GameAction::ChooseTargets { .. }
+        | GameAction::ChooseOption { .. }
+        | GameAction::ChooseName { .. }
+        | GameAction::KeepHand { .. }
+        | GameAction::Mulligan { .. }
+        | GameAction::Concede { .. } => None,
+        // Rule 616.1e: the client pays the action it wraps, then wraps it.
+        GameAction::WithReplacementOrder { .. } => None,
+    }
+}
+
+/// Rules 107.4f / 118.13: the symbols of the mana cost `action` pays (its
+/// other choices made) that may each be paid with 2 life, by
+/// `Payment::phyrexian_life`: Phyrexian ones, and those an effect lets its
+/// player pay life for. Found by `apply`'s own refusal to pay life for too
+/// many, so they're those of the total cost as it's determined (601.2f).
+pub fn life_payable_symbols(state: &GameState, action: &GameAction) -> Vec<ManaSymbol> {
+    symbols_payable_with_life(state, action).unwrap_or_default()
+}
+
+/// [`life_payable_symbols`]; `None` when `action` is refused before its
+/// cost is reached (a choice the cost depends on is still to be made).
+fn symbols_payable_with_life(state: &GameState, action: &GameAction) -> Option<Vec<ManaSymbol>> {
+    let mut probe = action.clone();
+    let payment = payment_mut(&mut probe)?;
+    payment.mana_sources.clear();
+    payment.life_for.clear();
+    payment.phyrexian_life = u32::MAX;
+    match crate::apply(state, probe, &ApplyFlags::NONE) {
+        Err(InvalidAction::NotPayableWithLife { payable, .. }) => Some(payable),
+        _ => None,
+    }
+}
+
+/// How much of a cost may be paid with life (`life_payable`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct LifePayable {
+    /// How many of its symbols may each be paid with 2 life: the most
+    /// `Payment::phyrexian_life` can be.
+    pub count: u32,
+    /// The words that offer it; none when there are none.
+    #[serde(default)]
+    pub label: Option<String>,
+}
+
+/// Rules 107.4f / 118.13: how many symbols of the cost `action` pays may be
+/// paid with life, for the ways and additional costs it names so far; its
+/// targets may still be missing. `None` when that can't be told yet.
+pub fn life_payable(state: &GameState, action: &GameAction) -> Option<LifePayable> {
+    let symbols = symbols_payable_with_life(state, action)?;
+    Some(LifePayable {
+        count: symbols.len() as u32,
+        label: life_label(&symbols),
+    })
+}
+
+/// The words offering to pay 2 life for each of `symbols`.
+pub(super) fn life_label(symbols: &[ManaSymbol]) -> Option<String> {
+    match symbols {
+        [] => None,
+        [symbol] => Some(tr!("cast-phyrexian-one", symbol = symbol.to_string())),
+        all if all.iter().all(|s| s.is_phyrexian()) => Some(tr!("cast-phyrexian-several")),
+        _ => Some(tr!("cast-life-for-mana-several")),
+    }
+}
+
+/// `action` paying these symbols of its cost with life (`payable`: all that
+/// may be), naming them only when others could be paid instead.
+pub fn paying_life_for(
+    action: &GameAction,
+    symbols: &[ManaSymbol],
+    payable: &[ManaSymbol],
+) -> GameAction {
+    let mut action = action.clone();
+    if let Some(p) = payment_mut(&mut action) {
+        p.phyrexian_life = symbols.len() as u32;
+        p.life_for = if payable.starts_with(symbols) {
+            vec![]
+        } else {
+            symbols.to_vec()
+        };
+    }
+    action
+}
+
+/// The search behind [`auto_payment`]: `action` with mana sources that
+/// make it legal, trying at most `budget` candidates for each choice of
+/// symbols paid with life. Rules 107.4f / 119.4: mana pays them when it can;
+/// otherwise 2 life each, one more symbol at a time (from the number the
+/// action already pays with life).
+pub(crate) fn find_payment(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+) -> Result<GameAction, String> {
+    search_payment(state, action, budget, false)
+}
+
+/// [`find_payment`], also paying with what lets permanents or cards pay
+/// part of a cost in place of mana (rules 702.51a convoke: untapped
+/// creatures; 702.126a improvise: untapped artifacts; 702.66a delve: cards
+/// exiled from the graveyard; 602.1e: creatures tapped rather than paying
+/// an activation cost's mana) when the action names none of that kind, and,
+/// when nothing else pays, with mana abilities that give objects up
+/// ("Sacrifice a creature: Add ..."): whether it can be done at all
+/// (`can_cast`, `can_activate`).
+pub(crate) fn find_payment_with_keyword_payers(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+) -> Result<GameAction, String> {
+    search_payment(state, action, budget, true)
+}
+
+fn search_payment(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+    keywords: bool,
+) -> Result<GameAction, String> {
+    // Rule 601.3: cast by the permission it names, on its terms.
+    let named;
+    let state = match action {
+        GameAction::CastSpell {
+            player,
+            card: crate::action::CardToPlay::Object(card),
+            permission: Some(source),
+            ..
+        } => {
+            named = super::played_by(state, *player, *card, *source);
+            &named
+        }
+        _ => state,
+    };
+    let first = match search_life_payment(state, action, budget, keywords, &[]) {
+        Ok(paid) => return Ok(paid),
+        Err(NoPayment::Settled(e)) => return Err(e),
+        Err(NoPayment::NoneFound(e)) => e,
+    };
+    // Nothing else pays.
+    let naming = sources_naming_objects(state, action, keywords);
+    if naming.is_empty() {
+        return Err(first);
+    }
+    search_life_payment(state, action, budget, keywords, &naming).map_err(|_| first)
+}
+
+/// Why no payment was found, in words.
+enum NoPayment {
+    /// The action fails whatever pays for it.
+    Settled(String),
+    /// None of the ways tried pays.
+    NoneFound(String),
+}
+
+/// A mana ability with what its own costs name (`ManaSource::costs`).
+type NamingSource = (ManaSourceOption, Vec<AdditionalCost>);
+
+/// How many ways of paying for one mana ability that names objects are
+/// tried.
+const MAX_NAMING: usize = 10;
+
+/// Rules 602.2b / 605.3a: the mana abilities whose costs name objects, each
+/// once for every set of objects that could pay for it, none in two sets
+/// nor used by the action itself (its targets last). With `giving_up`, also
+/// those whose cost gives the objects up rather than taps, untaps or
+/// reveals them.
+fn sources_naming_objects(
+    state: &GameState,
+    action: &GameAction,
+    giving_up: bool,
+) -> Vec<NamingSource> {
+    let player = action.player();
+    let mut taken: Vec<ObjectId> = payment_mut(&mut action.clone()).map_or(vec![], |p| {
+        p.additional.iter().flat_map(objects_paid).collect()
+    });
+    let targets = match action {
+        GameAction::CastSpell { card, targets, .. } => {
+            if let crate::action::CardToPlay::Object(card) = card {
+                taken.push(*card);
+            }
+            targets.as_slice()
+        }
+        GameAction::ActivateAbility {
+            source, targets, ..
+        } => {
+            taken.push(*source);
+            targets.as_slice()
+        }
+        _ => &[],
+    };
+    let mut out = vec![];
+    for option in mana_sources(state, player) {
+        let gives_up = |c: &CostChoice| {
+            !matches!(
+                c.kind,
+                CostChoiceKind::Tap | CostChoiceKind::Untap | CostChoiceKind::Reveal
+            )
+        };
+        if !option.names_objects()
+            || taken.contains(&option.object)
+            || (!giving_up && option.costs.iter().any(gives_up))
+        {
+            continue;
+        }
+        let abilities = state.ability_list(option.object);
+        let Some(Ability::Activated(ability)) = abilities.get(option.ability) else {
+            continue;
+        };
+        let mut taken = taken.clone();
+        if ability.costs.contains(&Cost::Tap) {
+            taken.push(option.object);
+        }
+        for _ in 0..MAX_NAMING {
+            let mut choices = option.costs.clone();
+            for c in &mut choices {
+                c.candidates.retain(|id| !taken.contains(id));
+                c.candidates
+                    .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
+            }
+            let Some(costs) = first_payment(state, player, choices) else {
+                break;
+            };
+            let paid: Vec<ObjectId> = costs.iter().flat_map(objects_paid).collect();
+            let mut option = option.clone();
+            if !option.options_paid_with.is_empty() {
+                option.options = state.mana_choices_for(player, option.object, ability, &paid);
+            }
+            out.push((option, costs));
+            if paid.is_empty() {
+                break;
+            }
+            taken.extend(paid);
+        }
+    }
+    out
+}
+
+/// [`search_payment`] with the mana abilities that name nothing and those of
+/// `naming`.
+fn search_life_payment(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+    keywords: bool,
+    naming: &[NamingSource],
+) -> Result<GameAction, NoPayment> {
+    let first = match find_mana_payment(state, action, budget, keywords, naming) {
+        Ok(paid) => return Ok(paid),
+        Err(e) => e,
+    };
+    let mut settled = matches!(first, NoPayment::Settled(_));
+    let given = payment_mut(&mut action.clone()).map_or(0, |p| p.phyrexian_life) as usize;
+    let payable = life_payable_symbols(state, action);
+    for symbols in crate::mana::life_choices(&payable) {
+        if symbols.len() <= given {
+            continue;
+        }
+        let with_life = paying_life_for(action, &symbols, &payable);
+        match find_mana_payment(state, &with_life, budget, keywords, naming) {
+            Ok(paid) => return Ok(paid),
+            Err(e) => settled &= matches!(e, NoPayment::Settled(_)),
+        }
+    }
+    Err(match first {
+        NoPayment::Settled(e) if !settled => NoPayment::NoneFound(e),
+        first => first,
+    })
+}
+
+/// A way of paying part of a cost with an object rather than mana (rules
+/// 601.2h, 602.2b): tapping an untapped creature for convoke (702.51a) or
+/// an untapped artifact for improvise (702.126a), exiling a card from the
+/// graveyard for delve (702.66a), or tapping an untapped creature rather
+/// than paying an activation cost's mana (602.1e).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum KeywordPayer {
+    Convoke(ObjectId),
+    Improvise(ObjectId),
+    Delve(ObjectId),
+    TapForMana(ObjectId),
+}
+
+impl KeywordPayer {
+    fn object(self) -> ObjectId {
+        match self {
+            KeywordPayer::Convoke(o)
+            | KeywordPayer::Improvise(o)
+            | KeywordPayer::Delve(o)
+            | KeywordPayer::TapForMana(o) => o,
+        }
+    }
+
+    fn same_kind(self, other: KeywordPayer) -> bool {
+        std::mem::discriminant(&self) == std::mem::discriminant(&other)
+    }
+}
+
+/// What may pay part of `action`'s cost in place of mana, of each kind the
+/// payment doesn't name already: for a cast, through the spell's
+/// cost-paying keywords (as it's cast, 610.5: granted ones count); for an
+/// activation, creatures tapped rather than paying its mana (602.1e).
+fn keyword_payers(state: &GameState, action: &GameAction) -> Vec<KeywordPayer> {
+    use crate::ability::Keyword;
+    use crate::engine::tap_to_pay::{Tappable, can_tap};
+    // Rule 602.1e: "for each mana in this ability's activation cost, you
+    // may tap an untapped creature you control rather than pay that mana"
+    // (the creatures named in `AdditionalCost::Tap`; not the source when
+    // its {T} is part of the cost).
+    if let GameAction::ActivateAbility {
+        player,
+        source,
+        ability,
+        payment,
+        ..
+    } = action
+    {
+        let abilities = state.abilities_of(*source);
+        let Some(form) = super::activated_form_of(state, *source, abilities.get(*ability)) else {
+            return vec![];
+        };
+        if !form.costs.contains(&Cost::MayTapCreaturesForMana)
+            || payment
+                .additional
+                .iter()
+                .any(|c| matches!(c, AdditionalCost::Tap(_)))
+        {
+            return vec![];
+        }
+        let _layers = state.layer_session();
+        return state
+            .permanents_controlled_by(*player)
+            .into_iter()
+            .filter(|p| *p != *source && can_tap(state, *player, *p, Tappable::Creature))
+            .map(KeywordPayer::TapForMana)
+            .collect();
+    }
+    let GameAction::CastSpell {
+        player,
+        card: crate::action::CardToPlay::Object(card),
+        payment,
+        ..
+    } = action
+    else {
+        return vec![];
+    };
+    let (player, card) = (*player, *card);
+    let as_cast = state.abilities_as_cast(card, player);
+    let has = |k: Keyword| as_cast.contains(&Ability::Keyword(k));
+    let named = |f: fn(&AdditionalCost) -> bool| payment.additional.iter().any(f);
+    let _layers = state.layer_session();
+    let mut out = vec![];
+    let permanents = state.permanents_controlled_by(player);
+    if has(Keyword::Convoke) && !named(|c| matches!(c, AdditionalCost::Convoke(_))) {
+        out.extend(
+            permanents
+                .iter()
+                .filter(|p| **p != card && can_tap(state, player, **p, Tappable::Creature))
+                .map(|p| KeywordPayer::Convoke(*p)),
+        );
+    }
+    if has(Keyword::Improvise) && !named(|c| matches!(c, AdditionalCost::Improvise(_))) {
+        out.extend(
+            permanents
+                .iter()
+                .filter(|p| **p != card && can_tap(state, player, **p, Tappable::Artifact))
+                .map(|p| KeywordPayer::Improvise(*p)),
+        );
+    }
+    if has(Keyword::Delve) && !named(|c| matches!(c, AdditionalCost::Delve(_))) {
+        out.extend(
+            state
+                .player(player)
+                .graveyard
+                .iter()
+                .filter(|c| **c != card)
+                .map(|c| KeywordPayer::Delve(*c)),
+        );
+    }
+    out
+}
+
+/// Whether paying with `a` or with `b` makes no difference: the same kind
+/// of keyword payer, and for convoke creatures of the same colors (each
+/// pays {1} or one mana of its color, 702.51a); any artifact tapped for
+/// improvise, card exiled for delve or creature tapped rather than paying
+/// an activation's mana (602.1e) pays {1}.
+fn payers_interchangeable(state: &GameState, a: KeywordPayer, b: KeywordPayer) -> bool {
+    match (a, b) {
+        (KeywordPayer::Convoke(x), KeywordPayer::Convoke(y)) => {
+            state.characteristics_arc(x).map(|c| c.colors.clone())
+                == state.characteristics_arc(y).map(|c| c.colors.clone())
+        }
+        _ => a.same_kind(b),
+    }
+}
+
+/// [`find_payment`] for the action's own Phyrexian life: its mana sources,
+/// and with `keywords` what its cost-paying keywords may pay with
+/// ([`keyword_payers`], tried after the mana sources).
+fn find_mana_payment(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+    keywords: bool,
+    naming: &[NamingSource],
+) -> Result<GameAction, NoPayment> {
+    let player = action.player();
+    let Some(payment) = payment_mut(&mut action.clone()).cloned() else {
+        return Err(NoPayment::Settled(
+            "only CastSpell, ActivateAbility, Plot, Foretell, TurnFaceUp, TakeSpecialAction, \
+             Unlock, PayCost, DeclareAttackers and DeclareBlockers actions have a payment"
+                .into(),
+        ));
+    };
+    // First without any source: what fails for another reason than the
+    // payment fails before the sources are listed. (Colors the action names
+    // for a source count only if that isn't one of those tried here, so then
+    // the sources are listed first.)
+    let names_colors = payment.additional.iter().any(|c| {
+        matches!(
+            c,
+            AdditionalCost::ManaCombination { .. } | AdditionalCost::TriggeredManaChoice { .. }
+        )
+    });
+    let unpaid;
+    if !names_colors {
+        let mut a = action.clone();
+        if let Some(p) = payment_mut(&mut a) {
+            p.mana_sources.clear();
+        }
+        match without_sources(state, &a)? {
+            None => return Ok(a),
+            why => unpaid = why,
+        }
+    } else {
+        unpaid = None;
+    }
+    let payers = if keywords {
+        keyword_payers(state, action)
+    } else {
+        vec![]
+    };
+    let mut sources = mana_sources(state, player);
+    sources.retain(|m| !m.names_objects());
+    // Don't tap the permanent whose ability is being activated to pay for it.
+    if let GameAction::ActivateAbility { source, .. } = &action {
+        sources.retain(|m| m.object != *source);
+    }
+    // Rules 118.9 / 601.2h: cast for an alternative cost payable only with
+    // mana from certain sources ("spend only mana produced by Treasures to
+    // cast it this way"): only those.
+    if let Some(filter) = spend_only_mana_from(state, action) {
+        sources.retain(|m| {
+            state
+                .objects_matching(&filter, player, None)
+                .contains(&m.object)
+        });
+    }
+    let is_land = |m: &ManaSourceOption| {
+        state
+            .object(m.object)
+            .is_some_and(|o| o.card.types.contains(&CardType::Land))
+    };
+    // Sources that cost life (Fiery Islet) or energy (Aether Hub) come
+    // after those that don't.
+    let costs_life = |m: &ManaSourceOption| {
+        state.ability_list(m.object).get(m.ability).is_some_and(|a| {
+            matches!(a, Ability::Activated(x) if x.costs.iter().any(|c| matches!(c, Cost::PayLife(_) | Cost::PayEnergy(_) | Cost::PayEnergyAmount(_))))
+        })
+    };
+    // A card in hand spent for mana (Simian Spirit Guide) comes last.
+    let from_hand = |m: &ManaSourceOption| {
+        state
+            .object(m.object)
+            .is_some_and(|o| matches!(o.zone, crate::zone::Zone::Hand(_)))
+    };
+    sources.sort_by_key(|m| (from_hand(m), !is_land(m), costs_life(m)));
+
+    // A mana ability paid with counters of its permanent, and not {T}, may
+    // be activated again and again (rule 605.3a): a candidate each time. Ten
+    // is more than a cost is likely to ask of one permanent, and keeps the
+    // combinations few.
+    let again: Vec<ManaSourceOption> = sources
+        .iter()
+        .flat_map(|m| std::iter::repeat_n(m.clone(), extra_activations(state, m).min(9)))
+        .collect();
+    sources.extend(again);
+    // Last, those whose costs name objects, with the objects.
+    let plain = sources.len();
+    sources.extend(naming.iter().map(|(m, _)| m.clone()));
+
+    let with_sources =
+        |chosen: Vec<ManaSource>, combos: Vec<AdditionalCost>| -> Option<GameAction> {
+            let mut a = action.clone();
+            let payment = payment_mut(&mut a)?;
+            payment.mana_sources = chosen;
+            // Rule 106.1a: the colors of the "any combination" sources tried
+            // here (those the action names itself, such as the mana ability
+            // being activated, are kept).
+            payment.additional.retain(|c| match c {
+                AdditionalCost::ManaCombination {
+                    source, ability, ..
+                } => !sources
+                    .iter()
+                    .any(|m| m.object == *source && m.ability == *ability),
+                AdditionalCost::TriggeredManaChoice { source, .. } => {
+                    !sources.iter().any(|m| m.object == *source)
+                }
+                _ => true,
+            });
+            payment.additional.extend(combos);
+            // Rule 605.3b: a source that chooses objects as it resolves
+            // chooses as many as it can (the most mana), unless the action
+            // names its choice.
+            for m in &payment.mana_sources.clone() {
+                let Some(option) = sources
+                    .iter()
+                    .find(|o| o.object == m.source && o.ability == m.ability)
+                else {
+                    continue;
+                };
+                let named = payment.additional.iter().any(|c| {
+                    matches!(c, AdditionalCost::ManaAbilityChoice { source, ability, .. }
+                        if *source == m.source && *ability == m.ability)
+                });
+                if !option.choices.is_empty() && !named {
+                    payment.additional.push(AdditionalCost::ManaAbilityChoice {
+                        source: m.source,
+                        ability: m.ability,
+                        objects: option
+                            .choices
+                            .iter()
+                            .copied()
+                            .take(option.choice_count as usize)
+                            .collect(),
+                    });
+                }
+            }
+            Some(a)
+        };
+    let unpaid = match unpaid {
+        Some(why) => why,
+        None => {
+            let a = with_sources(vec![], vec![]).expect("checked above");
+            match without_sources(state, &a)? {
+                None => return Ok(a),
+                Some(why) => why,
+            }
+        }
+    };
+
+    // The candidates: the mana sources, then the keyword payers (index
+    // `sources.len() + i` is `payers[i]`), so mana pays first.
+    let n = sources.len() + payers.len();
+    let payer = |i: usize| i.checked_sub(sources.len()).map(|p| payers[p]);
+    // Rules 602.2b / 702.51a / 702.126a / 602.1e: a permanent is tapped
+    // once. Two candidates that both tap the same permanent (two of its mana
+    // abilities with {T}, or a {T} mana ability and convoke, improvise or
+    // tapping it rather than paying an activation's mana)
+    // can't both be paid: such a combination is refused, so it isn't tried.
+    let taps: Vec<Option<ObjectId>> = (0..n)
+        .map(|i| match payer(i) {
+            None => {
+                let m = &sources[i];
+                state
+                    .ability_list(m.object)
+                    .get(m.ability)
+                    .is_some_and(
+                        |a| matches!(a, Ability::Activated(x) if x.costs.contains(&Cost::Tap)),
+                    )
+                    .then_some(m.object)
+            }
+            Some(
+                KeywordPayer::Convoke(o) | KeywordPayer::Improvise(o) | KeywordPayer::TapForMana(o),
+            ) => Some(o),
+            Some(KeywordPayer::Delve(_)) => None,
+        })
+        .collect();
+    // Interchangeable sources (several Treasures): which of them pays, and
+    // which of them makes which color, doesn't change the payment, so only
+    // the first ones of each class are tried, with their colors in one
+    // order. Each skipped candidate has an equivalent tried before it, so
+    // the first that works is the same, found in far fewer tries. Not a
+    // candidate that taps a permanent another candidate taps too: which of
+    // those is chosen decides what else may be (two lands alike, each with
+    // a {T} ability for {W} and one for {U}, pay {W}{U} only one for each);
+    // such permanents are interchangeable as wholes instead (below).
+    let shares_tap =
+        |i: usize| taps[i].is_some_and(|o| (0..n).any(|j| j != i && taps[j] == Some(o)));
+    let class: Vec<usize> = (0..n)
+        .map(|i| {
+            if shares_tap(i) {
+                return i;
+            }
+            (0..i)
+                .find(|&j| {
+                    !shares_tap(j)
+                        && match (payer(i), payer(j)) {
+                            (None, None) => interchangeable(state, &sources[i], &sources[j]),
+                            (Some(a), Some(b)) => payers_interchangeable(state, a, b),
+                            _ => false,
+                        }
+                })
+                .unwrap_or(i)
+        })
+        .collect();
+    // The permanents tapped by several candidates, each with its
+    // candidates in order, and the class of each: the first one before it
+    // whose candidates are interchangeable with its own, one for one. Of
+    // permanents alike, which one is tapped which way doesn't change the
+    // payment: their choices are tried in one order (each one's choice, as
+    // the position among its candidates, at least the next one's; none is
+    // 0).
+    let mut tapped_by_several: Vec<Vec<usize>> = vec![];
+    for i in (0..n).filter(|&i| shares_tap(i)) {
+        match tapped_by_several.iter_mut().find(|g| taps[g[0]] == taps[i]) {
+            Some(g) => g.push(i),
+            None => tapped_by_several.push(vec![i]),
+        }
+    }
+    let alike = |a: &[usize], b: &[usize]| {
+        a.len() == b.len()
+            && a.iter().zip(b).all(|(&i, &j)| match (payer(i), payer(j)) {
+                (None, None) => interchangeable(state, &sources[i], &sources[j]),
+                (Some(x), Some(y)) => payers_interchangeable(state, x, y),
+                _ => false,
+            })
+    };
+    let permanent_class: Vec<usize> = (0..tapped_by_several.len())
+        .map(|a| {
+            (0..a)
+                .find(|&b| alike(&tapped_by_several[a], &tapped_by_several[b]))
+                .unwrap_or(a)
+        })
+        .collect();
+    // What each source tries: each type it offers; for a combination of
+    // colors (rule 106.1a), all its mana in one color, or each way when
+    // they're to differ; and with each, the triggered mana abilities' colors.
+    let ways: Vec<Vec<ManaWay>> = sources
+        .iter()
+        .map(|m| {
+            let combinations = match (m.combination, m.combination_counts.is_empty()) {
+                (0, _) => {
+                    let types = match m.options.is_empty() {
+                        true => vec![None],
+                        false => m.options.iter().copied().map(Some).collect(),
+                    };
+                    return types
+                        .into_iter()
+                        .flat_map(|mana_choice| {
+                            let named = vec![];
+                            let way = ManaWay { mana_choice, named };
+                            with_triggered_mana(state, player, m, &[], way)
+                        })
+                        .collect();
+                }
+                (n, true) => m.options.iter().map(|o| vec![*o; n as usize]).collect(),
+                (_, false) => m.different_colors(),
+            };
+            combinations
+                .into_iter()
+                .flat_map(|mana: Vec<ManaType>| {
+                    let way = ManaWay {
+                        mana_choice: mana.first().copied(),
+                        named: vec![AdditionalCost::ManaCombination {
+                            source: m.object,
+                            ability: m.ability,
+                            mana: mana.clone(),
+                        }],
+                    };
+                    with_triggered_mana(state, player, m, &mana, way)
+                })
+                .collect()
+        })
+        .collect();
+    let plain_way = ManaWay {
+        mana_choice: None,
+        named: vec![],
+    };
+    // (A combination with no color to name is tried as it is.)
+    let way = |i: usize, c: usize| ways[i].get(c).unwrap_or(&plain_way);
+    let options = |i: usize| match payer(i) {
+        None => ways[i].len().max(1),
+        Some(_) => 1,
+    };
+    // The action paid with these candidates, each in the way chosen.
+    let paying = |combo: &[usize], choices: &[usize]| {
+        let chosen: Vec<ManaSource> = combo
+            .iter()
+            .zip(choices)
+            .filter(|(i, _)| payer(**i).is_none())
+            .map(|(&i, &c)| {
+                ManaSource::new(sources[i].object, sources[i].ability, way(i, c).mana_choice)
+                    .paying(i.checked_sub(plain).map_or(vec![], |n| naming[n].1.clone()))
+            })
+            .collect();
+        let mut combos: Vec<AdditionalCost> = combo
+            .iter()
+            .zip(choices)
+            .filter(|(i, _)| payer(**i).is_none())
+            .flat_map(|(&i, &c)| way(i, c).named.clone())
+            .collect();
+        // The keyword payers chosen, one cost per keyword.
+        let paying: Vec<KeywordPayer> = combo.iter().filter_map(|&i| payer(i)).collect();
+        for (kind, cost) in [
+            (
+                KeywordPayer::Convoke(ObjectId(0)),
+                AdditionalCost::Convoke as fn(Vec<ObjectId>) -> AdditionalCost,
+            ),
+            (
+                KeywordPayer::Improvise(ObjectId(0)),
+                AdditionalCost::Improvise,
+            ),
+            (KeywordPayer::Delve(ObjectId(0)), AdditionalCost::Delve),
+            (KeywordPayer::TapForMana(ObjectId(0)), AdditionalCost::Tap),
+        ] {
+            let ids: Vec<ObjectId> = paying
+                .iter()
+                .filter(|p| p.same_kind(kind))
+                .map(|p| p.object())
+                .collect();
+            if !ids.is_empty() {
+                combos.push(cost(ids));
+            }
+        }
+        with_sources(chosen, combos).expect("checked above")
+    };
+    // A spell's or ability's cost is determined before the mana abilities are
+    // activated (rules 601.2f-g / 602.2b), so sources that make less mana in all than it takes
+    // can't pay it, whichever they are.
+    let mut missing = unpaid.mana.unwrap_or(0);
+    let most: Vec<Option<u32>> = if missing > 0 && only_makes_what_it_says(state) {
+        let floating = state.player(player).mana_pool.units.len() as u32;
+        missing = missing.saturating_sub(floating);
+        (0..n)
+            .map(|i| match payer(i) {
+                None => most_mana(state, &sources[i]),
+                // Each pays for one mana at most.
+                Some(_) => Some(1),
+            })
+            .collect()
+    } else {
+        vec![None; n]
+    };
+    // The fewest sources that could make it, a permanent tapped once: fewer
+    // aren't tried. (If all of them can't, they're gone through for the
+    // reason to give.)
+    let mut each: Vec<u32> = vec![];
+    for i in 0..n {
+        let made = most[i].unwrap_or(u32::MAX);
+        match (0..i).find(|&j| taps[i].is_some() && taps[j] == taps[i]) {
+            Some(j) => {
+                let best = each[j].max(made);
+                each[j] = best;
+                each.push(0);
+            }
+            None => each.push(made),
+        }
+    }
+    each.sort_unstable_by(|a, b| b.cmp(a));
+    let fewest = each
+        .iter()
+        .scan(0u32, |sum, made| {
+            *sum = sum.saturating_add(*made);
+            Some(*sum)
+        })
+        .position(|sum| sum >= missing)
+        .map_or(1, |i| i + 1);
+    let too_little = |combo: &[usize]| {
+        let made: Option<u32> = combo.iter().map(|&i| most[i]).sum();
+        made.is_some_and(|made| made < missing)
+    };
+    // (No source at all was tried above.)
+    let mut tried = 1;
+    let mut last_error = Some(unpaid.why);
+    // The payments passed over as too little since the last one that was
+    // tried and couldn't pay.
+    let mut passed_over: Vec<(Vec<usize>, Vec<usize>)> = vec![];
+    for k in fewest..=n {
+        for combo in combinations(n, k) {
+            // A class's later members only with all its earlier ones.
+            let canonical = combo.iter().all(|&i| {
+                (0..i)
+                    .filter(|&m| class[m] == class[i])
+                    .all(|m| combo.contains(&m))
+            });
+            let choice = |a: usize| {
+                tapped_by_several[a]
+                    .iter()
+                    .position(|i| combo.contains(i))
+                    .map_or(0, |p| p + 1)
+            };
+            let canonical = canonical
+                && (0..tapped_by_several.len()).all(|b| {
+                    (0..b)
+                        .rev()
+                        .find(|&a| permanent_class[a] == permanent_class[b])
+                        .is_none_or(|a| choice(a) >= choice(b))
+                });
+            if !canonical {
+                continue;
+            }
+            let taps_twice = combo.iter().enumerate().any(|(a, &i)| {
+                taps[i].is_some_and(|o| combo[a + 1..].iter().any(|&j| taps[j] == Some(o)))
+            });
+            if taps_twice {
+                continue;
+            }
+            // Every assignment of colors to the "any color" sources in
+            // `combo`; within a class, each source's at least the next one's
+            // (the first of its orderings the odometer below reaches).
+            let too_little = too_little(&combo);
+            let mut choices: Vec<usize> = vec![0; k];
+            loop {
+                tried += 1;
+                if tried > budget {
+                    return Err(NoPayment::NoneFound(tr!("auto-pay-too-many-ways")));
+                }
+                if too_little {
+                    passed_over.push((combo.clone(), choices.clone()));
+                } else {
+                    let candidate = paying(&combo, &choices);
+                    match crate::apply(state, candidate.clone(), &ApplyFlags::NONE) {
+                        Ok(_) => return Ok(candidate),
+                        Err(
+                            e @ (InvalidAction::CannotPayCost { .. }
+                            | InvalidAction::AlreadyTapped { .. }),
+                        ) => {
+                            last_error = Some(e);
+                            passed_over.clear();
+                        }
+                        // Without sources the only problem was the payment, so
+                        // it's one of these that can't be activated (a creature
+                        // that came under your control this turn, 302.6).
+                        Err(_) => {}
+                    }
+                }
+                // Next color assignment (odometer over each source's options).
+                let mut j = 0;
+                while j < k {
+                    let n = options(combo[j]);
+                    choices[j] += 1;
+                    if choices[j] < n {
+                        break;
+                    }
+                    choices[j] = 0;
+                    j += 1;
+                }
+                if j == k {
+                    break;
+                }
+                // The positions below restart at the least each may take:
+                // the most any later source of its class has.
+                for p in (0..j).rev() {
+                    choices[p] = (p + 1..k)
+                        .filter(|&q| class[combo[q]] == class[combo[p]])
+                        .map(|q| choices[q])
+                        .max()
+                        .unwrap_or(0);
+                }
+            }
+        }
+    }
+    // The reason to give is the last one's.
+    for (combo, choices) in passed_over.iter().rev() {
+        if let Err(
+            e @ (InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. }),
+        ) = crate::apply(state, paying(combo, choices), &ApplyFlags::NONE)
+        {
+            last_error = Some(e);
+            break;
+        }
+    }
+    Err(NoPayment::NoneFound(
+        last_error.map_or_else(|| tr!("auto-pay-no-way"), |e| e.to_string()),
+    ))
+}
+
+/// Why an action that names no mana source couldn't be paid for.
+struct Unpaid {
+    why: InvalidAction,
+    /// The least mana that would pay the spell's or ability's cost, when
+    /// that's what is missing.
+    mana: Option<u32>,
+}
+
+/// Tries `action`, which names no mana source: `None` if it needs none, the
+/// reason if it's the payment that's missing, and an error if it fails for
+/// one no choice of sources will fix.
+fn without_sources(state: &GameState, action: &GameAction) -> Result<Option<Unpaid>, NoPayment> {
+    let (tried, mana) = crate::engine::casting::with_unpaid(|| {
+        crate::apply(state, action.clone(), &ApplyFlags::NONE)
+    });
+    let why = match tried {
+        Ok(_) => return Ok(None),
+        Err(e @ (InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. })) => e,
+        Err(e) => return Err(NoPayment::Settled(e.to_string())),
+    };
+    // Rules 602.2b / 601.2g-h: an activation's costs other than mana are
+    // checked before its mana sources are activated, so when they can't be
+    // paid, every choice of sources fails there, the same way.
+    crate::engine::casting::activation_costs_before_mana(state, action)
+        .map_err(|e| NoPayment::Settled(e.to_string()))?;
+    let mana = mana.filter(|_| {
+        matches!(
+            action,
+            GameAction::CastSpell { .. } | GameAction::ActivateAbility { .. }
+        )
+    });
+    Ok(Some(Unpaid { why, mana }))
+}
+
+/// Whether every mana ability in this game makes just the mana it says:
+/// nothing any card does adds to it or changes it.
+fn only_makes_what_it_says(state: &GameState) -> bool {
+    !state.card_table.adds_to_mana() && state.static_sources().all(|o| in_table(state, o))
+}
+
+/// Whether the game's card table has the definition `o` comes from (a token
+/// is part of its maker's).
+pub(super) fn in_table(state: &GameState, o: &crate::object::GameObject) -> bool {
+    let id = o.card.oracle_id.as_ref();
+    o.card.is_token || id.is_some_and(|id| state.card_table.contains(id))
+}
+
+/// The most mana activating `m` once adds, if its text says a number.
+fn most_mana(state: &GameState, m: &ManaSourceOption) -> Option<u32> {
+    let abilities = state.ability_list(m.object);
+    let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+        return None;
+    };
+    match &a.effect {
+        Effect::ProduceMana { mana, .. } => match mana {
+            ManaProduce::Fixed(mana) => Some(mana.len() as u32),
+            ManaProduce::Choice { count, .. } => Some(*count),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// Rules 118.9 / 601.2h: the sources whose mana alone may pay for a spell
+/// cast for a printed alternative cost that says so.
+fn spend_only_mana_from(
+    state: &GameState,
+    action: &GameAction,
+) -> Option<crate::target::ObjectFilter> {
+    let GameAction::CastSpell {
+        player,
+        card,
+        payment,
+        ..
+    } = action
+    else {
+        return None;
+    };
+    let abilities = match card {
+        crate::action::CardToPlay::Object(id) => state.abilities_as_cast(*id, *player),
+        _ => super::named_card(state, *player, *card)?.abilities.to_vec(),
+    };
+    crate::ability::spend_only_mana_from(
+        &abilities,
+        payment.alternative == Some(crate::action::AlternativeCost::Printed),
+    )
+}
+
+/// How many more times than once `m` could be activated for one payment:
+/// for an ability whose only cost is counters of its permanent ("remove a
+/// charge counter from this artifact: add {C}"), as often as they last.
+fn extra_activations(state: &GameState, m: &ManaSourceOption) -> usize {
+    let abilities = state.ability_list(m.object);
+    let (Some(Ability::Activated(a)), Some(o)) = (abilities.get(m.ability), state.object(m.object))
+    else {
+        return 0;
+    };
+    let times = |c: &Cost| match c {
+        Cost::RemoveCounters { counter, count } if *count > 0 => {
+            Some((o.counter(counter) / count) as usize)
+        }
+        _ => None,
+    };
+    // Any other cost ({T}, a sacrifice, mana) could be payable only once.
+    let each: Option<Vec<usize>> = a.costs.iter().map(times).collect();
+    each.and_then(|t| t.into_iter().min())
+        .map_or(0, |n| n.saturating_sub(1))
+}
+
+/// Whether paying with `a` or with `b` makes no difference: the same mana
+/// ability of objects equal in everything but their identity (id,
+/// timestamps) and, for those that entered before this turn, on which one
+/// they did; with the same characteristics and the same effects on them
+/// (several Treasures, or basic lands of one type).
+fn interchangeable(state: &GameState, a: &ManaSourceOption, b: &ManaSourceOption) -> bool {
+    if a.ability != b.ability
+        || a.options != b.options
+        || a.produces != b.produces
+        || a.combination != b.combination
+    {
+        return false;
+    }
+    let (Some(x), Some(y)) = (state.object(a.object), state.object(b.object)) else {
+        return false;
+    };
+    let anonymous = |o: &crate::object::GameObject| {
+        let mut o = o.clone();
+        o.id = ObjectId(0);
+        o.previous_id = None;
+        o.timestamp = 0;
+        o.counter_timestamps.clear();
+        if o.zone_entered_turn != state.turn.number {
+            o.zone_entered_turn = 0;
+        }
+        o
+    };
+    anonymous(x) == anonymous(y)
+        && state.characteristics(a.object) == state.characteristics(b.object)
+        && state
+            .continuous_effects
+            .iter()
+            .all(|e| e.affected.contains(&a.object) == e.affected.contains(&b.object))
+}

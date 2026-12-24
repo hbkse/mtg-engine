@@ -1,0 +1,82 @@
+{
+  "oracle_id": "685c4665-e04c-4012-aa5b-888a042c2a21",
+  "name": "Convincing Mirage",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Land"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "BasicLandType",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_chosen_type": true,
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,91 @@
+{
+  "oracle_id": "657a4500-4b47-4c78-945b-a7791af7d10e",
+  "name": "Adelbert Steiner",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Knight"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Equipment"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          },
+          "toughness": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Subtype": [
+                        "Equipment"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

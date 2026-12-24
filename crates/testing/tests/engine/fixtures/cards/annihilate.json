@@ -1,0 +1,115 @@
+{
+  "oracle_id": "28f55673-7aa0-497e-8434-aa70df1b5e04",
+  "name": "Annihilate",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Not": {
+                      "Color": [
+                        "Black"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "Restriction": {
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "Source": "WhatItsAbout"
+                                }
+                              ]
+                            },
+                            "restriction": "CantBeRegenerated"
+                          }
+                        }
+                      }
+                    ],
+                    "about": {
+                      "Target": 0
+                    }
+                  }
+                },
+                {
+                  "Destroy": {
+                    "Target": 0
+                  }
+                }
+              ]
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

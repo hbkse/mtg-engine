@@ -1,0 +1,77 @@
+{
+  "oracle_id": "d13f0907-de39-4a90-940a-831740d7aa9b",
+  "name": "Pilfer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "HandOf": {
+                "Target": 0
+              }
+            },
+            "filter": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "Not": {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                }
+              ]
+            },
+            "min": 1,
+            "max": 1,
+            "destination": "Graveyard",
+            "rest": "Stay"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,138 @@
+{
+  "oracle_id": "1b9ec782-0ba1-41f1-bc39-d3302494ecb3",
+  "name": "Bake into a Pie",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+                  "name": "Food Token",
+                  "mana_cost": null,
+                  "colors": [],
+                  "supertypes": [],
+                  "types": [
+                    "Artifact"
+                  ],
+                  "subtypes": [
+                    "Food"
+                  ],
+                  "power": null,
+                  "toughness": null,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Activated": {
+                        "costs": [
+                          {
+                            "Mana": {
+                              "symbols": [
+                                {
+                                  "Generic": 2
+                                }
+                              ]
+                            }
+                          },
+                          "Tap",
+                          "SacrificeThis"
+                        ],
+                        "targets": [],
+                        "effect": {
+                          "GainLife": {
+                            "player": "Controller",
+                            "amount": {
+                              "Fixed": 3
+                            }
+                          }
+                        },
+                        "mana_ability": false,
+                        "sorcery_speed": false,
+                        "once_per_turn": false,
+                        "from_graveyard": false,
+                        "condition": null,
+                        "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+                        "once_ever": false
+                      }
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tfdn",
+                    "collector_number": "22"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

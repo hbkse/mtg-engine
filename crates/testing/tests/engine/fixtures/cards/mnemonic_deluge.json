@@ -1,0 +1,100 @@
+{
+  "oracle_id": "56de4cdc-4db0-48ec-8a16-f66086507233",
+  "name": "Mnemonic Deluge",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Instant",
+                      "Sorcery"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ExileWithSource": {
+                "Target": 0
+              }
+            },
+            {
+              "CastCopyOf": {
+                "what": "ExiledWithThis",
+                "free": true
+              }
+            },
+            {
+              "CastCopyOf": {
+                "what": "ExiledWithThis",
+                "free": true
+              }
+            },
+            {
+              "CastCopyOf": {
+                "what": "ExiledWithThis",
+                "free": true
+              }
+            },
+            {
+              "Exile": {
+                "what": "This",
+                "until_source_leaves": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

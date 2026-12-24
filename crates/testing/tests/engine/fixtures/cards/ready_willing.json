@@ -1,0 +1,349 @@
+{
+  "oracle_id": "44c7c6bb-2592-4d7c-8485-1815093e70be",
+  "name": "Ready // Willing",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Black",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Indestructible"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Untap": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Deathtouch"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Lifelink"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Fuse"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "44c7c6bb-2592-4d7c-8485-1815093e70be",
+      "name": "Ready",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Green"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Indestructible"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Untap": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "44c7c6bb-2592-4d7c-8485-1815093e70be",
+      "name": "Willing",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Deathtouch"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Lifelink"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        },
+        {
+          "Keyword": "Fuse"
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

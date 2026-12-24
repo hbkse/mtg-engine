@@ -1,0 +1,66 @@
+{
+  "oracle_id": "629857c8-4255-5296-83c9-75bf22c8266d",
+  "name": "Cursed",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura",
+    "Role"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": [
+              1,
+              1
+            ],
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

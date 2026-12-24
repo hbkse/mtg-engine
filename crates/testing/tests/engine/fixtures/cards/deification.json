@@ -1,0 +1,126 @@
+{
+  "oracle_id": "8c8f93d7-d89a-401b-8764-76be71ad16e3",
+  "name": "Deification",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "PlaneswalkerType",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Planeswalker"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Source": "ChosenType"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Hexproof"
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 1
+            }
+          },
+          "ability": {
+            "Replace": {
+              "event": {
+                "DamageDealt": {
+                  "source": {
+                    "zone": "Any",
+                    "all": []
+                  },
+                  "opponents_only": false,
+                  "combat": null,
+                  "to": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Planeswalker"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Source": "ChosenType"
+                      }
+                    ]
+                  }
+                }
+              },
+              "instead": {
+                "RemovesAllButCounters": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

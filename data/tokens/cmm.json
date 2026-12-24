@@ -1,0 +1,1875 @@
+[
+ {
+  "oracle_id": "41014a6a-0f5b-48ae-8cb8-9a89f0f0180f",
+  "id": "1a2f00da-1c4d-45d4-af34-9216a34bff2a",
+  "lang": "en",
+  "name": "Eldrazi",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi",
+  "oracle_text": "",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "0eb3cd4b-c34e-448c-a9ab-e7b0b4524833",
+  "id": "6ef7df0d-d7d6-463d-b452-32666973234a",
+  "lang": "en",
+  "name": "Eldrazi Scion",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Scion",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "3aaf906a-e749-4e86-ac79-97650b92f271",
+  "id": "1e820258-933f-4ad2-b63b-c6cd7f5bddf3",
+  "lang": "en",
+  "name": "Eldrazi Spawn",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "3b7ca733-6947-4e09-953e-d8b37b799e6a",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "6788478d-e157-4483-be09-9edb3f841431",
+  "id": "d5b3ed0c-1044-4662-9785-04d8503f1fbf",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "de29dd78-a059-4aad-8627-9c783f245a91",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "340aaeb6-cd18-4908-9729-8c53ab02c6f8",
+  "id": "3df61c33-38b3-4549-9e5d-ae1b5c1afd62",
+  "lang": "en",
+  "name": "Knight",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Knight",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "8d8945e4-efa0-4656-8b3c-ddcf86df5190",
+  "id": "8907c15d-831b-47d5-b2b5-7759876b8f33",
+  "lang": "en",
+  "name": "Kor Soldier",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kor Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "10322962-5b45-438f-9d28-225414721c34",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "6e8ba2be-4e95-4d10-b866-9fde3f8c8a3f",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "6c29dcc1-d7b6-4ef6-b663-0cc0e4be0529",
+  "id": "e70faf3a-adf6-482c-9f7d-7f254d5f8bec",
+  "lang": "en",
+  "name": "Bird Illusion",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird Illusion",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "9e266374-80f1-458a-9417-16220d2a013a",
+  "id": "5c3a91bf-daa1-4bba-a052-d868700c610c",
+  "lang": "en",
+  "name": "Drake",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "c634a9ee-3e95-4158-91ed-1614bef9e58d",
+  "id": "f7ee09ec-0d88-469d-b61c-976f3be47766",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "6fb42b86-70bf-4c3e-af02-f861434ca424",
+  "id": "57891433-318b-48a6-a73b-151a81ad3796",
+  "lang": "en",
+  "name": "Assassin",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Assassin",
+  "oracle_text": "Deathtouch, haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Haste",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "0045c5fa-3229-4050-b139-5712fa24b308",
+  "id": "cad40060-02a3-4044-9006-2c36f3d78e16",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "a1c2af93-83c0-4974-b4db-abf95981d4e3",
+  "id": "fc375fe9-e8aa-4b7d-b439-a67c0b61beaf",
+  "lang": "en",
+  "name": "Phyrexian Germ",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "7c753b68-b519-43ba-9c58-4902f4850626",
+  "id": "d5328e78-65c5-46e8-8980-3075ece0fa99",
+  "lang": "en",
+  "name": "Rat",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "d31b98f6-dfc6-42d9-9cbc-4fad16f1879f",
+  "id": "dc5604c5-4fff-4bb6-bf6d-69027e4eeb21",
+  "lang": "en",
+  "name": "Thrull",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Thrull",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "4cf9feeb-23c3-4c3b-bc04-f50380d20197",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+  "id": "30b11035-f651-427f-aad7-deb870d47c10",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "60fe4897-6760-4c5a-8074-c92bd64df52b",
+  "id": "faee2063-b47e-4342-af98-0037b3e8e80f",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "015b712b-3778-449d-9280-f848eef0fd8a",
+  "id": "6df0b0ed-b82a-4204-8e2c-9d297b29bf9a",
+  "lang": "en",
+  "name": "Dragon Egg",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon Egg",
+  "oracle_text": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This creature gets +1/+0 until end of turn.\"",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "0cc90ce1-5c09-4bd2-8ce4-4e96449b4402",
+  "id": "75d82864-0286-4511-9e80-a154bec2757f",
+  "lang": "en",
+  "name": "Dwarf Berserker",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dwarf Berserker",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "c1210422-355f-4923-ab04-817d57f9d13d",
+  "id": "a58a214f-1b12-4d2c-9cc0-f0c5f4a6e7a6",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "00b266f8-10db-4778-b865-4189b1ab4d30",
+  "id": "e4a9051b-f964-43f9-877b-ea4f17620ecb",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "e2931f20-e58a-480d-bc07-4a18030a4f67",
+  "id": "d461a38d-761b-47bb-b49d-1b2522cf2f6e",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Trample, haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "419c1799-1525-44ec-9f6c-dfc290f04ba7",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "e42753ba-6c59-40d1-9fb5-4282dcc4b14f",
+  "id": "81218951-e61f-43e6-802d-3820725e6f23",
+  "lang": "en",
+  "name": "Ogre",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ogre",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "fe5006d4-d0c5-4708-9ba0-00d9218e6739",
+  "id": "49bdae00-bcbd-4238-87d6-7e12ff7ffd83",
+  "lang": "en",
+  "name": "Satyr",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Satyr",
+  "oracle_text": "This creature can't block.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "2069c2cb-3cb7-4f3b-be72-ae783de82c42",
+  "id": "9cf66184-0df9-4a6b-bf4a-c5bd0d21b5b6",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "fb9a8f49-5b72-4480-ac58-904b7707ac0b",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "c89c4a71-3178-4243-a9fb-5eda544591ea",
+  "id": "348b9211-e189-4c62-abdd-9778cfb84e16",
+  "lang": "en",
+  "name": "Elf Druid",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "23f07b07-e1d7-4a9b-bfa7-5566bbe43fd9",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "693e57f0-2eef-44b1-9595-156398e47fc4",
+  "id": "2e981bbc-7690-4020-aa28-f06295ee8ff8",
+  "lang": "en",
+  "name": "Phyrexian Beast",
+  "collector_number": "34",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "82f710ed-fda6-44dd-9a42-d5b37656307d",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "35",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "e30d675b-1124-4a90-b270-39c52fdffc1f",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "36",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "f81c047d-de36-4aed-806b-f14a290771a4",
+  "id": "e3c88b9d-6ac2-4d38-8551-23998d76e6ee",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "37",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "3b2ccc79-67d6-437d-9696-fbd887c7d8b6",
+  "id": "07ab0fbc-293e-4917-9792-fdc9b512713d",
+  "lang": "en",
+  "name": "Graveborn",
+  "collector_number": "38",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Graveborn",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "18ef473d-f958-4bff-8045-154f6adc6b04",
+  "id": "265d196a-eaf5-42b0-aa76-f30a75a74e3a",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "39",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "5adbbaa4-b1e3-4c5f-a1c7-aa294f838c54",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "40",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "ee740c48-59cd-4fcc-b4a5-fe3dde1361d5",
+  "id": "48fdadab-af27-46d3-bcf6-35e7affb1e43",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "41",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "This creature gets +1/+1 for each artifact you control.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "63ff850d-df4a-4903-95cb-cc04dfacc3f1",
+  "id": "0f3954f9-776d-4a8d-a032-724c4eae0e13",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "42",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "5b911529-052a-457b-b1a0-b3f498c2cbe0",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "43",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "53ccb03f-a853-4df9-8c00-39279d15f3b2",
+  "id": "f4ef9889-e61d-4733-b27c-9e78aea8e84b",
+  "lang": "en",
+  "name": "Phyrexian Myr",
+  "collector_number": "44",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "b6ca7bd1-d72e-4260-8b52-997ee1377279",
+  "id": "e6a5faa3-b86e-4e05-93db-5db9507ae7d0",
+  "lang": "en",
+  "name": "Servo",
+  "collector_number": "45",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Servo",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "0c14074c-58b0-4497-a0c3-9f2a28536964",
+  "id": "a0f2a88f-ff00-4ef7-a9ed-e8457df2c9d3",
+  "lang": "en",
+  "name": "Stoneforged Blade",
+  "collector_number": "46",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Equipment",
+  "oracle_text": "Indestructible\nEquipped creature gets +5/+5 and has double strike.\nEquip {0}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "27a94450-ebe4-49c6-b2b0-bf335880f44f",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "47",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "cb7b5024-3a0b-4f14-977e-ba6c4c2567c9",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "48",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "73d60ab9-1c38-4592-a5b5-ab84788bcc84",
+  "id": "49de1576-1c82-4e8c-b492-5097ca7b8819",
+  "lang": "en",
+  "name": "City's Blessing",
+  "collector_number": "49",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "7c934091-1bc7-4458-acef-fdac62ec3df1",
+  "id": "0cd9c491-6ba0-4484-822c-73bcbe9b0c49",
+  "lang": "en",
+  "name": "The Monarch",
+  "collector_number": "50",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "At the beginning of your end step, draw a card.\nWhenever a creature deals combat damage to you, its controller becomes the monarch.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "a7fcd41f-1e83-4a50-b102-3331d6d834c0",
+  "id": "64ace1f4-51b5-4a6a-a730-859717efbd6d",
+  "lang": "en",
+  "name": "Daretti, Scrap Savant Emblem",
+  "collector_number": "51",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Daretti",
+  "oracle_text": "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "ab30b85a-1ce1-4456-b7eb-060acd3eefcc",
+  "id": "f3b4bd21-2ab7-48cf-bc46-b67093b99421",
+  "lang": "en",
+  "name": "Ob Nixilis of the Black Oath Emblem",
+  "collector_number": "52",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Nixilis",
+  "oracle_text": "{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "38b1672b-d952-4084-9e79-db34cc0227d5",
+  "id": "72db0562-982a-43df-b7b3-4a51c4710757",
+  "lang": "en",
+  "name": "Teferi, Temporal Archmage Emblem",
+  "collector_number": "53",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Teferi",
+  "oracle_text": "You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "7305c212-148d-48dc-9e9b-cfeadd378eb5",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "54",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "febfca87-fc37-46cc-8236-73bc5c0e5755",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "55",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "f4f184ef-f456-47d8-9012-095629a5ea4d",
+  "id": "56ae2eb8-5090-412a-ad72-46ec4861d599",
+  "lang": "en",
+  "name": "Manifest",
+  "collector_number": "56",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down manifested creature with this reminder card.\nA manifested creature card can be turned face up any time for its mana cost. A face-down card can also be turned face up for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "9ac81d75-2bec-46ab-84e1-2fc893d45219",
+  "id": "00f50b09-3253-46a5-8639-5bc90c84b8e1",
+  "lang": "en",
+  "name": "Sliver",
+  "collector_number": "57",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Sliver",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "399bc553-11f7-413c-83c5-4b022fc6b3de",
+  "id": "570a8272-7ca1-47db-834b-82f603d1417a",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "58",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "40c64f08-ab2f-4933-8e0e-d1a1c729008f",
+  "id": "35e56eac-93d5-4ed3-af8f-2c77f0071e16",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "59",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "7696b708-cf5d-455e-a91e-02854a3e3a77",
+  "id": "2c8730fb-59ca-4cf7-96a4-d6ba3f6f2fbe",
+  "lang": "en",
+  "name": "Avacyn",
+  "collector_number": "60",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Angel",
+  "oracle_text": "Flying, vigilance, indestructible",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Indestructible",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "8050907b-4007-4478-8ebd-25b8b2bf85c3",
+  "id": "e33d9cf0-8138-4ae6-bbfe-02d48a4634c1",
+  "lang": "en",
+  "name": "Cat Beast",
+  "collector_number": "61",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Beast",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "196f9444-65ac-4072-8b9e-233e8df98d08",
+  "id": "0a72ad3d-8660-4be4-9f9b-7d2f6b8ee82b",
+  "lang": "en",
+  "name": "Cleric",
+  "collector_number": "62",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment Creature — Cleric",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "8791f524-43b8-4258-9d13-e5e30705280f",
+  "id": "0d88db82-009a-4371-a91e-9083b561e80f",
+  "lang": "en",
+  "name": "Human Warrior",
+  "collector_number": "63",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "df5630cc-9b85-4761-af90-4f5c9d902127",
+  "id": "2e820517-9895-47ba-a9d7-11ed807dcc6d",
+  "lang": "en",
+  "name": "Kor Ally",
+  "collector_number": "64",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kor Ally",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "bcb63395-fec2-4792-bb4e-2c3e9b4703b4",
+  "id": "15e94825-98a8-40f1-8f61-83c79885fec0",
+  "lang": "en",
+  "name": "Ox",
+  "collector_number": "65",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ox",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "246d7a00-288d-448e-9b77-8af41e40a44d",
+  "id": "9c2f9b68-07a4-4502-9cf8-de8583b5cdd0",
+  "lang": "en",
+  "name": "Pegasus",
+  "collector_number": "66",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "3a4be250-dfef-46c4-b3f1-6e817e26eb97",
+  "id": "d08e421a-49ef-448c-9e04-9c5a7e5c071c",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "67",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender, flying",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "5118bcdd-9f89-4a19-b18a-2257b3b0be0d",
+  "id": "b9821f26-04b4-460b-880e-5052122b21ae",
+  "lang": "en",
+  "name": "Sliver Army",
+  "collector_number": "68",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Sliver Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "ab6ce07c-d61c-4334-9ca8-bdf6ed9bee4f",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "69",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "c8790543-9399-4312-9b15-aa8a45c8fec7",
+  "id": "9b3ed483-a6c9-4f12-bd76-e205ffb8afd4",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "70",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "e2402676-e5fb-4ccf-b60d-01fe3861557c",
+  "id": "4de5b65c-00c7-415a-92f3-cd1177372956",
+  "lang": "en",
+  "name": "Wizard",
+  "collector_number": "71",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wizard",
+  "oracle_text": "{T}: Add {R}. Spend this mana only to cast a planeswalker spell.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "1e050305-6f8b-4261-a4b4-c9fa1dc99b0f",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "72",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "1adf3c28-58c0-4239-ba4a-c53d345709b4",
+  "id": "17a5c52e-c225-414c-93d9-e014c5aec465",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "73",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "180881c9-5ae7-4810-a17a-06b5994a48a1",
+  "id": "3f695aef-e30a-4289-a9b8-24b5495c344e",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "74",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "780b9ad2-e96c-468e-9721-dde3e1afe618",
+  "id": "cac6c1ca-e945-4ab2-b177-04e900a8e231",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "75",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Trample",
+  "power": "6",
+  "toughness": "12",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "2dc8033c-8ad9-4888-8705-efeda938ebf0",
+  "id": "e7a91956-e351-4533-9f0d-4a578617f88b",
+  "lang": "en",
+  "name": "Phyrexian Golem",
+  "collector_number": "76",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "28ca9176-6d8a-41fa-8be5-4b12fc73f1a2",
+  "id": "e9f9aebc-6eb8-4325-801f-ad2fbbf391b2",
+  "lang": "en",
+  "name": "Ajani Steadfast Emblem",
+  "collector_number": "77",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Ajani",
+  "oracle_text": "If a source would deal damage to you or a planeswalker you control, prevent all but 1 of that damage.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "9b51a667-631b-4733-bfc1-0de2eab2b6ba",
+  "id": "02347c41-407f-4388-9d9b-263ddf8b4e11",
+  "lang": "en",
+  "name": "Chandra, Awakened Inferno Emblem",
+  "collector_number": "78",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "At the beginning of your upkeep, this emblem deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "1c944fa3-ff6c-4638-a8cd-77d3ca68e599",
+  "id": "3143984b-9798-4062-9a91-8ee139c3448e",
+  "lang": "en",
+  "name": "Chandra, Torch of Defiance Emblem",
+  "collector_number": "79",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Chandra",
+  "oracle_text": "Whenever you cast a spell, this emblem deals 5 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "2f12324a-e14e-4776-bc51-9fd42aaf3222",
+  "id": "dffbc23b-23d3-4cc5-9ea2-fa3aab785ffe",
+  "lang": "en",
+  "name": "Elspeth, Sun's Champion Emblem",
+  "collector_number": "80",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Elspeth",
+  "oracle_text": "Creatures you control get +2/+2 and have flying.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ },
+ {
+  "oracle_id": "4facff15-09ea-47ed-845c-a41abb49e089",
+  "id": "c6ea709d-2470-4552-92b3-25d617155e51",
+  "lang": "en",
+  "name": "Narset of the Ancient Way Emblem",
+  "collector_number": "81",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a noncreature spell, this emblem deals 2 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tcmm",
+  "set_name": "Commander Masters Tokens"
+ }
+]

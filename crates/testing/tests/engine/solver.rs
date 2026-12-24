@@ -1,0 +1,225 @@
+//! The puzzle solver (`mtg_engine_solver`) on small positions: the moves it
+//! tries and the opponent it plays against.
+
+use crate::cards::ids::*;
+use crate::common::*;
+use mtg_engine::*;
+use mtg_engine_solver::blocking::sensible_assignment;
+use mtg_engine_solver::play::settle;
+use mtg_engine_solver::{Options, Search, gaps::Gaps, moves};
+
+fn body(name: &str, power: i32, toughness: i32) -> CardDefinition {
+    CardDefinition::creature(
+        OracleId::new(format!("test-{name}")),
+        name,
+        "{1}",
+        &["Soldier"],
+        power,
+        toughness,
+    )
+}
+
+fn bander(name: &str, power: i32, toughness: i32) -> CardDefinition {
+    body(name, power, toughness).with_keywords(&[Keyword::Banding])
+}
+
+fn named(s: &GameState, player: PlayerId, name: &str) -> ObjectId {
+    s.find_on_battlefield_named(player, name).unwrap()
+}
+
+/// Rule 702.22c: every way to attack in bands is tried, once each.
+#[test]
+fn attacks_are_tried_in_every_band() {
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .permanent(P0, bander("A", 1, 1))
+        .permanent(P0, body("C", 1, 1))
+        .permanent(P0, body("D", 1, 1))
+        .build();
+    let mut gaps = Gaps::default();
+    let ctx = moves::Context::of(&s);
+    let tried = moves::moves(&s, &ctx, &mut gaps);
+    let mut bands: Vec<(usize, Vec<Vec<ObjectId>>)> = tried
+        .iter()
+        .map(|m| match &m.action {
+            GameAction::DeclareAttackers {
+                attackers, bands, ..
+            } => (attackers.len(), bands.clone()),
+            other => panic!("{other:?}"),
+        })
+        .collect();
+    let [a, c, d] = ["A", "C", "D"].map(|n| named(&s, P0, n));
+    bands.sort();
+    let mut expected = vec![(0, vec![])];
+    expected.extend(vec![(1, vec![]); 3]);
+    expected.extend(vec![(2, vec![]); 3]);
+    expected.extend([(2, vec![vec![a, c]]), (2, vec![vec![a, d]])]);
+    expected.push((3, vec![]));
+    expected.extend([(3, vec![vec![a, c]]), (3, vec![vec![a, d]])]);
+    expected.sort();
+    assert_eq!(bands, expected);
+    assert!(gaps.0.is_empty(), "{:?}", gaps.0);
+}
+
+/// A win only a band makes: "attacking creatures banded with this gain
+/// trample", as Urza's Engine has it.
+#[test]
+fn a_band_wins() {
+    let position = |banding: bool| {
+        let engine = body("Engine", 1, 5).with_ability(Ability::triggered(
+            Trigger::this_attacks(),
+            vec![],
+            Effect::gain_keyword(
+                Objects::Matching(
+                    ObjectFilter::creature().banded_with(ObjectFilter::attached_self()),
+                ),
+                Keyword::Trample,
+            ),
+        ));
+        let engine = if banding {
+            engine.with_keywords(&[Keyword::Banding])
+        } else {
+            engine
+        };
+        Scenario::new()
+            .permanent(P0, engine)
+            .permanent(P0, body("Wurm", 7, 7))
+            .permanent(P1, body("Wall", 0, 3))
+            .permanent(P1, body("Fence", 0, 3))
+            .life(P1, 2)
+            .build()
+    };
+    for banding in [true, false] {
+        let report = Search::new(position(banding), Options::default()).run();
+        assert_eq!(report.win, banding);
+        assert!(report.exhaustive, "{:?}", report.gaps);
+    }
+}
+
+/// Rule 702.22j: the opponent divides the damage of an attacker their
+/// creature with banding blocks, and lets as little of theirs die as they
+/// can: all of it to one that survives, or else to the one with the least
+/// power.
+#[test]
+fn the_opponent_spares_what_it_can() {
+    let after = |power: i32| {
+        let s = Scenario::new()
+            .step(Step::DeclareAttackers)
+            .permanent(P0, body("Big", power, 9))
+            .permanent(P1, bander("A", 2, 2))
+            .permanent(P1, body("C", 1, 3))
+            .permanent(P1, body("D", 1, 6))
+            .build();
+        let big = named(&s, P0, "Big");
+        let blockers = ["A", "C", "D"].map(|n| (named(&s, P1, n), big));
+        let s = to_declare_blockers(&attack(&s, P0, &[big], P1));
+        let s = try_declare_blocks(&s, P1, &blockers).unwrap();
+        let s = advance_until(&s, |s| s.pending.is_some());
+        let chosen = sensible_assignment(&s, s.pending.as_ref().unwrap());
+        assert_eq!(chosen.len(), 1);
+        let s = settle(s).map_err(|_| "refused").unwrap();
+        ["A", "C", "D"].map(|n| s.find_on_battlefield_named(P1, n).is_some())
+    };
+    assert_eq!(after(5), [true, true, true], "D survives 5");
+    assert_eq!(after(6), [true, false, true], "C has the least power");
+}
+
+/// What the opponent would be asked in their own turn is past the deadline:
+/// it doesn't keep a search from being a proof.
+#[test]
+fn choices_after_the_deadline_are_not_the_opponents() {
+    let pinger = body("Pinger", 1, 1).with_ability(Ability::triggered(
+        Trigger::your_upkeep(),
+        vec![TargetSpec::creature()],
+        Effect::damage(1, 0),
+    ));
+    let s = Scenario::new()
+        .permanent(P1, pinger)
+        .permanent(P1, body("Other", 0, 9))
+        .unknown_library(P1, 5)
+        .build();
+    let report = Search::new(s, Options::default()).run();
+    assert!(!report.win);
+    assert!(
+        report.opponent_asked.is_empty(),
+        "{:?}",
+        report.opponent_asked
+    );
+    assert!(report.exhaustive, "{:?}", report.gaps);
+}
+
+/// `Options::without` leaves out the moves it names: a search that then
+/// finds no win proves that every win makes one of them.
+#[test]
+fn a_move_left_out() {
+    let solve = |without: &[&str]| {
+        let s = Scenario::new()
+            .battlefield(P0, &[MOUNTAIN])
+            .hand(P0, &[LIGHTNING_BOLT])
+            .life(P1, 3)
+            .build();
+        let options = Options {
+            without: without.iter().map(|w| w.to_string()).collect(),
+            ..Options::default()
+        };
+        let report = Search::new(s, options).run();
+        assert!(report.exhaustive, "{:?}", report.gaps);
+        report.win
+    };
+    assert!(solve(&[]));
+    assert!(!solve(&["cast Lightning Bolt → opponent"]));
+    assert!(solve(&["cast Lightning Bolt → you"]));
+}
+
+/// Mana isn't floated ahead of a resolution that only leads to choosing
+/// targets for a triggered ability: the land can be tapped once they're
+/// chosen, with the ability on the stack.
+#[test]
+fn no_mana_floated_before_a_triggers_targets() {
+    let mirror = body("Mirror", 0, 9).with_ability(Ability::triggered(
+        Trigger::dealt_damage(ObjectFilter::attached_self()),
+        vec![TargetSpec::any_target()],
+        Effect::damage(1, 0),
+    ));
+    let s = Scenario::new()
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN])
+        .hand(P0, &[LIGHTNING_BOLT])
+        .permanent(P0, mirror)
+        .build();
+    let mirror = named(&s, P0, "Mirror");
+    let mountain = s.find_on_battlefield(P0, &MOUNTAIN).unwrap();
+    let s = cast(
+        &s,
+        P0,
+        &LIGHTNING_BOLT,
+        vec![Target::Object(mirror)],
+        Payment::tap(&[mountain]),
+    );
+    let tried = moves::moves(&s, &moves::Context::of(&s), &mut Gaps::default());
+    let actions: Vec<_> = tried.iter().map(|m| &m.action).collect();
+    assert_eq!(actions, [&GameAction::pass(P0)]);
+}
+
+/// Mana isn't floated ahead of a resolution it changes nothing about, though
+/// the turn's history then has the two in the other order; it is ahead of
+/// one that takes the land away.
+#[test]
+fn mana_floated_only_ahead_of_what_it_matters_to() {
+    let floats = |card: &OracleId, at_the_land: bool| {
+        let s = Scenario::new()
+            .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
+            .hand(P0, std::slice::from_ref(card))
+            .build();
+        let lands: Vec<_> = s.battlefield.clone();
+        let cost = if at_the_land { 3 } else { 1 };
+        let target = if at_the_land {
+            Target::Object(lands[3])
+        } else {
+            Target::Player(P1)
+        };
+        let s = cast(&s, P0, card, vec![target], Payment::tap(&lands[..cost]));
+        moves::moves(&s, &moves::Context::of(&s), &mut Gaps::default()).len() > 1
+    };
+    assert!(!floats(&LIGHTNING_BOLT, false));
+    assert!(floats(&STONE_RAIN, true));
+}

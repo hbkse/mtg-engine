@@ -1,0 +1,166 @@
+{
+  "oracle_id": "0956bc16-ff04-4e96-8059-ef62afa2405f",
+  "name": "The Eighth Doctor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Time Lord",
+    "Doctor"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Mill": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 3
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When The Eighth Doctor enters, mill three cards.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Artifact",
+                  "Battle",
+                  "Creature",
+                  "Enchantment",
+                  "Land",
+                  "Planeswalker"
+                ]
+              },
+              {
+                "AnyOf": [
+                  {
+                    "zone": "Any",
+                    "all": [
+                      {
+                        "Supertype": [
+                          "Legendary"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "zone": "Any",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "zone": "Any",
+                    "all": [
+                      {
+                        "Subtype": [
+                          "Saga"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": {
+            "All": [
+              "YourTurn",
+              "PermissionUnusedThisTurn"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantToPlayedThisWay": {
+          "Static": {
+            "Replace": {
+              "event": {
+                "LeavesBattlefield": {
+                  "what": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Source": "Itself"
+                      }
+                    ]
+                  }
+                }
+              },
+              "instead": "Exile"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

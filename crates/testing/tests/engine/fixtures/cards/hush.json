@@ -1,0 +1,63 @@
+{
+  "oracle_id": "eaa0c6c2-eee5-443a-867f-ab77b995b6ef",
+  "name": "Hush",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Cycling": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 2
+            }
+          ]
+        },
+        "typecycling": null
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Destroy": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Enchantment"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

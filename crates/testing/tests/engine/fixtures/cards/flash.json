@@ -1,0 +1,92 @@
+{
+  "oracle_id": "3e057471-e415-4105-9064-8236a0a5047d",
+  "name": "Flash",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": {
+                  "HandOf": "Controller"
+                },
+                "filter": {
+                  "zone": "Hand",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                },
+                "min": 0,
+                "max": 1,
+                "destination": "Battlefield",
+                "rest": "Stay"
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": "LastCount",
+                    "n": 1
+                  }
+                },
+                "then": {
+                  "PayOrElse": {
+                    "payer": "Controller",
+                    "cost": {
+                      "ManaCostOf": {
+                        "of": "LastMoved",
+                        "reduced_by": 2
+                      }
+                    },
+                    "then": null,
+                    "otherwise": {
+                      "Sacrifice": {
+                        "what": "LastMoved",
+                        "player": "Controller"
+                      }
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

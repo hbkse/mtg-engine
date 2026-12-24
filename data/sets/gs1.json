@@ -1,0 +1,958 @@
+[
+ {
+  "oracle_id": "34e1477a-c0fb-4364-bb93-04a85c0c2517",
+  "id": "a2ee3c3c-768b-434b-a121-6d897b2ae345",
+  "lang": "en",
+  "name": "Mu Yanling",
+  "collector_number": "1",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Yanling",
+  "oracle_text": "+2: Target creature can't be blocked this turn.\n−3: Draw two cards.\n−10: Tap all creatures your opponents control. You take an extra turn after this one.",
+  "loyalty": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "82657b8b-de2d-46ab-ab56-e2790e326d95",
+  "id": "846169fb-8f63-4a0f-af94-e08af8927144",
+  "lang": "en",
+  "name": "Colorful Feiyi Sparrow",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "df4569d7-ee75-4ba0-bbc3-7766ac686523",
+  "id": "e26c576d-94c8-4f63-9f54-732fb1eade12",
+  "lang": "en",
+  "name": "Purple-Crystal Crab",
+  "collector_number": "3",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "When this creature dies, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "e8ec9ba4-dc6b-437d-863f-5ec37f4ae9cd",
+  "id": "c6783b19-4d23-445c-9c4c-bb485a1e4149",
+  "lang": "en",
+  "name": "Vivid Flying Fish",
+  "collector_number": "4",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fish Lizard",
+  "oracle_text": "This creature has flying as long as it's attacking. (It can't be blocked except by creatures with flying or reach.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "010c660a-a67b-48f0-a63a-15470eb89f69",
+  "id": "aa9b56b7-73f1-47fd-834b-37408482cebc",
+  "lang": "en",
+  "name": "Welkin Tern",
+  "collector_number": "5",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nThis creature can block only creatures with flying.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "cbe1c80a-db82-460a-b6e9-d0e429628aa1",
+  "id": "f1cb6fba-e314-4270-bbba-fa0584530f72",
+  "lang": "en",
+  "name": "Heavenly Qilin",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Kirin",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, another target creature you control gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "51a886f2-9b0a-4964-9d59-99dc1a68a97c",
+  "id": "fcc87fdf-6473-4b91-a8b9-2986e57dc071",
+  "lang": "en",
+  "name": "Armored Whirl Turtle",
+  "collector_number": "7",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "51f4eb1f-abf2-425a-b78e-cafac177da89",
+  "id": "a120de1b-cfc2-4a21-9eb0-ddabb3d90896",
+  "lang": "en",
+  "name": "Nine-Tail White Fox",
+  "collector_number": "8",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fox Spirit",
+  "oracle_text": "Whenever this creature deals combat damage to a player, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "c2b659ef-68f6-452c-94b5-2872f4e7b069",
+  "id": "abcde784-d0cd-4bac-b1bf-bd686ac2f73d",
+  "lang": "en",
+  "name": "Earth-Origin Yak",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ox",
+  "oracle_text": "When this creature enters, creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "a8e69725-cd57-4340-83b1-498bc0bd77b8",
+  "id": "a85747dd-84c0-4e31-964e-c455c96f87bf",
+  "lang": "en",
+  "name": "Moon-Eating Dog",
+  "collector_number": "10",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "As long as you control a Yanling planeswalker, this creature has flying. (It can't be blocked except by creatures with flying or reach.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "0dc8bdbb-996b-47d7-a5e5-7bdb6d9280fe",
+  "id": "b371bba8-08b1-468b-924b-c1f3d64bb096",
+  "lang": "en",
+  "name": "Stormcloud Spirit",
+  "collector_number": "11",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "60b03a44-a7bd-48fa-8c8f-1704aed02cd7",
+  "id": "9ba9d1f0-a864-490c-b258-6bf9de251c4b",
+  "lang": "en",
+  "name": "Ancestor Dragon",
+  "collector_number": "12",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever one or more creatures you control attack, you gain 1 life for each attacking creature.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "13358b1d-0a35-48ed-a7fb-70359fa3998f",
+  "id": "b36f41fa-b676-475e-bc2a-7dce5f249989",
+  "lang": "en",
+  "name": "Cloak of Mists",
+  "collector_number": "13",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't be blocked.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "31585036-cdc3-47f5-9fc7-913212826f2a",
+  "id": "028ad74f-8366-4c14-b532-63fa892f5784",
+  "lang": "en",
+  "name": "Qilin's Blessing",
+  "collector_number": "14",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "a3874282-9887-4b53-b80e-564ac99cca23",
+  "id": "31420a65-5f13-4ae9-8d45-2531ee2771e8",
+  "lang": "en",
+  "name": "Drown in Shapelessness",
+  "collector_number": "15",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "4fb7aeb6-2fc3-459e-bad8-1c7ea92f7ae7",
+  "id": "53855022-7aff-4d13-bdd8-0abbf69204a4",
+  "lang": "en",
+  "name": "Dragon's Presence",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Dragon's Presence deals 5 damage to target attacking or blocking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "d83e1a42-11d1-412a-b66c-850c7a528777",
+  "id": "115a5d53-8638-44a9-a889-f2d73a02e672",
+  "lang": "en",
+  "name": "Brilliant Plan",
+  "collector_number": "17",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "373c6cd0-0bf7-4dab-bc18-7ecf5f015e10",
+  "id": "be82ea29-66d4-471d-bef7-c6524207b96d",
+  "lang": "en",
+  "name": "Rhythmic Water Vortex",
+  "collector_number": "18",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creatures to their owner's hand.\nSearch your library and/or graveyard for a card named Mu Yanling, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "2d9663be-c466-4191-85e2-a69ce0965432",
+  "id": "88fd9890-131e-47dd-8d57-23ff12776336",
+  "lang": "en",
+  "name": "Meandering River",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "101b36a6-9cfe-450b-9c61-7f3e8f8109d1",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "7f4cc1dc-7785-4375-a37c-8b2aaae91945",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "b15c8f43-685d-4901-9cad-47bc6dc6346f",
+  "id": "eb8dae9a-dac2-4b80-b546-852b989bd8c1",
+  "lang": "en",
+  "name": "Jiang Yanggu",
+  "collector_number": "22",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Yanggu",
+  "oracle_text": "+1: Target creature gets +2/+2 until end of turn.\n−1: If you don't control a creature named Mowu, create Mowu, a legendary 3/3 green Dog creature token.\n−5: Until end of turn, target creature gains trample and gets +X/+X, where X is the number of lands you control.",
+  "loyalty": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "0056e07b-416b-487e-9e6c-3697db402dd4",
+  "id": "91df110f-85d2-41cb-96b6-6c79cebfada7",
+  "lang": "en",
+  "name": "Leopard-Spotted Jiao",
+  "collector_number": "23",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "77b69977-200e-44c2-bfde-228e6501b03a",
+  "id": "0410420a-c093-4540-8867-28d0f2d86b56",
+  "lang": "en",
+  "name": "Feiyi Snake",
+  "collector_number": "24",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "2d7bef31-3447-4de6-9d0e-bd6749e7ecd5",
+  "id": "1a864ae8-18fc-4c70-8564-65b745aded9a",
+  "lang": "en",
+  "name": "Sacred White Deer",
+  "collector_number": "25",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "{3}{G}, {T}: You gain 4 life. Activate only if you control a Yanggu planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "1f384f19-7fb4-4120-8001-5b401b4debbd",
+  "id": "4662c681-fcc9-4fc8-a598-b068208132fd",
+  "lang": "en",
+  "name": "Reckless Pangolin",
+  "collector_number": "26",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Pangolin",
+  "oracle_text": "Whenever this creature attacks, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "id": "48a84e56-bed3-4f55-a41f-3aafa392ad16",
+  "lang": "en",
+  "name": "Giant Spider",
+  "collector_number": "27",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "a45e0854-28c7-41f5-a9fe-5b76a8070c5b",
+  "id": "7a6d1184-15e0-4b41-ba2d-4f68e91c61d4",
+  "lang": "en",
+  "name": "Ferocious Zheng",
+  "collector_number": "28",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "2306386d-5913-429e-8d8b-ba780841bf6e",
+  "id": "a24c9c98-9eff-4f4b-93ca-9281d61e6835",
+  "lang": "en",
+  "name": "Fire-Omen Crane",
+  "collector_number": "29",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, it deals 1 damage to target creature an opponent controls.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "2b75759a-c3cc-432d-9609-4f8fa2456870",
+  "id": "4b9477ba-e198-4085-8733-fd392a5648e7",
+  "lang": "en",
+  "name": "Screeching Phoenix",
+  "collector_number": "30",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying\n{2}{R}: Creatures you control get +1/+0 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "62c4d349-a18e-40a2-8cc3-244c219dec7f",
+  "id": "418df457-4aab-486c-b691-41f03ec8a6df",
+  "lang": "en",
+  "name": "Earthshaking Si",
+  "collector_number": "31",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "9eb58db8-7934-485c-8606-fb1a6cc60d42",
+  "id": "708e7438-b449-490e-820f-9ecd3199541b",
+  "lang": "en",
+  "name": "Hardened-Scale Armor",
+  "collector_number": "32",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "046923d6-2d58-42ce-afb8-886f4932e76c",
+  "id": "41f2874a-2417-41cb-9cec-551eea78473c",
+  "lang": "en",
+  "name": "Breath of Fire",
+  "collector_number": "33",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Breath of Fire deals 2 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "d1c8f14b-7977-488a-8bd9-cefd6687f017",
+  "id": "40ab4bcf-e6b9-4368-97d5-56862713a66a",
+  "lang": "en",
+  "name": "Aggressive Instinct",
+  "collector_number": "34",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "341f75a5-df02-48e9-8997-1938148ad89a",
+  "id": "98945e26-61e5-457d-ba8c-def924a7b1d1",
+  "lang": "en",
+  "name": "Confidence from Strength",
+  "collector_number": "35",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +4/+4 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "e87606d5-5a23-4507-aece-8fdd044e7185",
+  "id": "3da5b115-84b5-4eb3-bbef-e5024601ebc8",
+  "lang": "en",
+  "name": "Journey for the Elixir",
+  "collector_number": "36",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library and graveyard for a basic land card and a card named Jiang Yanggu, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "4523c22b-363b-4bc6-ba23-b428054abc5d",
+  "id": "79928b26-fcac-4c3f-9edd-292769c2e56e",
+  "lang": "en",
+  "name": "Cleansing Screech",
+  "collector_number": "37",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Cleansing Screech deals 4 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "00b34fab-5a80-4a4d-b6cf-72479197677a",
+  "id": "c6bb439c-e682-4c26-ac3a-4a810b12b509",
+  "lang": "en",
+  "name": "Timber Gorge",
+  "collector_number": "38",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "e1a4064e-3fe3-49ab-9dd5-85872fc8477d",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "39",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "3ee0a9b2-5570-44f0-bc66-6ed7677ce2e2",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "40",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "gs1",
+  "set_name": "Global Series Jiang Yanggu & Mu Yanling"
+ }
+]

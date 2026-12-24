@@ -1,0 +1,164 @@
+{
+  "oracle_id": "fbf9f8c5-849f-45d5-8129-5fc683c21a04",
+  "name": "Fury",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental",
+    "Incarnation"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "DoubleStrike"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature",
+                      "Planeswalker"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 4
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": "EachTarget",
+            "amount": "Listings"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or planeswalkers.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Evoke": {
+        "cost": {
+          "symbols": []
+        },
+        "additional": [
+          {
+            "ExileMatching": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "Owner": "You"
+                },
+                {
+                  "Color": [
+                    "Red"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "AlternativeCostPaid": "Evoke"
+        },
+        "targets": [],
+        "effect": {
+          "Sacrifice": {
+            "what": "This",
+            "player": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Evoke—Exile a red card from your hand. (When this permanent enters, if its evoke cost was paid, its controller sacrifices it.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

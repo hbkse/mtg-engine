@@ -1,0 +1,121 @@
+{
+  "oracle_id": "25143290-2dd5-4def-a857-a1db6d3ed2eb",
+  "name": "Captain's Hook",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 1
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 2
+          },
+          "toughness": {
+            "Fixed": 0
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Menace"
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [
+              "Pirate"
+            ],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": "BecomesUnattached",
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Destroy": "Triggering"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this Equipment becomes unattached from a permanent, destroy that permanent.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

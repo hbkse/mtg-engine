@@ -1,0 +1,134 @@
+{
+  "oracle_id": "5b3f041e-ad4a-47ea-bdc4-1be2353f2e18",
+  "name": "Invoke Calamity",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CastAnyNumber": {
+                "what": {
+                  "Matching": {
+                    "zone": "Any",
+                    "all": [
+                      {
+                        "AnyOf": [
+                          {
+                            "zone": "Hand",
+                            "all": [
+                              {
+                                "Owner": "You"
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Graveyard",
+                            "all": [
+                              {
+                                "Owner": "You"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "free": true,
+                "max": 2,
+                "spells": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                },
+                "max_total_mana_value": {
+                  "Fixed": 6
+                }
+              }
+            },
+            {
+              "ForAsLongAs": {
+                "condition": "TheRestOfTheGame",
+                "effect": {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "Replace": {
+                            "event": {
+                              "PutIntoGraveyard": {
+                                "what": {
+                                  "zone": "Any",
+                                  "all": [
+                                    {
+                                      "Source": "WhatItsAbout"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "instead": "Exile"
+                          }
+                        }
+                      }
+                    ],
+                    "about": "CastThisWay"
+                  }
+                }
+              }
+            },
+            {
+              "Exile": {
+                "what": "This",
+                "until_source_leaves": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

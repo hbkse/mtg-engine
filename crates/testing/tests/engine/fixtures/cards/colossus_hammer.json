@@ -1,0 +1,88 @@
+{
+  "oracle_id": "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0",
+  "name": "Colossus Hammer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 8
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 10
+          },
+          "toughness": {
+            "Fixed": 10
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "lose_keywords": [
+              "Flying"
+            ],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

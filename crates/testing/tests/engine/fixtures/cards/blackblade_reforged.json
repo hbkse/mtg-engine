@@ -1,0 +1,117 @@
+{
+  "oracle_id": "dca51281-fb21-45b6-beb4-1f13397caee2",
+  "name": "Blackblade Reforged",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          },
+          "toughness": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "EquipQuality": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 3
+            }
+          ]
+        },
+        "filter": {
+          "zone": "Battlefield",
+          "all": [
+            {
+              "Type": [
+                "Creature"
+              ]
+            },
+            {
+              "Supertype": [
+                "Legendary"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 7
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

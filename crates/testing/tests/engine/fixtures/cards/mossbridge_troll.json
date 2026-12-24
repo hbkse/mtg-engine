@@ -1,0 +1,101 @@
+{
+  "oracle_id": "87aa466e-7985-40ff-bef6-dcae35fe0106",
+  "name": "Mossbridge Troll",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Troll"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Destroyed": {
+              "what": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          },
+          "instead": "Regenerate"
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "TapTotalPower": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Not": {
+                      "Source": "Itself"
+                    }
+                  }
+                ]
+              },
+              "power": 10
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "Fixed": 20
+            },
+            "toughness": {
+              "Fixed": 20
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Tap any number of untapped creatures you control other than this creature with total power 10 or greater: This creature gets +20/+20 until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

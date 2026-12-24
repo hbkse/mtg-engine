@@ -1,0 +1,95 @@
+{
+  "oracle_id": "d437ecc2-2fd3-4ad3-b23e-217f55e58dae",
+  "name": "Eaten Alive",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "SacrificeOrPay": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "mana": {
+            "symbols": [
+              {
+                "Generic": 3
+              },
+              {
+                "Colored": "Black"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature",
+                      "Planeswalker"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Exile": {
+            "what": {
+              "Target": 0
+            },
+            "until_source_leaves": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

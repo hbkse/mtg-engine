@@ -1,0 +1,26 @@
+{
+  "oracle_id": "ed8ed87e-7c33-4201-81a6-1331b21a93bf",
+  "name": "Elemental Token",
+  "mana_cost": null,
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

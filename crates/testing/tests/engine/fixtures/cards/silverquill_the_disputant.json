@@ -1,0 +1,64 @@
+{
+  "oracle_id": "66deb3f3-0314-427e-9cb8-6befa365ae94",
+  "name": "Silverquill, the Disputant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elder",
+    "Dragon"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Static": {
+        "SpellsYouCastHave": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              }
+            ]
+          },
+          "ability": {
+            "Casualty": 1
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

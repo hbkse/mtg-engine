@@ -1,0 +1,1306 @@
+[
+ {
+  "oracle_id": "9f6fc734-4935-42d9-93a0-1b5ad8d8d277",
+  "id": "d786f05d-78a2-41b6-a185-111e8c1b216b",
+  "lang": "en",
+  "name": "Coppercoat Vanguard",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Each other Human you control gets +1/+0 and has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "8c8f93d7-d89a-401b-8764-76be71ad16e3",
+  "id": "52ce799e-cb9e-4d74-8b13-a5f4559e13a9",
+  "lang": "en",
+  "name": "Deification",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a planeswalker type.\nPlaneswalkers you control of the chosen type have hexproof.\nAs long as you control a creature, if damage dealt to a planeswalker you control of the chosen type would result in all loyalty counters on it being removed, instead all but one of those counters are removed.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "e1dd9dca-cb5f-46b4-b16d-a61ae651d653",
+  "id": "553ed1d8-4d5c-48f8-8513-031bd8977d75",
+  "lang": "en",
+  "name": "Harnessed Snubhorn",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Vigilance\nWhenever this creature deals combat damage to a player, return target artifact or enchantment card from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "baec04a1-3bc9-4618-afab-e42013e36648",
+  "id": "a61a3ba1-af6c-4ddc-aa82-34bfc30867d0",
+  "lang": "en",
+  "name": "Metropolis Reformer",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Angel Cleric",
+  "oracle_text": "Flying, vigilance\nYou have hexproof.\nWhenever this creature is dealt damage, you gain that much life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "82e5642a-0803-432c-85d3-091fca75c82f",
+  "id": "a027a75f-4faf-4e96-9035-d1f622b9b607",
+  "lang": "en",
+  "name": "Spark Rupture",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, draw a card.\nEach planeswalker with one or more loyalty counters on it loses all abilities and is a creature with power and toughness each equal to the number of loyalty counters on it.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "13a3e61d-c9ff-447d-9016-09a183b7af1d",
+  "id": "227d0d7d-544b-4736-914d-10d5d752eb42",
+  "lang": "en",
+  "name": "Tazri, Stalwart Survivor",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Each creature you control has \"{T}: Add one mana of any of this creature's colors. Spend this mana only to activate an ability of a creature. Activate only if this creature has another activated ability.\"\n{W}{U}{B}{R}{G}, {T}: Mill five cards. Put all creature cards with activated abilities that aren't mana abilities from among the milled cards into your hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "8c95d823-6bbd-4484-8f38-b1bb20403085",
+  "id": "a81a9eb1-240b-40fd-9282-0f5abec63449",
+  "lang": "en",
+  "name": "Filter Out",
+  "collector_number": "7",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all noncreature, nonland permanents to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "831623c9-8279-439e-a42b-ac47cacdb058",
+  "id": "f72a9deb-9329-4930-a906-136c26490d52",
+  "lang": "en",
+  "name": "Tolarian Contempt",
+  "collector_number": "8",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, put a rejection counter on each creature your opponents control.\nAt the beginning of your end step, for each opponent, choose up to one target creature they control with a rejection counter on it. That creature's owner puts it on their choice of the top or bottom of their library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "8de3eabe-9a8f-4865-beef-a4888c081d39",
+  "id": "991c27ed-f53c-48c6-8c12-282f44b8d441",
+  "lang": "en",
+  "name": "Training Grounds",
+  "collector_number": "9",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "727ef984-1643-4a09-8283-a665508e85dd",
+  "id": "f2785902-2757-406b-bc75-6f05e0edc98d",
+  "lang": "en",
+  "name": "Vesuvan Drifter",
+  "collector_number": "10",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Flying\nYou may look at the top card of your library any time.\nAt the beginning of each combat, you may reveal the top card of your library. If you reveal a creature card this way, this creature becomes a copy of that card until end of turn, except it has flying.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "ff3936bb-3281-4260-84de-1f65dbfbe993",
+  "id": "5330e6b7-eca3-46a4-8905-8f1de16f76af",
+  "lang": "en",
+  "name": "Ayara's Oathsworn",
+  "collector_number": "11",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Menace\nWhenever this creature deals combat damage to a player, if it has fewer than four +1/+1 counters on it, put a +1/+1 counter on it. Then if it has exactly four +1/+1 counters on it, search your library for a card, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "9609cd5c-b537-4cb2-9dde-4b12795531f7",
+  "id": "424eb4c7-647e-4168-9471-f299e8e77f5f",
+  "lang": "en",
+  "name": "Blot Out",
+  "collector_number": "12",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "bea40c67-73ca-4b5e-b902-5de07f21585c",
+  "id": "d5e0b5cf-39e8-454f-a942-f7865416ef81",
+  "lang": "en",
+  "name": "Death-Rattle Oni",
+  "collector_number": "13",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon Spirit",
+  "oracle_text": "Flash\nThis spell costs {2} less to cast for each creature that died this turn.\nWhen this creature enters, destroy all other creatures that were dealt damage this turn.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "bafc2e11-5f1c-46f1-a852-2330e099b8e2",
+  "id": "a1dc6b0f-09bb-4489-8022-42c700eb1191",
+  "lang": "en",
+  "name": "Markov Baron",
+  "collector_number": "14",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Noble",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nLifelink\nOther Vampires you control get +1/+1.\nMadness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Madness",
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "d27f3338-4900-49eb-9d8b-994afd524abe",
+  "id": "4dbb4d8f-8ae3-4052-9c6a-e56e96cec832",
+  "lang": "en",
+  "name": "Urborg Scavengers",
+  "collector_number": "15",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever this creature enters or attacks, exile target card from a graveyard. Put a +1/+1 counter on this creature.\nThis creature has flying as long as a card exiled with it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "d799e58a-0032-4df8-a77f-0d824ec15214",
+  "id": "aeb3069f-5f5a-4e11-8a63-46399eb85a95",
+  "lang": "en",
+  "name": "Arni Metalbrow",
+  "collector_number": "16",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Berserker",
+  "oracle_text": "Whenever a creature you control attacks or enters attacking, you may pay {1}{R}. If you do, you may put a creature card with mana value less than that creature's mana value from your hand onto the battlefield tapped and attacking.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "4c7e6520-d179-4590-afdc-92eb2c0740a6",
+  "id": "8361d9e2-b9fc-4d46-a1ba-a24139157f26",
+  "lang": "en",
+  "name": "Kolaghan Warmonger",
+  "collector_number": "17",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Haste\nWhenever this creature attacks, look at the top six cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "9e769a65-7aa5-484d-9493-badb485b5964",
+  "id": "179a0525-a142-46f6-9b5b-06a2fbb25556",
+  "lang": "en",
+  "name": "Plargg and Nassari",
+  "collector_number": "18",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Orc Efreet",
+  "oracle_text": "At the beginning of your upkeep, each player exiles cards from the top of their library until they exile a nonland card. An opponent chooses a nonland card exiled this way. You may cast up to two spells from among the other cards exiled this way without paying their mana costs.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "f1ea7dc5-01cb-4780-947c-08ea9324c52f",
+  "id": "239165bb-7819-4d54-a84c-2911934253d6",
+  "lang": "en",
+  "name": "Reckless Handling",
+  "collector_number": "19",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for an artifact card, reveal it, put it into your hand, shuffle, then discard a card at random. If an artifact card was discarded this way, Reckless Handling deals 2 damage to each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "4940783f-2534-41c1-b614-5dabb0dff405",
+  "id": "8525ae50-7438-492a-98ae-53f0ffeaab51",
+  "lang": "en",
+  "name": "Animist's Might",
+  "collector_number": "20",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {2} less to cast if it targets a legendary creature you control.\nTarget creature you control deals damage equal to twice its power to target creature or planeswalker you don't control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "aa6c4079-72e1-4b2e-bd26-9399298c6105",
+  "id": "197f5adc-e14b-4c84-896f-ef5f01f7ff57",
+  "lang": "en",
+  "name": "Leyline Immersion",
+  "collector_number": "21",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant legendary creature\nEnchanted creature has ward {2} and \"{T}: Add five mana in any combination of colors. Spend this mana only to cast spells.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "c1fc5923-c3cd-448a-98d1-c154661c2812",
+  "id": "248c76d3-b5cb-4582-be17-7cd1d0cb0f58",
+  "lang": "en",
+  "name": "Nissa, Resurgent Animist",
+  "collector_number": "22",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Scout",
+  "oracle_text": "Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "e07297c7-83bc-4162-bbb1-362bc737efe0",
+  "id": "e72a911e-8291-48ca-bfc6-8907e3b57011",
+  "lang": "en",
+  "name": "Open the Way",
+  "collector_number": "23",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "X can't be greater than the number of players in the game.\nReveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "e87a4461-f3d1-443f-ad4c-dba91a993809",
+  "id": "5b647377-d47e-4630-8ccc-933ef6127880",
+  "lang": "en",
+  "name": "Tranquil Frillback",
+  "collector_number": "24",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "When this creature enters, you may pay {G} up to three times. When you pay this cost one or more times, choose up to that many —\n• Destroy target artifact or enchantment.\n• Exile target player's graveyard.\n• You gain 4 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "c19f4a43-85bb-4070-a237-171597c94ec3",
+  "id": "acfe6957-d971-413f-b075-01b995f1d7a3",
+  "lang": "en",
+  "name": "Undercity Upheaval",
+  "collector_number": "25",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Undergrowth — Distribute X +1/+1 counters among any number of target creatures you control, where X is the number of creature cards in your graveyard as you cast this spell. Creatures you control gain vigilance until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Undergrowth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "1bcc8ca6-5fd0-4fc9-8f0c-f81d8abf9249",
+  "id": "0a707ab3-b9b5-422a-8b0f-e963d3ad6606",
+  "lang": "en",
+  "name": "Calix, Guided by Fate",
+  "collector_number": "26",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment Creature — Human Druid",
+  "oracle_text": "Constellation — Whenever Calix or another enchantment you control enters, put a +1/+1 counter on target creature.\nWhenever Calix or an enchanted creature you control deals combat damage to a player, you may create a token that's a copy of a nonlegendary enchantment you control. Do this only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "d34a3b58-a905-4e90-b35c-9f5c21149b04",
+  "id": "6d925d13-fcd6-417b-b2b2-bbdd114aae78",
+  "lang": "en",
+  "name": "Campus Renovation",
+  "collector_number": "27",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to one target artifact or enchantment card from your graveyard to the battlefield. Exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "add60aad-2532-4f59-bfb9-f0168c2adda6",
+  "id": "7fcb225c-d18f-4b84-b2fc-91ed84ec30aa",
+  "lang": "en",
+  "name": "Cosmic Rebirth",
+  "collector_number": "28",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose target permanent card in your graveyard. If it has mana value 3 or less, you may put it onto the battlefield. If you don't put it onto the battlefield, put it into your hand.\nYou gain 3 life.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "971b30a8-4ab4-4e96-9d50-597da4d52994",
+  "id": "039e43f2-cf3b-4c60-ac55-d2aafb20eb34",
+  "lang": "en",
+  "name": "Danitha, New Benalia's Light",
+  "collector_number": "29",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Vigilance, trample, lifelink\nOnce during each of your turns, you may cast an Aura or Equipment spell from your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "7e4e1d13-db1a-48e5-9b5f-f3e71d10c23e",
+  "id": "8a90d613-a327-4dc7-b0c1-0003fe0171ef",
+  "lang": "en",
+  "name": "Feast of the Victorious Dead",
+  "collector_number": "30",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, if one or more creatures died this turn, you gain that much life and distribute that many +1/+1 counters among any number of creatures you control.",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a",
+  "id": "6917d51b-eb61-4e7e-8336-8b4adf8d1e39",
+  "lang": "en",
+  "name": "Gold-Forged Thopteryx",
+  "collector_number": "31",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Dinosaur Thopter",
+  "oracle_text": "Flying, lifelink\nEach legendary permanent you control has ward {2}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "fda76032-7e6f-416f-8874-2a0642837522",
+  "id": "5c0c3860-1dab-4897-8f36-f9be263bba03",
+  "lang": "en",
+  "name": "Jirina, Dauntless General",
+  "collector_number": "32",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "When Jirina enters, exile target player's graveyard.\nSacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "65e4fbd1-4935-495e-9897-bad5a0cfd935",
+  "id": "fcb93216-885c-4ec5-8b88-6cd51f593c8b",
+  "lang": "en",
+  "name": "Jolrael, Voice of Zhalfir",
+  "collector_number": "33",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Druid",
+  "oracle_text": "At the beginning of combat on your turn, up to one target land you control becomes an X/X green and blue Bird creature with flying and haste until end of turn, where X is the number of cards in your hand. It's still a land.\nWhenever a land creature you control deals combat damage to a player, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "b4b0a4b7-b36f-4c96-b07b-a86c1efd333e",
+  "id": "4569fb73-3555-4eb8-933a-130770dd56d1",
+  "lang": "en",
+  "name": "The Kenriths' Royal Funeral",
+  "collector_number": "34",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\nLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral.",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "95df54e2-0196-4e54-8144-de5982ce07f5",
+  "id": "7b599f53-614c-4b1f-9899-15d5d1e35879",
+  "lang": "en",
+  "name": "Kiora, Sovereign of the Deep",
+  "collector_number": "35",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Merfolk Noble",
+  "oracle_text": "Vigilance, ward {3}\nWhenever you cast a Kraken, Leviathan, Octopus, or Serpent spell from your hand, look at the top X cards of your library, where X is that spell's mana value. You may cast a spell with mana value less than X from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Ward"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "87966759-206a-4a2d-bf78-86f727c29972",
+  "id": "90eb0859-d24e-4703-8930-1cd4ac1fb3b6",
+  "lang": "en",
+  "name": "Nahiri, Forged in Fury",
+  "collector_number": "36",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Kor Artificer",
+  "oracle_text": "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nWhenever an equipped creature you control attacks, exile the top card of your library. You may play that card this turn. You may cast Equipment spells this way without paying their mana costs.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "12bd2051-297b-4bab-ac64-6eb26a42e3e2",
+  "id": "df9acf30-b4f4-4e99-9763-a3055e91fefb",
+  "lang": "en",
+  "name": "Nahiri's Resolve",
+  "collector_number": "37",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control get +1/+0 and have haste.\nAt the beginning of your end step, exile any number of nontoken artifacts and/or creatures you control. Return those cards to the battlefield under their owner's control at the beginning of your next upkeep.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "d92725de-ead0-4a6c-83db-55ec3acc7184",
+  "id": "827ecc44-0b00-4515-8953-bc91fa03705a",
+  "lang": "en",
+  "name": "Narset, Enlightened Exile",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Monk",
+  "oracle_text": "Creatures you control have prowess.\nWhenever Narset attacks, exile target noncreature, nonland card with mana value less than Narset's power from a graveyard and copy it. You may cast the copy without paying its mana cost.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "ffa6c14e-3d8e-47a2-b102-d37538d60ef6",
+  "id": "8ebd7ce4-550d-41ab-8559-97efb234a0a1",
+  "lang": "en",
+  "name": "Nashi, Moon's Legacy",
+  "collector_number": "39",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Rat Shaman",
+  "oracle_text": "Menace, ward {1}\nWhenever Nashi attacks, exile up to one target legendary or Rat card from your graveyard and copy it. You may cast the copy. (You still pay its costs. A copy of a permanent spell becomes a token.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Menace",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "4c3a865a-88b1-43e0-b326-17c45670da54",
+  "id": "da1ff886-d3c8-43e5-8bf0-ba4f0b259781",
+  "lang": "en",
+  "name": "Niv-Mizzet, Supreme",
+  "collector_number": "40",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Dragon Avatar",
+  "oracle_text": "Flying, hexproof from monocolored\nEach instant and sorcery card in your graveyard that's exactly two colors has jump-start. (You may cast that card from your graveyard by discarding a card in addition to paying its other costs. Then exile it.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Hexproof from",
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "55b6434b-1542-40fd-b12a-697d40976582",
+  "id": "ddb68233-3683-41bd-9b6e-4f07a1b54244",
+  "lang": "en",
+  "name": "Ob Nixilis, Captive Kingpin",
+  "collector_number": "41",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying, trample\nWhenever one or more opponents each lose exactly 1 life, put a +1/+1 counter on Ob Nixilis. Exile the top card of your library. Until your next end step, you may play that card.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "65d4ebdb-8757-4e5e-9411-d78597e20d57",
+  "id": "0ae89461-4bce-4b49-b875-03afc2469fe7",
+  "lang": "en",
+  "name": "Pia Nalaar, Consul of Revival",
+  "collector_number": "42",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "Thopters you control have haste.\nWhenever you play a land from exile or cast a spell from exile, create a 1/1 colorless Thopter artifact creature token with flying.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "2aac0ddc-1005-4049-a337-fe86e092b461",
+  "id": "e7651eb7-3cbe-43de-8800-085be19e7f77",
+  "lang": "en",
+  "name": "Rebuild the City",
+  "collector_number": "43",
+  "mana_cost": "{3}{B}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose target land. Create three tokens that are copies of it, except they're 3/3 creatures in addition to their other types and they have vigilance and menace. (They're affected by summoning sickness.)",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "071f5b4b-6a1e-4dc3-9c08-b79713191811",
+  "id": "cdb53ce7-845c-4c62-98a9-4fc33c67a07b",
+  "lang": "en",
+  "name": "Rocco, Street Chef",
+  "collector_number": "44",
+  "mana_cost": "{R}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Druid",
+  "oracle_text": "At the beginning of your end step, each player exiles the top card of their library. Until your next end step, each player may play the card they exiled this way.\nWhenever a player plays a land from exile or casts a spell from exile, you put a +1/+1 counter on target creature and create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Food"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "178b3fdf-dbee-4245-a811-b21ff8a24f66",
+  "id": "a0f3fdb0-47ad-4df6-a95c-a2c81aaf7af5",
+  "lang": "en",
+  "name": "Samut, Vizier of Naktamun",
+  "collector_number": "45",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Warrior Cleric",
+  "oracle_text": "First strike, vigilance, haste\nWhenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance",
+   "First strike",
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "bbcae463-ba05-4cfe-9c25-13f2e64698c7",
+  "id": "6225f139-f6eb-4eb5-9776-159a599d8255",
+  "lang": "en",
+  "name": "Sarkhan, Soul Aflame",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Shaman",
+  "oracle_text": "Dragon spells you cast cost {1} less to cast.\nWhenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "5fe07a76-f261-4f16-8a15-571bed707261",
+  "id": "cba71725-d6df-44d7-a93b-934573759711",
+  "lang": "en",
+  "name": "Sigarda, Font of Blessings",
+  "collector_number": "47",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying\nOther permanents you control have hexproof.\nYou may look at the top card of your library any time.\nYou may cast Angel spells and Human spells from the top of your library.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "a21d321b-2172-4577-a05b-399a019e3448",
+  "id": "01a543f0-72fe-4a30-a4a0-356971c1c68a",
+  "lang": "en",
+  "name": "Tyvar the Bellicose",
+  "collector_number": "48",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "Whenever one or more Elves you control attack, they gain deathtouch until end of turn.\nEach creature you control has \"Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn.\"",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "bc8802db-8c94-4eb4-817f-5f4f5408b7a4",
+  "id": "4219b5ea-a252-4d76-a60a-9674340e8ed3",
+  "lang": "en",
+  "name": "Karn, Legacy Reforged",
+  "collector_number": "49",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact Creature — Golem",
+  "oracle_text": "Karn's power and toughness are each equal to the greatest mana value among artifacts you control.\nAt the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ },
+ {
+  "oracle_id": "d1f10cca-8dfa-4ea5-b227-4446cd8514a8",
+  "id": "9c07dda8-06dd-499a-9825-dc6b9a73e455",
+  "lang": "en",
+  "name": "Drannith Ruins",
+  "collector_number": "50",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mat",
+  "set_name": "March of the Machine: The Aftermath"
+ }
+]

@@ -1,0 +1,52 @@
+{
+  "oracle_id": "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1",
+  "name": "Darksteel Colossus",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 11
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Golem"
+  ],
+  "power": 11,
+  "toughness": 11,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Indestructible"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "PutIntoGraveyard": {
+              "what": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          },
+          "instead": "ShuffleIntoLibrary"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

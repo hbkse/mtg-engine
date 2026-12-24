@@ -1,0 +1,86 @@
+{
+  "oracle_id": "d9f1dc61-831e-4244-a2da-aa9da6fd5b50",
+  "name": "Niv-Mizzet, Visionary",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon",
+    "Wizard"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": "NoMaximumHandSize"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": false
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": "EventAmount"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

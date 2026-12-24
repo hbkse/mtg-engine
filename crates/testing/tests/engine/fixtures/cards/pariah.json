@@ -1,0 +1,70 @@
+{
+  "oracle_id": "2c5c8250-1860-42a1-a335-071f54830d37",
+  "name": "Pariah",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Any",
+                "all": []
+              },
+              "opponents_only": false,
+              "combat": null,
+              "to_player": "You"
+            }
+          },
+          "instead": {
+            "RedirectTo": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "EnchantedOrEquipped"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,84 @@
+{
+  "oracle_id": "51092634-308e-4779-aa51-182715dbc734",
+  "name": "March of the Machines",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Artifact"
+                ]
+              },
+              {
+                "Not": {
+                  "Type": [
+                    "Creature"
+                  ]
+                }
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [
+              "Creature"
+            ],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_base_pt_amounts": [
+              {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "ManaValue"
+                }
+              },
+              {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "ManaValue"
+                }
+              }
+            ],
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

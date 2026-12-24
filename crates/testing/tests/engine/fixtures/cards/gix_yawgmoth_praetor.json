@@ -1,0 +1,171 @@
+{
+  "oracle_id": "928d977e-cff0-4e0e-83bb-16d73a754f35",
+  "name": "Gix, Yawgmoth Praetor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Phyrexian",
+    "Praetor"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": {
+              "ControllerOf": "Triggering"
+            },
+            "cost": {
+              "Life": {
+                "amount": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "then": {
+              "DrawCards": {
+                "player": {
+                  "ControllerOf": "Triggering"
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If they do, they draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                },
+                {
+                  "Colored": "Black"
+                },
+                {
+                  "Colored": "Black"
+                },
+                {
+                  "Colored": "Black"
+                }
+              ]
+            }
+          },
+          "DiscardX"
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": {
+                      "Target": 0
+                    },
+                    "count": "X"
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "CastAnyNumber": {
+                "what": "LastMoved",
+                "free": true,
+                "play_lands": true
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without paying their mana costs.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,121 @@
+{
+  "oracle_id": "f1ba56e3-3d09-4610-88e7-8681b5736105",
+  "name": "Combust",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "SpellCountered": {
+              "by": "Any",
+              "what": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Color": [
+                      "White",
+                      "Blue"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "DamageCantBePrevented": {
+                        "from": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "about": "This"
+              }
+            },
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 5
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

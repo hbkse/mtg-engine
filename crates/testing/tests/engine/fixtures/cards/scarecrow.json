@@ -1,0 +1,73 @@
+{
+  "oracle_id": "58616e15-531f-4680-8294-35ab7e962c96",
+  "name": "Scarecrow",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Scarecrow"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 6
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "DamageShield": {
+            "to": {
+              "Players": "Controller"
+            },
+            "recheck": {
+              "zone": "Any",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Keyword": "Flying"
+                }
+              ]
+            },
+            "next_only": false,
+            "action": "Prevent"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{6}, {T}: Prevent all damage that would be dealt to you this turn by creatures with flying.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

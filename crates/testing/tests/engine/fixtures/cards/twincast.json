@@ -1,0 +1,81 @@
+{
+  "oracle_id": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
+  "name": "Twincast",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Type": [
+                      "Instant",
+                      "Sorcery"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "CopySpell": {
+            "spells": {
+              "Target": 0
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "except": {
+              "name": null,
+              "power_toughness": null,
+              "add_types": [],
+              "add_subtypes": [],
+              "not_legendary": false,
+              "counters_if": [],
+              "keep_color": false,
+              "add_abilities": []
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

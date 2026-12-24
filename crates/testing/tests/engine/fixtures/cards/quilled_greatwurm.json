@@ -1,0 +1,106 @@
+{
+  "oracle_id": "01635d21-aeda-4754-9d94-68fcd0cd6556",
+  "name": "Quilled Greatwurm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wurm"
+  ],
+  "power": 7,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SourceDealtDamage",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              }
+            ]
+          }
+        },
+        "condition": "YourTurn",
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "Triggering",
+            "counter": "PlusOnePlusOne",
+            "count": "EventAmount"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control deals combat damage during your turn, put that many +1/+1 counters on it. (It must survive to get the counters.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "CastFromGraveyardWithCosts": [
+        {
+          "RemoveCountersFrom": {
+            "from": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                }
+              ]
+            },
+            "count": {
+              "Fixed": 6
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,95 @@
+{
+  "oracle_id": "29fede1b-e379-46d4-93e9-a589c896add6",
+  "name": "Tarmogoyf Nest",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment",
+    "Kindred"
+  ],
+  "subtypes": [
+    "Lhurgoyf",
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Land"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                {
+                  "Mana": {
+                    "symbols": [
+                      {
+                        "Generic": 1
+                      },
+                      {
+                        "Colored": "Green"
+                      }
+                    ]
+                  }
+                },
+                "Tap"
+              ],
+              "targets": [],
+              "effect": {
+                "CreateNamedToken": {
+                  "player": "Controller",
+                  "card": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              "mana_ability": false,
+              "sorcery_speed": false,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": "{1}{G}, {T}: Create a Tarmogoyf token.",
+              "once_ever": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

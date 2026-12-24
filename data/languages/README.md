@@ -1,0 +1,1 @@
+`python3 scripts/fetch_language.py <lang>` writes the cards' printed words in a language here (`ja.json`), from Scryfall. They aren't kept in the repository. A build with that language (`--features lang-ja`) includes them when they're here, and shows the cards in English when they aren't; the engine's own words are in `languages/`.

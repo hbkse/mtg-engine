@@ -1,0 +1,357 @@
+{
+  "oracle_id": "da72a4bc-ce6f-4b72-bc66-2ee33cfa87df",
+  "name": "Jetmir, Nexus of Revels",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Demon"
+  ],
+  "power": 5,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 3
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 1
+              },
+              "toughness": {
+                "Fixed": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 3
+            }
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "ability": {
+                "Keyword": "Vigilance"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 6
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 1
+              },
+              "toughness": {
+                "Fixed": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 6
+            }
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "ability": {
+                "Keyword": "Trample"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 9
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 1
+              },
+              "toughness": {
+                "Fixed": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 9
+            }
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "ability": {
+                "Keyword": "DoubleStrike"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

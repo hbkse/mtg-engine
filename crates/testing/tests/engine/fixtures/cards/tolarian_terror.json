@@ -1,0 +1,108 @@
+{
+  "oracle_id": "b9d0f2e1-62c2-44fd-ad38-471daf17bb0a",
+  "name": "Tolarian Terror",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Serpent"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CostsLess": {
+        "amount": 1,
+        "per": {
+          "zone": "Graveyard",
+          "all": [
+            {
+              "Controller": "You"
+            },
+            {
+              "Type": [
+                "Instant",
+                "Sorcery"
+              ]
+            }
+          ]
+        },
+        "condition": null
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 2
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward {2}",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

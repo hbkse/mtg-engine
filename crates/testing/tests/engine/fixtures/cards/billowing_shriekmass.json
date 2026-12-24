@@ -1,0 +1,116 @@
+{
+  "oracle_id": "ce45d6bd-74e3-401b-983d-028d3fb942da",
+  "name": "Billowing Shriekmass",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Spirit"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Mill": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 3
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Graveyard",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 7
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 2
+              },
+              "toughness": {
+                "Fixed": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "oracle_id": "2f959c67-2b0b-4ba8-a8aa-90c25a3806ec",
+  "id": "bc32b8ed-aebe-4985-a1ce-70ba12395a8e",
+  "lang": "en",
+  "name": "Angelic Guardian",
+  "collector_number": "GP1",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever one or more creatures you control attack, they gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "g18",
+  "set_name": "M19 Gift Pack"
+ },
+ {
+  "oracle_id": "a09da13e-f8a3-410e-941a-9912d2cfe7de",
+  "id": "86caf85d-7fb3-4e28-b8ba-a8857f0268a4",
+  "lang": "en",
+  "name": "Angler Turtle",
+  "collector_number": "GP2",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "Hexproof\nCreatures your opponents control attack each combat if able.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "g18",
+  "set_name": "M19 Gift Pack"
+ },
+ {
+  "oracle_id": "e9f4d669-d915-4984-bd3c-12202c366e9b",
+  "id": "7dbd00dc-0d61-4960-8bc4-1b6ba34fc599",
+  "lang": "en",
+  "name": "Vengeant Vampire",
+  "collector_number": "GP3",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Lifelink\nWhen this creature dies, destroy target creature an opponent controls and you gain 4 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "g18",
+  "set_name": "M19 Gift Pack"
+ },
+ {
+  "oracle_id": "1d8bd391-b133-4c8b-95ad-7f7ab99137c7",
+  "id": "172b9ddc-53f1-4c8a-8e45-329d019f531b",
+  "lang": "en",
+  "name": "Immortal Phoenix",
+  "collector_number": "GP4",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature dies, return it to its owner's hand.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "g18",
+  "set_name": "M19 Gift Pack"
+ },
+ {
+  "oracle_id": "bfea2229-a1ca-40c1-aaad-5f97add3f079",
+  "id": "4232ef32-de63-49b1-8fbb-d080231c4bbd",
+  "lang": "en",
+  "name": "Rampaging Brontodon",
+  "collector_number": "GP5",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample\nWhenever this creature attacks, it gets +1/+1 until end of turn for each land you control.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "g18",
+  "set_name": "M19 Gift Pack"
+ }
+]

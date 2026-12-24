@@ -1,0 +1,78 @@
+{
+  "oracle_id": "8b641cd3-bb08-4f2e-9dad-24f58a9c32e1",
+  "name": "Restock",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Owner": "You"
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 2
+            },
+            "exact_count": true
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "ReturnToHand": "EachTarget"
+            },
+            {
+              "Exile": {
+                "what": "This",
+                "until_source_leaves": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

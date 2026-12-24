@@ -1,0 +1,103 @@
+{
+  "oracle_id": "87bafa97-38fd-41a2-8b1d-315e88d9d0bf",
+  "name": "Mystic Compass",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            "ChooseBasicLandType",
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [],
+                    "set_chosen_type": true,
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}: Target land becomes the basic land type of your choice until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

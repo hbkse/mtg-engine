@@ -1,0 +1,49 @@
+{
+  "oracle_id": "27e9db49-7af7-4bef-ad4c-bf5dfb92030d",
+  "name": "Fog",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": {
+                  "Prevent": {
+                    "combat": true,
+                    "to": null,
+                    "from": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

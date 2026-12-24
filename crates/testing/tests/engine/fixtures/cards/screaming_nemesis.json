@@ -1,0 +1,168 @@
+{
+  "oracle_id": "fcb7c93c-46ab-49b5-a6e0-35d73f3be8f0",
+  "name": "Screaming Nemesis",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Spirit"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RecipientDealtDamage",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "AnyOf": [
+                {
+                  "Player": "Any"
+                },
+                {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature",
+                          "Planeswalker",
+                          "Battle"
+                        ]
+                      },
+                      {
+                        "Not": {
+                          "AnyOf": [
+                            {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Source": "Itself"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Target": 0
+                },
+                "amount": "EventAmount"
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "Happened": {
+                    "event": {
+                      "kind": "DamageDealt",
+                      "when": [
+                        {
+                          "PlayerIs": {
+                            "Target": 0
+                          }
+                        }
+                      ]
+                    },
+                    "window": "ThisResolution"
+                  }
+                },
+                "then": {
+                  "ForAsLongAs": {
+                    "condition": "TheRestOfTheGame",
+                    "effect": {
+                      "GrantPlayerAbilities": {
+                        "player": {
+                          "Target": 0
+                        },
+                        "abilities": [
+                          {
+                            "Static": {
+                              "Cant": [
+                                {
+                                  "LifeGained": {
+                                    "who": "You"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

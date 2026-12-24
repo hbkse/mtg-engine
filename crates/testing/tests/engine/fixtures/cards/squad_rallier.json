@@ -1,0 +1,86 @@
+{
+  "oracle_id": "e0b15374-b4f6-48e0-8477-4eb5d5c2a938",
+  "name": "Squad Rallier",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Scout"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "White"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 4
+            },
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Power": {
+                    "min": null,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryRandomOrder"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}{W}: Look at the top four cards of your library. You may reveal a creature card with power 2 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

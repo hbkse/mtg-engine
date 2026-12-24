@@ -1,0 +1,89 @@
+{
+  "oracle_id": "d2d41f12-18d8-473b-9308-3f02d7d791f0",
+  "name": "Humble",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Target": 0
+            },
+            "kind": {
+              "Characteristics": {
+                "set_types": null,
+                "add_types": [],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": true,
+                "add_abilities": [],
+                "set_base_pt": [
+                  0,
+                  1
+                ],
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,77 @@
+{
+  "oracle_id": "f6314e50-a610-4fff-8f60-803d23460ff0",
+  "name": "Lizard Blades",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Equipment",
+    "Lizard"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "DoubleStrike"
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "DoubleStrike"
+          }
+        }
+      }
+    },
+    {
+      "Reconfigure": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 2
+            }
+          ]
+        },
+        "unattach": false
+      }
+    },
+    {
+      "Reconfigure": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 2
+            }
+          ]
+        },
+        "unattach": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

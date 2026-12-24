@@ -1,0 +1,54 @@
+{
+  "oracle_id": "2b0b4fc1-9ad6-4259-a0a2-9a14484c246e",
+  "name": "Silver Scrutiny",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "FlashIf": {
+        "Not": {
+          "AmountAtLeast": {
+            "amount": "X",
+            "n": 4
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": "X"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

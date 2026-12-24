@@ -1,0 +1,84 @@
+{
+  "oracle_id": "1a91ca69-e890-41dc-866b-3aabf10c9a9c",
+  "name": "Guardian Angel",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "DamageShield": {
+                "to": {
+                  "Target": 0
+                },
+                "next_only": false,
+                "amount": "X",
+                "action": "Prevent"
+              }
+            },
+            {
+              "GrantSpecialAction": {
+                "cost": {
+                  "symbols": [
+                    {
+                      "Generic": 1
+                    }
+                  ]
+                },
+                "effect": {
+                  "DamageShield": {
+                    "to": {
+                      "Target": 0
+                    },
+                    "next_only": false,
+                    "amount": {
+                      "Fixed": 1
+                    },
+                    "action": "Prevent"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

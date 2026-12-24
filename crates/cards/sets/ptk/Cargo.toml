@@ -1,0 +1,19 @@
+[package]
+name = "mtg-engine-cards-ptk"
+description = "The card store's cards whose home set is Portal Three Kingdoms (ptk)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+# Tested through the workspace's `tests/` (the card suite).
+test = false
+doctest = false
+
+[dependencies]
+mtg-engine-core.workspace = true
+mtg-engine-card-helpers.workspace = true
+
+[build-dependencies]
+mtg-engine-card-build.workspace = true

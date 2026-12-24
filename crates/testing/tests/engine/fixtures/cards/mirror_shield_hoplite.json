@@ -1,0 +1,77 @@
+{
+  "oracle_id": "23f01235-b5a5-4b2e-a90b-b49fc0c7b18d",
+  "name": "Mirror-Shield Hoplite",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "BackupAbility"
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CopyAbility": {
+            "target": "Triggering"
+          }
+        },
+        "modes": [],
+        "once_per_turn": true,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control becomes the target of a backup ability, copy that ability. You may choose new targets for the copy. This ability triggers only once each turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

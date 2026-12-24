@@ -1,0 +1,33 @@
+{
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+  "name": "Craw Wurm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wurm"
+  ],
+  "power": 6,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [],
+  "is_token": false,
+  "unknown": false
+}

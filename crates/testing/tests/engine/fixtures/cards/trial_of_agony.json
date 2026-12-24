@@ -1,0 +1,184 @@
+{
+  "oracle_id": "4ef07e5a-3dc3-41dd-a3a9-e8812b4d40d3",
+  "name": "Trial of Agony",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "same_controller_as": 0,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ForEachPlayer": {
+                    "players": "EachOpponent",
+                    "effect": {
+                      "ChooseObjects": {
+                        "chooser": "ThatPlayer",
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            "AmongTargets",
+                            {
+                              "Controller": "ThatPlayer"
+                            }
+                          ]
+                        },
+                        "count": {
+                          "Fixed": 1
+                        },
+                        "add_to_chosen": true,
+                        "per_type": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "chosen"
+                }
+              ]
+            },
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      "AmongTargets",
+                      {
+                        "Is": {
+                          "Called": "chosen"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "amount": {
+                  "Fixed": 5
+                }
+              }
+            },
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            "AmongTargets",
+                            {
+                              "Not": {
+                                "Is": {
+                                  "Called": "chosen"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "restriction": "CantBlock"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

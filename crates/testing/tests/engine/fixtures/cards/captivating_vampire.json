@@ -1,0 +1,165 @@
+{
+  "oracle_id": "acd382ee-94fb-4a29-b14e-c2a3c6dde7e0",
+  "name": "Captivating Vampire",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Subtype": [
+                  "Vampire"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "TapMatching": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Vampire"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "count": 5
+            }
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GainControl": {
+                "what": {
+                  "Target": 0
+                },
+                "player": "Controller",
+                "until_end_of_turn": false
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [
+                      "Vampire"
+                    ],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": false
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Tap five untapped Vampires you control: Gain control of target creature. It becomes a Vampire in addition to its other types.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,26 @@
+{
+  "oracle_id": "53c009a1-b9b6-43d6-8543-77688fedf8ae",
+  "name": "Cat Soldier Token",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Soldier"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

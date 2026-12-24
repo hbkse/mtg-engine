@@ -1,0 +1,30 @@
+use crate::ids::HELIODS_PILGRIM;
+use mtg_engine_core::ability::Ability;
+use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::effect::{Amount, CardDestination, Effect};
+use mtg_engine_core::target::ObjectFilter;
+
+// Heliod's Pilgrim: When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.
+pub fn card() -> CardDefinition {
+    CardDefinition::creature(
+        HELIODS_PILGRIM,
+        "Heliod's Pilgrim",
+        "{2}{W}",
+        &["Human", "Cleric"],
+        1,
+        2,
+    )
+    .with_ability(
+        Ability::when_enters(Effect::Optional {
+            // Rule 701.23a: a search, then a shuffle.
+            effect: Box::new(Effect::Search {
+                shuffle: true,
+                filter: ObjectFilter::card_in_library().subtype("Aura"),
+                max: Amount::Fixed(1),
+                together: vec![],
+                destination: CardDestination::Hand,
+            }),
+        })
+        .with_text("When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle."),
+    )
+}

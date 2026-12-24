@@ -1,0 +1,139 @@
+{
+  "oracle_id": "d1202573-2105-4d4d-ae7d-7164974b6d89",
+  "name": "Valeron Wardens",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Monk"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Matches": {
+            "what": "This",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Not": "Renowned"
+                }
+              ]
+            }
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "BecomeRenowned": "This"
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "BecameRenowned",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control becomes renowned, draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

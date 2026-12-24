@@ -1,0 +1,110 @@
+{
+  "oracle_id": "f1812d69-c016-4bc3-b899-ed47f5e893e5",
+  "name": "Expressive Firedancer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Sorcerer"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": "This",
+                "power": {
+                  "Fixed": 1
+                },
+                "toughness": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Quantity": {
+                        "of": "Triggering",
+                        "what": "ManaSpentToCast"
+                      }
+                    },
+                    "n": 5
+                  }
+                },
+                "then": {
+                  "Continuous": {
+                    "what": "This",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "DoubleStrike"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature also gains double strike until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

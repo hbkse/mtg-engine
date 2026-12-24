@@ -1,0 +1,118 @@
+{
+  "oracle_id": "8b061702-1bc3-45aa-a758-446b25034801",
+  "name": "Undying Malice",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Target": 0
+            },
+            "kind": {
+              "GainAbility": {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "ZoneChange",
+                      "when": [
+                        {
+                          "From": "Battlefield"
+                        },
+                        {
+                          "To": "Graveyard"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [],
+                  "effect": {
+                    "PutOntoBattlefield": {
+                      "what": "This",
+                      "owner_controls": true,
+                      "tapped": true,
+                      "counters": [
+                        [
+                          "PlusOnePlusOne",
+                          {
+                            "Fixed": 1
+                          }
+                        ]
+                      ]
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": null,
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

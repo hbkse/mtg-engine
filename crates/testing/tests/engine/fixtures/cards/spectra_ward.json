@@ -1,0 +1,108 @@
+{
+  "oracle_id": "effb99e6-db1b-4ada-879d-431d9d13d4b7",
+  "name": "Spectra Ward",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 2
+          },
+          "toughness": {
+            "Fixed": 2
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "ProtectionKeepingAuras": {
+              "from": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Color": [
+                      "White",
+                      "Blue",
+                      "Black",
+                      "Red",
+                      "Green"
+                    ]
+                  }
+                ]
+              },
+              "keeps": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Aura"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

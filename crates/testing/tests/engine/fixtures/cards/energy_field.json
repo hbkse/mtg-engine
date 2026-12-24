@@ -1,0 +1,100 @@
+{
+  "oracle_id": "fbf7a7f4-9915-4a53-84b3-e55e9f487323",
+  "name": "Energy Field",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Prevent": {
+          "combat": null,
+          "to": null,
+          "to_player": "You",
+          "from": {
+            "zone": "Any",
+            "all": [
+              {
+                "Controller": "Opponent"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Any"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": "Token"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sacrifice": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            },
+            "player": "Controller"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When a card is put into your graveyard from anywhere, sacrifice this enchantment.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,1863 @@
+[
+ {
+  "oracle_id": "e298a2a4-0e04-4af9-8638-7c01668d97d0",
+  "id": "967e3120-a12b-4051-a8fc-98e9cdd987f8",
+  "lang": "en",
+  "name": "Ekthi, Contaminator Priest",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Cleric",
+  "oracle_text": "Other Phyrexians you control get +1/+1.\nEach Equipment you control has living weapon. (Whenever an Equipment you control enters, create a 0/0 black Phyrexian Germ creature token, then attach that Equipment to it.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "56277f60-67b0-41fa-a363-c64e2d794d01",
+  "id": "992a9202-c094-4624-9f7c-fc395dc918ea",
+  "lang": "en",
+  "name": "Grakk the Pacifist",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Orc",
+  "oracle_text": "Grakk can't attack or block.\nWhenever you cast an Aura spell that targets a creature an opponent controls, draw a card. This ability triggers only once each turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "2a5376aa-8996-476e-9ee8-1426b0944091",
+  "id": "9a845742-a20d-4332-aaa8-d6cd2d5f482b",
+  "lang": "en",
+  "name": "Nivea, Beloved Battlemage",
+  "collector_number": "3",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard Warrior",
+  "oracle_text": "Whenever a creature you control becomes blocked, you may untap it and remove it from combat.\n{5}{W}{W}{W}, Sacrifice Nivea: Create an Akroma, Angel of Wrath token. (She's a {5}{W}{W}{W} legendary 6/6 Angel creature with flying, first strike, vigilance, trample, haste, and protection from black and from red.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "dbbf6379-01b4-400d-a277-5887e6be1d0f",
+  "id": "1eb501cc-0f83-40ca-8987-424bbee5f584",
+  "lang": "en",
+  "name": "Seluma, Light of Aysen",
+  "collector_number": "4",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Angel Warrior",
+  "oracle_text": "Rulebreaker — A deck with this commander can have Angel cards of any color identity and any basic land cards.\nFlying\nWhenever Seluma deals combat damage to a player, return target Angel creature card from your graveyard to the battlefield.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "15084803-8470-469b-8cd9-154c2341b96d",
+  "id": "309a0207-41a3-4038-98c2-fc9badbf671c",
+  "lang": "en",
+  "name": "Worzel, the Protector",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Worzel",
+  "oracle_text": "0: Create a 1/1 white Cat creature token with \"{T}: Put a loyalty counter on each planeswalker you control.\"\n−1: Look at the top six cards of your library. You may reveal a planeswalker or basic Plains card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n−8: Create ten Scryb Sprites tokens. (They're {G} 1/1 Faerie creatures with flying.)\nWorzel, the Protector can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "f6841a6f-7dd3-4976-9891-539189c0e148",
+  "id": "1aea14a7-ef88-4d88-9b9b-a450d3507414",
+  "lang": "en",
+  "name": "Yume, Chronicler of Valor",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Druid",
+  "oracle_text": "The first spell you cast during each of your turns has assist. When you cast that spell, if another player spent mana to cast it, you and that player each draw a card. (As you cast a spell with assist, you may choose another player. They may pay some or all of the generic mana in the spell's cost.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "ab23a9e4-2d62-4b01-9d52-593de40811b0",
+  "id": "067f5bb8-eff0-4b6f-8b2a-77c902f6584e",
+  "lang": "en",
+  "name": "Dyfed, the Guiding Hand",
+  "collector_number": "7",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Dyfed",
+  "oracle_text": "+1: Create two tapped Powerstone tokens. (They're artifacts with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")\n−X: Untap X target artifacts.\n−6: Search your library for an artifact card, put it onto the battlefield, then shuffle.\nDyfed, the Guiding Hand can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e8a9dddd-4527-46cd-8b7e-4f83c5b51e48",
+  "id": "82f58bb5-5838-4862-a3a3-69c6f05a0cd8",
+  "lang": "en",
+  "name": "Flitwing, Lyev Detective",
+  "collector_number": "8",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Faerie Detective",
+  "oracle_text": "Flying\nIf you would create one or more tokens, you may create that many Clue tokens instead. (They're artifacts with \"{2}, Sacrifice this token: Draw a card.\")",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "2d29c40a-4e13-4d99-bb5a-e991e385b8c2",
+  "id": "d4133c12-436c-49d2-b1b2-30103d073168",
+  "lang": "en",
+  "name": "Grandmother Goby",
+  "collector_number": "9",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Merfolk Wizard",
+  "oracle_text": "Whenever you cast a noncreature spell, counter that spell. Create a number of 1/1 blue Merfolk creature tokens equal to the amount of mana spent to cast that spell.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "a0a8c04e-3ce7-4945-a6af-7e40a990c82c",
+  "id": "9ff02aab-9532-445e-915c-3ccf71147c76",
+  "lang": "en",
+  "name": "Gustha Ebbasdotter",
+  "collector_number": "10",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Protection from red\nWhenever you cast your first spell during each opponent's turn, draw three cards, then put two cards from your hand on top of your library in any order.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "2ff470ee-4532-4ded-a684-a2c0d1253fb3",
+  "id": "7ee28c45-01c4-4f15-83d5-ede29f05a256",
+  "lang": "en",
+  "name": "Sash and Waistcoat, Unmen",
+  "collector_number": "11",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Insect Rogue",
+  "oracle_text": "Whenever a face-down creature attacks one of your opponents, it can't be blocked this combat.\n{3}: Manifest the top card of your library. Any player may activate this ability but only as a sorcery. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Manifest"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "56d71eda-4037-45fb-9e98-1725147af6fc",
+  "id": "f42c02c2-e3d8-4690-8a93-7c7a4c96bdd6",
+  "lang": "en",
+  "name": "Tolabow, Loch Rascal",
+  "collector_number": "12",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Otter",
+  "oracle_text": "Rulebreaker — If Tolabow, Loch Rascal is your commander, the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any basic land cards.\nWhenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess. (Whenever you cast a noncreature spell, it gets +1/+1 until end of turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "92eeedc6-a331-445f-af56-c91dac69412b",
+  "id": "17b3e50c-c878-4131-a1ff-250d62699f4f",
+  "lang": "en",
+  "name": "Boss Uramon, Shadow's Reach",
+  "collector_number": "13",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nAttacking Ninjas and Rogues you control have deathtouch.\nWhenever one or more Ninjas and/or Rogues you control deal combat damage to a player, create a 1/1 black Rat Rogue creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Shadow"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "5e277de5-793a-4364-923a-a55b53c0fa85",
+  "id": "b30b1577-6b04-4ab5-92bc-ab54fdd5a621",
+  "lang": "en",
+  "name": "Istvan, Butcher of Eln",
+  "collector_number": "14",
+  "mana_cost": "{1}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human",
+  "oracle_text": "Istvan attacks each combat if able.\nPrevent all damage that would be dealt to Istvan by creatures.\nWhenever a creature an opponent controls dies, put two +1/+1 counters on Istvan.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "ce70f16c-ea45-4f1d-aafb-34a5d05d31e7",
+  "id": "95a0a609-216b-42e1-83fa-6570c08a4a11",
+  "lang": "en",
+  "name": "Kuroki, Thief of Talents",
+  "collector_number": "15",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Spirit",
+  "oracle_text": "Menace\nAt the beginning of your end step, target opponent may draw four cards. If they do, look at that player's hand and you may cast a spell from their hand without paying its mana cost. If they don't, put two +1/+1 counters on Kuroki.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "75d7f864-1240-43f5-8dd5-a5f7577bfa5b",
+  "id": "5b00ba77-e409-4410-a47a-7fd0a81b27f1",
+  "lang": "en",
+  "name": "Miss Highwater",
+  "collector_number": "16",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Demon Advisor",
+  "oracle_text": "Menace\nWhenever Miss Highwater deals combat damage to a player who doesn't have a contract counter, they may discard their hand. If they do, they draw seven cards and get a contract counter. For as long as they have a contract counter, when they lose the game, for each artifact and creature they controlled, create a token that's a copy of it.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "6ec8a9b8-233f-4de5-8f4c-3d677fbf2f30",
+  "id": "ed522096-8db5-4205-b49f-d41230cce4d7",
+  "lang": "en",
+  "name": "Olinda the Oblivious",
+  "collector_number": "17",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Skunk Rogue",
+  "oracle_text": "Whenever Olinda enters or attacks, for each opponent, put an odor counter on up to one target creature that player controls without an odor counter on it. Each of those creatures has \"At the beginning of your upkeep, you lose 2 life\" for as long as it has an odor counter on it. (They continue to smell after Olinda has left the battlefield.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e1a8f5cf-9b59-46c6-8e41-6e44225ec0f4",
+  "id": "87e0781e-7e69-4914-8387-b34190187401",
+  "lang": "en",
+  "name": "Sahir, Visitor in Darkness",
+  "collector_number": "18",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Eminence — At the beginning of your upkeep, Sahir deals 1 damage to you. This ability triggers only if Sahir is in the command zone or on the battlefield.\nWhenever a source you control deals exactly 1 damage to you and whenever a spell or ability you control causes you to lose exactly 1 life, put a +1/+1 counter on Sahir. If this is the second time this ability has resolved this turn, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Eminence"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "fd769cfb-668c-4557-a907-c6c17539c96a",
+  "id": "756e41ad-f181-4c1e-8ad6-970cee684582",
+  "lang": "en",
+  "name": "Thomil, the Destroyer",
+  "collector_number": "19",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Thomil",
+  "oracle_text": "+2: Create a 2/2 black Zombie creature token.\n0: You may sacrifice a creature. If you do, add {B}{B}{B}.\n−5: Create a Lord of the Pit token. (It's a {4}{B}{B}{B} 7/7 Demon creature with flying, trample, and \"At the beginning of your upkeep, sacrifice another creature. If you can't, this token deals 7 damage to you.\")\nThomil, the Destroyer can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "195d1f2a-0d71-475b-9dd1-0c8efe64ad8f",
+  "id": "02d08142-59a3-48e3-8897-5aeeb803dc4f",
+  "lang": "en",
+  "name": "Balefang the Unslayable",
+  "collector_number": "20",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Demon Dragon",
+  "oracle_text": "Flying, trample, protection from Angels and from Archons\nPlayers can't gain life.\nWhen Balefang enters, target opponent creates a tapped Baneslayer Angel token. The token is goaded for the rest of the game. (It's a {3}{W}{W} 5/5 Angel creature with flying, first strike, lifelink, and protection from Demons and from Dragons.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Goad",
+   "Protection",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "f6552921-f949-4f3c-b75d-718c106d712b",
+  "id": "9128e3f8-12c7-412f-be94-0c6cbcbd1ee0",
+  "lang": "en",
+  "name": "Chira, All In",
+  "collector_number": "21",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Whenever you discard one or more cards at random, select one or more targets at random, choose one or more modes at random, flip one or more coins, or roll one or more dice, put a +1/+1 counter on Chira and create a tapped Treasure token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e7611ef9-e5fc-45eb-bc3f-4358a27107fd",
+  "id": "3c771c10-0b1c-4a03-9d91-83dab069410f",
+  "lang": "en",
+  "name": "Dragon's Smile",
+  "collector_number": "22",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "Flying\nOnce during each of your turns, you may pay {0} rather than pay the mana cost for a spell you cast from exile.\nWhenever Dragon's Smile deals combat damage to a player, that player exiles that many cards from the top of their library. You may play those cards this turn.\nCrew 3",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "723959e1-8356-4fdb-99e2-818df317dc72",
+  "id": "97ef5bee-81d8-4dc2-9ad8-7b6a8fac5026",
+  "lang": "en",
+  "name": "Jabs, Mistress of Mockery",
+  "collector_number": "23",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "11db8545-eca6-43f5-b9e8-f302acef53a5",
+  "id": "3555172f-2015-450e-bcc1-94c4a2cff194",
+  "lang": "en",
+  "name": "Joven and Chandler",
+  "collector_number": "24",
+  "mana_cost": "{2}{R}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Whenever an artifact is put into a graveyard from the battlefield, put a number of +1/+1 counters equal to that artifact's mana value on Joven and Chandler.\n{R}{R}{R}, {T}: Gain control of target artifact until end of turn. Untap it. It gains haste until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "bbe79ca2-8f05-4f1b-b5d3-84724d3eff3a",
+  "id": "9acfac7e-11c9-4b5b-8cad-03923024d837",
+  "lang": "en",
+  "name": "Matoc, Lavamancer",
+  "collector_number": "25",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Barbarian Wizard",
+  "oracle_text": "Whenever a source you control deals damage, if at least one permanent or player was dealt exactly 2 of that damage, exile the top card of your library. You may play it until the end of your next turn.\n{R}, {T}, Exile two cards from your graveyard: Matoc deals 2 damage to any other target.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "c7ea2ce7-f684-44a2-94b2-d4aa7353f6fc",
+  "id": "abaa08a6-62aa-4f2f-8be9-5950c2b32dc4",
+  "lang": "en",
+  "name": "The Unluckiest Planeswalker",
+  "collector_number": "26",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker",
+  "oracle_text": "Rulebreaker — A deck with this commander can have Aura cards of any color identity and any basic land cards.\n+1: Add one mana of any color. When you spend this mana to cast an Aura spell this turn, create a 1/1 red Gremlin creature token.\n−3: Discard your hand, then draw cards equal to twice the number of Auras you control. For each Aura attached to you, attach it to an opponent of your choice.\nThe Unluckiest Planeswalker can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "01f9cfd9-47da-4dbe-a21e-53eccad3864a",
+  "id": "838ca991-a2b6-4bd2-8168-31bdb61b55ff",
+  "lang": "en",
+  "name": "Autumn Willow, Harmony",
+  "collector_number": "27",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "Hexproof\nWhen Autumn Willow enters, create a 1/1 green Forest Dryad land creature token. (It's affected by summoning sickness.)\nWhenever you tap a land creature for mana, add an additional {G}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "f5f2fa96-8e87-44bc-8c82-e217706d3cab",
+  "id": "9c2239e5-cdbd-4d3d-81a1-5e18174f1209",
+  "lang": "en",
+  "name": "Blor the Impervious",
+  "collector_number": "28",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Frog Warrior",
+  "oracle_text": "Trample, hexproof, indestructible",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Indestructible",
+   "Hexproof",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "94d9a596-96b3-4fd6-b3f9-62920929c668",
+  "id": "a8862e68-432f-4374-bd33-474d7349a0bf",
+  "lang": "en",
+  "name": "Glava, Five-Advents Mage",
+  "collector_number": "29",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Whenever you cast a permanent spell with {X} in its mana cost or activate an ability with {X} in its activation cost that isn't a mana ability, you may have the value of X become 5. Do this only once each turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "20b90808-0279-46eb-ae51-6990ac679a83",
+  "id": "5d5a87cf-a472-4047-b731-6bf7fb7e981c",
+  "lang": "en",
+  "name": "Greensleeves",
+  "collector_number": "30",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Greensleeves",
+  "oracle_text": "+2: Create a Giant Badger token. (It's a {1}{G}{G} 2/2 Badger creature with \"Whenever this token blocks, it gets +2/+2 until end of turn.\")\n−3: Mill three cards. Put all permanent cards from among them into your hand.\n−8: Until end of turn, creatures you control have base power and toughness 8/8 and gain trample.\nGreensleeves can be your commander.",
+  "loyalty": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "214f4e0a-eba7-4a08-86b2-d490d6ae1048",
+  "id": "ac8d307f-5340-4419-95b4-b0ca09f9fd89",
+  "lang": "en",
+  "name": "Maular, the Next Evolution",
+  "collector_number": "31",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Dinosaur Mutant",
+  "oracle_text": "Rulebreaker — A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any basic land cards.\nWhenever a creature you control with mana value 7 or greater attacks, double its power and toughness until end of turn.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Rulebreaker",
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "57994ace-3dd6-407f-b465-c70b552bd466",
+  "id": "9121582e-5a24-45c6-8c81-c296e379b3fb",
+  "lang": "en",
+  "name": "Meatsqueak, Hoard Lord",
+  "collector_number": "32",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Squirrel",
+  "oracle_text": "Whenever another creature dies, create a Food token. This ability triggers only once each turn. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nFor every seven Foods you control, Squirrels you control get +3/+3.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Food"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "a95d29b9-c30b-4e63-afcb-dec7ed522c5a",
+  "id": "85f81500-1b1b-47e7-93a1-db5f6de95e87",
+  "lang": "en",
+  "name": "Arzakon",
+  "collector_number": "33",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Arzakon",
+  "oracle_text": "+2: Arzakon deals 3 damage to any other target.\n−3: Create a Black Lotus token. (It's a {0} artifact with \"{T}, Sacrifice this token: Add three mana of any one color.\")\n−7: Each player shuffles their hand and graveyard into their library, then draws seven cards.\nArzakon can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "0339d25b-9591-49c0-bf31-4ba749ebd0b0",
+  "id": "16b6c397-6843-4a8c-86c7-9dadaa51a1c9",
+  "lang": "en",
+  "name": "Ashaya's Enduring Bond",
+  "collector_number": "34",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nDiscover X, where X is the amount of mana spent to cast this spell. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)\nAshaya's Enduring Bond can be your commander.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Discover"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "6b4544d8-0579-4621-8660-4adb3b2a90be",
+  "id": "1aa3f1d6-92e5-4da2-a0e3-2c4df5619e1d",
+  "lang": "en",
+  "name": "Chief Magistrate of Mercadia",
+  "collector_number": "35",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Noble",
+  "oracle_text": "When Chief Magistrate of Mercadia enters, you become the monarch.\nAt the beginning of your upkeep, create a 2/1 red Goblin creature token with haste. Then if you're the monarch, for each creature token you control, create a token that's a copy of it.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e4aca279-b144-4517-acef-d925f4f552e2",
+  "id": "9c8bf856-e7a6-4c58-b001-5ed27c7570ec",
+  "lang": "en",
+  "name": "Davvol, Evincar of Rath",
+  "collector_number": "36",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Noble",
+  "oracle_text": "Whenever another creature you control enters, you lose 1 life and add {B}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "7c39639e-c611-46ee-beda-aef466170ba2",
+  "id": "96a12028-cf12-4d3d-af5f-a161cb2b7d97",
+  "lang": "en",
+  "name": "Elda, Conjurer of Spectacle",
+  "collector_number": "37",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "The first nonlegendary creature spell you cast each turn has demonstrate. (When you cast that spell, you may copy it. If you do, choose an opponent to also copy it. Each copy becomes a token.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "724bcd6b-4deb-49c0-aa0e-1245bb40dd56",
+  "id": "afdb5a3e-f689-4d19-a869-1d67f3b72ed5",
+  "lang": "en",
+  "name": "Feroz, Ulgrotha's Warden",
+  "collector_number": "38",
+  "mana_cost": "{3}{G}{W}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Feroz",
+  "oracle_text": "+2: Create two 1/1 blue Bird creature tokens with flying.\n0: Draw a card. You may put a permanent card with mana value 4 or less from your hand onto the battlefield.\n−7: Create a Feroz's Ban token. (It's a {6} artifact with \"Creature spells cost {2} more to cast.\")\nFeroz, Ulgrotha's Warden can be your commander.",
+  "loyalty": "5",
+  "colors": [
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "3f5db55a-8bae-4e97-86bd-f2a2dacf07a4",
+  "id": "9aa1869b-4a5a-4f95-8a45-7a671be1c127",
+  "lang": "en",
+  "name": "Grizzlegom, Hurloon Hero",
+  "collector_number": "39",
+  "mana_cost": "{5}{R}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Minotaur Warrior",
+  "oracle_text": "Rulebreaker — A deck with this commander can have any land cards.\nWhenever Grizzlegom attacks, create a 1/1 white Soldier creature token for each Plains you control. Draw a card for each Island you control. Each opponent loses 1 life for each Swamp you control. Put a +1/+1 counter on Grizzlegom for each Mountain you control. You gain 1 life for each Forest you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "a13aa603-8709-43aa-b69a-ee74de79561f",
+  "id": "d9934129-11b4-4e91-b81c-9d8e5bb14523",
+  "lang": "en",
+  "name": "Homer, the Hermit",
+  "collector_number": "40",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Crab Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, any number of target players each mill X cards, where X is twice the number of Crabs, Lobsters, Nautiluses, Starfish, and/or Trilobites you control.",
+  "power": "0",
+  "toughness": "9",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Mill",
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "55b45ac9-9ce7-4d17-9efb-3c0c51482950",
+  "id": "414c5fd9-e1be-4b82-9aec-85c19ca0f480",
+  "lang": "en",
+  "name": "Itazura, Lingering Wick",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Spirit",
+  "oracle_text": "At the beginning of your upkeep, exile the top three cards of your library. Each opponent secretly chooses a number 0 or greater. Then those numbers are revealed. Choose an opponent with the highest number. Itazura deals that much damage to them, then they may cast a spell from among those cards without paying its mana cost. You put a card from among them that wasn't cast this way into your hand.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "8c05de43-6f9e-46c1-bc01-551a7fc570d0",
+  "id": "05c31120-7d4a-42d9-adad-53970fdf566e",
+  "lang": "en",
+  "name": "Jandor, Fortuned Traveler",
+  "collector_number": "42",
+  "mana_cost": "{1}{R}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Citizen",
+  "oracle_text": "Each Beast, Camel, Horse, Elephant, and Wolf creature you control is a Mount in addition to its other types and has saddle 2. (Tap any number of other creatures you control with total power 2 or more: That Mount becomes saddled until end of turn. Saddle only as a sorcery.)\nWhenever a saddled creature you control attacks, it gets +2/+2 until end of turn. Draw a card. Create a Food token.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Food"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "82321fa9-7a95-4c9d-988e-2140eaf1a083",
+  "id": "b2b98671-737d-4d83-9287-60c51d145821",
+  "lang": "en",
+  "name": "Lyna, Veil of Vengeance",
+  "collector_number": "43",
+  "mana_cost": "{W}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Soltari Cleric",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever a creature you control with shadow deals combat damage to a player, draw a card.\n{3}: Put a shadow counter on another target creature. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Shadow"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "60f3857d-2dcd-427e-aa0f-e2028bbc5acc",
+  "id": "fa3a7a06-bec1-47d6-9b62-7a343a2d3d22",
+  "lang": "en",
+  "name": "The Madcap Jester",
+  "collector_number": "44",
+  "mana_cost": "{1}{U}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Clown Wizard",
+  "oracle_text": "Whenever The Madcap Jester attacks, each opponent exiles the top card of their library.\nWhenever a spell or ability you control causes one or more cards to be exiled from an opponent's library, you may play those cards until the end of your next turn. Mana of any type can be spent to cast spells this way.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "aa27c281-b909-4274-8216-6fd0be78b3c9",
+  "id": "bed6b0c6-6e25-4129-9d11-3e80157ddb42",
+  "lang": "en",
+  "name": "Massimo, the Magician",
+  "collector_number": "45",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Cat Wizard",
+  "oracle_text": "Whenever Massimo or another creature you control enters, exile up to one target instant or sorcery card with mana value 1 from your graveyard. If a card is exiled this way, that creature gains \"Whenever this creature deals combat damage to a player, copy the exiled card. You may cast the copy without paying its mana cost.\"",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "56cacdcf-2f11-4969-9629-446068a15369",
+  "id": "99e4f6ac-c998-4ab3-a554-0503b16e936e",
+  "lang": "en",
+  "name": "The Muckslinger Gang",
+  "collector_number": "46",
+  "mana_cost": "{1}{B}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Goblin Lizard Beast",
+  "oracle_text": "Each other creature you control gets +3/+3 as long as it's not attacking or blocking.\nCreature spells you control and creature cards you own in any zone other than the battlefield or the stack get +3/+3.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "c1198033-47bc-4bee-a3a5-3917dae5cba3",
+  "id": "0d2ca6c6-f94f-4a2a-b9df-d67f9c8aae76",
+  "lang": "en",
+  "name": "Nephilim Epochal",
+  "collector_number": "47",
+  "mana_cost": "{U/R}{R/G}{G/W}{W/B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elder Nephilim",
+  "oracle_text": "When Nephilim Epochal enters, search your library for a Nephilim card, reveal it, put it into your hand, then shuffle.\nNephilim you control get +1/+1 for each other Nephilim you control and can't be blocked by monocolored creatures.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "d117825e-fb7d-44dc-a17d-71bd610a6078",
+  "id": "d77ee4fa-1e10-4668-8666-86d37471a1b6",
+  "lang": "en",
+  "name": "Olag and Miau, New Friends",
+  "collector_number": "48",
+  "mana_cost": "{W}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Zombie Cat",
+  "oracle_text": "Whenever another Zombie you control enters, put a +1/+1 counter on target Cat you control.\nWhenever another Cat you control enters, put a +1/+1 counter on target Zombie you control.\nAt the beginning of your end step, each opponent loses life equal to the number of tapped Cats and/or Zombies you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "45284633-8aab-4078-ae5c-7b0d75efe2f5",
+  "id": "01f1ab6c-446d-4a38-b40d-39ea04f5977d",
+  "lang": "en",
+  "name": "Rikala, Homarid King",
+  "collector_number": "49",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Lobster Noble",
+  "oracle_text": "At the beginning of your upkeep, put a tide counter on Rikala. Then if there are four or more tide counters on Rikala, remove them.\nCreatures you control get +1/+0 for each tide counter on Rikala.\nWhenever you tap an Island for mana, if there are three or more tide counters on Rikala, add an additional {U}.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "7126be80-cebc-4868-b39d-8b215410f575",
+  "id": "2733a3cf-624a-430c-97c3-1c521c9a4d57",
+  "lang": "en",
+  "name": "Selenia, the Cursed Heart",
+  "collector_number": "50",
+  "mana_cost": "{4}{W}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Angel Warrior",
+  "oracle_text": "Flying, lifelink\nIf you would gain life, you gain twice that much life instead.\nWhen Selenia dies, create a legendary black Aura Curse enchantment token named Selenia's Curse attached to target opponent. The token has enchant player and \"If enchanted player would lose life, they lose twice that much life instead.\"",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "9a3d148c-e1bb-4e7a-a588-00a24041ebf7",
+  "id": "f8724ac3-45f2-4f4e-91c4-04c8d1c4eed5",
+  "lang": "en",
+  "name": "Sifa Grent",
+  "collector_number": "51",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Sifa",
+  "oracle_text": "Whenever a creature dies, target opponent loses 1 life and you gain 1 life.\n+1: Goad up to two target creatures.\n−6: Each opponent exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.\nSifa Grent can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "11cc638c-b1c5-4b73-8eac-00cac6ae32b6",
+  "id": "d58e9893-c05d-4ab0-93b8-b2754ed24e5d",
+  "lang": "en",
+  "name": "Tresserhorn's Lord, Returned",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Zombie Noble",
+  "oracle_text": "Trample, indestructible\nWhen Tresserhorn's Lord enters, sacrifice him unless you sacrifice three creatures, pay 3 life, and have target opponent draw three cards.\nWhenever you sacrifice a creature, draw a card.",
+  "power": "10",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Indestructible",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "3194c964-1693-40b6-b4f2-64fe056e7cd9",
+  "id": "2ac9f9f1-fa80-4f56-8184-dadfe1a81d4c",
+  "lang": "en",
+  "name": "Tsagan, Raider Warlord",
+  "collector_number": "53",
+  "mana_cost": "{R}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Dinosaur Berserker",
+  "oracle_text": "Double strike\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhenever Tsagan attacks, creatures you control get +1/+0 until end of turn for each creature you control with first strike or double strike.\nMax speed — Tsagan has deathtouch and other creatures you control have first strike.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Double strike",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "df9bb1fc-135d-4efb-b143-81950fc95a27",
+  "id": "caa3e9e4-e1d9-4896-9a66-493e7446aca0",
+  "lang": "en",
+  "name": "Uugguu, the Omniplasm",
+  "collector_number": "54",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Ooze",
+  "oracle_text": "Whenever another nontoken Ooze creature you control dies, create two tokens that are copies of that creature, except they're 2/2 and they aren't legendary.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "f4a64308-5f24-47c0-83f9-ee16a3b4f143",
+  "id": "24c9aafe-95d0-47c1-996e-21befbcaa578",
+  "lang": "en",
+  "name": "Venser, Visionary Traveler",
+  "collector_number": "55",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Venser",
+  "oracle_text": "Each nontoken creature you control that wasn't cast from your hand enters with two additional +1/+1 counters on it.\n+1: Exile up to one other target permanent you control. At the beginning of the next end step, return that card to the battlefield under its owner's control.\n−2: For each opponent, return up to one target nonland permanent that player controls to its owner's hand.\nVenser, Visionary Traveler can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "ed1a6d06-436b-45c0-979c-7802246eeb9e",
+  "id": "34390921-6fe4-463a-af1c-2aa5f0bfe82a",
+  "lang": "en",
+  "name": "The Weaver King",
+  "collector_number": "56",
+  "mana_cost": "{4}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Horror Wizard",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever The Weaver King deals combat damage to a player, they mill that many cards. Then for each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Shadow",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "73ba7ed0-0f08-4ba4-9f51-42c48f1b62ea",
+  "id": "726f8ac7-d7a3-442c-adb6-82836e4490a7",
+  "lang": "en",
+  "name": "Whtz, the Bibliophile",
+  "collector_number": "57",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Homunculus",
+  "oracle_text": "Rulebreaker — A deck with this commander has no maximum deck size.\n{3}, {T}: You draw a card and gain 1 life. This ability costs {3} less to activate if you had 200 or more cards in your starting deck.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e444c824-6b9c-4b72-8aa9-a86489c47cbe",
+  "id": "c1a428e0-2e96-4c38-9ea5-ae4de39c3bce",
+  "lang": "en",
+  "name": "Zagorka, Mother of Sanctum",
+  "collector_number": "58",
+  "mana_cost": "{1}{G}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Peasant",
+  "oracle_text": "Vigilance, trample\nAt the beginning of your end step, each player may create a tapped land token named Sanctum with \"{T}: Add one mana of any color.\" Each opponent who does can't attack you during their next turn.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "b8354ac6-5285-43dd-9ba5-93064def2e96",
+  "id": "1d1a4c67-630c-42de-b37c-1188451d4b20",
+  "lang": "en",
+  "name": "The Everforger",
+  "collector_number": "59",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Legendary Artifact Creature — Construct",
+  "oracle_text": "Rulebreaker — A deck with this commander can have artifact creature and Equipment cards of any color identity and any basic land cards.\nWhenever you cast an artifact creature or Equipment spell, you may copy that spell. Do this only once each turn. (The copy becomes a token.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "8023d419-8fd2-4b92-b6ea-f25fd67e6410",
+  "id": "a0b51fb8-6e5a-479d-aa3a-17cf603dd05c",
+  "lang": "en",
+  "name": "Valko Indorian",
+  "collector_number": "60",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Rulebreaker — A deck with this commander can have Phyrexian cards of any color identity and any basic land cards.\nPhyrexian creatures you control have menace and lifelink.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Rulebreaker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "b17eb586-0272-4d02-be75-de06ea044b6f",
+  "id": "0daac8e4-12cb-42d0-8a9b-1fbede68967b",
+  "lang": "en",
+  "name": "Dust to Dust",
+  "collector_number": "71",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile two target artifacts.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8",
+  "id": "fb8d8106-b9bd-405c-886e-72fc301c65e1",
+  "lang": "en",
+  "name": "Chaos Warp",
+  "collector_number": "72",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "539f5396-d99a-417d-a84c-dff7930b5900",
+  "id": "9b29492a-8bdd-4806-8d1b-3058ed277cc1",
+  "lang": "en",
+  "name": "Chromatic Lantern",
+  "collector_number": "73",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Lands you control have \"{T}: Add one mana of any color.\"\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "95560508-7ac9-4be9-8a3f-3c7d5b52807b",
+  "id": "3ef87948-0ad9-4757-a692-2262c8e24367",
+  "lang": "en",
+  "name": "Fellwar Stone",
+  "collector_number": "74",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "e2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce",
+  "id": "d3656079-0b27-4169-a792-2629eff8ea56",
+  "lang": "en",
+  "name": "Jeweled Amulet",
+  "collector_number": "75",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Put a charge counter on this artifact. Note the type of mana spent to pay this activation cost. Activate only if there are no charge counters on this artifact.\n{T}, Remove a charge counter from this artifact: Add one mana of this artifact's last noted type.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+  "id": "b30a8f92-ce42-4b27-a893-bcf97fde228d",
+  "lang": "en",
+  "name": "Mind Stone",
+  "collector_number": "76",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+  "id": "03f7e9fc-8e59-45c1-90fc-1d04d929b292",
+  "lang": "en",
+  "name": "Swiftfoot Boots",
+  "collector_number": "77",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "9965d9c5-2ebf-4a6c-930e-55c5890979be",
+  "id": "ad077996-6b5e-4eb8-bb6e-93d43c5efa8f",
+  "lang": "en",
+  "name": "Thought Vessel",
+  "collector_number": "78",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "You have no maximum hand size.\n{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+  "id": "d11c5fe0-1528-4c94-a8cc-42bcab9d7487",
+  "lang": "en",
+  "name": "Exotic Orchard",
+  "collector_number": "79",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ },
+ {
+  "oracle_id": "b473e293-59e3-4e04-acf2-622604aeb25f",
+  "id": "b1aaa7b0-1cac-4a92-b880-7ef1ac00618f",
+  "lang": "en",
+  "name": "Path of Ancestry",
+  "collector_number": "80",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbc",
+  "set_name": "Mystery Booster Commander Edition"
+ }
+]

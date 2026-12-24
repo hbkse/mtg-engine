@@ -1,0 +1,25 @@
+{
+  "oracle_id": "237fd4cb-7551-4f6e-98e1-3471fe7caea5",
+  "name": "Samurai Token",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Samurai"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "DoubleStrike"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

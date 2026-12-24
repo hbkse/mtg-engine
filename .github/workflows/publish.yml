@@ -1,0 +1,193 @@
+# A release: the full suite on main's head, then the engine as the npm package
+# `@hbkse/mtg-engine` on GitHub Packages. The only thing that publishes: a
+# push to main runs the light checks (ci.yml) and nothing more. Started by hand:
+# Actions -> Release -> Run workflow, or
+#   gh api -X POST repos/hbkse/mtg-engine/actions/workflows/publish.yml/dispatches -f ref=main
+#
+# Nothing already passed runs again: CI's checks are skipped when they passed
+# on this commit, `queries_agreement` covers what changed since the last
+# release (every card when the engine did), and "Re-run failed jobs" on a
+# failed release keeps the parts that passed. If anything fails, nothing is
+# published. A full one takes about 300 machine minutes, in under an hour.
+#
+# The package (scripts/ci/npm-package.sh has its contract) has version
+# `0.2.<this workflow's run number>`, so this file keeps its name: a new one
+# would count from 1. The commit gets the tag v<version>.
+name: Release
+
+on:
+  workflow_dispatch:
+
+# One release at a time.
+concurrency:
+  group: publish-engine-package
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+# `bash -eo pipefail` (a step without `shell:` gets `bash -e`).
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # The pinned tools (the toolchain as in ci.yml).
+  RUSTUP_TOOLCHAIN: "1.100.1"
+  WASM_PACK_VERSION: "0.15.1"
+
+jobs:
+  plan:
+    name: what there is to check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      checked: ${{ steps.checked.outputs.checked }}
+      parts: ${{ steps.cards.outputs.parts }}
+      cards_set: ${{ steps.cards.outputs.cards_set }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: not released already
+        run: |
+          tag=$(git tag --points-at HEAD --list 'v0.2.*')
+          [[ -z $tag ]] || { echo "::error::this commit is released already: $tag"; exit 1; }
+      - name: has CI passed on this commit?
+        id: checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
+          echo "CI runs that passed on $GITHUB_SHA: $n"
+          echo "checked=$([[ $n == 0 ]] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+      - name: the cards to check
+        id: cards
+        run: scripts/ci/card-plan.sh release >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: CI's checks
+    needs: plan
+    if: needs.plan.outputs.checked == 'false'
+    uses: ./.github/workflows/ci.yml
+
+  # Built once; the parts get the binary from the cache, stripped.
+  sweep-build:
+    name: build the check over every card
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: target/sweep
+          key: sweep-${{ github.sha }}
+      - name: build cards_checks
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          cargo test --config scripts/ci/card-suite.toml --no-run --test cards_checks --message-format=json > "$RUNNER_TEMP/build.json"
+          mkdir -p target/sweep
+          strip -o target/sweep/cards_checks \
+            "$(jq -r 'select(.executable != null and .target.name == "cards_checks") | .executable' "$RUNNER_TEMP/build.json")"
+
+  sweep:
+    name: queries_agreement, part ${{ matrix.part }}
+    needs: [plan, sweep-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache/restore@v4
+        with:
+          path: target/sweep
+          key: sweep-${{ github.sha }}
+          fail-on-cache-miss: true
+      - name: cards_checks -- queries_agreement::shard_ (CARDS_PART=${{ matrix.part }})
+        env:
+          CARDS_PART: ${{ matrix.part }}
+          CARDS_SET: ${{ needs.plan.outputs.cards_set }}
+        run: target/sweep/cards_checks queries_agreement::shard_
+
+  publish:
+    name: publish @hbkse/mtg-engine
+    needs: [plan, checks, sweep]
+    # A skipped job had nothing to check; a failed or cancelled one stops it.
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success'
+      && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      # The tag.
+      contents: write
+      packages: write
+    env:
+      COMMIT: ${{ github.sha }}
+      VERSION: 0.2.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # npm's config for GitHub Packages in the job's temp dir.
+      - name: the registry
+        run: |
+          echo "node $(node -v), npm $(npm -v)"
+          printf '%s\n' '@hbkse:registry=https://npm.pkg.github.com' \
+            '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/.npmrc"
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+      - name: toolchain and wasm-pack
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update -t wasm32-unknown-unknown
+          cargo install -q wasm-pack --version "$WASM_PACK_VERSION" --locked
+      - name: build the package
+        run: scripts/ci/npm-package.sh "$VERSION" "$RUNNER_TEMP/package" "$COMMIT"
+      - name: npm publish
+        working-directory: ${{ runner.temp }}/package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish
+          echo "published @hbkse/mtg-engine@$VERSION (engine $COMMIT)" >> "$GITHUB_STEP_SUMMARY"
+      # Where the next release's check of the cards starts from.
+      - name: tag the commit v${{ env.VERSION }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$COMMIT" --silent
+      # As a client installs it: a clean directory, its own .npmrc with a token.
+      - name: install it from a clean directory
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir=$(mktemp -d "$RUNNER_TEMP/install.XXXXXX")
+          cd "$dir"
+          printf '%s\n' '@hbkse:registry=https://npm.pkg.github.com' \
+            "//npm.pkg.github.com/:_authToken=$TOKEN" > .npmrc
+          export NPM_CONFIG_USERCONFIG="$dir/.npmrc"
+          npm view "@hbkse/mtg-engine@$VERSION" name version description
+          echo '{ "private": true, "type": "module" }' > package.json
+          npm install --no-audit --no-fund "@hbkse/mtg-engine@$VERSION"
+          pkg=node_modules/@hbkse/mtg-engine
+          ls -la "$pkg" "$pkg/schema"
+          node -e '
+            const rev = require(process.argv[1] + "/rev.json");
+            if (rev.rev !== process.env.COMMIT) throw new Error(`rev.json: ${rev.rev}`);
+            console.log("rev.json:", JSON.stringify(rev));
+          ' "$PWD/$pkg"
+          node --input-type=module -e '
+            const m = await import("@hbkse/mtg-engine");
+            if (typeof m.default !== "function") throw new Error("no init export");
+            console.log("exports:", Object.keys(m).length);
+          '
+          gh api "/users/${{ github.repository_owner }}/packages/npm/mtg-engine/versions" \
+            --jq '.[0:3][] | .name + " " + .created_at' || true

@@ -1,0 +1,59 @@
+{
+  "oracle_id": "4080f7e3-06d3-4d3d-9929-4e826cb66713",
+  "name": "Herald of Eternal Dawn",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Cant": [
+          {
+            "LoseGame": {
+              "who": "You"
+            }
+          },
+          {
+            "WinGame": {
+              "who": "Opponent"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

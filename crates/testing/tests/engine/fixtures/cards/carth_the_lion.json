@@ -1,0 +1,158 @@
+{
+  "oracle_id": "e0709843-0a91-4a21-9512-d7481707f3c9",
+  "name": "Carth the Lion",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Warrior"
+  ],
+  "power": 3,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 7
+            },
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Planeswalker"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryRandomOrder"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Carth enters or a planeswalker you control dies, look at the top seven cards of your library. You may reveal a planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Planeswalker"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 7
+            },
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Planeswalker"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryRandomOrder"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Carth enters or a planeswalker you control dies, look at the top seven cards of your library. You may reveal a planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "AdditionalLoyaltyCost": 1
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

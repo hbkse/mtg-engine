@@ -1,0 +1,72 @@
+{
+  "oracle_id": "f76bcbfe-483f-4e63-8425-76feca1abf3e",
+  "name": "Pyromancer's Goggles",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Red"
+              ]
+            },
+            "restriction": null,
+            "rider": {
+              "CopySpell": {
+                "spells": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    },
+                    {
+                      "Color": [
+                        "Red"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

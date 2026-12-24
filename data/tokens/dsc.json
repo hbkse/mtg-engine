@@ -1,0 +1,576 @@
+[
+ {
+  "oracle_id": "2f505ce2-5d43-4938-8cfd-2cde32f7611a",
+  "id": "bf1aef3b-3b2b-4947-ba34-dc2fc616f7e0",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)\nDeathtouch",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "40c64f08-ab2f-4933-8e0e-d1a1c729008f",
+  "id": "bb6d0a6a-3007-47fc-a42c-3db311c9c41f",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "b4293d70-13d0-4540-af69-5afc79821102",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "9a010305-a9d9-48e5-8e1d-b0a6a7627832",
+  "id": "8b32dec0-a3b6-4f64-9c02-2248ae33647c",
+  "lang": "en",
+  "name": "Shark",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shark",
+  "oracle_text": "Flying",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "10f63eb0-b29c-4d9f-a3a0-d93fd767fc65",
+  "id": "c94d14b1-0038-4e90-9335-54aef2890486",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "0045c5fa-3229-4050-b139-5712fa24b308",
+  "id": "66f75b9d-b1e2-42e3-8a74-f596ae16996c",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "02d1dc2f-625e-4be3-9daf-e48c44bc9bf7",
+  "id": "d7a88466-7f44-4535-a8d5-097ed747454d",
+  "lang": "en",
+  "name": "Devil",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "e4c8e748-ab07-40d5-bd5c-a47a87be5a8c",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "12b8b246-e66a-42cd-9439-582b39fd5f2c",
+  "id": "41af35a0-90c0-401c-ab44-b02e3129aa8b",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "3fb9b1f2-28c6-4061-b6a3-67bf68c2292a",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "7dab2339-52d8-4e66-87a8-181a87ab0fd3",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "b4f3e7ab-68fd-4613-ae6d-79ca43343d37",
+  "id": "f5844636-3fdd-4818-9c35-c24f74b29baa",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying, deathtouch",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "48bf9588-91fa-4f4c-a93a-3bef29ac9c27",
+  "id": "786e11b0-1b63-4243-a16d-e75caebe20d7",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "bb3da6d2-aed7-4057-b94b-6882fb45cc89",
+  "id": "d1821a53-1799-4162-b0b6-f8ab84a55c30",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "693e57f0-2eef-44b1-9595-156398e47fc4",
+  "id": "cb06a798-4808-476b-bc0f-1f432b431464",
+  "lang": "en",
+  "name": "Phyrexian Beast",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "f4c74e1e-5ea5-4915-9c11-cb589e86cc00",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "46e30c03-15cd-46ed-a122-c47cbca87368",
+  "id": "e2d7531f-93b5-4601-8337-b0f3ade3a890",
+  "lang": "en",
+  "name": "Treefolk",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Treefolk",
+  "oracle_text": "Reach\nThis creature's power and toughness are each equal to the number of lands you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "1adf3c28-58c0-4239-ba4a-c53d345709b4",
+  "id": "983253f0-fcf1-4c57-81eb-101f3495b6ae",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "25be869c-ea45-4fdc-9cff-bde028d5cb66",
+  "id": "54d5e60d-559d-49e0-a65e-80db721b142a",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wurm",
+  "oracle_text": "Trample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "23c6a041-b8ff-449c-8a2c-e3939668c017",
+  "id": "05386ae8-7b94-4820-9e2a-b9da41edd8f0",
+  "lang": "en",
+  "name": "Fractal",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fractal",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "fbdbff76-c1ea-47ea-bfcc-7c64c23dad70",
+  "id": "7e76e46c-936c-4039-95ec-1bb4c1c71e78",
+  "lang": "en",
+  "name": "Inkling",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Inkling",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "ea029c48-d26e-40b1-acef-2ec47fb61101",
+  "id": "f120bca2-9ecf-429a-bc01-ba29729e19c9",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ },
+ {
+  "oracle_id": "2181d534-3d6f-4d80-a765-e90bd899a8ef",
+  "id": "7a88d2c4-9275-4e87-ac69-18218a57422d",
+  "lang": "en",
+  "name": "Scarecrow",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Scarecrow",
+  "oracle_text": "Vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsc",
+  "set_name": "Duskmourn Commander Tokens"
+ }
+]

@@ -1,0 +1,154 @@
+{
+  "oracle_id": "48ddba1e-2ad7-463f-9307-d2379a800e51",
+  "name": "Mizzium Mortars",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Target": 0
+            },
+            "amount": {
+              "Fixed": 4
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Overload": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 3
+            },
+            {
+              "Colored": "Red"
+            },
+            {
+              "Colored": "Red"
+            },
+            {
+              "Colored": "Red"
+            }
+          ]
+        },
+        "overloaded": {
+          "oracle_id": "48ddba1e-2ad7-463f-9307-d2379a800e51",
+          "name": "Mizzium Mortars",
+          "mana_cost": {
+            "symbols": [
+              {
+                "Generic": 1
+              },
+              {
+                "Colored": "Red"
+              }
+            ]
+          },
+          "colors": [
+            "Red"
+          ],
+          "supertypes": [],
+          "types": [
+            "Sorcery"
+          ],
+          "subtypes": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "abilities": [
+            {
+              "Spell": {
+                "targets": [],
+                "effect": {
+                  "DealDamage": {
+                    "from": "This",
+                    "to": {
+                      "Each": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "Opponent"
+                          }
+                        ]
+                      }
+                    },
+                    "amount": {
+                      "Fixed": 4
+                    }
+                  }
+                },
+                "modes": [],
+                "choose": 0,
+                "same_mode_repeatable": false
+              }
+            }
+          ],
+          "is_token": false,
+          "unknown": false
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

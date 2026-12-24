@@ -1,0 +1,35 @@
+{
+  "oracle_id": "517c7295-8ba2-47a6-a1c6-aee722f8ca88",
+  "name": "Leonin Skyhunter",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Knight"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

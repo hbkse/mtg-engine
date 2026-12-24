@@ -1,0 +1,75 @@
+{
+  "oracle_id": "acf22340-7ff9-443f-a846-c44bb5a3f4e7",
+  "name": "Creeping Peeper",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Eye"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Blue"
+              ]
+            },
+            "restriction": {
+              "spells": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Type": [
+                      "Enchantment"
+                    ]
+                  }
+                ]
+              },
+              "abilities_of": null,
+              "other_costs": false,
+              "special_actions": [
+                "UnlockDoor",
+                "TurnFaceUp"
+              ]
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,161 @@
+{
+  "oracle_id": "7e7ec3d6-a84f-4cc3-93f4-4d181d41e126",
+  "name": "Final Showdown",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": true,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            "cost": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "per_type": false
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": "LastChosen",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Indestructible"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "cost": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Destroy": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "cost": {
+              "symbols": [
+                {
+                  "Generic": 3
+                },
+                {
+                  "Colored": "White"
+                },
+                {
+                  "Colored": "White"
+                }
+              ]
+            }
+          }
+        ],
+        "choose": 3,
+        "same_mode_repeatable": false,
+        "choose_min": 1
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

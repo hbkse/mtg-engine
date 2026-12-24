@@ -1,0 +1,166 @@
+{
+  "oracle_id": "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c",
+  "name": "Zanarkand, Ancient Metropolis",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Town"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Green"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c",
+    "name": "Lasting Fayth",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 4
+        },
+        {
+          "Colored": "Green"
+        },
+        {
+          "Colored": "Green"
+        }
+      ]
+    },
+    "colors": [
+      "Green"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "Sequence": [
+              {
+                "CreateTokens": {
+                  "player": "Controller",
+                  "token": {
+                    "oracle_id": "fcf819ef-28e4-46be-a28d-5865ff90e15a",
+                    "name": "Hero Token",
+                    "mana_cost": null,
+                    "colors": [],
+                    "supertypes": [],
+                    "types": [
+                      "Creature"
+                    ],
+                    "subtypes": [
+                      "Hero"
+                    ],
+                    "power": 1,
+                    "toughness": 1,
+                    "loyalty": null,
+                    "abilities": [],
+                    "is_token": true,
+                    "unknown": false,
+                    "printing": {
+                      "set": "tfin",
+                      "collector_number": "2"
+                    }
+                  },
+                  "count": {
+                    "Fixed": 1
+                  },
+                  "tapped": false
+                }
+              },
+              {
+                "PutCounters": {
+                  "on": "LastMoved",
+                  "counter": "PlusOnePlusOne",
+                  "count": {
+                    "Aggregate": {
+                      "over": {
+                        "Matching": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Land"
+                              ]
+                            },
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        }
+                      },
+                      "what": "Count"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

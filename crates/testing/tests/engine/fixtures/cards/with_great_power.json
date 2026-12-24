@@ -1,0 +1,139 @@
+{
+  "oracle_id": "dfedb968-f27c-4117-aff6-da707dd43e82",
+  "name": "With Great Power . . .",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          },
+          {
+            "Controller": "You"
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Scaled": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Aura",
+                            "Equipment"
+                          ]
+                        },
+                        {
+                          "Source": "AttachedToSameObject"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              2
+            ]
+          },
+          "toughness": {
+            "Scaled": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Aura",
+                            "Equipment"
+                          ]
+                        },
+                        {
+                          "Source": "AttachedToSameObject"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Any",
+                "all": []
+              },
+              "opponents_only": false,
+              "combat": null,
+              "to_player": "You"
+            }
+          },
+          "instead": {
+            "RedirectTo": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "EnchantedOrEquipped"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

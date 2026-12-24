@@ -1,0 +1,60 @@
+{
+  "oracle_id": "8539f295-5d58-4436-a73a-b9277c4c7795",
+  "name": "Rampant Growth",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Search": {
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Land"
+                  ]
+                },
+                {
+                  "Supertype": [
+                    "Basic"
+                  ]
+                }
+              ]
+            },
+            "max": {
+              "Fixed": 1
+            },
+            "destination": "BattlefieldTapped"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

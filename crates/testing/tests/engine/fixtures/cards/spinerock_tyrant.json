@@ -1,0 +1,125 @@
+{
+  "oracle_id": "e35d4c62-5211-4785-b683-a83719195d87",
+  "name": "Spinerock Tyrant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Wither"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Instant",
+                        "Sorcery"
+                      ]
+                    },
+                    "WithSingleTarget"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Sequence": [
+                {
+                  "CopySpell": {
+                    "spells": "Triggering",
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "except": {
+                      "name": null,
+                      "power_toughness": null,
+                      "add_types": [],
+                      "add_subtypes": [],
+                      "not_legendary": false,
+                      "counters_if": [],
+                      "keep_color": false,
+                      "add_abilities": []
+                    }
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": "Triggering",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Wither"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": "LastMoved",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Wither"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you cast an instant or sorcery spell with a single target, you may copy it. If you do, those spells gain wither. You may choose new targets for the copy.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

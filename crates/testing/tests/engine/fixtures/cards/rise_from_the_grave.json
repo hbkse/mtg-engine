@@ -1,0 +1,100 @@
+{
+  "oracle_id": "4e769107-0f32-4181-9e57-ffebc2228d3a",
+  "name": "Rise from the Grave",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "EntersWith": {
+                "what": {
+                  "Target": 0
+                },
+                "changes": {
+                  "set_types": null,
+                  "add_types": [],
+                  "add_chosen_type": false,
+                  "set_subtypes": null,
+                  "add_subtypes": [
+                    "Zombie"
+                  ],
+                  "set_colors": null,
+                  "add_colors": [
+                    "Black"
+                  ],
+                  "lose_all_abilities": false,
+                  "add_abilities": [],
+                  "set_base_pt": null,
+                  "set_base_power": null,
+                  "set_base_toughness": null,
+                  "base_pt_from_counters": null,
+                  "set_name": null
+                }
+              }
+            },
+            {
+              "PutOntoBattlefield": {
+                "what": {
+                  "Target": 0
+                },
+                "owner_controls": false,
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

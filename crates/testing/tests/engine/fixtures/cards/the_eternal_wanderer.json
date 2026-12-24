@@ -1,0 +1,246 @@
+{
+  "oracle_id": "20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e",
+  "name": "The Eternal Wanderer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": 5,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "MaxAttackersEachCombat": 1
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "Target": 0
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "Delayed": {
+                "at": {
+                  "NextEndStepOf": {
+                    "OwnerOfTarget": 0
+                  }
+                },
+                "effect": {
+                  "PutOntoBattlefield": {
+                    "what": "LastMoved",
+                    "owner_controls": true,
+                    "tapped": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that player's next end step.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 0
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "237fd4cb-7551-4f6e-98e1-3471fe7caea5",
+              "name": "Samurai Token",
+              "mana_cost": null,
+              "colors": [
+                "White"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Samurai"
+              ],
+              "power": 2,
+              "toughness": 2,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "DoubleStrike"
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tone",
+                "collector_number": "2"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "0: Create a 2/2 white Samurai creature token with double strike.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -4
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayer",
+                "effect": {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "ThatPlayer"
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "add_to_chosen": true,
+                    "per_type": false
+                  }
+                }
+              }
+            },
+            {
+              "Sacrifice": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Not": {
+                          "Last": "Chosen"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "player": "EachPlayer"
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

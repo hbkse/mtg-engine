@@ -1,0 +1,77 @@
+{
+  "oracle_id": "808d5a67-8c38-42f5-9413-8771d8b4ae38",
+  "name": "Mistcaller",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Merfolk",
+    "Wizard"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": {
+                  "Replace": {
+                    "event": {
+                      "Enters": {
+                        "what": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Not": "Token"
+                            },
+                            {
+                              "Not": "WasCast"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "instead": "Exile"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Sacrifice this creature: Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

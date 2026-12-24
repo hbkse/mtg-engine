@@ -1,0 +1,503 @@
+[
+ {
+  "oracle_id": "6a7a9dff-ff9e-4005-a17f-6ea0c11c1d5a",
+  "id": "5009729f-6365-42ca-979f-d854a10e463b",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "c6e6d6a1-4a05-4b6f-9a80-81a0ac6f2b34",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "3b6d8366-9459-43f7-9d3e-371b8398aee2",
+  "id": "7810827c-55ab-431d-a342-d115d97da082",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "ad511e21-5139-43d4-b07a-9d340465e100",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "0a47f751-52f1-4042-85dd-ea222e5d969d",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "4b3c4b73-9a95-4caa-9a91-b4777f85b6f8",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48",
+  "id": "09ae926d-80be-42c5-8c36-658cd38d2597",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "dd85fcd6-9bfd-4deb-a56a-77c6bca8eb97",
+  "id": "b247ed9c-f5d4-43a7-bf9b-3a42878de840",
+  "lang": "en",
+  "name": "Squid",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squid",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "e3c8482e-ce21-43f8-ac07-c26c01941a4d",
+  "id": "6c9a9020-2bf0-4bdd-94a2-545304226a53",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "bb549594-35f6-4ac6-9f1f-cfb35784d99e",
+  "id": "d197efaf-4c60-460a-81d2-651e2914b82b",
+  "lang": "en",
+  "name": "Germ",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "6b0a71ed-f693-4228-9077-93c62d057ef9",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "43b2d6cb-ddbd-4053-921b-b462a74525d4",
+  "id": "99a6ebce-f391-4642-857a-4dc1466895f3",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "Creatures you control attack each combat if able.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "e42753ba-6c59-40d1-9fb5-4282dcc4b14f",
+  "id": "6722527e-883e-49cc-9eab-daee962a740f",
+  "lang": "en",
+  "name": "Ogre",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ogre",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "b067ff1d-32c5-4bd9-ba7c-749a5ad7acdc",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "9e0eeebf-7c4a-436b-8cb4-292e53783ff2",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "0302fa7d-2e34-4f4a-a84e-7a78febc77f5",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "43b42383-6055-4c85-9555-d95aaa3078d1",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "318d6000-b6e0-4ef0-ad58-d470f4a271e6",
+  "id": "fb508d76-5e34-45f9-b0bb-9dbbf8caadbf",
+  "lang": "en",
+  "name": "Worm",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Worm",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "7f03946b-e602-4624-bf1e-ed240b883fca",
+  "id": "248ae300-40cc-4e6f-8fa6-2bd6ab85fee6",
+  "lang": "en",
+  "name": "Horror",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Horror",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "799070d9-2e04-49a0-ba2d-fe149f23fa4a",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ },
+ {
+  "oracle_id": "a7fcd41f-1e83-4a50-b102-3331d6d834c0",
+  "id": "0e5578f7-3b45-470d-a5b0-7a2c50b9a333",
+  "lang": "en",
+  "name": "Daretti, Scrap Savant Emblem",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Daretti",
+  "oracle_text": "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tc16",
+  "set_name": "Commander 2016 Tokens"
+ }
+]

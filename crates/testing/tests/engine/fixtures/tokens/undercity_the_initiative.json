@@ -1,0 +1,724 @@
+{
+  "oracle_id": "36b61021-72f0-4c22-a41d-9b2f093d7ca8",
+  "name": "Undercity",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Dungeon"
+  ],
+  "subtypes": [
+    "Undercity"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 0
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Search": {
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Land"
+                  ]
+                },
+                {
+                  "Supertype": [
+                    "Basic"
+                  ]
+                }
+              ]
+            },
+            "max": {
+              "Fixed": 1
+            },
+            "destination": "Hand"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Secret Entrance — Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 1
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PutCounters": {
+            "on": {
+              "Target": 0
+            },
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 2
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Forge — Put two +1/+1 counters on target creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 2
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Scry": {
+            "Fixed": 2
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Lost Well — Scry 2.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 3
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "LoseLife": {
+            "player": {
+              "Target": 0
+            },
+            "amount": {
+              "Fixed": 5
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Trap! — Target player loses 5 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 4
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Call": {
+                "name": "goaded",
+                "what": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "UntilYourNextTurn": {
+                "GrantPlayerAbilities": {
+                  "abilities": [
+                    {
+                      "Static": {
+                        "Restriction": {
+                          "filter": {
+                            "zone": "Any",
+                            "all": [
+                              {
+                                "Source": "WhatItsAbout"
+                              }
+                            ]
+                          },
+                          "restriction": "Goaded"
+                        }
+                      }
+                    }
+                  ],
+                  "about": {
+                    "Called": "goaded"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Arena — Goad target creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 5
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+              "name": "Treasure Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Treasure"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "ProduceMana": {
+                        "mana": {
+                          "Choice": {
+                            "options": [
+                              "White",
+                              "Blue",
+                              "Black",
+                              "Red",
+                              "Green"
+                            ],
+                            "count": 1
+                          }
+                        },
+                        "restriction": null,
+                        "rider": null,
+                        "persistent": false
+                      }
+                    },
+                    "mana_ability": true,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": null,
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tclb",
+                "collector_number": "17"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Stash — Create a Treasure token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 6
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Archives — Draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 7
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "8a1e5d1e-1fea-4b8a-b1b7-09c248e9bf50",
+              "name": "Skeleton Token",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Skeleton"
+              ],
+              "power": 4,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Menace"
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tclb",
+                "collector_number": "8"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Catacombs — Create a 4/1 black Skeleton creature token with menace.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 8
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Reveal": {
+                "TopOfLibrary": {
+                  "of": "Controller",
+                  "count": {
+                    "Fixed": 10
+                  }
+                }
+              }
+            },
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ChooseCards": {
+                    "chooser": "Controller",
+                    "from": {
+                      "TopOfLibrary": 10
+                    },
+                    "filter": {
+                      "zone": "Library",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        }
+                      ]
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "destination": "Stay",
+                    "rest": "Stay"
+                  }
+                },
+                {
+                  "Name": "taken"
+                }
+              ]
+            },
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "PutOntoBattlefield": {
+                    "what": {
+                      "Called": "taken"
+                    },
+                    "owner_controls": false,
+                    "tapped": false,
+                    "counters": [
+                      [
+                        "PlusOnePlusOne",
+                        {
+                          "Fixed": 3
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "Name": "entered"
+                }
+              ]
+            },
+            {
+              "UntilYourNextTurn": {
+                "Continuous": {
+                  "what": {
+                    "Called": "entered"
+                  },
+                  "kind": {
+                    "GainAbility": {
+                      "Keyword": "Hexproof"
+                    }
+                  },
+                  "until_end_of_turn": true
+                }
+              }
+            },
+            {
+              "Shuffle": {
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Throne of the Dead Three — Reveal the top ten cards of your library. Put a creature card from among them onto the battlefield with three +1/+1 counters on it. It gains hexproof until your next turn. Then shuffle.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "rooms": [
+    {
+      "name": "Secret Entrance",
+      "next": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Forge",
+      "next": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Lost Well",
+      "next": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Trap!",
+      "next": [
+        6
+      ]
+    },
+    {
+      "name": "Arena",
+      "next": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Stash",
+      "next": [
+        7
+      ]
+    },
+    {
+      "name": "Archives",
+      "next": [
+        8
+      ]
+    },
+    {
+      "name": "Catacombs",
+      "next": [
+        8
+      ]
+    },
+    {
+      "name": "Throne of the Dead Three"
+    }
+  ]
+}

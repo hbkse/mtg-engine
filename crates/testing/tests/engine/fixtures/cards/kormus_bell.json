@@ -1,0 +1,68 @@
+{
+  "oracle_id": "d2d477a5-f055-4d47-a852-26e8239f2a01",
+  "name": "Kormus Bell",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Land"
+                ]
+              },
+              {
+                "Subtype": [
+                  "Swamp"
+                ]
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [
+              "Creature"
+            ],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": [
+              "Black"
+            ],
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": [
+              1,
+              1
+            ],
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,39 @@
+{
+  "oracle_id": "e5fa232a-c8f2-4532-88bf-60d1223181b0",
+  "name": "Urza's Armor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Prevent": {
+          "combat": null,
+          "to": null,
+          "to_player": "You",
+          "from": null,
+          "amount": {
+            "N": {
+              "Fixed": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

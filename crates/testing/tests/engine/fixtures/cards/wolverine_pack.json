@@ -1,0 +1,189 @@
+{
+  "oracle_id": "d67d9d82-2786-48fc-8107-11d12c5813d0",
+  "name": "Wolverine Pack",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wolverine"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "BecomesBlocked": {
+            "what": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            },
+            "each_creature": false
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "This",
+            "power": {
+              "IfElse": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Source": "InCombatWithIt"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 2
+                  }
+                },
+                "then": {
+                  "Scaled": [
+                    {
+                      "Plus": [
+                        {
+                          "Aggregate": {
+                            "over": {
+                              "Matching": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  },
+                                  {
+                                    "Source": "InCombatWithIt"
+                                  }
+                                ]
+                              }
+                            },
+                            "what": "Count"
+                          }
+                        },
+                        -1
+                      ]
+                    },
+                    2
+                  ]
+                },
+                "otherwise": {
+                  "Fixed": 0
+                }
+              }
+            },
+            "toughness": {
+              "IfElse": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Source": "InCombatWithIt"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 2
+                  }
+                },
+                "then": {
+                  "Scaled": [
+                    {
+                      "Plus": [
+                        {
+                          "Aggregate": {
+                            "over": {
+                              "Matching": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  },
+                                  {
+                                    "Source": "InCombatWithIt"
+                                  }
+                                ]
+                              }
+                            },
+                            "what": "Count"
+                          }
+                        },
+                        -1
+                      ]
+                    },
+                    2
+                  ]
+                },
+                "otherwise": {
+                  "Fixed": 0
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Rampage 2 (Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it beyond the first.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

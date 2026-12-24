@@ -1,0 +1,12 @@
+use crate::helpers::*;
+use crate::ids::RIVETEERS_OVERLOOK;
+use mtg_engine_core::card::CardDefinition;
+
+// Riveteers Overlook: When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
+pub fn card() -> CardDefinition {
+    sac_fetch_land(
+        RIVETEERS_OVERLOOK,
+        "Riveteers Overlook",
+        ["Swamp", "Mountain", "Forest"],
+    )
+}

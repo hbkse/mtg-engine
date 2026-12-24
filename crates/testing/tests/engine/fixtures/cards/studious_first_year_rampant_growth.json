@@ -1,0 +1,104 @@
+{
+  "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+  "name": "Studious First-Year",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bear",
+    "Wizard"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersPrepared": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "prepare_spell": {
+    "oracle_id": "58b0c737-0a84-4f9a-b3b7-300c5de43874",
+    "name": "Rampant Growth",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 1
+        },
+        {
+          "Colored": "Green"
+        }
+      ]
+    },
+    "colors": [
+      "Green"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "Search": {
+              "filter": {
+                "zone": "Library",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  },
+                  {
+                    "Supertype": [
+                      "Basic"
+                    ]
+                  }
+                ]
+              },
+              "max": {
+                "Fixed": 1
+              },
+              "destination": "BattlefieldTapped"
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_prepare_spell": true
+  }
+}

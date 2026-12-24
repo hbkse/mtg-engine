@@ -1,0 +1,139 @@
+{
+  "oracle_id": "5049da27-f38b-4fe6-a387-51510bd1f44e",
+  "name": "Nine-Lives Familiar",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": {
+            "Named": "revival"
+          },
+          "count": {
+            "Fixed": 8
+          },
+          "condition": "WasCast"
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Quantity": {
+                "of": "Triggering",
+                "what": {
+                  "Counters": {
+                    "Named": "revival"
+                  }
+                }
+              }
+            },
+            "n": 1
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": "NextEndStep",
+            "effect": {
+              "PutOntoBattlefield": {
+                "what": "Triggering",
+                "owner_controls": false,
+                "tapped": false,
+                "counters": [
+                  [
+                    {
+                      "Named": "revival"
+                    },
+                    {
+                      "Plus": [
+                        {
+                          "Quantity": {
+                            "of": "Triggering",
+                            "what": {
+                              "Counters": {
+                                "Named": "revival"
+                              }
+                            }
+                          }
+                        },
+                        -1
+                      ]
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, if it had a revival counter on it, return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

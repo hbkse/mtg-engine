@@ -1,0 +1,100 @@
+{
+  "oracle_id": "3b3ecaf2-7e95-4b62-9bc0-a61985508808",
+  "name": "March of Reckless Joy",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "ExileAnyNumber": {
+          "filter": {
+            "zone": "Hand",
+            "all": [
+              {
+                "Owner": "You"
+              },
+              {
+                "Color": [
+                  "Red"
+                ]
+              }
+            ]
+          },
+          "together": []
+        }
+      }
+    },
+    {
+      "CostsLessBy": {
+        "Scaled": [
+          {
+            "Aggregate": {
+              "over": "PaidForCost",
+              "what": "Count"
+            }
+          },
+          2
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": "X"
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "MayPlay": {
+                "what": "LastMoved",
+                "choose": null,
+                "until": "EndOfYourNextTurn",
+                "free": false,
+                "cast_only": false,
+                "terms": {
+                  "player": null,
+                  "any_mana": false,
+                  "extra_generic": 0,
+                  "lands_enter_tapped": false,
+                  "exiled_instead_of_graveyard": false,
+                  "up_to": 2
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,159 @@
+{
+  "oracle_id": "b5479c97-df19-49c7-b305-7a0336fd1cb3",
+  "name": "Sublime Archangel",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "AmountAtMost": 1
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "Triggering",
+            "power": {
+              "Fixed": 1
+            },
+            "toughness": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "Attacked",
+                  "when": [
+                    {
+                      "AmountAtMost": 1
+                    },
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "Pump": {
+                  "what": "Triggering",
+                  "power": {
+                    "Fixed": 1
+                  },
+                  "toughness": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

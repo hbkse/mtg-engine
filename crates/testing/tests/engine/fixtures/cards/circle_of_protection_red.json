@@ -1,0 +1,96 @@
+{
+  "oracle_id": "df2738fe-9cd1-4347-8808-105fcfde1190",
+  "name": "Circle of Protection: Red",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Color": [
+                        "Red"
+                      ]
+                    },
+                    "ChoosableDamageSource"
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "DamageShield": {
+                "to": {
+                  "Players": "Controller"
+                },
+                "source": "LastChosen",
+                "recheck": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Color": [
+                        "Red"
+                      ]
+                    }
+                  ]
+                },
+                "next_only": true,
+                "action": "Prevent"
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

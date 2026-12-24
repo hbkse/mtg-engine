@@ -1,0 +1,605 @@
+[
+ {
+  "oracle_id": "bfa57f61-3811-43da-b73e-90e3e5b0b2c2",
+  "id": "d27b3b91-8bef-4d3c-84ef-5015ca9e472c",
+  "lang": "en",
+  "name": "Monk",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Monk",
+  "oracle_text": "Prowess",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "a5ab7f2d-a434-4342-a178-754bdd0181b6",
+  "id": "1774c68a-3d76-4fe1-b741-e6acf6b9214c",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "Lifelink",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "97af46cb-6209-4ae7-81cc-792894999937",
+  "id": "03a2f3c3-fbcb-4b21-8f86-232c0db80c1f",
+  "lang": "en",
+  "name": "Vampire",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "cafc7b98-911f-4260-b9e7-30f94bb91e26",
+  "id": "cb727dec-dd82-4072-b2ec-a4e31b58752f",
+  "lang": "en",
+  "name": "Kraken",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kraken",
+  "oracle_text": "Trample",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "eb7b2c61-b903-4669-b9a3-110418a35593",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "ee4b3162-e2b4-4c10-acd6-75ff9ec1d44e",
+  "id": "f69504a4-8caf-40c7-b998-1558a00444fc",
+  "lang": "en",
+  "name": "First Mate Ragavan",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Monkey Pirate",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "fede3b66-1380-4b18-986a-27a9a145a3a0",
+  "id": "50b6ea55-c976-40e7-aa09-5ba77688bfe9",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "e85bfbbc-7269-486b-992c-776ab45d5840",
+  "id": "a10358f5-d653-49a0-9d81-a5d4e6dafe25",
+  "lang": "en",
+  "name": "Phyrexian Saproling",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "e1cab9f5-a094-4df4-9094-71bebf91956f",
+  "id": "28a7a9b0-d823-4b34-829f-ade81fc141e0",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "8d7d636d-4ae7-4411-8f45-fc57fead851e",
+  "id": "88439bfc-8942-473b-9e4f-863017788476",
+  "lang": "en",
+  "name": "Knight",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Knight",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "37412dd5-77b4-4166-b0a4-644f2c879e1b",
+  "id": "2bff78d9-7c4c-4b3b-a485-5328e985315b",
+  "lang": "en",
+  "name": "Phyrexian Hydra",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Hydra",
+  "oracle_text": "Reach",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "4fef22b6-4ac9-4df2-969a-09abf1cd2cbb",
+  "id": "a1bb0ec0-729e-4dcb-bab4-9f31c1056ab3",
+  "lang": "en",
+  "name": "Phyrexian Hydra",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Phyrexian Hydra",
+  "oracle_text": "Lifelink",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "994879c3-48a7-4da5-9a42-46561fafdd69",
+  "id": "0ba7dada-ba7f-4233-ba21-f6f32698997a",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "18ef473d-f958-4bff-8045-154f6adc6b04",
+  "id": "6d02a57e-6c76-491c-85f8-8f4d825be2c2",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "b7fc2167-5313-44e8-abbf-a999fba79a93",
+  "id": "a2661ea2-7ff6-4188-9d40-f18bb625ed52",
+  "lang": "en",
+  "name": "Warrior",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Warrior",
+  "oracle_text": "Whenever this creature and at least one other creature token attack, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+  "id": "cca1decc-90fd-4df8-997e-52f8789032f8",
+  "lang": "en",
+  "name": "Incubator // Phyrexian",
+  "collector_number": "16",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Incubator // Token Artifact Creature — Phyrexian",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Incubator",
+    "mana_cost": "",
+    "type_line": "Token Artifact — Incubator",
+    "oracle_text": "{2}: Transform this artifact.",
+    "colors": []
+   },
+   {
+    "name": "Phyrexian",
+    "mana_cost": "",
+    "type_line": "Token Artifact Creature — Phyrexian",
+    "oracle_text": "",
+    "power": "0",
+    "toughness": "0",
+    "colors": []
+   }
+  ],
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+  "id": "d0f953c3-09b9-42c7-816d-59fb0f8b541c",
+  "lang": "en",
+  "name": "Incubator // Phyrexian",
+  "collector_number": "17",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Incubator // Token Artifact Creature — Phyrexian",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Incubator",
+    "mana_cost": "",
+    "type_line": "Token Artifact — Incubator",
+    "oracle_text": "{2}: Transform this artifact.",
+    "colors": []
+   },
+   {
+    "name": "Phyrexian",
+    "mana_cost": "",
+    "type_line": "Token Artifact Creature — Phyrexian",
+    "oracle_text": "",
+    "power": "0",
+    "toughness": "0",
+    "colors": []
+   }
+  ],
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+  "id": "2c5ed737-657b-43bf-b222-941da7579a4a",
+  "lang": "en",
+  "name": "Incubator // Phyrexian",
+  "collector_number": "18",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Incubator // Token Artifact Creature — Phyrexian",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Incubator",
+    "mana_cost": "",
+    "type_line": "Token Artifact — Incubator",
+    "oracle_text": "{2}: Transform this artifact.",
+    "colors": []
+   },
+   {
+    "name": "Phyrexian",
+    "mana_cost": "",
+    "type_line": "Token Artifact Creature — Phyrexian",
+    "oracle_text": "",
+    "power": "0",
+    "toughness": "0",
+    "colors": []
+   }
+  ],
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "db0041d8-cacd-4057-8f99-37810edb4b7e",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "86e82686-0574-4fb3-8c3b-c6dbe3b24c8d",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "1728ad2d-c8a6-49e4-85bb-29934fa26208",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "9697bdd5-eb7f-42a0-bd67-99e1e78c0c21",
+  "id": "33aefd66-d1d2-44fd-a2cc-8661291c407e",
+  "lang": "en",
+  "name": "Teferi Akosa of Zhalfir Emblem",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Knights you control get +1/+0 and have ward {1}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ },
+ {
+  "oracle_id": "7327c354-3000-4728-b916-d0b8fba18d2f",
+  "id": "0aa8ebb6-26dc-41eb-ae40-47c8e7b040a6",
+  "lang": "en",
+  "name": "Wrenn and Realmbreaker Emblem",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "You may play lands and cast permanent spells from your graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmom",
+  "set_name": "March of the Machine Tokens"
+ }
+]

@@ -1,0 +1,79 @@
+{
+  "oracle_id": "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba",
+  "name": "Hall of the Bandit Lord",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          {
+            "PayLife": 3
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": {
+              "SpellGainsKeyword": {
+                "spells": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                },
+                "keyword": "Haste",
+                "lasts": true
+              }
+            },
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

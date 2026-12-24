@@ -1,0 +1,170 @@
+{
+  "oracle_id": "f8975d81-d373-49b1-be00-9513b92877d9",
+  "name": "Sizzling Soloist",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Citizen"
+  ],
+  "power": 3,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Source": "Itself"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "Opponent"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        },
+                        "restriction": "CantBlock"
+                      }
+                    }
+                  }
+                ],
+                "about": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountEquals": {
+                    "amount": "ThisAbilityResolutionsThisTurn",
+                    "n": 2
+                  }
+                },
+                "then": {
+                  "ForAsLongAs": {
+                    "condition": {
+                      "DuringNextCombatPhase": {
+                        "ControllerOfTarget": 0
+                      }
+                    },
+                    "effect": {
+                      "GrantPlayerAbilities": {
+                        "abilities": [
+                          {
+                            "Static": {
+                              "Restriction": {
+                                "filter": {
+                                  "zone": "Any",
+                                  "all": [
+                                    {
+                                      "Source": "WhatItsAbout"
+                                    }
+                                  ]
+                                },
+                                "restriction": "AttacksEachCombatIfAble"
+                              }
+                            }
+                          }
+                        ],
+                        "about": {
+                          "Target": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

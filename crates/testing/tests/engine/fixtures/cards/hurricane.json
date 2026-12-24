@@ -1,0 +1,63 @@
+{
+  "oracle_id": "9c021685-4017-49c7-9f58-2ae0243361a0",
+  "name": "Hurricane",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Several": [
+                {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Keyword": "Flying"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Players": "EachPlayer"
+                }
+              ]
+            },
+            "amount": "X"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

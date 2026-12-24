@@ -1,0 +1,50 @@
+{
+  "oracle_id": "b753d7dd-4c6b-4472-a009-671572f927eb",
+  "name": "Vampire Interloper",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire",
+    "Scout"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": "CantBlock"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

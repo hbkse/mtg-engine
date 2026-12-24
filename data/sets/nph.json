@@ -1,0 +1,3967 @@
+[
+ {
+  "oracle_id": "0ca233f4-1b7f-4807-ab6e-2b1f5439b3db",
+  "id": "f9287151-95df-4f5a-b32a-4b0aea825452",
+  "lang": "en",
+  "name": "Karn Liberated",
+  "collector_number": "1",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Legendary Planeswalker — Karn",
+  "oracle_text": "+4: Target player exiles a card from their hand.\n−3: Exile target permanent.\n−14: Restart the game, leaving in exile all non-Aura permanent cards exiled with Karn. Then put those cards onto the battlefield under your control.",
+  "loyalty": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "ea393815-0202-4edc-aa1e-6885fe9b20ab",
+  "id": "9f7c3571-925d-486e-80dd-bac47aa48283",
+  "lang": "en",
+  "name": "Apostle's Blessing",
+  "collector_number": "2",
+  "mana_cost": "{1}{W/P}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "103b92c7-8f8e-4924-8d7e-fc0a01486e86",
+  "id": "deffb601-6a53-4d88-a6af-686ce97eb4f0",
+  "lang": "en",
+  "name": "Auriok Survivors",
+  "collector_number": "3",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you may return target Equipment card from your graveyard to the battlefield. If you do, you may attach it to this creature.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "194166ad-0179-42a3-86b9-ba7f322ec576",
+  "id": "b8e56a28-713b-4a13-a601-1128cf117539",
+  "lang": "en",
+  "name": "Blade Splicer",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Human Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nGolems you control have first strike.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "0297eeb2-47ec-4f9a-b1ad-4e7286994f00",
+  "id": "07592731-68be-4218-bb2c-c2523c5a27f1",
+  "lang": "en",
+  "name": "Cathedral Membrane",
+  "collector_number": "5",
+  "mana_cost": "{1}{W/P}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Wall",
+  "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nDefender\nWhen this creature dies during combat, it deals 6 damage to each creature it blocked this combat.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "85c0a376-da6f-4f69-853c-a093708d0952",
+  "id": "be1b482a-badb-4b9a-ab63-2e7944826aa0",
+  "lang": "en",
+  "name": "Chancellor of the Annex",
+  "collector_number": "6",
+  "mana_cost": "{4}{W}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Angel",
+  "oracle_text": "You may reveal this card from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {1}.\nFlying\nWhenever an opponent casts a spell, counter it unless that player pays {1}.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "133c99c0-3652-410f-8100-68015a47af9f",
+  "id": "496634f9-1271-4be7-bad5-364bb87a6962",
+  "lang": "en",
+  "name": "Dispatch",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap target creature.\nMetalcraft — If you control three or more artifacts, exile that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1c367fa2-844a-4083-9484-c6def1dee8a8",
+  "id": "a7159850-964b-4f12-957f-614eb0570544",
+  "lang": "en",
+  "name": "Due Respect",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Permanents enter tapped this turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "958d71ff-c9f7-46f0-96ca-79e7f4d65a16",
+  "id": "b66390d6-1649-4bfa-92d3-77664650d552",
+  "lang": "en",
+  "name": "Elesh Norn, Grand Cenobite",
+  "collector_number": "9",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Vigilance\nOther creatures you control get +2/+2.\nCreatures your opponents control get -2/-2.",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "5e3fd5da-6724-4134-ab15-4616cb659f88",
+  "id": "9e3b826a-7349-45ae-89bf-675fea7ce8e3",
+  "lang": "en",
+  "name": "Exclusion Ritual",
+  "collector_number": "10",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Imprint — When this enchantment enters, exile target nonland permanent.\nPlayers can't cast spells with the same name as the exiled card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "ea6b1e8e-b6e7-4fce-bfb7-7adf66b9f240",
+  "id": "e050701d-4609-470d-85ff-4b7638893c6a",
+  "lang": "en",
+  "name": "Forced Worship",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack.\n{2}{W}: Return this Aura to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7deae378-9291-487e-9f0b-1deaf37218a8",
+  "id": "49e241a0-a027-494b-8187-6ecb006d1d33",
+  "lang": "en",
+  "name": "Inquisitor Exarch",
+  "collector_number": "12",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• You gain 2 life.\n• Target opponent loses 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c21b5c5b-9191-4748-b111-a51631e0bc5a",
+  "id": "8209fa5d-2c0e-4827-813b-fff123533f16",
+  "lang": "en",
+  "name": "Lost Leonin",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Cat Soldier",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d0a80814-c69c-457c-ba19-4e1ba3fbd485",
+  "id": "00c050c3-4f50-4bb6-8477-6737887ca10d",
+  "lang": "en",
+  "name": "Loxodon Convert",
+  "collector_number": "14",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Elephant Soldier",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "be2ae8dc-afae-4bcf-8a97-08a2764d1148",
+  "id": "53ca60ee-e54b-4a28-b6a6-7bf3503c35b4",
+  "lang": "en",
+  "name": "Marrow Shards",
+  "collector_number": "15",
+  "mana_cost": "{W/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nMarrow Shards deals 1 damage to each attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9e0c5919-aed6-4d98-85c8-2658be78bdf0",
+  "id": "859d2b91-63af-4700-8ca5-b1756aa6639b",
+  "lang": "en",
+  "name": "Master Splicer",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Human Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nGolems you control get +1/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9a1fbe72-4a17-42be-8e23-d7d30a5e59c1",
+  "id": "a64073f2-99f5-4dc7-9403-e7cb94ce0e60",
+  "lang": "en",
+  "name": "Norn's Annex",
+  "collector_number": "17",
+  "mana_cost": "{3}{W/P}{W/P}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nCreatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "6598d988-d60e-4441-88b6-8d0995c4675a",
+  "id": "b4a1e16a-39f0-47ab-aba8-73e82ba9ab18",
+  "lang": "en",
+  "name": "Phyrexian Unlife",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You don't lose the game for having 0 or less life.\nAs long as you have 0 or less life, all damage is dealt to you as though its source had infect. (Damage is dealt to you in the form of poison counters.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "66442396-f804-47f3-8daa-0d43d8cfb482",
+  "id": "2616aa0e-8413-4e63-877c-bffd5263f552",
+  "lang": "en",
+  "name": "Porcelain Legionnaire",
+  "collector_number": "19",
+  "mana_cost": "{2}{W/P}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Soldier",
+  "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nFirst strike",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "74a62c7b-4753-4af2-b7a1-9a4ae8988801",
+  "id": "ca100248-fcd6-41ed-8d75-bcb473845edd",
+  "lang": "en",
+  "name": "Puresteel Paladin",
+  "collector_number": "20",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Whenever an Equipment you control enters, you may draw a card.\nMetalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7ed3918d-509a-4fe6-a32d-5899df8f9046",
+  "id": "6d9b8325-2a28-4312-b778-40087f8ea778",
+  "lang": "en",
+  "name": "Remember the Fallen",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one or both —\n• Return target creature card from your graveyard to your hand.\n• Return target artifact card from your graveyard to your hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9676da93-1e17-4f6c-b610-a242b78c71ab",
+  "id": "79076264-d71c-4b30-aac9-702a4d229933",
+  "lang": "en",
+  "name": "Sensor Splicer",
+  "collector_number": "22",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nGolem creatures you control have vigilance.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e339c6cb-c75d-4dd4-8c1a-78f844983242",
+  "id": "012f94e9-91cd-48da-873f-2da2b03a4965",
+  "lang": "en",
+  "name": "Shattered Angel",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Angel",
+  "oracle_text": "Flying\nWhenever a land an opponent controls enters, you may gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "426bfd00-e727-49f4-be2d-df5289d2cc61",
+  "id": "73071a3b-9329-418e-9285-fa4765463d1f",
+  "lang": "en",
+  "name": "Shriek Raptor",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c4d36522-3ace-4bfb-bf2d-1a366f458698",
+  "id": "31432e98-86cd-42ea-ad37-eb4383dc6a81",
+  "lang": "en",
+  "name": "Suture Priest",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Whenever another creature you control enters, you may gain 1 life.\nWhenever a creature an opponent controls enters, you may have that player lose 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "45dfb358-cd16-468e-bc89-ff17c6e244c1",
+  "id": "6d837262-cd5d-4fc9-96dd-39ed04166883",
+  "lang": "en",
+  "name": "War Report",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain life equal to the number of creatures on the battlefield plus the number of artifacts on the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "652ef093-06e9-4bf1-b9cf-950fe043b319",
+  "id": "507fa5fd-2aa5-4721-a059-2c8c3056a4ca",
+  "lang": "en",
+  "name": "Argent Mutation",
+  "collector_number": "27",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target permanent becomes an artifact in addition to its other types until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e6479195-cbdf-4d2b-9f45-5fd0a6ab4a77",
+  "id": "a0878b20-315d-49fa-a4d7-232ba1ed6b0d",
+  "lang": "en",
+  "name": "Arm with Aether",
+  "collector_number": "28",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, creatures you control gain \"Whenever this creature deals damage to an opponent, you may return target creature that player controls to its owner's hand.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e48ea9ea-64bc-4f1c-a424-592d48569244",
+  "id": "cddaebde-a060-4510-8c97-68432d931987",
+  "lang": "en",
+  "name": "Blighted Agent",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Human Rogue",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nThis creature can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f971a597-caa7-4289-ae8f-1efdc9abb593",
+  "id": "3a7bb447-c2b0-429e-bf82-02d6a966fe73",
+  "lang": "en",
+  "name": "Chained Throatseeker",
+  "collector_number": "30",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nThis creature can't attack unless defending player is poisoned.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e766a7ec-2761-453b-bfba-956de7b5e125",
+  "id": "b1e06e16-96fa-4611-b4a9-512eeeeddd3c",
+  "lang": "en",
+  "name": "Chancellor of the Spires",
+  "collector_number": "31",
+  "mana_cost": "{4}{U}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Sphinx",
+  "oracle_text": "You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent mills seven cards.\nFlying\nWhen this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "87837a94-05db-48fe-b810-26d8f92cfc58",
+  "id": "28432161-023b-4a98-b92a-55dc6d936cd1",
+  "lang": "en",
+  "name": "Corrupted Resolve",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell if its controller is poisoned.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3c939ea6-68b7-4965-b1d3-af1d3dc79778",
+  "id": "1f123ad6-fe84-4fed-9c0f-6b41921e9c26",
+  "lang": "en",
+  "name": "Deceiver Exarch",
+  "collector_number": "33",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, choose one —\n• Untap target permanent you control.\n• Tap target permanent an opponent controls.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "19959b6d-eb8f-4273-94c8-65210e1998ab",
+  "id": "d0670653-d4fe-4fac-b769-d19ca4698c97",
+  "lang": "en",
+  "name": "Defensive Stance",
+  "collector_number": "34",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -1/+1.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1d67f5ff-1fce-45e5-b6a1-416c569351e2",
+  "id": "995486ce-58bb-4753-a812-0ca73ef1a235",
+  "lang": "en",
+  "name": "Gitaxian Probe",
+  "collector_number": "35",
+  "mana_cost": "{U/P}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nLook at target player's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "db98ee99-d4e5-4623-8446-5cce5d11dca0",
+  "id": "91e1f8b5-4792-457d-b3de-1d4874ddf72e",
+  "lang": "en",
+  "name": "Impaler Shrike",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw three cards.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "eb23aed0-c450-4e57-96f2-2866dceca004",
+  "id": "bd46fc9f-5b92-44d7-8940-2f39b0962b8f",
+  "lang": "en",
+  "name": "Jin-Gitaxias, Core Augur",
+  "collector_number": "37",
+  "mana_cost": "{8}{U}{U}",
+  "cmc": 10.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Flash\nAt the beginning of your end step, draw seven cards.\nEach opponent's maximum hand size is reduced by seven.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1a0770e6-b093-4439-baff-6889a50ba12e",
+  "id": "61e9c6df-1c84-4eab-9076-a4feb6347c10",
+  "lang": "en",
+  "name": "Mental Misstep",
+  "collector_number": "38",
+  "mana_cost": "{U/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nCounter target spell with mana value 1.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "955a7f4d-7100-4d8b-818c-be8651d0ebe6",
+  "id": "6faf4372-6fb5-48aa-9b94-b0e77c867116",
+  "lang": "en",
+  "name": "Mindculling",
+  "collector_number": "39",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw two cards and target opponent discards two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e42d087e-c999-4f9a-bdc5-4327e8ce94b6",
+  "id": "8f28a0f4-43e1-46df-8b6a-d588c5cceb88",
+  "lang": "en",
+  "name": "Numbing Dose",
+  "collector_number": "40",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact or creature\nEnchanted permanent doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted permanent's controller, that player loses 1 life.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "ec9c35f2-6a68-45e7-a86e-9f5af9fe28fc",
+  "id": "376e9829-23eb-4b43-9ec7-246cb3156e95",
+  "lang": "en",
+  "name": "Phyrexian Ingester",
+  "collector_number": "41",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Imprint — When this creature enters, you may exile target nontoken creature.\nThis creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "340bbe8b-e987-4c3e-ab4e-9dee63e57d4f",
+  "id": "d2e27911-87cb-49a0-a34f-6afe4bddd592",
+  "lang": "en",
+  "name": "Phyrexian Metamorph",
+  "collector_number": "42",
+  "mana_cost": "{3}{U/P}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Shapeshifter",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nYou may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "2e712090-2284-4325-8ee8-38cd0e2bedd8",
+  "id": "1cba7d67-5c6c-4738-8907-7cce503e3180",
+  "lang": "en",
+  "name": "Psychic Barrier",
+  "collector_number": "43",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell. Its controller loses 1 life.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e5128230-3535-4f77-8b97-20d0791e7b1d",
+  "id": "51ea9a6d-d6ca-48cb-adac-958ad0e7440c",
+  "lang": "en",
+  "name": "Psychic Surgery",
+  "collector_number": "44",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent shuffles their library, you may look at the top two cards of that library. You may exile one of those cards. Then put the rest on top of that library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "45f2af87-0235-49f8-a63d-370faff3a097",
+  "id": "bd27f71a-cd22-4b5e-9536-3e160111875a",
+  "lang": "en",
+  "name": "Spined Thopter",
+  "collector_number": "45",
+  "mana_cost": "{2}{U/P}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Thopter",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nFlying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "447b9412-2649-4548-8e9b-eed5e92ad92a",
+  "id": "189f83aa-264b-4d09-b45f-099597a789d4",
+  "lang": "en",
+  "name": "Spire Monitor",
+  "collector_number": "46",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Drake",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b33d2b77-f068-4fdc-a1a8-0353a35e3973",
+  "id": "fff5a09e-9276-44b8-b374-4b84aebd47cc",
+  "lang": "en",
+  "name": "Tezzeret's Gambit",
+  "collector_number": "47",
+  "mana_cost": "{3}{U/P}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nDraw two cards, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a1408bae-ed5f-4837-a1a7-438dc30a2786",
+  "id": "70305148-23bd-41dd-9de5-13cf5ae591ae",
+  "lang": "en",
+  "name": "Vapor Snag",
+  "collector_number": "48",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Its controller loses 1 life.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3b1647d1-9aec-454f-a215-e28633cb7a2d",
+  "id": "d89b312b-cc90-4f08-ae2e-043a79e51156",
+  "lang": "en",
+  "name": "Viral Drake",
+  "collector_number": "49",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Drake",
+  "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Proliferate",
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7fbf6afc-8a16-447b-bdef-b7d0b640f76c",
+  "id": "e2dbfb1b-092c-44a3-932d-a8b27be0a72b",
+  "lang": "en",
+  "name": "Wing Splicer",
+  "collector_number": "50",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Human Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nGolem creatures you control have flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "76642e7a-3c8f-45b8-9cd7-dac8086bea87",
+  "id": "f52f08e1-b234-42e4-8f1f-485a4f6edb3b",
+  "lang": "en",
+  "name": "Xenograft",
+  "collector_number": "51",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a creature type.\nEach creature you control is the chosen type in addition to its other types.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "30c7e304-ecfe-44c1-88d1-f507df63c080",
+  "id": "9bd04df1-5131-455d-b497-fcce4f9af552",
+  "lang": "en",
+  "name": "Blind Zealot",
+  "collector_number": "52",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Human Cleric",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever this creature deals combat damage to a player, you may sacrifice it. If you do, destroy target creature that player controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "8253fcac-0c07-41e8-afa4-34021f9ef6f4",
+  "id": "5ef987ad-a3dc-4ef5-90ec-9a8cfa95965b",
+  "lang": "en",
+  "name": "Caress of Phyrexia",
+  "collector_number": "53",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws three cards, loses 3 life, and gets three poison counters.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "8ce2a750-1137-4f8d-803c-9aac30db4193",
+  "id": "eec6d85e-6263-44b4-a91f-d51585c561c2",
+  "lang": "en",
+  "name": "Chancellor of the Dross",
+  "collector_number": "54",
+  "mana_cost": "{4}{B}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Vampire",
+  "oracle_text": "You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.\nFlying, lifelink",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "95c76175-e3a6-4bf4-a8da-d1179851efe5",
+  "id": "72ae22c3-2dea-463e-894a-188657849909",
+  "lang": "en",
+  "name": "Dementia Bat",
+  "collector_number": "55",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Bat",
+  "oracle_text": "Flying\n{4}{B}, Sacrifice this creature: Target player discards two cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b13b40f1-1b1f-40e8-989b-ef24dc05007a",
+  "id": "ee7bfcd3-9f2b-41f5-93b4-8c1ee6ba4d88",
+  "lang": "en",
+  "name": "Despise",
+  "collector_number": "56",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "fd74f8eb-0253-42dd-8277-186d4934da38",
+  "id": "064dfdeb-485f-473e-9fa0-8fdb7638cdc6",
+  "lang": "en",
+  "name": "Dismember",
+  "collector_number": "57",
+  "mana_cost": "{1}{B/P}{B/P}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nTarget creature gets -5/-5 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "879ba7c4-4557-4166-adb0-b52454816e5a",
+  "id": "17c2f5f0-1f37-4f51-9c10-c02e2ef7d4ee",
+  "lang": "en",
+  "name": "Enslave",
+  "collector_number": "58",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your upkeep, enchanted creature deals 1 damage to its owner.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e820296a-81b0-401f-959c-7aed8abefce1",
+  "id": "7f58020e-6d4d-474d-8d4b-cfb7d5a5e9a8",
+  "lang": "en",
+  "name": "Entomber Exarch",
+  "collector_number": "59",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• Return target creature card from your graveyard to your hand.\n• Target opponent reveals their hand. You choose a noncreature card from it. That player discards that card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3d8ac41c-0566-48b2-a744-39db2f72272c",
+  "id": "4dd00bc5-234c-4ded-b0b7-1181bc16cb28",
+  "lang": "en",
+  "name": "Evil Presence",
+  "collector_number": "60",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a Swamp.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "0f575f18-4606-4b85-9a90-07f8d8d46d06",
+  "id": "7a20b5a2-8613-49ed-b5cc-7cae9d0e0850",
+  "lang": "en",
+  "name": "Geth's Verdict",
+  "collector_number": "61",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices a creature of their choice and loses 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "645a4dee-a4e0-4850-a781-522aa718827f",
+  "id": "483e99fd-7e48-400d-9817-451089089e0c",
+  "lang": "en",
+  "name": "Glistening Oil",
+  "collector_number": "62",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has infect.\nAt the beginning of your upkeep, put a -1/-1 counter on enchanted creature.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "411ba1a2-30bb-4618-b874-6be0d996f07d",
+  "id": "9d5c8ba8-d9f4-440c-8e0b-93699df6343e",
+  "lang": "en",
+  "name": "Grim Affliction",
+  "collector_number": "63",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d33aa11b-011b-4d12-85a9-4f956153fb1d",
+  "id": "0b207e2f-4604-43c5-bb35-a877e35ddd81",
+  "lang": "en",
+  "name": "Ichor Explosion",
+  "collector_number": "64",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAll creatures get -X/-X until end of turn, where X is the sacrificed creature's power.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36",
+  "id": "ffd3fbd2-87c7-4f08-baaa-91d61c1114da",
+  "lang": "en",
+  "name": "Life's Finale",
+  "collector_number": "65",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a89994d0-2110-4ca0-abfc-5dd232981acf",
+  "id": "3cae1f40-0e43-41d8-bc5c-aa9873f7d7d5",
+  "lang": "en",
+  "name": "Mortis Dogs",
+  "collector_number": "66",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Dog",
+  "oracle_text": "Whenever this creature attacks, it gets +2/+0 until end of turn.\nWhen this creature dies, target player loses life equal to its power.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "4fc0f58c-5f7f-4a32-8f14-cae696672beb",
+  "id": "e34f1bf3-9f3a-47f0-9761-8b2356328a39",
+  "lang": "en",
+  "name": "Parasitic Implant",
+  "collector_number": "67",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "41820f91-27cf-41c0-bb5e-9adf6845a6a4",
+  "id": "44c4476d-58f9-420d-9545-f5d580c589de",
+  "lang": "en",
+  "name": "Phyrexian Obliterator",
+  "collector_number": "68",
+  "mana_cost": "{B}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Trample\nWhenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "62d293a6-4fad-4aaa-af87-62d705e243ca",
+  "id": "28e960c6-6da0-4679-87eb-55bac890e0c6",
+  "lang": "en",
+  "name": "Pith Driller",
+  "collector_number": "69",
+  "mana_cost": "{4}{B/P}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nWhen this creature enters, put a -1/-1 counter on target creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "aacd1aae-1bf0-43e4-99f4-c6d738af812c",
+  "id": "d5f8b46e-1ad3-4c6e-aa63-376f2d222d46",
+  "lang": "en",
+  "name": "Postmortem Lunge",
+  "collector_number": "70",
+  "mana_cost": "{X}{B/P}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nReturn target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "6d56aeb1-0a50-46b6-abdb-cd6575a98dc3",
+  "id": "9588be49-d9b5-4491-a5a0-10bcadc9f8b3",
+  "lang": "en",
+  "name": "Praetor's Grasp",
+  "collector_number": "71",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search target opponent's library for a card and exile it face down. Then that player shuffles. You may play that card for as long as it remains exiled.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "251cee41-30f5-4bba-93cd-31493a5ea051",
+  "id": "a300a645-aec6-4cda-8c11-1e8a6af056ff",
+  "lang": "en",
+  "name": "Reaper of Sheoldred",
+  "collector_number": "72",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever a source deals damage to this creature, that source's controller gets a poison counter.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9218b56d-aaec-482f-99e9-d95d227bfe25",
+  "id": "3bb8347b-8663-40b8-bdfb-411236d2efc8",
+  "lang": "en",
+  "name": "Sheoldred, Whispering One",
+  "collector_number": "73",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nAt the beginning of your upkeep, return target creature card from your graveyard to the battlefield.\nAt the beginning of each opponent's upkeep, that player sacrifices a creature of their choice.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3bfa088c-9a47-4123-aee5-4de44e355bef",
+  "id": "dca7e072-edb5-4f7e-bdec-a3a393053c80",
+  "lang": "en",
+  "name": "Surgical Extraction",
+  "collector_number": "74",
+  "mana_cost": "{B/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "afc2a3a7-eb69-4fcb-b3a3-444dccb735d7",
+  "id": "5823990c-8d40-4352-8d34-74332934adb2",
+  "lang": "en",
+  "name": "Toxic Nim",
+  "collector_number": "75",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Zombie",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{B}: Regenerate this creature.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "64cf5d59-7bcd-4b0b-a160-c8468d4c0f60",
+  "id": "f254239c-c07a-4c41-98f7-8f4de539c73e",
+  "lang": "en",
+  "name": "Vault Skirge",
+  "collector_number": "76",
+  "mana_cost": "{1}{B/P}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Imp",
+  "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nFlying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "18d270bf-d0d3-4fac-a8d2-5f920e789bb5",
+  "id": "bcb1b486-e336-4e88-b635-b6ff18cb4841",
+  "lang": "en",
+  "name": "Whispering Specter",
+  "collector_number": "77",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Specter",
+  "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever this creature deals combat damage to a player, you may sacrifice it. If you do, that player discards a card for each poison counter they have.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9d7624ea-ffff-470b-928b-bbac66ddbd1c",
+  "id": "61a9f30b-d154-49a4-ad6b-f05601992de3",
+  "lang": "en",
+  "name": "Act of Aggression",
+  "collector_number": "78",
+  "mana_cost": "{3}{R/P}{R/P}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nGain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d14a8d90-13c0-4eb0-ab7b-86edb2c7fb96",
+  "id": "034522ae-f531-44d9-b186-ada046ce0abc",
+  "lang": "en",
+  "name": "Artillerize",
+  "collector_number": "79",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nArtillerize deals 5 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a9aa3bc7-db5a-4792-a53a-40acb6ca4b20",
+  "id": "a30fa96d-64d1-423e-a62e-d43453ea838d",
+  "lang": "en",
+  "name": "Bludgeon Brawl",
+  "collector_number": "80",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each noncreature, non-Equipment artifact is an Equipment with equip {X} and \"Equipped creature gets +X/+0,\" where X is that artifact's mana value.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "0aedf049-db6b-420e-80e7-591ed38d4fba",
+  "id": "dd3520a7-a55f-4c00-b4f1-c1c154adfc8f",
+  "lang": "en",
+  "name": "Chancellor of the Forge",
+  "collector_number": "81",
+  "mana_cost": "{4}{R}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Giant",
+  "oracle_text": "You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, create a 1/1 red Phyrexian Goblin creature token with haste.\nWhen this creature enters, create X 1/1 red Phyrexian Goblin creature tokens with haste, where X is the number of creatures you control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "22446354-e5c3-4f19-9731-79a4562639d1",
+  "id": "7b200986-f553-4156-8f5e-37678db09687",
+  "lang": "en",
+  "name": "Fallen Ferromancer",
+  "collector_number": "82",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Human Shaman",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{1}{R}, {T}: This creature deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3fd2651d-89fb-4bd1-af4a-f7eae7ef9fd2",
+  "id": "9601ea62-a609-4bc5-a2f0-f7615b4dd5fa",
+  "lang": "en",
+  "name": "Flameborn Viron",
+  "collector_number": "83",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d0868a52-5b19-4429-acf1-399f3ae8308c",
+  "id": "97538294-058c-47d4-b7a8-4db3753a6628",
+  "lang": "en",
+  "name": "Furnace Scamp",
+  "collector_number": "84",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3 damage to that player.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "6ec2794f-db1a-4448-a75e-ed7aff565378",
+  "id": "118b7aa3-bb05-4691-978e-51486435bf05",
+  "lang": "en",
+  "name": "Geosurge",
+  "collector_number": "85",
+  "mana_cost": "{R}{R}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9afb3b6e-4909-4efa-aa79-81c0229411c9",
+  "id": "a54a2a30-b96a-49c7-9151-1f4b0d4a4413",
+  "lang": "en",
+  "name": "Gut Shot",
+  "collector_number": "86",
+  "mana_cost": "{R/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nGut Shot deals 1 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "fe4c0dc1-f6a9-4828-9c19-4239c4f955a7",
+  "id": "89a8c53f-2cb0-41ea-8391-c32667f17c30",
+  "lang": "en",
+  "name": "Invader Parasite",
+  "collector_number": "87",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "Imprint — When this creature enters, exile target land.\nWhenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "dc2d67bb-29b3-43d7-8ebf-2100c5287bbf",
+  "id": "13b78018-bfbe-43fa-809f-9b52a155e11c",
+  "lang": "en",
+  "name": "Moltensteel Dragon",
+  "collector_number": "88",
+  "mana_cost": "{4}{R/P}{R/P}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Phyrexian Dragon",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nFlying\n{R/P}: This creature gets +1/+0 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e7c879fa-a34b-42d9-8edf-29254380c1f7",
+  "id": "6271c5c1-5f39-4908-b838-0f34c74e912e",
+  "lang": "en",
+  "name": "Ogre Menial",
+  "collector_number": "89",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Ogre",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e4bd8910-770b-4220-8a26-2673491f4a3e",
+  "id": "d0a9f49c-f15c-4b2d-b6a5-8efc3c430d87",
+  "lang": "en",
+  "name": "Priest of Urabrask",
+  "collector_number": "90",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Human Cleric",
+  "oracle_text": "When this creature enters, add {R}{R}{R}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e45f0a12-e1ca-432f-a208-9359dd18513d",
+  "id": "d8cebc2c-a46b-4459-b62b-7fce1a744b11",
+  "lang": "en",
+  "name": "Rage Extractor",
+  "collector_number": "91",
+  "mana_cost": "{4}{R/P}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nWhenever you cast a spell with {H} in its mana cost, this artifact deals damage equal to that spell's mana value to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "4d5649a1-5716-4560-a956-84300bf6a2f4",
+  "id": "2fb022a3-5f9e-491e-8340-087e33f927d6",
+  "lang": "en",
+  "name": "Razor Swine",
+  "collector_number": "92",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Boar",
+  "oracle_text": "First strike\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "88bbbc00-0704-4dc0-897f-93184b2e1eed",
+  "id": "bc2bbff9-af57-4858-9351-d148b8c4bc3a",
+  "lang": "en",
+  "name": "Ruthless Invasion",
+  "collector_number": "93",
+  "mana_cost": "{3}{R/P}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nNonartifact creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f63894a8-318f-4cfb-9a17-359fb9153e74",
+  "id": "3a4874eb-635b-47f0-bbee-6bd8b26e2f10",
+  "lang": "en",
+  "name": "Scrapyard Salvo",
+  "collector_number": "94",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scrapyard Salvo deals damage to target player or planeswalker equal to the number of artifact cards in your graveyard.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "4c5e38ca-39d7-4e27-8bb7-687d86fd67c4",
+  "id": "c0d1ee33-e247-4ada-bb01-518611cd7d00",
+  "lang": "en",
+  "name": "Slag Fiend",
+  "collector_number": "95",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Construct",
+  "oracle_text": "Slag Fiend's power and toughness are each equal to the number of artifact cards in all graveyards.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "76558381-c4ae-4bc3-8c7b-fa0b717f0282",
+  "id": "2f510946-34de-4c12-8998-f61887d1a0e1",
+  "lang": "en",
+  "name": "Slash Panther",
+  "collector_number": "96",
+  "mana_cost": "{4}{R/P}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Cat",
+  "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nHaste",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "ebc52f9a-ba0c-48ed-bb04-ed086efeb060",
+  "id": "4886eb6a-0f6a-4ea7-8e85-4a27d1a6f03b",
+  "lang": "en",
+  "name": "Tormentor Exarch",
+  "collector_number": "97",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• Target creature gets +2/+0 until end of turn.\n• Target creature gets -0/-2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "5b2ffb53-86b7-4665-a5c7-b85b035b6c81",
+  "id": "b06fcab2-891e-4fa3-8583-068ba56c2e27",
+  "lang": "en",
+  "name": "Urabrask the Hidden",
+  "collector_number": "98",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Creatures you control have haste.\nCreatures your opponents control enter tapped.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "fa5d6c02-53b2-4144-87cb-e223b529ba7d",
+  "id": "7b81cb30-e9f8-41f3-a10b-26e0ba2503aa",
+  "lang": "en",
+  "name": "Victorious Destruction",
+  "collector_number": "99",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or land. Its controller loses 1 life.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c57907d1-c5a1-45c7-80a8-38fedf86dd19",
+  "id": "aa88011c-a19d-4faa-8da6-86b9980cd571",
+  "lang": "en",
+  "name": "Volt Charge",
+  "collector_number": "100",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Volt Charge deals 3 damage to any target. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7220769a-9d63-4211-9365-9feaf4d9a518",
+  "id": "0b1615ec-21b3-4575-8b02-fd2bccb930ba",
+  "lang": "en",
+  "name": "Vulshok Refugee",
+  "collector_number": "101",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Protection from red",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a6b599db-8d45-4a11-9765-ae7eb235b4b2",
+  "id": "5a7e6c10-d066-4967-932f-5b6c8d74568b",
+  "lang": "en",
+  "name": "Whipflare",
+  "collector_number": "102",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Whipflare deals 2 damage to each nonartifact creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "id": "ce5b6d19-22e3-4f57-8f4d-a17e982286c7",
+  "lang": "en",
+  "name": "Beast Within",
+  "collector_number": "103",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f8b9dd54-0837-47f4-ad14-7a0322d46d5f",
+  "id": "b768efa2-e56b-4a7e-ace8-d673f10e0714",
+  "lang": "en",
+  "name": "Birthing Pod",
+  "collector_number": "104",
+  "mana_cost": "{3}{G/P}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\n{1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "bdec14d1-1b38-4223-869e-a0ffc76b2b0c",
+  "id": "9ddfa4ed-70fb-4e25-875d-df0f973f7294",
+  "lang": "en",
+  "name": "Brutalizer Exarch",
+  "collector_number": "105",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• Search your library for a creature card, reveal it, then shuffle and put that card on top.\n• Put target noncreature permanent on the bottom of its owner's library.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "2a521811-7106-4531-b69c-631e207b8988",
+  "id": "6d129aa8-b637-451e-8123-5221e08cc2cc",
+  "lang": "en",
+  "name": "Chancellor of the Tangle",
+  "collector_number": "106",
+  "mana_cost": "{4}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "You may reveal this card from your opening hand. If you do, at the beginning of your first main phase of the game, add {G}.\nReach, vigilance",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "6143073f-4110-4a37-bc0c-89fbda2fc839",
+  "id": "04a13825-ab9b-4ffd-9b59-6198181891b9",
+  "lang": "en",
+  "name": "Corrosive Gale",
+  "collector_number": "107",
+  "mana_cost": "{X}{G/P}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nCorrosive Gale deals X damage to each creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "747dfffd-880c-48fe-9380-eb56071f5910",
+  "id": "5279ac25-8175-44ad-ab7b-dfa17e359a10",
+  "lang": "en",
+  "name": "Death-Hood Cobra",
+  "collector_number": "108",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Snake",
+  "oracle_text": "{1}{G}: This creature gains reach until end of turn.\n{1}{G}: This creature gains deathtouch until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3be6e78f-f9ec-4bf4-b70f-40ba677aaa48",
+  "id": "000ce65b-5347-4a88-81af-be9053e4d3f3",
+  "lang": "en",
+  "name": "Fresh Meat",
+  "collector_number": "109",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create a 3/3 green Beast creature token for each creature put into your graveyard from the battlefield this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f30f17f0-bd2d-4f10-9739-111917acc100",
+  "id": "f11187c1-de35-4e85-87c3-656f978b2d7e",
+  "lang": "en",
+  "name": "Glissa's Scorn",
+  "collector_number": "110",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. Its controller loses 1 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b",
+  "id": "8b94f4c6-b518-43b3-be52-e889d1f3ea38",
+  "lang": "en",
+  "name": "Glistener Elf",
+  "collector_number": "111",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Elf Warrior",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1d7d340d-fe6f-4314-97ba-e0bf36a4ef6c",
+  "id": "370f8ef5-c809-43cc-903a-077fad33cd30",
+  "lang": "en",
+  "name": "Greenhilt Trainee",
+  "collector_number": "112",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "{T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power is 4 or greater.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "42e4a55b-12c8-4ad0-a27d-28bbdbb06940",
+  "id": "1c3bdbeb-c376-42bd-af2a-251cd7ac704c",
+  "lang": "en",
+  "name": "Leeching Bite",
+  "collector_number": "113",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn. Another target creature gets -1/-1 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b0d0c534-8bd2-4801-aadd-dcc9c92d6ec3",
+  "id": "2d2c6a6d-5b59-47d7-b290-df3640d9555f",
+  "lang": "en",
+  "name": "Maul Splicer",
+  "collector_number": "114",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Human Artificer",
+  "oracle_text": "When this creature enters, create two 3/3 colorless Phyrexian Golem artifact creature tokens.\nGolem creatures you control have trample.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a6f72f15-d103-49fb-a808-054b278d00a8",
+  "id": "e83851a1-e4e8-49ec-af5c-4efe86fa51ad",
+  "lang": "en",
+  "name": "Melira, Sylvok Outcast",
+  "collector_number": "115",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scout",
+  "oracle_text": "You can't get poison counters.\nCreatures you control can't have -1/-1 counters put on them.\nCreatures your opponents control lose infect.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c17b9e5b-58b6-4ccf-8283-945ba77429e7",
+  "id": "af2d23da-70a1-49ba-91bf-c110cc4bbedc",
+  "lang": "en",
+  "name": "Mutagenic Growth",
+  "collector_number": "116",
+  "mana_cost": "{G/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nTarget creature gets +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e7c4bc25-806c-4a75-85bf-a0e66308d5d8",
+  "id": "bdcd1b8e-9f1f-48a3-b7a1-43a32cc03bb1",
+  "lang": "en",
+  "name": "Mycosynth Fiend",
+  "collector_number": "117",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "This creature gets +1/+1 for each poison counter your opponents have.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "97cabeda-9fe3-490d-99b4-4c8d87c17157",
+  "id": "1bdd1243-1d14-496a-9b7a-0c5b34461361",
+  "lang": "en",
+  "name": "Noxious Revival",
+  "collector_number": "118",
+  "mana_cost": "{G/P}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nPut target card from a graveyard on top of its owner's library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "4fc2755c-ae7b-4147-a573-b33679a461e8",
+  "id": "8a91dea7-9792-4714-82b0-ba2c06cef304",
+  "lang": "en",
+  "name": "Phyrexian Swarmlord",
+  "collector_number": "119",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Insect Horror",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nAt the beginning of your upkeep, create a 1/1 green Phyrexian Insect creature token with infect for each poison counter your opponents have.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e600afe3-8d5b-46ab-b98c-f0bacb58ab2a",
+  "id": "7bcae97d-468a-4e16-bfed-d2946f64784c",
+  "lang": "en",
+  "name": "Rotted Hystrix",
+  "collector_number": "120",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9b844a0c-590f-46c7-b53e-c99398e0d8c0",
+  "id": "cfc79ac6-ffc6-4506-9dea-e20176f960ea",
+  "lang": "en",
+  "name": "Spinebiter",
+  "collector_number": "121",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nYou may have this creature assign its combat damage as though it weren't blocked.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "487382ea-0050-4a3f-bcf6-0ce41d6f4ebf",
+  "id": "e2fab443-0f4b-45ea-8a6d-435b93803409",
+  "lang": "en",
+  "name": "Thundering Tanadon",
+  "collector_number": "122",
+  "mana_cost": "{4}{G/P}{G/P}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Phyrexian Beast",
+  "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nTrample",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e",
+  "id": "c16b90ff-d256-4ac6-b687-3430b8c80dd7",
+  "lang": "en",
+  "name": "Triumph of the Hordes",
+  "collector_number": "123",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, creatures you control get +1/+1 and gain trample and infect. (Creatures with infect deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1d5ebb4b-0248-4255-8e1a-bcba4d5eaf7f",
+  "id": "cc6ea52f-4b24-45ff-99e1-4d0e1bd42875",
+  "lang": "en",
+  "name": "Viridian Betrayers",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Elf Warrior",
+  "oracle_text": "This creature has infect as long as an opponent is poisoned. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "48dc8f34-8c73-4155-8a3d-b26a35260e6b",
+  "id": "666eb9a5-b105-45c1-be3e-7ac5cc650338",
+  "lang": "en",
+  "name": "Viridian Harvest",
+  "collector_number": "125",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nWhen enchanted artifact is put into a graveyard, you gain 6 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e1899133-635d-46ff-b90d-6f8d46a1ffe1",
+  "id": "273b982d-bca2-4418-8618-c711d28fc901",
+  "lang": "en",
+  "name": "Vital Splicer",
+  "collector_number": "126",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Human Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\n{1}: Regenerate target Golem you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "dbf0ad03-ab31-49d2-89b1-05b45948a61f",
+  "id": "0806adab-6a08-411b-b249-e1c58ade354b",
+  "lang": "en",
+  "name": "Vorinclex, Voice of Hunger",
+  "collector_number": "127",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Trample\nWhenever you tap a land for mana, add one mana of any type that land produced.\nWhenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7c4dbaa8-e24f-4126-81fe-3f218f520d8c",
+  "id": "bfd8d7de-a2e1-4f83-85f9-7057eebf0c37",
+  "lang": "en",
+  "name": "Jor Kadeen, the Prevailer",
+  "collector_number": "128",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "First strike\nMetalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Metalcraft",
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "efb0394c-2a45-4dd8-bca3-08704056fa31",
+  "id": "abd3350b-89fb-40b4-a942-28e0c8c274aa",
+  "lang": "en",
+  "name": "Alloy Myr",
+  "collector_number": "129",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Add one mana of any color.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d12e5ce0-5705-4c35-9a93-b883db52c80c",
+  "id": "cd114ec3-d286-4c70-a122-3043bc53cc88",
+  "lang": "en",
+  "name": "Batterskull",
+  "collector_number": "130",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +4/+4 and has vigilance and lifelink.\n{3}: Return this Equipment to its owner's hand.\nEquip {5}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f5f330a5-14a0-4bfe-ba46-4616692b7bd3",
+  "id": "2220e9dd-f1d8-4a69-9df9-1322e4a5cdc7",
+  "lang": "en",
+  "name": "Blinding Souleater",
+  "collector_number": "131",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Cleric",
+  "oracle_text": "{W/P}, {T}: Tap target creature. ({W/P} can be paid with either {W} or 2 life.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "09b895ff-e729-48d1-bfc1-ea5fd7adda6a",
+  "id": "506597cc-48f9-4098-a229-2b3b3c0de944",
+  "lang": "en",
+  "name": "Caged Sun",
+  "collector_number": "132",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a color.\nCreatures you control of the chosen color get +1/+1.\nWhenever a land's ability causes you to add one or more mana of the chosen color, add an additional one mana of that color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "46af64c9-2ab5-4e63-98db-cfb885a96109",
+  "id": "14d5a8f3-05b6-4bb7-bbe1-e753e22cbb50",
+  "lang": "en",
+  "name": "Conversion Chamber",
+  "collector_number": "133",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Exile target artifact card from a graveyard. Put a charge counter on this artifact.\n{2}, {T}, Remove a charge counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+  "id": "0fd8c918-62d9-41be-a3e1-32ddac71b7e7",
+  "lang": "en",
+  "name": "Darksteel Relic",
+  "collector_number": "134",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "d0dd582a-ac35-4a46-beca-6304fdd2d358",
+  "id": "ff9c4451-dd17-4859-a31d-62ed2430c63c",
+  "lang": "en",
+  "name": "Etched Monstrosity",
+  "collector_number": "135",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "This creature enters with five -1/-1 counters on it.\n{W}{U}{B}{R}{G}, Remove five -1/-1 counters from this creature: Target player draws three cards.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "33510024-b1ff-428a-8ccd-2ca2a332d53c",
+  "id": "ccde7ebb-90de-4174-a1c5-75fc9384deaa",
+  "lang": "en",
+  "name": "Gremlin Mine",
+  "collector_number": "136",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: It deals 4 damage to target artifact creature.\n{1}, {T}, Sacrifice this artifact: Remove up to four charge counters from target noncreature artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c180f21b-f553-4839-80c7-a3ce2fae9b5a",
+  "id": "43502078-5349-4e29-8e7d-277654a9a71e",
+  "lang": "en",
+  "name": "Hex Parasite",
+  "collector_number": "137",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Phyrexian Insect",
+  "oracle_text": "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b58722c5-84f2-43c2-be7e-3577c2f2a60a",
+  "id": "95e4e445-8333-4cb4-b4fb-80957fae0b97",
+  "lang": "en",
+  "name": "Hovermyr",
+  "collector_number": "138",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "Flying, vigilance",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "fb260f5a-b937-435b-ab18-dcc57d6845df",
+  "id": "abbaf916-067d-4834-a55c-b400fe0d8c1f",
+  "lang": "en",
+  "name": "Immolating Souleater",
+  "collector_number": "139",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Dog",
+  "oracle_text": "{R/P}: This creature gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "f81c0ddc-cd3c-42c0-a7d9-0057b69a5df1",
+  "id": "171d5213-5bb4-4f5b-9ddd-e2a7ac092ec6",
+  "lang": "en",
+  "name": "Insatiable Souleater",
+  "collector_number": "140",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Beast",
+  "oracle_text": "{G/P}: This creature gains trample until end of turn. ({G/P} can be paid with either {G} or 2 life.)",
+  "power": "5",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "56c558f3-535d-49aa-a2de-54e0bb598483",
+  "id": "c5e72c64-cb0e-4a04-97d0-3537bb0420cd",
+  "lang": "en",
+  "name": "Isolation Cell",
+  "collector_number": "141",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "ca868ac4-6144-402e-ae23-629628d02883",
+  "id": "91678632-ebe6-41b6-9250-cd3ffd63663b",
+  "lang": "en",
+  "name": "Kiln Walker",
+  "collector_number": "142",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "Whenever this creature attacks, it gets +3/+0 until end of turn.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "066ba81e-b32d-4808-97ab-0b5f52d557e4",
+  "id": "8c418159-b5d1-48e9-9a31-707f49d6733b",
+  "lang": "en",
+  "name": "Lashwrithe",
+  "collector_number": "143",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1 for each Swamp you control.\nEquip {B/P}{B/P} ({B/P} can be paid with either {B} or 2 life.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c73c1d91-0163-49c6-832a-b9327e7a2c9b",
+  "id": "d13a5ae0-d76a-4430-98c1-47a19e615e2c",
+  "lang": "en",
+  "name": "Mindcrank",
+  "collector_number": "144",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9ec43ec6-b625-4be8-8f79-3679e6657dbc",
+  "id": "097f7ab8-01fa-4699-943a-32075aecebc2",
+  "lang": "en",
+  "name": "Mycosynth Wellspring",
+  "collector_number": "145",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters or is put into a graveyard from the battlefield, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b",
+  "id": "290c6036-02a3-43fa-b0d4-af3818794c3c",
+  "lang": "en",
+  "name": "Myr Superion",
+  "collector_number": "146",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "Spend only mana produced by creatures to cast this spell.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9e33b295-fab8-42c7-be43-baf9c17d063f",
+  "id": "4ed51dbc-bbec-4c78-a71e-26322a8d2439",
+  "lang": "en",
+  "name": "Necropouncer",
+  "collector_number": "147",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +3/+1 and has haste.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "dbf05c40-7274-4aaa-94d7-1f28cbe15e09",
+  "id": "0ff4e35f-2a82-4d3c-86c5-ae05a5abc4d7",
+  "lang": "en",
+  "name": "Omen Machine",
+  "collector_number": "148",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "Players can't draw cards.\nAt the beginning of each player's draw step, that player exiles the top card of their library. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "c4779671-2a01-4eef-847c-ede36091fc4a",
+  "id": "a069cc07-55eb-4ddb-a548-cbf463d078d3",
+  "lang": "en",
+  "name": "Pestilent Souleater",
+  "collector_number": "149",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Insect",
+  "oracle_text": "{B/P}: This creature gains infect until end of turn. ({B/P} can be paid with either {B} or 2 life. A creature with infect deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a16509da-ad46-4ee3-86f3-06c521c23481",
+  "id": "1687b5a7-7013-409a-ba8d-9cd8b5bb08f3",
+  "lang": "en",
+  "name": "Phyrexian Hulk",
+  "collector_number": "150",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "1b3d7fce-e9fe-4176-9d9a-472415826cdd",
+  "id": "b31d96cf-7276-46c4-ad17-d6a5c85f1315",
+  "lang": "en",
+  "name": "Pristine Talisman",
+  "collector_number": "151",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}. You gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "6047a38c-ec03-428d-9f4f-15d767f8176e",
+  "id": "b2ec7b95-667f-43ed-b310-b657befd55a2",
+  "lang": "en",
+  "name": "Shrine of Boundless Growth",
+  "collector_number": "152",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep and whenever you cast a green spell, put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Add {C} for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e2535383-79f5-4900-8dce-227b0b3650c4",
+  "id": "d1a8afef-fa50-4aeb-94de-a4d90b1e5631",
+  "lang": "en",
+  "name": "Shrine of Burning Rage",
+  "collector_number": "153",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep and whenever you cast a red spell, put a charge counter on this artifact.\n{3}, {T}, Sacrifice this artifact: It deals damage equal to the number of charge counters on it to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "587461ee-d104-4eef-a4d8-49b1abd56393",
+  "id": "61873223-f378-4478-9cf3-f1326eb76834",
+  "lang": "en",
+  "name": "Shrine of Limitless Power",
+  "collector_number": "154",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.\n{4}, {T}, Sacrifice this artifact: Target player discards a card for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9696ad3d-2e17-4ab7-88ee-3c56a632b7a8",
+  "id": "d13563c7-abe0-4760-9b4c-841de47dbc46",
+  "lang": "en",
+  "name": "Shrine of Loyal Legions",
+  "collector_number": "155",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep and whenever you cast a white spell, put a charge counter on this artifact.\n{3}, {T}, Sacrifice this artifact: Create a 1/1 colorless Phyrexian Myr artifact creature token for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "9017da9a-2cd5-42fe-a82d-63c34e952344",
+  "id": "9b150924-f83c-410e-aaab-ff2d06c9d356",
+  "lang": "en",
+  "name": "Shrine of Piercing Vision",
+  "collector_number": "156",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "7a004a4b-b53b-4b8e-86f5-528c1082e146",
+  "id": "d44746d5-3d34-4480-b4cd-c66de72f0622",
+  "lang": "en",
+  "name": "Sickleslicer",
+  "collector_number": "157",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +2/+2.\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b48befc5-a9f2-4a64-a16d-c883b034ea9c",
+  "id": "aa7e4989-cba7-4e0c-bb9d-140af6c006c3",
+  "lang": "en",
+  "name": "Soul Conduit",
+  "collector_number": "158",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "{6}, {T}: Two target players exchange life totals.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "e0aa6ce0-ca31-433b-ac6c-32b8675cdb71",
+  "id": "1a84bada-ed6a-4e97-8a0c-05b7cb32d66f",
+  "lang": "en",
+  "name": "Spellskite",
+  "collector_number": "159",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "{U/P}: Change a target of target spell or ability to this creature. ({U/P} can be paid with either {U} or 2 life.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "3b30f043-aa79-4262-b13f-6cd794b1920b",
+  "id": "12414fc0-bb24-4244-baf4-adad0125376e",
+  "lang": "en",
+  "name": "Surge Node",
+  "collector_number": "160",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with six charge counters on it.\n{1}, {T}, Remove a charge counter from this artifact: Put a charge counter on target artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b10ad415-0aae-4d70-82e6-a4055a40cbe4",
+  "id": "fab5bc6c-8943-4078-866a-5d02f9be0eef",
+  "lang": "en",
+  "name": "Sword of War and Peace",
+  "collector_number": "161",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from white.\nWhenever equipped creature deals combat damage to a player, this Equipment deals damage to that player equal to the number of cards in their hand and you gain 1 life for each card in your hand.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+  "id": "953610f6-ea96-4e71-969f-50ecac09c091",
+  "lang": "en",
+  "name": "Torpor Orb",
+  "collector_number": "162",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creatures entering don't cause abilities to trigger.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "4d19b4d1-49d1-44e9-a453-dcb08b5fa6e4",
+  "id": "b5263269-9f64-43de-9e82-408644dbc628",
+  "lang": "en",
+  "name": "Trespassing Souleater",
+  "collector_number": "163",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "{U/P}: This creature can't be blocked this turn. ({U/P} can be paid with either {U} or 2 life.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "153fac93-5d2b-4348-a468-a5eef6a12da3",
+  "id": "495d520b-7560-4ecb-ae62-143eeec5682f",
+  "lang": "en",
+  "name": "Unwinding Clock",
+  "collector_number": "164",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Untap all artifacts you control during each other player's untap step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b6cc062c-eb39-46ee-bd6d-17f1db0ac50d",
+  "id": "db36c8e7-0c13-4f0d-9947-68cb0e9ea239",
+  "lang": "en",
+  "name": "Phyrexia's Core",
+  "collector_number": "165",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice an artifact: You gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "db0c6f01-42be-40a1-becb-085f54750830",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "166",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "61a25790-29ac-4fc6-afd8-9c4063f4284d",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "168",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "267d4321-4411-499c-a476-70c805abf02a",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "170",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "9af1a73f-e2ab-4832-b9a0-5bd9643f4fd3",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "172",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "37a8d9ff-291a-4862-b2e8-3db520cc9ae4",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "174",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "nph",
+  "set_name": "New Phyrexia"
+ }
+]

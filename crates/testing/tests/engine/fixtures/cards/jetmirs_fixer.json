@@ -1,0 +1,102 @@
+{
+  "oracle_id": "f87df7d4-99e2-4340-9d0a-b96c397555db",
+  "name": "Jetmir's Fixer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Red",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Warrior"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Colored": "Red"
+                },
+                {
+                  "Colored": "Green"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "AmountAtLeast": {
+                "amount": {
+                  "ManaSpentToActivate": {
+                    "FromSources": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Treasure"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "n": 1
+              }
+            },
+            "then": {
+              "PutCounters": {
+                "on": "This",
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "otherwise": {
+              "Pump": {
+                "what": "This",
+                "power": {
+                  "Fixed": 1
+                },
+                "toughness": {
+                  "Fixed": 1
+                }
+              }
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{R}{G}: This creature gets +1/+1 until end of turn. If mana from a Treasure was spent to activate this ability, put a +1/+1 counter on this creature instead.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

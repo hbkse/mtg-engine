@@ -1,0 +1,75 @@
+{
+  "oracle_id": "81728b98-8cf9-4734-a318-69184bb4d15c",
+  "name": "Arrest",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "restriction": "CantAttackOrBlock"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "restriction": {
+            "AbilitiesCantBeActivated": {}
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

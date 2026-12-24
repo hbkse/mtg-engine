@@ -1,0 +1,85 @@
+{
+  "oracle_id": "13f6f960-ef79-4f2c-8874-90fe9e77099e",
+  "name": "Ground Seal",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this enchantment enters, draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "CantBeTargeted": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": []
+          },
+          "spells": {
+            "zone": "Stack",
+            "all": []
+          },
+          "abilities": {
+            "zone": "Any",
+            "all": []
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

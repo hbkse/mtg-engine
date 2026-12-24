@@ -1,0 +1,34 @@
+{
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "name": "Giant Spider",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Spider"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,80 @@
+{
+  "oracle_id": "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f",
+  "name": "Elesh Norn, Mother of Machines",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Phyrexian",
+    "Praetor"
+  ],
+  "power": 4,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Static": {
+        "TriggersAdditionalTime": {
+          "sources": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "cause": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": []
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "EnteringDoesntTrigger": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": []
+          },
+          "sources": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Controller": "Opponent"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,146 @@
+{
+  "oracle_id": "faa0055b-c1d2-4ce7-875f-41b4be8030bd",
+  "name": "Synchronized Charge",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 2
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 2
+            }
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "EachTarget",
+                "counter": "PlusOnePlusOne",
+                "count": "Listings"
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      "AnyCounter"
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Vigilance"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      "AnyCounter"
+                    ]
+                  }
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Trample"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Harmonize": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 4
+            },
+            {
+              "Colored": "Green"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

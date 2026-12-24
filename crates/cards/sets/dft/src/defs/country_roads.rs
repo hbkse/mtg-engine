@@ -1,0 +1,11 @@
+use crate::helpers::*;
+use crate::ids::COUNTRY_ROADS;
+use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::mana::ManaType::White;
+
+// Country Roads: This land enters tapped unless you control a Mount or Vehicle.
+// {T}: Add {W}.
+// {1}{W}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with "This token saddles Mounts and crews Vehicles as though its power were 2 greater." Activate only as a sorcery.
+pub fn card() -> CardDefinition {
+    roads(COUNTRY_ROADS, "Country Roads", White, "{1}{W}")
+}

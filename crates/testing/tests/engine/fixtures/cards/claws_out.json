@@ -1,0 +1,80 @@
+{
+  "oracle_id": "499d76c1-97ff-4006-922c-be1684a7754c",
+  "name": "Claws Out",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Affinity": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Subtype": [
+              "Cat"
+            ]
+          },
+          {
+            "Controller": "You"
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "power": {
+              "Fixed": 2
+            },
+            "toughness": {
+              "Fixed": 2
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

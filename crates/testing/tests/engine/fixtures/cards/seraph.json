@@ -1,0 +1,103 @@
+{
+  "oracle_id": "a1c50bd1-120d-44ac-af20-13a90fc991e6",
+  "name": "Seraph",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Source": "DamagedByIt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": "NextEndStep",
+            "effect": {
+              "Sequence": [
+                {
+                  "PutOntoBattlefield": {
+                    "what": "Triggering",
+                    "owner_controls": false,
+                    "tapped": false,
+                    "under": "Controller"
+                  }
+                },
+                {
+                  "Delayed": {
+                    "at": "LoseControlOfSource",
+                    "effect": {
+                      "Sacrifice": {
+                        "what": "LastMoved",
+                        "player": "Controller"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature dealt damage by this creature this turn dies, put that card onto the battlefield under your control at the beginning of the next end step. Sacrifice the creature when you lose control of this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

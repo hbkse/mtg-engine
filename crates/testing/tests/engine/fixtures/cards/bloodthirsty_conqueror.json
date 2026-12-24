@@ -1,0 +1,70 @@
+{
+  "oracle_id": "fd505c02-c59e-476d-8e88-35da862ddc23",
+  "name": "Bloodthirsty Conqueror",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire",
+    "Knight"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Deathtouch"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "LifeLost",
+            "when": [
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "GainLife": {
+            "player": "Controller",
+            "amount": "EventAmount"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an opponent loses life, you gain that much life. (Damage causes loss of life.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

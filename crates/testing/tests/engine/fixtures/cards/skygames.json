@@ -1,0 +1,108 @@
+{
+  "oracle_id": "5eeb1495-4f0c-4920-8cd6-9c9257327e33",
+  "name": "Skygames",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Land"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                "Tap"
+              ],
+              "targets": [
+                {
+                  "filter": {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "optional": false,
+                  "different_controller_from": null,
+                  "any_number": false,
+                  "separate_word": false,
+                  "same_zone_as": null,
+                  "attached_to_target": null,
+                  "distinct_controllers": false,
+                  "one_per_card_type": false
+                }
+              ],
+              "effect": {
+                "Continuous": {
+                  "what": {
+                    "Target": 0
+                  },
+                  "kind": {
+                    "GainAbility": {
+                      "Keyword": "Flying"
+                    }
+                  },
+                  "until_end_of_turn": true
+                }
+              },
+              "mana_ability": false,
+              "sorcery_speed": true,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": "{T}: Target creature gains flying until end of turn. Activate only as a sorcery.",
+              "once_ever": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

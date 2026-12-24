@@ -1,0 +1,221 @@
+{
+  "oracle_id": "03d3fee8-f7de-4152-8c18-6d279cc6c125",
+  "name": "Heaven // Earth",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Green"
+      },
+      "X",
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant",
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Each": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Keyword": "Flying"
+                  }
+                ]
+              }
+            },
+            "amount": "X"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Aftermath"
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Each": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Not": {
+                      "Keyword": "Flying"
+                    }
+                  }
+                ]
+              }
+            },
+            "amount": "X"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "03d3fee8-f7de-4152-8c18-6d279cc6c125",
+      "name": "Heaven",
+      "mana_cost": {
+        "symbols": [
+          "X",
+          {
+            "Colored": "Green"
+          }
+        ]
+      },
+      "colors": [
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Keyword": "Flying"
+                      }
+                    ]
+                  }
+                },
+                "amount": "X"
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "03d3fee8-f7de-4152-8c18-6d279cc6c125",
+      "name": "Earth",
+      "mana_cost": {
+        "symbols": [
+          "X",
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Keyword": "Aftermath"
+        },
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Not": {
+                          "Keyword": "Flying"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "amount": "X"
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

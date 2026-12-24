@@ -1,0 +1,188 @@
+[
+ {
+  "oracle_id": "6a880a0f-0a98-4505-9c27-9821be3e4818",
+  "id": "677a1d9d-86fd-49db-9573-8cd2cbc1a096",
+  "lang": "en",
+  "name": "Warrior",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "28571b5c-f7f5-4f9c-9891-405b54a28f60",
+  "id": "f2e8077e-4400-4923-afe6-6ff5a51b5e91",
+  "lang": "en",
+  "name": "Djinn Monk",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Djinn Monk",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "e4de662d-374d-4dd7-908f-bcde7bdc5ae9",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "866e3d56-d400-49d3-ae9d-6298c3f9f3ff",
+  "id": "533c41ab-d9ee-4817-a982-41d4da6fa9ad",
+  "lang": "en",
+  "name": "Zombie Horror",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Horror",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "c8790543-9399-4312-9b15-aa8a45c8fec7",
+  "id": "1ee0725f-8562-49c2-83fa-11a702e5c78d",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "e55d42ad-63b1-4468-8da0-c245db4d0ae3",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "8f92f8d7-ec89-426f-86dc-fbc259eb5559",
+  "id": "5f29231c-dd21-4a45-a1f0-464d338128ed",
+  "lang": "en",
+  "name": "Morph",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down creature with this reminder card.\nA card with morph can be turned face up any time for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ },
+ {
+  "oracle_id": "476138f9-67ff-49bf-ac11-2aac20669a1d",
+  "id": "4a70dfe0-874c-473a-a26e-1f88a842df41",
+  "lang": "en",
+  "name": "Narset Transcendent Emblem",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Narset",
+  "oracle_text": "Your opponents can't cast noncreature spells.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tdtk",
+  "set_name": "Dragons of Tarkir Tokens"
+ }
+]

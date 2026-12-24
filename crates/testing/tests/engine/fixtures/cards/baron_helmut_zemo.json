@@ -1,0 +1,141 @@
+{
+  "oracle_id": "0fe6c042-1182-4392-8938-fee36149d74f",
+  "name": "Baron Helmut Zemo",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Noble",
+    "Villain"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Color": [
+                        "Black"
+                      ]
+                    },
+                    "CastFromHand"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Connive": {
+            "what": "This",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you cast a black spell from your hand, Baron Helmut Zemo connives.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "ExileAnyNumber": {
+              "filter": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Owner": "You"
+                  },
+                  {
+                    "Color": [
+                      "Black"
+                    ]
+                  }
+                ]
+              },
+              "together": [
+                {
+                  "ManaSymbolsAtLeast": {
+                    "color": "Black",
+                    "n": 15
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CastCopiesUpTo": {
+            "what": "ExiledForCost",
+            "max": 3
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": true,
+        "from_graveyard": false,
+        "condition": {
+          "Matches": {
+            "what": "This",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                },
+                "AttackedThisTurn"
+              ]
+            }
+          }
+        },
+        "text": "Boast — Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs.",
+        "once_ever": false,
+        "boast": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

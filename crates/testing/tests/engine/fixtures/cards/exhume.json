@@ -1,0 +1,86 @@
+{
+  "oracle_id": "fbe61f74-1b3c-4e12-8758-7029872c9ff1",
+  "name": "Exhume",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ForEachPlayer": {
+                    "players": "EachPlayer",
+                    "effect": {
+                      "ChooseObjects": {
+                        "chooser": "ThatPlayer",
+                        "filter": {
+                          "zone": "Graveyard",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Owner": "ThatPlayer"
+                            }
+                          ]
+                        },
+                        "count": {
+                          "Fixed": 1
+                        },
+                        "add_to_chosen": true,
+                        "per_type": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "chosen"
+                }
+              ]
+            },
+            {
+              "PutOntoBattlefield": {
+                "what": {
+                  "Called": "chosen"
+                },
+                "owner_controls": true,
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

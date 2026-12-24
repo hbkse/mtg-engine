@@ -1,0 +1,3666 @@
+[
+ {
+  "oracle_id": "77ec26f9-c7de-4bd8-bafb-8b9825891015",
+  "id": "97cce4d4-bff2-4dbb-bc12-1a726ad82dd4",
+  "lang": "en",
+  "name": "Auriok Glaivemaster",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "As long as this creature is equipped, it gets +1/+1 and has first strike.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d0bc217b-1149-4a33-a4a1-29e07597dc41",
+  "id": "060e278c-dc34-4a94-9b15-6e9ffb2a1aee",
+  "lang": "en",
+  "name": "Echoing Calm",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target enchantment and all other enchantments with the same name as that enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "62a6dbdb-70fc-43ab-8e63-367a609ecdeb",
+  "id": "f4c47553-4209-4634-a49c-25714cd3967b",
+  "lang": "en",
+  "name": "Emissary of Hope",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you gain 1 life for each artifact that player controls.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "60b6a31f-043e-4de3-ad37-67eec02114f8",
+  "id": "80fe80a0-cb3d-48bc-b67e-2e2253cfee14",
+  "lang": "en",
+  "name": "Hallow",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7c0e4731-d384-4f63-a36c-b571d8f79922",
+  "id": "02c14e05-8c50-44de-8cd4-5b3a11ecdb30",
+  "lang": "en",
+  "name": "Leonin Battlemage",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Wizard",
+  "oracle_text": "{T}: Target creature gets +1/+1 until end of turn.\nWhenever you cast a spell, you may untap this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "857d94f7-113c-45a4-a88a-5d087347d57f",
+  "id": "56b2a0f5-e340-4a85-aa5c-340e7f8231b0",
+  "lang": "en",
+  "name": "Leonin Shikari",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Soldier",
+  "oracle_text": "You may activate equip abilities any time you could cast an instant.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "f3e22884-a9ca-4479-b400-df1c1d2fd153",
+  "id": "5976c352-ac49-4e0d-a4c0-ec9b6b78db9c",
+  "lang": "en",
+  "name": "Loxodon Mystic",
+  "collector_number": "7",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant Cleric",
+  "oracle_text": "{W}, {T}: Tap target creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "f817352a-908a-4cb5-8e10-feeb770540fc",
+  "id": "9fa32494-24bc-44c7-81d4-7285bd1fe3c8",
+  "lang": "en",
+  "name": "Metal Fatigue",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap all artifacts.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "275f70e9-a5b8-4eeb-935d-8f4cffc3293b",
+  "id": "a0cabc4c-0c2b-4004-9676-aba151a9242f",
+  "lang": "en",
+  "name": "Pristine Angel",
+  "collector_number": "9",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nAs long as this creature is untapped, it has protection from artifacts and from each color.\nWhenever you cast a spell, you may untap this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "783c48b8-a760-4334-ac70-557af7802f33",
+  "id": "1aff26fc-e6d3-4135-96b9-0da7cb8b6dae",
+  "lang": "en",
+  "name": "Pteron Ghost",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dinosaur Spirit",
+  "oracle_text": "Flying\nSacrifice this creature: Regenerate target artifact.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fc401c08-514d-43ea-9f57-6c3afe7c2652",
+  "id": "bdedff5d-4c5d-4120-9d9a-4bb5b0b2d2f2",
+  "lang": "en",
+  "name": "Pulse of the Fields",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 4 life. Then if an opponent has more life than you, return Pulse of the Fields to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d06f0f7c-0270-44be-991a-a5ebbddb0900",
+  "id": "bdcbe727-81f0-469e-92f1-0dd9acdb54ea",
+  "lang": "en",
+  "name": "Purge",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact creature or black creature. It can't be regenerated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7cfd0320-0b1c-4ef4-8e17-600cbcbddd6f",
+  "id": "73142844-de7c-4427-8183-c2281bde6449",
+  "lang": "en",
+  "name": "Ritual of Restoration",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target artifact card from your graveyard to your hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d7644325-8a0f-4f40-bab6-518df7ac1d14",
+  "id": "6b431711-ac9d-4f05-af66-44f1ca5fabf1",
+  "lang": "en",
+  "name": "Soulscour",
+  "collector_number": "14",
+  "mana_cost": "{7}{W}{W}{W}",
+  "cmc": 10.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all nonartifact permanents.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bf325b3a-0b28-4660-8b51-4334b59a9034",
+  "id": "a4793de1-4d5d-4538-b48f-db5d31757bcc",
+  "lang": "en",
+  "name": "Steelshaper Apprentice",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{W}, {T}, Return this creature to its owner's hand: Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7e46d2c7-59ae-4b0e-a2ec-d0ac1b68d594",
+  "id": "7632585e-28e1-4f45-b5ba-172d44573708",
+  "lang": "en",
+  "name": "Stir the Pride",
+  "collector_number": "16",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Creatures you control get +2/+2 until end of turn.\n• Until end of turn, creatures you control gain \"Whenever this creature deals damage, you gain that much life.\"\nEntwine {1}{W} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "3397aa3d-bf73-4ca3-a806-059361603079",
+  "id": "e519c3ab-1963-4aa1-843f-3cc1b6aec7b2",
+  "lang": "en",
+  "name": "Test of Faith",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next 3 damage that would be dealt to target creature this turn. For each 1 damage prevented this way, put a +1/+1 counter on that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bd5ad7c3-4477-4278-9875-d2ffbb0e8089",
+  "id": "f79b38c5-4be1-4f33-92e8-6fe0476b5299",
+  "lang": "en",
+  "name": "Turn the Tables",
+  "collector_number": "18",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "913b57de-f921-40ea-9124-0da35a269181",
+  "id": "9a17e86f-410e-42d0-8ef8-739ea26da0a7",
+  "lang": "en",
+  "name": "Carry Away",
+  "collector_number": "19",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant Equipment\nWhen this Aura enters, unattach enchanted Equipment.\nYou control enchanted Equipment.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "534eb5bd-1eb0-4a12-8e98-e964495aa7e9",
+  "id": "d22aa7ef-da34-49c1-9aac-67d129ffa6fe",
+  "lang": "en",
+  "name": "Chromescale Drake",
+  "collector_number": "20",
+  "mana_cost": "{6}{U}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nWhen this creature enters, reveal the top three cards of your library. Put all artifact cards revealed this way into your hand and the rest into your graveyard.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ef100544-3e6d-4661-a1d1-8b02e58c059c",
+  "id": "4aefedd7-1bf5-4148-9084-d7d8f1138140",
+  "lang": "en",
+  "name": "Echoing Truth",
+  "collector_number": "21",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "5ca8d756-a55a-4b36-b0a6-562a39484952",
+  "id": "c7ab80bf-d115-4155-82e1-9a3a70b1b67d",
+  "lang": "en",
+  "name": "Hoverguard Observer",
+  "collector_number": "22",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drone",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "33d6a17a-0112-4d4f-a24a-0769360408a8",
+  "id": "139d2ece-f656-4cac-8d77-b0f083f76c70",
+  "lang": "en",
+  "name": "Last Word",
+  "collector_number": "23",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nCounter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "545399a0-f1f5-40bc-bd40-038946df8ad7",
+  "id": "49e815b3-373c-4b2e-beb5-c894a52ffdea",
+  "lang": "en",
+  "name": "Machinate",
+  "collector_number": "24",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d50f756d-9ab6-4597-86ae-80beb70879ac",
+  "id": "03ab7022-fa0f-42da-b0ca-998cbd0c791c",
+  "lang": "en",
+  "name": "Magnetic Flux",
+  "collector_number": "25",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Artifact creatures you control gain flying until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "910860ce-d617-48c1-b44d-b1d95cdd006f",
+  "id": "fb179448-5e1f-4ef3-858c-ba7a9ea05a78",
+  "lang": "en",
+  "name": "Neurok Prodigy",
+  "collector_number": "26",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flying\nDiscard an artifact card: Return this creature to its owner's hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "08a64b22-49da-415e-98ce-e1a61d3dfff3",
+  "id": "e604172f-e9b8-41bc-aee4-691f9fa4ce42",
+  "lang": "en",
+  "name": "Neurok Transmuter",
+  "collector_number": "27",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}: Target creature becomes an artifact in addition to its other types until end of turn.\n{U}: Until end of turn, target artifact creature becomes blue and isn't an artifact.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "c50354fc-7dfe-4ea7-87dd-488ca6213344",
+  "id": "b32d0779-ef2a-42be-ad67-cee9b06122de",
+  "lang": "en",
+  "name": "Psychic Overload",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nWhen this Aura enters, tap enchanted permanent.\nEnchanted permanent doesn't untap during its controller's untap step.\nEnchanted permanent has \"Discard two artifact cards: Untap this permanent.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "73ea32e4-72c5-42ee-8ed5-21dee83d7eec",
+  "id": "b6805341-fa4f-4d89-8003-b27280fadfbd",
+  "lang": "en",
+  "name": "Pulse of the Grid",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw two cards, then discard a card. Then if an opponent has more cards in hand than you, return Pulse of the Grid to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "799f31fc-3b6f-419a-8e70-b41c8e97f000",
+  "id": "645bfe2d-845b-4cf3-88b6-b2b62b8531e4",
+  "lang": "en",
+  "name": "Quicksilver Behemoth",
+  "collector_number": "30",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "42a3855d-25ab-45b3-9e5d-9a0f3da35a05",
+  "id": "05a8d65d-0c6f-433d-a818-002c242a17e8",
+  "lang": "en",
+  "name": "Reshape",
+  "collector_number": "31",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "31cefc9d-cc13-4b32-a1f8-edbcaf35aa3b",
+  "id": "4e09a443-0a00-458a-b351-8cb188e9218c",
+  "lang": "en",
+  "name": "Retract",
+  "collector_number": "32",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all artifacts you control to their owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1a4e948a-5a5e-4811-a6af-7ea93a051746",
+  "id": "24a07cdc-8335-45da-9ae2-3052193663ef",
+  "lang": "en",
+  "name": "Second Sight",
+  "collector_number": "33",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Look at the top five cards of target opponent's library, then put them back in any order.\n• Look at the top five cards of your library, then put them back in any order.\nEntwine {U} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "b93383ea-0206-43c4-908e-f424ef4523c3",
+  "id": "dc895eea-505d-4a12-936b-dcf9895d01a1",
+  "lang": "en",
+  "name": "Synod Artificer",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vedalken Artificer",
+  "oracle_text": "{X}, {T}: Tap X target noncreature artifacts.\n{X}, {T}: Untap X target noncreature artifacts.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "b36accb4-cde6-4b1d-b549-8c975cfa999d",
+  "id": "d06a2d9a-9401-4711-97b6-825652090c4d",
+  "lang": "en",
+  "name": "Vedalken Engineer",
+  "collector_number": "35",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vedalken Artificer",
+  "oracle_text": "{T}: Add two mana of any one color. Spend this mana only to cast artifact spells or activate abilities of artifacts.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fd6ba826-e7b1-4375-8aaf-c3cd3dc7ba07",
+  "id": "e28a9f15-5469-4dc2-8a73-646f854fec7e",
+  "lang": "en",
+  "name": "Vex",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. That spell's controller may draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1a1a16e5-ce4f-42b8-a1c6-05dd635d83cc",
+  "id": "d9422b79-2bc5-4d0a-8f91-157d9fc09641",
+  "lang": "en",
+  "name": "Aether Snap",
+  "collector_number": "37",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove all counters from all permanents and exile all tokens.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "a80c13db-949d-4784-8177-04aaa22b96b0",
+  "id": "d37abcf5-f009-4258-bf32-b93b47cb71dc",
+  "lang": "en",
+  "name": "Burden of Greed",
+  "collector_number": "38",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player loses 1 life for each tapped artifact they control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "08dfe42e-35c0-4be0-abba-57269792ff3d",
+  "id": "980135d5-dfaa-4beb-b4b3-1e256bb46e61",
+  "lang": "en",
+  "name": "Chittering Rats",
+  "collector_number": "39",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "When this creature enters, target opponent puts a card from their hand on top of their library.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "680f5eca-b98e-4f73-a852-ab629d94297e",
+  "id": "97a0bfb9-859b-4fed-a1c4-1f0924715801",
+  "lang": "en",
+  "name": "Death Cloud",
+  "collector_number": "40",
+  "mana_cost": "{X}{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player loses X life, discards X cards, sacrifices X creatures of their choice, then sacrifices X lands of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "a1e46cc7-47da-4165-8c6b-f1cd2aa79aa5",
+  "id": "f8e688e7-8350-4b78-bd49-a6ffdedad556",
+  "lang": "en",
+  "name": "Echoing Decay",
+  "collector_number": "41",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature and all other creatures with the same name as that creature get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4efa1654-c822-4477-ad24-f379ed7ecb11",
+  "id": "9fa8ae06-882b-428e-b446-1e750ffcddd1",
+  "lang": "en",
+  "name": "Emissary of Despair",
+  "collector_number": "42",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player loses 1 life for each artifact they control.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4bf5402f-7bba-4c0c-aebd-1b231768f2b2",
+  "id": "9950052e-f674-4f09-802e-3f5f52f5e717",
+  "lang": "en",
+  "name": "Essence Drain",
+  "collector_number": "43",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Essence Drain deals 3 damage to any target and you gain 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1e8f17ab-4616-44de-adfd-010882cfcd42",
+  "id": "c0b9c148-5f31-405e-9215-a12bafcac99a",
+  "lang": "en",
+  "name": "Greater Harvester",
+  "collector_number": "44",
+  "mana_cost": "{2}{B}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "At the beginning of your upkeep, sacrifice a permanent.\nWhenever this creature deals combat damage to a player, that player sacrifices two permanents of their choice.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "161ebbc8-b8f9-4ac4-80f3-e290070a1e30",
+  "id": "132d6ed5-0bbc-465e-bc30-3174c910b435",
+  "lang": "en",
+  "name": "Grimclaw Bats",
+  "collector_number": "45",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bat",
+  "oracle_text": "Flying\n{B}, Pay 1 life: This creature gets +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1af3c6ff-2884-4d8c-a01f-6f74d8ea10cc",
+  "id": "bba50e47-2417-447f-b334-50ef0faecfae",
+  "lang": "en",
+  "name": "Hunger of the Nim",
+  "collector_number": "46",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +1/+0 until end of turn for each artifact you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "230e0bf3-3f17-4968-8723-3fb6a0909816",
+  "id": "5465de95-1249-4f14-a2e3-2b2861dfe058",
+  "lang": "en",
+  "name": "Mephitic Ooze",
+  "collector_number": "47",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "This creature gets +1/+0 for each artifact you control.\nWhenever this creature deals combat damage to a creature, destroy that creature. The creature can't be regenerated.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "e911f9d9-da04-4997-a8d7-449b566cd1ce",
+  "id": "91ece344-c516-449e-ab7c-2e78d4778f02",
+  "lang": "en",
+  "name": "Murderous Spoils",
+  "collector_number": "48",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonblack creature. It can't be regenerated. You gain control of all Equipment that were attached to it. (This effect lasts indefinitely.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "b0713b1e-544d-4549-9371-61ac7f6c2a6a",
+  "id": "1072fef6-3a58-41bb-8d34-0aaedf827aa5",
+  "lang": "en",
+  "name": "Nim Abomination",
+  "collector_number": "49",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "At the beginning of your end step, if this creature is untapped, you lose 3 life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "95846070-7b35-4689-a56c-5b32b6264013",
+  "id": "bb8b1d0a-2c78-4173-b7ed-d7f3a0502fe7",
+  "lang": "en",
+  "name": "Pulse of the Dross",
+  "collector_number": "50",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals three cards from their hand and you choose one of them. That player discards that card. Then if that player has more cards in hand than you, return Pulse of the Dross to its owner's hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "3ce2f3ad-23b3-40fe-bb31-25dbe9d1150d",
+  "id": "023603c1-3f1e-42d1-81e1-535547ef6ee0",
+  "lang": "en",
+  "name": "Scavenging Scarab",
+  "collector_number": "51",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "This creature can't block.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "a3b3b9ae-1e48-481d-80a5-7e2a26cf2f50",
+  "id": "86c03b3c-5140-4577-a1aa-952986223a82",
+  "lang": "en",
+  "name": "Screams from Within",
+  "collector_number": "52",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -1/-1.\nWhen enchanted creature dies, return this card from your graveyard to the battlefield.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "e6f0d7a9-41bd-4297-a07a-b81554a30262",
+  "id": "1a30f99a-b295-45a2-bff7-479cbe7541a5",
+  "lang": "en",
+  "name": "Scrounge",
+  "collector_number": "53",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent chooses an artifact card in their graveyard. Put that card onto the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9ce8691a-d9e2-45b2-bda0-2c3891b55307",
+  "id": "25c255d5-9246-4a93-8750-0da8871fb12d",
+  "lang": "en",
+  "name": "Shriveling Rot",
+  "collector_number": "54",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Until end of turn, whenever a creature is dealt damage, destroy it.\n• Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.\nEntwine {2}{B} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "f6e1eb52-9f13-425c-8309-1b08ed6557db",
+  "id": "2509482a-68d8-4e94-9d1e-5b069ebdc2e4",
+  "lang": "en",
+  "name": "Barbed Lightning",
+  "collector_number": "55",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Barbed Lightning deals 3 damage to target creature.\n• Barbed Lightning deals 3 damage to target player or planeswalker.\nEntwine {2} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fafe2d90-e5fc-401a-a971-829192bec6c0",
+  "id": "15fdb57b-7547-4588-9780-15e3bea0bc4c",
+  "lang": "en",
+  "name": "Crazed Goblin",
+  "collector_number": "56",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "This creature attacks each combat if able.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "5f4d0a43-ff5b-4f75-9144-a218ec352489",
+  "id": "9d9915ff-a9b9-429c-bdc1-6a52d9f0e6d4",
+  "lang": "en",
+  "name": "Dismantle",
+  "collector_number": "57",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on an artifact you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "97b37822-b030-4792-bcd7-c84499f51b18",
+  "id": "2036745a-09ea-476f-ace6-1d06b8502f83",
+  "lang": "en",
+  "name": "Drooling Ogre",
+  "collector_number": "58",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "Whenever a player casts an artifact spell, that player gains control of this creature. (This effect lasts indefinitely.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "e04ca2dc-873e-4d80-b1d7-4873ffdb3af5",
+  "id": "01f842c8-cd6c-4f4d-9aa8-417a92b37867",
+  "lang": "en",
+  "name": "Echoing Ruin",
+  "collector_number": "59",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact and all other artifacts with the same name as that artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+  "id": "967465c4-619a-4407-bffc-ffadb89726cd",
+  "lang": "en",
+  "name": "Fireball",
+  "collector_number": "60",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9e608ace-2844-419b-9204-9054127557b2",
+  "id": "87e1f06f-7c87-4da8-b339-e571e391cab1",
+  "lang": "en",
+  "name": "Flamebreak",
+  "collector_number": "61",
+  "mana_cost": "{R}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Flamebreak deals 3 damage to each creature without flying and each player. Creatures dealt damage this way can't be regenerated this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "13d92af9-a6e2-4847-b2e9-179fe0cc840e",
+  "id": "62f5c675-b629-45ec-907c-36594f5fe54a",
+  "lang": "en",
+  "name": "Furnace Dragon",
+  "collector_number": "62",
+  "mana_cost": "{6}{R}{R}{R}",
+  "cmc": 9.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nWhen this creature enters, if you cast it from your hand, exile all artifacts.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192",
+  "id": "a326a7d0-8e24-4ae4-9014-ca6eb6983644",
+  "lang": "en",
+  "name": "Goblin Archaeologist",
+  "collector_number": "63",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "8426bdb6-b002-4d27-9eaf-d7f8353aa7e8",
+  "id": "e1efad9a-2fcf-4045-8105-bf9f5e79d12c",
+  "lang": "en",
+  "name": "Inflame",
+  "collector_number": "64",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Inflame deals 2 damage to each creature dealt damage this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "756b4bc9-6f3f-4eae-b6b0-63c94ed8482f",
+  "id": "a90da818-ffa1-435d-8734-fc7a1330d323",
+  "lang": "en",
+  "name": "Krark-Clan Stoker",
+  "collector_number": "65",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "{T}, Sacrifice an artifact: Add {R}{R}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "f1c05ba3-7225-4d29-96aa-9d9c0b54de53",
+  "id": "ea3ed9c8-b552-4a9a-b77a-8b148638b4f0",
+  "lang": "en",
+  "name": "Pulse of the Forge",
+  "collector_number": "66",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Pulse of the Forge deals 4 damage to target player or planeswalker. Then if that player or that planeswalker's controller has more life than you, return Pulse of the Forge to its owner's hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "89d1cd45-8148-4396-a9b8-e0f495e94b5b",
+  "id": "c3739d37-7865-46bf-abbc-7a5678709508",
+  "lang": "en",
+  "name": "Savage Beating",
+  "collector_number": "67",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during combat on your turn.\nChoose one —\n• Creatures you control gain double strike until end of turn.\n• Untap all creatures you control. After this phase, there is an additional combat phase.\nEntwine {1}{R} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "e714bcfb-b451-4b7b-ab60-4cb845c75647",
+  "id": "44ee290e-c22b-4fad-bf99-0630a2b89d68",
+  "lang": "en",
+  "name": "Shunt",
+  "collector_number": "68",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the target of target spell with a single target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1f2d6cf4-b8f4-440f-ac08-ca47ada868ac",
+  "id": "df14aa0e-6d34-48ca-aee0-3563bbfb3b15",
+  "lang": "en",
+  "name": "Slobad, Goblin Tinkerer",
+  "collector_number": "69",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Goblin Artificer",
+  "oracle_text": "Sacrifice an artifact: Target artifact gains indestructible until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "564ffd21-bffb-488d-a496-cca29f344cdc",
+  "id": "070fa2d9-6238-49f6-9d63-75ae88ced8e5",
+  "lang": "en",
+  "name": "Tears of Rage",
+  "collector_number": "70",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step.\nAttacking creatures you control get +X/+0 until end of turn, where X is the number of attacking creatures. Sacrifice those creatures at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fa360a9d-3cff-4833-9ce2-b2f53d26127f",
+  "id": "d369a3da-3424-4984-a50a-59fd9c3d689e",
+  "lang": "en",
+  "name": "Unforge",
+  "collector_number": "71",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target Equipment. If that Equipment was attached to a creature, Unforge deals 2 damage to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4641e86f-5370-4b25-bd76-07bea856c032",
+  "id": "bb6b232a-834c-4c9a-bf36-821d125dc318",
+  "lang": "en",
+  "name": "Vulshok War Boar",
+  "collector_number": "72",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Boar Beast",
+  "oracle_text": "When this creature enters, sacrifice it unless you sacrifice an artifact.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "2a93236d-f182-4826-8112-4048bb3cbaf9",
+  "id": "f2d9b77b-d775-4546-91c8-df438a1d8dbe",
+  "lang": "en",
+  "name": "Ageless Entity",
+  "collector_number": "73",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Whenever you gain life, put that many +1/+1 counters on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "359db1e6-bed9-412f-9e7c-f827ff6f2229",
+  "id": "6f37bf33-f340-44eb-a092-1cb9385c8981",
+  "lang": "en",
+  "name": "Echoing Courage",
+  "collector_number": "74",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature and all other creatures with the same name as that creature get +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "2affbe3f-5292-43d9-a08c-23bf44629cc9",
+  "id": "97d5fc3c-7f6b-42a5-a482-d789a2a421c7",
+  "lang": "en",
+  "name": "Fangren Firstborn",
+  "collector_number": "75",
+  "mana_cost": "{1}{G}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever this creature attacks, put a +1/+1 counter on each attacking creature.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "86ebaaf1-82eb-439e-bfca-68521ca199eb",
+  "id": "f9fc7bf3-fa3f-450a-875e-05a022794181",
+  "lang": "en",
+  "name": "Infested Roothold",
+  "collector_number": "76",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nProtection from artifacts\nWhenever an opponent casts an artifact spell, you may create a 1/1 green Insect creature token.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Protection",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "6025ce2f-d527-457c-866c-cb5c119d0bf4",
+  "id": "028c52f2-c45b-42da-89bd-cdd5cd7850f3",
+  "lang": "en",
+  "name": "Karstoderm",
+  "collector_number": "77",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature enters with five +1/+1 counters on it.\nWhenever an artifact enters, remove a +1/+1 counter from this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9d5e82d3-79ac-4dbe-80e8-1db6dd6c8767",
+  "id": "0597dd97-fe6f-4e74-88e5-35528ada0140",
+  "lang": "en",
+  "name": "Nourish",
+  "collector_number": "78",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 6 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "0ff78353-a26e-4b5a-948d-1c3b41d2dd1f",
+  "id": "1349969e-1cbe-4541-b3ed-154f5a39f1f0",
+  "lang": "en",
+  "name": "Oxidize",
+  "collector_number": "79",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. It can't be regenerated.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "26f034b1-9a96-4371-a28e-be00b02d9d60",
+  "id": "88cf1c67-9edc-42dd-ba7f-96baab25813a",
+  "lang": "en",
+  "name": "Pulse of the Tangle",
+  "collector_number": "80",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Beast creature token. Then if an opponent controls more creatures than you, return Pulse of the Tangle to its owner's hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "efce3575-66ee-412f-af5b-961fd242bbde",
+  "id": "ff6c4ae7-8509-47a2-bc28-d131b1e6676c",
+  "lang": "en",
+  "name": "Reap and Sow",
+  "collector_number": "81",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Destroy target land.\n• Search your library for a land card, put that card onto the battlefield, then shuffle.\nEntwine {1}{G} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ddd97b56-a80f-4515-9883-ae5fc1de0c5d",
+  "id": "5940ed12-5224-4aed-9edc-dd4190691ee9",
+  "lang": "en",
+  "name": "Rebuking Ceremony",
+  "collector_number": "82",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put two target artifacts on top of their owners' libraries.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "856d8eb4-3834-49f8-9696-579948590fd0",
+  "id": "0338c6fe-54f6-4be0-a70d-b15e5403d842",
+  "lang": "en",
+  "name": "Roaring Slagwurm",
+  "collector_number": "83",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Whenever this creature attacks, tap all artifacts.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "54bfd255-cce6-4c67-8a18-2bc01400f4b6",
+  "id": "0d60c590-fb9d-433a-8e5f-2b1aff4efd29",
+  "lang": "en",
+  "name": "Stand Together",
+  "collector_number": "84",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Put two +1/+1 counters on target creature and two +1/+1 counters on another target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "597bd341-c5a0-47a3-9864-1fccab8a2a00",
+  "id": "3ca75ce1-8f4e-4980-adb7-5816446d56a9",
+  "lang": "en",
+  "name": "Tangle Spider",
+  "collector_number": "85",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nReach (This creature can block creatures with flying.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "00e9c357-5d0b-45cc-a5fd-70ac1f327d28",
+  "id": "23266fca-7bda-47ca-a72e-140ed51e94c0",
+  "lang": "en",
+  "name": "Tanglewalker",
+  "collector_number": "86",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Each creature you control can't be blocked as long as defending player controls an artifact land.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d83d784e-e95b-48a1-9b4a-362f4fccc529",
+  "id": "1d811d8f-437b-4c9f-8ea2-c85590a07935",
+  "lang": "en",
+  "name": "Tel-Jilad Outrider",
+  "collector_number": "87",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Protection from artifacts",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "e1fcab73-8a23-43ae-9d8b-9601ffa8663e",
+  "id": "ac40a1c6-88df-4f01-aa59-4ef3c6b57e75",
+  "lang": "en",
+  "name": "Tel-Jilad Wolf",
+  "collector_number": "88",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Whenever this creature becomes blocked by an artifact creature, this creature gets +3/+3 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9db7d8f0-0712-4e32-825c-1339e7a8d768",
+  "id": "64448241-978c-43e0-b0ea-b4bb3e25b715",
+  "lang": "en",
+  "name": "Viridian Acolyte",
+  "collector_number": "89",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{1}, {T}: Add one mana of any color.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9410ae41-b6db-47c6-ae0a-4e33aad1d3ce",
+  "id": "ca1ecdd4-9dbc-4635-a0ef-0aae6f8ffcdb",
+  "lang": "en",
+  "name": "Viridian Zealot",
+  "collector_number": "90",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fc148e1e-dff0-448e-9f16-625341754356",
+  "id": "741c479b-5e92-4837-9673-9bc72aa11d26",
+  "lang": "en",
+  "name": "Aether Vial",
+  "collector_number": "91",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, you may put a charge counter on this artifact.\n{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact from your hand onto the battlefield.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "3d0d4ba4-d5aa-4d9f-89ab-46687637fecf",
+  "id": "4a11d101-2e82-42d5-b4a1-8f0c520441ab",
+  "lang": "en",
+  "name": "Angel's Feather",
+  "collector_number": "92",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a white spell, you may gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "c2fbdc80-ad5d-4fe0-a860-3e4f452e6302",
+  "id": "d10d85c9-859a-4ff5-9a41-bf20622a3ff5",
+  "lang": "en",
+  "name": "Arcane Spyglass",
+  "collector_number": "93",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Sacrifice a land: Draw a card and put a charge counter on this artifact.\nRemove three charge counters from this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "51577a8b-28d6-4f9e-8d3f-6a1380270fab",
+  "id": "a4672ba6-cd82-4208-bc08-764986899999",
+  "lang": "en",
+  "name": "Arcbound Bruiser",
+  "collector_number": "94",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ee496b34-d8e0-482a-a2c2-3122ea376da0",
+  "id": "748448bb-a1b2-4e84-b09a-5ecc4322f3c6",
+  "lang": "en",
+  "name": "Arcbound Crusher",
+  "collector_number": "95",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "Trample\nWhenever another artifact enters, put a +1/+1 counter on this creature.\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "72e6cc74-0574-4421-a6b8-97d180484950",
+  "id": "408f42ae-fb83-4c8a-8638-38c719dec197",
+  "lang": "en",
+  "name": "Arcbound Fiend",
+  "collector_number": "96",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Horror",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nAt the beginning of your upkeep, you may move a +1/+1 counter from target creature onto this creature.\nModular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular",
+   "Fear"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4bd7b380-ed4b-46a1-8211-1c4b651a52c6",
+  "id": "a2f33f9d-dffd-4742-92c6-be7fe6463dca",
+  "lang": "en",
+  "name": "Arcbound Hybrid",
+  "collector_number": "97",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Beast",
+  "oracle_text": "Haste\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fd6ffa00-170b-46d2-810a-f255de62b9d7",
+  "id": "7ff3241b-49ba-4243-b8fc-fef600836c8c",
+  "lang": "en",
+  "name": "Arcbound Lancer",
+  "collector_number": "98",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Beast",
+  "oracle_text": "First strike\nModular 4 (This creature enters with four +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "First strike",
+   "Modular"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d57eb294-9707-4f93-82ad-b22d5f68c6c9",
+  "id": "8b64717e-0e7b-4b4c-ba82-48498ee87aad",
+  "lang": "en",
+  "name": "Arcbound Overseer",
+  "collector_number": "99",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "At the beginning of your upkeep, put a +1/+1 counter on each creature you control with modular.\nModular 6 (This creature enters with six +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "62e7e7b1-9887-4d15-b0e5-a8ddc711bd88",
+  "id": "72c1a731-7854-42b1-8719-ac3c2a269c1f",
+  "lang": "en",
+  "name": "Arcbound Ravager",
+  "collector_number": "100",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Beast",
+  "oracle_text": "Sacrifice an artifact: Put a +1/+1 counter on this creature.\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "c6424a3e-dbc7-403f-867f-a81cccd17ab8",
+  "id": "3e4c5228-1dff-4df0-9d14-f8103364c701",
+  "lang": "en",
+  "name": "Arcbound Reclaimer",
+  "collector_number": "101",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Remove a +1/+1 counter from this creature: Put target artifact card from your graveyard on top of your library.\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4fa113da-44aa-4c84-8f63-b1cad63da926",
+  "id": "7c2f544a-4a42-43ee-9796-5bf6b396b245",
+  "lang": "en",
+  "name": "Arcbound Slith",
+  "collector_number": "102",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Slith",
+  "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7e6e2c37-3a06-456a-ae0f-37b7dc1a3e2b",
+  "id": "c397ea22-93cd-498a-a493-9af841d09bf5",
+  "lang": "en",
+  "name": "Arcbound Stinger",
+  "collector_number": "103",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Insect",
+  "oracle_text": "Flying\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Modular"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+  "id": "75561093-8892-4b51-813a-c933a06d8cbd",
+  "lang": "en",
+  "name": "Arcbound Worker",
+  "collector_number": "104",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "6a1a9e8a-a323-489a-b4db-b04da76662f4",
+  "id": "7d3808b1-41df-467a-9779-70bbdfbefa6f",
+  "lang": "en",
+  "name": "Auriok Siege Sled",
+  "collector_number": "105",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "{1}: Target artifact creature blocks this creature this turn if able.\n{1}: Target artifact creature can't block this creature this turn.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "3fd23519-ef40-4c84-9407-2626d0c0d792",
+  "id": "d516f267-e72b-453c-bceb-4766582568d2",
+  "lang": "en",
+  "name": "Chimeric Egg",
+  "collector_number": "106",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an opponent casts a nonartifact spell, put a charge counter on this artifact.\nRemove three charge counters from this artifact: This artifact becomes a 6/6 Construct artifact creature with trample until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "66e37011-f3d2-41ed-8e09-7bba9464e8c3",
+  "id": "bbeaca72-aadd-4ef8-939a-36f320100e6e",
+  "lang": "en",
+  "name": "Coretapper",
+  "collector_number": "107",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Put a charge counter on target artifact.\nSacrifice this creature: Put two charge counters on target artifact.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4f7d2774-2aec-4992-b35b-e03265e517af",
+  "id": "06125c05-a345-481d-bc7f-bf234b946b5b",
+  "lang": "en",
+  "name": "Darksteel Brute",
+  "collector_number": "108",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this artifact.)\n{3}: This artifact becomes a 2/2 Beast artifact creature until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1",
+  "id": "cbc27b24-f085-48b0-8757-cd11fbf25b91",
+  "lang": "en",
+  "name": "Darksteel Colossus",
+  "collector_number": "109",
+  "mana_cost": "{11}",
+  "cmc": 11.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature.)\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+  "power": "11",
+  "toughness": "11",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9b3bec05-441f-4fdf-8b51-69fa8613fcd4",
+  "id": "99078ecc-f50a-43e0-93c1-63240cd97bf7",
+  "lang": "en",
+  "name": "Darksteel Forge",
+  "collector_number": "110",
+  "mana_cost": "{9}",
+  "cmc": 9.0,
+  "type_line": "Artifact",
+  "oracle_text": "Artifacts you control have indestructible. (Effects that say \"destroy\" don't destroy them. Artifact creatures with indestructible can't be destroyed by damage.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "73010421-374f-458e-aa88-248ef8ae4f8b",
+  "id": "4d4fc3bf-a2c1-4a5f-a05e-b0a814c358bd",
+  "lang": "en",
+  "name": "Darksteel Gargoyle",
+  "collector_number": "111",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Indestructible"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "a2529491-7389-4cfa-92d2-145eda779603",
+  "id": "b02b9634-77e9-48ae-a6bf-859598d12c52",
+  "lang": "en",
+  "name": "Darksteel Ingot",
+  "collector_number": "112",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "431838a8-f020-4e4e-a6f4-2d4ca27c56df",
+  "id": "9c1bac5f-c41a-49f0-94b0-79653b6fa67a",
+  "lang": "en",
+  "name": "Darksteel Pendant",
+  "collector_number": "113",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{1}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bc483bab-14fb-498d-9310-9c070766c7ae",
+  "id": "1b2f1e30-7b30-4853-aeac-3b0933d4ac5e",
+  "lang": "en",
+  "name": "Darksteel Reactor",
+  "collector_number": "114",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\nAt the beginning of your upkeep, you may put a charge counter on this artifact.\nWhen this artifact has twenty or more charge counters on it, you win the game.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "8bdaa661-861b-4f91-83ea-467e34e11cc3",
+  "id": "01e8d67d-3b49-4158-b2bf-8dd0607de51f",
+  "lang": "en",
+  "name": "Death-Mask Duplicant",
+  "collector_number": "115",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "Imprint — {1}: Exile target creature card from your graveyard.\nAs long as a card exiled with this creature has flying, this creature has flying. The same is true for fear, first strike, double strike, haste, landwalk, protection, and trample.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ee38377f-8d3a-402e-a5d7-a01cfe3a5322",
+  "id": "41d40eb4-643a-4e22-a15f-eda45a48cfd6",
+  "lang": "en",
+  "name": "Demon's Horn",
+  "collector_number": "116",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a black spell, you may gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bd8d707d-1201-42c6-bce6-fbda12ce5ea8",
+  "id": "7a46bbcc-b287-47bb-b252-5dd3217f61a9",
+  "lang": "en",
+  "name": "Dragon's Claw",
+  "collector_number": "117",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a red spell, you may gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "45657f7f-9760-41f9-bcf7-9fbd2bbdb918",
+  "id": "3b60dc6a-3b38-4dde-9dd4-aa49a53f29ae",
+  "lang": "en",
+  "name": "Drill-Skimmer",
+  "collector_number": "118",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying\nThis creature has shroud as long as you control another artifact creature. (It can't be the target of spells or abilities.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "336d51cf-dcb3-4257-bd6c-926820a2f9de",
+  "id": "1df2f4fd-b96a-4537-93a4-38141b0fa577",
+  "lang": "en",
+  "name": "Dross Golem",
+  "collector_number": "119",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Affinity for Swamps (This spell costs {1} less to cast for each Swamp you control.)\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Affinity",
+   "Fear"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "205f6384-7203-42ed-bc0f-8803cf1f4514",
+  "id": "ef6870db-8aca-4aee-8e4d-c56a7d8dc242",
+  "lang": "en",
+  "name": "Eater of Days",
+  "collector_number": "120",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Leviathan",
+  "oracle_text": "Flying, trample\nWhen this creature enters, you skip your next two turns.",
+  "power": "9",
+  "toughness": "8",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "eab4241d-a0d8-4914-85a4-56bc4ff718f2",
+  "id": "2e03e05b-011b-4695-950b-98dd7643b8a0",
+  "lang": "en",
+  "name": "Gemini Engine",
+  "collector_number": "121",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Whenever this creature attacks, create a colorless Construct artifact creature token named Twin that's attacking. Its power is equal to this creature's power and its toughness is equal to this creature's toughness. Sacrifice the token at end of combat.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "150ab025-5cc3-4468-a724-bbba8838445d",
+  "id": "f0a66ded-c697-4bab-8abf-464185f32a70",
+  "lang": "en",
+  "name": "Genesis Chamber",
+  "collector_number": "122",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ef809e99-34a2-4471-8269-f56bf8037686",
+  "id": "0a21d76d-d86c-4348-be45-f65167d2b5a9",
+  "lang": "en",
+  "name": "Geth's Grimoire",
+  "collector_number": "123",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "Whenever an opponent discards a card, you may draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9ebd9ceb-05a4-4387-b63e-4c62ead2b98b",
+  "id": "a4f33c08-f3c3-4015-970d-ac0530f97c9c",
+  "lang": "en",
+  "name": "Heartseeker",
+  "collector_number": "124",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+1 and has \"{T}, Unattach Heartseeker: Destroy target creature.\"\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "id": "9d159d90-2f3b-4034-bb45-41448b67fe2e",
+  "lang": "en",
+  "name": "Juggernaut",
+  "collector_number": "125",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "14a21d8a-2097-4150-8af5-8c155049477a",
+  "id": "cc767637-627a-4ea2-873b-d8a80ccc925b",
+  "lang": "en",
+  "name": "Kraken's Eye",
+  "collector_number": "126",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a blue spell, you may gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d5f72164-441e-4e04-8b2b-0d6ab618d22e",
+  "id": "a7eab112-20a6-414f-84c9-678580485420",
+  "lang": "en",
+  "name": "Leonin Bola",
+  "collector_number": "127",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has \"{T}, Unattach Leonin Bola: Tap target creature.\"\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "600b9ab8-36dc-4f02-b48c-091348d132ac",
+  "id": "ca24a105-e32a-4b2c-99bf-cfd85bae6229",
+  "lang": "en",
+  "name": "Lich's Tomb",
+  "collector_number": "128",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "You don't lose the game for having 0 or less life.\nWhenever you lose life, sacrifice a permanent for each 1 life you lost. (Damage causes loss of life.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "52d8e70b-7e94-4e17-811f-70afe39ff9bd",
+  "id": "57ae2417-b859-4254-a3a5-6bff159447ca",
+  "lang": "en",
+  "name": "Memnarch",
+  "collector_number": "129",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact Creature — Wizard",
+  "oracle_text": "{1}{U}{U}: Target permanent becomes an artifact in addition to its other types. (This effect lasts indefinitely.)\n{3}{U}: Gain control of target artifact. (This effect lasts indefinitely.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+  "id": "e7e7f15a-074a-4137-88ca-e5d376d146fd",
+  "lang": "en",
+  "name": "Mycosynth Lattice",
+  "collector_number": "130",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "All permanents are artifacts in addition to their other types.\nAll cards that aren't on the battlefield, spells, and permanents are colorless.\nPlayers may spend mana as though it were mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "7432fbe1-dce6-4b3c-a6b4-764f4612a6b6",
+  "id": "0fb654ac-9bb0-465e-8878-5456c154274f",
+  "lang": "en",
+  "name": "Myr Landshaper",
+  "collector_number": "131",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Target land becomes an artifact in addition to its other types until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "46a07fdd-0ca3-4654-9caa-a88fae80c414",
+  "id": "4a1af62e-d566-4f39-a467-244602c9240b",
+  "lang": "en",
+  "name": "Myr Matrix",
+  "collector_number": "132",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\nMyr creatures get +1/+1.\n{5}: Create a 1/1 colorless Myr artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "3e922661-80df-4e84-a12a-524bc74e6c9d",
+  "id": "af0515cc-bf2d-4674-b339-4f4eefbc943d",
+  "lang": "en",
+  "name": "Myr Moonvessel",
+  "collector_number": "133",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "When this creature dies, add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "34062d79-457f-4af3-b9c6-cab2e4d17581",
+  "id": "d6fc3b76-bc51-49ce-8f3f-2314207be4a7",
+  "lang": "en",
+  "name": "Nemesis Mask",
+  "collector_number": "134",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "All creatures able to block equipped creature do so.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9c51d843-d155-44ed-ab1f-dfa2ff848f53",
+  "id": "4624fff2-e78f-4c13-a444-7e50586cb0b3",
+  "lang": "en",
+  "name": "Oxidda Golem",
+  "collector_number": "135",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Affinity for Mountains (This spell costs {1} less to cast for each Mountain you control.)\nHaste",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Affinity",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "505cb78d-b292-4d16-b3f2-110164b4cc93",
+  "id": "50e945b0-e919-41bb-9bc5-f71ad531e8f1",
+  "lang": "en",
+  "name": "Panoptic Mirror",
+  "collector_number": "136",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Imprint — {X}, {T}: You may exile an instant or sorcery card with mana value X from your hand.\nAt the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "c7b2188a-7571-48b8-ac66-ca741bf2e779",
+  "id": "64a86ec3-378f-4fca-b5f7-6dc02d47f7b9",
+  "lang": "en",
+  "name": "Razor Golem",
+  "collector_number": "137",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Affinity for Plains (This spell costs {1} less to cast for each Plains you control.)\nVigilance",
+  "power": "3",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Affinity",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4e734493-9cb8-4409-8a30-cc15d519a27e",
+  "id": "8330afd6-f43a-4955-a704-8f2b963cd0c6",
+  "lang": "en",
+  "name": "Serum Powder",
+  "collector_number": "138",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\nAny time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then draw that many cards. (You can do this in addition to taking mulligans.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "4fdd570f-dbe0-486f-9843-f77f80956307",
+  "id": "d3e09c8a-6c55-491b-96e9-6cf05f673ac3",
+  "lang": "en",
+  "name": "Shield of Kaldra",
+  "collector_number": "139",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipment named Sword of Kaldra, Shield of Kaldra, and Helm of Kaldra have indestructible.\nEquipped creature has indestructible. (Damage and effects that say \"destroy\" don't destroy it.)\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "65986c1b-8e51-4604-b685-d82fa7d1263a",
+  "id": "55318397-de3c-47ea-a088-72a24df5c8fa",
+  "lang": "en",
+  "name": "Skullclamp",
+  "collector_number": "140",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/-1.\nWhenever equipped creature dies, draw two cards.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ea7b0704-7715-4f8a-b32f-d2d2f3b36054",
+  "id": "36a3345d-1190-45f4-8191-897b4dcec376",
+  "lang": "en",
+  "name": "Spawning Pit",
+  "collector_number": "141",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Sacrifice a creature: Put a charge counter on this artifact.\n{1}, Remove two charge counters from this artifact: Create a 2/2 colorless Spawn artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "dbc2b0f9-73e8-41b7-9d64-07f86fbc5d6c",
+  "id": "9a6d2e20-3887-4996-adbe-304dff27dea6",
+  "lang": "en",
+  "name": "Specter's Shroud",
+  "collector_number": "142",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature deals combat damage to a player, that player discards a card.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "da50989e-4fd4-4353-afd5-9c1354330ec2",
+  "id": "4d193d4f-1beb-4938-b3fb-b2e96d0c9ec4",
+  "lang": "en",
+  "name": "Spellbinder",
+  "collector_number": "143",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Imprint — When this Equipment enters, you may exile an instant card from your hand.\nWhenever equipped creature deals combat damage to a player, you may copy the exiled card. If you do, you may cast the copy without paying its mana cost.\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1932a19a-0c2b-4d16-a2ba-34ed136d8e70",
+  "id": "b1269a34-cec6-4978-a109-592723cd80dc",
+  "lang": "en",
+  "name": "Spincrusher",
+  "collector_number": "144",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Whenever this creature blocks, put a +1/+1 counter on it.\nRemove a +1/+1 counter from this creature: This creature can't be blocked this turn.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bfdc6bbc-7402-40ae-91be-658afca2f145",
+  "id": "19239c7b-add3-4537-bdfd-a0f7d38d4d8e",
+  "lang": "en",
+  "name": "Spire Golem",
+  "collector_number": "145",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Affinity for Islands (This spell costs {1} less to cast for each Island you control.)\nFlying",
+  "power": "2",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "d17d071d-dbee-4d65-8435-137f35cd89ca",
+  "id": "3e4bd552-e629-41a4-868f-d656187317b7",
+  "lang": "en",
+  "name": "Sundering Titan",
+  "collector_number": "146",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy those lands.",
+  "power": "7",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "bf09b97b-9387-4b94-a3fc-00080881f052",
+  "id": "cfcb621d-5831-4b7c-b3e1-c321a6e10392",
+  "lang": "en",
+  "name": "Surestrike Trident",
+  "collector_number": "147",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has first strike and \"{T}, Unattach Surestrike Trident: This creature deals damage equal to its power to target player or planeswalker.\"\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "2ccdc60a-49a9-44b9-a7af-0ebf18b26785",
+  "id": "8eb613ee-8b8b-4a34-886c-6592b27672b3",
+  "lang": "en",
+  "name": "Sword of Fire and Ice",
+  "collector_number": "148",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from blue.\nWhenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "01c8a554-45a6-46ca-b40a-af0fd4529e40",
+  "id": "61d08a91-665e-458c-9b8f-4ebd5f54a0d6",
+  "lang": "en",
+  "name": "Sword of Light and Shadow",
+  "collector_number": "149",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from white and from black.\nWhenever equipped creature deals combat damage to a player, you gain 3 life and you may return up to one target creature card from your graveyard to your hand.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "0e4d2fbc-1b34-4501-9022-8ea800cb2d24",
+  "id": "cb4ab5e0-5f6b-422d-8ba7-9e0ce1450af8",
+  "lang": "en",
+  "name": "Talon of Pain",
+  "collector_number": "150",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a source you control other than this artifact deals damage to an opponent, put a charge counter on this artifact.\n{X}, {T}, Remove X charge counters from this artifact: It deals X damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "733c6e30-3c0c-41f0-b1e9-4c2eb76f7b82",
+  "id": "e9915977-bd6b-477a-a495-f7ddbbeb82eb",
+  "lang": "en",
+  "name": "Tangle Golem",
+  "collector_number": "151",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Affinity for Forests (This spell costs {1} less to cast for each Forest you control.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "6702fcdb-0b06-4b17-966a-3c5e033c3341",
+  "id": "eba0e921-b81a-4803-8e1b-f7ae556c1e6f",
+  "lang": "en",
+  "name": "Thought Dissector",
+  "collector_number": "152",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{X}, {T}: Target opponent reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice this artifact. Put the rest of the revealed cards into that player's graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "1a88a378-051c-42b4-bd0e-9c40ae8efea6",
+  "id": "84d23ce7-3880-40e7-985b-a8dce97ff77c",
+  "lang": "en",
+  "name": "Thunderstaff",
+  "collector_number": "153",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is untapped, if a creature would deal combat damage to you, prevent 1 of that damage.\n{2}, {T}: Attacking creatures get +1/+0 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "69d994f2-b8f6-425f-9655-977c2144d40c",
+  "id": "d465597a-362e-4bd0-b547-f11d8807e597",
+  "lang": "en",
+  "name": "Trinisphere",
+  "collector_number": "154",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "fb34fc00-e60d-41fc-9393-ca4248ec0a1c",
+  "id": "00cd61eb-a526-46db-8675-334663e0d63a",
+  "lang": "en",
+  "name": "Ur-Golem's Eye",
+  "collector_number": "155",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "f5677831-6ca9-4c7b-b02d-f44079c3f663",
+  "id": "a1ca55ec-d262-40d8-b654-40e177bcfd6e",
+  "lang": "en",
+  "name": "Voltaic Construct",
+  "collector_number": "156",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem Construct",
+  "oracle_text": "{2}: Untap target artifact creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "12a8adc4-927f-4314-b2ef-9c647ace68d5",
+  "id": "acf00de0-af24-4ef9-8ac2-135e6b53a8fd",
+  "lang": "en",
+  "name": "Vulshok Morningstar",
+  "collector_number": "157",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "b4931b44-815e-40b5-b239-682d350f3347",
+  "id": "1131c187-8fc3-4cee-9422-355ef6622de7",
+  "lang": "en",
+  "name": "Wand of the Elements",
+  "collector_number": "158",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice an Island: Create a 2/2 blue Elemental creature token with flying.\n{T}, Sacrifice a Mountain: Create a 3/3 red Elemental creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "b0394cf2-12a0-4d4f-87e0-fe8937e6faff",
+  "id": "6bf1b915-7790-43f4-b308-a80a1be6ec29",
+  "lang": "en",
+  "name": "Well of Lost Dreams",
+  "collector_number": "159",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "9ad4f730-a18e-4a7c-a468-a926c718c741",
+  "id": "ac4fdefd-8774-400d-bea6-4064d87383f1",
+  "lang": "en",
+  "name": "Whispersilk Cloak",
+  "collector_number": "160",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "846bedc3-a1e0-4f11-a095-85b60ad482da",
+  "id": "7bdb7e06-748c-4fc0-adc5-f8f2ec62029a",
+  "lang": "en",
+  "name": "Wirefly Hive",
+  "collector_number": "161",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Flip a coin. If you win the flip, create a 2/2 colorless Insect artifact creature token with flying named Wirefly. If you lose the flip, destroy all permanents named Wirefly.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "69476326-fda5-48c8-a506-e71eb7c81c2f",
+  "id": "482cdbe0-b865-4e09-bd30-61ab93739b53",
+  "lang": "en",
+  "name": "Wurm's Tooth",
+  "collector_number": "162",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a green spell, you may gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "40d45c02-6416-4e19-8fe3-0ddadf5ba627",
+  "id": "bf51c665-7823-4d6a-b1da-8c2d93dae10b",
+  "lang": "en",
+  "name": "Blinkmoth Nexus",
+  "collector_number": "163",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.\n{1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+  "id": "c5d0e808-d67b-4ea3-9c04-d20269fe692c",
+  "lang": "en",
+  "name": "Darksteel Citadel",
+  "collector_number": "164",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "Indestructible\n{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ },
+ {
+  "oracle_id": "ea53adbe-3f9a-4847-87c7-723ac2789918",
+  "id": "cf0e60c9-1548-4981-ada1-6656804a772e",
+  "lang": "en",
+  "name": "Mirrodin's Core",
+  "collector_number": "165",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Put a charge counter on this land.\n{T}, Remove a charge counter from this land: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dst",
+  "set_name": "Darksteel"
+ }
+]

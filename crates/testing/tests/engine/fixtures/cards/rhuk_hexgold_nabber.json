@@ -1,0 +1,184 @@
+{
+  "oracle_id": "06607cba-76ba-4145-a5b5-24d3428142ac",
+  "name": "Rhuk, Hexgold Nabber",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin",
+    "Rebel"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "AnyOf": [
+            {
+              "On": {
+                "kind": "Attacked",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        },
+                        "Equipped",
+                        {
+                          "Not": {
+                            "Source": "Itself"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "On": {
+                "kind": "ZoneChange",
+                "when": [
+                  {
+                    "From": "Battlefield"
+                  },
+                  {
+                    "To": "Graveyard"
+                  },
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        },
+                        "Equipped",
+                        {
+                          "Not": {
+                            "Source": "Itself"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Attach": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Subtype": [
+                          "Equipment"
+                        ]
+                      },
+                      {
+                        "AnyOf": [
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Subtype": [
+                                  "Equipment"
+                                ]
+                              },
+                              {
+                                "AttachedTo": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Is": "Triggering"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Subtype": [
+                                  "Equipment"
+                                ]
+                              },
+                              {
+                                "WasAttachedTo": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Is": "Triggering"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "to": "This"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

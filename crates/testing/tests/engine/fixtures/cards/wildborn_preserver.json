@@ -1,0 +1,113 @@
+{
+  "oracle_id": "55cec4bc-3de6-4c0d-a4cc-c5a30849fbda",
+  "name": "Wildborn Preserver",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Archer"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Source": "Itself"
+                      }
+                    },
+                    {
+                      "Not": {
+                        "Subtype": [
+                          "Human"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    "X"
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": {
+              "ReflexiveTrigger": {
+                "targets": [],
+                "effect": {
+                  "PutCounters": {
+                    "on": "This",
+                    "counter": "PlusOnePlusOne",
+                    "count": "X"
+                  }
+                }
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever another non-Human creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

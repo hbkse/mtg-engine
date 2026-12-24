@@ -1,0 +1,243 @@
+{
+  "oracle_id": "d097991c-41df-47de-a439-57a0693b9581",
+  "name": "Tezzeret, Master of the Bridge",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Tezzeret"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 5,
+  "abilities": [
+    {
+      "Static": {
+        "SpellsYouCastHave": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Creature",
+                  "Planeswalker"
+                ]
+              }
+            ]
+          },
+          "ability": {
+            "Affinity": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Artifact"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 2
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Players": "EachOpponent"
+                },
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Artifact"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                }
+              }
+            },
+            {
+              "GainLife": {
+                "player": "Controller",
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Artifact"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+2: Tezzeret deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -3
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ReturnToHand": {
+            "Target": 0
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−3: Return target artifact card from your graveyard to your hand.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -8
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": {
+                      "Fixed": 10
+                    }
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "PutOntoBattlefield": {
+                "what": {
+                  "Matching": {
+                    "zone": "Exile",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact"
+                        ]
+                      },
+                      {
+                        "Last": "Moved"
+                      }
+                    ]
+                  }
+                },
+                "owner_controls": false,
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−8: Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

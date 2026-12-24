@@ -1,0 +1,4098 @@
+[
+ {
+  "oracle_id": "fc734a75-93bf-448b-b347-810ae835fe49",
+  "id": "f99837b3-b487-43bb-846b-7a0e8afb6eef",
+  "lang": "en",
+  "name": "Archangel's Light",
+  "collector_number": "1",
+  "mana_cost": "{7}{W}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 2 life for each card in your graveyard, then shuffle your graveyard into your library.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1ecd7248-ff28-4e12-b72a-0cb279ec7561",
+  "id": "b593f544-2d82-4237-b9a9-88503b5036cc",
+  "lang": "en",
+  "name": "Bar the Door",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +0/+4 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "59674589-b174-4150-b8d6-30d25c5ead4c",
+  "id": "9e39da2a-814a-46bb-a1ca-fc5532ece842",
+  "lang": "en",
+  "name": "Break of Day",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +1/+1 until end of turn.\nFateful hour — If you have 5 or less life, those creatures gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1ae88ba6-4973-45d1-a251-4d924ab4bc73",
+  "id": "d7440288-6c55-4502-bf20-3c5b50a2de5a",
+  "lang": "en",
+  "name": "Burden of Guilt",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{1}: Tap enchanted creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "6659fae5-09d9-4095-8de3-643afd6ad3be",
+  "id": "b737a959-e974-4b2a-8dca-a257da6084b0",
+  "lang": "en",
+  "name": "Curse of Exhaustion",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura Curse",
+  "oracle_text": "Enchant player\nEnchanted player can't cast more than one spell each turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e84164cf-c3bf-45ae-9a0a-9dfeacd36768",
+  "id": "c342e1da-7ab9-4e29-96e6-77d820a45ede",
+  "lang": "en",
+  "name": "Elgaud Inquisitor",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhen this creature dies, create a 1/1 white Spirit creature token with flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "dd3cc9e5-b99a-429c-baeb-663a7af70081",
+  "id": "65eb5920-3b03-4300-bc77-0fba5e6abe69",
+  "lang": "en",
+  "name": "Faith's Shield",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target permanent you control gains protection from the color of your choice until end of turn.\nFateful hour — If you have 5 or less life, instead you and each permanent you control gain protection from the color of your choice until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+  "id": "9cfa554b-ee6d-4d4e-aabc-fe7bc6b25236",
+  "lang": "en",
+  "name": "Gather the Townsfolk",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 white Human creature tokens.\nFateful hour — If you have 5 or less life, create five of those tokens instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "99a4f104-c358-442a-8273-6fe94286edb5",
+  "id": "05d8de75-b169-4426-94a4-b19cdfdffd89",
+  "lang": "en",
+  "name": "Gavony Ironwright",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Fateful hour — As long as you have 5 or less life, other creatures you control get +1/+4.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b34449d1-eab2-4be1-8351-568dc5ced7c3",
+  "id": "0b1be91a-cdec-4933-b834-0a7838abb9b8",
+  "lang": "en",
+  "name": "Hollowhenge Spirit",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhen this creature enters, remove target attacking or blocking creature from combat.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "7a5ff4d4-27b7-47d4-ba88-970c63c4e3fb",
+  "id": "87b5de81-65a6-4a74-8a71-767b92e89e91",
+  "lang": "en",
+  "name": "Increasing Devotion",
+  "collector_number": "11",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create five 1/1 white Human creature tokens. If this spell was cast from a graveyard, create ten of those tokens instead.\nFlashback {7}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "0b8c3337-04dd-4798-8203-6d8b8cfb936b",
+  "id": "891a92d7-9ccf-4de1-8286-aa5254f27ba9",
+  "lang": "en",
+  "name": "Lingering Souls",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 white Spirit creature tokens with flying.\nFlashback {1}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "bf28a2ed-cad7-48a7-9dec-06e43af73e9c",
+  "id": "cb09041b-4d09-4cae-9e85-b859edae885b",
+  "lang": "en",
+  "name": "Loyal Cathar // Unhallowed Cathar",
+  "collector_number": "13",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier // Creature — Zombie Soldier",
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Loyal Cathar",
+    "mana_cost": "{W}{W}",
+    "type_line": "Creature — Human Soldier",
+    "oracle_text": "Vigilance\nWhen this creature dies, return it to the battlefield transformed under your control at the beginning of the next end step.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "W"
+    ]
+   },
+   {
+    "name": "Unhallowed Cathar",
+    "mana_cost": "",
+    "type_line": "Creature — Zombie Soldier",
+    "oracle_text": "This creature can't block.",
+    "power": "2",
+    "toughness": "1",
+    "colors": [
+     "B"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f5430b0e-e77f-47b8-ae6d-30bcff4d7e35",
+  "id": "2264b760-c527-470d-bad0-d8baaf543631",
+  "lang": "en",
+  "name": "Midnight Guard",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever another creature enters, untap this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e059122d-b8d6-4878-bebb-e20ce6311d68",
+  "id": "08aea6e3-c8a8-4964-b95d-4c639da55de1",
+  "lang": "en",
+  "name": "Niblis of the Mist",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, you may tap target creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3ea7a555-d6fa-4cc9-9348-784e6f9a8cfc",
+  "id": "11bf2ff7-0f8d-47ea-adfd-af299e793a37",
+  "lang": "en",
+  "name": "Niblis of the Urn",
+  "collector_number": "16",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may tap target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "4620bfa8-7198-44ae-a162-51a19ca0f555",
+  "id": "d7e2c5a4-cf92-46bd-9033-8036436488cb",
+  "lang": "en",
+  "name": "Ray of Revelation",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target enchantment.\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "59f10ddb-8287-4d2c-8c60-1080b108fa78",
+  "id": "5385925d-05ad-4f2e-bd2c-8de6c088ed05",
+  "lang": "en",
+  "name": "Requiem Angel",
+  "collector_number": "18",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhenever another non-Spirit creature you control dies, create a 1/1 white Spirit creature token with flying.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c623bc4b-7fc1-4bc1-84e9-71c301dd402f",
+  "id": "96865440-01ad-40f2-90d7-9ecd0b4efecc",
+  "lang": "en",
+  "name": "Sanctuary Cat",
+  "collector_number": "19",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a375b935-c02b-44bc-a942-37c5de58b1e4",
+  "id": "e00ae92c-af6d-4a00-b102-c6d3bcc394b4",
+  "lang": "en",
+  "name": "Séance",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each upkeep, you may exile target creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a Spirit in addition to its other types. Exile it at the beginning of the next end step.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5a7ecb5c-9b22-4d2c-b851-db92c1d3c745",
+  "id": "54528722-a6aa-4567-9cd1-e4a97adec7d0",
+  "lang": "en",
+  "name": "Silverclaw Griffin",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying, first strike",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "bc730e60-b9c2-4c49-b97b-2878be105b04",
+  "id": "2a28abc1-3e75-4db4-baa1-b47abdb7453b",
+  "lang": "en",
+  "name": "Skillful Lunge",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 and gains first strike until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "dbe28518-d795-4bc5-afa6-63c696c86fca",
+  "id": "a51b792c-b987-49b6-9cc6-80d613c7d065",
+  "lang": "en",
+  "name": "Sudden Disappearance",
+  "collector_number": "23",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile all nonland permanents target player controls. Return the exiled cards to the battlefield under their owner's control at the beginning of the next end step.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+  "id": "824423ff-6441-4be6-b754-810adf9ca6a2",
+  "lang": "en",
+  "name": "Thalia, Guardian of Thraben",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "First strike\nNoncreature spells cost {1} more to cast.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e05e70cd-7af3-428e-82e3-73418914d727",
+  "id": "066a9312-a5b2-4fc5-b46d-e0c9020583a5",
+  "lang": "en",
+  "name": "Thraben Doomsayer",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Create a 1/1 white Human creature token.\nFateful hour — As long as you have 5 or less life, other creatures you control get +2/+2.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "67247945-17b7-4cb8-ba65-d0dfec367b77",
+  "id": "f8cc36df-040b-4f29-bcc1-f5600803f71d",
+  "lang": "en",
+  "name": "Thraben Heretic",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Exile target creature card from a graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c174dcbb-03a0-439c-b3d8-ed61bd46dc67",
+  "id": "de6ce6aa-e19f-4299-9807-e68920e63c73",
+  "lang": "en",
+  "name": "Artful Dodge",
+  "collector_number": "27",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature can't be blocked this turn.\nFlashback {U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "20c20c86-4435-49e0-bbf3-b51c49c2eadd",
+  "id": "e21ae024-d565-48a1-8004-5aa320a5d24d",
+  "lang": "en",
+  "name": "Beguiler of Wills",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "31be5bf4-9950-456c-8365-74b48e132ef5",
+  "id": "c4a75cef-9551-45e2-b1ff-80662c76ec20",
+  "lang": "en",
+  "name": "Bone to Ash",
+  "collector_number": "29",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c2fb8d4c-b973-42a0-9e9c-7abd5cc2c22e",
+  "id": "ee35f96c-6060-4456-897e-27b74c8c2137",
+  "lang": "en",
+  "name": "Call to the Kindred",
+  "collector_number": "30",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may look at the top five cards of your library. If you do, you may put a creature card that shares a creature type with enchanted creature from among them onto the battlefield, then you put the rest of those cards on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5c902588-b16e-4679-b89e-7b11c928061f",
+  "id": "6e604b2e-f257-465d-9342-6eb55b2334c5",
+  "lang": "en",
+  "name": "Chant of the Skifsang",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -13/-0.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "cd1677e4-c356-43cd-9766-5fb8a1e64249",
+  "id": "0abd6534-92bb-44e3-88c2-6709f1a4f29c",
+  "lang": "en",
+  "name": "Chill of Foreboding",
+  "collector_number": "32",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player mills five cards.\nFlashback {7}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flashback",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "16de96d0-a58e-42a7-9a13-45358542a246",
+  "id": "d3ec2c57-8e67-472d-8f2e-0492d311f130",
+  "lang": "en",
+  "name": "Counterlash",
+  "collector_number": "33",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. You may cast a spell that shares a card type with it from your hand without paying its mana cost.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c99bac4b-7eec-4fdf-b344-0cf9639ff073",
+  "id": "147dbe42-665a-4e21-b405-d17554d5efcf",
+  "lang": "en",
+  "name": "Curse of Echoes",
+  "collector_number": "34",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura Curse",
+  "oracle_text": "Enchant player\nWhenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+  "id": "4a1340f1-85a4-4551-9871-bb00db6d97a8",
+  "lang": "en",
+  "name": "Divination",
+  "collector_number": "35",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "ab5ebae2-cd77-4a7d-a93b-8042cd486429",
+  "id": "b715da2e-c816-4c14-8522-811c97c66fed",
+  "lang": "en",
+  "name": "Dungeon Geists",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's untap step for as long as you control this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e8fa9455-92ac-46e0-bb34-4175c3c66fee",
+  "id": "68ac8b5f-4d95-43fc-bf23-10247986a746",
+  "lang": "en",
+  "name": "Geralf's Mindcrusher",
+  "collector_number": "37",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Horror",
+  "oracle_text": "When this creature enters, target player mills five cards.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Undying",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5a6bbc45-6cb8-40ff-9f7c-7b2c5713dd78",
+  "id": "27f92b74-86bb-4bb3-8f78-640984698f28",
+  "lang": "en",
+  "name": "Griptide",
+  "collector_number": "38",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target creature on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e91e7f62-0788-445e-ba93-2c9d233ec3ab",
+  "id": "de766c12-eb2c-466a-8630-8242a153eb1f",
+  "lang": "en",
+  "name": "Havengul Runebinder",
+  "collector_number": "39",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{U}, {T}, Exile a creature card from your graveyard: Create a 2/2 black Zombie creature token, then put a +1/+1 counter on each Zombie creature you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "203365d4-4793-47af-840e-418bd5569d50",
+  "id": "ca63f9a2-381e-4c84-b0bb-3acd9445b4db",
+  "lang": "en",
+  "name": "Headless Skaab",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "As an additional cost to cast this spell, exile a creature card from your graveyard.\nThis creature enters tapped.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "11293f96-3263-45e5-89fc-850df6b25a63",
+  "id": "13f5bcdc-70bb-4d67-99e1-282f166ee4bf",
+  "lang": "en",
+  "name": "Increasing Confusion",
+  "collector_number": "41",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills X cards. If this spell was cast from a graveyard, that player mills twice that many cards instead.\nFlashback {X}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flashback",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b7cfbfa1-dd38-47ff-9138-fa6b247afc11",
+  "id": "281a685a-bd02-43bf-8700-2207c65bbbb1",
+  "lang": "en",
+  "name": "Mystic Retrieval",
+  "collector_number": "42",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target instant or sorcery card from your graveyard to your hand.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "379ef166-a29f-4715-8ce4-9d7d567e4e91",
+  "id": "174a1d08-cd79-43d6-897f-3ee9a682d15e",
+  "lang": "en",
+  "name": "Nephalia Seakite",
+  "collector_number": "43",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "10391bcb-0932-49a0-8d47-e06e3c10dd68",
+  "id": "0686843d-6d1e-4488-8c17-7c986a154195",
+  "lang": "en",
+  "name": "Niblis of the Breath",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\n{U}, {T}: You may tap or untap target creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5089cd0f-1338-4ecd-bb1b-664d7e72f8fc",
+  "id": "b3304cab-0dc9-47e4-ac68-00974b64f5a0",
+  "lang": "en",
+  "name": "Relentless Skaabs",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "As an additional cost to cast this spell, exile a creature card from your graveyard.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f7a4458a-7e8a-46bb-b62d-991c606c7a15",
+  "id": "914837df-c255-4cea-9255-b05f218fd9f8",
+  "lang": "en",
+  "name": "Saving Grasp",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature you own to your hand.\nFlashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c339982a-45d6-4c1a-aefc-c72427b40744",
+  "id": "3c40a2c7-df7a-41a6-a49e-5f7db808b810",
+  "lang": "en",
+  "name": "Screeching Skaab",
+  "collector_number": "47",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, mill two cards.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b9720c63-5aa7-4fb8-8d71-8f55d8b1337b",
+  "id": "c982d679-581d-43e1-acd0-db77eb0987c2",
+  "lang": "en",
+  "name": "Secrets of the Dead",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a spell from your graveyard, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e8dd4341-e7e5-49f7-b173-e4c3195e3334",
+  "id": "435c5218-46b3-456a-aedf-d9586a4bd0a3",
+  "lang": "en",
+  "name": "Shriekgeist",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player mills two cards.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "98950aaf-d0b8-420b-9e6a-c7d07d0f8588",
+  "id": "f500cb95-d5ea-4cf2-920a-f1df45a9059b",
+  "lang": "en",
+  "name": "Soul Seizer // Ghastly Haunting",
+  "collector_number": "50",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit // Enchantment — Aura",
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Soul Seizer",
+    "mana_cost": "{3}{U}{U}",
+    "type_line": "Creature — Spirit",
+    "oracle_text": "Flying\nWhen this creature deals combat damage to a player, you may transform it. If you do, attach it to target creature that player controls.",
+    "power": "1",
+    "toughness": "3",
+    "colors": [
+     "U"
+    ]
+   },
+   {
+    "name": "Ghastly Haunting",
+    "mana_cost": "",
+    "type_line": "Enchantment — Aura",
+    "oracle_text": "Enchant creature\nYou control enchanted creature.",
+    "colors": [
+     "U"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b5027d79-83e9-437a-baae-03cc3a13a608",
+  "id": "040eddb0-fca2-41eb-ab07-c48d49385973",
+  "lang": "en",
+  "name": "Stormbound Geist",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Undying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "83101ba8-a569-4827-8c53-9ca0dfcd59a7",
+  "id": "88bf1ebb-9d85-4b9b-a614-c7f965c0893d",
+  "lang": "en",
+  "name": "Thought Scour",
+  "collector_number": "52",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player mills two cards.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "10e19453-84fb-4845-8db0-c9da52847e09",
+  "id": "c9e9f552-34b6-43a5-8ef8-9d5208f4cae0",
+  "lang": "en",
+  "name": "Tower Geist",
+  "collector_number": "53",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "10edf7e0-d6be-4510-819f-8834bedfba41",
+  "id": "bb1c6379-69d5-48aa-8d06-257c0592794e",
+  "lang": "en",
+  "name": "Black Cat",
+  "collector_number": "54",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Cat",
+  "oracle_text": "When this creature dies, target opponent discards a card at random.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "29328bcb-e991-4095-9439-f493c8fa3f82",
+  "id": "7c5a3c09-5656-4975-ba03-2d809903ed18",
+  "lang": "en",
+  "name": "Chosen of Markov // Markov's Servant",
+  "collector_number": "55",
+  "cmc": 3.0,
+  "type_line": "Creature — Human // Creature — Vampire",
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Chosen of Markov",
+    "mana_cost": "{2}{B}",
+    "type_line": "Creature — Human",
+    "oracle_text": "{T}, Tap an untapped Vampire you control: Transform this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "B"
+    ]
+   },
+   {
+    "name": "Markov's Servant",
+    "mana_cost": "",
+    "type_line": "Creature — Vampire",
+    "oracle_text": "",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "B"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b03c7c8d-8206-45cd-8ead-8f7b35c03a7a",
+  "id": "c531d218-ff1c-4333-a19d-446d709b1e28",
+  "lang": "en",
+  "name": "Curse of Misfortunes",
+  "collector_number": "56",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura Curse",
+  "oracle_text": "Enchant player\nAt the beginning of your upkeep, you may search your library for a Curse card that doesn't have the same name as a Curse attached to enchanted player, put it onto the battlefield attached to that player, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "ffe3ad06-50d8-4ca3-a1f7-aa31dc2c486e",
+  "id": "a23ed5d1-44dc-4733-9e01-65fbc5dc02f2",
+  "lang": "en",
+  "name": "Curse of Thirst",
+  "collector_number": "57",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura Curse",
+  "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, this Aura deals damage to that player equal to the number of Curses attached to them.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f9cdaecd-9621-4a9a-888e-748ecfe551fd",
+  "id": "271bc29e-d33f-4c21-a3ee-b2c6b5c9015e",
+  "lang": "en",
+  "name": "Deadly Allure",
+  "collector_number": "58",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gains deathtouch until end of turn and must be blocked this turn if able.\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "aac711d1-2fa0-42f9-9eda-a1642f3ff016",
+  "id": "0643fb9a-8284-4dfc-836a-c2c69ef09f32",
+  "lang": "en",
+  "name": "Death's Caress",
+  "collector_number": "59",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. If that creature was a Human, you gain life equal to its toughness.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f578a5e0-77e2-4c35-90b2-6628ed9b218e",
+  "id": "5e81d6ed-2141-4177-9ded-680fff65b39e",
+  "lang": "en",
+  "name": "Falkenrath Torturer",
+  "collector_number": "60",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Sacrifice a creature: This creature gains flying until end of turn. If the sacrificed creature was a Human, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "46027ca0-9d06-42b3-8012-124861c6b558",
+  "id": "98d45316-b44a-4cf6-8cbe-b02fe6545141",
+  "lang": "en",
+  "name": "Farbog Boneflinger",
+  "collector_number": "61",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, target creature gets -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3891a3b6-d8ac-4cd3-b2f6-d6d786e89a67",
+  "id": "38167118-f5b3-4e07-8060-b170b49cff9e",
+  "lang": "en",
+  "name": "Fiend of the Shadows",
+  "collector_number": "62",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire Wizard",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player exiles a card from their hand. You may play that card for as long as it remains exiled.\nSacrifice a Human: Regenerate this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "740f9740-aaa7-4061-86f5-85be79742541",
+  "id": "bffaad78-97ff-431f-bfb0-e96c7558f974",
+  "lang": "en",
+  "name": "Geralf's Messenger",
+  "collector_number": "63",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature enters tapped.\nWhen this creature enters, target opponent loses 2 life.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "09ff28b1-b6c9-48e6-b12e-2f0e644f709f",
+  "id": "48d73cb5-22ac-43df-9c4b-0c860bb80b3e",
+  "lang": "en",
+  "name": "Gravecrawler",
+  "collector_number": "64",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature can't block.\nYou may cast this card from your graveyard as long as you control a Zombie.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "cc94462f-a207-4fdb-8704-aa979c244cab",
+  "id": "3c0c266b-9ef5-4de2-a358-65739de41491",
+  "lang": "en",
+  "name": "Gravepurge",
+  "collector_number": "65",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "ecdae60b-c594-4e70-909b-83483104a42c",
+  "id": "d0a9d733-24b6-49ed-a15a-c00285eea4b2",
+  "lang": "en",
+  "name": "Gruesome Discovery",
+  "collector_number": "66",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.\nMorbid — If a creature died this turn, instead that player reveals their hand, you choose two cards from it, then that player discards those cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morbid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "70f3d545-d114-485d-8d8b-4a93b2393c41",
+  "id": "9cf96a6c-8481-4954-b149-7153b80480be",
+  "lang": "en",
+  "name": "Harrowing Journey",
+  "collector_number": "67",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws three cards and loses 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1c145f2d-8345-4902-b869-afb70145dec7",
+  "id": "fbe999ed-b419-440c-9189-1046f43d7b87",
+  "lang": "en",
+  "name": "Highborn Ghoul",
+  "collector_number": "68",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "09027657-bc9a-4702-88c1-e5b3534ad188",
+  "id": "c8f508dc-7c7d-47e8-a4ef-0e8fd99cbd74",
+  "lang": "en",
+  "name": "Increasing Ambition",
+  "collector_number": "69",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card and put that card into your hand. If this spell was cast from a graveyard, instead search your library for two cards and put those cards into your hand. Then shuffle.\nFlashback {7}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5d27c63e-d1ef-48af-b51d-01ebc6daeac9",
+  "id": "801b124d-3546-4882-a6e1-c9c353628a18",
+  "lang": "en",
+  "name": "Mikaeus, the Unhallowed",
+  "collector_number": "70",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Zombie Cleric",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever a Human deals damage to you, destroy it.\nOther non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "18932bb9-e054-4ad6-80c8-d2f177312da0",
+  "id": "6aef77b3-4b38-4902-9f7a-dc18b5bb9da9",
+  "lang": "en",
+  "name": "Ravenous Demon // Archdemon of Greed",
+  "collector_number": "71",
+  "cmc": 5.0,
+  "type_line": "Creature — Demon // Creature — Demon",
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Ravenous Demon",
+    "mana_cost": "{3}{B}{B}",
+    "type_line": "Creature — Demon",
+    "oracle_text": "Sacrifice a Human: Transform this creature. Activate only as a sorcery.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "B"
+    ]
+   },
+   {
+    "name": "Archdemon of Greed",
+    "mana_cost": "",
+    "type_line": "Creature — Demon",
+    "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a Human. If you can't, tap this creature and it deals 9 damage to you.",
+    "power": "9",
+    "toughness": "9",
+    "colors": [
+     "B"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "95ff3ba5-cbd2-4723-9498-3fc6df5be973",
+  "id": "4defdead-19fa-4535-9f71-8808388b0332",
+  "lang": "en",
+  "name": "Reap the Seagraf",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 2/2 black Zombie creature token.\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "8791adf7-16b5-4692-9eaa-0d0c58867d9d",
+  "id": "018bd4ae-cdea-410d-9ce6-6a70f12de966",
+  "lang": "en",
+  "name": "Sightless Ghoul",
+  "collector_number": "73",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Soldier",
+  "oracle_text": "This creature can't block.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "38ea058d-f8cd-4bd9-9142-8f0d3d56d571",
+  "id": "274976b0-2bb5-46e6-b62e-b50d80a77e28",
+  "lang": "en",
+  "name": "Skirsdag Flayer",
+  "collector_number": "74",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{3}{B}, {T}, Sacrifice a Human: Destroy target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "bc1c2203-4cc6-4131-9d3c-6f3da88b97ce",
+  "id": "ea0a94fe-11d6-48a7-9195-2cb5eff4b962",
+  "lang": "en",
+  "name": "Spiteful Shadows",
+  "collector_number": "75",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature is dealt damage, it deals that much damage to its controller.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+  "id": "09666671-601e-4fca-bdfb-fb288bf2672c",
+  "lang": "en",
+  "name": "Tragic Slip",
+  "collector_number": "76",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn.\nMorbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morbid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3ceaeb1b-8b25-453d-ac09-e466cfdd9c77",
+  "id": "325f2243-54fd-484b-a742-166cea7ec179",
+  "lang": "en",
+  "name": "Undying Evil",
+  "collector_number": "77",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains undying until end of turn. (When it dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1fcf95d7-fd70-474b-be0a-e43502633556",
+  "id": "d03c64a7-37d2-4d8f-bd7a-9435bc2f4101",
+  "lang": "en",
+  "name": "Vengeful Vampire",
+  "collector_number": "78",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Undying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e850743e-e4c4-4a09-b797-d5f688b51451",
+  "id": "f533fbfa-42ae-4e27-92a4-9936bcd2a5f4",
+  "lang": "en",
+  "name": "Wakedancer",
+  "collector_number": "79",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Morbid — When this creature enters, if a creature died this turn, create a 2/2 black Zombie creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morbid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "8241277d-654f-4985-9d49-a22c1e59eec2",
+  "id": "fe662a08-a8b1-4f25-b7c0-dca1c7ad7271",
+  "lang": "en",
+  "name": "Zombie Apocalypse",
+  "collector_number": "80",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all Zombie creature cards from your graveyard to the battlefield tapped, then destroy all Humans.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "52adc761-1a0a-43d1-a706-41a92bb7880c",
+  "id": "a2c044c0-3625-4bdf-9445-b462394cecae",
+  "lang": "en",
+  "name": "Afflicted Deserter // Werewolf Ransacker",
+  "collector_number": "81",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "uncommon",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Afflicted Deserter",
+    "mana_cost": "{3}{R}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "3",
+    "toughness": "2",
+    "colors": [
+     "R"
+    ]
+   },
+   {
+    "name": "Werewolf Ransacker",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "Whenever this creature transforms into Werewolf Ransacker, you may destroy target artifact. If that artifact is put into a graveyard this way, this creature deals 3 damage to that artifact's controller.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "5",
+    "toughness": "4",
+    "colors": [
+     "R"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "cfc023e0-9e9d-48ac-bfb5-74bfd5977dee",
+  "id": "e2ec168a-3e4f-4527-901a-bc28cc28d125",
+  "lang": "en",
+  "name": "Alpha Brawl",
+  "collector_number": "82",
+  "mana_cost": "{6}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature an opponent controls deals damage equal to its power to each other creature that player controls, then each of those creatures deals damage equal to its power to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "fc401d42-80fa-4a17-937a-c230e9317543",
+  "id": "634d59b8-6046-4796-95c5-eec75a239986",
+  "lang": "en",
+  "name": "Blood Feud",
+  "collector_number": "83",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature fights another target creature. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c8e9bec0-43e5-4e84-9e0e-5f3db362f1e4",
+  "id": "47773da8-afe4-43e1-8355-6ab51451ee00",
+  "lang": "en",
+  "name": "Burning Oil",
+  "collector_number": "84",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Burning Oil deals 3 damage to target attacking or blocking creature.\nFlashback {3}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3383a72f-fb83-4b9a-aca6-b736ed929c2e",
+  "id": "9dc4ac6f-0005-47f8-bee9-10429cc542e4",
+  "lang": "en",
+  "name": "Curse of Bloodletting",
+  "collector_number": "85",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura Curse",
+  "oracle_text": "Enchant player\nIf a source would deal damage to enchanted player, it deals double that damage to that player instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant",
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "6a207599-188f-49fc-8932-1974fc716f0b",
+  "id": "769ea5e9-6d05-4bc6-8f14-00eb2532c8b5",
+  "lang": "en",
+  "name": "Erdwal Ripper",
+  "collector_number": "86",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Haste\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+  "id": "a1b0da17-d595-441d-811c-a2d28d2bb232",
+  "lang": "en",
+  "name": "Faithless Looting",
+  "collector_number": "87",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards, then discard two cards.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "205bcab6-8b6b-4d09-9890-0b7391d59788",
+  "id": "6d94aaa4-c2fd-4714-9198-8415158b9c4d",
+  "lang": "en",
+  "name": "Fires of Undeath",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Fires of Undeath deals 2 damage to any target.\nFlashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "ba9f3c5d-556f-48d1-8d87-723f7893cfcd",
+  "id": "ffb17c3f-0154-49ee-bb5f-cd1df8546871",
+  "lang": "en",
+  "name": "Flayer of the Hatebound",
+  "collector_number": "89",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\nWhenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "24227761-b50e-4b9e-93a2-e82d053b3e3d",
+  "id": "cf1ab466-44bb-45d5-a94f-21b8924f0d89",
+  "lang": "en",
+  "name": "Fling",
+  "collector_number": "90",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "be7a38a3-c27f-4917-a59c-763d0b36e427",
+  "id": "63b565a5-d706-47b4-bfa2-deebcc0e2e60",
+  "lang": "en",
+  "name": "Forge Devil",
+  "collector_number": "91",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "When this creature enters, it deals 1 damage to target creature and 1 damage to you.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "4b8fb8dc-f1c5-4994-8a58-4849e7e85539",
+  "id": "e9fd8895-9282-44d3-969f-b0529eb3bc07",
+  "lang": "en",
+  "name": "Heckling Fiends",
+  "collector_number": "92",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "{2}{R}: Target creature attacks this turn if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f02557b0-f422-48cb-875e-2c814c39967d",
+  "id": "0ec8d800-7f06-44e0-b22d-cdff0a9b153d",
+  "lang": "en",
+  "name": "Hellrider",
+  "collector_number": "93",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Haste\nWhenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "8287306b-47d3-4e95-aa39-551f949d687c",
+  "id": "b6edac85-78e7-4e90-b538-b67c88bb5c62",
+  "lang": "en",
+  "name": "Hinterland Hermit // Hinterland Scourge",
+  "collector_number": "94",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Hinterland Hermit",
+    "mana_cost": "{1}{R}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "2",
+    "toughness": "1",
+    "colors": [
+     "R"
+    ]
+   },
+   {
+    "name": "Hinterland Scourge",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "This creature must be blocked if able.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "3",
+    "toughness": "2",
+    "colors": [
+     "R"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a5ca7bd9-0964-405f-adb9-7c27153595e6",
+  "id": "d13afe4a-4a3d-42ae-ac0a-b789364c7e7e",
+  "lang": "en",
+  "name": "Increasing Vengeance",
+  "collector_number": "95",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that spell twice instead. You may choose new targets for the copies.\nFlashback {3}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "774e474a-f2a1-4b62-8cfe-40ad509f9062",
+  "id": "122163dd-e070-48af-8036-e9850541d138",
+  "lang": "en",
+  "name": "Markov Blademaster",
+  "collector_number": "96",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "2279005d-5434-49ce-b16a-212759c5775a",
+  "id": "5035276f-31b9-4dd3-9ec8-42a664bdbd5c",
+  "lang": "en",
+  "name": "Markov Warlord",
+  "collector_number": "97",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, up to two target creatures can't block this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f94cb722-7e46-4569-b474-9654ecf7ec14",
+  "id": "b150d71f-11c9-40d6-a461-4967ef437315",
+  "lang": "en",
+  "name": "Mondronen Shaman // Tovolar's Magehunter",
+  "collector_number": "98",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Shaman Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "rare",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Mondronen Shaman",
+    "mana_cost": "{3}{R}",
+    "type_line": "Creature — Human Shaman Werewolf",
+    "oracle_text": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "3",
+    "toughness": "2",
+    "colors": [
+     "R"
+    ]
+   },
+   {
+    "name": "Tovolar's Magehunter",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "Whenever an opponent casts a spell, this creature deals 2 damage to that player.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "5",
+    "toughness": "5",
+    "colors": [
+     "R"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e0cd4619-9a83-41f2-a349-358feaf2ef2f",
+  "id": "92503118-b37b-4c52-b40a-487f6ad695ef",
+  "lang": "en",
+  "name": "Moonveil Dragon",
+  "collector_number": "99",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: Each creature you control gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c804157e-2911-4973-83bf-f5befc09065d",
+  "id": "7d4cdf4a-2d55-4769-8c51-bc86c13000ef",
+  "lang": "en",
+  "name": "Nearheath Stalker",
+  "collector_number": "100",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b97ccb69-e76c-4962-91ca-c7fd857140e8",
+  "id": "9722f20c-e0d9-4165-8cd5-4abadc5378eb",
+  "lang": "en",
+  "name": "Pyreheart Wolf",
+  "collector_number": "101",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Whenever this creature attacks, creatures you control gain menace until end of turn. (They can't be blocked except by two or more creatures.)\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e788e9dd-449d-495b-adad-6d49e408b003",
+  "id": "b3c7c972-5a11-4709-b3ef-e2acb3b51dd9",
+  "lang": "en",
+  "name": "Russet Wolves",
+  "collector_number": "102",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "6f9bce77-f7f0-453b-86cd-1e6bd71980a3",
+  "id": "05c4338d-e5c0-46b4-ab16-1f9aa97b4026",
+  "lang": "en",
+  "name": "Scorch the Fields",
+  "collector_number": "103",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Scorch the Fields deals 1 damage to each Human creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "9853d789-b048-4cba-a64d-db2694ca9173",
+  "id": "0f5223b4-e0d1-4fc6-a363-ebcdfeee56d1",
+  "lang": "en",
+  "name": "Shattered Perception",
+  "collector_number": "104",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Discard all the cards in your hand, then draw that many cards.\nFlashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "e79b1224-1baf-460f-bf12-92b51cd8071f",
+  "id": "f8e38239-a9ec-4149-9c90-74dcd46ed95d",
+  "lang": "en",
+  "name": "Talons of Falkenrath",
+  "collector_number": "105",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nEnchanted creature has \"{1}{R}: This creature gets +2/+0 until end of turn.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "15f8049c-f21d-4cd0-aa81-1a533936cf77",
+  "id": "d596feee-6ccc-4648-884b-ed2eeb1cffc0",
+  "lang": "en",
+  "name": "Torch Fiend",
+  "collector_number": "106",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "{R}, Sacrifice this creature: Destroy target artifact.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c93c647e-0b9e-4a50-a519-42862d21a0f1",
+  "id": "4f27ee20-b5c5-4867-b832-9cdade0eda03",
+  "lang": "en",
+  "name": "Wrack with Madness",
+  "collector_number": "107",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature deals damage to itself equal to its power.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5604c475-6e01-4e9d-b4e6-8e8d72874581",
+  "id": "a052e945-7535-4b0a-b580-cf76377633f3",
+  "lang": "en",
+  "name": "Briarpack Alpha",
+  "collector_number": "108",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, target creature gets +2/+2 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "9be48462-2ec0-4d28-9977-f0232e8a1333",
+  "id": "e0152975-790a-40e4-993e-a970676a2d32",
+  "lang": "en",
+  "name": "Clinging Mists",
+  "collector_number": "109",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.\nFateful hour — If you have 5 or less life, tap all attacking creatures. Those creatures don't untap during their controller's next untap step.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "aebe0ba5-70b2-406b-b53b-03b12a95c2c2",
+  "id": "c59b3653-5a50-48f2-bcf1-ab305ef30902",
+  "lang": "en",
+  "name": "Crushing Vines",
+  "collector_number": "110",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target creature with flying.\n• Destroy target artifact.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "de6d0248-79f6-48df-bdca-8ce207b2ec08",
+  "id": "127c969b-1c9a-4265-af0e-5b9dbe136064",
+  "lang": "en",
+  "name": "Dawntreader Elk",
+  "collector_number": "111",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "{G}, Sacrifice this creature: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "115f1397-fa24-4412-80b7-e2a6ddedcd4c",
+  "id": "e2b35fee-8e24-4d89-ad77-d55d06bb1d7f",
+  "lang": "en",
+  "name": "Deranged Outcast",
+  "collector_number": "112",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{1}{G}, Sacrifice a Human: Put two +1/+1 counters on target creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "285ba9af-bdb8-4b31-b0c5-59aa40d4e3e9",
+  "id": "da0e760a-241b-40c5-b201-bfc03effed2e",
+  "lang": "en",
+  "name": "Favor of the Woods",
+  "collector_number": "113",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature blocks, you gain 3 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "48981194-6465-4900-8cea-206f8ab5d00e",
+  "id": "9831e3cc-659b-4408-b5d8-a27ae2738680",
+  "lang": "en",
+  "name": "Feed the Pack",
+  "collector_number": "114",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, you may sacrifice a nontoken creature. If you do, create X 2/2 green Wolf creature tokens, where X is the sacrificed creature's toughness.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5f2628e3-e29a-4d77-bc27-6e1ce240d192",
+  "id": "a413c65e-5965-429b-8c25-11f8b73cba03",
+  "lang": "en",
+  "name": "Ghoultree",
+  "collector_number": "115",
+  "mana_cost": "{7}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Zombie Treefolk",
+  "oracle_text": "This spell costs {1} less to cast for each creature card in your graveyard.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "020d0c91-da68-40da-8561-5522377f3d07",
+  "id": "66d9fe36-2eac-49e3-8f89-810009ba8a4b",
+  "lang": "en",
+  "name": "Gravetiller Wurm",
+  "collector_number": "116",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Trample\nMorbid — This creature enters with four +1/+1 counters on it if a creature died this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Morbid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "65428247-b386-410c-91b7-81dd278c0927",
+  "id": "e5f3e2ad-7a04-4735-ba73-576e32249ba3",
+  "lang": "en",
+  "name": "Grim Flowering",
+  "collector_number": "117",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card for each creature card in your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a13b02c2-7ec1-4032-99cc-c76fe512914e",
+  "id": "052ab91f-ac01-43f4-9276-9af35dbfbf71",
+  "lang": "en",
+  "name": "Hollowhenge Beast",
+  "collector_number": "118",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "296dee6b-6ec1-4ea4-8dc3-23080dd37646",
+  "id": "b38a0dbc-3ebd-4f87-a5fb-bc2ee8a48a8d",
+  "lang": "en",
+  "name": "Hunger of the Howlpack",
+  "collector_number": "119",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature.\nMorbid — Put three +1/+1 counters on that creature instead if a creature died this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morbid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "616c7f45-5295-4b8c-a828-ff3a5ba4d917",
+  "id": "29ab8737-151f-4702-a95d-7f7b60a5ee8a",
+  "lang": "en",
+  "name": "Increasing Savagery",
+  "collector_number": "120",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put five +1/+1 counters on target creature. If this spell was cast from a graveyard, put ten +1/+1 counters on that creature instead.\nFlashback {5}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "61c3b999-4f5d-4018-a9ee-ef894fd1ef6c",
+  "id": "695b8abe-796e-4d9b-aad3-4e03e925d2a7",
+  "lang": "en",
+  "name": "Kessig Recluse",
+  "collector_number": "121",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "12330f42-0e3f-40e1-86f3-57a34403d143",
+  "id": "932d753d-9584-4ad8-9a5e-a3524184f961",
+  "lang": "en",
+  "name": "Lambholt Elder // Silverpelt Werewolf",
+  "collector_number": "122",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "uncommon",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Lambholt Elder",
+    "mana_cost": "{2}{G}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "1",
+    "toughness": "2",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Silverpelt Werewolf",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "Whenever this creature deals combat damage to a player, draw a card.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "4",
+    "toughness": "5",
+    "colors": [
+     "G"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a354b7f3-bfd0-47c6-bb16-1a5f8e26467d",
+  "id": "5865603c-0a5e-45c3-84e3-2dc3b4cf0cf7",
+  "lang": "en",
+  "name": "Lost in the Woods",
+  "collector_number": "123",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature attacks you or a planeswalker you control, reveal the top card of your library. If it's a Forest card, remove that creature from combat. Then put the revealed card on the bottom of your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a51ec70d-1356-4403-a858-b99445bac54a",
+  "id": "73c71457-f7c9-4ab4-b89d-e235e3f15e16",
+  "lang": "en",
+  "name": "Predator Ooze",
+  "collector_number": "124",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature.)\nWhenever this creature attacks, put a +1/+1 counter on it.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "52855f90-19c1-46c9-8eed-88b3c1722bb0",
+  "id": "6f35e364-81d9-4888-993b-acc7a53d963c",
+  "lang": "en",
+  "name": "Scorned Villager // Moonscarred Werewolf",
+  "collector_number": "125",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Scorned Villager",
+    "mana_cost": "{1}{G}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "{T}: Add {G}.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Moonscarred Werewolf",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "Vigilance\n{T}: Add {G}{G}.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "G"
+    ]
+   }
+  ],
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "b3e9ae89-3507-4429-ab37-7175f4db4710",
+  "id": "307edca0-769d-4071-9654-3537341e96bd",
+  "lang": "en",
+  "name": "Somberwald Dryad",
+  "collector_number": "126",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "af12758f-4a7b-4156-8942-de4716aa0623",
+  "id": "bf1fb137-205c-480f-b6dc-dfa137793ae3",
+  "lang": "en",
+  "name": "Strangleroot Geist",
+  "collector_number": "127",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Haste\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Undying",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1bc7c38b-9571-4395-be90-922f92816987",
+  "id": "59960387-3adf-4b9a-b0e6-c441579f7388",
+  "lang": "en",
+  "name": "Tracker's Instincts",
+  "collector_number": "128",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top four cards of your library. Put a creature card from among them into your hand and the rest into your graveyard.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "2a79c29c-e539-49c5-b10c-1d5fd77842c9",
+  "id": "9e3837a7-854a-440d-93d7-d36f50149346",
+  "lang": "en",
+  "name": "Ulvenwald Bear",
+  "collector_number": "129",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "Morbid — When this creature enters, if a creature died this turn, put two +1/+1 counters on target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morbid"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c26dd36f-a81a-4d97-9be2-d350e93da79e",
+  "id": "13c0e852-9966-4145-b7c3-ac957f729376",
+  "lang": "en",
+  "name": "Village Survivors",
+  "collector_number": "130",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "Vigilance\nFateful hour — As long as you have 5 or less life, other creatures you control have vigilance.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fateful hour",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "fd44986c-cf37-4f6e-b8d6-1795ec794b5f",
+  "id": "1348aa65-85e7-4ac7-bcdb-a83f2c3aa1a6",
+  "lang": "en",
+  "name": "Vorapede",
+  "collector_number": "131",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Vigilance, trample\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Undying",
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "9d250088-d5f2-40ed-bdb7-a6decce0fb67",
+  "id": "a564e8d4-4111-4d8e-897d-523bc4cfef94",
+  "lang": "en",
+  "name": "Wild Hunger",
+  "collector_number": "132",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 and gains trample until end of turn.\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "7f59252f-3a37-4a22-938c-001f3208bd94",
+  "id": "1303e02a-ef69-4817-bca5-02c74774b811",
+  "lang": "en",
+  "name": "Wolfbitten Captive // Krallenhorde Killer",
+  "collector_number": "133",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "rare",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Wolfbitten Captive",
+    "mana_cost": "{G}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Krallenhorde Killer",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "{3}{G}: This creature gets +4/+4 until end of turn. Activate only once each turn.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "G"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "8b492764-10b6-4506-be11-22daa9220a91",
+  "id": "0c39aa40-ef5f-40f1-a6dd-fbce91172c50",
+  "lang": "en",
+  "name": "Young Wolf",
+  "collector_number": "134",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Undying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "70de24d9-c585-4bf6-ac2c-c5b4b7aa298c",
+  "id": "0e5f41eb-609b-4882-af9e-904daa717484",
+  "lang": "en",
+  "name": "Diregraf Captain",
+  "collector_number": "135",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Soldier",
+  "oracle_text": "Deathtouch\nOther Zombie creatures you control get +1/+1.\nWhenever another Zombie you control dies, target opponent loses 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "c33604ac-636a-43ad-9efe-8d7b3a28bf81",
+  "id": "b8238e36-625f-460d-9e39-fd501e65490c",
+  "lang": "en",
+  "name": "Drogskol Captain",
+  "collector_number": "136",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit Soldier",
+  "oracle_text": "Flying\nOther Spirit creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "68175b49-f1e6-4b34-aad9-20d61a43d427",
+  "id": "af2d9e0b-6433-40a2-9847-9fa4e3c008c4",
+  "lang": "en",
+  "name": "Drogskol Reaver",
+  "collector_number": "137",
+  "mana_cost": "{5}{W}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nDouble strike (This creature deals both first-strike and regular combat damage.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever you gain life, draw a card.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Double strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "cd2a87c4-d1c3-4a9e-b2df-e6fe251421c4",
+  "id": "c397388e-ebe2-4034-83b7-a7c0df1af78f",
+  "lang": "en",
+  "name": "Falkenrath Aristocrat",
+  "collector_number": "138",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Noble",
+  "oracle_text": "Flying, haste\nSacrifice a creature: This creature gains indestructible until end of turn. If the sacrificed creature was a Human, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "1fb02bad-0d1f-437f-a269-f51cc19b280f",
+  "id": "321077a4-e468-4e74-94f7-80c83790e0d9",
+  "lang": "en",
+  "name": "Havengul Lich",
+  "collector_number": "139",
+  "mana_cost": "{3}{U}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "{1}: You may cast target creature card in a graveyard this turn. When you cast it this turn, this creature gains all activated abilities of that card until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "582328cd-660d-47a4-bb23-e91e80b9a907",
+  "id": "aae6fb12-b252-453b-bca7-1ea2a0d6c8dc",
+  "lang": "en",
+  "name": "Huntmaster of the Fells // Ravager of the Fells",
+  "collector_number": "140",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Werewolf // Creature — Werewolf",
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Transform",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Huntmaster of the Fells",
+    "mana_cost": "{2}{R}{G}",
+    "type_line": "Creature — Human Werewolf",
+    "oracle_text": "Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "G",
+     "R"
+    ]
+   },
+   {
+    "name": "Ravager of the Fells",
+    "mana_cost": "",
+    "type_line": "Creature — Werewolf",
+    "oracle_text": "Trample\nWhenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "G",
+     "R"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3c2445ee-84d5-47de-8b09-dbdc89ca2db7",
+  "id": "9326061f-ea76-4be7-a06f-aefb63454777",
+  "lang": "en",
+  "name": "Immerwolf",
+  "collector_number": "141",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nEach other creature you control that's a Wolf or a Werewolf gets +1/+1.\nNon-Human Werewolves you control can't transform.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Transform",
+   "Intimidate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5c780dda-ee76-482a-a610-53c321c4fdec",
+  "id": "27bb371f-d49f-41bd-bbe0-d5e1e2067e36",
+  "lang": "en",
+  "name": "Sorin, Lord of Innistrad",
+  "collector_number": "142",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Sorin",
+  "oracle_text": "+1: Create a 1/1 black Vampire creature token with lifelink.\n−2: You get an emblem with \"Creatures you control get +1/+0.\"\n−6: Destroy up to three target creatures and/or other planeswalkers. Return each card put into a graveyard this way to the battlefield under your control.",
+  "loyalty": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "599c3fd6-3309-4b5d-adec-9c4062848ad5",
+  "id": "5bfcca87-04f8-480a-bae6-ae87f7afb7e1",
+  "lang": "en",
+  "name": "Stromkirk Captain",
+  "collector_number": "143",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Soldier",
+  "oracle_text": "First strike\nOther Vampire creatures you control get +1/+1 and have first strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "171a3ac4-0c9c-46ac-b273-089d566cca05",
+  "id": "774e5322-1b41-488d-94b1-7742fbd983d4",
+  "lang": "en",
+  "name": "Altar of the Lost",
+  "collector_number": "144",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{T}: Add two mana in any combination of colors. Spend this mana only to cast spells with flashback from a graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "842e3835-fff3-4684-bfd1-e7064a1fd2e6",
+  "id": "972e9a78-204b-4012-b394-b40fd0edac4c",
+  "lang": "en",
+  "name": "Avacyn's Collar",
+  "collector_number": "145",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has vigilance.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "28df85d6-e13a-4178-a361-7015afd316ca",
+  "id": "9d9c1c46-7aa7-464c-87b0-b29b9663daef",
+  "lang": "en",
+  "name": "Chalice of Life // Chalice of Death",
+  "collector_number": "146",
+  "cmc": 3.0,
+  "type_line": "Artifact // Artifact",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "uncommon",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Chalice of Life",
+    "mana_cost": "{3}",
+    "type_line": "Artifact",
+    "oracle_text": "{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.",
+    "colors": []
+   },
+   {
+    "name": "Chalice of Death",
+    "mana_cost": "",
+    "type_line": "Artifact",
+    "oracle_text": "{T}: Target player loses 5 life.",
+    "colors": []
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "da5881ca-b86e-4582-ae0e-1570c59773ae",
+  "id": "683af377-c491-4f62-900c-6b83d75c33c9",
+  "lang": "en",
+  "name": "Elbrus, the Binding Blade // Withengar Unbound",
+  "collector_number": "147",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact — Equipment // Legendary Creature — Demon",
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Trample",
+   "Equip",
+   "Intimidate"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Elbrus, the Binding Blade",
+    "mana_cost": "{7}",
+    "type_line": "Legendary Artifact — Equipment",
+    "oracle_text": "Equipped creature gets +1/+0.\nWhen equipped creature deals combat damage to a player, unattach Elbrus, then transform it.\nEquip {1}",
+    "colors": []
+   },
+   {
+    "name": "Withengar Unbound",
+    "mana_cost": "",
+    "type_line": "Legendary Creature — Demon",
+    "oracle_text": "Flying, intimidate, trample (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever a player loses the game, put thirteen +1/+1 counters on Withengar Unbound.",
+    "power": "13",
+    "toughness": "13",
+    "colors": [
+     "B"
+    ]
+   }
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "041738f9-7465-4a6c-8046-a897d88cbcdd",
+  "id": "7447d115-9b29-4086-8435-40c7c957f242",
+  "lang": "en",
+  "name": "Executioner's Hood",
+  "collector_number": "148",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has intimidate. (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+  "id": "2a6240e7-d3aa-40e9-a627-58e7bf62525c",
+  "lang": "en",
+  "name": "Grafdigger's Cage",
+  "collector_number": "149",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creature cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f1f45310-d665-400d-934f-e48e7858ce8c",
+  "id": "8b09df01-0b3e-463e-bf00-0a9f1822261a",
+  "lang": "en",
+  "name": "Heavy Mattock",
+  "collector_number": "150",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nAs long as equipped creature is a Human, it gets an additional +1/+1.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "fa3d8a6f-dc5b-4890-a806-f785a41660c7",
+  "id": "16d2448c-1b2e-466a-a0ab-e20ba1de6bc9",
+  "lang": "en",
+  "name": "Helvault",
+  "collector_number": "151",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{1}, {T}: Exile target creature you control.\n{7}, {T}: Exile target creature you don't control.\nWhen Helvault is put into a graveyard from the battlefield, return all cards exiled with it to the battlefield under their owners' control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "3075dadd-240f-4455-9286-9f1d48f53a3f",
+  "id": "72825270-d5c1-4ab1-903a-e2868ade17f2",
+  "lang": "en",
+  "name": "Jar of Eyeballs",
+  "collector_number": "152",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature you control dies, put two eyeball counters on this artifact.\n{3}, {T}, Remove all eyeball counters from this artifact: Look at the top X cards of your library, where X is the number of eyeball counters removed this way. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5d66c2b9-6011-4168-b468-0bde50bac37e",
+  "id": "fd1a1f48-d46b-4b8e-a642-fc70fd9ef7df",
+  "lang": "en",
+  "name": "Warden of the Wall",
+  "collector_number": "153",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{T}: Add {C}.\nDuring turns other than yours, this artifact is a 2/3 Gargoyle artifact creature with flying.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "f1ebccc2-d12a-4440-8a73-86c1bc901feb",
+  "id": "d84c9b19-9b4d-4a60-984f-636b749c8bcc",
+  "lang": "en",
+  "name": "Wolfhunter's Quiver",
+  "collector_number": "154",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has \"{T}: This creature deals 1 damage to any target\" and \"{T}: This creature deals 3 damage to target Werewolf creature.\"\nEquip {5}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "id": "30066306-f943-44c1-8814-b8b60388c26d",
+  "lang": "en",
+  "name": "Evolving Wilds",
+  "collector_number": "155",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "5effaa94-7f87-4485-8959-473d584c5034",
+  "id": "045abeeb-f5e5-4f3f-9836-5b1553e03f11",
+  "lang": "en",
+  "name": "Grim Backwoods",
+  "collector_number": "156",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}{B}{G}, {T}, Sacrifice a creature: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "7c6143f3-ad2c-4d7f-9041-aa59f01d8fb7",
+  "id": "84bca9e1-c0b7-4dce-9ee4-370db2c322b6",
+  "lang": "en",
+  "name": "Haunted Fengraf",
+  "collector_number": "157",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ },
+ {
+  "oracle_id": "eeaac65a-3480-475a-bb28-e6375d53f487",
+  "id": "35a65437-430a-42ef-854f-6e66f8e1a04a",
+  "lang": "en",
+  "name": "Vault of the Archangel",
+  "collector_number": "158",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dka",
+  "set_name": "Dark Ascension"
+ }
+]

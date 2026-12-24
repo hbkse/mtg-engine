@@ -1,0 +1,51 @@
+{
+  "oracle_id": "14cefb15-d833-4c70-80c9-f2d34b6c846b",
+  "name": "Runed Halo",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "CardName",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "YouHave": {
+          "ProtectionFrom": {
+            "zone": "Any",
+            "all": [
+              {
+                "Source": "ChosenName"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

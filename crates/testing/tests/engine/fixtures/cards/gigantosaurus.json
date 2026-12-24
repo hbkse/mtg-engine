@@ -1,0 +1,39 @@
+{
+  "oracle_id": "e666bae7-dd51-4921-8b89-7e8d423caba0",
+  "name": "Gigantosaurus",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dinosaur"
+  ],
+  "power": 10,
+  "toughness": 10,
+  "loyalty": null,
+  "abilities": [],
+  "is_token": false,
+  "unknown": false
+}

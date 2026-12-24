@@ -1,0 +1,72 @@
+{
+  "oracle_id": "a1a791be-71e6-4c1f-8717-08ca62d40de2",
+  "name": "Brave Brawler",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Warrior",
+    "Hero"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                },
+                {
+                  "Colored": "White"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 2
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Power-up — {4}{W}: Put two +1/+1 counters on this creature.",
+        "once_ever": true,
+        "power_up": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

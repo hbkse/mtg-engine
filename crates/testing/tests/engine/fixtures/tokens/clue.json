@@ -1,0 +1,52 @@
+{
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "name": "Clue Token",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Clue"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          },
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}, Sacrifice this token: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

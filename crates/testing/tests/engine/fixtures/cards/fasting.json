@@ -1,0 +1,131 @@
+{
+  "oracle_id": "0d787c6b-ab82-42c5-b840-8f3a09af30ac",
+  "name": "Fasting",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": {
+                  "Named": "hunger"
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Quantity": {
+                        "of": "This",
+                        "what": {
+                          "Counters": {
+                            "Named": "hunger"
+                          }
+                        }
+                      }
+                    },
+                    "n": 5
+                  }
+                },
+                "then": {
+                  "Destroy": "This"
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five or more hunger counters on it.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "MaySkipStep": {
+          "step": "Draw",
+          "then": {
+            "GainLife": {
+              "player": "Controller",
+              "amount": {
+                "Fixed": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Drew",
+            "when": [
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Destroy": "This"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When you draw a card, destroy this enchantment.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

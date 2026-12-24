@@ -1,0 +1,94 @@
+{
+  "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df",
+  "name": "Gaea's Revenge",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental"
+  ],
+  "power": 8,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "SpellCountered": {
+              "by": "Any",
+              "what": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Static": {
+        "CantBeTargeted": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Not": {
+                  "Color": [
+                    "Green"
+                  ]
+                }
+              }
+            ]
+          },
+          "abilities": {
+            "zone": "Any",
+            "all": [
+              {
+                "Not": {
+                  "Color": [
+                    "Green"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

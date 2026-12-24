@@ -1,0 +1,78 @@
+{
+  "oracle_id": "354d9db1-18a6-4701-be3c-c4ded900e2ff",
+  "name": "Backstreet Bruiser",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Octopus",
+    "Rogue"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Defender"
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "TotalCountersOfAllKinds"
+                }
+              },
+              "n": 2
+            }
+          },
+          "ability": {
+            "AttackAsThoughNoDefender": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

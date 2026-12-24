@@ -1,0 +1,107 @@
+{
+  "oracle_id": "80ea56ad-e741-4a85-b4e8-ce62e7d593d5",
+  "name": "Blanchwood Armor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Scaled": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Forest"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              1
+            ]
+          },
+          "toughness": {
+            "Scaled": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Subtype": [
+                            "Forest"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

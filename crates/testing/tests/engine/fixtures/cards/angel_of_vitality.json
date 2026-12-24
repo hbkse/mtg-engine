@@ -1,0 +1,82 @@
+{
+  "oracle_id": "635fe908-6f58-4c9e-ac55-0775a7c6f278",
+  "name": "Angel of Vitality",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "LifeGained": {
+              "who": "You"
+            }
+          },
+          "instead": {
+            "Plus": {
+              "Fixed": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "LifeOf": "Controller"
+              },
+              "n": 25
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 2
+              },
+              "toughness": {
+                "Fixed": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

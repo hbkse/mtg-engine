@@ -1,0 +1,80 @@
+{
+  "oracle_id": "2e03e44a-9fff-4490-859f-b42e89e8563a",
+  "name": "Chromatic Sphere",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap",
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ProduceMana": {
+                "mana": {
+                  "Choice": {
+                    "options": [
+                      "White",
+                      "Blue",
+                      "Black",
+                      "Red",
+                      "Green"
+                    ],
+                    "count": 1
+                  }
+                },
+                "restriction": null,
+                "rider": null,
+                "persistent": false
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

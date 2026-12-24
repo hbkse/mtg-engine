@@ -1,0 +1,29 @@
+{
+  "oracle_id": "814c8e0b-694e-4b65-a0b6-518ac005b218",
+  "name": "Sphinx Token",
+  "mana_cost": null,
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Sphinx"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Vigilance"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

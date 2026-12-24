@@ -1,0 +1,97 @@
+{
+  "oracle_id": "645ab3c7-ee1d-4dd0-811f-2dc7f7c7e792",
+  "name": "Grow from the Ashes",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Kicker": {
+        "symbols": [
+          {
+            "Generic": 2
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": "Kicked",
+            "then": {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Supertype": [
+                        "Basic"
+                      ]
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 2
+                },
+                "destination": "Battlefield"
+              }
+            },
+            "otherwise": {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Supertype": [
+                        "Basic"
+                      ]
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "Battlefield"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

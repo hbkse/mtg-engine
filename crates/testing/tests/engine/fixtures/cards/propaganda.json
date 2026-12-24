@@ -1,0 +1,54 @@
+{
+  "oracle_id": "ea9709b6-4c37-4d5a-b04d-cd4c42e4f9dd",
+  "name": "Propaganda",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CostToAttack": {
+          "attackers": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "defending": "You",
+          "cost": {
+            "symbols": [
+              {
+                "Generic": 2
+              }
+            ]
+          },
+          "planeswalkers": false
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

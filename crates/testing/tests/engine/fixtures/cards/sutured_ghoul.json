@@ -1,0 +1,77 @@
+{
+  "oracle_id": "8b4715b0-63d9-4ff8-a667-21a762518687",
+  "name": "Sutured Ghoul",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Zombie"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Static": {
+        "AsEntersExile": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "Aggregate": {
+              "over": "ExiledWithThis",
+              "what": "TotalPower"
+            }
+          },
+          "toughness": {
+            "Aggregate": {
+              "over": "ExiledWithThis",
+              "what": "TotalToughness"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

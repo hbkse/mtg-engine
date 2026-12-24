@@ -1,0 +1,27 @@
+[package]
+name = "mtg-engine-card-data"
+description = "The tables generated from the card data (cards::ids, token_ids, the sets' printings, names, display data, language packs): no card definitions, so fetching data rebuilds this crate but none of the card store's shards"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mtg_engine_card_data"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[features]
+# Language packs (`language_pack`): `lang-<tag>` includes
+# `languages/<tag>/` (the engine's words) and `data/languages/<tag>.json`
+# (the cards' words) in the build. English is always there.
+lang-ja = []
+
+[dependencies]
+mtg-engine-core.workspace = true
+
+[build-dependencies]
+# build.rs reads data/sets, data/tokens and data/index.json.
+mtg-engine-card-build.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,43 @@
+{
+  "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+  "name": "Confiscate",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": []
+      }
+    },
+    {
+      "Static": "GainControlOfAttached"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

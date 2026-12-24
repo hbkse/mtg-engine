@@ -1,0 +1,82 @@
+{
+  "oracle_id": "dc65bb62-4ba2-4ec1-b3b9-9c51e64cbfc8",
+  "name": "Narcomoeba",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Illusion"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Library"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "PutOntoBattlefield": {
+                "what": "This",
+                "owner_controls": false,
+                "tapped": false
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "functions_in": "Graveyard",
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this card is put into your graveyard from your library, you may put it onto the battlefield.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

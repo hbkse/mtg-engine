@@ -1,0 +1,393 @@
+{
+  "oracle_id": "7e050495-bed7-43b9-abce-866c61beb1da",
+  "name": "Push // Pull",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Hybrid": [
+          "White",
+          "Black"
+        ]
+      },
+      {
+        "Generic": 4
+      },
+      {
+        "Hybrid": [
+          "Black",
+          "Red"
+        ]
+      },
+      {
+        "Hybrid": [
+          "Black",
+          "Red"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  "Tapped"
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Destroy": {
+            "Target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": 0,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "PutOntoBattlefield": {
+                    "what": "EachTarget",
+                    "owner_controls": false,
+                    "tapped": false
+                  }
+                },
+                {
+                  "Name": "entered"
+                }
+              ]
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Called": "entered"
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Haste"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Delayed": {
+                "at": "NextEndStep",
+                "effect": {
+                  "Sacrifice": {
+                    "what": {
+                      "Called": "entered"
+                    },
+                    "player": "Controller"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "7e050495-bed7-43b9-abce-866c61beb1da",
+      "name": "Push",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Hybrid": [
+              "White",
+              "Black"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      "Tapped"
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "7e050495-bed7-43b9-abce-866c61beb1da",
+      "name": "Pull",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 4
+          },
+          {
+            "Hybrid": [
+              "Black",
+              "Red"
+            ]
+          },
+          {
+            "Hybrid": [
+              "Black",
+              "Red"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": true,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              },
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": true,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": 0,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "Sequence": [
+                    "StartNaming",
+                    {
+                      "PutOntoBattlefield": {
+                        "what": "EachTarget",
+                        "owner_controls": false,
+                        "tapped": false
+                      }
+                    },
+                    {
+                      "Name": "entered"
+                    }
+                  ]
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Called": "entered"
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Haste"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Delayed": {
+                    "at": "NextEndStep",
+                    "effect": {
+                      "Sacrifice": {
+                        "what": {
+                          "Called": "entered"
+                        },
+                        "player": "Controller"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

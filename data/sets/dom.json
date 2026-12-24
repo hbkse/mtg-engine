@@ -1,0 +1,6374 @@
+[
+ {
+  "oracle_id": "060209fa-4b7d-4e08-bf8b-8759bba5641b",
+  "id": "07a3d9e8-8597-498b-869c-cff79e0df516",
+  "lang": "en",
+  "name": "Karn, Scion of Urza",
+  "collector_number": "1",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Karn",
+  "oracle_text": "+1: Reveal the top two cards of your library. An opponent chooses one of them. Put that card into your hand and exile the other with a silver counter on it.\n−1: Put a card you own with a silver counter on it from exile into your hand.\n−2: Create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"",
+  "loyalty": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "467e22c3-6107-40ff-afc7-5960710c970b",
+  "id": "3dfb8817-ca3c-44ba-92f2-e9d6294cd25d",
+  "lang": "en",
+  "name": "Adamant Will",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "36a600fe-91b4-46a0-97ee-0cea2b63ec8e",
+  "id": "bf49e5bf-07fb-44b0-8e74-092088d9019f",
+  "lang": "en",
+  "name": "Aven Sentry",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "69aa6809-5468-413a-94c9-562e6de93957",
+  "id": "d1a9594e-edc9-42b2-ba8a-8298da9441fb",
+  "lang": "en",
+  "name": "Baird, Steward of Argive",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Vigilance\nCreatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0595b074-8f25-469d-9e82-ed60c4a7a2cd",
+  "id": "73a5ecf1-2063-4cb3-a4ab-a0601b28256a",
+  "lang": "en",
+  "name": "Benalish Honor Guard",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "This creature gets +1/+0 for each legendary creature you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2cc439e8-d112-44e6-bc5a-6e99333c519a",
+  "id": "6dd1a7fc-5dbd-4ed2-9b02-9fd5c55bb629",
+  "lang": "en",
+  "name": "Benalish Marshal",
+  "collector_number": "6",
+  "mana_cost": "{W}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Other creatures you control get +1/+1.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "918b3860-e96c-45b5-b0e6-e82cad9f304d",
+  "id": "4cf3eb65-0f52-49c1-8243-14ce05de9f3b",
+  "lang": "en",
+  "name": "Blessed Light",
+  "collector_number": "7",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c4ce96d8-3ce4-4ed2-9ad3-73119aa79fbe",
+  "id": "a11d10fa-d42d-4867-9e2f-fc8de582d5e7",
+  "lang": "en",
+  "name": "Board the Weatherlight",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (Artifacts, legendaries, and Sagas are historic.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "855b168b-e514-4a43-8bbe-7f1df40031ae",
+  "id": "7978a719-b159-4155-88d9-9c0b15183037",
+  "lang": "en",
+  "name": "Call the Cavalry",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/2 white Knight creature tokens with vigilance.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5",
+  "id": "000eded9-854c-408a-aadf-c26209e27432",
+  "lang": "en",
+  "name": "Charge",
+  "collector_number": "10",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "745d37dd-d18e-47cc-81d0-8e61a07342f2",
+  "id": "a5881ab3-566b-4999-997e-cd5ecb84282b",
+  "lang": "en",
+  "name": "D'Avenant Trapper",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "Whenever you cast a historic spell, tap target creature an opponent controls. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4b6377da-83e7-4519-9582-16a9c16b8faa",
+  "id": "b2a2b53c-0bf2-4d3d-91c2-57a484ae4f6b",
+  "lang": "en",
+  "name": "Danitha Capashen, Paragon",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "First strike, vigilance, lifelink\nAura and Equipment spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b9d89f7c-a362-48dc-a335-f0e556e83f35",
+  "id": "306ebfe1-428d-4f38-950e-b72a44262c25",
+  "lang": "en",
+  "name": "Daring Archaeologist",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature enters, you may return target artifact card from your graveyard to your hand.\nWhenever you cast a historic spell, put a +1/+1 counter on this creature. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "70973a2d-66e6-4662-ab10-99678775dda1",
+  "id": "a3f82012-5c33-47bc-a3c8-56ae2eea1fb9",
+  "lang": "en",
+  "name": "Dauntless Bodyguard",
+  "collector_number": "14",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "As this creature enters, choose another creature you control.\nSacrifice this creature: The chosen creature gains indestructible until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e3ca6b70-01d2-44e9-937a-a2d50bbf9d10",
+  "id": "dca49646-970a-4b91-9cae-5dbdef9f7727",
+  "lang": "en",
+  "name": "Dub",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and is a Knight in addition to its other types. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "cf4b538d-7115-406d-94bf-bfa25197b6ef",
+  "id": "02f57a57-8ce8-4d01-9b91-99ec0623d1e9",
+  "lang": "en",
+  "name": "Evra, Halcyon Witness",
+  "collector_number": "16",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "Lifelink\n{4}: Exchange your life total with Evra's power.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "45fa04ee-3b5c-45b3-8c09-bda08cca3630",
+  "id": "760ce08a-49d3-4cdf-bbe2-33dd8a6a7966",
+  "lang": "en",
+  "name": "Excavation Elephant",
+  "collector_number": "17",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Kicker {1}{W} (You may pay an additional {1}{W} as you cast this spell.)\nWhen this creature enters, if it was kicked, return target artifact card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "341803d9-fd29-4721-81bf-ae9b7f1c01d2",
+  "id": "3a613a01-6145-4e34-987c-c9bdcb068370",
+  "lang": "en",
+  "name": "Fall of the Thran",
+  "collector_number": "18",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy all lands.\nII, III — Each player returns two land cards from their graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ec43d67c-2254-4782-8bd4-3318b25907e6",
+  "id": "7b771f44-ce32-41a2-b219-738924b7f42d",
+  "lang": "en",
+  "name": "Gideon's Reproach",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Gideon's Reproach deals 4 damage to target attacking or blocking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e3b22777-4d5b-4f6c-a339-24d204bd007e",
+  "id": "f7512d31-dc35-4046-a1ba-49b74239c329",
+  "lang": "en",
+  "name": "Healing Grace",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next 3 damage that would be dealt to any target this turn by a source of your choice. You gain 3 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c15bb7eb-aaaa-4468-9641-8f706d6137e8",
+  "id": "d134385d-b01c-41c7-bb2d-30722b44dc5a",
+  "lang": "en",
+  "name": "History of Benalia",
+  "collector_number": "21",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a 2/2 white Knight creature token with vigilance.\nIII — Knights you control get +2/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "87bd0fdb-c5b9-46ea-9858-1a870960351f",
+  "id": "7ffe72ae-ea5c-4065-9f5b-3d931f72952d",
+  "lang": "en",
+  "name": "Invoke the Divine",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment. You gain 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7b51a979-47e0-4b98-8ec5-8064c83422e1",
+  "id": "7bbbddc0-f8b3-4255-bd82-d50f829ca009",
+  "lang": "en",
+  "name": "Knight of Grace",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nHexproof from black (This creature can't be the target of black spells or abilities your opponents control.)\nThis creature gets +1/+0 as long as any player controls a black permanent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Hexproof from",
+   "Hexproof",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "75f28e54-17ce-49f9-85b2-9f9a04e1d86f",
+  "id": "88c50c4b-a2c8-4cdc-a171-aa3ff9ef107f",
+  "lang": "en",
+  "name": "Knight of New Benalia",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3adebbbf-39fe-4b42-b719-2f8edb009693",
+  "id": "b4d3b6a8-3e4a-4e2b-900a-9a21fa0ced4c",
+  "lang": "en",
+  "name": "Kwende, Pride of Femeref",
+  "collector_number": "25",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Double strike\nCreatures you control with first strike have double strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "592c91fc-6430-4c76-9460-65f047350f67",
+  "id": "93be6799-7b9d-44d4-84dc-2961692b5a85",
+  "lang": "en",
+  "name": "Lyra Dawnbringer",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying\nFirst strike (This creature deals combat damage before creatures without first strike.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nOther Angels you control get +1/+1 and have lifelink.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "First strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5101ff9e-4680-4d38-80a5-b4c21bc67356",
+  "id": "cf6ed7b5-08ee-4d2c-9bf8-03a1b85b635a",
+  "lang": "en",
+  "name": "Mesa Unicorn",
+  "collector_number": "27",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f43584de-4f60-46e6-9e6b-e704bc3ecd59",
+  "id": "063b8d2c-862b-458e-8f7c-c3e29a98c234",
+  "lang": "en",
+  "name": "On Serra's Wings",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature is legendary, gets +1/+1, and has flying, vigilance, and lifelink.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "24db5905-d513-42c6-9e9d-114ac5cbd21d",
+  "id": "35263639-f09d-429f-bd99-09cfdee668e8",
+  "lang": "en",
+  "name": "Pegasus Courser",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying\nWhenever this creature attacks, another target attacking creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1e640846-8f50-4a94-b7aa-f228124290d3",
+  "id": "aa4795dd-75d4-4ce5-87e7-fe892616e42e",
+  "lang": "en",
+  "name": "Sanctum Spirit",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Lifelink\nDiscard a historic card: This creature gains indestructible until end of turn. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c8909015-ea49-47cb-8d37-653904f965bb",
+  "id": "8f8d6588-671d-4eb3-874f-f7139da2e05a",
+  "lang": "en",
+  "name": "Seal Away",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nWhen this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2ea95e03-b95d-4ccf-afc6-1a26ac6cf354",
+  "id": "8f70b1ee-47b6-4904-850d-8ea8064bd27d",
+  "lang": "en",
+  "name": "Sergeant-at-Arms",
+  "collector_number": "32",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nWhen this creature enters, if it was kicked, create two 1/1 white Soldier creature tokens.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "b56b9131-4f7e-4912-ba47-63ed82f21d1b",
+  "lang": "en",
+  "name": "Serra Angel",
+  "collector_number": "33",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0f052d9f-5a40-4eb9-9d8a-e01dec1db191",
+  "id": "8359c3a8-d826-4326-a899-9f60ca774308",
+  "lang": "en",
+  "name": "Serra Disciple",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying, first strike\nWhenever you cast a historic spell, this creature gets +1/+1 until end of turn. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a0c47ab6-dfb4-46ee-a3f7-9e1521b4bb4b",
+  "id": "db827ee7-6f2e-4e10-aac0-120fc2b69fbd",
+  "lang": "en",
+  "name": "Shalai, Voice of Plenty",
+  "collector_number": "35",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying\nYou, planeswalkers you control, and other creatures you control have hexproof.\n{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d4193f50-33b5-4201-ba03-eb135eced7ff",
+  "id": "f6d115b4-51d5-4898-b56c-2729aa428018",
+  "lang": "en",
+  "name": "Teshar, Ancestor's Apostle",
+  "collector_number": "36",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Bird Cleric",
+  "oracle_text": "Flying\nWhenever you cast a historic spell, return target creature card with mana value 3 or less from your graveyard to the battlefield. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "97bdfbe0-7048-4157-8a58-5b17410750ab",
+  "id": "f957b353-7765-4c16-9645-d41000154130",
+  "lang": "en",
+  "name": "Tragic Poet",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "{T}, Sacrifice this creature: Return target enchantment card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "426a5f3f-f161-49b3-97d0-02cda554752b",
+  "id": "3416fae7-46a0-4048-b969-9cf95bac09db",
+  "lang": "en",
+  "name": "Triumph of Gerrard",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Put a +1/+1 counter on target creature you control with the greatest power.\nIII — Target creature you control with the greatest power gains flying, first strike, and lifelink until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "978e0d87-3ff2-4a73-916c-ff0dc0ab2797",
+  "id": "57b50a96-6221-44f0-b54a-76076621047e",
+  "lang": "en",
+  "name": "Urza's Ruinous Blast",
+  "collector_number": "39",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nExile all nonland permanents that aren't legendary.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "65f3ebeb-1ca5-4923-b681-032579991c8a",
+  "id": "f8bacb12-da46-4b00-804f-9ff6bff452bc",
+  "lang": "en",
+  "name": "Academy Drake",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nFlying\nIf this creature was kicked, it enters with two +1/+1 counters on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b400700c-1d82-4721-a166-56f88ba6ad19",
+  "id": "a46a65e0-66a3-4896-8acc-0ad5e9927c40",
+  "lang": "en",
+  "name": "Academy Journeymage",
+  "collector_number": "41",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "This spell costs {1} less to cast if you control a Wizard.\nWhen this creature enters, return target creature an opponent controls to its owner's hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ab5a9749-5c94-43e0-b9df-bd2c3601936f",
+  "id": "bbda670a-00a7-419c-b4b5-bfdb323f006d",
+  "lang": "en",
+  "name": "The Antiquities War",
+  "collector_number": "42",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nIII — Artifacts you control become artifact creatures with base power and toughness 5/5 until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "40eee955-bec6-455a-addf-68cdb84c76b9",
+  "id": "09fbb1c0-ba57-4a5a-8ad6-77fbc6aeeec9",
+  "lang": "en",
+  "name": "Arcane Flight",
+  "collector_number": "43",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "6191a7eb-04b5-47e6-a31f-43f9aa91d4d7",
+  "id": "deadf867-b999-49b2-88d8-91da975a3cc5",
+  "lang": "en",
+  "name": "Artificer's Assistant",
+  "collector_number": "44",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhenever you cast a historic spell, scry 1. (Artifacts, legendaries, and Sagas are historic. To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "664c1219-acfa-41da-b811-503a63fc8d84",
+  "id": "88858285-23ac-4d7e-b8dd-a20982d95a2d",
+  "lang": "en",
+  "name": "Befuddle",
+  "collector_number": "45",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-0 until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "51acd176-e84d-42c2-acb2-cceeb28a9fec",
+  "id": "ab830392-4d7e-4b45-93cf-35ed1e935228",
+  "lang": "en",
+  "name": "Blink of an Eye",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\nReturn target nonland permanent to its owner's hand. If this spell was kicked, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b5a4bf91-4d31-4557-9ec4-a96ff4d9be6b",
+  "id": "6c85a696-fa1a-4e05-b0aa-79b3381e849a",
+  "lang": "en",
+  "name": "Cloudreader Sphinx",
+  "collector_number": "47",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "457e4a49-c8fe-4e1d-a4b4-7a880a47f58d",
+  "id": "cf339549-4325-40c6-adde-0cd31bb738e0",
+  "lang": "en",
+  "name": "Cold-Water Snapper",
+  "collector_number": "48",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a89ad91e-2bc2-45f4-b32c-fb2b67a2019e",
+  "id": "10cc417f-0ea7-47a8-b7d0-aa8d20168faf",
+  "lang": "en",
+  "name": "Curator's Ward",
+  "collector_number": "49",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nEnchanted permanent has hexproof.\nWhen enchanted permanent leaves the battlefield, if it was historic, draw two cards. (Artifacts, legendaries, and Sagas are historic.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "648aead4-dc0b-47bc-911c-8dcd2cfd32d3",
+  "id": "51765d87-e842-4d84-aaf0-998737fe754c",
+  "lang": "en",
+  "name": "Deep Freeze",
+  "collector_number": "50",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a3866181-c127-45d6-8553-97e9f64a3ca5",
+  "id": "65212970-770e-4110-aa86-c89128688867",
+  "lang": "en",
+  "name": "Diligent Excavator",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "Whenever you cast a historic spell, target player mills two cards. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+  "id": "c7f9daf0-dbfd-45b2-be35-9c2de9d1a56e",
+  "lang": "en",
+  "name": "Divination",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ac30745c-addf-433a-be73-d3d9f4cc4328",
+  "id": "93be7aa6-1897-4657-b3a6-991b05f7ea5e",
+  "lang": "en",
+  "name": "Homarid Explorer",
+  "collector_number": "53",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Homarid Scout",
+  "oracle_text": "When this creature enters, target player mills four cards.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "201a4455-1b6b-4e13-a0d5-4cf2116e1673",
+  "id": "d72bf6b4-ac70-4be0-86de-cb3c47244dbc",
+  "lang": "en",
+  "name": "In Bolas's Clutches",
+  "collector_number": "54",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nYou control enchanted permanent.\nEnchanted permanent is legendary.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5afbd367-19c7-418f-994d-a7958fb1c4ae",
+  "id": "7a64c1a4-02ce-49d2-97f2-970b8c33672d",
+  "lang": "en",
+  "name": "Karn's Temporal Sundering",
+  "collector_number": "55",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nTarget player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f712aed5-d6e0-45d3-ae20-518b765ce9da",
+  "id": "359b2f2b-7b58-47b6-b00c-8616f981e3a3",
+  "lang": "en",
+  "name": "Merfolk Trickster",
+  "collector_number": "56",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "56528234-46c0-4fba-972a-0c8011996f8d",
+  "id": "1c68954c-4bab-4973-9819-ecd084438303",
+  "lang": "en",
+  "name": "The Mirari Conjecture",
+  "collector_number": "57",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Return target instant card from your graveyard to your hand.\nII — Return target sorcery card from your graveyard to your hand.\nIII — Until end of turn, whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "cffb9b7f-d52c-43e0-a4a6-b06dea83eb53",
+  "id": "88f41175-880f-491e-96c3-bf52f3c0db5d",
+  "lang": "en",
+  "name": "Naban, Dean of Iteration",
+  "collector_number": "58",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "562c9c68-e5a7-45ab-b098-5b649d165ff5",
+  "id": "57168712-73dc-411c-9d13-f0c43202cb9a",
+  "lang": "en",
+  "name": "Naru Meha, Master Wizard",
+  "collector_number": "59",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Flash\nWhen Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.\nOther Wizards you control get +1/+1.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+  "id": "25f2e4d0-effd-4e83-b7aa-1a0d8f120951",
+  "lang": "en",
+  "name": "Opt",
+  "collector_number": "60",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9c3e4bd4-2e1e-4103-adc3-f9ccc259dcdf",
+  "id": "cf2a92ee-2b20-4299-84b2-b4963f4a42a1",
+  "lang": "en",
+  "name": "Precognition Field",
+  "collector_number": "61",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may look at the top card of your library any time.\nYou may cast instant and sorcery spells from the top of your library.\n{3}: Exile the top card of your library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "69e4e5bf-f0e2-4ed1-8b17-c8c7a9381551",
+  "id": "76e5993e-f619-4de5-aa94-7569b0efe415",
+  "lang": "en",
+  "name": "Relic Runner",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "This creature can't be blocked if you've cast a historic spell this turn. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f0ae687a-7222-4521-a514-ba10373fed7e",
+  "id": "08050607-b558-4f99-b716-bbbab54e9b68",
+  "lang": "en",
+  "name": "Rescue",
+  "collector_number": "63",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent you control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+  "id": "f7395b77-f7f7-404b-8639-9db6dc28d558",
+  "lang": "en",
+  "name": "Sage of Lat-Nam",
+  "collector_number": "64",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2bddbd7d-9b6b-4166-88de-368d91c7fe4f",
+  "id": "7da73230-2562-4e7d-9f03-b0508b9a31e0",
+  "lang": "en",
+  "name": "Sentinel of the Pearl Trident",
+  "collector_number": "65",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "Flash\nWhen this creature enters, you may exile target historic permanent you control. If you do, return that card to the battlefield under its owner's control at the beginning of the next end step. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "753d98d3-d534-42c1-b728-a4f14c7f29ec",
+  "id": "c92b4581-fe4a-498d-af58-c1e453235df8",
+  "lang": "en",
+  "name": "Slinn Voda, the Rising Deep",
+  "collector_number": "66",
+  "mana_cost": "{6}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Leviathan",
+  "oracle_text": "Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\nWhen Slinn Voda enters, if it was kicked, return all creatures to their owners' hands except for Merfolk, Krakens, Leviathans, Octopuses, and Serpents.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "318f7f70-e374-40ef-8afb-3389c10461d8",
+  "id": "f81739a5-35a7-4812-a7af-e1951bf5579c",
+  "lang": "en",
+  "name": "Syncopate",
+  "collector_number": "67",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b94c233e-11d3-4556-a1da-bd193e58b663",
+  "id": "3acc883b-3aea-4d0b-ae0f-00d4a08c47c1",
+  "lang": "en",
+  "name": "Tempest Djinn",
+  "collector_number": "68",
+  "mana_cost": "{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nThis creature gets +1/+0 for each basic Island you control.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7",
+  "id": "16185c50-f7b8-4cea-a129-dfad8e9df781",
+  "lang": "en",
+  "name": "Tetsuko Umezawa, Fugitive",
+  "collector_number": "69",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Creatures you control with power or toughness 1 or less can't be blocked.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "93e0fd89-8a0d-4d97-aa22-aafe83d53515",
+  "id": "edcd0674-68b9-41ca-ab46-a73dfcbe4149",
+  "lang": "en",
+  "name": "Time of Ice",
+  "collector_number": "70",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Tap target creature an opponent controls. It doesn't untap during its controller's untap step for as long as you control this Saga.\nIII — Return all tapped creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8a268636-75d5-4631-8272-8b001f569db5",
+  "id": "00d89839-60d7-4de2-a78a-1afdcc21c053",
+  "lang": "en",
+  "name": "Tolarian Scholar",
+  "collector_number": "71",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e38b8ecb-e7ae-474d-b6a4-29cc1aa8ccd9",
+  "id": "97da6607-9131-4f8b-8af3-63439a59b78b",
+  "lang": "en",
+  "name": "Unwind",
+  "collector_number": "72",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell. Untap up to three lands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1d07856b-d9ef-418c-bd06-3888dbcaddf4",
+  "id": "5c7795fb-2995-4dff-bc1b-7809bfbb1657",
+  "lang": "en",
+  "name": "Vodalian Arcanist",
+  "collector_number": "73",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "{T}: Add {C}. Spend this mana only to cast an instant or sorcery spell.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "826c5feb-9e82-49e0-bc6f-6c29004f8151",
+  "id": "2f2359aa-9230-4519-b12e-ec395a8dd2a0",
+  "lang": "en",
+  "name": "Weight of Memory",
+  "collector_number": "74",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards. Target player mills three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b828251c-86a9-454f-9852-d0876d0f5153",
+  "id": "bae30b7d-9306-46ef-adea-c4057f59c9c1",
+  "lang": "en",
+  "name": "Wizard's Retort",
+  "collector_number": "75",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {1} less to cast if you control a Wizard.\nCounter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "89b07037-64df-4e66-acd8-87d97df61e3a",
+  "id": "303ea0c1-cd97-4160-87df-646ad763f5fc",
+  "lang": "en",
+  "name": "Zahid, Djinn of the Lamp",
+  "collector_number": "76",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Djinn",
+  "oracle_text": "You may pay {3}{U} and tap an untapped artifact you control rather than pay this spell's mana cost.\nFlying",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c4a03986-4db6-4114-9a58-5a8a3a7a2461",
+  "id": "d224940c-d87c-4317-9ca3-b704ef894a7b",
+  "lang": "en",
+  "name": "Blessing of Belzenlok",
+  "collector_number": "77",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+1 until end of turn. If it's legendary, it also gains lifelink until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a4fed66f-ef3c-4547-8612-46e65d63ef1f",
+  "id": "d218d2a2-bb5d-4ea8-a131-341c574410b2",
+  "lang": "en",
+  "name": "Cabal Evangel",
+  "collector_number": "78",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1104a746-169c-450a-80ad-bea0493c0576",
+  "id": "2cff2cb9-f4e6-4fee-94ef-ad11e24525c1",
+  "lang": "en",
+  "name": "Cabal Paladin",
+  "collector_number": "79",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Whenever you cast a historic spell, this creature deals 2 damage to each opponent. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e62c943e-03ac-4a8a-ad3d-faa76b79824c",
+  "id": "2e23ee25-2005-4e81-a807-f52c0dbfb192",
+  "lang": "en",
+  "name": "Caligo Skin-Witch",
+  "collector_number": "80",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)\nWhen this creature enters, if it was kicked, each opponent discards two cards.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "cdaab6b0-1a2d-4809-8e6b-56013acd8f78",
+  "id": "116ce944-6871-4f51-a889-d9c4a5d7cff2",
+  "lang": "en",
+  "name": "Cast Down",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonlegendary creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3c18113f-8d1e-4c63-a759-8cfc94e90876",
+  "id": "f42beafb-2fba-482c-a86a-7d668fa7cb4b",
+  "lang": "en",
+  "name": "Chainer's Torment",
+  "collector_number": "82",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — This Saga deals 2 damage to each opponent and you gain 2 life.\nIII — Create an X/X black Nightmare Horror creature token, where X is half your life total, rounded up. It deals X damage to you.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2f872417-3dbe-40ec-ac91-e3132c0b7514",
+  "id": "71cbedc6-482e-42de-b310-22d3a955ad7e",
+  "lang": "en",
+  "name": "Dark Bargain",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard. Dark Bargain deals 2 damage to you.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ce873790-de4d-4ba3-8023-c44306ba3ff8",
+  "id": "236ead00-d43e-4079-b74d-09be9875fd2d",
+  "lang": "en",
+  "name": "Deathbloom Thallid",
+  "collector_number": "84",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "When this creature dies, create a 1/1 green Saproling creature token.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f",
+  "id": "09950456-09d6-4675-9995-0dc540ddb6e4",
+  "lang": "en",
+  "name": "Demonic Vigor",
+  "collector_number": "85",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nWhen enchanted creature dies, return that card to its owner's hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "667ece0e-a474-4e11-8ac4-6c8fc354457c",
+  "id": "ffb4dbe8-15fa-467f-9366-66382b192113",
+  "lang": "en",
+  "name": "Demonlord Belzenlok",
+  "collector_number": "86",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Elder Demon",
+  "oracle_text": "Flying, trample\nWhen Demonlord Belzenlok enters, exile cards from the top of your library until you exile a nonland card, then put that card into your hand. If the card's mana value is 4 or greater, repeat this process. Demonlord Belzenlok deals 1 damage to you for each card put into your hand this way.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9e0d7408-3827-4a65-9905-9fef3ae23c7e",
+  "id": "c6619810-7933-4844-8556-2a575ed7f18a",
+  "lang": "en",
+  "name": "Divest",
+  "collector_number": "87",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose an artifact or creature card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9b90c7d1-38c6-4210-bc76-68c5fcb91202",
+  "id": "46b8b1d7-9d2b-4943-bb3b-238a6333ce93",
+  "lang": "en",
+  "name": "Dread Shade",
+  "collector_number": "88",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "{B}: This creature gets +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "71ecb454-3598-4860-bba1-b3932f906171",
+  "id": "9764a718-1748-4c2a-925c-370e22003b62",
+  "lang": "en",
+  "name": "Drudge Sentinel",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "{3}: Tap this creature. It gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "44ed4c0c-a012-4895-a547-b04150553bba",
+  "id": "c8318f40-ecd5-429e-8fe2-febf31f64841",
+  "lang": "en",
+  "name": "The Eldest Reborn",
+  "collector_number": "90",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Each opponent sacrifices a creature or planeswalker of their choice.\nII — Each opponent discards a card.\nIII — Put target creature or planeswalker card from a graveyard onto the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c3a89c67-1931-4d42-98c8-94a40cfd046e",
+  "id": "62ba90b8-3a30-4058-b8d3-72900b1f4fe0",
+  "lang": "en",
+  "name": "Eviscerate",
+  "collector_number": "91",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1bf06342-0d76-433b-9912-8af03b7e3bc3",
+  "id": "3292e262-4409-4f31-9de2-a232817a0734",
+  "lang": "en",
+  "name": "Feral Abomination",
+  "collector_number": "92",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Thrull",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a5852994-d816-4e62-8a03-254223714544",
+  "id": "de8803f6-9efa-4323-b8c5-29bdd5a48f9a",
+  "lang": "en",
+  "name": "Final Parting",
+  "collector_number": "93",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "04a8858e-9033-403e-9346-5a2ad1bdf680",
+  "id": "a3f6baa5-666d-40b0-82e8-b0df10ff3cdd",
+  "lang": "en",
+  "name": "Fungal Infection",
+  "collector_number": "94",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn. Create a 1/1 green Saproling creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "974a46f9-aa84-4b34-bee5-c635166e5841",
+  "id": "6ed6d088-db82-4648-a109-0e3fa1421847",
+  "lang": "en",
+  "name": "Josu Vess, Lich Knight",
+  "collector_number": "95",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Zombie Knight",
+  "oracle_text": "Kicker {5}{B} (You may pay an additional {5}{B} as you cast this spell.)\nMenace\nWhen Josu Vess enters, if he was kicked, create eight 2/2 black Zombie Knight creature tokens with menace.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace",
+   "Kicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3067c653-ac29-4f1d-822f-7e2e5bb38a62",
+  "id": "2aff7077-496b-46ca-b9d7-a8c1772f9a91",
+  "lang": "en",
+  "name": "Kazarov, Sengir Pureblood",
+  "collector_number": "96",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Vampire",
+  "oracle_text": "Flying\nWhenever a creature an opponent controls is dealt damage, put a +1/+1 counter on Kazarov.\n{3}{R}: Kazarov deals 2 damage to target creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b89d912a-65a0-4bc9-9e1d-ff8317458a72",
+  "id": "b45266f0-eb4f-4a06-bc64-8c2d774b4cc5",
+  "lang": "en",
+  "name": "Knight of Malice",
+  "collector_number": "97",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nHexproof from white (This creature can't be the target of white spells or abilities your opponents control.)\nThis creature gets +1/+0 as long as any player controls a white permanent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Hexproof from",
+   "Hexproof",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "785c306c-471c-4699-8ab2-43c253d569cf",
+  "id": "77f4c9cb-f364-4556-8673-4b19d52a2cff",
+  "lang": "en",
+  "name": "Lich's Mastery",
+  "collector_number": "98",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "Hexproof\nYou can't lose the game.\nWhenever you gain life, draw that many cards.\nWhenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.\nWhen Lich's Mastery leaves the battlefield, you lose the game.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "76164af1-275e-4d68-9df5-9801768512ef",
+  "id": "2316239e-8fe6-467f-87e6-a3f4d19b860e",
+  "lang": "en",
+  "name": "Lingering Phantom",
+  "collector_number": "99",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever you cast a historic spell, you may pay {B}. If you do, return this card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "11173ad3-c007-478f-bce0-d756eac07ccb",
+  "id": "7f3423d7-cb81-47bf-b9a6-a279ba6cedf4",
+  "lang": "en",
+  "name": "Phyrexian Scriptures",
+  "collector_number": "100",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Put a +1/+1 counter on up to one target creature. That creature becomes an artifact in addition to its other types.\nII — Destroy all nonartifact creatures.\nIII — Exile all opponents' graveyards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ec77d23b-0165-450d-9aae-73b755163753",
+  "id": "4f618e07-f06f-45d2-8512-e6cef88c0434",
+  "lang": "en",
+  "name": "Rat Colony",
+  "collector_number": "101",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "This creature gets +1/+0 for each other Rat you control.\nA deck can have any number of cards named Rat Colony.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a3b2e0a2-f4ad-457b-ae70-7732bc3479ff",
+  "id": "1ed7cca3-79be-44ca-bf10-2ae1c0835ed1",
+  "lang": "en",
+  "name": "Rite of Belzenlok",
+  "collector_number": "102",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create two 0/1 black Cleric creature tokens.\nIII — Create a 6/6 black Demon creature token with flying, trample, and \"At the beginning of your upkeep, sacrifice another creature. If you can't, this token deals 6 damage to you.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2f18bb2d-249f-4d7a-a0f7-8a285d365777",
+  "id": "1b18558f-6b40-4d1d-859a-3ba68950f064",
+  "lang": "en",
+  "name": "Settle the Score",
+  "collector_number": "103",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target creature. Put two loyalty counters on a planeswalker you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "60b6bd93-3eb3-4b81-bc4d-1e3351ee2e64",
+  "id": "347060c0-fef7-45da-b42e-8e11051b2c69",
+  "lang": "en",
+  "name": "Soul Salvage",
+  "collector_number": "104",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creature cards from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e7c200a9-4793-44c8-ba8d-6298dc83bbac",
+  "id": "ab3fcc43-839b-48c1-91e3-7cc80d8c7f9a",
+  "lang": "en",
+  "name": "Stronghold Confessor",
+  "collector_number": "105",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nMenace (This creature can't be blocked except by two or more creatures.)\nIf this creature was kicked, it enters with two +1/+1 counters on it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace",
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b9bb1b0e-38ce-40f1-882b-85f6c95610ff",
+  "id": "99b35391-f1dc-434b-b581-ca6cb6f3439f",
+  "lang": "en",
+  "name": "Thallid Omnivore",
+  "collector_number": "106",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "{1}, Sacrifice another creature: This creature gets +2/+2 until end of turn. If a Saproling was sacrificed this way, you gain 2 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "eee801ea-e2dc-4b03-a9f9-e87566cb2ae8",
+  "id": "204173b6-ae51-49ca-bd67-0703e882bf9e",
+  "lang": "en",
+  "name": "Thallid Soothsayer",
+  "collector_number": "107",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "{2}, Sacrifice a creature: Draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4229140f-fa5b-4727-a16a-cbbd756d979e",
+  "id": "cab46d5c-95dd-47a0-9f96-dde07d2f8b81",
+  "lang": "en",
+  "name": "Torgaar, Famine Incarnate",
+  "collector_number": "108",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\nWhen Torgaar enters, up to one target player's life total becomes half their starting life total, rounded down.",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "43e7b834-d3a9-4297-bf79-2dab5507bebe",
+  "id": "e8652fb7-1bce-44ee-b75e-4c773ff8fdb3",
+  "lang": "en",
+  "name": "Urgoros, the Empty One",
+  "collector_number": "109",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Specter",
+  "oracle_text": "Flying\nWhenever Urgoros deals combat damage to a player, that player discards a card at random. If the player can't, you draw a card.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c6adfaa7-d9cf-4501-8e7d-e035369390d2",
+  "id": "aaed7828-57c1-4ad3-a91b-209c66f0876b",
+  "lang": "en",
+  "name": "Vicious Offering",
+  "collector_number": "110",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker—Sacrifice a creature. (You may sacrifice a creature in addition to any other costs as you cast this spell.)\nTarget creature gets -2/-2 until end of turn. If this spell was kicked, that creature gets -5/-5 until end of turn instead.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "496ab82e-24a9-4a74-ba4b-992c7309b44a",
+  "id": "0647feeb-ad7a-40c7-830f-f307ba8339ad",
+  "lang": "en",
+  "name": "Whisper, Blood Liturgist",
+  "collector_number": "111",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "334a98c0-9a16-4145-8f5b-bdf017afe73f",
+  "id": "f835285e-96d9-4574-a497-3b612cae8e22",
+  "lang": "en",
+  "name": "Windgrace Acolyte",
+  "collector_number": "112",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "Flying\nWhen this creature enters, mill three cards and you gain 3 life.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ed66cd31-958f-4b28-82a3-e04acc819afc",
+  "id": "645cfc1b-76f2-4823-9fb0-03cb009f8b32",
+  "lang": "en",
+  "name": "Yargle, Glutton of Urborg",
+  "collector_number": "113",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Frog Spirit",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "740f9ab2-fc94-4abc-82b4-6b53116bf1a4",
+  "id": "bf9794a7-caf5-40b9-8046-67823ff64a2c",
+  "lang": "en",
+  "name": "Yawgmoth's Vile Offering",
+  "collector_number": "114",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nPut up to one target creature or planeswalker card from a graveyard onto the battlefield under your control. Destroy up to one target creature or planeswalker. Exile Yawgmoth's Vile Offering.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ec17b9db-dd80-4b46-a1b5-215f26bf6498",
+  "id": "31adbfd4-56aa-4137-aeba-8720233260be",
+  "lang": "en",
+  "name": "Bloodstone Goblin",
+  "collector_number": "115",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Whenever you cast a spell, if that spell was kicked, this creature gets +1/+1 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d9dbe40f-38e9-460a-b84f-4aa22650017e",
+  "id": "460fa161-362f-406d-9149-d412bc51836c",
+  "lang": "en",
+  "name": "Champion of the Flame",
+  "collector_number": "116",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Trample\nThis creature gets +2/+2 for each Aura and Equipment attached to it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "35efb1e6-6be2-4a38-969a-199524d48e02",
+  "id": "e4f76e51-a726-4a5f-ae2b-2e826e89f5f7",
+  "lang": "en",
+  "name": "Fervent Strike",
+  "collector_number": "117",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+0 and gains first strike and haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a8cd3a52-1056-4664-ae55-eb0ba3a43a15",
+  "id": "67f36a25-3692-4f2e-a25e-84b90656e6a4",
+  "lang": "en",
+  "name": "Fiery Intervention",
+  "collector_number": "118",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Fiery Intervention deals 5 damage to target creature.\n• Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "202b275e-e0c4-482d-abe9-c5e6360208f3",
+  "id": "72c94d7a-cad7-438f-bc96-e6a7158ab0e6",
+  "lang": "en",
+  "name": "Fight with Fire",
+  "collector_number": "119",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker {5}{R} (You may pay an additional {5}{R} as you cast this spell.)\nFight with Fire deals 5 damage to target creature. If this spell was kicked, it deals 10 damage divided as you choose among any number of targets instead. (Those targets can include players and planeswalkers.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3912d21e-1ebc-4a81-9dc9-f404248d564a",
+  "id": "62405700-d42c-4c96-9678-dd72d7b7c807",
+  "lang": "en",
+  "name": "Fire Elemental",
+  "collector_number": "120",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0f513242-b175-4b4d-a05f-78b1b457a020",
+  "id": "0569365d-9e50-436f-a8f3-90820ef06381",
+  "lang": "en",
+  "name": "Firefist Adept",
+  "collector_number": "121",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, it deals X damage to target creature an opponent controls, where X is the number of Wizards you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "df7a3868-4f03-452c-8307-1493977d42ef",
+  "id": "0efc241f-64b5-4e28-b14a-b3f19ca6e7b5",
+  "lang": "en",
+  "name": "The First Eruption",
+  "collector_number": "122",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga deals 1 damage to each creature without flying.\nII — Add {R}{R}.\nIII — Sacrifice a Mountain. If you do, this Saga deals 3 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "saga",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "26b41c78-c5ee-4c50-93be-e3acc35ab355",
+  "id": "324399ed-3d6e-4b4c-8f3d-b7802e2ecadf",
+  "lang": "en",
+  "name": "The Flame of Keld",
+  "collector_number": "123",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Discard your hand.\nII — Draw two cards.\nIII — If a red source you control would deal damage to a permanent or player this turn, it deals that much damage plus 2 to that permanent or player instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1a04c31c-f5e4-43ff-a5b5-207426b8dca6",
+  "id": "f9ca9c16-5720-4531-88ea-48b48d189479",
+  "lang": "en",
+  "name": "Frenzied Rage",
+  "collector_number": "124",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 and has menace. (It can't be blocked except by two or more creatures.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ab8a00c2-dbb0-48c3-9d13-ad6f1e2f3a18",
+  "id": "d3ca6dd9-040a-4122-9308-8dcd0d506ada",
+  "lang": "en",
+  "name": "Ghitu Chronicler",
+  "collector_number": "125",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Kicker {3}{R} (You may pay an additional {3}{R} as you cast this spell.)\nWhen this creature enters, if it was kicked, return target instant or sorcery card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5202c00a-5e47-43fe-9ed7-52c276120df3",
+  "id": "e4360bc9-76f0-4e82-8968-4c6c62a35ed1",
+  "lang": "en",
+  "name": "Ghitu Journeymage",
+  "collector_number": "126",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, if you control another Wizard, this creature deals 2 damage to each opponent.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8e3f4987-6f31-4bc5-8bcd-6adb0440ee7c",
+  "id": "c448ba82-a502-459f-9ebc-fc9e85674e6c",
+  "lang": "en",
+  "name": "Ghitu Lavarunner",
+  "collector_number": "127",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "As long as there are two or more instant and/or sorcery cards in your graveyard, this creature gets +1/+0 and has haste. (It can attack and {T} as soon as it comes under your control.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0071723e-388d-4ae7-bc99-c143dd356c63",
+  "id": "4849db5d-cd41-49f6-acd5-697cdc8263f6",
+  "lang": "en",
+  "name": "Goblin Barrage",
+  "collector_number": "128",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker—Sacrifice an artifact or Goblin. (You may sacrifice an artifact or Goblin in addition to any other costs as you cast this spell.)\nGoblin Barrage deals 4 damage to target creature. If this spell was kicked, it also deals 4 damage to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0342b085-be20-475a-bc38-59b9cb6012e8",
+  "id": "8bdb2883-3cfd-4fb0-9f99-6a57277f7fe4",
+  "lang": "en",
+  "name": "Goblin Chainwhirler",
+  "collector_number": "129",
+  "mana_cost": "{R}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "First strike\nWhen this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "39882df0-c20f-469d-94ba-1617224e71a1",
+  "id": "5bac033c-dc4e-40a0-b103-4892e4b50249",
+  "lang": "en",
+  "name": "Goblin Warchief",
+  "collector_number": "130",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Goblin spells you cast cost {1} less to cast.\nGoblins you control have haste.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "fc1eb1c9-b22b-41a1-8b13-94a0e758db0f",
+  "id": "e558a5bd-e8f9-477f-a514-1bf0708f4e9e",
+  "lang": "en",
+  "name": "Haphazard Bombardment",
+  "collector_number": "131",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, choose four nonenchantment permanents you don't control and put an aim counter on each of them.\nAt the beginning of your end step, if two or more permanents you don't control have an aim counter on them, destroy one of those permanents at random.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a56c5ca5-70eb-4d5f-8116-2acbe5f5a3cb",
+  "id": "fa25fedc-6038-48c8-b42a-817ac186492e",
+  "lang": "en",
+  "name": "Jaya Ballard",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Jaya",
+  "oracle_text": "+1: Add {R}{R}{R}. Spend this mana only to cast instant or sorcery spells.\n+1: Discard up to three cards, then draw that many cards.\n−8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
+  "loyalty": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f5f0deb0-070a-45b6-9b81-0bc8143f3040",
+  "id": "48268bb8-1326-451b-9fae-de6605eb6cfd",
+  "lang": "en",
+  "name": "Jaya's Immolating Inferno",
+  "collector_number": "133",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nJaya's Immolating Inferno deals X damage to each of up to three targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1b1dc78b-0102-49d6-8e54-89bc18a1628f",
+  "id": "ec66b814-9c47-4d17-8c02-1d9be565c76c",
+  "lang": "en",
+  "name": "Keldon Overseer",
+  "collector_number": "134",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Kicker {3}{R} (You may pay an additional {3}{R} as you cast this spell.)\nHaste\nWhen this creature enters, if it was kicked, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "004f82f0-74cc-4bc7-ab22-ab1a5247bc29",
+  "id": "f1245212-d081-4e95-a508-e1d3a7496473",
+  "lang": "en",
+  "name": "Keldon Raider",
+  "collector_number": "135",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, you may discard a card. If you do, draw a card.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b44d3fe8-b1e2-4abb-ab82-7a516a1db1e5",
+  "id": "22d2e230-2d60-402d-98e4-0f33d2f27c56",
+  "lang": "en",
+  "name": "Keldon Warcaller",
+  "collector_number": "136",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Whenever this creature attacks, put a lore counter on target Saga you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "933a1811-7e1a-4173-b1c9-34b2c858ba68",
+  "id": "6192b4ea-f781-4c56-89bc-530f5388b6b5",
+  "lang": "en",
+  "name": "Orcish Vandal",
+  "collector_number": "137",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "{T}, Sacrifice an artifact: This creature deals 2 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9794f397-dd86-4cfe-a431-5f8d8c6b68ea",
+  "id": "94454128-92f1-475d-abc4-c235f501eeb6",
+  "lang": "en",
+  "name": "Radiating Lightning",
+  "collector_number": "138",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiating Lightning deals 3 damage to target player and 1 damage to each creature that player controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "cee8ad22-12a7-4da6-a7d9-e205ada16489",
+  "id": "7fdac0c6-bf72-4a9b-9fad-ae7bc2632a4a",
+  "lang": "en",
+  "name": "Rampaging Cyclops",
+  "collector_number": "139",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "This creature gets -2/-0 as long as two or more creatures are blocking it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d463de75-8d3c-4077-a2cc-c304a63acc69",
+  "id": "d3f2aa2c-deec-4927-a2d6-f5dce5967e26",
+  "lang": "en",
+  "name": "Run Amok",
+  "collector_number": "140",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target attacking creature gets +3/+3 and gains trample until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b81894bc-d5ca-44ee-b837-bdb8fec32881",
+  "id": "dad40a04-a026-4285-8c78-088a356652d1",
+  "lang": "en",
+  "name": "Seismic Shift",
+  "collector_number": "141",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Up to two target creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "854fd120-9a51-4d37-9922-7e4b0464e0f5",
+  "id": "21b9d339-99ed-4923-8f56-be37f29a0bfa",
+  "lang": "en",
+  "name": "Shivan Fire",
+  "collector_number": "142",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nShivan Fire deals 2 damage to target creature. If this spell was kicked, it deals 4 damage instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ddc7f59a-bbb1-4ba1-82c8-6813fd191940",
+  "id": "f59ff087-97e7-4946-871f-1833abb2558a",
+  "lang": "en",
+  "name": "Siege-Gang Commander",
+  "collector_number": "143",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, create three 1/1 red Goblin creature tokens.\n{1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c18013e4-0b99-44e3-a2b2-027ace68723a",
+  "id": "1636d138-aa63-476f-a930-41b1be988032",
+  "lang": "en",
+  "name": "Skirk Prospector",
+  "collector_number": "144",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Sacrifice a Goblin: Add {R}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0c77d37e-791c-415e-b369-55e93147ec34",
+  "id": "77af9d28-1639-47bd-b925-7f3d2eefd352",
+  "lang": "en",
+  "name": "Skizzik",
+  "collector_number": "145",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nTrample, haste\nAt the beginning of the end step, if this creature wasn't kicked, sacrifice it.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample",
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "481fb71a-11b9-462e-a4da-ca35ffd1bd22",
+  "id": "a3974c62-a524-454e-9ce7-2c23b704e5cb",
+  "lang": "en",
+  "name": "Squee, the Immortal",
+  "collector_number": "146",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Goblin",
+  "oracle_text": "You may cast this card from your graveyard or from exile.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e0efb48b-e7e5-4ed0-a7de-c8f72d357319",
+  "id": "6f86c365-3ce5-45e5-b610-6f2587f99b42",
+  "lang": "en",
+  "name": "Two-Headed Giant",
+  "collector_number": "147",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant Warrior",
+  "oracle_text": "Whenever this creature attacks, flip two coins. If both coins come up heads, this creature gains double strike until end of turn. If both coins come up tails, this creature gains menace until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "102b0a65-f2e0-4ef3-a9dc-4a85557b852e",
+  "id": "253f9e43-5bc6-4f26-a8e9-773cd0ca3d02",
+  "lang": "en",
+  "name": "Valduk, Keeper of the Flame",
+  "collector_number": "148",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Shaman",
+  "oracle_text": "At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d7315b3b-6e5d-4d28-a503-bfae1daf6c43",
+  "id": "16db785c-cf82-4caa-aef6-8c61d9bec7c6",
+  "lang": "en",
+  "name": "Verix Bladewing",
+  "collector_number": "149",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nFlying\nWhen Verix Bladewing enters, if it was kicked, create Karox Bladewing, a legendary 4/4 red Dragon creature token with flying.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker",
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5297f646-8235-47da-a290-a6883b374977",
+  "id": "ff561f01-8dbc-4988-be00-592d1e417396",
+  "lang": "en",
+  "name": "Warcry Phoenix",
+  "collector_number": "150",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying, haste\nWhenever you attack with three or more creatures, you may pay {2}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7340199d-60c7-4c27-9a0f-047790273db0",
+  "id": "0ebd63cf-7e8c-4c8d-844d-98535d5f3039",
+  "lang": "en",
+  "name": "Warlord's Fury",
+  "collector_number": "151",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control gain first strike until end of turn.\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2bd81743-84c8-43ec-86f5-68230036827b",
+  "id": "59bf371a-164c-4db8-9207-197c2e7c3c10",
+  "lang": "en",
+  "name": "Wizard's Lightning",
+  "collector_number": "152",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {2} less to cast if you control a Wizard.\nWizard's Lightning deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5bf49f39-b3d5-4148-8dc2-b5b5011769d2",
+  "id": "f426c92c-6e71-49f0-9a91-0d529bf8c17d",
+  "lang": "en",
+  "name": "Adventurous Impulse",
+  "collector_number": "153",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4c9a38f8-8fcb-45f9-8b70-e54298c7b485",
+  "id": "b6a3b223-b232-4da3-9431-ccb4688d5941",
+  "lang": "en",
+  "name": "Ancient Animus",
+  "collector_number": "154",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature you control if it's legendary. Then it fights target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "504f21e8-82ac-4433-b5e9-640989480f58",
+  "id": "bceb365c-5de6-47ae-b42d-7fbce7781f8e",
+  "lang": "en",
+  "name": "Arbor Armament",
+  "collector_number": "155",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature. That creature gains reach until end of turn. (It can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7f9bc0c9-0333-4c02-bc14-e6affe848b5d",
+  "id": "504090bb-d183-4833-aea5-d4193b5c57a1",
+  "lang": "en",
+  "name": "Baloth Gorger",
+  "collector_number": "156",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nIf this creature was kicked, it enters with three +1/+1 counters on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "858e12e9-3eaa-40cf-9e22-f9ccdfe485b3",
+  "id": "b4dcb59f-2a47-4461-9831-204ad15696b5",
+  "lang": "en",
+  "name": "Broken Bond",
+  "collector_number": "157",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or enchantment. You may put a land card from your hand onto the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "416cca4a-b1b2-49d5-9cac-ec347056bdb0",
+  "id": "d13deb9c-5985-4355-8716-ee1c7b54b8e2",
+  "lang": "en",
+  "name": "Corrosive Ooze",
+  "collector_number": "158",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "519fccdb-fde4-42cb-b2ca-35fc36cf984a",
+  "id": "5e62226e-3585-42d2-9b7a-2462fcd967f5",
+  "lang": "en",
+  "name": "Elfhame Druid",
+  "collector_number": "159",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.\n{T}: Add {G}{G}. Spend this mana only to cast kicked spells.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0a85402a-e3be-4ebb-8001-9d9a20dde7e8",
+  "id": "56419f2a-63cf-4ab7-bad0-b0f773fc0570",
+  "lang": "en",
+  "name": "Fungal Plots",
+  "collector_number": "160",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{G}, Exile a creature card from your graveyard: Create a 1/1 green Saproling creature token.\nSacrifice two Saprolings: You gain 2 life and draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "bd5478df-3854-404b-8634-9debcef69b99",
+  "id": "23cf81ed-b86c-42b8-b796-2032b0a3654a",
+  "lang": "en",
+  "name": "Gaea's Blessing",
+  "collector_number": "161",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d91d5d22-9f94-4a41-9970-0a8ddd2f7711",
+  "id": "7bc5ce71-282c-43f9-b12a-edd8f4ab6006",
+  "lang": "en",
+  "name": "Gaea's Protector",
+  "collector_number": "162",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental Warrior",
+  "oracle_text": "This creature must be blocked if able.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "edbe4fdf-9e55-44fa-b3ec-5b1ac615f3a7",
+  "id": "7a3f8878-5928-47ec-bb31-f4ee24ad982b",
+  "lang": "en",
+  "name": "Gift of Growth",
+  "collector_number": "163",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\nUntap target creature. It gets +2/+2 until end of turn. If this spell was kicked, that creature gets +4/+4 until end of turn instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "645ab3c7-ee1d-4dd0-811f-2dc7f7c7e792",
+  "id": "51d4d1c2-671c-498c-a232-7d076e3dc3bb",
+  "lang": "en",
+  "name": "Grow from the Ashes",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\nSearch your library for a basic land card, put it onto the battlefield, then shuffle. If this spell was kicked, instead search your library for two basic land cards, put them onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e3d6d146-47f4-46f9-9a15-2ea649093668",
+  "id": "b6a9aa5c-1501-4958-872a-39c512514033",
+  "lang": "en",
+  "name": "Grunn, the Lonely King",
+  "collector_number": "165",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Ape Warrior",
+  "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nIf Grunn was kicked, it enters with five +1/+1 counters on it.\nWhenever Grunn attacks alone, double its power and toughness until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Double",
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7d012731-f921-47bf-a2da-ce494650cd4f",
+  "id": "bf95ef60-e67b-466d-a6cb-d487ffa88b72",
+  "lang": "en",
+  "name": "Kamahl's Druidic Vow",
+  "collector_number": "166",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nLook at the top X cards of your library. You may put any number of land and/or legendary permanent cards with mana value X or less from among them onto the battlefield. Put the rest into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1fbed9e4-86f6-4115-8468-8593e340701f",
+  "id": "c332dc82-7664-44d0-b92a-a3d867399884",
+  "lang": "en",
+  "name": "Krosan Druid",
+  "collector_number": "167",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur Druid",
+  "oracle_text": "Kicker {4}{G} (You may pay an additional {4}{G} as you cast this spell.)\nWhen this creature enters, if it was kicked, you gain 10 life.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+  "id": "581b7327-3215-4a4f-b4ae-d9d4002ba882",
+  "lang": "en",
+  "name": "Llanowar Elves",
+  "collector_number": "168",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "6f096e98-d351-4050-90ed-4c6f12e129d6",
+  "id": "1a667bba-ecf0-4212-8ca3-75d4db6abce2",
+  "lang": "en",
+  "name": "Llanowar Envoy",
+  "collector_number": "169",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "{1}{G}: Add one mana of any color.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3bdc9211-8eff-4b30-8d6f-d26f4087f77f",
+  "id": "c8026d80-2e91-46f9-ae97-1f137848236c",
+  "lang": "en",
+  "name": "Llanowar Scout",
+  "collector_number": "170",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "df77cb98-e3c6-4927-99d5-c3380641f356",
+  "id": "db18bbcd-527d-4134-a6ae-6f4381419867",
+  "lang": "en",
+  "name": "Mammoth Spider",
+  "collector_number": "171",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ee35de1c-aef1-4bd4-85fd-fe77bc927790",
+  "id": "251613c0-2e72-4bd1-b3b5-69602b07b6f9",
+  "lang": "en",
+  "name": "Marwyn, the Nurturer",
+  "collector_number": "172",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Druid",
+  "oracle_text": "Whenever another Elf you control enters, put a +1/+1 counter on Marwyn.\n{T}: Add an amount of {G} equal to Marwyn's power.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9b0b8f00-6367-4dc9-b33e-680470b3a36c",
+  "id": "0d5e4d9a-34e1-46eb-814b-8e3bd4475b8a",
+  "lang": "en",
+  "name": "The Mending of Dominaria",
+  "collector_number": "173",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Mill two cards, then you may return a creature card from your graveyard to your hand.\nIII — Return all land cards from your graveyard to the battlefield, then shuffle your graveyard into your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "saga",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5",
+  "id": "5233ad7b-2903-4736-b13a-5cd4a275eb61",
+  "lang": "en",
+  "name": "Multani, Yavimaya's Avatar",
+  "collector_number": "174",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Elemental Avatar",
+  "oracle_text": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "565922d6-8152-411f-8d4d-dc7c8523a49b",
+  "id": "6666b95e-80de-4bf7-bae6-8a7e991b38ad",
+  "lang": "en",
+  "name": "Nature's Spiral",
+  "collector_number": "175",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target permanent card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7e4504c1-4349-408d-8fdf-0c44efdd3f56",
+  "id": "df491512-ba8a-4ba5-ad42-338190201170",
+  "lang": "en",
+  "name": "Pierce the Sky",
+  "collector_number": "176",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Pierce the Sky deals 7 damage to target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ab9778da-f5e3-4c17-a3da-ffef6ed7a7a1",
+  "id": "39fb52be-0e17-437d-8583-af69cdfff87b",
+  "lang": "en",
+  "name": "Primordial Wurm",
+  "collector_number": "177",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "bbbb80bd-76fa-4155-929b-4a3565d1cb35",
+  "id": "2578d25e-5f8d-42ff-90ce-4e7d100cbbb6",
+  "lang": "en",
+  "name": "Saproling Migration",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nCreate two 1/1 green Saproling creature tokens. If this spell was kicked, create four of those tokens instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9fe1f3ef-2c30-4ccc-9a67-5349e98e2502",
+  "id": "a45b534b-8442-4074-a8d2-f38e83f24868",
+  "lang": "en",
+  "name": "Song of Freyalise",
+  "collector_number": "179",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Until your next turn, creatures you control gain \"{T}: Add one mana of any color.\"\nIII — Put a +1/+1 counter on each creature you control. Those creatures gain vigilance, trample, and indestructible until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8fb599a7-2c61-446b-a7a7-cd5367f9b796",
+  "id": "b2314215-23af-4c8e-860f-b029e151af36",
+  "lang": "en",
+  "name": "Spore Swarm",
+  "collector_number": "180",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create three 1/1 green Saproling creature tokens.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d0c2ca8a-c5d4-4684-bacb-46c04f47c276",
+  "id": "658b93b5-e16a-4a1a-bd26-74a9f25caffe",
+  "lang": "en",
+  "name": "Sporecrown Thallid",
+  "collector_number": "181",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "Each other creature you control that's a Fungus or Saproling gets +1/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "666af637-9282-4121-962a-048e528f9221",
+  "id": "24d8a688-79d4-49b9-ab0c-c7f5c9b551f4",
+  "lang": "en",
+  "name": "Steel Leaf Champion",
+  "collector_number": "182",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Knight",
+  "oracle_text": "This creature can't be blocked by creatures with power 2 or less.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "66b46257-b64c-4672-bf47-12bf0bcd6f8f",
+  "id": "93ac4d3d-064e-459d-b3a4-6c0872a2da8c",
+  "lang": "en",
+  "name": "Sylvan Awakening",
+  "collector_number": "183",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until your next turn, all lands you control become 2/2 Elemental creatures with reach, indestructible, and haste. They're still lands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7fe39c74-cb7c-4eee-a657-8a99a4ab383a",
+  "id": "3d8ac2b0-47ea-4aa3-bf24-c78227a0c913",
+  "lang": "en",
+  "name": "Territorial Allosaurus",
+  "collector_number": "184",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Kicker {2}{G} (You may pay an additional {2}{G} as you cast this spell.)\nWhen this creature enters, if it was kicked, it fights another target creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight",
+   "Kicker"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9cdf840d-314e-46ef-9c04-74f145d9e65b",
+  "id": "da901037-20e6-4445-8e7e-1ccd2e8b13ae",
+  "lang": "en",
+  "name": "Thorn Elemental",
+  "collector_number": "185",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "You may have this creature assign its combat damage as though it weren't blocked.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ce585b28-f22f-41ba-8858-aebc0164922d",
+  "id": "3c4cf84a-2024-45bb-9e24-8a9a6d9ad247",
+  "lang": "en",
+  "name": "Untamed Kavu",
+  "collector_number": "186",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kavu",
+  "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nVigilance, trample\nIf this creature was kicked, it enters with three +1/+1 counters on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Trample",
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7a21ea22-3cd7-4c11-8895-5943c0d93a0d",
+  "id": "1d972f97-1945-440b-8bd3-63038db22257",
+  "lang": "en",
+  "name": "Verdant Force",
+  "collector_number": "187",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "At the beginning of each upkeep, create a 1/1 green Saproling creature token.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7ca9ef3e-e5b2-4eb5-87b3-0d97637428a0",
+  "id": "eb75cf21-08be-4b92-bdf6-014a36090738",
+  "lang": "en",
+  "name": "Wild Onslaught",
+  "collector_number": "188",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nPut a +1/+1 counter on each creature you control. If this spell was kicked, put two +1/+1 counters on each creature you control instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "42a1954f-774e-4d80-98b3-a736f23e2060",
+  "id": "5ef6b657-7273-4abe-92f4-e1e4cda78f96",
+  "lang": "en",
+  "name": "Yavimaya Sapherd",
+  "collector_number": "189",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "When this creature enters, create a 1/1 green Saproling creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "850eb3c3-029b-49b0-91a9-6daeb1b3a9e8",
+  "id": "b3c950e2-a43b-47f8-9ad6-1909ccc7acbf",
+  "lang": "en",
+  "name": "Adeliz, the Cinder Wind",
+  "collector_number": "190",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Flying, haste\nWhenever you cast an instant or sorcery spell, Wizards you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d561dcff-0a19-46ac-9dee-f374c840d532",
+  "id": "e811f37a-f381-42e7-9b4a-15b2241eb10d",
+  "lang": "en",
+  "name": "Arvad the Cursed",
+  "collector_number": "191",
+  "mana_cost": "{3}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Vampire Knight",
+  "oracle_text": "Deathtouch, lifelink\nOther legendary creatures you control get +2/+2.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9956f9b7-0140-484c-b606-3685690b84cc",
+  "id": "58e2981b-bf25-4d9d-8811-5a1ff0b4d5d2",
+  "lang": "en",
+  "name": "Aryel, Knight of Windgrace",
+  "collector_number": "192",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Vigilance\n{2}{W}, {T}: Create a 2/2 white Knight creature token with vigilance.\n{B}, {T}, Tap X untapped Knights you control: Destroy target creature with power X or less.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c2f42c67-ff88-4248-bfa5-79a18c6473d5",
+  "id": "9459ffca-5a1f-4641-88d4-8a499b261faa",
+  "lang": "en",
+  "name": "Darigaaz Reincarnated",
+  "collector_number": "193",
+  "mana_cost": "{4}{B}{R}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying, trample, haste\nIf Darigaaz would die, instead exile it with three egg counters on it.\nAt the beginning of your upkeep, if this card is exiled with an egg counter on it, remove an egg counter from it. Then if this card has no egg counters on it, return it to the battlefield.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "97cb993c-90ae-49ff-8ccb-b4fe317a43ef",
+  "id": "ae9c1471-ae6f-4b66-9842-46f1a74e93b5",
+  "lang": "en",
+  "name": "Garna, the Bloodflame",
+  "collector_number": "194",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Flash\nWhen Garna enters, return to your hand all creature cards in your graveyard that were put there from anywhere this turn.\nOther creatures you control have haste.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0fb90df6-a62b-4a9f-ae79-db71d40466ce",
+  "id": "986981fa-a744-45d8-81c7-68ef335c79e2",
+  "lang": "en",
+  "name": "Grand Warlord Radha",
+  "collector_number": "195",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "Haste\nWhenever one or more creatures you control attack, add that much mana in any combination of {R} and/or {G}. Until end of turn, you don't lose this mana as steps and phases end.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "04559759-1afd-4785-badc-c3416041f016",
+  "id": "c896643e-eeef-49a6-a1ca-2577b55af2b0",
+  "lang": "en",
+  "name": "Hallar, the Firefletcher",
+  "collector_number": "196",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Archer",
+  "oracle_text": "Trample\nWhenever you cast a spell, if that spell was kicked, put a +1/+1 counter on Hallar, then Hallar deals damage equal to the number of +1/+1 counters on it to each opponent.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c803b788-4213-4fab-b841-7e5bbf66088e",
+  "id": "73cf8c6b-1322-4bc5-a604-6e372607fae4",
+  "lang": "en",
+  "name": "Jhoira, Weatherlight Captain",
+  "collector_number": "197",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8be4745e-36d8-430f-945e-c8a7fde9b4f6",
+  "id": "1ee86efa-248e-4251-b734-f8ad3e8a0344",
+  "lang": "en",
+  "name": "Jodah, Archmage Eternal",
+  "collector_number": "198",
+  "mana_cost": "{1}{U}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Flying\nYou may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e4625704-1d52-44e4-804f-2f45644d76ac",
+  "id": "c654737d-34ac-42ff-ae27-3a3bbb930fc1",
+  "lang": "en",
+  "name": "Muldrotha, the Gravetide",
+  "collector_number": "199",
+  "mana_cost": "{3}{B}{G}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Elemental Avatar",
+  "oracle_text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ee00a42d-6ee4-4e46-92d6-62e8e5910880",
+  "id": "5a7fadca-0a94-4624-ab95-2c2410829824",
+  "lang": "en",
+  "name": "Oath of Teferi",
+  "collector_number": "200",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Teferi enters, exile another target permanent you control. Return it to the battlefield under its owner's control at the beginning of the next end step.\nYou may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8de8027b-072a-474b-b76b-dc49c417cc55",
+  "id": "80dd2950-502c-4859-85fe-9fbef09aef43",
+  "lang": "en",
+  "name": "Primevals' Glorious Rebirth",
+  "collector_number": "201",
+  "mana_cost": "{5}{W}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Sorcery",
+  "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nReturn all legendary permanent cards from your graveyard to the battlefield.",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "13044ca1-76a3-43b2-a8e4-3bbc692c30c5",
+  "id": "674070e3-6efe-45e4-aff6-e4a49ec2106e",
+  "lang": "en",
+  "name": "Raff Capashen, Ship's Mage",
+  "collector_number": "202",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Flash\nFlying\nYou may cast historic spells as though they had flash. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "409305b3-5373-4376-8096-c04a73184cef",
+  "id": "45420f5e-f7f8-4db7-9b54-e2fa1be22094",
+  "lang": "en",
+  "name": "Rona, Disciple of Gix",
+  "collector_number": "203",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "When Rona enters, you may exile target historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nYou may cast spells from among cards exiled with Rona.\n{4}, {T}: Exile the top card of your library.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "546201d0-3fa5-44e4-a526-ab0945711e49",
+  "id": "b90df81c-d738-46b3-8e96-9db0b3507ee0",
+  "lang": "en",
+  "name": "Shanna, Sisay's Legacy",
+  "collector_number": "204",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Shanna can't be the target of abilities your opponents control.\nShanna gets +1/+1 for each creature you control.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "fd541139-de13-4b32-93ba-070ecf711d33",
+  "id": "e8815cd9-7032-445a-aebc-cfc19bd51ee4",
+  "lang": "en",
+  "name": "Slimefoot, the Stowaway",
+  "collector_number": "205",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Fungus",
+  "oracle_text": "Whenever a Saproling you control dies, Slimefoot deals 1 damage to each opponent and you gain 1 life.\n{4}: Create a 1/1 green Saproling creature token.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0715e860-3b3b-4331-9718-207973e94fee",
+  "id": "93657aaa-7a0f-49ad-b026-6f79b3bd6768",
+  "lang": "en",
+  "name": "Tatyova, Benthic Druid",
+  "collector_number": "206",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Merfolk Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, you gain 1 life and draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f2f165b6-ef0a-42ad-9352-ba68be8248b0",
+  "id": "5d10b752-d9cb-419d-a5c4-d4ee1acb655e",
+  "lang": "en",
+  "name": "Teferi, Hero of Dominaria",
+  "collector_number": "207",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Teferi",
+  "oracle_text": "+1: Draw a card. At the beginning of the next end step, untap up to two lands.\n−3: Put target nonland permanent into its owner's library third from the top.\n−8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
+  "loyalty": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "80f8fb4c-cc6d-4b41-abb3-471dc96d4b2a",
+  "id": "9a8aea2f-1e1d-4e0d-8370-207b6cae76e3",
+  "lang": "en",
+  "name": "Tiana, Ship's Caretaker",
+  "collector_number": "208",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Angel Artificer",
+  "oracle_text": "Flying, first strike\nWhenever an Aura or Equipment you control is put into a graveyard from the battlefield, you may return that card to its owner's hand at the beginning of the next end step.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "99dcde0b-4f4d-4d7a-89aa-8a89c256e38f",
+  "id": "25afd4a7-4253-4a4e-a105-e92f64460faa",
+  "lang": "en",
+  "name": "Aesthir Glider",
+  "collector_number": "209",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Bird Construct",
+  "oracle_text": "Flying\nThis creature can't block.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3c9fcda6-3ebc-4f9d-9f73-2bb4252d9420",
+  "id": "73b49065-0a46-4813-a721-71d718e73d18",
+  "lang": "en",
+  "name": "Amaranthine Wall",
+  "collector_number": "210",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender\n{2}: This creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "power": "0",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "dca51281-fb21-45b6-beb4-1f13397caee2",
+  "id": "862d38d1-e3d0-47e1-a535-ff445b1c55c6",
+  "lang": "en",
+  "name": "Blackblade Reforged",
+  "collector_number": "211",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "da9b3edc-bc2d-4ff5-b614-3626f504c4e9",
+  "id": "5f8125b6-911e-4663-962a-d741984c927d",
+  "lang": "en",
+  "name": "Bloodtallow Candle",
+  "collector_number": "212",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{6}, {T}, Sacrifice this artifact: Target creature gets -5/-5 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357",
+  "id": "a5c7d16b-8f4e-42b9-be24-3cb091932d7c",
+  "lang": "en",
+  "name": "Damping Sphere",
+  "collector_number": "213",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount.\nEach spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f9af02f3-6ab1-469c-9d37-e8f6fa9608c4",
+  "id": "52212fd5-551e-4bc1-9dac-6361e27c27ad",
+  "lang": "en",
+  "name": "Forebear's Blade",
+  "collector_number": "214",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+0 and has vigilance and trample.\nWhenever equipped creature dies, attach this Equipment to target creature you control.\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "9a02a9a7-39d9-4763-85d3-747a0540b60b",
+  "id": "a487e208-8493-4bca-8c44-284d89c66b15",
+  "lang": "en",
+  "name": "Gilded Lotus",
+  "collector_number": "215",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add three mana of any one color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "8f593bed-4be8-403d-bce2-fb769658e673",
+  "id": "bbbc615a-708a-444b-acab-871cce22694d",
+  "lang": "en",
+  "name": "Guardians of Koilos",
+  "collector_number": "216",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, you may return another target historic permanent you control to its owner's hand. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+  "id": "1d65d20c-09e5-4139-838b-7e0e48eb2b2b",
+  "lang": "en",
+  "name": "Helm of the Host",
+  "collector_number": "217",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "75269a31-3819-4410-8bb7-10de16810a5e",
+  "id": "775ab60a-2dc1-44fc-8022-f7becd8ee195",
+  "lang": "en",
+  "name": "Howling Golem",
+  "collector_number": "218",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Whenever this creature attacks or blocks, each player draws a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+  "id": "9fd9b205-817e-4ca4-8a29-3c2b6cbf7207",
+  "lang": "en",
+  "name": "Icy Manipulator",
+  "collector_number": "219",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "df4b5f7b-9d83-49b1-bd5e-77d0652eb34c",
+  "id": "3718761f-feb1-46c4-aaa3-7e07a3fa72fa",
+  "lang": "en",
+  "name": "Jhoira's Familiar",
+  "collector_number": "220",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying\nHistoric spells you cast cost {1} less to cast. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "ab747483-2aa1-4b25-b2fa-cf7372a1b1dc",
+  "id": "446579ab-5e36-44e2-84d7-cfa537619146",
+  "lang": "en",
+  "name": "Jousting Lance",
+  "collector_number": "221",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0.\nDuring your turn, equipped creature has first strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "id": "dfebeab7-44cf-4895-bdd5-04cbb2c700d7",
+  "lang": "en",
+  "name": "Juggernaut",
+  "collector_number": "222",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "5546d127-a961-4e33-bbc9-06ee14b0cb04",
+  "id": "e6f342b2-1ba6-4b72-9f03-bc076c795b3d",
+  "lang": "en",
+  "name": "Mishra's Self-Replicator",
+  "collector_number": "223",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Assembly-Worker",
+  "oracle_text": "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1",
+  "id": "66024e69-ad60-4c9a-a0ca-da138d33ad80",
+  "lang": "en",
+  "name": "Mox Amber",
+  "collector_number": "224",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c994e148-1bb5-4113-a9f2-73e6dab8f72d",
+  "id": "6a283135-7a51-4cf7-82a6-7e50894e64a5",
+  "lang": "en",
+  "name": "Navigator's Compass",
+  "collector_number": "225",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, you gain 3 life.\n{T}: Until end of turn, target land you control becomes the basic land type of your choice in addition to its other types.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "82ff4500-b118-4ce7-9f7c-92661328b242",
+  "id": "2fffe967-3a99-4f00-af46-f4e5567598df",
+  "lang": "en",
+  "name": "Pardic Wanderer",
+  "collector_number": "226",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Trample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "769c45ae-5d49-4815-944e-98790ad4efb0",
+  "id": "d62fd366-c287-48c3-9ded-5dc63a34518c",
+  "lang": "en",
+  "name": "Powerstone Shard",
+  "collector_number": "227",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C} for each artifact you control named Powerstone Shard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d669ed30-efe9-4455-813a-c747b123333f",
+  "id": "7207edf8-8534-4982-969f-df97febcb9fc",
+  "lang": "en",
+  "name": "Shield of the Realm",
+  "collector_number": "228",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "If a source would deal damage to equipped creature, prevent 2 of that damage.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a",
+  "id": "cb79a623-21c3-4310-bc76-310935511d45",
+  "lang": "en",
+  "name": "Short Sword",
+  "collector_number": "229",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "85364398-923c-4ee9-8519-576fce1c26f7",
+  "id": "90c7bea0-79c9-4856-8279-cef7cee82fc1",
+  "lang": "en",
+  "name": "Skittering Surveyor",
+  "collector_number": "230",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0edc8ad3-2920-4b25-8a86-98ce216111d1",
+  "id": "69ee3692-54e3-42de-85c6-0a3b5c6a2402",
+  "lang": "en",
+  "name": "Sorcerer's Wand",
+  "collector_number": "231",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has \"{T}: This creature deals 1 damage to target player or planeswalker. If this creature is a Wizard, it deals 2 damage instead.\"\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "bc948e19-816b-4c13-a36b-73b3e0472dca",
+  "id": "badc7db8-386e-4fb6-aefa-591e99747eb2",
+  "lang": "en",
+  "name": "Sparring Construct",
+  "collector_number": "232",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, put a +1/+1 counter on target creature you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "36282c29-a44b-4156-9441-03aa4bf386a8",
+  "id": "72806f4f-74e8-4621-92b0-5c63bb898884",
+  "lang": "en",
+  "name": "Thran Temporal Gateway",
+  "collector_number": "233",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{4}, {T}: You may put a historic permanent card from your hand onto the battlefield. (Artifacts, legendaries, and Sagas are historic.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c1c78144-b335-4d22-a668-9173ab6a0d04",
+  "id": "dab80216-3df7-4e4f-8732-16dd6cac6bcf",
+  "lang": "en",
+  "name": "Traxos, Scourge of Kroog",
+  "collector_number": "234",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact Creature — Dragon Construct",
+  "oracle_text": "Trample\nTraxos enters tapped and doesn't untap during your untap step.\nWhenever you cast a historic spell, untap Traxos. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "7",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "4734b73e-104c-4b25-ab52-0145f361c9d1",
+  "id": "d6bead8b-a67f-4451-9d44-038f8688093f",
+  "lang": "en",
+  "name": "Urza's Tome",
+  "collector_number": "235",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{3}, {T}: Draw a card. Then discard a card unless you exile a historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d0c2703b-bd74-41ac-b516-c46c654de1bb",
+  "id": "28564ac6-8b9b-4b99-9630-8fb3158d354c",
+  "lang": "en",
+  "name": "Voltaic Servant",
+  "collector_number": "236",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "At the beginning of your end step, untap target artifact.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "73b3682f-396a-4ebe-aaac-6ce3ee36283a",
+  "id": "d4581fc0-551c-4ee5-bde0-65c2b8cdf1b7",
+  "lang": "en",
+  "name": "Weatherlight",
+  "collector_number": "237",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "Flying\nWhenever Weatherlight deals combat damage to a player, look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (Artifacts, legendaries, and Sagas are historic.)\nCrew 3",
+  "power": "4",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "066cd584-773c-4623-be53-8f6feda5a26a",
+  "id": "0bda51ef-ee3e-48d4-92e2-c9083bbe0f80",
+  "lang": "en",
+  "name": "Cabal Stronghold",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{3}, {T}: Add {B} for each basic Swamp you control.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+  "id": "e0b52b9c-7278-46b4-9f3c-3a7fc0c7e526",
+  "lang": "en",
+  "name": "Clifftop Retreat",
+  "collector_number": "239",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mountain or a Plains.\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "fb5a3403-7f0b-406c-8c4f-d693be010ca6",
+  "id": "d631d040-51e9-4540-91e7-aeb5ade84090",
+  "lang": "en",
+  "name": "Hinterland Harbor",
+  "collector_number": "240",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Forest or an Island.\n{T}: Add {G} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7e5d9efe-48a9-434b-bb09-056e0e09cc9a",
+  "id": "a1d95d37-5dbe-4a25-bc80-a4db08f3c63a",
+  "lang": "en",
+  "name": "Isolated Chapel",
+  "collector_number": "241",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Plains or a Swamp.\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2bc38f14-0314-4351-8138-e2b8bf041404",
+  "id": "ebbe56f2-aec5-4e8b-8003-1bf1ca7f5659",
+  "lang": "en",
+  "name": "Memorial to Folly",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{2}{B}, {T}, Sacrifice this land: Return target creature card from your graveyard to your hand.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "81763d7d-3897-4be9-bbf6-f6f5dee366ff",
+  "id": "b97bb62e-45cf-4862-b181-5af463a442b5",
+  "lang": "en",
+  "name": "Memorial to Genius",
+  "collector_number": "243",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{4}{U}, {T}, Sacrifice this land: Draw two cards.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "eb8ec34c-ae07-4a09-940f-ee965146a787",
+  "id": "564d6ff1-2be1-42f1-a919-fe8c2e148c3f",
+  "lang": "en",
+  "name": "Memorial to Glory",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\n{3}{W}, {T}, Sacrifice this land: Create two 1/1 white Soldier creature tokens.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a74494ef-aa35-4830-9b4c-47bff5270efc",
+  "id": "994d903b-0d54-4af4-898f-213e716e9ed4",
+  "lang": "en",
+  "name": "Memorial to Unity",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f98db69c-b330-4560-ac53-10857674466b",
+  "id": "53920ed7-fc9a-4b50-85c8-d62de05b2390",
+  "lang": "en",
+  "name": "Memorial to War",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{4}{R}, {T}, Sacrifice this land: Destroy target land.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "6a6c5e17-6465-4a1f-9d63-8a3ce2edc522",
+  "id": "6bc412fc-e9d4-4283-bd4a-811384e79b5c",
+  "lang": "en",
+  "name": "Sulfur Falls",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control an Island or a Mountain.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "c9fe1383-1331-4a58-a45a-3320250221a9",
+  "id": "ba05cf47-9823-41f9-b893-321ea89e473e",
+  "lang": "en",
+  "name": "Woodland Cemetery",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Swamp or a Forest.\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "13aab4fc-4c89-45e6-8275-b074b00d0ee9",
+  "id": "e03f41f3-7304-4b45-bc16-fa1ddcc5eff0",
+  "lang": "en",
+  "name": "Zhalfirin Void",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "023d333b-14f2-40ad-bb76-8b9e38040f89",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "0ce67a27-aa80-46ac-955a-8fea336995d9",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "09eeb6aa-45ac-4a0e-bab2-1a004aac841f",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "621aa8e1-aebf-4eea-beb5-7fb47700a87a",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "262",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "ae21165c-cc6d-45cc-b5c1-97b73e85dddd",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "266",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "761bb894-d3f9-4248-af76-1559c502e342",
+  "id": "eb2b7388-ac6b-45c0-a5cc-da6450724b59",
+  "lang": "en",
+  "name": "Teferi, Timebender",
+  "collector_number": "270",
+  "mana_cost": "{4}{W}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Teferi",
+  "oracle_text": "+2: Untap up to one target artifact or creature.\n−3: You gain 2 life and draw two cards.\n−9: Take an extra turn after this one.",
+  "loyalty": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "f0adab66-c3fe-4989-b7c8-ab7bdc7f0fd1",
+  "id": "9ba8df17-ab81-4e28-b274-ad38aa2899b3",
+  "lang": "en",
+  "name": "Temporal Machinations",
+  "collector_number": "271",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature to its owner's hand. If you control an artifact, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "0c107664-a9fc-4684-8a1b-fa750401a6dd",
+  "id": "c638677c-2b92-4d0c-b61c-598b5a843844",
+  "lang": "en",
+  "name": "Niambi, Faithful Healer",
+  "collector_number": "272",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "When Niambi enters, you may search your library and/or graveyard for a card named Teferi, Timebender, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "bf24c063-dd9a-4381-b94e-682b0cb0c03d",
+  "id": "058304f4-f08a-4b3a-ae74-c06f4968c99a",
+  "lang": "en",
+  "name": "Teferi's Sentinel",
+  "collector_number": "273",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "As long as you control a Teferi planeswalker, this creature gets +4/+0.",
+  "power": "2",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "2d9663be-c466-4191-85e2-a69ce0965432",
+  "id": "d4585bcf-288b-4251-b57f-9d7e50dffc7e",
+  "lang": "en",
+  "name": "Meandering River",
+  "collector_number": "274",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "1cdba3c1-19e1-43c3-a0d8-5fb2b88060d8",
+  "id": "ba9d2384-5c3f-4eb1-86b4-26ee13f1c767",
+  "lang": "en",
+  "name": "Chandra, Bold Pyromancer",
+  "collector_number": "275",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "+1: Add {R}{R}. Chandra deals 2 damage to target player.\n−3: Chandra deals 3 damage to target creature or planeswalker.\n−7: Chandra deals 10 damage to target player and each creature and planeswalker they control.",
+  "loyalty": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "894a344e-a8a7-4ddc-833d-eea41f1918d7",
+  "id": "f1e849c3-f357-4e81-a580-be5056bed51b",
+  "lang": "en",
+  "name": "Chandra's Outburst",
+  "collector_number": "276",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Chandra's Outburst deals 4 damage to target player or planeswalker.\nSearch your library and/or graveyard for a card named Chandra, Bold Pyromancer, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "7af53dd7-3994-48f1-9ae1-44380ac56ee0",
+  "id": "95179b31-8cb5-4dd9-ad93-782b8774534d",
+  "lang": "en",
+  "name": "Karplusan Hound",
+  "collector_number": "277",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Whenever this creature attacks, if you control a Chandra planeswalker, this creature deals 2 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "24d52cf1-d4f1-4b4c-a50b-87d3ba0aeebb",
+  "id": "f670d02b-9bfc-4671-97ed-59bfbe633d82",
+  "lang": "en",
+  "name": "Pyromantic Pilgrim",
+  "collector_number": "278",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "00b34fab-5a80-4a4d-b6cf-72479197677a",
+  "id": "7a10f979-63e0-4999-9047-fdbd914cedf4",
+  "lang": "en",
+  "name": "Timber Gorge",
+  "collector_number": "279",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "dom",
+  "set_name": "Dominaria"
+ },
+ {
+  "oracle_id": "fffaa634-42a0-4038-b027-24f28754fec7",
+  "id": "3923708a-60b8-4fb0-beb2-9ab18f5fd381",
+  "lang": "en",
+  "name": "Firesong and Sunspeaker",
+  "collector_number": "280",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Minotaur Cleric",
+  "oracle_text": "Red instant and sorcery spells you control have lifelink.\nWhenever a white instant or sorcery spell causes you to gain life, Firesong and Sunspeaker deals 3 damage to target creature or player.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dom",
+  "set_name": "Dominaria"
+ }
+]

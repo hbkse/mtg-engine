@@ -1,0 +1,145 @@
+{
+  "oracle_id": "c48d844c-3976-4fa5-8e0d-3f0e535e7619",
+  "name": "Charming Prince",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Noble"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "Scry": {
+                "Fixed": 2
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "GainLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 3
+                }
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Not": {
+                          "Source": "Itself"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "Exile": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "until_source_leaves": false
+                  }
+                },
+                {
+                  "Delayed": {
+                    "at": "NextEndStep",
+                    "effect": {
+                      "PutOntoBattlefield": {
+                        "what": {
+                          "Target": 0
+                        },
+                        "owner_controls": false,
+                        "tapped": false
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, choose one —\n• Scry 2.\n• You gain 3 life.\n• Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

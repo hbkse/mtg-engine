@@ -1,0 +1,70 @@
+{
+  "oracle_id": "e4625704-1d52-44e4-804f-2f45644d76ac",
+  "name": "Muldrotha, the Gravetide",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental",
+    "Avatar"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Artifact",
+                  "Battle",
+                  "Creature",
+                  "Enchantment",
+                  "Land",
+                  "Planeswalker"
+                ]
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": true,
+          "condition": "YourTurn"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

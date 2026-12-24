@@ -1,0 +1,5492 @@
+[
+ {
+  "oracle_id": "1d5ff280-7f4d-4801-aefd-9b6e6b1f2818",
+  "id": "33e44e04-8330-49ca-906c-bb9bf0bc84ce",
+  "lang": "en",
+  "name": "Ajani, Caller of the Pride",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Ajani",
+  "oracle_text": "+1: Put a +1/+1 counter on up to one target creature.\n−3: Target creature gains flying and double strike until end of turn.\n−8: Create X 2/2 white Cat creature tokens, where X is your life total.",
+  "loyalty": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9c77eb0a-543a-41db-ba1f-aa0163837ae0",
+  "id": "583bfbc1-638b-4de5-b865-0b00a69dd073",
+  "lang": "en",
+  "name": "Ajani's Chosen",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Soldier",
+  "oracle_text": "Whenever an enchantment you control enters, create a 2/2 white Cat creature token. If that enchantment is an Aura, you may attach it to the token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "aa95501f-bb59-494a-bcae-b74ca10ad57e",
+  "id": "03f26bc2-53d7-4448-8021-de35aa82fcc6",
+  "lang": "en",
+  "name": "Angelic Accord",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4502b24f-604b-4e36-9168-31c1a1ab4dab",
+  "id": "7fe8f88e-8a51-494b-a008-fbfe624f97f7",
+  "lang": "en",
+  "name": "Angelic Wall",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4f2d4538-dc1d-4c09-964b-b0d7c240fb7d",
+  "id": "531cba81-afd7-4be4-adec-87edb77ba2a9",
+  "lang": "en",
+  "name": "Archangel of Thune",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever you gain life, put a +1/+1 counter on each creature you control.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bd5eb181-6a69-4dc2-93a0-fa000291bc3d",
+  "id": "0a3dc4ab-1c45-4495-91b6-27d62087380c",
+  "lang": "en",
+  "name": "Auramancer",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may return target enchantment card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9f560b83-32d4-4bb4-a956-8f5db18599db",
+  "id": "06823bf8-2fca-49e1-ba40-9b61c9ae55b3",
+  "lang": "en",
+  "name": "Banisher Priest",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5c84d8da-2bfb-4618-89a0-7d9ed604e854",
+  "id": "4273cf50-db65-4b1f-95e1-f24ba6582c8b",
+  "lang": "en",
+  "name": "Blessing",
+  "collector_number": "8",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{W}: Enchanted creature gets +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1d95ad32-768f-40a1-a461-e0562326b2b7",
+  "id": "a26bb68b-1830-470a-8cea-91edc7db0c57",
+  "lang": "en",
+  "name": "Bonescythe Sliver",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have double strike. (They deal both first-strike and regular combat damage.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9d73a51a-1c8e-40cd-8124-aeff406a0884",
+  "id": "097d7838-ae58-4306-ba0f-e914601b31b6",
+  "lang": "en",
+  "name": "Brave the Elements",
+  "collector_number": "10",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e295d207-128f-419a-866a-c9ac6248c199",
+  "id": "78802af4-46b5-4bac-8cdf-5b77d0b19895",
+  "lang": "en",
+  "name": "Capashen Knight",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\n{1}{W}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "efdaa3eb-e5d1-4438-b21d-2ec0fff44721",
+  "id": "6c8d1320-0f1a-4c66-86c9-9f8da0f1d9ef",
+  "lang": "en",
+  "name": "Celestial Flare",
+  "collector_number": "12",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices an attacking or blocking creature of their choice.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1c99a5cc-d974-4a4b-a03b-a78bfe738ed7",
+  "id": "88637cc0-3b2a-402c-b491-26fcc2d21fb8",
+  "lang": "en",
+  "name": "Charging Griffin",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "d139294c-36bb-4a1e-800d-50c4a4ae9877",
+  "id": "b792574a-4d8f-4c80-a958-7c0edbe391fc",
+  "lang": "en",
+  "name": "Congregate",
+  "collector_number": "14",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player gains 2 life for each creature on the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c2bfb230-6949-4d5e-8cac-9d7dafdc5e9a",
+  "id": "93cf5fb3-bb41-4efa-9721-2c2d169b05cd",
+  "lang": "en",
+  "name": "Dawnstrike Paladin",
+  "collector_number": "15",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "fab491b0-b820-4027-996f-390c97df1e96",
+  "id": "8a286954-fb40-4440-9f0e-a28367c6823c",
+  "lang": "en",
+  "name": "Devout Invocation",
+  "collector_number": "16",
+  "mana_cost": "{6}{W}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap any number of untapped creatures you control. Create a 4/4 white Angel creature token with flying for each creature tapped this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bffa18c3-642c-4239-b425-238599007976",
+  "id": "e3c19a11-ff0f-4dbd-b872-30276b8ecf22",
+  "lang": "en",
+  "name": "Divine Favor",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, you gain 3 life.\nEnchanted creature gets +1/+3.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3eb02993-b2fc-4185-aa67-08c8f133ce42",
+  "id": "5cfb0f4a-e273-4ffb-91cd-dd1a7b6f6a8f",
+  "lang": "en",
+  "name": "Fiendslayer Paladin",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nThis creature can't be the target of black or red spells your opponents control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "52ea24d4-d33d-40fc-8ffc-09ae625b908f",
+  "id": "1eff4028-d4f9-4822-81d6-9f5e5e6f3011",
+  "lang": "en",
+  "name": "Fortify",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Creatures you control get +2/+0 until end of turn.\n• Creatures you control get +0/+2 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "72df0b70-5c9f-44f3-96d5-81c95abc0065",
+  "id": "b40d6626-a85f-4116-9721-19e39b83cba0",
+  "lang": "en",
+  "name": "Griffin Sentinel",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c7dd0614-e11e-4b6b-a2cb-9904e457148f",
+  "id": "e4399e19-d05d-4bb3-9aff-c4133ddd2850",
+  "lang": "en",
+  "name": "Hive Stirrings",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 colorless Sliver creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4bba3663-7f3c-4589-88aa-cf0bfe36b171",
+  "id": "0f672328-3361-498e-a9f4-2d8e69a8b072",
+  "lang": "en",
+  "name": "Imposing Sovereign",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Noble",
+  "oracle_text": "Creatures your opponents control enter tapped.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9aaa0a28-e342-48bd-8f59-0cd289491f98",
+  "id": "e086a062-d39b-4e2a-bde0-f4d6d1797a5f",
+  "lang": "en",
+  "name": "Indestructibility",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nEnchanted permanent has indestructible. (Effects that say \"destroy\" don't destroy that permanent. A creature with indestructible can't be destroyed by damage.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3402aa73-5e63-4158-b114-6f1d42ec8992",
+  "id": "2bec89b3-640e-4093-a6e9-5639610769b9",
+  "lang": "en",
+  "name": "Master of Diversion",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Whenever this creature attacks, tap target creature defending player controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+  "id": "87c7ff88-c23e-4be6-989b-99d055db36df",
+  "lang": "en",
+  "name": "Pacifism",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "fc04bfa9-a8f9-478d-8164-34b1e6c85417",
+  "id": "5222e200-df1b-46c6-a194-c341e8c1d516",
+  "lang": "en",
+  "name": "Path of Bravery",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As long as your life total is greater than or equal to your starting life total, creatures you control get +1/+1.\nWhenever one or more creatures you control attack, you gain life equal to the number of attacking creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "71da5acb-78bc-453a-ae28-d22faa5a4e43",
+  "id": "3bb836f0-527d-445b-877e-7158a4579c33",
+  "lang": "en",
+  "name": "Pay No Heed",
+  "collector_number": "27",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all damage a source of your choice would deal this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0f7c70c4-9795-4c76-8b27-043942a963c6",
+  "id": "f79d3bba-18b0-4c56-a90b-8e28935a6a7a",
+  "lang": "en",
+  "name": "Pillarfield Ox",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ox",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a98c2d81-4add-4292-bbdd-e1b69ff936d4",
+  "id": "99873316-4872-4500-a225-cf483e1ebaa9",
+  "lang": "en",
+  "name": "Planar Cleansing",
+  "collector_number": "29",
+  "mana_cost": "{3}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all nonland permanents.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1d0f1186-be6c-45c3-9703-f0c1e13892fb",
+  "id": "74c28560-e6ac-4be9-a253-22c4613b0d90",
+  "lang": "en",
+  "name": "Sentinel Sliver",
+  "collector_number": "30",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have vigilance. (Attacking doesn't cause them to tap.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "84ee74e9-b3e3-4f47-8b3c-5c1a70f5cad6",
+  "id": "d9789cac-5774-4f72-82c3-18f11f9d4a62",
+  "lang": "en",
+  "name": "Seraph of the Sword",
+  "collector_number": "31",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nPrevent all combat damage that would be dealt to this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "475f2a7b-9bd5-4ad7-868a-7652d06f3f6c",
+  "lang": "en",
+  "name": "Serra Angel",
+  "collector_number": "32",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9645c1cb-2305-4bc0-89d0-a50815e91573",
+  "id": "c07932c2-7b97-4abe-be2b-02fc04de780f",
+  "lang": "en",
+  "name": "Show of Valor",
+  "collector_number": "33",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+4 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b4c404d8-9f2d-4429-ac36-449ae319abb7",
+  "id": "40e7a30f-bb29-4c6b-bf70-53e9e4292814",
+  "lang": "en",
+  "name": "Siege Mastodon",
+  "collector_number": "34",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+  "id": "1c2b13b1-31f0-4676-88a7-53f3a190e9a2",
+  "lang": "en",
+  "name": "Silence",
+  "collector_number": "35",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Your opponents can't cast spells this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "aff51c27-fb61-41b3-a7ea-7092cd280c63",
+  "id": "9ca09fed-f9b3-49ee-be89-404581a4cbd2",
+  "lang": "en",
+  "name": "Solemn Offering",
+  "collector_number": "36",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or enchantment. You gain 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "41b1d850-2fda-490b-a4f6-0d9bfb37103c",
+  "id": "37f45133-6134-4664-9952-67c03d60f9a0",
+  "lang": "en",
+  "name": "Soulmender",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: You gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "ae58e71c-b617-404f-a5dc-5e6a487f2675",
+  "id": "c15d6329-ffb1-43fd-8558-60c8315f5b91",
+  "lang": "en",
+  "name": "Steelform Sliver",
+  "collector_number": "38",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control get +0/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "22c5187b-e3db-4221-a173-e3b83a581fca",
+  "id": "cd6ec61b-c039-4526-a359-a7947eeba5c3",
+  "lang": "en",
+  "name": "Stonehorn Chanter",
+  "collector_number": "39",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Rhino Cleric",
+  "oracle_text": "{5}{W}: This creature gains vigilance and lifelink until end of turn. (Attacking doesn't cause it to tap. Damage dealt by it also causes you to gain that much life.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+  "id": "28a1f83c-a9ef-463e-97b5-2ca3b7232f82",
+  "lang": "en",
+  "name": "Suntail Hawk",
+  "collector_number": "40",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "eb098958-50d3-4476-ba74-382033703ff9",
+  "id": "7c733fef-8372-4a40-b340-7aa32922799e",
+  "lang": "en",
+  "name": "Wall of Swords",
+  "collector_number": "41",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "49638d96-e83e-4aab-bafb-d6183a6e3ff6",
+  "id": "0cbc279d-952a-4b8d-b6ff-37166daa2dd5",
+  "lang": "en",
+  "name": "Air Servant",
+  "collector_number": "42",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\n{2}{U}: Tap target creature with flying.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a91a3266-cadd-47a0-9b20-160307f14c07",
+  "id": "32d0ae8f-3d46-4692-a23c-c461f8aa6a58",
+  "lang": "en",
+  "name": "Archaeomancer",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, return target instant or sorcery card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+  "id": "3b455b0f-a69c-43b4-bbf5-605ed41f10e0",
+  "lang": "en",
+  "name": "Armored Cancrix",
+  "collector_number": "44",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "954eec32-7e40-452d-94c2-f704b819f338",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1",
+  "id": "bca9c638-f923-4e85-bd3c-c95854b4f0fb",
+  "lang": "en",
+  "name": "Claustrophobia",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+  "id": "5e648262-3b9b-4c58-8e29-48356e3cb064",
+  "lang": "en",
+  "name": "Clone",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "cd04b735-125f-47b5-a68e-ab2a008100b9",
+  "id": "f7f7caca-14ee-4d6a-97c3-e19898f86635",
+  "lang": "en",
+  "name": "Colossal Whale",
+  "collector_number": "48",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Whale",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature attacks, you may exile target creature defending player controls until this creature leaves the battlefield. (That creature returns under its owner's control.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4ed27607-21a8-4bc3-997e-6d2242313f6d",
+  "id": "09ef366b-26f5-473a-ab96-e668ed54d691",
+  "lang": "en",
+  "name": "Coral Merfolk",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b76566a9-f998-4a20-b073-4b60862843c9",
+  "id": "af4cd7fe-639c-45a5-97af-9529904e3975",
+  "lang": "en",
+  "name": "Dismiss into Dream",
+  "collector_number": "50",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each creature your opponents control is an Illusion in addition to its other types and has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9d8fe3f8-5027-4f9e-999e-e277caa96478",
+  "id": "e6b415d2-53fe-4540-aea6-9cd2c498134c",
+  "lang": "en",
+  "name": "Disperse",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+  "id": "bfdc821e-0e4b-43ff-86d6-134ac0b4e958",
+  "lang": "en",
+  "name": "Divination",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "86da33ac-f8ac-48c8-a50b-22fd761dff8f",
+  "id": "7bf0b7e3-fe3f-4710-9b92-9ffdb242e92e",
+  "lang": "en",
+  "name": "Domestication",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your end step, if enchanted creature's power is 4 or greater, sacrifice this Aura.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5bc3c4e2-087d-4255-a576-0b17ed1e8c3f",
+  "id": "99b225fe-c07d-4d8a-bf2b-c1777bd29061",
+  "lang": "en",
+  "name": "Elite Arcanist",
+  "collector_number": "54",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may exile an instant card from your hand.\n{X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "46665089-aa3d-44c3-964d-6638dfbb5782",
+  "id": "49bd28e3-1612-41b3-88a0-bb5c1ee60ace",
+  "lang": "en",
+  "name": "Essence Scatter",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "382097b3-f753-493c-bde4-101c0538feb4",
+  "id": "85d3f777-7660-48ae-8c32-6777ec8427d4",
+  "lang": "en",
+  "name": "Frost Breath",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1ad78038-44f9-4599-84db-fc1a87d9ed45",
+  "id": "425f5d1b-9989-4fd1-88e2-6c3108aefa0b",
+  "lang": "en",
+  "name": "Galerider Sliver",
+  "collector_number": "57",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "ff5a2bcf-efd0-4bdb-af52-21a93447c54c",
+  "id": "f4d875e9-713d-4ddb-ae0a-db8483366319",
+  "lang": "en",
+  "name": "Glimpse the Future",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f36603d4-571d-4d03-a9cb-d1f2af3eb3c1",
+  "id": "d09346ff-6e63-499b-9265-c15a7b2cdece",
+  "lang": "en",
+  "name": "Illusionary Armor",
+  "collector_number": "59",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4.\nWhen enchanted creature becomes the target of a spell or ability, sacrifice this Aura.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4a4dc133-541f-456b-a95f-3d707e1c95e9",
+  "id": "2801a4ad-5d44-4414-af62-458c7f90dad6",
+  "lang": "en",
+  "name": "Jace, Memory Adept",
+  "collector_number": "60",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "+1: Draw a card. Target player mills a card.\n0: Target player mills ten cards.\n−7: Any number of target players each draw twenty cards.",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8ebf337d-eac0-40de-978c-3a8fc3bbe03c",
+  "id": "f67852a6-ae75-44e7-9e2d-d458c7b9d869",
+  "lang": "en",
+  "name": "Jace's Mindseeker",
+  "collector_number": "61",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Fish Illusion",
+  "oracle_text": "Flying\nWhen this creature enters, target opponent mills five cards. You may cast an instant or sorcery spell from among them without paying its mana cost.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "d004b481-a1d5-459d-8282-76baa9d13652",
+  "id": "30c89aa2-3375-4681-ad26-b5d5c7d3d842",
+  "lang": "en",
+  "name": "Merfolk Spy",
+  "collector_number": "62",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature deals combat damage to a player, that player reveals a card at random from their hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4c62dce6-dc1f-4d2d-95dd-295810ada6a6",
+  "id": "13dd3172-0b45-4dc8-adc6-9e0ba112e664",
+  "lang": "en",
+  "name": "Messenger Drake",
+  "collector_number": "63",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature dies, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "id": "6276afe2-1bd9-456e-82d5-389909ae5ab0",
+  "lang": "en",
+  "name": "Negate",
+  "collector_number": "64",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "379ef166-a29f-4715-8ce4-9d7d567e4e91",
+  "id": "39714ec8-b43c-4d61-9e53-46ac62da2c9f",
+  "lang": "en",
+  "name": "Nephalia Seakite",
+  "collector_number": "65",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1f544a9f-c238-4858-be19-d6cd7d023dcc",
+  "id": "e1b242f3-9398-4d65-a2c7-4de56ee58933",
+  "lang": "en",
+  "name": "Opportunity",
+  "collector_number": "66",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws four cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "23745133-e5e2-4ce3-b94a-73d0d3d8a013",
+  "id": "e12a1a64-5b32-4b85-8fae-c407d7926547",
+  "lang": "en",
+  "name": "Phantom Warrior",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion Warrior",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "cf188dd3-1927-481b-b8c0-93b1222dbf53",
+  "id": "066bef3d-c785-4b25-9b91-8f676aa9906f",
+  "lang": "en",
+  "name": "Quicken",
+  "collector_number": "68",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "The next sorcery spell you cast this turn can be cast as though it had flash. (It can be cast any time you could cast an instant.)\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "637c5583-4683-4ae4-8b4e-f5da42a772c7",
+  "id": "fd793eb0-0ddb-4b49-88c6-b3565574b92f",
+  "lang": "en",
+  "name": "Scroll Thief",
+  "collector_number": "69",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "Whenever this creature deals combat damage to a player, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "2f4b5831-57a2-4778-90c1-0b8ec49afd46",
+  "id": "5333de10-a6d4-47ff-ab57-4edb49535739",
+  "lang": "en",
+  "name": "Seacoast Drake",
+  "collector_number": "70",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0006faf6-7a61-426c-9034-579f2cfcfa83",
+  "id": "7050735c-b232-47a6-a342-01795bfd0d46",
+  "lang": "en",
+  "name": "Sensory Deprivation",
+  "collector_number": "71",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -3/-0.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "04477339-7ed5-4770-9e5c-6e481ffcc858",
+  "id": "42d7af6a-bfd1-4e89-965a-68336507a9ee",
+  "lang": "en",
+  "name": "Spell Blast",
+  "collector_number": "72",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f881378b-b539-4ea8-981d-e01ee82af105",
+  "id": "e032d1dd-6efc-4f6c-ad3b-30fe74845edf",
+  "lang": "en",
+  "name": "Tidebinder Mage",
+  "collector_number": "73",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "When this creature enters, tap target red or green creature an opponent controls. That creature doesn't untap during its controller's untap step for as long as you control this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "30cc8f7b-3c28-40f5-8f8f-157e8212280b",
+  "id": "bf0c48f6-8b2e-4eff-aa1e-10e6ccae426a",
+  "lang": "en",
+  "name": "Time Ebb",
+  "collector_number": "74",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "446a9d7e-9c1a-4e83-8342-2ed5acae2eed",
+  "id": "aed4cfec-5cea-4987-890e-825b2802e9f9",
+  "lang": "en",
+  "name": "Tome Scour",
+  "collector_number": "75",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills five cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "99742ec7-7b67-4301-9307-3c2068046e33",
+  "id": "6e1eaa5a-3f9d-4166-b418-fd82fff86c73",
+  "lang": "en",
+  "name": "Trained Condor",
+  "collector_number": "76",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhenever this creature attacks, another target creature you control gains flying until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e2ea7d01-6564-4a7f-b935-49a5e3978dac",
+  "id": "9b8784dd-83f9-41f8-aedc-f0f81073ffcb",
+  "lang": "en",
+  "name": "Traumatize",
+  "collector_number": "77",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills half their library, rounded down.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "741e4f32-0587-40fa-a73d-5bcf66b52348",
+  "id": "d4000b46-7843-4c07-8332-a10f207e2cdc",
+  "lang": "en",
+  "name": "Wall of Frost",
+  "collector_number": "78",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\nWhenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f424b5e9-8f02-4491-a7d8-c7e088611c6a",
+  "id": "2316d281-21a4-460d-9062-f0737249484e",
+  "lang": "en",
+  "name": "Warden of Evos Isle",
+  "collector_number": "79",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\nCreature spells with flying you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f8c32c80-9693-4ae4-a387-21ec8a3cdd40",
+  "id": "a2c7562e-3e25-447d-b9f4-eb96960511b8",
+  "lang": "en",
+  "name": "Water Servant",
+  "collector_number": "80",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{U}: This creature gets +1/-1 until end of turn.\n{U}: This creature gets -1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5e038a3a-fbab-46c2-8773-1327d953da16",
+  "id": "f566741d-a847-4f24-b6fc-7873f0797d59",
+  "lang": "en",
+  "name": "Windreader Sphinx",
+  "collector_number": "81",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhenever a creature with flying attacks, you may draw a card.",
+  "power": "3",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "576128ba-28aa-4ef9-9e72-8ca13f42c9b4",
+  "id": "f9ea2808-0dde-4065-ae7d-905aae98703f",
+  "lang": "en",
+  "name": "Zephyr Charge",
+  "collector_number": "82",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{U}: Target creature gains flying until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0e20afd2-507b-4878-a78c-f23b51ec071f",
+  "id": "cf08313b-14c9-4e0b-aad7-05cbd90b1ed8",
+  "lang": "en",
+  "name": "Accursed Spirit",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6a125750-2b8c-4f9d-8173-ac8d14c91ddb",
+  "id": "f3053af2-715c-4549-9003-bf4279029a95",
+  "lang": "en",
+  "name": "Altar's Reap",
+  "collector_number": "84",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "d14d9f44-9cff-4a11-be86-0cea5fe9b551",
+  "id": "3a5cd9a1-da2e-44ef-9f2e-352dc9f92c50",
+  "lang": "en",
+  "name": "Artificer's Hex",
+  "collector_number": "85",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant Equipment\nAt the beginning of your upkeep, if enchanted Equipment is attached to a creature, destroy that creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b40e2aae-3a1d-4bc2-bf67-e821ec800434",
+  "id": "61752b13-255a-44d0-9fb0-5ed5680b954e",
+  "lang": "en",
+  "name": "Blightcaster",
+  "collector_number": "86",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "33bea2f0-c5aa-44b5-8714-5f50f7f2bb05",
+  "id": "a3fcbbd1-ee51-42a3-ad11-2fd41728c35d",
+  "lang": "en",
+  "name": "Blood Bairn",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Sacrifice another creature: This creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "ad138184-ab2d-407a-9f9c-94b0675be19d",
+  "id": "7559cf3e-7fad-4bcf-8551-045f9150e014",
+  "lang": "en",
+  "name": "Bogbrew Witch",
+  "collector_number": "88",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}, {T}: Search your library for a card named Festering Newt or Bubbling Cauldron, put it onto the battlefield tapped, then shuffle.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c650a7bc-e350-44a0-a698-d4a233d66156",
+  "id": "c21b5476-5f5f-46b5-b627-398e9fcd04aa",
+  "lang": "en",
+  "name": "Child of Night",
+  "collector_number": "89",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Lifelink",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c2ba1c3b-08c7-4835-81f4-2f98843fb7b8",
+  "id": "ca6adc5e-9221-4a18-8d41-4675797e5d46",
+  "lang": "en",
+  "name": "Corpse Hauler",
+  "collector_number": "90",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{2}{B}, Sacrifice this creature: Return target creature card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a88a1c53-7de3-423a-a95a-24ed5666ab96",
+  "id": "d4a85ae1-7880-4612-9878-c22225bfdce1",
+  "lang": "en",
+  "name": "Corrupt",
+  "collector_number": "91",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Corrupt deals damage to any target equal to the number of Swamps you control. You gain life equal to the damage dealt this way.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c1f4a440-638a-4e3e-8a3e-af4a4a73ec91",
+  "id": "5c1591ae-07aa-4013-bc6d-4cafd09927f0",
+  "lang": "en",
+  "name": "Dark Favor",
+  "collector_number": "92",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, you lose 1 life.\nEnchanted creature gets +3/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f47659b5-d834-4153-b9fc-6a0702c503d9",
+  "id": "ecf82c3b-7a35-43dd-8bf3-ebc68dc1b8fc",
+  "lang": "en",
+  "name": "Dark Prophecy",
+  "collector_number": "93",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control dies, you draw a card and you lose 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0fabb6e4-35cf-4e56-a27c-ff627d8e9b7a",
+  "id": "9f17b58c-9738-4cdb-a408-e1595c384b92",
+  "lang": "en",
+  "name": "Deathgaze Cockatrice",
+  "collector_number": "94",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cockatrice",
+  "oracle_text": "Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "14589b6b-1814-46f9-a364-83cc15dacac2",
+  "id": "d75a7c8b-f29f-4574-96c0-daac17fc75bb",
+  "lang": "en",
+  "name": "Diabolic Tutor",
+  "collector_number": "95",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa",
+  "id": "75d96a37-bdbe-46ae-926f-8742699a0b20",
+  "lang": "en",
+  "name": "Doom Blade",
+  "collector_number": "96",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+  "id": "ccfa743c-b30a-4576-8205-8f00970d1076",
+  "lang": "en",
+  "name": "Duress",
+  "collector_number": "97",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5887922e-d1fb-44e2-9498-2065ce8ac870",
+  "id": "eaee5261-416c-41e9-9ad7-bf7bd169aa08",
+  "lang": "en",
+  "name": "Festering Newt",
+  "collector_number": "98",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Salamander",
+  "oracle_text": "When this creature dies, target creature an opponent controls gets -1/-1 until end of turn. That creature gets -4/-4 instead if you control a creature named Bogbrew Witch.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7979c1e6-6bc5-4b8c-82b0-2770e67ba898",
+  "id": "56653d9e-0c29-440b-8724-cae746abb1a9",
+  "lang": "en",
+  "name": "Gnawing Zombie",
+  "collector_number": "99",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "{1}{B}, Sacrifice a creature: Target player loses 1 life and you gain 1 life.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c1d54d0c-53fc-474c-ba89-2aa1be3bf27d",
+  "id": "15b69f74-3b54-4db4-abf3-b71db8cc9562",
+  "lang": "en",
+  "name": "Grim Return",
+  "collector_number": "100",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose target creature card in a graveyard that was put there from the battlefield this turn. Put that card onto the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5b31ac7b-7901-484c-b59f-556284fd562c",
+  "id": "98370735-5303-40d4-9e80-cdb40dee18e2",
+  "lang": "en",
+  "name": "Lifebane Zombie",
+  "collector_number": "101",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhen this creature enters, target opponent reveals their hand. You choose a green or white creature card from it and exile that card.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "92301066-8904-41bc-84bd-4aa286cbab9c",
+  "id": "00cbe506-7332-4d29-9404-b7c6e1e791d8",
+  "lang": "en",
+  "name": "Liliana of the Dark Realms",
+  "collector_number": "102",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Liliana",
+  "oracle_text": "+1: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.\n−3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.\n−6: You get an emblem with \"Swamps you control have '{T}: Add {B}{B}{B}{B}.'\"",
+  "loyalty": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "97332d4e-a55c-4e4f-9040-bf426a7c8e39",
+  "id": "a734c33c-4fa0-4f7a-943c-14a8aecea1a6",
+  "lang": "en",
+  "name": "Liliana's Reaver",
+  "collector_number": "103",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Deathtouch\nWhenever this creature deals combat damage to a player, that player discards a card and you create a tapped 2/2 black Zombie creature token.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "aabea4a2-5107-4abd-a0c7-ac0024d98ae0",
+  "id": "3532105d-c550-4c20-8465-a6a19169efbd",
+  "lang": "en",
+  "name": "Liturgy of Blood",
+  "collector_number": "104",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Add {B}{B}{B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "af942d30-a191-4306-846d-6c26755ca3e6",
+  "id": "71c2f0fb-3291-489c-92cf-8d326f2e6735",
+  "lang": "en",
+  "name": "Mark of the Vampire",
+  "collector_number": "105",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has lifelink.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+  "id": "362e8f06-3d52-4368-a686-8fec3417b034",
+  "lang": "en",
+  "name": "Mind Rot",
+  "collector_number": "106",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "017568ea-613f-4057-9a8d-61b087d6dc92",
+  "id": "9dca75a1-443d-4f8e-b12b-2aada3a8e3e4",
+  "lang": "en",
+  "name": "Minotaur Abomination",
+  "collector_number": "107",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Minotaur",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "375932e6-1b3e-48dc-8154-9b664c3add34",
+  "id": "b7cf63e7-9143-4236-a887-afd3628d0c03",
+  "lang": "en",
+  "name": "Nightmare",
+  "collector_number": "108",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Nightmare Horse",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNightmare's power and toughness are each equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e679ef01-8d12-4246-850a-efed7f4316b2",
+  "id": "a3112a8a-dc80-4099-966c-8fa1807a189b",
+  "lang": "en",
+  "name": "Nightwing Shade",
+  "collector_number": "109",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "Flying\n{1}{B}: This creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c7f2c629-0d3a-4556-951e-6bc5d74fd7bc",
+  "id": "a759dcd2-ca07-4428-a3ea-b2e829b1fcb4",
+  "lang": "en",
+  "name": "Quag Sickness",
+  "collector_number": "110",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -1/-1 for each Swamp you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e5223a09-f732-4747-8914-e6546ab0ef4c",
+  "id": "073f81e8-8c0c-4430-bd3e-95ed3625340f",
+  "lang": "en",
+  "name": "Rise of the Dark Realms",
+  "collector_number": "111",
+  "mana_cost": "{7}{B}{B}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put all creature cards from all graveyards onto the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "73089a39-a2f6-4aa2-a058-e6551475153d",
+  "id": "e50e807d-b2eb-4b62-8663-8ad17eed2a39",
+  "lang": "en",
+  "name": "Sanguine Bond",
+  "collector_number": "112",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you gain life, target opponent loses that much life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "749141aa-f6c4-4ad8-b146-406e68ae9b0b",
+  "id": "8a78dbdc-1c5a-4b48-8cd1-64f7b4c29dd6",
+  "lang": "en",
+  "name": "Sengir Vampire",
+  "collector_number": "113",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "595a15f0-77f3-4544-8acc-10630e12cc14",
+  "id": "202c2323-6589-457a-af51-5528a98e7b30",
+  "lang": "en",
+  "name": "Shadowborn Apostle",
+  "collector_number": "114",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "A deck can have any number of cards named Shadowborn Apostle.\n{B}, Sacrifice six creatures named Shadowborn Apostle: Search your library for a Demon creature card, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7dacc5aa-ea4d-414e-8324-6a7d24bb7671",
+  "id": "3884c05b-c10e-4f1d-a8bd-8b5118657972",
+  "lang": "en",
+  "name": "Shadowborn Demon",
+  "collector_number": "115",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nWhen this creature enters, destroy target non-Demon creature.\nAt the beginning of your upkeep, if there are fewer than six creature cards in your graveyard, sacrifice a creature.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1be478ee-87f3-4265-94d7-08521703c888",
+  "id": "47b2ffdd-f8a4-49e4-aab1-a8096ba2b7cb",
+  "lang": "en",
+  "name": "Shrivel",
+  "collector_number": "116",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get -1/-1 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "61f18560-8f26-4d7b-a6f8-ec388766123b",
+  "id": "85cb40e3-c3ed-4b3f-88ad-6f1305297c6f",
+  "lang": "en",
+  "name": "Syphon Sliver",
+  "collector_number": "117",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have lifelink. (Damage dealt by a Sliver creature you control also causes you to gain that much life.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9ae376d5-c68f-4a4b-851c-ebfd385b86dd",
+  "id": "5b96fed2-0be9-4181-94ae-10f031e2aeb2",
+  "lang": "en",
+  "name": "Tenacious Dead",
+  "collector_number": "118",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "When this creature dies, you may pay {1}{B}. If you do, return it to the battlefield tapped under its owner's control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "19b25d09-563f-4159-9ce0-c0343564bd3b",
+  "id": "5e5ae910-ee1d-4958-92d9-0b06872913c6",
+  "lang": "en",
+  "name": "Undead Minotaur",
+  "collector_number": "119",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Minotaur",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "393586d3-1f1a-4f3a-96b8-ed1a8fdf00c6",
+  "id": "7e07929b-450c-45b0-85e6-512ad280a122",
+  "lang": "en",
+  "name": "Vampire Warlord",
+  "collector_number": "120",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Sacrifice another creature: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6845a62f-e0f1-448c-beeb-abac2dabd975",
+  "id": "3fd46f2b-1458-44b1-9c65-960b261b81a5",
+  "lang": "en",
+  "name": "Vile Rebirth",
+  "collector_number": "121",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "45bb536c-c173-4b6e-a5a8-354c74fd93a1",
+  "id": "d6b77692-08aa-40b6-b21b-c29a2dc87709",
+  "lang": "en",
+  "name": "Wring Flesh",
+  "collector_number": "122",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-1 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a6b38874-c8be-47f7-a656-ba49ec9e967f",
+  "id": "26494f96-1d97-4435-a116-3ade1becaab4",
+  "lang": "en",
+  "name": "Xathrid Necromancer",
+  "collector_number": "123",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever this creature or another Human creature you control dies, create a tapped 2/2 black Zombie creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "75131d75-0703-44d0-b503-35190be8e66f",
+  "id": "6652ed29-ee90-4abc-a6cf-6b18a6cbae86",
+  "lang": "en",
+  "name": "Academy Raider",
+  "collector_number": "124",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever this creature deals combat damage to a player, you may discard a card. If you do, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9d08af23-9f4a-4097-9abc-3b17475ab744",
+  "id": "babcfccf-83db-40e7-8a2c-f77358ba3cc0",
+  "lang": "en",
+  "name": "Act of Treason",
+  "collector_number": "125",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0fd27f59-36ec-4235-8e1f-4a4a14972f4a",
+  "id": "e4125304-fd68-4051-96d5-625ffa9b0d3c",
+  "lang": "en",
+  "name": "Awaken the Ancient",
+  "collector_number": "126",
+  "mana_cost": "{1}{R}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant Mountain\nEnchanted Mountain is a 7/7 red Giant creature with haste. It's still a land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "da7600f6-5d4c-46bf-936a-9e0f0d508e19",
+  "id": "b9e0912d-b4b9-497c-bce7-ed80b79bab32",
+  "lang": "en",
+  "name": "Barrage of Expendables",
+  "collector_number": "127",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{R}, Sacrifice a creature: This enchantment deals 1 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "d513e5df-31b0-4756-bf47-403460d0068e",
+  "id": "68490b8c-e9d1-4f5c-9001-750be0e0569f",
+  "lang": "en",
+  "name": "Battle Sliver",
+  "collector_number": "128",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control get +2/+0.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e0f05979-daba-43eb-b356-24284e7ca99c",
+  "id": "63227937-86cc-45e0-9e9e-8c7ab80cbaef",
+  "lang": "en",
+  "name": "Blur Sliver",
+  "collector_number": "129",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "21b8192e-46a2-4a6a-abd5-3a074efa30a9",
+  "id": "1df3a7c9-5c8d-438c-a5ad-3c9754c6ea5d",
+  "lang": "en",
+  "name": "Burning Earth",
+  "collector_number": "130",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player taps a nonbasic land for mana, this enchantment deals 1 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0c7163e6-f5a1-45a5-88c2-19dd9ef0a587",
+  "id": "3469d73e-6de1-4b91-83e3-b1714ac29268",
+  "lang": "en",
+  "name": "Canyon Minotaur",
+  "collector_number": "131",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Warrior",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "68e12748-9a7b-4e99-a6de-be097a269342",
+  "id": "bcb4f983-a4b4-46df-830d-ab3d892c93bb",
+  "lang": "en",
+  "name": "Chandra, Pyromaster",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.\n0: Exile the top card of your library. You may play it this turn.\n−7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "47437865-0032-4f47-b0ab-034cc841bb84",
+  "id": "65d1b479-f6f6-4fec-a5a6-1a74d426fb13",
+  "lang": "en",
+  "name": "Chandra's Outrage",
+  "collector_number": "133",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Chandra's Outrage deals 4 damage to target creature and 2 damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "65ddd04c-7207-4f6c-ae1b-c5e02a520a51",
+  "id": "ca08d3ce-a3a7-49ca-aa2f-4dcdacbf923d",
+  "lang": "en",
+  "name": "Chandra's Phoenix",
+  "collector_number": "134",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phoenix",
+  "oracle_text": "Flying\nHaste (This creature can attack and {T} as soon as it comes under your control.)\nWhenever an opponent is dealt damage by a red instant or sorcery spell you control or by a red planeswalker you control, return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "40ac0cb0-bdf7-447d-9875-0eb3cc5d0adc",
+  "id": "f0b8e733-22a7-4696-83b3-297cbe75dadc",
+  "lang": "en",
+  "name": "Cyclops Tyrant",
+  "collector_number": "135",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nThis creature can't block creatures with power 2 or less.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "08c6d2fd-d9ae-4f95-bb9d-7e16b1039814",
+  "id": "7827a7f9-132e-40aa-b881-423440a273bd",
+  "lang": "en",
+  "name": "Demolish",
+  "collector_number": "136",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8f561498-66e7-4cbf-8cb9-e6fd4717993d",
+  "id": "dc2048f7-0c68-4142-9aad-de9b91fe5958",
+  "lang": "en",
+  "name": "Dragon Egg",
+  "collector_number": "137",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dragon Egg",
+  "oracle_text": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\"",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3f48f6a7-906d-4287-8440-06bfabc93b89",
+  "id": "98f2e830-a8ef-4c91-978d-23b5f851edae",
+  "lang": "en",
+  "name": "Dragon Hatchling",
+  "collector_number": "138",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bc32c24f-2f2a-4125-917c-60d425166640",
+  "id": "aba659ce-b15c-4af9-bba1-0fb79b23f444",
+  "lang": "en",
+  "name": "Flames of the Firebrand",
+  "collector_number": "139",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Flames of the Firebrand deals 3 damage divided as you choose among one, two, or three targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7cdeecb5-354a-4a6c-989f-d8c9554befb7",
+  "id": "f2726d3c-c182-4d8a-a723-0de2c5c4b152",
+  "lang": "en",
+  "name": "Fleshpulper Giant",
+  "collector_number": "140",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "When this creature enters, you may destroy target creature with toughness 2 or less.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "84b55e6b-5ce3-49af-95fe-46c029e0260c",
+  "id": "4620c581-fef7-45e8-ba20-d00903c2f4c5",
+  "lang": "en",
+  "name": "Goblin Diplomats",
+  "collector_number": "141",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "{T}: Each creature attacks this turn if able.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "29863706-fa4e-49ed-9f40-69ae503abba3",
+  "id": "a9b69456-c267-4f0d-bd0f-e2da96b9e053",
+  "lang": "en",
+  "name": "Goblin Shortcutter",
+  "collector_number": "142",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Scout",
+  "oracle_text": "When this creature enters, target creature can't block this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "387b6b07-a283-412d-94c3-f7f1dc76e858",
+  "id": "1c4f1041-8bbe-46fa-bbe4-40cd993f53a2",
+  "lang": "en",
+  "name": "Lava Axe",
+  "collector_number": "143",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Lava Axe deals 5 damage to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4a2a7eca-3477-4858-9dab-ba80d4d704cd",
+  "id": "87186a8a-45da-4cde-a167-c16a6abc4d24",
+  "lang": "en",
+  "name": "Lightning Talons",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8f4f0cd2-9777-4ea1-944d-306347dc48a2",
+  "id": "b7d5e3dc-f307-4f91-a5ee-e7c5d03d8102",
+  "lang": "en",
+  "name": "Marauding Maulhorn",
+  "collector_number": "145",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature attacks each combat if able unless you control a creature named Advocate of the Beast.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "54866c25-b332-46c8-a2c5-1a71b702ddc0",
+  "id": "a94295dc-d078-4f3f-9856-bd0a1899a9ca",
+  "lang": "en",
+  "name": "Mindsparker",
+  "collector_number": "146",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nWhenever an opponent casts a white or blue instant or sorcery spell, this creature deals 2 damage to that player.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "aeaae9cc-f30f-4d7e-86f3-3132ef47e987",
+  "id": "0cd182be-1604-47e1-858f-3c304fd0ee63",
+  "lang": "en",
+  "name": "Molten Birth",
+  "collector_number": "147",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 red Elemental creature tokens, then flip a coin. If you win the flip, return Molten Birth to its owner's hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c834c4b5-c122-4c63-81c7-884ca4c0dc3b",
+  "id": "bff2d740-22cc-4719-ac58-28621951e68d",
+  "lang": "en",
+  "name": "Ogre Battledriver",
+  "collector_number": "148",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Whenever another creature you control enters, that creature gets +2/+0 and gains haste until end of turn. (It can attack and {T} this turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "86e2bbdd-a788-4f76-9ebb-ef48d9bc9dcf",
+  "id": "f9e0a702-6984-4ccd-9ce8-4518c9b19e22",
+  "lang": "en",
+  "name": "Pitchburn Devils",
+  "collector_number": "149",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 3 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b3f609b5-fb4e-4e66-a70a-53bbe0fa2b9a",
+  "id": "4b4df1dd-886d-4fe7-b3f7-2dca044de41c",
+  "lang": "en",
+  "name": "Regathan Firecat",
+  "collector_number": "150",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Cat",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "0a147009-a57c-4ac1-ab81-d8bd8b737631",
+  "id": "27ce2b55-45bf-4852-a74a-d0b17c6c9c3f",
+  "lang": "en",
+  "name": "Scourge of Valkas",
+  "collector_number": "151",
+  "mana_cost": "{2}{R}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a1d02a70-2543-45c6-a9a1-c1941f2f68f3",
+  "id": "f55a02a3-8b65-44a7-82ef-2d3dc05d00ab",
+  "lang": "en",
+  "name": "Seismic Stomp",
+  "collector_number": "152",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures without flying can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e41162bf-1a4f-4e69-870a-faf9836c56d5",
+  "id": "8a42fcd6-32ce-4a20-af4d-83bd32a7ed3e",
+  "lang": "en",
+  "name": "Shiv's Embrace",
+  "collector_number": "153",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has flying.\n{R}: Enchanted creature gets +1/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+  "id": "3815cf4a-b694-432b-b618-0893f8f3dc1b",
+  "lang": "en",
+  "name": "Shivan Dragon",
+  "collector_number": "154",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+  "id": "2fbec2ea-7b60-4c51-9782-52ccdd96c4b7",
+  "lang": "en",
+  "name": "Shock",
+  "collector_number": "155",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b5f4b732-099c-46e7-a03d-d8e4c78245b8",
+  "id": "90515c37-93cc-4bb2-8237-21e39076c995",
+  "lang": "en",
+  "name": "Smelt",
+  "collector_number": "156",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6a15599d-8b00-4e0f-ac0c-d05f07c1e50d",
+  "id": "4ee9254b-3d98-4477-a82e-1450cf3ee96e",
+  "lang": "en",
+  "name": "Striking Sliver",
+  "collector_number": "157",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have first strike. (They deal combat damage before creatures without first strike.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "70623348-7eda-4c68-89cd-2356b0896b79",
+  "id": "3655d837-945f-4ff5-8952-cff5f7b2d18f",
+  "lang": "en",
+  "name": "Thorncaster Sliver",
+  "collector_number": "158",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"Whenever this creature attacks, it deals 1 damage to any target.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a5f25e80-7a6a-4629-8201-901e0fcd4a02",
+  "id": "61aa445d-d734-4e4f-800d-fe7bea86eb70",
+  "lang": "en",
+  "name": "Thunder Strike",
+  "collector_number": "159",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "846a4f9c-d955-403f-8a08-5c7c3d32e180",
+  "id": "3d2b0fdb-2209-4b98-87e1-1eb870706cec",
+  "lang": "en",
+  "name": "Volcanic Geyser",
+  "collector_number": "160",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Volcanic Geyser deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a05ab59e-680a-4050-aecb-56ee69dcd13f",
+  "id": "e7c4556f-652b-4df0-a501-d413d32e7a91",
+  "lang": "en",
+  "name": "Wild Guess",
+  "collector_number": "161",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8c35fd11-be45-4984-bd83-6e4f3fbc47a9",
+  "id": "962273bb-2186-4e33-99c5-65eedc4a93e9",
+  "lang": "en",
+  "name": "Wild Ricochet",
+  "collector_number": "162",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "You may choose new targets for target instant or sorcery spell. Then copy that spell. You may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5fac139a-07d3-4e6c-98e3-d98b199f7a6f",
+  "id": "e349c204-3a93-4bf7-b79a-5f5f261ea2d3",
+  "lang": "en",
+  "name": "Young Pyromancer",
+  "collector_number": "163",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1208cb6e-34b4-4a23-9a5b-a01229113e38",
+  "id": "b1320400-5aa8-48d6-be84-197b4559456f",
+  "lang": "en",
+  "name": "Advocate of the Beast",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "At the beginning of your end step, put a +1/+1 counter on target Beast creature you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "367282d6-956b-470d-a131-d22beff610b0",
+  "id": "2e1bd3ff-f3cd-4e9d-ae2e-2c51d0aaec7f",
+  "lang": "en",
+  "name": "Bramblecrush",
+  "collector_number": "165",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target noncreature permanent.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5604c475-6e01-4e9d-b4e6-8e8d72874581",
+  "id": "585c11e2-4c30-436c-9dbd-354b154f6def",
+  "lang": "en",
+  "name": "Briarpack Alpha",
+  "collector_number": "166",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, target creature gets +2/+2 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1c4f6893-4e83-4756-b324-1de0d06ea2c4",
+  "id": "a30b4a78-afdd-4067-810e-1fa0ddf8fb0e",
+  "lang": "en",
+  "name": "Brindle Boar",
+  "collector_number": "167",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "Sacrifice this creature: You gain 4 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6b941291-1802-4ced-9869-39fa43825550",
+  "id": "c82cc190-7ec0-4493-b3dc-dad0cbffa2f8",
+  "lang": "en",
+  "name": "Deadly Recluse",
+  "collector_number": "168",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+  "id": "60d0e6a6-629a-45a7-bfcb-25ba7156788b",
+  "lang": "en",
+  "name": "Elvish Mystic",
+  "collector_number": "169",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "405cd74a-6b44-4a80-b53c-ff1406d8ff45",
+  "id": "b46cd181-59d8-4d4c-a8b6-e6b38704009c",
+  "lang": "en",
+  "name": "Enlarge",
+  "collector_number": "170",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +7/+7 and gains trample until end of turn. It must be blocked this turn if able. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "27e9db49-7af7-4bef-ad4c-bf5dfb92030d",
+  "id": "8b55d04f-c52f-4b94-b25c-f5c7d8c1c18e",
+  "lang": "en",
+  "name": "Fog",
+  "collector_number": "171",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "8e2fbc26-5373-4fd7-8e9e-41af5bb9ff18",
+  "id": "a96d0c67-e9f4-46d9-bd74-13a8606fdfe3",
+  "lang": "en",
+  "name": "Garruk, Caller of Beasts",
+  "collector_number": "172",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "+1: Reveal the top five cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order.\n−3: You may put a green creature card from your hand onto the battlefield.\n−7: You get an emblem with \"Whenever you cast a creature spell, you may search your library for a creature card, put it onto the battlefield, then shuffle.\"",
+  "loyalty": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b9da511e-a57f-43c2-aa97-902f3b4c55fb",
+  "id": "88b24651-1814-440e-a415-a96c03e51544",
+  "lang": "en",
+  "name": "Garruk's Horde",
+  "collector_number": "173",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nPlay with the top card of your library revealed.\nYou may cast creature spells from the top of your library. (Do this only any time you could cast that creature spell. You still pay the spell's costs.)",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+  "id": "e6b32578-a074-4a46-b742-84b974748903",
+  "lang": "en",
+  "name": "Giant Growth",
+  "collector_number": "174",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "id": "253ebe04-9605-424e-8cff-51d3a54f91a7",
+  "lang": "en",
+  "name": "Giant Spider",
+  "collector_number": "175",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "385c1208-bfea-44e2-b236-4f38bc90db9f",
+  "id": "e112d77d-f019-4709-b31a-b02952df0e35",
+  "lang": "en",
+  "name": "Gladecover Scout",
+  "collector_number": "176",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "106e343f-c6f4-4155-ad01-63e482d4d38e",
+  "id": "712f0ce4-9189-4c75-9c2b-d370bce89052",
+  "lang": "en",
+  "name": "Groundshaker Sliver",
+  "collector_number": "177",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "868b758c-e21c-4079-a1fc-4c89af106f4b",
+  "id": "20fc5ff1-b8bd-44d5-a659-17eeae06736a",
+  "lang": "en",
+  "name": "Howl of the Night Pack",
+  "collector_number": "178",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 2/2 green Wolf creature token for each Forest you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "37864d13-2aaa-477b-8453-a42f77ab4437",
+  "id": "8f7a6df7-acfc-4047-b119-505f4277225c",
+  "lang": "en",
+  "name": "Hunt the Weak",
+  "collector_number": "179",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. Then that creature fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "70d6cd9c-6311-4d8e-b74a-8edc11d1c05e",
+  "id": "ecfa6c8d-b5b5-4b68-9ad4-c9d8169659d6",
+  "lang": "en",
+  "name": "Into the Wilds",
+  "collector_number": "180",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, look at the top card of your library. If it's a land card, you may put it onto the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7bd36106-04fe-481f-b16e-e076dcbb183b",
+  "id": "438bd3c1-98f2-4fcc-8521-995c6c5c1a79",
+  "lang": "en",
+  "name": "Kalonian Hydra",
+  "collector_number": "181",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "Trample\nThis creature enters with four +1/+1 counters on it.\nWhenever this creature attacks, double the number of +1/+1 counters on each creature you control.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "df7f697e-6886-4897-a024-61ae225c1b34",
+  "id": "135946fc-fe67-401f-821d-d7145c63f030",
+  "lang": "en",
+  "name": "Kalonian Tusker",
+  "collector_number": "182",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "cedc52eb-66a6-4b43-87f1-9bb9f4d4871e",
+  "id": "3bb3410b-d6c3-4e42-b3c9-fb557f9a16f0",
+  "lang": "en",
+  "name": "Lay of the Land",
+  "collector_number": "183",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bd47398d-da35-4a09-8754-771af91b14f4",
+  "id": "fe45433b-e124-44d7-9463-dada39310148",
+  "lang": "en",
+  "name": "Manaweft Sliver",
+  "collector_number": "184",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"{T}: Add one mana of any color.\"",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "52e8ec03-23ed-43a0-bce2-ad0cd5c4d737",
+  "id": "7745f6a9-400c-4200-9732-86c54247de46",
+  "lang": "en",
+  "name": "Megantic Sliver",
+  "collector_number": "185",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control get +3/+3.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+  "id": "2bac967b-f684-4916-b7f4-8fffdd752a93",
+  "lang": "en",
+  "name": "Naturalize",
+  "collector_number": "186",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "385d70ed-07ab-4e01-a473-4408f4bcf6d0",
+  "id": "9bc42032-8727-4f78-b369-ba103d965b73",
+  "lang": "en",
+  "name": "Oath of the Ancient Wood",
+  "collector_number": "187",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever this enchantment or another enchantment you control enters, you may put a +1/+1 counter on target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "85bde6ac-3dd4-4946-8b57-24f57e3eae2b",
+  "id": "7cbac2e5-cc3a-4be1-9891-6098b1066de8",
+  "lang": "en",
+  "name": "Plummet",
+  "collector_number": "188",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6b589e70-9c1d-48dd-a597-479959e692bf",
+  "id": "a2e37de8-66a1-4afa-aa6f-1151f849dfa8",
+  "lang": "en",
+  "name": "Predatory Sliver",
+  "collector_number": "189",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control get +1/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "f633c16d-d943-421c-ad18-af35db9ec9fc",
+  "id": "e750d55d-d5e8-4abe-99cf-f6b8ba86cf16",
+  "lang": "en",
+  "name": "Primeval Bounty",
+  "collector_number": "190",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a creature spell, create a 3/3 green Beast creature token.\nWhenever you cast a noncreature spell, put three +1/+1 counters on target creature you control.\nLandfall — Whenever a land you control enters, you gain 3 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f",
+  "id": "24976e3a-9f34-4dce-8bb3-efecfdfff160",
+  "lang": "en",
+  "name": "Ranger's Guile",
+  "collector_number": "191",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "4dda5f21-11d6-40ce-be24-7c9529272c25",
+  "id": "2b84b6dc-d78d-4d6a-9e9a-2b40854a102b",
+  "lang": "en",
+  "name": "Rootwalla",
+  "collector_number": "192",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+  "id": "d8610ff1-064b-4c75-a8df-d3b076370d1e",
+  "lang": "en",
+  "name": "Rumbling Baloth",
+  "collector_number": "193",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "30c09562-0bca-4382-ae84-aca00e0eb89b",
+  "id": "b5346ed7-2e17-4d8c-9c4b-b5efdd26380d",
+  "lang": "en",
+  "name": "Savage Summoning",
+  "collector_number": "194",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nThe next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67",
+  "id": "ec30153a-36b5-42f8-beed-9efab09f1051",
+  "lang": "en",
+  "name": "Scavenging Ooze",
+  "collector_number": "195",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "{G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on this creature and you gain 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1be56a3d-a6c0-4b65-ae71-3d90ceefc6c0",
+  "id": "2d256cd0-6fe9-4905-9886-fb1457292db5",
+  "lang": "en",
+  "name": "Sporemound",
+  "collector_number": "196",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 1/1 green Saproling creature token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "397df813-c759-4246-8def-122c7ff82d88",
+  "id": "08b9c400-dc8f-4fe6-a868-fdf0d247086a",
+  "lang": "en",
+  "name": "Trollhide",
+  "collector_number": "197",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has \"{1}{G}: Regenerate this creature.\" (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7f10540f-eaba-4e06-a79e-101f7409ac6c",
+  "id": "9e635174-7f7d-4c04-a6aa-8674da6863ff",
+  "lang": "en",
+  "name": "Vastwood Hydra",
+  "collector_number": "198",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhen this creature dies, you may distribute a number of +1/+1 counters equal to the number of +1/+1 counters on this creature among any number of creatures you control.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "09381494-393d-4ddf-b79f-7c0ae5dce912",
+  "id": "f55e37e6-6f19-4dfa-bd13-6e261177c1cf",
+  "lang": "en",
+  "name": "Verdant Haven",
+  "collector_number": "199",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen this Aura enters, you gain 2 life.\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "2a249c4b-beaa-4e7f-b4f7-496d282327bd",
+  "id": "da15100b-2934-438c-9917-84ad8bdc4181",
+  "lang": "en",
+  "name": "Voracious Wurm",
+  "collector_number": "200",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "This creature enters with X +1/+1 counters on it, where X is the amount of life you've gained this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9969b822-2ead-4956-bac2-875ffd90e872",
+  "id": "3cb7d122-34e8-48e1-a978-831c78a37d0c",
+  "lang": "en",
+  "name": "Windstorm",
+  "collector_number": "201",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Windstorm deals X damage to each creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a5d3af88-2ca6-4e3d-8b6e-67482136a5c9",
+  "id": "5a5ce47d-ea4f-4e15-adb6-5bb66981ed24",
+  "lang": "en",
+  "name": "Witchstalker",
+  "collector_number": "202",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever an opponent casts a blue or black spell during your turn, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9bc458ac-5566-4978-aeaa-73b600d4ec29",
+  "id": "8c73dbf3-e68e-4f21-b6ca-94302bf5574c",
+  "lang": "en",
+  "name": "Woodborn Behemoth",
+  "collector_number": "203",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "As long as you control eight or more lands, this creature gets +4/+4 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "dd70d439-bd60-43d1-ac26-13b744cc4a37",
+  "id": "c5a4c2ab-c5bc-4e07-8671-a688ebd5471c",
+  "lang": "en",
+  "name": "Accorder's Shield",
+  "collector_number": "204",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +0/+3 and has vigilance. (Attacking doesn't cause it to tap.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "ca9dde44-fdee-4bc1-a2ea-ef171737b9e4",
+  "id": "9af87c24-a534-462b-968b-dccf6ac63299",
+  "lang": "en",
+  "name": "Bubbling Cauldron",
+  "collector_number": "205",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice a creature: You gain 4 life.\n{1}, {T}, Sacrifice a creature named Festering Newt: Each opponent loses 4 life. You gain life equal to the life lost this way.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9b3bec05-441f-4fdf-8b51-69fa8613fcd4",
+  "id": "2c95a0a1-9c2c-44df-b0fe-c22efb6d87ee",
+  "lang": "en",
+  "name": "Darksteel Forge",
+  "collector_number": "206",
+  "mana_cost": "{9}",
+  "cmc": 9.0,
+  "type_line": "Artifact",
+  "oracle_text": "Artifacts you control have indestructible. (Effects that say \"destroy\" don't destroy them. Artifact creatures with indestructible can't be destroyed by damage.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a2529491-7389-4cfa-92d2-145eda779603",
+  "id": "290a80b6-2e9e-495f-81b6-845ee80fb9c2",
+  "lang": "en",
+  "name": "Darksteel Ingot",
+  "collector_number": "207",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1",
+  "id": "68a6bf1a-7152-496f-a4c7-e720ef4294d8",
+  "lang": "en",
+  "name": "Door of Destinies",
+  "collector_number": "208",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a creature type.\nWhenever you cast a spell of the chosen type, put a charge counter on this artifact.\nCreatures you control of the chosen type get +1/+1 for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+  "id": "3d19d950-9e63-4b15-8531-f4b16f5b82fa",
+  "lang": "en",
+  "name": "Elixir of Immortality",
+  "collector_number": "209",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a02e1ca7-23c5-41e3-a744-72fc9e9dd8ba",
+  "id": "9f653742-b92a-4cfa-b3b5-8d20aabdb5dd",
+  "lang": "en",
+  "name": "Fireshrieker",
+  "collector_number": "210",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has double strike. (It deals both first-strike and regular combat damage.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1bf88f66-b673-4652-981b-3ea5d28f5c29",
+  "id": "c825c138-97de-44b9-8aec-70608ae035b6",
+  "lang": "en",
+  "name": "Guardian of the Ages",
+  "collector_number": "211",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Defender (This creature can't attack.)\nWhen a creature attacks you or a planeswalker you control, if this creature has defender, it loses defender and gains trample.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "84594f86-724b-4f6b-b374-2265a00db566",
+  "id": "e2dc1e07-7894-4f22-936d-bf5df3f8d5a5",
+  "lang": "en",
+  "name": "Haunted Plate Mail",
+  "collector_number": "212",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +4/+4.\n{0}: Until end of turn, this permanent becomes a 4/4 Spirit artifact creature that's no longer an Equipment. Activate only if you control no creatures.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+  "id": "23f28acb-8ccb-4b89-ba7f-ff7ce59852aa",
+  "lang": "en",
+  "name": "Millstone",
+  "collector_number": "213",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Target player mills two cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "5cbb70e7-a52c-4b35-bc31-d9a0a7df893c",
+  "id": "9bde6763-2102-4adb-8048-fc9fe921205b",
+  "lang": "en",
+  "name": "Pyromancer's Gauntlet",
+  "collector_number": "214",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "If a red instant or sorcery spell you control or a red planeswalker you control would deal damage to a permanent or player, it deals that much damage plus 2 to that permanent or player instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "255d752a-8251-4e4c-99d6-4a1648de1474",
+  "id": "3e9045df-3eff-4236-9bbb-77537b302e27",
+  "lang": "en",
+  "name": "Ratchet Bomb",
+  "collector_number": "215",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "677c3616-295f-493a-8b60-1e22b0224cfa",
+  "id": "219ab03a-2b3b-4eef-8a42-2cbe793d2f33",
+  "lang": "en",
+  "name": "Ring of Three Wishes",
+  "collector_number": "216",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with three wish counters on it.\n{5}, {T}, Remove a wish counter from this artifact: Search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c29a04ab-4e14-45d8-a993-3fffd0e2f6eb",
+  "id": "9a0e90b8-bc38-4e1c-92ca-ac562cc57e31",
+  "lang": "en",
+  "name": "Rod of Ruin",
+  "collector_number": "217",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: This artifact deals 1 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "7d592d5b-95cf-4416-9ade-1c23a8ba01d1",
+  "id": "3129645a-221c-4eb5-88fd-12cc742a1dfe",
+  "lang": "en",
+  "name": "Sliver Construct",
+  "collector_number": "218",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Sliver Construct",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "c3fda16e-fd56-434e-91ac-561ae0482f43",
+  "id": "624fe171-8bd8-4156-b40e-74e2a847d380",
+  "lang": "en",
+  "name": "Staff of the Death Magus",
+  "collector_number": "219",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast a black spell or a Swamp you control enters, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "fc71710a-8294-4370-89da-7ab1c2b38d19",
+  "id": "6d6befbd-4fe3-4338-b8ea-13b8b70a7664",
+  "lang": "en",
+  "name": "Staff of the Flame Magus",
+  "collector_number": "220",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast a red spell or a Mountain you control enters, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "1466687f-cfe1-4e6e-ad8e-dca5e8e4c06d",
+  "id": "f86bf36b-b83f-4451-8cdc-2a4ccffb93c7",
+  "lang": "en",
+  "name": "Staff of the Mind Magus",
+  "collector_number": "221",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast a blue spell or an Island you control enters, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bd8bc927-e50a-4fab-9803-0602a841c7c2",
+  "id": "90a1f830-d19a-4ebf-9573-09b677693dd6",
+  "lang": "en",
+  "name": "Staff of the Sun Magus",
+  "collector_number": "222",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast a white spell or a Plains you control enters, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6bdff38d-0a52-42e5-86ea-edd7029b44f6",
+  "id": "d207f03d-4c7b-444f-bf95-e63f7004d525",
+  "lang": "en",
+  "name": "Staff of the Wild Magus",
+  "collector_number": "223",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast a green spell or a Forest you control enters, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "cf751552-156f-4f81-ac94-9814dce099f9",
+  "id": "94d1fc0f-5c8b-4e47-aaf8-8888c025f70f",
+  "lang": "en",
+  "name": "Strionic Resonator",
+  "collector_number": "224",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "63788566-e25a-44bb-bb55-197e1b93b3e8",
+  "id": "132c5358-c258-4b86-862a-2d140011dc3f",
+  "lang": "en",
+  "name": "Trading Post",
+  "collector_number": "225",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Discard a card: You gain 4 life.\n{1}, {T}, Pay 1 life: Create a 0/1 white Goat creature token.\n{1}, {T}, Sacrifice a creature: Return target artifact card from your graveyard to your hand.\n{1}, {T}, Sacrifice an artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "3d51077f-4ce5-475a-9e65-e9076d779825",
+  "id": "7769159b-5a6a-45e5-b69b-8db2a6ef5418",
+  "lang": "en",
+  "name": "Vial of Poison",
+  "collector_number": "226",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Target creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "43144f06-079b-4515-a03a-01ea3e90d586",
+  "id": "1ad5a84b-ae9b-4ed1-a4de-b91bbf8ed0a5",
+  "lang": "en",
+  "name": "Encroaching Wastes",
+  "collector_number": "227",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}, Sacrifice this land: Destroy target nonbasic land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b",
+  "id": "927ed667-c228-4b96-a9f6-7cbadade8134",
+  "lang": "en",
+  "name": "Mutavault",
+  "collector_number": "228",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bae49475-fe01-400b-8959-f0dde959577c",
+  "id": "7fd26b14-a920-4b82-91b8-8de0e7d03f6e",
+  "lang": "en",
+  "name": "Shimmering Grotto",
+  "collector_number": "229",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "334ca29a-7fb3-426f-922b-5a2b905a5565",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "230",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "94de0250-53a6-45c8-85a7-a473f271102e",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "234",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "4510090f-b42d-4df1-af71-64a77dfbc1b2",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "6e82bb8b-2a95-4935-a728-6898f64ce39a",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "5b5277ee-f1e0-4777-9011-d7a23c855919",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "m14",
+  "set_name": "Magic 2014"
+ }
+]

@@ -1,0 +1,738 @@
+//! Client queries about abilities and costs (`queries::abilities`, cost
+//! choices, `mana_sources`, `auto_payment`, special actions): the choices
+//! listed are ones `apply` accepts (rules 602.2, 118.3, 605, 116.2).
+
+use crate::cards::ids::{LIGHTNING_BOLT, MOUNTAIN};
+use crate::common::*;
+use crate::queries_common::*;
+use mtg_engine::queries::{self, CostChoiceKind, FaceUpKind, TargetQuery};
+use mtg_engine::*;
+
+#[test]
+fn a_cost_naming_x_lists_its_candidates_for_each_x() {
+    // Sidisi: "{T}, Sacrifice a creature you control with mana value X
+    // other than Sidisi: Return target creature card with mana value X
+    // plus 1 from your graveyard to the battlefield."
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "Sidisi, Regent of the Mire",
+                "Grizzly Bears",
+                "Llanowar Elves",
+            ]),
+        )
+        .graveyard(P0, &named_all(&["Centaur Courser", "Hill Giant"]))
+        .build();
+    let sidisi = on_battlefield(&s, "Sidisi, Regent of the Mire");
+    let bears = on_battlefield(&s, "Grizzly Bears");
+    let elves = on_battlefield(&s, "Llanowar Elves");
+    let courser = s.find_in_graveyard(P0, &named("Centaur Courser")).unwrap();
+
+    // X not announced yet: every creature that pays for some X, with the X.
+    let list = queries::abilities(&s, sidisi, None);
+    let ability = activated(&list);
+    assert!(ability.has_x);
+    let sacrifice = &ability.costs[0];
+    assert_eq!(sacrifice.kind, CostChoiceKind::Sacrifice);
+    assert_eq!(sacrifice.candidates.len(), 2, "{sacrifice:?}");
+    for (id, x) in [(bears, 2), (elves, 1)] {
+        let i = sacrifice
+            .candidates
+            .iter()
+            .position(|c| *c == id)
+            .expect("listed");
+        assert_eq!(sacrifice.x_values[i], x, "{sacrifice:?}");
+    }
+    assert!(!sacrifice.candidates.contains(&sidisi), "other than Sidisi");
+
+    // X = 2: only the Bears, and the targets have mana value 3.
+    let list = queries::abilities(&s, sidisi, Some(2));
+    let ability = activated(&list);
+    assert_eq!(ability.costs[0].candidates, vec![bears]);
+    let index = ability.index;
+    let targets =
+        queries::target_options(&s, P0, &TargetQuery::ability(sidisi, index).x(Some(2))).unwrap();
+    assert_eq!(targets[0].legal, vec![Target::Object(courser)]);
+
+    // And the engine accepts what the listing offers.
+    let next = apply(
+        &s,
+        GameAction::activate(P0, sidisi, index)
+            .x(2)
+            .targets(vec![Target::Object(courser)])
+            .payment(Payment {
+                additional: vec![AdditionalCost::Sacrifice(bears)],
+                ..Payment::default()
+            })
+            .build(),
+        &ApplyFlags::NONE,
+    );
+    assert!(next.is_ok(), "{next:?}");
+}
+
+#[test]
+fn sacrificing_one_or_more_permanents_is_a_cost_choice() {
+    // Radiant Lotus: "{T}, Sacrifice one or more artifacts: ..."
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Radiant Lotus", "Mind Stone", "Sol Ring"]))
+        .build();
+    let lotus = on_battlefield(&s, "Radiant Lotus");
+    let stone = on_battlefield(&s, "Mind Stone");
+    let ring = on_battlefield(&s, "Sol Ring");
+    let list = queries::abilities(&s, lotus, None);
+    let ability = activated(&list);
+    let choice = &ability.costs[0];
+    assert_eq!(choice.kind, CostChoiceKind::SacrificeAny, "{choice:?}");
+    assert_eq!(choice.count, 1, "at least one");
+    assert_eq!(choice.max, None, "no most");
+    let mut candidates = choice.candidates.clone();
+    candidates.sort();
+    let mut all = vec![lotus, stone, ring];
+    all.sort();
+    assert_eq!(candidates, all, "Radiant Lotus may be among them");
+    let next = apply(
+        &s,
+        GameAction::activate(P0, lotus, ability.index)
+            .targets(vec![Target::Player(P0)])
+            .payment(Payment {
+                additional: vec![
+                    AdditionalCost::Sacrifice(stone),
+                    AdditionalCost::Sacrifice(ring),
+                ],
+                ..Payment::default()
+            })
+            .build(),
+        &ApplyFlags::NONE,
+    );
+    assert!(next.is_ok(), "{next:?}");
+}
+
+#[test]
+fn a_tap_cost_beside_tap_symbol_does_not_list_the_source() {
+    // Lathril: "{T}, Tap ten untapped Elves you control" (rule 602.2b:
+    // Lathril is tapped by {T}, so it isn't one of the ten).
+    let mut names = vec!["Lathril, Blade of the Elves"];
+    names.extend(["Llanowar Elves"; 10]);
+    let s = Scenario::new().battlefield(P0, &named_all(&names)).build();
+    let lathril = on_battlefield(&s, "Lathril, Blade of the Elves");
+    let list = queries::abilities(&s, lathril, None);
+    let tap = &activated(&list).costs[0];
+    assert_eq!(tap.candidates.len(), 10);
+    assert!(!tap.candidates.contains(&lathril));
+    assert_eq!(tap.description, "tap 10 untapped Elf permanent you control");
+}
+
+#[test]
+fn costs_naming_objects_are_paid_with_their_listed_candidates() {
+    // Each activated ability's object costs answered from `abilities`
+    // (each cost a different object, rule 118.3), the mana auto-paid.
+    let activate_listed = |s: &GameState, name: &str, index: usize, targets: Vec<Target>| {
+        let source = on_battlefield(s, name);
+        let list = queries::abilities(s, source, None);
+        let ability = list.iter().find(|a| a.index == index).expect("the ability");
+        let mut additional: Vec<AdditionalCost> = vec![];
+        let mut used: Vec<ObjectId> = vec![];
+        for choice in &ability.costs {
+            let picked: Vec<ObjectId> = choice
+                .candidates
+                .iter()
+                .copied()
+                .filter(|c| !used.contains(c))
+                .take(choice.count)
+                .collect();
+            used.extend(picked.iter().copied());
+            match choice.kind {
+                CostChoiceKind::Sacrifice => additional.push(AdditionalCost::Sacrifice(picked[0])),
+                CostChoiceKind::Discard => additional.push(AdditionalCost::Discard(picked[0])),
+                CostChoiceKind::Exile => additional.push(AdditionalCost::Exile(picked[0])),
+                CostChoiceKind::Tap => additional.push(AdditionalCost::Tap(picked)),
+                other => panic!("{name}: {other:?}"),
+            }
+        }
+        let action = GameAction::activate(P0, source, index)
+            .targets(targets)
+            .payment(Payment {
+                additional,
+                ..Payment::default()
+            })
+            .build();
+        if let Err(e) = auto_paid(s, action) {
+            panic!("{name}: {e}");
+        }
+    };
+    let caribou = CardDefinition::creature_token("Caribou", &[Color::White], &["Caribou"], 0, 1);
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Plains"]))
+        .attached(P0, &named("Caribou Range"), P0, &named("Plains"))
+        .permanent(P0, caribou)
+        .build();
+    activate_listed(&s, "Caribou Range", 2, vec![]);
+    let mut names = vec!["Swamp"];
+    names.extend(["Shadowborn Apostle"; 6]);
+    let s = Scenario::new().battlefield(P0, &named_all(&names)).build();
+    activate_listed(&s, "Shadowborn Apostle", 0, vec![]);
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "Swamp",
+                "Bubbling Cauldron",
+                "Festering Newt",
+                "Grizzly Bears",
+            ]),
+        )
+        .build();
+    activate_listed(&s, "Bubbling Cauldron", 0, vec![]);
+    activate_listed(&s, "Bubbling Cauldron", 1, vec![]);
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Ronin, Shadow Stalker"]))
+        .attached(
+            P0,
+            &named("Short Sword"),
+            P0,
+            &named("Ronin, Shadow Stalker"),
+        )
+        .battlefield(P1, &named_all(&["Grizzly Bears"]))
+        .build();
+    let bears = s.find_on_battlefield(P1, &named("Grizzly Bears")).unwrap();
+    activate_listed(&s, "Ronin, Shadow Stalker", 1, vec![Target::Object(bears)]);
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&["Swamp", "Key to the Side-Door", "Kethis, the Hidden Hand"]),
+        )
+        .hand(P0, &named_all(&["Kethis, the Hidden Hand"]))
+        .graveyard(
+            P0,
+            &named_all(&["Ronin, Shadow Stalker", "Kethis, the Hidden Hand"]),
+        )
+        .build();
+    activate_listed(&s, "Key to the Side-Door", 1, vec![]);
+    activate_listed(&s, "Kethis, the Hidden Hand", 1, vec![]);
+    let mut names = vec!["Captivating Vampire"];
+    names.extend(["Vampire Interloper"; 4]);
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&names))
+        .battlefield(P1, &named_all(&["Grizzly Bears"]))
+        .build();
+    let bears = s.find_on_battlefield(P1, &named("Grizzly Bears")).unwrap();
+    activate_listed(&s, "Captivating Vampire", 1, vec![Target::Object(bears)]);
+    let mut names = vec!["Lathril, Blade of the Elves"];
+    names.extend(["Llanowar Elves"; 10]);
+    let s = Scenario::new().battlefield(P0, &named_all(&names)).build();
+    activate_listed(&s, "Lathril, Blade of the Elves", 2, vec![]);
+}
+
+#[test]
+fn ability_modes_read_as_their_oracle_bullets() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Lost Jitte"]))
+        .build();
+    let jitte = on_battlefield(&s, "Lost Jitte");
+    let list = queries::abilities(&s, jitte, None);
+    let ability = list
+        .iter()
+        .find(|a| !a.modes.is_empty())
+        .unwrap_or_else(|| panic!("a modal ability: {list:?}"));
+    let labels: Vec<&str> = ability
+        .modes
+        .iter()
+        .map(|m| m.description.as_str())
+        .collect();
+    assert_eq!(
+        labels,
+        vec![
+            "Untap target land.",
+            "Target creature can't block this turn.",
+            "Put a +1/+1 counter on equipped creature.",
+        ]
+    );
+}
+
+/// Passes priority, declining blocks, until `done`; P0 attacks P1 with
+/// `attackers` when asked.
+fn advance(s: &GameState, attackers: &[ObjectId], done: impl Fn(&GameState) -> bool) -> GameState {
+    let mut s = s.clone();
+    for _ in 0..100 {
+        if done(&s) {
+            return s;
+        }
+        let action = match s.pending.clone() {
+            None => GameAction::pass(s.priority.expect("somebody has priority")),
+            Some(Decision::DeclareAttackers { player }) => GameAction::declare_attackers(
+                player,
+                attackers
+                    .iter()
+                    .map(|a| AttackDeclaration {
+                        attacker: *a,
+                        target: AttackTarget::Player(P1),
+                    })
+                    .collect(),
+            )
+            .build(),
+            Some(Decision::DeclareBlockers { player, .. }) => {
+                GameAction::declare_blockers(player, vec![]).build()
+            }
+            other => panic!("unexpected decision {other:?}"),
+        };
+        s = act(&s, action);
+    }
+    panic!("never got there");
+}
+
+/// Each "activate only if" condition met, the auto-paid activation is
+/// accepted; not met, the engine refuses (rule 602.5b).
+#[test]
+fn restricted_abilities_are_usable_once_their_condition_holds() {
+    let activate = |s: &GameState, source: ObjectId, index: usize, targets: Vec<Target>| {
+        auto_paid(
+            s,
+            GameAction::activate(P0, source, index)
+                .targets(targets)
+                .build(),
+        )
+    };
+    // Weathered Wayfarer: "only if an opponent controls more lands".
+    for (their_lands, legal) in [(2, true), (1, false)] {
+        let s = Scenario::new()
+            .battlefield(P0, &named_all(&["Plains", "Weathered Wayfarer"]))
+            .battlefield(P1, &named_all(&vec!["Forest"; their_lands]))
+            .library(P0, &named_all(&["Forest"]))
+            .build();
+        let wayfarer = on_battlefield(&s, "Weathered Wayfarer");
+        let i = ability_starting(&s, wayfarer, "{W}, {T}");
+        assert_eq!(activate(&s, wayfarer, i, vec![]).is_ok(), legal);
+    }
+    // Haunted Plate Mail: "only if you control no creatures".
+    for (creatures, legal) in [(vec![], true), (vec!["Grizzly Bears"], false)] {
+        let mut names = vec!["Haunted Plate Mail"];
+        names.extend(creatures);
+        let s = Scenario::new().battlefield(P0, &named_all(&names)).build();
+        let mail = on_battlefield(&s, "Haunted Plate Mail");
+        let i = ability_starting(&s, mail, "{0}");
+        assert_eq!(activate(&s, mail, i, vec![]).is_ok(), legal);
+    }
+    // Vivien's Jaguar, from the graveyard: "only if you control a Vivien
+    // planeswalker".
+    for (vivien, legal) in [(vec!["Vivien Reid"], true), (vec![], false)] {
+        let mut names = vec!["Forest", "Forest", "Forest"];
+        names.extend(vivien);
+        let s = Scenario::new()
+            .battlefield(P0, &named_all(&names))
+            .graveyard(P0, &named_all(&["Vivien's Jaguar"]))
+            .build();
+        let jaguar = s.player(P0).graveyard[0];
+        let i = ability_starting(&s, jaguar, "{2}{G}");
+        assert_eq!(activate(&s, jaguar, i, vec![]).is_ok(), legal);
+    }
+    // Blitzball: "only if an opponent was dealt combat damage by a
+    // legendary creature this turn".
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Blitzball", "Adelbert Steiner"]))
+        .library(P0, &named_all(&["Forest", "Forest"]))
+        .build();
+    let ball = on_battlefield(&s, "Blitzball");
+    let steiner = on_battlefield(&s, "Adelbert Steiner");
+    let i = ability_starting(&s, ball, "GOOOOAAAALLL!");
+    assert!(activate(&s, ball, i, vec![]).is_err());
+    let s = advance(&s, &[steiner], |s| {
+        s.turn.step == Step::PostcombatMain && s.priority == Some(P0)
+    });
+    assert!(activate(&s, ball, i, vec![]).is_ok());
+    // Baron Helmut Zemo's boast: "only if this creature attacked this
+    // turn"; four Phages are sixteen black mana symbols.
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Baron Helmut Zemo"]))
+        .graveyard(P0, &named_all(&["Phage the Untouchable"; 4]))
+        .build();
+    let zemo = on_battlefield(&s, "Baron Helmut Zemo");
+    let i = ability_starting(&s, zemo, "Boast");
+    let exile_all = |s: &GameState| {
+        let additional = s
+            .player(P0)
+            .graveyard
+            .iter()
+            .map(|c| AdditionalCost::Exile(*c))
+            .collect();
+        auto_paid(
+            s,
+            GameAction::activate(P0, zemo, i)
+                .payment(Payment {
+                    additional,
+                    ..Payment::default()
+                })
+                .build(),
+        )
+    };
+    assert!(exile_all(&s).is_err(), "it hasn't attacked");
+    let s = advance(&s, &[zemo], |s| {
+        s.turn.step == Step::PostcombatMain && s.priority == Some(P0)
+    });
+    assert!(exile_all(&s).is_ok(), "{:?}", exile_all(&s));
+    // The Darkness Crystal: "{4}{B}{B}, {T}: Put target creature card
+    // exiled with The Darkness Crystal onto the battlefield".
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "The Darkness Crystal",
+                "Mountain",
+                "Swamp",
+                "Swamp",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+            ]),
+        )
+        .battlefield(P1, &named_all(&["Grizzly Bears"]))
+        .hand(P0, &named_all(&["Lightning Bolt"]))
+        .build();
+    let bears = s.find_on_battlefield(P1, &named("Grizzly Bears")).unwrap();
+    let bolt = in_hand(&s, "Lightning Bolt");
+    let mountain = on_battlefield(&s, "Mountain");
+    let s = resolve_top(&act(
+        &s,
+        GameAction::cast(P0, bolt)
+            .targets(vec![Target::Object(bears)])
+            .payment(Payment::tap(&[mountain]))
+            .build(),
+    ));
+    assert_eq!(s.exile.len(), 1, "the Bears, exiled with the Crystal");
+    let exiled = s.exile[0];
+    let crystal = on_battlefield(&s, "The Darkness Crystal");
+    let i = ability_starting(&s, crystal, "{4}{B}{B}");
+    let result = activate(&s, crystal, i, vec![Target::Object(exiled)]);
+    assert!(result.is_ok(), "{result:?}");
+}
+
+#[test]
+fn a_mana_ability_adding_several_of_one_chosen_color_lists_the_colors() {
+    // Redshift: "{T}: Add X mana of any one color, where X is Redshift's
+    // power."
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Redshift, Rocketeer Chief"]))
+        .build();
+    let redshift = on_battlefield(&s, "Redshift, Rocketeer Chief");
+    let sources = queries::mana_sources(&s, P0);
+    let source = sources
+        .iter()
+        .find(|m| m.object == redshift)
+        .expect("Redshift is a mana source");
+    assert_eq!(source.options.len(), 5, "{source:?}");
+}
+
+#[test]
+fn a_mana_ability_naming_its_own_colors_is_auto_paid_as_given() {
+    // Thornvault Forager: "{T}, Forage: Add two mana in any combination of
+    // colors."
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Thornvault Forager"]))
+        .graveyard(
+            P0,
+            &named_all(&["Grizzly Bears", "Hill Giant", "Llanowar Elves"]),
+        )
+        .build();
+    let forager = on_battlefield(&s, "Thornvault Forager");
+    let mut additional = vec![AdditionalCost::ManaCombination {
+        source: forager,
+        ability: 1,
+        mana: vec![ManaType::Green, ManaType::Red],
+    }];
+    additional.extend(
+        s.player(P0)
+            .graveyard
+            .iter()
+            .map(|c| AdditionalCost::Exile(*c)),
+    );
+    let action = GameAction::activate(P0, forager, 1)
+        .payment(Payment {
+            additional,
+            ..Payment::default()
+        })
+        .build();
+    assert!(apply(&s, action.clone(), &ApplyFlags::NONE).is_ok());
+    let paid = queries::auto_payment(&s, &action).expect("paid");
+    assert_eq!(paid, action, "nothing else to pay");
+}
+
+#[test]
+fn a_tapped_permanents_mana_ability_that_doesnt_tap_it_is_a_mana_source() {
+    // Rule 605.1a: Skirk Prospector's "Sacrifice a Goblin: Add {R}." can
+    // be activated while it's tapped (its cost doesn't tap it); a tapped
+    // Mountain's "{T}: Add {R}." can't.
+    let s = Scenario::new()
+        .battlefield_tapped(P0, &named_all(&["Skirk Prospector", "Mountain"]))
+        .build();
+    let prospector = on_battlefield(&s, "Skirk Prospector");
+    let mountain = on_battlefield(&s, "Mountain");
+    let sources = queries::mana_sources(&s, P0);
+    let source = sources
+        .iter()
+        .find(|m| m.object == prospector)
+        .unwrap_or_else(|| panic!("the Prospector is a source: {sources:?}"));
+    assert!(!sources.iter().any(|m| m.object == mountain), "{sources:?}");
+    // And it is activated as listed, sacrificing itself.
+    let action = GameAction::activate(P0, prospector, source.ability)
+        .payment(Payment {
+            additional: vec![AdditionalCost::Sacrifice(prospector)],
+            ..Payment::default()
+        })
+        .build();
+    let after = apply(&s, action, &ApplyFlags::NONE).expect("activated while tapped");
+    assert_eq!(after.player(P0).mana_pool.get(ManaType::Red), 1);
+}
+
+#[test]
+fn mana_sources_are_described_readably() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Forest", "Llanowar Elves"]))
+        .build();
+    let descriptions: Vec<String> = queries::mana_sources(&s, P0)
+        .into_iter()
+        .map(|m| m.description)
+        .collect();
+    assert_eq!(descriptions, vec!["{T}: Add {G}.", "{T}: Add {G}."]);
+}
+
+#[test]
+fn turning_a_permanent_face_up_is_auto_paid() {
+    let (s, face_down) = face_down_craghorn(3);
+    // Rule 702.37e: its morph cost, {1}{R}{R}, from the three Mountains.
+    let action = GameAction::turn_face_up(P0, face_down)
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Morph),
+            ..Payment::default()
+        })
+        .build();
+    let next = auto_paid(&s, action).expect("turned face up");
+    assert!(!next.object(face_down).unwrap().face_down);
+}
+
+#[test]
+fn face_up_options_list_each_way_to_turn_a_permanent_face_up() {
+    let (s, face_down) = face_down_craghorn(3);
+    let options = queries::face_up_options(&s, P0);
+    assert_eq!(options.len(), 1);
+    assert_eq!(options[0].permanent, face_down);
+    assert_eq!(options[0].kind, FaceUpKind::Morph);
+    assert_eq!(options[0].alternative, Some(AlternativeCost::Morph));
+    assert_eq!(options[0].cost, "{1}{R}{R}");
+    assert!(options[0].payable);
+    let (poor, face_down) = face_down_craghorn(2);
+    let options = queries::face_up_options(&poor, P0);
+    assert_eq!(options[0].permanent, face_down);
+    assert!(!options[0].payable);
+    // The other player has none to turn face up.
+    assert!(queries::face_up_options(&s, P1).is_empty());
+}
+
+/// Rules 107.4f / 602.2b: an activation cost with a Phyrexian symbol: the
+/// ability says how many it has, and `can_activate` / `auto_payment` pay
+/// them with 2 life each when the mana isn't there (mana first when it is).
+#[test]
+fn phyrexian_symbols_in_an_activation_cost_may_be_paid_with_life() {
+    let font = || {
+        CardDefinition::artifact(OracleId::new("test-phyrexian"), "Phyrexian Font", "{2}")
+            .with_ability(
+                Ability::activated(
+                    vec![Cost::Mana(ManaCost::parse("{1}{G/P}").unwrap())],
+                    vec![],
+                    Effect::gain_life(3),
+                )
+                .with_text("{1}{G/P}: You gain 3 life."),
+            )
+    };
+    let position = |lands: &[OracleId], life: i32| {
+        Scenario::new()
+            .permanent(P0, font())
+            .battlefield(P0, lands)
+            .life(P0, life)
+            .build()
+    };
+    let s = position(&[crate::cards::ids::PLAINS], 20);
+    let id = s.find_on_battlefield_named(P0, "Phyrexian Font").unwrap();
+    assert_eq!(queries::abilities(&s, id, None)[0].phyrexian, 1);
+    assert!(queries::can_activate(&s, P0, id, 0));
+    let action = queries::auto_payment(&s, &GameAction::activate(P0, id, 0).build()).unwrap();
+    let GameAction::ActivateAbility { payment, .. } = &action else {
+        panic!("{action:?}")
+    };
+    assert_eq!(payment.phyrexian_life, 1, "2 life for {{G/P}}");
+    let s = resolve_top(&apply(&s, action, &ApplyFlags::NONE).unwrap());
+    assert_eq!(s.player(P0).life, 21);
+
+    // With a Forest, mana pays it.
+    let s = position(&[crate::cards::ids::PLAINS, crate::cards::ids::FOREST], 20);
+    let id = s.find_on_battlefield_named(P0, "Phyrexian Font").unwrap();
+    let action = queries::auto_payment(&s, &GameAction::activate(P0, id, 0).build()).unwrap();
+    let GameAction::ActivateAbility { payment, .. } = &action else {
+        panic!("{action:?}")
+    };
+    assert_eq!(payment.phyrexian_life, 0);
+
+    // Not enough life, and no green: it can't be activated.
+    let s = position(&[crate::cards::ids::PLAINS], 1);
+    let id = s.find_on_battlefield_named(P0, "Phyrexian Font").unwrap();
+    assert!(!queries::can_activate(&s, P0, id, 0));
+}
+
+/// An ability's label drops its reminder text (rule 207.2a: it has no
+/// rules meaning) without leaving a gap before the punctuation after it.
+#[test]
+fn an_ability_label_drops_reminder_text_mid_sentence() {
+    let text = "Whenever you get one or more {E} (energy counters), this creature gets +2/+2 until end of turn.";
+    let card = CardDefinition::creature(
+        OracleId::new("test-reminder-label"),
+        "Reminder Tester",
+        "{1}",
+        &["Gremlin"],
+        1,
+        1,
+    )
+    .with_ability(
+        Ability::triggered(
+            Trigger::gets_counters(Who::You, CounterKind::energy()),
+            vec![],
+            Effect::pump_self(2, 2),
+        )
+        .with_text(text),
+    );
+    let s = Scenario::new().permanent(P0, card).build();
+    let id = s.permanents_controlled_by(P0)[0];
+    let infos = queries::abilities(&s, id, None);
+    assert_eq!(
+        infos[0].label,
+        "Whenever you get one or more {E}, this creature gets +2/+2 until end of turn."
+    );
+}
+
+/// Rules 602.2b / 601.2g-h: an activation whose costs other than mana can't
+/// be paid ("Pay {E}" with no energy, "tap an untapped creature you
+/// control" naming none) is refused by `auto_payment` with `apply`'s
+/// reason, decided once rather than for every choice among many mana
+/// sources: every one fails the same way, so the search stops at once.
+#[test]
+fn auto_payment_refuses_unpayable_non_mana_costs_without_trying_every_source() {
+    let rock = |i: usize| {
+        CardDefinition::artifact(
+            OracleId::new(format!("test-rock-{i}")),
+            &format!("Rock {i}"),
+            "{0}",
+        )
+        .with_ability(Ability::mana_ability(
+            vec![Cost::Tap],
+            Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless])),
+        ))
+    };
+    let activated = |name: &str, cost: Cost| {
+        CardDefinition::artifact(OracleId::new(format!("test-{name}")), name, "{0}").with_ability(
+            Ability::activated(
+                vec![Cost::Mana(ManaCost::parse("{1}").unwrap()), Cost::Tap, cost],
+                vec![],
+                Effect::draw(1),
+            )
+            .with_text("Draw a card."),
+        )
+    };
+    // Twelve mana sources no two alike: 4096 choices of sources.
+    let mut scenario = Scenario::new()
+        .permanent(P0, activated("Energy Engine", Cost::PayEnergy(1)))
+        .permanent(
+            P0,
+            activated(
+                "Tapping Engine",
+                Cost::tap_matching(ObjectFilter::creature(), 1),
+            ),
+        );
+    for i in 0..12 {
+        scenario = scenario.permanent(P0, rock(i));
+    }
+    let s = scenario.build();
+    for name in ["Energy Engine", "Tapping Engine"] {
+        let engine = s.find_on_battlefield_named(P0, name).unwrap();
+        let action = GameAction::activate(P0, engine, 0).build();
+        let refused = mtg_engine::apply(&s, action.clone(), &ApplyFlags::NONE)
+            .expect_err("the cost other than mana can't be paid")
+            .to_string();
+        // A generous cap: trying every choice of sources takes seconds even
+        // here (and about a minute in a real position); deciding it once
+        // takes a few `apply` calls.
+        let started = std::time::Instant::now();
+        assert_eq!(queries::auto_payment(&s, &action), Err(refused), "{name}");
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(2),
+            "{name}: {:?}",
+            started.elapsed()
+        );
+    }
+}
+
+/// Rules 602.1e / 602.2b: "for each mana in this ability's activation
+/// cost, you may tap an untapped creature you control rather than pay that
+/// mana" (Heirloom Epic): with too few lands, creatures tapped pay the
+/// rest, and `can_activate` / `activation_action` say so.
+#[test]
+fn rule_602_1e_creatures_tapped_for_mana_count_for_can_activate() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &[
+                HEIRLOOM_EPIC,
+                FOREST,
+                GRIZZLY_BEARS,
+                GRIZZLY_BEARS,
+                SAVANNAH_LIONS,
+            ],
+        )
+        .library(P0, &[FOREST; 3])
+        .build();
+    let epic = s.find_on_battlefield(P0, &HEIRLOOM_EPIC).unwrap();
+    assert!(
+        queries::can_activate(&s, P0, epic, 0),
+        "can_activate finds it"
+    );
+    let found = queries::activation_action(&s, P0, epic, 0).expect("an activation");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}
+
+/// Rule 107.3c: "{X}, {T}: ... X is twice the mana value of that spell":
+/// nothing is announced, and the action found pays for the spell it
+/// targets.
+#[test]
+fn an_x_read_from_the_target_is_paid_by_the_action_found() {
+    let mirror = CardDefinition::artifact(OracleId::new("test-mirror"), "Test Mirror", "{4}")
+        .with_ability(
+            Ability::activated(
+                vec![Cost::Mana(ManaCost::parse("{X}").unwrap())],
+                vec![TargetSpec::object(ObjectFilter::spell())],
+                Effect::counter(0),
+            )
+            .with_x_is(Amount::Scaled(
+                Box::new(Amount::Quantity {
+                    of: Objects::Target(0),
+                    what: Quantity::ManaValue,
+                }),
+                2,
+            )),
+        );
+    let s = Scenario::new()
+        .active_player(P1)
+        .hand(P1, &[LIGHTNING_BOLT])
+        .mana(P1, ManaType::Red, 1)
+        .permanent(P0, mirror)
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN])
+        .build();
+    let me = s.find_on_battlefield_named(P0, "Test Mirror").unwrap();
+    let bolt = vec![Target::Player(P0)];
+    let s = cast(&s, P1, &LIGHTNING_BOLT, bolt, Payment::from_pool());
+    let s = act(&s, GameAction::pass(P1));
+    assert!(!queries::abilities(&s, me, None)[0].has_x);
+    let found = queries::activation_action(&s, P0, me, 0).expect("an activation");
+    let s = resolve_top(&act(&s, found));
+    assert!(s.stack.is_empty());
+    let untapped = s.permanents().filter(|o| o.controller == P0 && !o.tapped);
+    assert_eq!(untapped.count(), 2, "the Mirror and one Mountain");
+}

@@ -1,0 +1,53 @@
+{
+  "oracle_id": "f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01",
+  "name": "Impulse",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 4
+            },
+            "filter": {
+              "zone": "Library",
+              "all": []
+            },
+            "min": 1,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryAnyOrder"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

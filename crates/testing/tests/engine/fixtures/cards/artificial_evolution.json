@@ -1,0 +1,74 @@
+{
+  "oracle_id": "c5ab6dc9-34af-434f-ae8e-b2389ee6c5ae",
+  "name": "Artificial Evolution",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": []
+                      },
+                      {
+                        "zone": "Stack",
+                        "all": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChangeCreatureTypeText": {
+            "what": {
+              "Target": 0
+            },
+            "not_to": [
+              "Wall"
+            ]
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

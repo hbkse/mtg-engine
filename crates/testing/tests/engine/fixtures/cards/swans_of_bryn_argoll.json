@@ -1,0 +1,72 @@
+{
+  "oracle_id": "b187aeeb-5cf5-4b73-a3ef-f39188d2ba33",
+  "name": "Swans of Bryn Argoll",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Hybrid": [
+          "White",
+          "Blue"
+        ]
+      },
+      {
+        "Hybrid": [
+          "White",
+          "Blue"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bird",
+    "Spirit"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Prevent": {
+          "combat": null,
+          "to": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "from": {
+            "zone": "Any",
+            "all": []
+          },
+          "then": {
+            "DrawCards": {
+              "player": {
+                "ControllerOf": "Triggering"
+              },
+              "count": "PreventedThisWay"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

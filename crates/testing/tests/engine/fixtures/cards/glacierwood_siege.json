@@ -1,0 +1,152 @@
+{
+  "oracle_id": "295a831c-490e-42ba-afc1-dab3524a4f0c",
+  "name": "Glacierwood Siege",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "AnchorWord",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AnchorWordChosen": 0
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "ability": {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "SpellCast",
+                      "when": [
+                        {
+                          "Player": "You"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Stack",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Instant",
+                                  "Sorcery"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [
+                    {
+                      "filter": {
+                        "Player": "Any"
+                      },
+                      "optional": false,
+                      "different_controller_from": null,
+                      "any_number": false,
+                      "separate_word": false,
+                      "same_zone_as": null,
+                      "attached_to_target": null,
+                      "distinct_controllers": false,
+                      "one_per_card_type": false
+                    }
+                  ],
+                  "effect": {
+                    "Mill": {
+                      "player": {
+                        "Target": 0
+                      },
+                      "count": {
+                        "Fixed": 4
+                      }
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": "Whenever you cast an instant or sorcery spell, target player mills four cards.",
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AnchorWordChosen": 1
+          },
+          "ability": {
+            "MayPlay": {
+              "filter": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                ]
+              },
+              "cast_only": false,
+              "free": false,
+              "once_per_type": false,
+              "condition": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

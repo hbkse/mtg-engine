@@ -1,0 +1,141 @@
+{
+  "oracle_id": "582c7e54-d64c-4ffb-ae5f-d2752b3ed10b",
+  "name": "Redshift, Rocketeer Chief",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Red",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin",
+    "Pilot"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "ChoiceCounted": {
+                "options": [
+                  "White",
+                  "Blue",
+                  "Black",
+                  "Red",
+                  "Green"
+                ],
+                "count": {
+                  "Quantity": {
+                    "of": "This",
+                    "what": "Power"
+                  }
+                }
+              }
+            },
+            "restriction": {
+              "spells": null,
+              "abilities_of": {
+                "zone": "Any",
+                "all": []
+              },
+              "other_costs": false
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 10
+                },
+                {
+                  "Colored": "Red"
+                },
+                {
+                  "Colored": "Green"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "HandOf": "Controller"
+            },
+            "filter": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "Type": [
+                    "Artifact",
+                    "Battle",
+                    "Creature",
+                    "Enchantment",
+                    "Land",
+                    "Planeswalker"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 4294967295,
+            "destination": "Battlefield",
+            "rest": "Stay"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Exhaust — {10}{R}{G}: Put any number of permanent cards from your hand onto the battlefield.",
+        "once_ever": true,
+        "exhaust": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

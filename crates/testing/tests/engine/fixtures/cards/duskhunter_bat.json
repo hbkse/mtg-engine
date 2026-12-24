@@ -1,0 +1,65 @@
+{
+  "oracle_id": "6082f84a-3af2-4007-ab88-7b4b59b5c154",
+  "name": "Duskhunter Bat",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bat"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 1
+          },
+          "condition": {
+            "Happened": {
+              "event": {
+                "kind": "DamageDealt",
+                "when": [
+                  {
+                    "Player": "Opponent"
+                  }
+                ]
+              },
+              "window": "ThisTurn"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

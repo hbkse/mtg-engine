@@ -1,0 +1,231 @@
+{
+  "oracle_id": "7bc3f92f-68a2-4934-afc4-89f6d0e8cf98",
+  "name": "Dusk // Dawn",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Destroy": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Power": {
+                    "min": 3,
+                    "max": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Aftermath"
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "ReturnToHand": {
+            "Matching": {
+              "zone": "Graveyard",
+              "all": [
+                {
+                  "Controller": "You"
+                },
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Power": {
+                    "min": null,
+                    "max": 2
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "7bc3f92f-68a2-4934-afc4-89f6d0e8cf98",
+      "name": "Dusk",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Destroy": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Power": {
+                        "min": 3,
+                        "max": null
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "7bc3f92f-68a2-4934-afc4-89f6d0e8cf98",
+      "name": "Dawn",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 3
+          },
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "White"
+          }
+        ]
+      },
+      "colors": [
+        "White"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Keyword": "Aftermath"
+        },
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "ReturnToHand": {
+                "Matching": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Power": {
+                        "min": null,
+                        "max": 2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

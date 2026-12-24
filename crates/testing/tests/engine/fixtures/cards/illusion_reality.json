@@ -1,0 +1,296 @@
+{
+  "oracle_id": "5af2689d-c45c-4d45-b6a9-f32e8410b336",
+  "name": "Illusion // Reality",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "AnyOf": [
+                {
+                  "Object": {
+                    "zone": "Stack",
+                    "all": []
+                  }
+                },
+                {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": []
+                  }
+                }
+              ]
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            "ChooseColor",
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "set_chosen_color": true,
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Destroy": {
+            "Target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "5af2689d-c45c-4d45-b6a9-f32e8410b336",
+      "name": "Illusion",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "AnyOf": [
+                    {
+                      "Object": {
+                        "zone": "Stack",
+                        "all": []
+                      }
+                    },
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": []
+                      }
+                    }
+                  ]
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                "ChooseColor",
+                {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "Characteristics": {
+                        "set_types": null,
+                        "add_types": [],
+                        "add_chosen_type": false,
+                        "set_subtypes": null,
+                        "add_subtypes": [],
+                        "set_colors": null,
+                        "add_colors": [],
+                        "set_chosen_color": true,
+                        "lose_all_abilities": false,
+                        "add_abilities": [],
+                        "set_base_pt": null,
+                        "set_base_power": null,
+                        "set_base_toughness": null,
+                        "base_pt_from_counters": null,
+                        "set_name": null
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "5af2689d-c45c-4d45-b6a9-f32e8410b336",
+      "name": "Reality",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Green"
+          }
+        ]
+      },
+      "colors": [
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

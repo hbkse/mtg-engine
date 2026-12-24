@@ -1,0 +1,85 @@
+{
+  "oracle_id": "62421084-96e6-40dd-8d34-7c8c1091d4a4",
+  "name": "Muse's Encouragement",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "ed8ed87e-7c33-4201-81a6-1331b21a93bf",
+                  "name": "Elemental Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Blue",
+                    "Red"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Elemental"
+                  ],
+                  "power": 3,
+                  "toughness": 3,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tsos",
+                    "collector_number": "2"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "Surveil": {
+                "Fixed": 2
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,4132 @@
+[
+ {
+  "oracle_id": "8d6f82d9-5c5b-4c41-8857-c0936f2d894c",
+  "id": "6b913e79-a9f6-44d4-bb37-c4f6f66b8151",
+  "lang": "en",
+  "name": "Hearthhull, the Worldseed",
+  "collector_number": "1",
+  "mana_cost": "{1}{B}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.\n8+ | Flying, vigilance, haste\nWhenever you sacrifice a land, each opponent loses 2 life.",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "554df866-3dbb-4811-8573-6033481591aa",
+  "id": "46900ec7-eb18-45c4-8e90-a48b665cfdee",
+  "lang": "en",
+  "name": "Inspirit, Flagship Vessel",
+  "collector_number": "2",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.\n8+ | Flying\nOther artifacts you control have hexproof and indestructible.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7a884166-de5a-43ba-8855-4999f39f2059",
+  "id": "307a859e-eb80-4af6-b731-92e4767b5100",
+  "lang": "en",
+  "name": "Kilo, Apogee Mind",
+  "collector_number": "3",
+  "mana_cost": "{U}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact Creature — Robot Artificer",
+  "oracle_text": "Haste\nWhenever Kilo becomes tapped, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Haste",
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1f3c3365-7dc8-47e1-b304-2a09aa229292",
+  "id": "89b61123-b10f-4bcf-b5f9-1f302f9b22d1",
+  "lang": "en",
+  "name": "Szarel, Genesis Shepherd",
+  "collector_number": "4",
+  "mana_cost": "{2}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Insect Druid",
+  "oracle_text": "Flying\nYou may play lands from your graveyard.\nWhenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "aa44171d-1c76-40a7-82fc-5ef2abbca647",
+  "id": "1e06d6be-c2a3-4c73-a916-89674c0ddfed",
+  "lang": "en",
+  "name": "Patrolling Peacemaker",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot Soldier",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\nWhenever an opponent commits a crime, proliferate. (They commit a crime if they target an opponent, anything an opponent controls, and/or cards in an opponent's graveyard. To proliferate, you choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "83409a22-10de-4d51-90a3-e0579ca8cbea",
+  "id": "b826de8b-ed21-4e2b-b99a-e860c1cb876b",
+  "lang": "en",
+  "name": "Insight Engine",
+  "collector_number": "6",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Put a charge counter on this artifact, then draw a card for each charge counter on it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e1c9783a-1d1b-40d7-872e-0ca11b229ce6",
+  "id": "6ade097b-349f-4876-bdc8-7bcd051e9952",
+  "lang": "en",
+  "name": "Uthros Research Craft",
+  "collector_number": "7",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)\n3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.\n12+ | Flying\nThis Spacecraft gets +1/+0 for each artifact you control.",
+  "power": "0",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "72a570a2-0a22-4680-ac88-a1724faf17de",
+  "id": "3ee18d18-0167-4caa-adad-9d4435689c80",
+  "lang": "en",
+  "name": "Eumidian Wastewaker",
+  "collector_number": "8",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Cleric",
+  "oracle_text": "Whenever this creature attacks, you and defending player each discard a card or sacrifice a permanent. You draw a card for each land card put into a graveyard this way.\nEncore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Encore"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "23bf0648-7097-41df-a539-1d36ac42cf9c",
+  "id": "972f3582-ad7c-4fe9-af29-90fa695a623f",
+  "lang": "en",
+  "name": "Depthshaker Titan",
+  "collector_number": "9",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "When this creature enters, any number of target noncreature artifacts you control become 3/3 artifact creatures. Sacrifice them at the beginning of the next end step.\nEach artifact creature you control has melee, trample, and haste. (Whenever a creature with melee attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "795bc0b0-4b0a-49d6-ac8e-a52a10a93be8",
+  "id": "8b9001a4-953c-4a32-b51a-c6bec7e74f9e",
+  "lang": "en",
+  "name": "Evendo Brushrazer",
+  "collector_number": "10",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Warrior",
+  "oracle_text": "Whenever you sacrifice a nontoken permanent, exile the top card of your library.\nDuring your turn, as long as you've sacrificed a nontoken permanent this turn, you may play cards exiled with this creature.\n{T}, Sacrifice a land: Add {R}{R}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "358297cd-4a9f-48e2-aaa5-131b0849f8dc",
+  "id": "7bc56147-9920-401d-8e4e-93d497e8b67a",
+  "lang": "en",
+  "name": "Long-Range Sensor",
+  "collector_number": "11",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you attack a player, put a charge counter on this artifact.\n{1}, Remove two charge counters from this artifact: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Discover"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1d45f248-5b83-4377-a3ba-4eae48e63ca1",
+  "id": "8695796f-b6ed-46db-b1b8-07ed0cc5a5e5",
+  "lang": "en",
+  "name": "Planetary Annihilation",
+  "collector_number": "12",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "dba3dcc1-2177-4a8c-8cf3-7d4fb83c7a16",
+  "id": "2c723fc9-d5c9-4126-a9a6-f80c247a4b6b",
+  "lang": "en",
+  "name": "Baloth Prime",
+  "collector_number": "13",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.\n{4}, Sacrifice a land: You gain 2 life.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8a83ecee-092b-456c-803f-a9aaa17c4da9",
+  "id": "61596da3-2a0e-47d9-b707-8db4cce2479d",
+  "lang": "en",
+  "name": "Exploration Broodship",
+  "collector_number": "14",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Spacecraft",
+  "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n3+ | You may play an additional land on each of your turns.\n8+ | Flying\nOnce during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Station"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e8d20361-d9b7-4f9c-8ec5-3ac7c460dcb2",
+  "id": "a5873a4d-ab6e-4dd2-9380-5eaa367a8396",
+  "lang": "en",
+  "name": "Horizon Explorer",
+  "collector_number": "15",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Scout",
+  "oracle_text": "Lands you control enter untapped.\nWhenever you attack a player, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "aa64f830-b9b6-4d5e-9a5d-f9e120089335",
+  "id": "8fc25982-8668-43c4-93db-84e716e8783d",
+  "lang": "en",
+  "name": "Scouring Swarm",
+  "collector_number": "16",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nWhenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "3fe9367b-def1-4820-9e23-92ce3d7a4afc",
+  "id": "ad617991-21c0-47c6-bc84-6e7c33edf7ee",
+  "lang": "en",
+  "name": "Moxite Refinery",
+  "collector_number": "17",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Remove X counters from an artifact or creature you control: Choose one. Activate only as a sorcery.\n• Put X charge counters on target artifact.\n• Put X +1/+1 counters on target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e8e2f273-5e74-4f16-8d49-2e86e9c9f2dc",
+  "id": "03c45b66-ddc7-43f8-95d0-fe2ad743b3a4",
+  "lang": "en",
+  "name": "Solar Array",
+  "collector_number": "18",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color. When you next cast an artifact spell this turn, that spell gains sunburst. (If it's a creature, it enters with a +1/+1 counter on it for each color of mana spent to cast it. Otherwise, it enters with that many charge counters on it.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "dc11d9dc-7d18-45dc-955b-d0ba71fc0db8",
+  "id": "686c005b-39c8-4c6c-bf5a-462774f1d6d9",
+  "lang": "en",
+  "name": "Surge Conductor",
+  "collector_number": "19",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Whenever another nontoken artifact you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "5b6d933e-2830-4f5a-b244-a421aa9615dc",
+  "id": "25b57aaf-04fa-463d-8516-40fccd24d6ed",
+  "lang": "en",
+  "name": "Eumidian Hatchery",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {B}. Put a hatchling counter on this land.\nWhen this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "bdb9b2ce-342c-4935-8943-d0c3971b1e38",
+  "id": "d312f4ca-909a-47df-91dc-dfb63838b5f5",
+  "lang": "en",
+  "name": "Festering Thicket",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "23732d20-aba6-46cc-89d0-0542629bc6b5",
+  "id": "c6ab42e4-4c87-4fc1-b7a9-1c0ff7d791fb",
+  "lang": "en",
+  "name": "Glittering Massif",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "5dd0cc44-4647-4857-ad3b-22494099d08a",
+  "id": "1595f80a-b566-49ce-a64f-4289443b1b8d",
+  "lang": "en",
+  "name": "Radiant Summit",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)\nThis land enters tapped unless you control two or more basic lands.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "40544d12-0391-4a61-af95-9b8ec01ed8fc",
+  "id": "bac98f27-ef3e-45e0-87cb-0fb4325ae734",
+  "lang": "en",
+  "name": "Vernal Fen",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)\nThis land enters tapped unless you control two or more basic lands.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+  "id": "0e7ff4dc-af63-4342-9a44-d059e62bd14c",
+  "lang": "en",
+  "name": "Swords to Plowshares",
+  "collector_number": "45",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8ddfc283-c9b4-41a5-af88-cf0068e986cc",
+  "id": "83d0b761-d694-4232-9f40-5bd8c82a05f1",
+  "lang": "en",
+  "name": "Swan Song",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b33d2b77-f068-4fdc-a1a8-0353a35e3973",
+  "id": "29ad5bb3-927d-41d0-a000-3826ea117e52",
+  "lang": "en",
+  "name": "Tezzeret's Gambit",
+  "collector_number": "47",
+  "mana_cost": "{3}{U/P}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nDraw two cards, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "939e6f71-185e-41f2-9d54-72cce06f1dce",
+  "id": "446ccc7a-fc2d-4e81-b782-31137119db00",
+  "lang": "en",
+  "name": "Thirst for Knowledge",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8",
+  "id": "d4372203-b930-4e6e-a351-e5b4581eb72b",
+  "lang": "en",
+  "name": "Chaos Warp",
+  "collector_number": "49",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+  "id": "95e0760a-d285-493b-88cd-7556d9b10007",
+  "lang": "en",
+  "name": "Farseek",
+  "collector_number": "50",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "788a4896-3414-40bf-b391-d2efea2fb5f9",
+  "id": "6520f5dc-ead8-40c5-af1c-411fea2ba268",
+  "lang": "en",
+  "name": "Springbloom Druid",
+  "collector_number": "51",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "When this creature enters, you may sacrifice a land. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "4050e5b3-07c2-461c-9852-a2c081c0198d",
+  "id": "65b3df37-8dea-4486-8904-55372b93c66f",
+  "lang": "en",
+  "name": "Binding the Old Gods",
+  "collector_number": "52",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy target nonland permanent an opponent controls.\nII — Search your library for a Forest card, put it onto the battlefield tapped, then shuffle.\nIII — Creatures you control gain deathtouch until end of turn.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "saga",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+  "id": "3d994115-378d-4685-a5dc-e448831da434",
+  "lang": "en",
+  "name": "Arcane Signet",
+  "collector_number": "53",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2a838818-d590-4374-9a63-d9e6381a0f0d",
+  "id": "b851ab76-e40e-4232-b120-0bc1905ef0b4",
+  "lang": "en",
+  "name": "Cloud Key",
+  "collector_number": "54",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose artifact, creature, enchantment, instant, or sorcery.\nSpells you cast of the chosen type cost {1} less to cast.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "204a5616-9f19-4d4c-aeb0-d1ec486b9ace",
+  "id": "30749eac-542a-40ff-95ee-27dde538915c",
+  "lang": "en",
+  "name": "Gavel of the Righteous",
+  "collector_number": "55",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "At the beginning of combat on your turn, put a charge counter on this Equipment.\nEquipped creature gets +1/+1 for each counter on this Equipment.\nAs long as this Equipment has four or more counters on it, equipped creature has double strike.\nEquip—Pay {3} or remove a counter from this Equipment.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "72e8d67a-41e6-4074-bcbd-b54ead995237",
+  "id": "e4beb84e-9eb9-48a2-932a-91fbbf218b5b",
+  "lang": "en",
+  "name": "Pentad Prism",
+  "collector_number": "56",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\nRemove a charge counter from this artifact: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Sunburst"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+  "id": "ee6e5a35-fe21-4dee-b0ef-a8f2841511ad",
+  "lang": "en",
+  "name": "Sol Ring",
+  "collector_number": "57",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6b75b94e-83b7-457e-ac41-7ca90b5a59aa",
+  "id": "6ef04c87-8d34-49af-8b79-72e460daf71c",
+  "lang": "en",
+  "name": "Battlefield Forge",
+  "collector_number": "58",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {R} or {W}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+  "id": "85eb4b03-305b-45a4-82e5-5fcd586cc744",
+  "lang": "en",
+  "name": "Command Tower",
+  "collector_number": "59",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54",
+  "id": "6a21ecc8-f6fd-4670-91d8-94b9ce94c2fe",
+  "lang": "en",
+  "name": "Fabled Passage",
+  "collector_number": "60",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0b7393aa-d563-45bc-9946-8e7d1729d498",
+  "id": "3094800e-9994-47c3-9ebc-536bf5de13cd",
+  "lang": "en",
+  "name": "Mountain Valley",
+  "collector_number": "61",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a",
+  "id": "7102269a-e0d1-42a0-aa9d-fdd53b5aaebe",
+  "lang": "en",
+  "name": "Terramorphic Expanse",
+  "collector_number": "62",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "14878a5f-7983-4133-a1a7-9d539531e092",
+  "id": "4ad8d899-5901-4fc8-b4f0-adcc0d97fc6e",
+  "lang": "en",
+  "name": "Angel of the Ruins",
+  "collector_number": "63",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Angel",
+  "oracle_text": "Flying\nWhen this creature enters, exile up to two target artifacts and/or enchantments.\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Plainscycling",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "133c99c0-3652-410f-8100-68015a47af9f",
+  "id": "27554761-8d6e-4de4-8ce3-f31b2c03708c",
+  "lang": "en",
+  "name": "Dispatch",
+  "collector_number": "64",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap target creature.\nMetalcraft — If you control three or more artifacts, exile that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b17ea905-0696-4e58-b564-557e87236e27",
+  "id": "976f6850-e646-4b51-a103-25240658672d",
+  "lang": "en",
+  "name": "Fumigate",
+  "collector_number": "65",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. You gain 1 life for each creature destroyed this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "d9e24d7c-0907-45c1-b5d3-9fb16a929868",
+  "id": "daaa7b7e-76fc-47a0-a58d-1169be1aa335",
+  "lang": "en",
+  "name": "Organic Extinction",
+  "collector_number": "66",
+  "mana_cost": "{8}{W}{W}",
+  "cmc": 10.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDestroy all nonartifact creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Improvise"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "83e78565-e61f-4bbc-b834-f47941f7e3ec",
+  "id": "78743ab3-0289-4799-b139-a37964532b92",
+  "lang": "en",
+  "name": "Resourceful Defense",
+  "collector_number": "67",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.\n{4}{W}: Move any number of counters from target permanent you control onto a second target permanent you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "837c5d0e-0a33-4f9d-ae25-68a687bdf640",
+  "id": "04e02176-16ee-4676-8b33-cedebdb18cbc",
+  "lang": "en",
+  "name": "Chrome Host Seedshark",
+  "collector_number": "68",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Shark",
+  "oracle_text": "Flying\nWhenever you cast a noncreature spell, incubate X, where X is that spell's mana value. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Incubate",
+   "Transform"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "126a5d0b-e7d6-458e-87af-47d845678014",
+  "id": "19bf6b74-b236-42eb-8c88-d715cece6357",
+  "lang": "en",
+  "name": "Cyberdrive Awakener",
+  "collector_number": "69",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Flying\nOther artifact creatures you control have flying.\nWhen this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "debce64a-18bd-42f5-9e85-158c2242e9e9",
+  "id": "6fb36f7b-6d31-413d-8392-ae4f8ca3c0c4",
+  "lang": "en",
+  "name": "Deepglow Skate",
+  "collector_number": "70",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Fish",
+  "oracle_text": "When this creature enters, double the number of each kind of counter on any number of target permanents.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "da3e7d3d-2ca0-40c3-9602-fca37c92f507",
+  "id": "c977d89a-bfd1-4e98-9d95-3e41c53dd188",
+  "lang": "en",
+  "name": "Emry, Lurker of the Loch",
+  "collector_number": "71",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Merfolk Wizard",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen Emry enters, mill four cards.\n{T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Affinity",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "96b87445-6362-4a17-91b2-cbf203fd03fd",
+  "id": "b0556f20-1ea8-4ab5-9a09-dec9959f017b",
+  "lang": "en",
+  "name": "Etherium Sculptor",
+  "collector_number": "72",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Vedalken Artificer",
+  "oracle_text": "Artifact spells you cast cost {1} less to cast.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2ee08dcd-5558-45be-b619-8a550f3865ad",
+  "id": "8b817b17-27cf-4f6b-baf2-4c4dbb3e71d1",
+  "lang": "en",
+  "name": "Experimental Augury",
+  "collector_number": "73",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0",
+  "id": "99cd996f-be74-4dbb-9460-6d650cedfca6",
+  "lang": "en",
+  "name": "Kappa Cannoneer",
+  "collector_number": "74",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Turtle Warrior",
+  "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWard {4}\nWhenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Improvise",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "340bbe8b-e987-4c3e-ab4e-9dee63e57d4f",
+  "id": "a564c2e8-f49f-4ed7-850f-7c8bc92e4926",
+  "lang": "en",
+  "name": "Phyrexian Metamorph",
+  "collector_number": "75",
+  "mana_cost": "{3}{U/P}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Shapeshifter",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nYou may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b1a23235-3076-475c-a68a-db29cf2a9dba",
+  "id": "12e1fecc-c9e4-401f-ac24-11822276c911",
+  "lang": "en",
+  "name": "Pull from Tomorrow",
+  "collector_number": "76",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw X cards, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "45bcebd0-5e93-4433-b92f-b4c161d04bd6",
+  "id": "8e724c6d-3922-406f-b9e6-e478e1039416",
+  "lang": "en",
+  "name": "Ripples of Potential",
+  "collector_number": "77",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Proliferate, then choose any number of permanents you control that had a counter put on them this way. Those permanents phase out. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there. Treat phased-out permanents and anything attached to them as though they don't exist until their controller's next turn.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8",
+  "id": "2d389264-e2d2-4589-9636-faa11fe46710",
+  "lang": "en",
+  "name": "Tekuthal, Inquiry Dominus",
+  "collector_number": "78",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "Flying\nIf you would proliferate, proliferate twice instead.\n{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9deded8b-cec4-4ede-a50b-131404d456d4",
+  "id": "18a6ea89-417c-4ee0-a410-8a0067b92967",
+  "lang": "en",
+  "name": "Thought Monitor",
+  "collector_number": "79",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nWhen this creature enters, draw two cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "eac94269-4baa-4b8e-a0fd-d6b227d1cde3",
+  "id": "f10db847-6598-49a5-8f10-67afd5187d32",
+  "lang": "en",
+  "name": "Thrummingbird",
+  "collector_number": "80",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Bird Horror",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "c5a5c17d-d1e4-4d23-9d2b-1c2febdcb0e7",
+  "id": "77e9ef36-bc1b-4919-9bb5-8fd6b2d431cc",
+  "lang": "en",
+  "name": "Universal Surveillance",
+  "collector_number": "81",
+  "mana_cost": "{X}{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDraw X cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Improvise"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e0445c80-fa53-4c3e-881e-940e9fce7f57",
+  "id": "f96223d0-04c4-40c2-87a9-0c6bc74adddb",
+  "lang": "en",
+  "name": "Braids, Arisen Nightmare",
+  "collector_number": "82",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Nightmare",
+  "oracle_text": "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1",
+  "id": "142b0860-8a82-4830-a4ff-2bbfc102437e",
+  "lang": "en",
+  "name": "God-Eternal Bontu",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Zombie God",
+  "oracle_text": "Menace\nWhen God-Eternal Bontu enters, sacrifice any number of other permanents, then draw that many cards.\nWhen God-Eternal Bontu dies or is put into exile from the battlefield, you may put her into her owner's library third from the top.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "94f0a572-e91c-4b56-a5d1-6cbbeabd210d",
+  "id": "060b7e5f-5b40-4efc-9fad-4cebf40b654b",
+  "lang": "en",
+  "name": "Infernal Grasp",
+  "collector_number": "84",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature. You lose 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7ffae8f8-3006-4969-a339-6d30678f87ea",
+  "id": "67bdba19-c74a-462d-9e51-4fd7f0a6a2c3",
+  "lang": "en",
+  "name": "Night's Whisper",
+  "collector_number": "85",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw two cards and lose 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+  "id": "fbeeb7d0-cda8-414b-82d3-a83f1883bdd2",
+  "lang": "en",
+  "name": "Blasphemous Act",
+  "collector_number": "86",
+  "mana_cost": "{8}{R}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "086b2564-9114-4ba2-94fd-b490f98f38a7",
+  "id": "df294fe7-884d-4fd0-9554-dfba132471cd",
+  "lang": "en",
+  "name": "Chain Reaction",
+  "collector_number": "87",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "212d058b-69c6-4dc2-8c93-bdfe26dc2ffe",
+  "id": "900de725-741b-4b25-8e40-78ed7575a83f",
+  "lang": "en",
+  "name": "Hammer of Purphoros",
+  "collector_number": "88",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment Artifact",
+  "oracle_text": "Creatures you control have haste.\n{2}{R}, {T}, Sacrifice a land: Create a 3/3 colorless Golem enchantment artifact creature token.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6288c0cb-cf32-4ae9-abf0-104ec71654fa",
+  "id": "4481eab8-9e7d-4db8-b1f2-fdf5ee1919a2",
+  "lang": "en",
+  "name": "Moraug, Fury of Akoum",
+  "collector_number": "89",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Minotaur Warrior",
+  "oracle_text": "Each creature you control gets +1/+0 for each time it has attacked this turn.\nLandfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b0871e12-b156-4fa6-b01c-acaae222b3a5",
+  "id": "f5555845-0424-4cb6-b373-57a722444a4a",
+  "lang": "en",
+  "name": "Sprouting Goblin",
+  "collector_number": "90",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Druid",
+  "oracle_text": "Kicker {G} (You may pay an additional {G} as you cast this spell.)\nWhen this creature enters, if it was kicked, search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle.\n{R}, {T}, Sacrifice a land: Draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "374e54d8-8e73-4268-9dde-c28c77bbbf32",
+  "id": "66f135b4-8cb3-4a4e-86ae-81a3cf4b7259",
+  "lang": "en",
+  "name": "Aftermath Analyst",
+  "collector_number": "91",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Detective",
+  "oracle_text": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\n{3}{G}, Sacrifice this creature: Return all land cards from your graveyard to the battlefield tapped.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9e774188-caa1-4b62-b9cc-547f8e444b7f",
+  "id": "c09f0e1b-c13b-4e53-ab0e-c8b8a6151d82",
+  "lang": "en",
+  "name": "Augur of Autumn",
+  "collector_number": "92",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "You may look at the top card of your library any time.\nYou may play lands from the top of your library.\nCoven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Coven"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "id": "ccac70d4-6e04-4802-8bb8-021368a40e14",
+  "lang": "en",
+  "name": "Beast Within",
+  "collector_number": "93",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "90629e9c-83c0-4eca-b4ed-d0494ded6704",
+  "id": "cf8712ba-574b-4e53-9c7e-0a1465116320",
+  "lang": "en",
+  "name": "Centaur Vinecrasher",
+  "collector_number": "94",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Plant Centaur",
+  "oracle_text": "Trample\nThis creature enters with a number of +1/+1 counters on it equal to the number of land cards in all graveyards.\nWhenever a land card is put into a graveyard from anywhere, you may pay {G}{G}. If you do, return this card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+  "id": "7ee610ee-7711-4a6b-b441-d6c73e6ef2b4",
+  "lang": "en",
+  "name": "Cultivate",
+  "collector_number": "95",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b978bdfe-a73e-4e99-90d7-4f99182c45ee",
+  "id": "b2222cae-2b12-4163-ab1b-7d315877ee8d",
+  "lang": "en",
+  "name": "Formless Genesis",
+  "collector_number": "96",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Kindred Sorcery — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nCreate an X/X colorless Shapeshifter creature token with changeling and deathtouch, where X is the number of land cards in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Retrace",
+   "Changeling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "f2c19fba-9b06-461f-bb5e-e827ba41204d",
+  "id": "30444f88-5a7e-46bc-ab0c-17e62fae2457",
+  "lang": "en",
+  "name": "Groundskeeper",
+  "collector_number": "97",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "{1}{G}: Return target basic land card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "705509e9-a034-4a5a-9c65-66f58748b8a2",
+  "id": "3e76be46-cf81-4fef-bc5b-f87666cb0413",
+  "lang": "en",
+  "name": "Harrow",
+  "collector_number": "98",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2fbfdbcc-5f89-47b2-bd8d-49c797e0624f",
+  "id": "066de4d6-3fa4-44e0-ab02-8d97b603015a",
+  "lang": "en",
+  "name": "Loamcrafter Faun",
+  "collector_number": "99",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Satyr Druid",
+  "oracle_text": "When this creature enters, you may discard one or more land cards. When you do, return up to that many target nonland permanent cards from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5",
+  "id": "c37a0136-1c40-4cd1-8787-a25c377c1741",
+  "lang": "en",
+  "name": "Multani, Yavimaya's Avatar",
+  "collector_number": "100",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Elemental Avatar",
+  "oracle_text": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+  "id": "5b42a79a-1f08-4e15-b40e-c993307ae066",
+  "lang": "en",
+  "name": "Nature's Lore",
+  "collector_number": "101",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6c5b02eb-7829-436a-8555-fea200e4b67f",
+  "id": "ab19808f-a5b8-4dfd-800e-2064cd6538c8",
+  "lang": "en",
+  "name": "Oracle of Mul Daya",
+  "collector_number": "102",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "You may play an additional land on each of your turns.\nPlay with the top card of your library revealed.\nYou may play lands from the top of your library.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1b704798-0c69-4c18-ac7e-42933ce90028",
+  "id": "99add821-568b-4931-8525-a673e6cc8f65",
+  "lang": "en",
+  "name": "Pest Infestation",
+  "collector_number": "103",
+  "mana_cost": "{X}{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2d3e6549-6cc6-434f-a189-ba3b55e64c34",
+  "id": "84aa18de-6acc-46cc-8e28-3046790a6751",
+  "lang": "en",
+  "name": "Rampaging Baloths",
+  "collector_number": "104",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "65d63518-3261-40b5-87b8-19c152b29ee3",
+  "id": "2c446dbb-b883-47e9-aab3-ac921ff218f8",
+  "lang": "en",
+  "name": "Roiling Regrowth",
+  "collector_number": "105",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "ead4c01a-e2ae-49c9-95d9-651d81005907",
+  "id": "8bbbe65d-7162-42fb-94ee-d835d6c3f02a",
+  "lang": "en",
+  "name": "Satyr Wayfinder",
+  "collector_number": "106",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Satyr",
+  "oracle_text": "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "376c9d3f-21d3-4251-bb6a-026fa9e1b0e1",
+  "id": "860c0808-3ec1-4182-bf83-783720a02780",
+  "lang": "en",
+  "name": "Skyshroud Claim",
+  "collector_number": "107",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two Forest cards, put them onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "13fe5e46-77a6-45d8-ac0b-c3d740eccf86",
+  "id": "63c7f172-0aec-4629-967c-37253aed0f0d",
+  "lang": "en",
+  "name": "Splendid Reclamation",
+  "collector_number": "108",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all land cards from your graveyard to the battlefield tapped.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "610af0f7-b5e3-43fb-9d02-7c59bd99034c",
+  "id": "e408c673-4a1f-45db-827a-75c501e1b3d6",
+  "lang": "en",
+  "name": "Tear Asunder",
+  "collector_number": "109",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\nExile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+  "id": "66444549-ad9b-49c6-a7c6-34e977c1085d",
+  "lang": "en",
+  "name": "Tireless Tracker",
+  "collector_number": "110",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Investigate",
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "d0ade00d-a496-441d-9b7e-7dc033d3292c",
+  "id": "732c208b-cd9e-48a9-9b9d-aba63066ba53",
+  "lang": "en",
+  "name": "Titania, Protector of Argoth",
+  "collector_number": "111",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Elemental",
+  "oracle_text": "When Titania enters, return target land card from your graveyard to the battlefield.\nWhenever a land you control is put into a graveyard from the battlefield, create a 5/3 green Elemental creature token.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "deeb7e22-b207-42de-b9d4-f790403d52a9",
+  "id": "d25856c9-cb3d-44d9-905e-007f1af65c06",
+  "lang": "en",
+  "name": "World Breaker",
+  "collector_number": "112",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Eldrazi",
+  "oracle_text": "Devoid (This card has no color.)\nWhen you cast this spell, exile target artifact, enchantment, or land.\nReach\n{2}{C}, Sacrifice a land: Return this card from your graveyard to your hand. ({C} represents colorless mana.)",
+  "power": "5",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Devoid"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e5e8e116-10fe-48b0-b3d8-6edb39bd5f90",
+  "id": "10ff4bac-1f93-4dd3-987a-523a6f733a1e",
+  "lang": "en",
+  "name": "Alibou, Ancient Witness",
+  "collector_number": "113",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact Creature — Golem",
+  "oracle_text": "Other artifact creatures you control have haste.\nWhenever one or more artifact creatures you control attack, Alibou deals X damage to any target and you scry X, where X is the number of tapped artifacts you control.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "c9722086-23e8-43dc-8a8c-541ff6962318",
+  "id": "fbfcbfed-74c7-4b1e-897c-44f25e45a4a5",
+  "lang": "en",
+  "name": "Enthusiastic Mechanaut",
+  "collector_number": "114",
+  "mana_cost": "{U}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Goblin Artificer",
+  "oracle_text": "Flying\nArtifact spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "45a8c126-5396-4736-a37e-460a50706a98",
+  "id": "889cdc42-fae3-4dda-9cf0-697730ef00e3",
+  "lang": "en",
+  "name": "Escape to the Wilds",
+  "collector_number": "115",
+  "mana_cost": "{3}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile the top five cards of your library. You may play cards exiled this way until the end of your next turn.\nYou may play an additional land this turn.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "103d9ad0-d655-4bd5-a899-e9f8869e333d",
+  "id": "97cf4cd8-9cb5-482e-92ca-da657b410e48",
+  "lang": "en",
+  "name": "Gaze of Granite",
+  "collector_number": "116",
+  "mana_cost": "{X}{B}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy each nonland permanent with mana value X or less.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "a5e54d2b-aad8-4ddd-af4b-13668913762b",
+  "id": "40489e28-878d-44a2-847f-07beef1aa0f8",
+  "lang": "en",
+  "name": "The Gitrog Monster",
+  "collector_number": "117",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Frog Horror",
+  "oracle_text": "Deathtouch\nAt the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land.\nYou may play an additional land on each of your turns.\nWhenever one or more land cards are put into your graveyard from anywhere, draw a card.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "c803b788-4213-4fab-b841-7e5bbf66088e",
+  "id": "776f490a-2f75-4c18-8164-56bd65bb09c6",
+  "lang": "en",
+  "name": "Jhoira, Weatherlight Captain",
+  "collector_number": "118",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "3364bad6-6d0a-4141-b410-86e3d9e1916e",
+  "id": "5006eae5-3b77-45ab-a907-f5094b2eaf1f",
+  "lang": "en",
+  "name": "Juri, Master of the Revue",
+  "collector_number": "119",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Shaman",
+  "oracle_text": "Whenever you sacrifice a permanent, put a +1/+1 counter on Juri.\nWhen Juri dies, it deals damage equal to its power to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9ae669dd-7e60-4649-b96e-35da28be641a",
+  "id": "607c1793-8e5a-4ebf-87c6-7f9c99bbd29a",
+  "lang": "en",
+  "name": "Korvold, Fae-Cursed King",
+  "collector_number": "120",
+  "mana_cost": "{2}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Dragon Noble",
+  "oracle_text": "Flying\nWhenever Korvold enters or attacks, sacrifice another permanent.\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "4709f11c-aef8-45ac-b2bf-e640c568dfac",
+  "id": "674f3a8a-4552-4289-b92a-06ce158f115c",
+  "lang": "en",
+  "name": "Mayhem Devil",
+  "collector_number": "121",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e0420f2c-d578-421e-ae75-e7dc5f70661a",
+  "id": "1522122b-e4bf-4dba-b22c-efa18bc6c33b",
+  "lang": "en",
+  "name": "Mazirek, Kraul Death Priest",
+  "collector_number": "122",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Insect Shaman",
+  "oracle_text": "Flying\nWhenever a player sacrifices another permanent, put a +1/+1 counter on each creature you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1816eede-c5bd-49df-958f-a3af64cb2932",
+  "id": "777552e5-cc2d-460f-b26f-977c6ebcfc6b",
+  "lang": "en",
+  "name": "Omnath, Locus of Rage",
+  "collector_number": "123",
+  "mana_cost": "{3}{R}{R}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Elemental",
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.\nWhenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9b271430-f53d-42d6-a547-2f286dd9bcb6",
+  "id": "1e355b88-a73d-430b-95eb-8ba646f2e406",
+  "lang": "en",
+  "name": "Putrefy",
+  "collector_number": "124",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or creature. It can't be regenerated.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "5e62b51d-faec-4aa0-9504-cf2c282d08ea",
+  "id": "64b67170-1602-4050-80c0-ade2a6cac211",
+  "lang": "en",
+  "name": "Rakdos Charm",
+  "collector_number": "125",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Exile target player's graveyard.\n• Destroy target artifact.\n• Each creature deals 1 damage to its controller.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2d73a3bd-f052-4f48-9a72-12db03e27249",
+  "id": "5a80f7e1-1d79-4302-a603-73eb060b97a6",
+  "lang": "en",
+  "name": "Soul of Windgrace",
+  "collector_number": "126",
+  "mana_cost": "{1}{B}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Cat Avatar",
+  "oracle_text": "Whenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the battlefield tapped under your control.\n{G}, Discard a land card: You gain 3 life.\n{1}{R}, Discard a land card: Draw a card.\n{2}{B}, Discard a land card: Soul of Windgrace gains indestructible until end of turn. Tap it.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0191a93a-f304-4c20-9af4-7cdea82c07cf",
+  "id": "d1974536-9e4f-4808-9e49-a036ec7bf65c",
+  "lang": "en",
+  "name": "Uurg, Spawn of Turg",
+  "collector_number": "127",
+  "mana_cost": "{B}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Frog Beast",
+  "oracle_text": "Uurg's power is equal to the number of land cards in your graveyard.\nAt the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n{B}{G}, Sacrifice a land: You gain 2 life.",
+  "power": "*",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "34143cfa-aa48-481c-af42-1240af174b80",
+  "id": "1a58dad4-0189-4e28-a9e1-0b15aa5d84eb",
+  "lang": "en",
+  "name": "Wake the Past",
+  "collector_number": "128",
+  "mana_cost": "{5}{R}{W}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all artifact cards from your graveyard to the battlefield. They gain haste until end of turn.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "de1ca6ed-b275-4f62-ba05-f31b3659b352",
+  "id": "f1f6efcf-6ac3-4bf9-9bd2-d5c78a5defb3",
+  "lang": "en",
+  "name": "Windgrace's Judgment",
+  "collector_number": "129",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "For any number of opponents, destroy target nonland permanent that player controls.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "3b6ef144-bb98-4686-9718-204f1c3cf020",
+  "id": "1a54246e-1e22-4660-b2c8-fdfa2110b4fe",
+  "lang": "en",
+  "name": "Worldsoul's Rage",
+  "collector_number": "130",
+  "mana_cost": "{X}{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Worldsoul's Rage deals X damage to any target. Put up to X land cards from your hand and/or graveyard onto the battlefield tapped.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1bc42024-52da-4d93-8b47-544f0a4a72a1",
+  "id": "b0d56d62-498c-4dcd-9345-14f6c02e0e7f",
+  "lang": "en",
+  "name": "Astral Cornucopia",
+  "collector_number": "131",
+  "mana_cost": "{X}{X}{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with X charge counters on it.\n{T}: Choose a color. Add one mana of that color for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "66e37011-f3d2-41ed-8e09-7bba9464e8c3",
+  "id": "00d9dd37-aad3-46bd-ac9b-140974c8dcaa",
+  "lang": "en",
+  "name": "Coretapper",
+  "collector_number": "132",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Put a charge counter on target artifact.\nSacrifice this creature: Put two charge counters on target artifact.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "5ea3e672-ae14-49a4-badb-f713497dd126",
+  "id": "312fab72-52f7-4b65-a493-6d4359e292b1",
+  "lang": "en",
+  "name": "Crystalline Crawler",
+  "collector_number": "133",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.\nRemove a +1/+1 counter from this creature: Add one mana of any color.\n{T}: Put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Converge"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "bc483bab-14fb-498d-9310-9c070766c7ae",
+  "id": "a07dd78e-8348-41ad-b6dd-f8a709e051fe",
+  "lang": "en",
+  "name": "Darksteel Reactor",
+  "collector_number": "134",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\nAt the beginning of your upkeep, you may put a charge counter on this artifact.\nWhen this artifact has twenty or more charge counters on it, you win the game.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6832f9e2-294a-44a2-8af9-eb16ccfdfc36",
+  "id": "1b6abe5b-9bd3-43a0-b1bb-e6ebb64b443c",
+  "lang": "en",
+  "name": "Empowered Autogenerator",
+  "collector_number": "135",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "7ecfa47e-1165-46a6-884c-290b1c14d020",
+  "id": "1b4e70c6-8f74-4b0b-9ad7-33fce05c401b",
+  "lang": "en",
+  "name": "Etched Oracle",
+  "collector_number": "136",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Wizard",
+  "oracle_text": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\n{1}, Remove four +1/+1 counters from this creature: Target player draws three cards.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Sunburst"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0a79237e-0811-4a8a-bd4d-db3ca91bff22",
+  "id": "e4ed0052-d6dd-4f69-8313-10863baefac9",
+  "lang": "en",
+  "name": "Everflowing Chalice",
+  "collector_number": "137",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nThis artifact enters with a charge counter on it for each time it was kicked.\n{T}: Add {C} for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Multikicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8e96c09f-c064-4dd8-85ee-0f48d86ab670",
+  "id": "18724f37-d50b-4b00-bd47-c5bc6e62697a",
+  "lang": "en",
+  "name": "Golem Foundry",
+  "collector_number": "138",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast an artifact spell, you may put a charge counter on this artifact.\nRemove three charge counters from this artifact: Create a 3/3 colorless Golem artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "dde55256-5259-44e7-a267-fca45a7f0d04",
+  "id": "c6c7f310-df4d-45ba-bee9-c508c4e734b9",
+  "lang": "en",
+  "name": "Hangarback Walker",
+  "collector_number": "139",
+  "mana_cost": "{X}{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a 1/1 colorless Thopter artifact creature token with flying for each +1/+1 counter on this creature.\n{1}, {T}: Put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "cbd76b22-d04e-48e7-bcab-c7f5466d67d8",
+  "id": "ca968493-8348-4b15-ab36-bcca9dbcc28a",
+  "lang": "en",
+  "name": "Lux Artillery",
+  "collector_number": "140",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you cast an artifact creature spell, it gains sunburst. (It enters with a +1/+1 counter on it for each color of mana spent to cast it.)\nAt the beginning of your end step, if there are thirty or more counters among artifacts and creatures you control, this artifact deals 10 damage to each opponent.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "ebdf26a4-77ee-4635-8d52-926bdca623f7",
+  "id": "d477db7e-d964-45b2-95ee-d6a382dd2aa9",
+  "lang": "en",
+  "name": "Lux Cannon",
+  "collector_number": "141",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Put a charge counter on this artifact.\n{T}, Remove three charge counters from this artifact: Destroy target permanent.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "e7441107-57b1-4e88-a9d8-3eb7c338ef07",
+  "id": "ccce91e9-58f4-4358-a696-5c439ea19fc9",
+  "lang": "en",
+  "name": "Mindless Automaton",
+  "collector_number": "142",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{1}, Discard a card: Put a +1/+1 counter on this creature.\nRemove two +1/+1 counters from this creature: Draw a card.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "1b5e6560-ff2e-4475-96cb-63f64c8a86db",
+  "id": "f4907e7b-d6d5-4e9b-968f-bce34ae4a577",
+  "lang": "en",
+  "name": "Soul-Guide Lantern",
+  "collector_number": "143",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile target card from a graveyard.\n{T}, Sacrifice this artifact: Exile each opponent's graveyard.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "986ae327-f433-4c58-93dc-afc544b9bfcb",
+  "id": "7601fbf2-916f-44b2-837a-201fd8304613",
+  "lang": "en",
+  "name": "Steel Overseer",
+  "collector_number": "144",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{T}: Put a +1/+1 counter on each artifact creature you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "b8020a8b-557b-465d-865d-b59fecd7abc1",
+  "id": "699d1222-f150-46aa-9004-87b45f07eb42",
+  "lang": "en",
+  "name": "Threefold Thunderhulk",
+  "collector_number": "145",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Gnome",
+  "oracle_text": "This creature enters with three +1/+1 counters on it.\nWhenever this creature enters or attacks, create a number of 1/1 colorless Gnome artifact creature tokens equal to its power.\n{2}, Sacrifice another artifact: Put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "3b02dfca-bcaa-4e22-b143-401ed250d016",
+  "id": "91a3c3ba-6dbb-454c-86ad-064875382499",
+  "lang": "en",
+  "name": "Titan Forge",
+  "collector_number": "146",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Put a charge counter on this artifact.\n{T}, Remove three charge counters from this artifact: Create a 9/9 colorless Golem artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "d5ad26cc-2bdb-46b7-b8bf-dd099d5fa09b",
+  "id": "42e0aa15-639a-4e88-9bd8-ce5e7c7d7649",
+  "lang": "en",
+  "name": "Adarkar Wastes",
+  "collector_number": "147",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {W} or {U}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+  "id": "d9a7b0f6-97f9-4937-865c-e25c142c3ed7",
+  "lang": "en",
+  "name": "Ancient Den",
+  "collector_number": "148",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "{T}: Add {W}.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "04b7362d-0490-4cb0-b5d7-2a7732f659ce",
+  "id": "b0c6fb5e-07e2-4d22-be19-60592f00584a",
+  "lang": "en",
+  "name": "Bojuka Bog",
+  "collector_number": "149",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, exile target player's graveyard.\n{T}: Add {B}.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+  "id": "7ab1a074-9d92-4125-9200-84cd035f8f53",
+  "lang": "en",
+  "name": "Buried Ruin",
+  "collector_number": "150",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "65424bea-fd53-4f85-9757-0b91a6d40ba4",
+  "id": "c54ddd4e-f668-4ec8-b123-59afa977eba4",
+  "lang": "en",
+  "name": "Cabaretti Courtyard",
+  "collector_number": "151",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "When this land enters, sacrifice it. When you do, search your library for a basic Mountain, Forest, or Plains card, put it onto the battlefield tapped, then shuffle and you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2031b17c-0536-446f-a9aa-b46fe79b7ea7",
+  "id": "5d89a57c-d982-4d1d-beca-14f156b8c3e7",
+  "lang": "en",
+  "name": "Canyon Slough",
+  "collector_number": "152",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "oracle_text": "({T}: Add {B} or {R}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "f1603384-4361-49c9-98aa-7785fc3504c4",
+  "id": "3aa15173-06c7-4d25-97c8-523d23eaf973",
+  "lang": "en",
+  "name": "Cascade Bluffs",
+  "collector_number": "153",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{U/R}, {T}: Add {U}{U}, {U}{R}, or {R}{R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "dfac0258-e148-4d7d-8ded-fc2466d9caa6",
+  "id": "7865ae5f-cfd9-4913-bcf5-aadbd6824e65",
+  "lang": "en",
+  "name": "Cinder Glade",
+  "collector_number": "154",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)\nThis land enters tapped unless you control two or more basic lands.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+  "id": "f795f6fd-eac9-4c6d-90f5-bc475c8d69ac",
+  "lang": "en",
+  "name": "Clifftop Retreat",
+  "collector_number": "155",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mountain or a Plains.\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "cdc4048a-73ec-4ec1-a179-2b36c397bf1a",
+  "id": "72474b66-1dda-409d-8703-b026c1777081",
+  "lang": "en",
+  "name": "Dakmor Salvage",
+  "collector_number": "156",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0056fc91-4398-471c-b561-7ff99750ac8a",
+  "id": "a0335da5-d754-480d-89d9-be6b8ca33fda",
+  "lang": "en",
+  "name": "Escape Tunnel",
+  "collector_number": "157",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n{T}, Sacrifice this land: Target creature with power 2 or less can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "id": "31181bd2-3a1f-4cb9-ba30-637ac479133a",
+  "lang": "en",
+  "name": "Evolving Wilds",
+  "collector_number": "158",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+  "id": "e86174cd-0291-4fca-8e22-2d2b6f921460",
+  "lang": "en",
+  "name": "Exotic Orchard",
+  "collector_number": "159",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "027dd013-baa7-4111-b3c9-f4d1414e9c45",
+  "id": "a1fc8d86-b118-46e3-92a5-8cbf2ca282f7",
+  "lang": "en",
+  "name": "Glacial Fortress",
+  "collector_number": "160",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "f4819061-b0b5-48ab-af7b-6525c3d2eab7",
+  "id": "74c5bb44-d72c-4c1a-a38f-86b4a8f49ae1",
+  "lang": "en",
+  "name": "Great Furnace",
+  "collector_number": "161",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "{T}: Add {R}.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "406eabe2-df62-49e2-bb39-c0227509d875",
+  "id": "3cbc4f0a-6735-461c-ae7a-3c2ce342c4da",
+  "lang": "en",
+  "name": "Irrigated Farmland",
+  "collector_number": "162",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Island",
+  "oracle_text": "({T}: Add {W} or {U}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9fb8cd81-403a-4988-8f1c-b8eccf8abd9c",
+  "id": "22017ec2-3552-4865-af76-dba042b141f5",
+  "lang": "en",
+  "name": "Karn's Bastion",
+  "collector_number": "163",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+  "id": "67198b97-bac2-480f-aea8-12841e8884de",
+  "lang": "en",
+  "name": "Karplusan Forest",
+  "collector_number": "164",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {R} or {G}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "G",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "32116127-cf96-4a1b-8896-a1ebc087b597",
+  "id": "d9f0d724-3b77-4cf6-a745-a04aca743312",
+  "lang": "en",
+  "name": "Llanowar Wastes",
+  "collector_number": "165",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {G}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "765863c8-1be0-4bb1-9e9c-db7701cffde3",
+  "id": "42f8591e-df30-49ec-962c-a75d32e6d9f5",
+  "lang": "en",
+  "name": "Lonely Sandbar",
+  "collector_number": "166",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\nCycling {U} ({U}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "9464ddf2-4bcb-44f6-b945-89a132544de6",
+  "id": "d4087ba6-8227-4ec3-a989-0833ad6c8788",
+  "lang": "en",
+  "name": "Maestros Theater",
+  "collector_number": "167",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "When this land enters, sacrifice it. When you do, search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle and you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "03f5c566-825c-4c46-9c01-a2f9b1e70a13",
+  "id": "0a6f0408-6758-495f-9d6c-7686a1542fbd",
+  "lang": "en",
+  "name": "The Mycosynth Gardens",
+  "collector_number": "168",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+  "id": "a0e2098f-1d94-491a-a7e9-a45a9f69e3a8",
+  "lang": "en",
+  "name": "Myriad Landscape",
+  "collector_number": "169",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "834b8f71-9a45-42ae-9e99-e749fa6fb45e",
+  "id": "9fd41ad5-6b36-482e-8305-bbc709668470",
+  "lang": "en",
+  "name": "Mystic Monastery",
+  "collector_number": "170",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}, {R}, or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6cb37ac1-dd11-4a8c-bca5-ef44d828059f",
+  "id": "0bbd24cd-48f7-40d7-9741-f30108f04b84",
+  "lang": "en",
+  "name": "Razortide Bridge",
+  "collector_number": "171",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "This land enters tapped.\nIndestructible\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "5548ff43-e5f6-4a63-8562-a2b1de06d6f5",
+  "id": "3dc4e8b8-6ee6-49aa-895a-2e35af6d1dbb",
+  "lang": "en",
+  "name": "Riveteers Overlook",
+  "collector_number": "172",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8709b5b1-ef9e-45b2-bf4f-ef4c4d613dcd",
+  "id": "2aa1f7c6-f888-4384-9626-f106571e164c",
+  "lang": "en",
+  "name": "Rocky Tar Pit",
+  "collector_number": "173",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8",
+  "id": "81d91591-8d44-40cc-9941-c455f9722958",
+  "lang": "en",
+  "name": "Rugged Prairie",
+  "collector_number": "174",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "a3faf70d-c034-4692-9e92-1922029e3852",
+  "id": "da54e458-1d4f-45f0-a225-99eb9c4049fb",
+  "lang": "en",
+  "name": "Rustvale Bridge",
+  "collector_number": "175",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "This land enters tapped.\nIndestructible\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "39451b4d-cd7a-40da-b457-cb51b609173f",
+  "id": "57a194b3-2899-4dee-977a-c77df0b94dfe",
+  "lang": "en",
+  "name": "Seat of the Synod",
+  "collector_number": "176",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "{T}: Add {U}.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "8dec6fcf-1254-4b1b-ba23-7a3e492a7241",
+  "id": "aaa5bee9-3f6a-45b0-a282-6b23222e948f",
+  "lang": "en",
+  "name": "Secluded Steppe",
+  "collector_number": "177",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\nCycling {W} ({W}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "db8d8643-3d0b-4f20-bf53-f4cd26a0e8df",
+  "id": "af373c1c-aeb8-48d9-9cea-dfd6d6c2ee87",
+  "lang": "en",
+  "name": "Sheltered Thicket",
+  "collector_number": "178",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+  "id": "72bba14a-c813-49c8-bf73-f41e1bdc1099",
+  "lang": "en",
+  "name": "Shivan Reef",
+  "collector_number": "179",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "081bfd50-a436-463b-9d2c-5bc8a32b387c",
+  "id": "8f14540a-479f-4a3c-8e5b-f482caf48451",
+  "lang": "en",
+  "name": "Silverbluff Bridge",
+  "collector_number": "180",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact Land",
+  "oracle_text": "This land enters tapped.\nIndestructible\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "76f335d0-7f71-4b1a-b60d-73de954cbe2c",
+  "id": "03f8c846-d80c-49a4-a562-e817cd0c6096",
+  "lang": "en",
+  "name": "Skycloud Expanse",
+  "collector_number": "181",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{1}, {T}: Add {W}{U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "390f1b56-264e-4336-83be-dc1fe79bfdcf",
+  "id": "ea5c3d9e-13e7-492d-80b8-d6dd42895f33",
+  "lang": "en",
+  "name": "Smoldering Marsh",
+  "collector_number": "182",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "oracle_text": "({T}: Add {B} or {R}.)\nThis land enters tapped unless you control two or more basic lands.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "55a519b4-61cb-448a-875b-4d6dbe00580f",
+  "id": "35e9ec06-a848-4230-84a2-19cb8034e0f0",
+  "lang": "en",
+  "name": "Spire of Industry",
+  "collector_number": "183",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6a6c5e17-6465-4a1f-9d63-8a3ce2edc522",
+  "id": "258b1cc2-ce3c-4219-808c-812548a7dd12",
+  "lang": "en",
+  "name": "Sulfur Falls",
+  "collector_number": "184",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control an Island or a Mountain.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "f5c38c01-4a40-469f-91a0-7479daf4e8e7",
+  "id": "eedb9df2-20d3-4cfd-8aed-336edc37d5a9",
+  "lang": "en",
+  "name": "Sulfurous Springs",
+  "collector_number": "185",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {R}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "R"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "89f43e27-790b-4ca1-8ba7-0882b31e0783",
+  "id": "dd139d4d-3a40-4015-93de-c838c64156c6",
+  "lang": "en",
+  "name": "Temple of Enlightenment",
+  "collector_number": "186",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "79f94050-d850-41ca-b1db-5ae0cf743f0a",
+  "id": "a4ee2565-a630-4c7b-93c2-8baba3d3441e",
+  "lang": "en",
+  "name": "Temple of Epiphany",
+  "collector_number": "187",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6f0d94d9-64bb-4175-83bc-301e8f79f54f",
+  "id": "5d954542-6e10-42ab-a91f-be911b2f71d6",
+  "lang": "en",
+  "name": "Temple of Triumph",
+  "collector_number": "188",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "db623754-e078-4030-ba07-818803c348a8",
+  "id": "b38ba12b-63ab-46ac-8fde-d1c9307c85e2",
+  "lang": "en",
+  "name": "Twilight Mire",
+  "collector_number": "189",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{B/G}, {T}: Add {B}{B}, {B}{G}, or {G}{G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "6bd6d259-1af7-4dff-a79c-48a616d2a36e",
+  "id": "96fccdf1-9c68-46cd-ba90-668f677bbc44",
+  "lang": "en",
+  "name": "Viridescent Bog",
+  "collector_number": "190",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{1}, {T}: Add {B}{G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ },
+ {
+  "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+  "id": "baf8f4f2-9f25-4cd2-8d78-1041e134aeac",
+  "lang": "en",
+  "name": "Wastes",
+  "collector_number": "191",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land",
+  "oracle_text": "{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "eoc",
+  "set_name": "Edge of Eternities Commander"
+ }
+]

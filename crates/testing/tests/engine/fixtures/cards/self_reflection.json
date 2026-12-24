@@ -1,0 +1,102 @@
+{
+  "oracle_id": "5c68853e-4fb8-465e-b262-e6dbaf972533",
+  "name": "Self-Reflection",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "CreateTokenCopies": {
+            "of": {
+              "Target": 0
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "extra": [],
+            "extra_subtypes": [],
+            "except": {
+              "name": null,
+              "power_toughness": null,
+              "add_types": [],
+              "add_subtypes": [],
+              "not_legendary": false,
+              "counters_if": [],
+              "keep_color": false,
+              "add_abilities": []
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Flashback": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 3
+            },
+            {
+              "Colored": "Blue"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

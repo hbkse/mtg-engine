@@ -1,0 +1,51 @@
+{
+  "oracle_id": "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+  "name": "Armageddon",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Destroy": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Land"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

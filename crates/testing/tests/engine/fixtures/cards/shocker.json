@@ -1,0 +1,90 @@
+{
+  "oracle_id": "8981d1d1-e102-4a3d-96ad-3904c83d1611",
+  "name": "Shocker",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Insect"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "Discard": {
+                    "player": "Triggering",
+                    "count": null
+                  }
+                },
+                {
+                  "Name": "discarded"
+                }
+              ]
+            },
+            {
+              "DrawCards": {
+                "player": "Triggering",
+                "count": {
+                  "Called": "discarded"
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature deals damage to a player, that player discards all the cards in their hand, then draws that many cards.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,297 @@
+{
+  "oracle_id": "19053c47-97ce-4a25-a92c-1f4061e85bf3",
+  "name": "Warrant // Warden",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "White",
+          "Blue"
+        ]
+      },
+      {
+        "Hybrid": [
+          "White",
+          "Blue"
+        ]
+      },
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant",
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  "InCombat"
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PutIntoLibrary": {
+            "what": {
+              "Target": 0
+            },
+            "position": "Top"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "814c8e0b-694e-4b65-a0b6-518ac005b218",
+              "name": "Sphinx Token",
+              "mana_cost": null,
+              "colors": [
+                "White",
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Sphinx"
+              ],
+              "power": 4,
+              "toughness": 4,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Flying"
+                },
+                {
+                  "Keyword": "Vigilance"
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "trna",
+                "collector_number": "9"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "19053c47-97ce-4a25-a92c-1f4061e85bf3",
+      "name": "Warrant",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Hybrid": [
+              "White",
+              "Blue"
+            ]
+          },
+          {
+            "Hybrid": [
+              "White",
+              "Blue"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      "InCombat"
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "PutIntoLibrary": {
+                "what": {
+                  "Target": 0
+                },
+                "position": "Top"
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "19053c47-97ce-4a25-a92c-1f4061e85bf3",
+      "name": "Warden",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 3
+          },
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "814c8e0b-694e-4b65-a0b6-518ac005b218",
+                  "name": "Sphinx Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "White",
+                    "Blue"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Sphinx"
+                  ],
+                  "power": 4,
+                  "toughness": 4,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    },
+                    {
+                      "Keyword": "Vigilance"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "trna",
+                    "collector_number": "9"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

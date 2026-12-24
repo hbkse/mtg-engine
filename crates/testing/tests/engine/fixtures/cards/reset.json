@@ -1,0 +1,64 @@
+{
+  "oracle_id": "4faa5a70-ac0c-4a29-8bec-218a35a29fdf",
+  "name": "Reset",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CastOnly": {
+        "All": [
+          {
+            "Not": "YourTurn"
+          },
+          "AfterUpkeep"
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Untap": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Land"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

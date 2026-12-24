@@ -1,0 +1,691 @@
+//! The effects a client shows by the players rather than on a permanent or
+//! the stack (`effects_view`): emblems (rule 114), effects that give a
+//! player an ability or change the rules for them (rules 113.1b, 611.2),
+//! and delayed triggered abilities waiting for their moment (rule 603.7).
+//!
+//! Every word is a message of the catalog (`i18n`, `en/effects.ftl`); the
+//! cards' names and texts are in the reader's language (`i18n::card_name`,
+//! `i18n::card_text`).
+
+use super::describe::{
+    capitalized, comma_list, describe_ability, describe_cost, describe_effect, describe_filter,
+    describe_filter_a, uncapitalized,
+};
+use super::view::{object_name, player_words};
+use crate::ability::{Ability, ProposedEvent, StaticAbility, Who};
+use crate::card::{CardType, OracleId};
+use crate::i18n::{self, tr};
+use crate::ids::{ObjectId, PlayerId};
+
+use crate::state::{DelayedAt, DelayedTrigger, Duration, EffectOrigin, GameState};
+use crate::target::ControllerFilter;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+/// What kind of thing an `EffectView` is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub enum EffectViewKind {
+    /// Rule 114: an emblem in the command zone.
+    Emblem,
+    /// Rules 113.1b / 611.2: a continuous effect on a player or on the game
+    /// ("can't gain life for the rest of the game", "no maximum hand
+    /// size", "skips their next turn").
+    Effect,
+    /// Rule 603.7: a delayed triggered ability that hasn't triggered yet
+    /// ("at the beginning of the next end step, sacrifice it").
+    DelayedTrigger,
+}
+
+/// Something a client shows by a player's avatar because no permanent or
+/// stack entry shows it (`effects_view`). Every string is in the reader's
+/// language.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct EffectView {
+    pub kind: EffectViewKind,
+    /// The player it concerns: an emblem's owner, the player an effect
+    /// applies to, a delayed trigger's controller.
+    pub player: PlayerId,
+    /// A short title ("Emblem", "Can't gain life", "Delayed trigger").
+    pub label: String,
+    /// What it does, in words: the text of the ability that created it
+    /// when there is one (a hover's body), else the engine's description.
+    pub text: String,
+    /// How long it lasts, in words ("for the rest of the game", "until end
+    /// of turn", "until your next turn"); `None` when it lasts until it
+    /// has done its work (a delayed trigger that triggers once).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duration: Option<String>,
+    /// When it happens, for a delayed trigger ("At the beginning of the
+    /// next end step").
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub when: Option<String>,
+    /// The name of the object whose spell or ability created it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_name: Option<String>,
+    /// That object's id when it was created (it may have left since,
+    /// rule 400.7).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<ObjectId>,
+    /// That object's card, for an image and hover (the display data's
+    /// oracle id); `None` for a token without one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_card: Option<OracleId>,
+}
+
+/// "you" when `p` is `viewer`, else "other": the `$person` of a message,
+/// which picks the verb's form ("you lose", "your opponent loses").
+pub(crate) fn person(viewer: Option<PlayerId>, p: PlayerId) -> &'static str {
+    if viewer == Some(p) { "you" } else { "other" }
+}
+
+/// A player's possessive for `viewer`: "your", "your opponent's", "Ann's".
+pub(crate) fn possessive(state: &GameState, viewer: Option<PlayerId>, p: PlayerId) -> String {
+    tr!(
+        "effects-possessive",
+        person = person(viewer, p),
+        player = player_words(state, viewer, p)
+    )
+}
+
+/// Rule 611.2: how long an effect lasts, in words.
+pub fn duration_words(state: &GameState, viewer: Option<PlayerId>, d: &Duration) -> String {
+    let name = |id: &ObjectId| object_name(state, *id);
+    let whose = |p: &PlayerId| possessive(state, viewer, *p);
+    match d {
+        Duration::UntilEndOfTurn => tr!("effects-duration-end-of-turn"),
+        Duration::UntilEndOfCombat => tr!("effects-duration-end-of-combat"),
+        Duration::UntilResolved => tr!("effects-duration-until-resolved"),
+        Duration::Permanent => tr!("effects-duration-rest-of-game"),
+        Duration::WhileAttached(id) => tr!("effects-duration-while-attached", name = name(id)),
+        Duration::UntilYourNextTurn(p) => {
+            tr!("effects-duration-until-next-turn", whose = whose(p))
+        }
+        Duration::UntilCast(id) => tr!("effects-duration-until-cast", name = name(id)),
+        Duration::UntilEndOfYourNextTurn { player, .. } => tr!(
+            "effects-duration-until-end-of-next-turn",
+            whose = whose(player)
+        ),
+        Duration::WhileOnBattlefield(id) => {
+            tr!("effects-duration-while-on-battlefield", name = name(id))
+        }
+        Duration::UntilTurnedFaceDown(id) => {
+            tr!("effects-duration-until-turned-face-down", name = name(id))
+        }
+        Duration::WhileControlledBy { object, player } => tr!(
+            "effects-duration-while-controlled",
+            person = person(viewer, *player),
+            player = player_words(state, viewer, *player),
+            name = name(object)
+        ),
+        Duration::WhileMonarch(player) => tr!(
+            "effects-duration-while-monarch",
+            person = person(viewer, *player),
+            player = player_words(state, viewer, *player)
+        ),
+        Duration::WhileMatches { object, .. } => {
+            tr!("effects-duration-while-matches", name = name(object))
+        }
+        Duration::ThroughNextUntapStep(Some(p)) => {
+            tr!("effects-duration-through-next-untap", whose = whose(p))
+        }
+        Duration::ThroughNextUntapStep(None) => {
+            tr!("effects-duration-through-controller-untap")
+        }
+        Duration::ThroughNextUntapSteps {
+            player: Some(p),
+            steps,
+        } => {
+            tr!(
+                "effects-duration-through-next-untaps",
+                whose = whose(p),
+                steps = *steps
+            )
+        }
+        Duration::ThroughNextUntapSteps {
+            player: None,
+            steps,
+        } => {
+            tr!("effects-duration-through-controller-untaps", steps = *steps)
+        }
+        Duration::UntilNextUntapStep(Some(p)) => {
+            tr!("effects-duration-until-next-untap", whose = whose(p))
+        }
+        Duration::UntilNextUntapStep(None) => tr!("effects-duration-until-controller-untap"),
+        Duration::UntilNextUpkeep(p) => {
+            tr!("effects-duration-until-next-upkeep", whose = whose(p))
+        }
+        Duration::ThroughNextUpkeep { player, .. } => tr!(
+            "effects-duration-until-end-of-next-upkeep",
+            whose = whose(player)
+        ),
+        Duration::UntilEndOfNextTurn { turn } if state.turn.number > *turn => {
+            tr!("effects-duration-end-of-turn")
+        }
+        Duration::UntilEndOfNextTurn { .. } => tr!("effects-duration-this-turn-and-next-turn"),
+        Duration::UntilASpellIsCast { spells, .. } => tr!(
+            "effects-duration-until-a-player-casts",
+            what = describe_filter_a(spells)
+        ),
+        Duration::UntilNextEndStep => tr!("effects-duration-until-next-end-step"),
+        d @ Duration::DuringNextTurn { .. } if d.in_effect(state) => {
+            tr!("effects-duration-this-turn")
+        }
+        Duration::DuringNextTurn { player, .. } => {
+            tr!("effects-duration-during-next-turn", whose = whose(player))
+        }
+        Duration::ThroughNextCombatPhase { began: true, .. }
+        | Duration::ThroughAddedCombatPhase { began: true, .. } => {
+            tr!("effects-duration-end-of-combat")
+        }
+        Duration::ThroughNextCombatPhase { player, .. } => {
+            tr!("effects-duration-during-next-combat", whose = whose(player))
+        }
+        Duration::ThroughAddedCombatPhase { .. } => {
+            tr!("effects-duration-during-added-combat")
+        }
+        Duration::WhileResolving { spell, .. } => {
+            tr!("effects-duration-while-it-resolves", name = name(spell))
+        }
+    }
+}
+
+/// An ability a player has (rule 113.1b), in words, without its subject
+/// ("can't gain life"); `person` picks the verb's form.
+fn player_ability_words(
+    state: &GameState,
+    viewer: Option<PlayerId>,
+    a: &StaticAbility,
+    person: &str,
+) -> Option<String> {
+    Some(match a {
+        // Rule 724.1: "you control target player".
+        StaticAbility::ForPlayers {
+            players: ControllerFilter::Specific(p),
+            ability,
+        } if **ability == StaticAbility::Controlled => tr!(
+            "effects-player-controls",
+            person = person,
+            whom = player_words(state, viewer, *p)
+        ),
+        // Rule 701.38a: "you choose how each player votes".
+        StaticAbility::ForPlayers { ability, .. } if **ability == StaticAbility::VotesChosen => {
+            tr!("effects-player-chooses-votes", person = person)
+        }
+        StaticAbility::Cant(events) => match &events[..] {
+            [ProposedEvent::LifeGained { who: Who::You, .. }] => {
+                tr!("effects-player-cant-gain-life")
+            }
+            [
+                ProposedEvent::CountersPut {
+                    counter: None,
+                    on_players: Some(Who::You),
+                    ..
+                },
+            ] => tr!("effects-player-cant-get-counters"),
+            [
+                ProposedEvent::CountersPut {
+                    counter: Some(kind),
+                    on_players: Some(Who::You),
+                    ..
+                },
+            ] => tr!(
+                "effects-player-cant-get-counters-of-kind",
+                kind = crate::engine::log::counter(kind).render()
+            ),
+            [ProposedEvent::SearchLibrary { who: Who::You, .. }] => {
+                tr!("effects-player-cant-search-libraries")
+            }
+            _ => return None,
+        },
+        StaticAbility::NoMaximumHandSize => {
+            tr!("effects-player-no-maximum-hand-size", person = person)
+        }
+        StaticAbility::CantPlayFromHand => {
+            tr!("effects-player-cant-play-from-hand", person = person)
+        }
+        StaticAbility::AnyTypeForOneManaCost => {
+            tr!("effects-player-any-type-for-one-mana-cost")
+        }
+        StaticAbility::CantCast { spells, .. } => {
+            tr!("effects-player-cant-cast", what = describe_filter_a(spells))
+        }
+        StaticAbility::CantPlayLands {
+            from: Some(crate::target::FilterZone::Graveyard),
+            ..
+        } => tr!("effects-player-cant-play-lands-from-graveyards"),
+        StaticAbility::CantPlayLands { .. } => tr!("effects-player-cant-play-lands"),
+        StaticAbility::CantCastFrom { filter, .. }
+            if filter.zone == crate::target::FilterZone::Graveyard =>
+        {
+            tr!("effects-player-cant-cast-from-graveyards")
+        }
+        StaticAbility::PlayFromOtherGraveyardsAsYours => {
+            tr!("effects-player-plays-from-other-graveyards")
+        }
+        StaticAbility::IgnoresEffectOf { .. } => {
+            tr!("effects-player-ignores-effect", person = person)
+        }
+        // Any other says what it does itself (`describe_ability`).
+        _ => return None,
+    })
+}
+
+/// What a spell gains from an effect waiting for it (rule 611.2f), as a
+/// predicate ("can't be countered", "gains flying").
+fn next_spell_words(a: &Ability) -> String {
+    match a {
+        Ability::Static(StaticAbility::Cant(events))
+            if matches!(&events[..], [ProposedEvent::SpellCountered { .. }]) =>
+        {
+            tr!("effects-next-spell-cant-be-countered")
+        }
+        Ability::Static(StaticAbility::CastAsThoughFlash { .. }) => {
+            tr!("effects-next-spell-flash")
+        }
+        Ability::Static(StaticAbility::SpellAlternativeCost { cost, other, .. }) => {
+            let mana = (other.is_empty() || cost.mana_value() > 0).then(|| cost.to_string());
+            let parts = mana.into_iter().chain(other.iter().map(describe_cost));
+            tr!(
+                "effects-next-spell-alternative-cost",
+                cost = comma_list(parts.collect())
+            )
+        }
+        Ability::Static(_) => tr!("effects-next-spell-gains-an-ability"),
+        other => tr!(
+            "effects-next-spell-gains",
+            ability = uncapitalized(&describe_ability(other))
+        ),
+    }
+}
+
+/// Rule 603.7: when a delayed triggered ability triggers, in words
+/// ("At the beginning of the next end step").
+fn delayed_at_words(state: &GameState, viewer: Option<PlayerId>, d: &DelayedTrigger) -> String {
+    let who = || player_words(state, viewer, d.controller);
+    let person = person(viewer, d.controller);
+    match &d.at {
+        DelayedAt::NextEndStep => tr!("effects-at-next-end-step"),
+        DelayedAt::EndOfCombat => tr!("effects-at-end-of-combat"),
+        DelayedAt::NextUpkeep => tr!("effects-at-next-upkeep"),
+        DelayedAt::NextCleanup => tr!("effects-at-next-cleanup"),
+        DelayedAt::LoseControl { .. } | DelayedAt::LoseControlOfSource => {
+            tr!("effects-at-lose-control", person = person, player = who())
+        }
+        DelayedAt::YouNextCast(f) => tr!(
+            "effects-at-next-cast",
+            person = person,
+            player = who(),
+            what = describe_filter_a(f)
+        ),
+        DelayedAt::TapsForManaThisTurn(taps) => {
+            use crate::ability::Who;
+            let what = describe_filter_a(&taps.what);
+            let one = match taps.who {
+                Who::You => Some(d.controller),
+                Who::Player(p) => Some(p),
+                Who::Opponent => state.players_in_game().find(|p| *p != d.controller),
+                Who::Any | Who::TargetPlayer(_) | Who::EnchantedPlayer => None,
+            };
+            match one {
+                Some(p) => tr!(
+                    "effects-at-tap-for-mana",
+                    person = self::person(viewer, p),
+                    player = player_words(state, viewer, p),
+                    what = what
+                ),
+                None => tr!("effects-at-anyone-taps-for-mana", what = what),
+            }
+        }
+        DelayedAt::LeavesBattlefield {
+            to_graveyard,
+            to_exile,
+            elsewhere,
+            ..
+        } => match (to_graveyard, to_exile, elsewhere) {
+            (_, _, true) | (false, false, false) => tr!("effects-at-leaves"),
+            (true, true, false) => tr!("effects-at-dies-or-exiled"),
+            (true, false, false) => tr!("effects-at-dies"),
+            (false, true, false) => tr!("effects-at-exiled"),
+        },
+        DelayedAt::WheneverUntilYourNextTurn(_)
+        | DelayedAt::WheneverUntilEndOfYourNextTurn(_)
+        | DelayedAt::WheneverForRestOfGame(_)
+        | DelayedAt::WheneverForAsLongAs { .. }
+        | DelayedAt::WheneverThisTurn(_) => tr!("effects-at-whenever"),
+        DelayedAt::NextTime(_) => tr!("effects-at-next-time"),
+        DelayedAt::EndStepOfYourNextTurn => tr!(
+            "effects-at-end-step-of-next-turn",
+            whose = possessive(state, viewer, d.controller)
+        ),
+        DelayedAt::EndStepOfExtraTurn(_) => tr!("effects-at-end-step-of-extra-turn"),
+        DelayedAt::StepOfYourNextTurn(step) => tr!(
+            "effects-at-step-of-next-turn",
+            step = step.to_string(),
+            whose = possessive(state, viewer, d.controller)
+        ),
+        DelayedAt::StepOfNextTurnOf(step, crate::effect::PlayerRef::Specific(p)) => tr!(
+            "effects-at-step-of-next-turn",
+            step = step.to_string(),
+            whose = possessive(state, viewer, *p)
+        ),
+        DelayedAt::StepOfNextTurnOf(step, _) => tr!(
+            "effects-at-step-of-next-turn-of-that-player",
+            step = step.to_string()
+        ),
+        DelayedAt::BeginningOfAddedCombat(_) => tr!("effects-at-beginning-of-added-combat"),
+        DelayedAt::NextEndStepOf(crate::effect::PlayerRef::Specific(p)) => tr!(
+            "effects-at-next-end-step-of",
+            whose = possessive(state, viewer, *p)
+        ),
+        DelayedAt::NextEndStepOf(_) => tr!("effects-at-next-end-step-of-that-player"),
+    }
+}
+
+/// Rule 603.7b: how long a delayed triggered ability with a stated
+/// duration lasts; `None` for one that triggers once.
+fn delayed_duration(
+    state: &GameState,
+    viewer: Option<PlayerId>,
+    d: &DelayedTrigger,
+) -> Option<String> {
+    let whose = || possessive(state, viewer, d.controller);
+    match &d.at {
+        DelayedAt::WheneverUntilYourNextTurn(_) => {
+            Some(tr!("effects-duration-until-next-turn", whose = whose()))
+        }
+        DelayedAt::WheneverUntilEndOfYourNextTurn(_) => Some(tr!(
+            "effects-duration-until-end-of-next-turn",
+            whose = whose()
+        )),
+        DelayedAt::WheneverForRestOfGame(_) => Some(tr!("effects-duration-rest-of-game")),
+        DelayedAt::WheneverForAsLongAs {
+            duration: Some(duration),
+            ..
+        } => Some(duration_words(state, viewer, duration)),
+        DelayedAt::WheneverForAsLongAs { .. } => Some(tr!("effects-duration-for-as-long-as")),
+        DelayedAt::WheneverThisTurn(_) | DelayedAt::TapsForManaThisTurn(_) => {
+            Some(tr!("effects-duration-this-turn"))
+        }
+        _ if d.this_turn => Some(tr!("effects-duration-this-turn")),
+        _ => None,
+    }
+}
+
+/// The card of the object `id` stood for (on the battlefield, elsewhere,
+/// or as it last existed); `None` while it's face down (rule 708.2: its
+/// card is hidden).
+fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
+    state
+        .object(id)
+        .or_else(|| state.last_known.get(&id).map(|o| &**o))
+        .filter(|o| !o.face_down)
+        .and_then(|o| o.card.oracle_id.clone())
+}
+
+/// The name of the object `id` was, in the reader's language: as it is or
+/// last existed, else `recorded` (its name in English when it was seen), as
+/// for a card in a hand or library, which not everyone sees (400.2).
+fn source_name(state: &GameState, id: ObjectId, recorded: &str) -> String {
+    let known = match state.object(id) {
+        Some(o) => !matches!(
+            o.zone,
+            crate::zone::Zone::Hand(_) | crate::zone::Zone::Library(_)
+        ),
+        None => state.last_known.contains_key(&id),
+    };
+    if known {
+        object_name(state, id)
+    } else {
+        i18n::card_name(recorded)
+    }
+}
+
+/// An entry's source fields from its origin, or from `source` itself.
+fn source_fields(
+    state: &GameState,
+    origin: Option<&EffectOrigin>,
+    source: Option<(ObjectId, &str)>,
+) -> (Option<String>, Option<ObjectId>, Option<OracleId>) {
+    match (origin, source) {
+        (Some(o), _) => (
+            Some(source_name(state, o.source, &o.name)),
+            Some(o.source),
+            o.oracle_id.clone(),
+        ),
+        (None, Some((id, name))) => (
+            Some(source_name(state, id, name)),
+            Some(id),
+            card_of(state, id),
+        ),
+        (None, None) => (None, None, None),
+    }
+}
+
+/// The printed text of the spell or ability that made an effect, in the
+/// reader's language.
+fn origin_text(origin: Option<&EffectOrigin>) -> Option<String> {
+    origin.and_then(|g| g.text.as_deref()).map(i18n::card_text)
+}
+
+/// Lines of text, one message (`effects-ability-lines`).
+fn lines(items: Vec<String>) -> String {
+    items
+        .into_iter()
+        .rev()
+        .reduce(|rest, first| tr!("effects-ability-lines", first = first, rest = rest))
+        .unwrap_or_default()
+}
+
+/// The effects a client shows by the players because no permanent or
+/// stack entry shows them, for `viewer` (whose words "you" are): each
+/// emblem (rule 114) and each object in the command zone that gives a
+/// player abilities until end of turn (`Effect::GrantPlayerAbilities`),
+/// each continuous effect that gives a player an ability (rules 113.1b,
+/// 611.2: "can't gain life for the rest of the game"), the turns,
+/// steps and combat phases a player skips (500.11), the effects waiting
+/// for a player's next spell (611.2f), and each delayed triggered ability that
+/// hasn't triggered yet (603.7). Effects on permanents are in
+/// `board_view` (`PermanentView::temporary`), and spells and abilities on
+/// the stack in `stack_view`. In order: by player, then as created.
+pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectView> {
+    let mut out: Vec<EffectView> = vec![];
+    // Rule 114.1: emblems; rule 113.1b: abilities a player has until end of
+    // turn, kept on an object in the command zone.
+    for id in &state.command {
+        let Some(o) = state.object(*id) else { continue };
+        // A card there is shown as a card. Rule 309.3: a dungeon is there too,
+        // and `dungeon_view` shows it.
+        if o.is_card_in_command_zone() || o.card.has_type(CardType::Dungeon) {
+            continue;
+        }
+        let abilities: Vec<String> = o.card.abilities.iter().map(describe_ability).collect();
+        let (source_name, source, source_card) = source_fields(state, o.origin.as_ref(), None);
+        let view = if o.gives_player_abilities {
+            let Some(effect) = state
+                .effect_giving(o)
+                // About certain objects: shown with those.
+                .filter(|e| e.affected.is_empty())
+            else {
+                continue;
+            };
+            let duration = duration_words(state, viewer, &effect.duration);
+            // What the player can or can't do, when the ability says that.
+            let of_the_player = |person: &str| match o.card.abilities.as_slice() {
+                [Ability::Static(st)] => player_ability_words(state, viewer, st, person),
+                _ => None,
+            };
+            let text = origin_text(o.origin.as_ref()).unwrap_or_else(|| {
+                match of_the_player(person(viewer, o.controller)) {
+                    Some(what) => capitalized(&tr!(
+                        "effects-player-ability-text",
+                        player = player_words(state, viewer, o.controller),
+                        what = what,
+                        duration = duration.clone()
+                    )),
+                    None => lines(abilities.clone()),
+                }
+            });
+            EffectView {
+                kind: EffectViewKind::Effect,
+                player: o.controller,
+                label: of_the_player("other")
+                    .map(|what| capitalized(&what))
+                    .or_else(|| abilities.first().cloned())
+                    .unwrap_or_else(|| tr!("effects-label-until-end-of-turn")),
+                text,
+                duration: Some(duration),
+                when: None,
+                source_name,
+                source,
+                source_card,
+            }
+        } else {
+            EffectView {
+                kind: EffectViewKind::Emblem,
+                player: o.owner,
+                label: match &source_name {
+                    Some(n) => tr!("effects-label-emblem-from", source = n),
+                    None => tr!("effects-label-emblem"),
+                },
+                text: origin_text(o.origin.as_ref()).unwrap_or_else(|| lines(abilities.clone())),
+                duration: None,
+                when: None,
+                source_name,
+                source,
+                source_card,
+            }
+        };
+        out.push(view);
+    }
+    // Rule 611.2f: effects waiting for a player's next spell.
+    for (player, filter, ability) in &state.next_spell_effects {
+        let text = tr!(
+            "effects-next-spell",
+            person = person(viewer, *player),
+            player = player_words(state, viewer, *player),
+            what = describe_filter(filter),
+            gains = next_spell_words(ability)
+        );
+        out.push(EffectView {
+            kind: EffectViewKind::Effect,
+            player: *player,
+            label: tr!("effects-label-next-spell"),
+            text,
+            duration: Some(tr!("effects-duration-this-turn")),
+            when: None,
+            source_name: None,
+            source: None,
+            source_card: None,
+        });
+    }
+    // Rules 402.2 / 500.11: rule changes kept on the player.
+    for p in &state.players {
+        let mut flags: Vec<(String, String, Option<String>)> = vec![];
+        let who = || player_words(state, viewer, p.id);
+        let person = person(viewer, p.id);
+        let whose = || possessive(state, viewer, p.id);
+        if p.turns_to_skip > 0 {
+            flags.push((
+                tr!("effects-label-skips-turns", count = p.turns_to_skip),
+                capitalized(&tr!(
+                    "effects-skips-turns",
+                    person = person,
+                    player = who(),
+                    whose = whose(),
+                    count = p.turns_to_skip
+                )),
+                None,
+            ));
+        }
+        for (count, duration) in [
+            (p.combat_phases_to_skip, None),
+            (
+                p.combat_phases_to_skip_this_turn,
+                Some(tr!("effects-duration-this-turn")),
+            ),
+        ] {
+            if count > 0 {
+                flags.push((
+                    tr!("effects-label-skips-combats", count = count),
+                    capitalized(&tr!(
+                        "effects-skips-combats",
+                        person = person,
+                        player = who(),
+                        whose = whose(),
+                        count = count
+                    )),
+                    duration,
+                ));
+            }
+        }
+        // Rule 500.7: "after that turn, that player takes an extra turn".
+        for _ in (state.turn.extra_turns_after_next.iter()).filter(|t| t.turn.player == p.id) {
+            flags.push((
+                tr!("effects-label-extra-turn-after-next"),
+                capitalized(&tr!(
+                    "effects-extra-turn-after-next",
+                    person = person,
+                    player = who(),
+                    whose = whose()
+                )),
+                None,
+            ));
+        }
+        for step in &p.skip_next {
+            flags.push((
+                tr!("effects-label-skips-step", step = step.to_string()),
+                capitalized(&tr!(
+                    "effects-skips-step",
+                    person = person,
+                    player = who(),
+                    whose = whose(),
+                    step = step.to_string()
+                )),
+                None,
+            ));
+        }
+        for (label, text, duration) in flags {
+            out.push(EffectView {
+                kind: EffectViewKind::Effect,
+                player: p.id,
+                label,
+                text,
+                duration,
+                when: None,
+                source_name: None,
+                source: None,
+                source_card: None,
+            });
+        }
+    }
+    // Rule 603.7: delayed triggered abilities waiting for their moment.
+    for d in &state.delayed_triggers {
+        let when = delayed_at_words(state, viewer, d);
+        let (source_name, source, source_card) = source_fields(
+            state,
+            d.origin.as_ref(),
+            (d.source != ObjectId::NONE).then_some((d.source, d.source_name.as_str())),
+        );
+        let text = origin_text(d.origin.as_ref()).unwrap_or_else(|| {
+            tr!(
+                "effects-delayed-text",
+                when = when.clone(),
+                effect = describe_effect(&d.effect)
+            )
+        });
+        out.push(EffectView {
+            kind: EffectViewKind::DelayedTrigger,
+            player: d.controller,
+            label: tr!("effects-label-delayed-trigger"),
+            text,
+            duration: delayed_duration(state, viewer, d),
+            when: Some(when),
+            source_name,
+            source,
+            source_card,
+        });
+    }
+    // A stable sort: by player, each player's in the order above.
+    out.sort_by_key(|v| v.player);
+    out
+}

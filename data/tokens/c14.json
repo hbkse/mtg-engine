@@ -1,0 +1,842 @@
+[
+ {
+  "oracle_id": "40c64f08-ab2f-4933-8e0e-d1a1c729008f",
+  "id": "9c8fe0d7-5c40-45fe-b3d8-47852380845e",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "6788478d-e157-4483-be09-9edb3f841431",
+  "id": "5038c1a3-882d-4640-b8ad-c2c60b0f1973",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "5ba0e1c8-bb8e-4be4-8177-b2175e0c33fb",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "8d8945e4-efa0-4656-8b3c-ddcf86df5190",
+  "id": "d9c95045-e806-4933-94a4-cb52ae1a215b",
+  "lang": "en",
+  "name": "Kor Soldier",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kor Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "251085b8-4bca-4fcd-92a0-006541be827e",
+  "id": "1e77b5dd-af53-4229-bd7f-9b961ebde8f7",
+  "lang": "en",
+  "name": "Pegasus",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "a9ef7318-b46c-4463-9a30-3937f57d9c71",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "66c51c7f-b2d2-4a8a-84c6-57382e06fe7b",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "9c035738-c8a9-4418-9aaa-7d7d494226e1",
+  "id": "1f3cea7c-d092-410d-8c32-af0f4c8bc878",
+  "lang": "en",
+  "name": "Fish",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fish",
+  "oracle_text": "When this creature dies, create a 6/6 blue Whale creature token with \"When this creature dies, create a 9/9 blue Kraken creature token.\"",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "cd0f813b-1f9f-484d-adab-bc8d16d2b867",
+  "id": "b4ed9fe6-50cc-45e2-aeaa-df6e34eb7fe4",
+  "lang": "en",
+  "name": "Kraken",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Kraken",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "9",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "55ba83ae-9158-4c92-8bca-6dd96b517836",
+  "id": "ccd172b9-377a-4dbf-a11a-e4985da62c72",
+  "lang": "en",
+  "name": "Whale",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Whale",
+  "oracle_text": "When this creature dies, create a 9/9 blue Kraken creature token.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "c634a9ee-3e95-4158-91ed-1614bef9e58d",
+  "id": "d791c7af-1ba7-45ab-ad0c-be9ebc9e51f9",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "0f6d78a4-f330-47b5-9c30-51324a1e7fb9",
+  "id": "952e41e4-2e1e-4977-a33b-6835446af0e6",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "0045c5fa-3229-4050-b139-5712fa24b308",
+  "id": "c655cd86-ed24-46e4-95d8-7eb1cf251de4",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "bb549594-35f6-4ac6-9f1f-cfb35784d99e",
+  "id": "eede5cf7-1c41-4523-ad27-9c232e1f2bb5",
+  "lang": "en",
+  "name": "Germ",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Germ",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "7d2c540e-0cf1-45d9-86ab-2f3490bd12cf",
+  "id": "fadae5ee-1973-4905-8b37-69e826523905",
+  "lang": "en",
+  "name": "Horror",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Horror",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "0397aa00-6d82-47d9-bc30-072b722c8b71",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "74502af2-3428-4003-9ee5-418af848af2f",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "6736e171-ed7d-4259-8a42-f5936ebad532",
+  "id": "8343e00c-5fc6-46a0-a238-3759338dced4",
+  "lang": "en",
+  "name": "Ape",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ape",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "445e2667-3b00-4e01-ac4b-20f4af267387",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "c30a67ba-df39-4a70-a725-6853e3fcba0b",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "12b8b246-e66a-42cd-9439-582b39fd5f2c",
+  "id": "1449862b-309e-4c58-ac94-13d1acdd363f",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "9ce92a71-b1f8-4393-90ce-2807c74217be",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "c89c4a71-3178-4243-a9fb-5eda544591ea",
+  "id": "01b1f130-2e12-4e57-876b-fc81619ff01f",
+  "lang": "en",
+  "name": "Elf Druid",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "a1ad366d-645c-4b14-8e51-437431eb0fa5",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "79af2f72-e60a-4722-a794-92da85b994ee",
+  "id": "2a3f0d52-34cd-4095-bfa0-bbf9562a8146",
+  "lang": "en",
+  "name": "Treefolk",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Treefolk",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+  "id": "dce952a6-a5d2-4fb9-b66b-1852ab698ac6",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "75573242-fb61-442e-8f01-ffc4f7487122",
+  "id": "d41faa34-e156-4ca3-a528-dc78a442d261",
+  "lang": "en",
+  "name": "Gargoyle",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Gargoyle",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "dbad9b20-0b13-41b9-a84a-06b691ee6c71",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "c9e57f97-be25-4ab6-9158-d2677d7742f7",
+  "id": "0a9a25fd-1a4c-4d63-bbfa-296ef53feb8b",
+  "lang": "en",
+  "name": "Pentavite",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Pentavite",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "0c14074c-58b0-4497-a0c3-9f2a28536964",
+  "id": "59a00cac-53ae-46ad-8468-e6d1db40b266",
+  "lang": "en",
+  "name": "Stoneforged Blade",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Equipment",
+  "oracle_text": "Indestructible\nEquipped creature gets +5/+5 and has double strike.\nEquip {0}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "9ccb2b2a-23a9-42c4-947f-47c7eafdb018",
+  "id": "2250038e-4b67-4c44-b446-e78c451e5fbd",
+  "lang": "en",
+  "name": "Tuktuk the Returned",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Goblin Golem",
+  "oracle_text": "Tuktuk the Returned is legendary.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "5e3f41f7-9b42-437a-a9f9-f09250b083db",
+  "id": "1f27a3e2-bfd6-4d01-aef1-0bdb09e41ee0",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Wurm",
+  "oracle_text": "Deathtouch",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "1b9ccdd7-4935-45e2-bb16-b09870dd965d",
+  "id": "c20607b9-4f4a-4dbc-a09f-250ba2d53f80",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Wurm",
+  "oracle_text": "Lifelink",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "38b1672b-d952-4084-9e79-db34cc0227d5",
+  "id": "ccdc8ec0-0c50-4eab-90b3-847498d1612c",
+  "lang": "en",
+  "name": "Teferi, Temporal Archmage Emblem",
+  "collector_number": "34",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Teferi",
+  "oracle_text": "You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "ab30b85a-1ce1-4456-b7eb-060acd3eefcc",
+  "id": "4c29f6a1-42a5-433f-9c09-c160b096f8e1",
+  "lang": "en",
+  "name": "Ob Nixilis of the Black Oath Emblem",
+  "collector_number": "35",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Nixilis",
+  "oracle_text": "{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ },
+ {
+  "oracle_id": "a7fcd41f-1e83-4a50-b102-3331d6d834c0",
+  "id": "43a3cfba-50f5-4d8c-96dd-3c4a70cb36ee",
+  "lang": "en",
+  "name": "Daretti, Scrap Savant Emblem",
+  "collector_number": "36",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Daretti",
+  "oracle_text": "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tc14",
+  "set_name": "Commander 2014 Tokens"
+ }
+]

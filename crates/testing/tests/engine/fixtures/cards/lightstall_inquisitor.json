@@ -1,0 +1,103 @@
+{
+  "oracle_id": "57012049-06d7-4354-8125-9ea9e742f14d",
+  "name": "Lightstall Inquisitor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel",
+    "Wizard"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ForEachPlayer": {
+            "players": "EachOpponent",
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseCards": {
+                    "chooser": "ThatPlayer",
+                    "from": {
+                      "HandOf": "ThatPlayer"
+                    },
+                    "filter": {
+                      "zone": "Hand",
+                      "all": []
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "destination": "Exile",
+                    "rest": "Stay"
+                  }
+                },
+                {
+                  "MayPlay": {
+                    "what": "LastMoved",
+                    "choose": null,
+                    "until": "WhileExiled",
+                    "free": false,
+                    "cast_only": false,
+                    "terms": {
+                      "player": "ThatPlayer",
+                      "any_mana": false,
+                      "extra_generic": 1,
+                      "lands_enter_tapped": true,
+                      "exiled_instead_of_graveyard": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

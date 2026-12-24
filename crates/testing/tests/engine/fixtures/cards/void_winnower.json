@@ -1,0 +1,64 @@
+{
+  "oracle_id": "70ac902e-1eb5-4f83-a5a6-00ac89cfe50f",
+  "name": "Void Winnower",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 9
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Eldrazi"
+  ],
+  "power": 11,
+  "toughness": 9,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CantCast": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "ManaValueParity": 0
+              }
+            ]
+          },
+          "casters": "Opponent"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "Opponent"
+              },
+              {
+                "ManaValueParity": 0
+              }
+            ]
+          },
+          "restriction": "CantBlock"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,88 @@
+{
+  "oracle_id": "dac0dc4c-acf3-40de-b6b5-963ff4176d3a",
+  "name": "Lairwatch Giant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Giant",
+    "Warrior"
+  ],
+  "power": 5,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "BlockAdditional": {
+              "Fixed": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "BlocksAtLeast": {
+            "what": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            },
+            "n": 2
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": {
+              "GainAbility": {
+                "Keyword": "FirstStrike"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature blocks two or more creatures, it gains first strike until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

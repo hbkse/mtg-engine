@@ -1,0 +1,104 @@
+{
+  "oracle_id": "109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f",
+  "name": "Icetill Explorer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Insect",
+    "Scout"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": "AdditionalLand"
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": null
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Mill": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Landfall — Whenever a land you control enters, mill a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

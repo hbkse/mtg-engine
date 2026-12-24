@@ -1,0 +1,473 @@
+[
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "b7667345-e11b-4cad-ac4c-84eb1c5656c5",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "c865bc02-0562-408c-b18e-0e66da906fc6",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "f50b144c-021a-4025-9dc7-1639fdc65505",
+  "id": "a0f7b2f0-16d3-4db0-a737-c7b8dcb9d5de",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "ff86d8fc-5242-405e-b5e3-f9ff73296794",
+  "id": "e5c0f400-41be-488b-be84-b07289b1ef62",
+  "lang": "en",
+  "name": "Bat",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bat",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "888fef82-b8be-434a-9be2-609e1ded9a5e",
+  "id": "6adb8607-1066-451d-a719-74ad32358278",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Decayed"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "02d1dc2f-625e-4be3-9daf-e48c44bc9bf7",
+  "id": "14f9c505-a833-4240-83a0-fbd160bdbf0f",
+  "lang": "en",
+  "name": "Devil",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "74a3dea1-6a43-4cd2-925e-0abcf076bd02",
+  "id": "c4052aed-981b-41d0-85f0-20c2599811ba",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Trample\nThis creature's power and toughness are each equal to the number of instant and sorcery cards in your graveyard plus the number of cards with flashback you own in exile.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "f55c70b8-0fa5-4d08-9061-f53d6f949908",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "02962745-9503-42bb-9a3c-505bf80bab8b",
+  "id": "d53e20ee-b43c-45aa-9921-2c6f7ddc27fb",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "3408bdb0-a0c8-46e2-83ef-aba671107b9a",
+  "id": "faa10292-f358-48c1-a516-9a1eecf62b1d",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "This creature's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.",
+  "power": "*",
+  "toughness": "*+1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "41bee18a-46d6-4f60-9e19-5fc670a20a4d",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "46e30c03-15cd-46ed-a122-c47cbca87368",
+  "id": "94e4345b-61b1-4026-a01c-c9f2036c5c8a",
+  "lang": "en",
+  "name": "Treefolk",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Treefolk",
+  "oracle_text": "Reach\nThis creature's power and toughness are each equal to the number of lands you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+  "id": "364e04d9-9a8a-49df-921c-7a9bf62dc731",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "e45c5c4e-2226-4c77-9480-8cc80a47e5a3",
+  "id": "0f8fe08d-b469-4471-8a7d-cf75850ba312",
+  "lang": "en",
+  "name": "Vampire",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire",
+  "oracle_text": "Trample, lifelink, haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "bb20380c-ede7-445a-a48c-5ccdab535b9a",
+  "id": "eb5fb489-6e46-4359-9c3c-ef1702526e5a",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "d45eca06-2ef2-47ef-a0ab-6766bbd3ab8b",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "3852d640-71bd-4dfa-8cb6-0775841eef32",
+  "id": "a970bebc-08e1-4125-a4c5-8883dfd5a5ca",
+  "lang": "en",
+  "name": "Teferi, Who Slows the Sunset Emblem",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Untap all permanents you control during each opponent's untap step.\nYou draw a card during each opponent's draw step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "74dd4646-4822-45f6-8d2a-573f9edd44b0",
+  "id": "c62eda69-f0c2-4977-8603-150d5d4bec49",
+  "lang": "en",
+  "name": "Wrenn and Seven Emblem",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "You have no maximum hand size.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ },
+ {
+  "oracle_id": "84142407-ba98-497d-bbc8-39176aa67c02",
+  "id": "9c0f7843-4cbb-4d0f-8887-ec823a9238da",
+  "lang": "en",
+  "name": "Day // Night",
+  "collector_number": "19",
+  "cmc": 0.0,
+  "type_line": "Card // Card",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Day",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "(If it becomes day or night or if a daybound permanent enters the battlefield, track day/night for the rest of the game.)\nAs it becomes day, transform all nightbound permanents.\nIf a player casts no spells during their own turn, it becomes night next turn.",
+    "colors": []
+   },
+   {
+    "name": "Night",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "As it becomes night, transform all daybound permanents.\nPermanents enter the battlefield nightbound.\nIf a player casts at least two spells during their own turn, it becomes day next turn.",
+    "colors": []
+   }
+  ],
+  "set": "tmid",
+  "set_name": "Innistrad: Midnight Hunt Tokens"
+ }
+]

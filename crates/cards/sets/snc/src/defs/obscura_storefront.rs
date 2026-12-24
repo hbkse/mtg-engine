@@ -1,0 +1,12 @@
+use crate::helpers::*;
+use crate::ids::OBSCURA_STOREFRONT;
+use mtg_engine_core::card::CardDefinition;
+
+// Obscura Storefront: When this land enters, sacrifice it. When you do, search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
+pub fn card() -> CardDefinition {
+    sac_fetch_land(
+        OBSCURA_STOREFRONT,
+        "Obscura Storefront",
+        ["Plains", "Island", "Swamp"],
+    )
+}

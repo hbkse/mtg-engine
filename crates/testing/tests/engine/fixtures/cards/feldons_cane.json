@@ -1,0 +1,55 @@
+{
+  "oracle_id": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+  "name": "Feldon's Cane",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          "ExileThis"
+        ],
+        "targets": [],
+        "effect": {
+          "PutIntoLibrary": {
+            "what": {
+              "Matching": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "position": "Shuffled"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Exile this artifact: Shuffle your graveyard into your library.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

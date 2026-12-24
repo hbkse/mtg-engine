@@ -1,0 +1,91 @@
+{
+  "oracle_id": "30d79f61-f9d9-441a-b600-83721af8553b",
+  "name": "Explosive Singularity",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 8
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "TapAnyNumber": {
+          "zone": "Battlefield",
+          "all": [
+            {
+              "Type": [
+                "Creature"
+              ]
+            },
+            {
+              "Controller": "You"
+            },
+            {
+              "Not": "Tapped"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "CostsLessBy": {
+        "Aggregate": {
+          "over": "PaidForCost",
+          "what": "Count"
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": {
+              "Target": 0
+            },
+            "amount": {
+              "Fixed": 10
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

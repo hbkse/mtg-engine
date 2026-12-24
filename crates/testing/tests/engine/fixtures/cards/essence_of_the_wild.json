@@ -1,0 +1,70 @@
+{
+  "oracle_id": "9d105f83-583d-438b-8f26-b39e818ed295",
+  "name": "Essence of the Wild",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Avatar"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Enters": {
+              "what": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            }
+          },
+          "instead": {
+            "EnterAsCopyOf": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

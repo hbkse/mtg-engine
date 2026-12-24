@@ -1,0 +1,7093 @@
+[
+ {
+  "oracle_id": "18a22d9f-81bc-4ed5-bd83-e3f8ec5e38c8",
+  "id": "d77c8e29-de24-4664-baf8-959608dd99ca",
+  "lang": "en",
+  "name": "Air Response Unit",
+  "collector_number": "1",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying, vigilance\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3fa2d51c-d549-4287-ac3b-76bc72bcd8bc",
+  "id": "d39f7f98-ad5e-4e5e-9f7b-abe0984ffe17",
+  "lang": "en",
+  "name": "Alacrian Armory",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creatures you control get +0/+1 and have vigilance.\nAt the beginning of combat on your turn, choose up to one target Mount or Vehicle you control. Until end of turn, that permanent becomes saddled if it's a Mount and becomes an artifact creature if it's a Vehicle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d8e1e9ba-708c-4f54-abc3-817004a2f2ac",
+  "id": "991270fa-a391-4c2e-bd9a-19151386fb67",
+  "lang": "en",
+  "name": "Basri, Tomorrow's Champion",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "{W}, {T}, Exert Basri: Create a 1/1 white Cat creature token with lifelink. (An exerted creature won't untap during your next untap step.)\nCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, Cats you control gain hexproof and indestructible until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Exert",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "acff6e5c-7f25-4ae1-8672-8672450ad844",
+  "id": "7eb819eb-ba5c-4449-87b5-3894380558bc",
+  "lang": "en",
+  "name": "Brightfield Glider",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Possum Mount",
+  "oracle_text": "Vigilance\nWhenever this creature attacks while saddled, it gets +1/+2 and gains flying until end of turn.\nSaddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Saddle",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1b05e355-38a5-4307-9d8b-e99ec30f8ed3",
+  "id": "b2c7cacc-f15e-46c1-9c25-b567bb3e8680",
+  "lang": "en",
+  "name": "Brightfield Mustang",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horse Mount",
+  "oracle_text": "Whenever this creature attacks while saddled, untap it and put a +1/+1 counter on it.\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Saddle"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "21aaecc7-b9ec-4068-8e47-4dffaa12f102",
+  "id": "89ce2385-e33d-47b3-96c8-5a4672d9df7c",
+  "lang": "en",
+  "name": "Broadcast Rambler",
+  "collector_number": "6",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, create a 1/1 colorless Thopter artifact creature token with flying.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "bcd56fbf-fde3-41c2-83f5-9636e92d2893",
+  "id": "106944b2-f3ae-4350-be33-61b9f92fc92f",
+  "lang": "en",
+  "name": "Bulwark Ox",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ox Mount",
+  "oracle_text": "Whenever this creature attacks while saddled, put a +1/+1 counter on target creature.\nSacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn.\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Saddle"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "829e121f-d2fa-40ef-afc7-9b2072a949d7",
+  "id": "cc0b15da-a45c-42f5-aafc-20ad9e38bf24",
+  "lang": "en",
+  "name": "Canyon Vaulter",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Pilot",
+  "oracle_text": "Whenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gains flying until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c86bac69-96d6-4b9f-87e4-2d7faecaa112",
+  "id": "3380d87a-c460-409c-8d47-9b2fc5ddd2ea",
+  "lang": "en",
+  "name": "Cloudspire Captain",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "Mounts and Vehicles you control get +1/+1.\nThis creature saddles Mounts and crews Vehicles as though its power were 2 greater.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "49ca0ca8-0733-4aa9-bd0c-1c661725b81b",
+  "id": "6b60da34-b622-42de-a249-79545bcbf30d",
+  "lang": "en",
+  "name": "Collision Course",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Collision Course deals X damage to target creature, where X is the number of permanents you control that are creatures and/or Vehicles.\n• Destroy target artifact.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "9b1d79b7-a812-4f48-9be0-789294da3b56",
+  "id": "3382552c-2740-409a-83a1-80b60627beb8",
+  "lang": "en",
+  "name": "Daring Mechanic",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "{3}{W}: Put a +1/+1 counter on target Mount or Vehicle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0ea2c5ad-2982-4041-8c9d-a1d31ced11aa",
+  "id": "75d5e64f-7af2-4cb4-abd1-23992e346bee",
+  "lang": "en",
+  "name": "Detention Chariot",
+  "collector_number": "12",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, exile target artifact or creature an opponent controls until this Vehicle leaves the battlefield.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\nCycling {W} ({W}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Crew",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "04dcda3b-3401-4523-8b97-b700a14feb36",
+  "id": "9bdb58b7-e1ef-496b-b8dd-d1fabf3d2e7a",
+  "lang": "en",
+  "name": "Gallant Strike",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with toughness 4 or greater.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "28673657-f05f-4b0a-b80c-939773abdefb",
+  "id": "ea3ac678-8b74-4865-a896-c42692c02341",
+  "lang": "en",
+  "name": "Gloryheath Lynx",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Mount",
+  "oracle_text": "Lifelink\nWhenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.\nSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Saddle"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3b319540-4db1-43d3-8f4d-f5a276ad78e4",
+  "id": "7c274595-94e2-4587-9cef-b38639d6429a",
+  "lang": "en",
+  "name": "Guardian Sunmare",
+  "collector_number": "15",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Horse Mount",
+  "oracle_text": "Ward {2}\nWhenever this creature attacks while saddled, search your library for a nonland permanent card with mana value 3 or less, put it onto the battlefield, then shuffle.\nSaddle 4",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Saddle",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c0bc3704-9bf9-4039-b3f8-205c1e5eb6e9",
+  "id": "fdaeea2c-d8aa-416f-95d6-6af888591fdf",
+  "lang": "en",
+  "name": "Guidelight Synergist",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Robot Artificer",
+  "oracle_text": "Flying\nThis creature gets +1/+0 for each artifact you control.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c4272676-a38a-4b23-988e-9cdb2feb46c1",
+  "id": "fcfd487a-a9e6-44e3-80af-bc384316106f",
+  "lang": "en",
+  "name": "Interface Ace",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot Pilot",
+  "oracle_text": "This creature saddles Mounts and crews Vehicles using its toughness rather than its power.\nWhenever this creature becomes tapped during your turn, untap it. This ability triggers only once each turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "97c29db0-b3e1-4704-afe8-5218250c044c",
+  "id": "e08e4107-213f-491b-a032-8e3367009ba8",
+  "lang": "en",
+  "name": "Leonin Surveyor",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Scout",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nDuring your turn, this creature has first strike.\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ecef9e3d-dce8-405f-bba3-14732444258f",
+  "id": "dcf6a0e7-1fd4-425f-b634-c93236daea35",
+  "lang": "en",
+  "name": "Lightshield Parry",
+  "collector_number": "19",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "17fae94e-558f-449a-b30c-e3c37a068b79",
+  "id": "9ab169c1-4e25-4a5d-8961-4f06298c3781",
+  "lang": "en",
+  "name": "Lightwheel Enhancements",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature or Vehicle\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nEnchanted permanent gets +1/+1 and has vigilance.\nMax speed — You may cast this card from your graveyard.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Enchant",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1139ee31-cb6e-4ae6-a08b-252c46b2db97",
+  "id": "80645651-3804-481f-8f8f-ade762a011e1",
+  "lang": "en",
+  "name": "Lotusguard Disciple",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying\nWhen this creature enters, target creature or Vehicle gains lifelink and indestructible until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7ffb8c2e-1737-4df3-b310-384a5000bfa5",
+  "id": "7829c0ae-f72f-4195-ad43-775d7218565c",
+  "lang": "en",
+  "name": "Nesting Bot",
+  "collector_number": "22",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this creature dies, create a 1/1 colorless Servo artifact creature token.\nMax speed — This creature gets +1/+0.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "cff7499a-44b0-4a2a-b96c-ed2cafb1a90d",
+  "id": "47f7e468-2196-4960-a612-37ab326e2a17",
+  "lang": "en",
+  "name": "Perilous Snare",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.\nMax speed — {T}: Put a +1/+1 counter on target creature or Vehicle you control. Activate only as a sorcery.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2af236b0-6b30-4ddc-8735-864d2ffad68e",
+  "id": "4172222f-d871-4354-9a02-7af0001d8956",
+  "lang": "en",
+  "name": "Pride of the Road",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Cat Warrior",
+  "oracle_text": "Vigilance\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — At the beginning of combat on your turn, target creature or Vehicle you control gains double strike until end of turn.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Vigilance",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "89e209f3-c474-453f-9659-ccebfc88bc0f",
+  "id": "2f96b33b-c952-45ac-9626-40169b2bd4ef",
+  "lang": "en",
+  "name": "Ride's End",
+  "collector_number": "25",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {3} less to cast if it targets a tapped permanent.\nExile target creature or Vehicle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "814f30a1-c0d6-4243-839d-0645d7bcbe4c",
+  "id": "8f2a9154-7b43-4b8d-9d81-d11cfda5d597",
+  "lang": "en",
+  "name": "Roadside Assistance",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature or Vehicle\nWhen this Aura enters, create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"\nEnchanted permanent gets +1/+1 and has lifelink.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7903666e-7803-4cfc-9ed9-482a6b577c96",
+  "id": "34ed1bf2-0f3c-4528-b570-e5bdcd7ffda9",
+  "lang": "en",
+  "name": "Salvation Engine",
+  "collector_number": "27",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Other artifact creatures you control get +2/+2.\nWhenever this Vehicle attacks, return up to one target artifact card from your graveyard to the battlefield.\nCrew 6",
+  "power": "6",
+  "toughness": "10",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "92d28545-4403-4c24-8547-efab4dde6a53",
+  "id": "96ed5b66-8e74-4a90-ad4e-c39d15993994",
+  "lang": "en",
+  "name": "Skyseer's Chariot",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nAs this Vehicle enters, choose a nonland card name.\nActivated abilities of sources with the chosen name cost {2} more to activate.\nCrew 2",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8f7479e6-b2bd-46b1-96ad-34deb43565c1",
+  "id": "a24a6309-0e69-45f0-a9ff-44d4997e7e4d",
+  "lang": "en",
+  "name": "Spectacular Pileup",
+  "collector_number": "29",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures and Vehicles lose indestructible until end of turn, then destroy all creatures and Vehicles.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0f1ada92-538b-40cb-9bf3-5c415f5325e6",
+  "id": "f0489108-75b7-441c-888d-12987c0c1080",
+  "lang": "en",
+  "name": "Spotcycle Scouter",
+  "collector_number": "30",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Crew",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "9ca808c5-9338-4199-a45b-df1a1a20625e",
+  "id": "b2e5435c-52f3-42d7-bcee-5aa13afd6626",
+  "lang": "en",
+  "name": "Sundial, Dawn Tyrant",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "46b36d25-25bd-48c5-9a53-75230bb27dee",
+  "id": "72db9bb9-d930-40e5-b144-01ebfd377996",
+  "lang": "en",
+  "name": "Swiftwing Assailant",
+  "collector_number": "32",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Warrior",
+  "oracle_text": "Flying\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — This creature gets +0/+1 and has vigilance.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "aaa14260-2537-4668-8517-c825118777cc",
+  "id": "f8bddc5f-8f25-4313-b5bb-e5eae2923878",
+  "lang": "en",
+  "name": "Tune Up",
+  "collector_number": "33",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target artifact card from your graveyard to the battlefield. If it's a Vehicle, it becomes an artifact creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5e512ce9-5e2e-4ec3-9486-a10c63cff299",
+  "id": "12296a74-5d60-4ee3-aa53-2289f84da776",
+  "lang": "en",
+  "name": "Unswerving Sloth",
+  "collector_number": "34",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sloth Mount",
+  "oracle_text": "Whenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control.\nSaddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Saddle"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a3023de2-61e7-4f46-aa4a-09d08ee7d939",
+  "id": "8af1dddf-6c95-448b-acc8-df5a99202e9a",
+  "lang": "en",
+  "name": "Valor's Flagship",
+  "collector_number": "35",
+  "mana_cost": "{4}{W}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "Flying, first strike, lifelink\nCrew 3\nCycling {X}{2}{W} ({X}{2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, create X 1/1 colorless Pilot creature tokens with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "First strike",
+   "Crew",
+   "Cycling"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8f40d73b-9106-448e-8649-5d62939f0d38",
+  "id": "13eb445a-dd41-4760-8299-9ba5d6de6aaf",
+  "lang": "en",
+  "name": "Voyager Glidecar",
+  "collector_number": "36",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, scry 1.\nTap three other untapped creatures you control: Until end of turn, this Vehicle becomes an artifact creature and gains flying. Put a +1/+1 counter on it.\nCrew 1",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Crew",
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "87e8c044-5f83-437d-a89e-8a95559045f6",
+  "id": "f6dcdc8c-fba1-4ea1-bf93-65072d10f0da",
+  "lang": "en",
+  "name": "Voyager Quickwelder",
+  "collector_number": "37",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Robot Artificer",
+  "oracle_text": "Artifact spells you cast cost {1} less to cast.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d8956775-fda8-475d-9e8a-b61196a958ea",
+  "id": "d7033739-4cd8-4727-b9b5-099fb597006b",
+  "lang": "en",
+  "name": "Aether Syphon",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{2}, {T}: Draw a card.\nMax speed — Whenever you draw a card, each opponent mills two cards. (Each opponent puts the top two cards of their library into their graveyard.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Max speed",
+   "Mill",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d9c29e6e-5949-4599-bf74-b9539e753f76",
+  "id": "7b3c8dda-2405-4879-8dd1-e790a833c42d",
+  "lang": "en",
+  "name": "Bounce Off",
+  "collector_number": "39",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature or Vehicle to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "4bbc5df9-60d7-46c1-8856-91c9c74abf18",
+  "id": "e8654e38-4230-4094-b815-778bfb5d06f2",
+  "lang": "en",
+  "name": "Caelorna, Coral Tyrant",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Octopus",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "4d739edc-4e02-4b35-a2a0-e9685c6e2889",
+  "id": "e04d4fa6-1fa3-4bfd-a462-47c23ccf9124",
+  "lang": "en",
+  "name": "Diversion Unit",
+  "collector_number": "41",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Flying\n{U}, Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {3}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e16e2199-d821-49fd-94a0-30ecebd8bd4c",
+  "id": "57402f7c-5d4c-4f1e-8bce-a2328a297111",
+  "lang": "en",
+  "name": "Flood the Engine",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature or Vehicle\nWhen this Aura enters, tap enchanted permanent.\nEnchanted permanent loses all abilities and doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "fdbd8a95-1dc8-4df2-bab0-a93d1941a405",
+  "id": "3dca0007-42d3-4ee2-8e88-361d80a7103c",
+  "lang": "en",
+  "name": "Gearseeker Serpent",
+  "collector_number": "43",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\n{5}{U}: This creature can't be blocked this turn.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f0f83ab8-6185-4139-b41e-a11500036915",
+  "id": "b9bb89b9-50dd-4b36-aa10-aba585e50246",
+  "lang": "en",
+  "name": "Glitch Ghost Surveyor",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit Scout",
+  "oracle_text": "Flying\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "045488b3-0206-4dcd-91ab-59ec542f06c0",
+  "id": "e9fc07dd-05b1-49ed-a3ee-46c31b8e0a3d",
+  "lang": "en",
+  "name": "Guidelight Optimizer",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "{T}: Add {U}. Spend this mana only to cast an artifact spell or activate an ability.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8abeaa77-d455-47e7-bf60-aefb94ab83fb",
+  "id": "8bbd7758-59c7-4ae1-9af8-c3580f4aa958",
+  "lang": "en",
+  "name": "Howler's Heavy",
+  "collector_number": "46",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Seal Pirate",
+  "oracle_text": "Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature or Vehicle an opponent controls gets -3/-0 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a0a7319d-9441-4aed-a351-9ff3fb3b1d9e",
+  "id": "402666f8-c9cc-4e8f-abaa-6c38be90cdd2",
+  "lang": "en",
+  "name": "Hulldrifter",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nWhen this Vehicle enters, draw two cards.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8cadf9c0-9a63-4cde-a6be-0ae86890c831",
+  "id": "0ed90a63-5aca-470a-8e1e-518d8aeb6d91",
+  "lang": "en",
+  "name": "Keen Buccaneer",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Octopus Pirate",
+  "oracle_text": "Vigilance\nExhaust — {1}{U}: Draw a card, then discard a card. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "dac33359-0317-4b11-9078-fccfd2321e53",
+  "id": "6b199ce2-0ea0-47e5-a36c-36373be53fec",
+  "lang": "en",
+  "name": "Memory Guardian",
+  "collector_number": "49",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Robot Artificer",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c9f8651a-4118-4d80-902e-60473e81d3a9",
+  "id": "237568e3-7331-4bbb-a091-a766723134fc",
+  "lang": "en",
+  "name": "Midnight Mangler",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "During turns other than yours, this Vehicle is an artifact creature.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "35142b01-4b8d-4335-a943-a3172fa04573",
+  "id": "b6250b8b-1943-445f-ada9-30b41eb6d29b",
+  "lang": "en",
+  "name": "Mindspring Merfolk",
+  "collector_number": "51",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Exhaust — {X}{U}{U}, {T}: Draw X cards. Put a +1/+1 counter on each Merfolk creature you control. (Activate each exhaust ability only once.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "aaafcd69-6295-4d79-8e67-98df0c9bae88",
+  "id": "76423446-d62f-4cc5-a23a-3175be88bd73",
+  "lang": "en",
+  "name": "Mu Yanling, Wind Rider",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard Pilot",
+  "oracle_text": "When Mu Yanling enters, create a 3/2 colorless Vehicle artifact token with crew 1.\nVehicles you control have flying.\nWhenever one or more creatures you control with flying deal combat damage to a player, draw a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "01813091-75e8-431b-ba3f-b1ea1ba20a3b",
+  "id": "47717312-f6c6-4e86-ba6a-a30698962430",
+  "lang": "en",
+  "name": "Nimble Thopterist",
+  "collector_number": "53",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Artificer",
+  "oracle_text": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ab7c0256-eea9-4e0d-932d-c25460eed836",
+  "id": "f206b0a1-50d8-4d53-850d-fb15fd328267",
+  "lang": "en",
+  "name": "Possession Engine",
+  "collector_number": "54",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, gain control of target creature an opponent controls for as long as you control this Vehicle. That creature can't attack or block for as long as you control this Vehicle.\nCrew 3",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8e7ac64d-42c3-4e3b-9a20-9f09ee9d8a7a",
+  "id": "67d2d713-8acb-4e3d-bd1d-0416fe9b9ef6",
+  "lang": "en",
+  "name": "Rangers' Refueler",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Whenever you activate an exhaust ability, draw a card.\nExhaust — {4}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)\nCrew 2",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Crew",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1787ac2f-762d-4f3a-b7e5-12db6d3d470d",
+  "id": "0cf1ace1-b7f5-4bd9-a494-ee7cb6c1f854",
+  "lang": "en",
+  "name": "Repurposing Bay",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Sacrifice another artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "71c714a2-baa9-4082-bc8e-ceadbea231e0",
+  "id": "e66ff696-fd39-49ad-9ee5-c0868167df37",
+  "lang": "en",
+  "name": "Riverchurn Monument",
+  "collector_number": "57",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Any number of target players each mill two cards. (Each of them puts the top two cards of their library into their graveyard.)\nExhaust — {2}{U}{U}, {T}: Any number of target players each mill cards equal to the number of cards in their graveyard. (Activate each exhaust ability only once.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Exhaust",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "03008c7d-c738-473d-a968-1922b2899d1a",
+  "id": "d6153a76-56f7-46ee-bba5-b62c0143388a",
+  "lang": "en",
+  "name": "Roadside Blowout",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {2} less to cast if it targets a permanent with mana value 1.\nReturn target creature or Vehicle an opponent controls to its owner's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1b788680-28e3-4378-9607-bd42acb4fbad",
+  "id": "c8bb15e2-e1ad-4645-aab0-df4a1a68563d",
+  "lang": "en",
+  "name": "Sabotage Strategist",
+  "collector_number": "59",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Ranger",
+  "oracle_text": "Flying, vigilance\nWhenever one or more creatures attack you, those creatures get -1/-0 until end of turn.\nExhaust — {5}{U}{U}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3a46d85b-ce1a-4842-a342-92a5bddb1053",
+  "id": "d60bece3-6f63-4d9e-bca0-cef2d38f1472",
+  "lang": "en",
+  "name": "Scrounging Skyray",
+  "collector_number": "60",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fish Pirate",
+  "oracle_text": "Flying\nWhenever you discard one or more cards, put that many +1/+1 counters on this creature.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2f920bf2-6a49-47c2-be3c-9787c377673b",
+  "id": "5bc9c501-098d-4560-9826-329b05689e0f",
+  "lang": "en",
+  "name": "Skystreak Engineer",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "Flying\nExhaust — {4}{U}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5482ddb1-7f7d-492a-aa3d-67c037062cc3",
+  "id": "3e86ef50-4939-4e7c-853d-438f0f3e0411",
+  "lang": "en",
+  "name": "Slick Imitator",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {1}, Sacrifice this creature: Copy target spell you control. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "cb5ed146-5079-46ef-a3e0-e584fa4467f6",
+  "id": "860cb8af-a5f6-47e7-a34b-7b9f11ddc8c6",
+  "lang": "en",
+  "name": "Spectral Interference",
+  "collector_number": "63",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target artifact or creature spell unless its controller pays {4}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d64b0848-0193-4025-ba62-63ecd8fb9f50",
+  "id": "8dd4374f-0301-4b2e-bc99-2cd19568cb3b",
+  "lang": "en",
+  "name": "Spell Pierce",
+  "collector_number": "64",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell unless its controller pays {2}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "23102d8a-3a93-4e83-af5b-401c85ba9dbc",
+  "id": "8f1ece22-ca32-45bb-b5f4-480f9b366cb5",
+  "lang": "en",
+  "name": "Spikeshell Harrier",
+  "collector_number": "65",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Robot Turtle",
+  "oracle_text": "When this creature enters, return target creature or Vehicle an opponent controls to its owner's hand. If that opponent's speed is greater than each other player's speed, reduce that opponent's speed by 1. This effect can't reduce their speed below 1.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ce55c0a9-3334-440e-ae1b-c04a9e1c3d87",
+  "id": "4ea0e0d3-833f-4353-b648-57b0b657cc1c",
+  "lang": "en",
+  "name": "Stall Out",
+  "collector_number": "66",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap target creature or Vehicle, then put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2251e34e-4ce8-4452-9dc6-d8cce8583996",
+  "id": "0a786855-6eb4-42c0-a528-4842db46809d",
+  "lang": "en",
+  "name": "Stock Up",
+  "collector_number": "67",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8aab9181-c306-471a-8061-9a7a7654dab5",
+  "id": "8924b785-b140-4212-a1eb-a10340e09fea",
+  "lang": "en",
+  "name": "Thopter Fabricator",
+  "collector_number": "68",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nWhenever you draw your second card each turn, create a 1/1 colorless Thopter artifact creature token with flying.\nCrew 2",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c478fb5c-9fde-400d-a2cd-f8c4fa6b957a",
+  "id": "eb0b5c09-6c21-4080-81c4-a8376deb729f",
+  "lang": "en",
+  "name": "Trade the Helm",
+  "collector_number": "69",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exchange control of target artifact or creature you control and target artifact or creature an opponent controls.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "991efbf1-299d-4892-aeab-8ff9827f7168",
+  "id": "6727169f-c33a-4ca5-889d-a63bcfc5a3f0",
+  "lang": "en",
+  "name": "Transit Mage",
+  "collector_number": "70",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may search your library for an artifact card with mana value 4 or 5, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "bac52ae6-24ee-4c4f-a32c-3eb9859dc025",
+  "id": "273061f3-7aa7-4cb0-afd6-616252b88948",
+  "lang": "en",
+  "name": "Trip Up",
+  "collector_number": "71",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Target nonland permanent's owner puts it on their choice of the top or bottom of their library.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3f6f4c98-ed7e-4fb1-8bfe-4210a39f77f2",
+  "id": "aaeb5981-7e6a-4ffd-bb02-4757b2e92f08",
+  "lang": "en",
+  "name": "Unstoppable Plan",
+  "collector_number": "72",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, untap all nonland permanents you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6454c457-a278-431a-9e8d-bfd1a966bdde",
+  "id": "893254c7-64cc-4cb9-b79f-2c41a8935ea0",
+  "lang": "en",
+  "name": "Vnwxt, Verbose Host",
+  "collector_number": "73",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Homunculus",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nYou have no maximum hand size.\nMax speed — If you would draw a card, draw two cards instead.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6c540822-4ceb-4ebf-b777-da172ada3f1b",
+  "id": "412aaa30-b9cd-4cf8-beb8-1c1229667b31",
+  "lang": "en",
+  "name": "Waxen Shapethief",
+  "collector_number": "74",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Flash\nYou may have this creature enter as a copy of an artifact or creature you control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6f053f0d-c9c7-4fcd-b218-a29d1d080104",
+  "id": "230301f2-f288-4b13-9f62-e649ad8357bb",
+  "lang": "en",
+  "name": "Ancient Vendetta",
+  "collector_number": "75",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "aaf46eaf-2e01-46ac-b79d-6b70739d11c2",
+  "id": "884c0032-9c62-4028-a55f-6a3da2545654",
+  "lang": "en",
+  "name": "Back on Track",
+  "collector_number": "76",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature or Vehicle card from your graveyard to the battlefield. Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e97f9c2b-b41e-4f36-9245-77c0ac125647",
+  "id": "fdceefe6-f083-4955-b53a-8e6f8aeb2083",
+  "lang": "en",
+  "name": "Bloodghast",
+  "collector_number": "77",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Spirit",
+  "oracle_text": "This creature can't block.\nThis creature has haste as long as an opponent has 10 or less life.\nLandfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "98a61659-9882-417c-9c16-16ebb26f9037",
+  "id": "dc00fdee-3d24-4360-a4d2-ffd3c08a462d",
+  "lang": "en",
+  "name": "Carrion Cruiser",
+  "collector_number": "78",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, mill two cards. Then return a creature or Vehicle card from your graveyard to your hand. (To mill two cards, put the top two cards of your library into your graveyard.)\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Crew",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "acac15c8-877d-49d4-9b42-90181c05a684",
+  "id": "903b4141-04a3-44c4-9d3e-aa2a773d9883",
+  "lang": "en",
+  "name": "Chitin Gravestalker",
+  "collector_number": "79",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Insect Warrior",
+  "oracle_text": "This spell costs {1} less to cast for each artifact and/or creature card in your graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2bdd0bcb-6cfb-48e7-972e-355ff46621a4",
+  "id": "a0c8259c-055e-4bff-b945-c0ecb057a8f0",
+  "lang": "en",
+  "name": "Cryptcaller Chariot",
+  "collector_number": "80",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Menace\nWhenever you discard one or more cards, create that many tapped 2/2 black Zombie creature tokens.\nCrew 2",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Crew",
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d9c4996a-35eb-4d38-9680-57d9d039ed82",
+  "id": "d5803b32-4a81-46c2-9b10-3198a709611d",
+  "lang": "en",
+  "name": "Cursecloth Wrappings",
+  "collector_number": "81",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Zombies you control get +1/+1.\n{T}: Target creature card in your graveyard gains embalm until end of turn. The embalm cost is equal to its mana cost. (Exile that card and pay its embalm cost: Create a token that's a copy of it, except it's a white Zombie in addition to its other types and has no mana cost. Embalm only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "31284a0b-9bd5-4186-bd27-6b16a3597e27",
+  "id": "e704fb95-17b7-432a-831c-18abe7d9cc73",
+  "lang": "en",
+  "name": "Deathless Pilot",
+  "collector_number": "82",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Pilot",
+  "oracle_text": "This creature saddles Mounts and crews Vehicles as though its power were 2 greater.\n{3}{B}: Return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "88075828-a76e-412d-b738-182f50e3a133",
+  "id": "4aad569e-4acb-4416-9d4f-64e6991de3ed",
+  "lang": "en",
+  "name": "Demonic Junker",
+  "collector_number": "83",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.\nCrew 2",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Affinity",
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7e29aae9-815a-4999-ace6-7bc860acde32",
+  "id": "949d6137-98d3-4f46-ab1e-08d7492af307",
+  "lang": "en",
+  "name": "Engine Rat",
+  "collector_number": "84",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie Rat",
+  "oracle_text": "Deathtouch\n{5}{B}: Each opponent loses 2 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7c98626b-ba97-4d1e-9be7-291480ae8d22",
+  "id": "4db3a28c-e4b4-4b18-8d56-e3842184d105",
+  "lang": "en",
+  "name": "Gas Guzzler",
+  "collector_number": "85",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nThis creature enters tapped.\nMax speed — {B}, Sacrifice another creature or Vehicle: Draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "26c09127-8225-4ba2-9f97-f5558b1c41b5",
+  "id": "6e4877b5-4ce5-466a-810f-6501f2a0f217",
+  "lang": "en",
+  "name": "Gastal Raider",
+  "collector_number": "86",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Start your engines!\nWhen this creature enters, target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\nMax speed — This creature gets +1/+1 and has menace.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e16f79c1-ffbb-4893-b62a-d4e9d15e2b16",
+  "id": "d79ca40a-e5c0-4956-8df0-ecbd2a25656f",
+  "lang": "en",
+  "name": "Gonti, Night Minister",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Aetherborn Rogue",
+  "oracle_text": "Whenever a player casts a spell they don't own, that player creates a Treasure token.\nWhenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "431d6a2b-e22c-4921-a5f1-dd672f764f78",
+  "id": "9bfdf60a-6f67-4872-8961-d63776b192c3",
+  "lang": "en",
+  "name": "Grim Bauble",
+  "collector_number": "88",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, target creature an opponent controls gets -2/-2 until end of turn.\n{2}{B}, {T}, Sacrifice this artifact: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "bd31487e-e95a-4d90-8c85-742aa83c3e90",
+  "id": "87154116-e306-4e15-bd5a-dcdb5ddbcd36",
+  "lang": "en",
+  "name": "Grim Javelineer",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Whenever you attack, target attacking creature gets +1/+0 until end of turn. When that creature dies this turn, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d919d8e9-d1ba-42de-9884-12e38dca78ac",
+  "id": "7a9db650-47f9-46d7-ac17-8d19fef6d6b0",
+  "lang": "en",
+  "name": "Hellish Sideswipe",
+  "collector_number": "90",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDestroy target creature or Vehicle. If the sacrificed permanent was a Vehicle, draw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "eb100b3b-bc3f-48f3-8f28-bb2d80225ea9",
+  "id": "9192abc8-05a3-4e72-a634-fc5acbe97b26",
+  "lang": "en",
+  "name": "Hour of Victory",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Start your engines!\nWhen this enchantment enters, create a 2/2 black Zombie creature token.\nMax speed — {1}{B}, Sacrifice this enchantment: Search your library for a card, put it into your hand, then shuffle. Activate only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "121bd1af-da21-4937-a911-377c5b430796",
+  "id": "9b4e6022-44d2-4dfe-8f7a-51581e298f23",
+  "lang": "en",
+  "name": "Intimidation Tactics",
+  "collector_number": "92",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose an artifact or creature card from it. Exile that card.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d85f5edb-60a8-4abd-82b0-f9a58f3d4185",
+  "id": "1214fc6d-ae47-418d-88cc-58633ec2ac7a",
+  "lang": "en",
+  "name": "Kalakscion, Hunger Tyrant",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Crocodile",
+  "oracle_text": "",
+  "power": "7",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3ef03540-b538-466d-aa3c-da6750117ba4",
+  "id": "9cbb7b4e-bd32-44a0-9396-16738c5e4381",
+  "lang": "en",
+  "name": "The Last Ride",
+  "collector_number": "94",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "The Last Ride gets -X/-X, where X is your life total.\n{2}{B}, Pay 2 life: Draw a card.\nCrew 2",
+  "power": "13",
+  "toughness": "13",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f9dce026-2653-4793-b949-357b08a936ea",
+  "id": "54b3a547-6f74-4cb4-ad98-7e1b75f1a120",
+  "lang": "en",
+  "name": "Locust Spray",
+  "collector_number": "95",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f0e85b74-12fb-4d63-853e-7a3f41f731b4",
+  "id": "5f6e5bb2-cfe9-48e5-86f9-e21f3d328327",
+  "lang": "en",
+  "name": "Maximum Overdrive",
+  "collector_number": "96",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature. It gains deathtouch and indestructible until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "087d2e42-c69f-4cd2-b2e3-e0b64ac2893b",
+  "id": "38513b53-384f-45e7-9905-80dd2c3c4918",
+  "lang": "en",
+  "name": "Momentum Breaker",
+  "collector_number": "97",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this enchantment enters, each opponent sacrifices a creature or Vehicle of their choice. Each opponent who can't discards a card.\n{2}, Sacrifice this enchantment: You gain life equal to your speed.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f35aace7-57b5-44b8-91d2-4710eb7d5548",
+  "id": "7cec5105-3907-40d2-8e46-95acfaaaa0cc",
+  "lang": "en",
+  "name": "Mutant Surveyor",
+  "collector_number": "98",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Mutant Scout",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{2}: This creature gets +1/+1 until end of turn.\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e02fff6b-9ee4-474f-97fc-d70d4bc8001b",
+  "id": "70226354-47b7-4f9d-a5a8-559d17f07720",
+  "lang": "en",
+  "name": "Pactdoll Terror",
+  "collector_number": "99",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Toy",
+  "oracle_text": "Whenever this creature or another artifact you control enters, each opponent loses 1 life and you gain 1 life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "78957246-4092-4f4a-80e3-142e24226962",
+  "id": "dd8b6033-63e6-484e-8efb-a4eb9ca59fbf",
+  "lang": "en",
+  "name": "Quag Feast",
+  "collector_number": "100",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose target creature, planeswalker, or Vehicle. Mill two cards, then destroy the chosen permanent if its mana value is less than or equal to the number of cards in your graveyard.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6b2ffdb8-3681-4d64-ac03-8c860082e60e",
+  "id": "d4981a4a-6eca-4f84-8715-8e2672507b59",
+  "lang": "en",
+  "name": "Ripclaw Wrangler",
+  "collector_number": "101",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, each opponent discards a card.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "527cc22f-b471-4a84-93a8-be56193a9723",
+  "id": "5a68482a-401d-48e7-854e-46e3db07ff35",
+  "lang": "en",
+  "name": "Risen Necroregent",
+  "collector_number": "102",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Cat Knight",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — At the beginning of your end step, create a 2/2 black Zombie creature token.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a7c55495-6aca-4d17-b61a-cab8fa38b9f4",
+  "id": "c80aa587-4445-43d7-abc0-654d94ff4cda",
+  "lang": "en",
+  "name": "Risky Shortcut",
+  "collector_number": "103",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards. Each player loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "06355d3f-a82d-4f12-a399-016a12824795",
+  "id": "079dc8d2-0de3-415e-8af8-b8dec669368a",
+  "lang": "en",
+  "name": "Shefet Archfiend",
+  "collector_number": "104",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nWhen this creature enters, all other creatures get -2/-2 until end of turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c9fb22b4-dc22-4291-91f2-89c07cee7569",
+  "id": "62242a80-0444-4a0e-a868-97eabcc77648",
+  "lang": "en",
+  "name": "The Speed Demon",
+  "collector_number": "105",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying, trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample",
+   "Start your engines!"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c1b6795a-1ac6-4edb-bcee-4db1f1fbe8ea",
+  "id": "be722ac5-e8c4-4180-aed0-7c28895afc0d",
+  "lang": "en",
+  "name": "Spin Out",
+  "collector_number": "106",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature or Vehicle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c163a95e-9414-4b8c-b5a2-1e7674530404",
+  "id": "6ff120a2-e2bb-42a2-bcb7-a48eb7a6d9b2",
+  "lang": "en",
+  "name": "Streaking Oilgorger",
+  "collector_number": "107",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying, haste\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — This creature has lifelink.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Max speed",
+   "Haste",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8696eae4-3dc9-4572-aab9-aa4f7e8f53af",
+  "id": "4af17ae0-1035-4cb2-8974-98b377bfaa48",
+  "lang": "en",
+  "name": "Syphon Fuel",
+  "collector_number": "108",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -6/-6 until end of turn. You gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "730d02c7-2f8a-47d3-99f0-e4ada7f6255c",
+  "id": "ba78e076-8962-4b3f-b86f-04400b062951",
+  "lang": "en",
+  "name": "Wickerfolk Indomitable",
+  "collector_number": "109",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Scarecrow",
+  "oracle_text": "You may cast this card from your graveyard by paying 2 life and sacrificing an artifact or creature in addition to paying its other costs.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8ba5af76-2485-4fd6-bd2e-fe90d1f2691c",
+  "id": "aeff3db7-81ac-4c51-9954-bc1dbcb8c4e3",
+  "lang": "en",
+  "name": "Wreckage Wickerfolk",
+  "collector_number": "110",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Scarecrow",
+  "oracle_text": "Flying\nWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "628cf9ab-8f8b-49b6-b761-2450088ad03b",
+  "id": "4983177d-fbf4-47fa-997f-9d08294870f2",
+  "lang": "en",
+  "name": "Wretched Doll",
+  "collector_number": "111",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Toy",
+  "oracle_text": "{B}, {T}: Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c3dc6b0e-8790-4bd3-b166-63b2dc77488f",
+  "id": "c8655373-320d-440d-b700-d03413f743fd",
+  "lang": "en",
+  "name": "Adrenaline Jockey",
+  "collector_number": "112",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur Pilot",
+  "oracle_text": "Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.\nWhenever you activate an exhaust ability, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "cb3edb86-ddd5-461c-98b5-ffb4df437a39",
+  "id": "930c8289-4043-401a-8a7f-22349b7148b4",
+  "lang": "en",
+  "name": "Boommobile",
+  "collector_number": "113",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, add four mana of any one color. Spend this mana only to activate abilities.\nExhaust — {X}{2}{R}: This Vehicle deals X damage to any target. Put a +1/+1 counter on this Vehicle. (Activate each exhaust ability only once.)\nCrew 2",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Crew",
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0d07eb9f-46f4-466d-acb6-609437c34f13",
+  "id": "ecee6509-1103-4ae5-a2e7-0441f5d4a872",
+  "lang": "en",
+  "name": "Burner Rocket",
+  "collector_number": "114",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flash\nWhen this Vehicle enters, target creature you control gets +2/+0 and gains trample until end of turn.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Crew",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1b122fbb-c2e1-42d1-bfc5-fcacacdfa0bc",
+  "id": "4db66e7b-cb7a-4d86-a563-d570946aeb0d",
+  "lang": "en",
+  "name": "Burnout Bashtronaut",
+  "collector_number": "115",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Menace\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{2}: This creature gets +1/+0 until end of turn.\nMax speed — This creature has double strike.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Menace",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "30bb01c1-9253-4251-80e7-fb8236b3d858",
+  "id": "11f9b98e-48a1-491e-bdab-6e94e4ec747a",
+  "lang": "en",
+  "name": "Chandra, Spark Hunter",
+  "collector_number": "116",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.\n+2: You may sacrifice an artifact or discard a card. If you do, draw a card.\n0: Create a 3/2 colorless Vehicle artifact token with crew 1.\n−7: You get an emblem with \"Whenever an artifact you control enters, this emblem deals 3 damage to any target.\"",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a08580da-e5aa-424b-86bf-d4535f3480d1",
+  "id": "4701da52-b9c8-4ce9-9d57-53e10899f19d",
+  "lang": "en",
+  "name": "Clamorous Ironclad",
+  "collector_number": "117",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\nCycling {R} ({R}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Crew",
+   "Menace",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf",
+  "id": "8f31beae-9b8f-4c32-af84-9f3ee767ba1d",
+  "lang": "en",
+  "name": "Count on Luck",
+  "collector_number": "118",
+  "mana_cost": "{R}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "38405a37-921a-49ab-a95b-28eb8c26474a",
+  "id": "339a41a1-b36f-4b81-b74c-220d279c0e26",
+  "lang": "en",
+  "name": "Crash and Burn",
+  "collector_number": "119",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target Vehicle.\n• Crash and Burn deals 6 damage to target creature or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0eb1d539-6301-46b0-903e-487eda34253f",
+  "id": "be626e2f-1075-4497-bd5b-bd805777afd3",
+  "lang": "en",
+  "name": "Daretti, Rocketeer Engineer",
+  "collector_number": "120",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Goblin Artificer",
+  "oracle_text": "Daretti's power is equal to the greatest mana value among artifacts you control.\nWhenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield.",
+  "power": "*",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "380d8d64-9aec-4656-b5b8-d336ebf803c8",
+  "id": "c44440be-e611-4e70-9919-b08e2354b7ad",
+  "lang": "en",
+  "name": "Draconautics Engineer",
+  "collector_number": "121",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "Exhaust — {R}: Other creatures you control gain haste until end of turn. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\nExhaust — {3}{R}: Create a 4/4 red Dinosaur Dragon creature token with flying.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "457e3218-b2ef-4280-931a-5320987b9657",
+  "id": "cf800b8c-d08e-4644-8ed2-11b839153861",
+  "lang": "en",
+  "name": "Dracosaur Auxiliary",
+  "collector_number": "122",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur Dragon Mount",
+  "oracle_text": "Flying, haste\nWhenever this creature attacks while saddled, it deals 2 damage to any target.\nSaddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Saddle",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5f9ef763-22aa-4d43-b084-ef02465b489c",
+  "id": "5a4f96f6-dd91-4357-ae19-1c35db2c2bcb",
+  "lang": "en",
+  "name": "Dynamite Diver",
+  "collector_number": "123",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Pilot",
+  "oracle_text": "This creature saddles Mounts and crews Vehicles as though its power were 2 greater.\nWhen this creature dies, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b4d970ed-f332-440c-8c2f-8a8a0191410b",
+  "id": "55a5a67b-d969-4ba4-9dcc-32d0c2e5c04a",
+  "lang": "en",
+  "name": "Endrider Catalyzer",
+  "collector_number": "124",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {T}: Add {R}{R}.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "817f3b8b-4399-4c28-9453-7f57df4a7360",
+  "id": "4e58cb18-f216-4248-8f0d-65b0263c5c28",
+  "lang": "en",
+  "name": "Endrider Spikespitter",
+  "collector_number": "125",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Mercenary",
+  "oracle_text": "Reach\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach",
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e7d4e952-d7b9-489d-a9a7-c61d08bf17cc",
+  "id": "624335fb-8a0b-4fa9-aefb-60ac641a7934",
+  "lang": "en",
+  "name": "Fuel the Flames",
+  "collector_number": "126",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Fuel the Flames deals 2 damage to each creature.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3c2f87eb-b0f4-4578-b143-6fba313a82ec",
+  "id": "d91f7cad-89e8-45cb-a78e-b35b0ee64783",
+  "lang": "en",
+  "name": "Full Throttle",
+  "collector_number": "127",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "After this main phase, there are two additional combat phases.\nAt the beginning of each combat this turn, untap all creatures that attacked this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3b601721-90ca-45d3-9a3a-19c719799bfa",
+  "id": "dca41ec6-8f8f-42ef-abac-cc645c6440b7",
+  "lang": "en",
+  "name": "Gastal Blockbuster",
+  "collector_number": "128",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "When this creature enters, you may sacrifice a creature or Vehicle. When you do, destroy target artifact an opponent controls.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "86d67952-19b8-4bb8-b7d7-b2751e86591c",
+  "id": "d8b1762b-ff03-4312-afcc-cb6b5f280ade",
+  "lang": "en",
+  "name": "Gastal Thrillroller",
+  "collector_number": "129",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Trample, haste\nWhen this Vehicle enters, it becomes an artifact creature until end of turn.\nCrew 2\n{2}{R}, Discard a card: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Crew",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5f4939dc-6e87-47fa-8287-9da60d4b5db2",
+  "id": "55685602-a18c-43a4-ac60-13b039672fa4",
+  "lang": "en",
+  "name": "Gilded Ghoda",
+  "collector_number": "130",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Horse Mount",
+  "oracle_text": "Whenever this creature attacks while saddled, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Saddle",
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "237758f3-84b2-4e5b-a2c7-b28c893e2790",
+  "id": "e1efffe9-00f8-4177-a9e6-4ad62887d32f",
+  "lang": "en",
+  "name": "Goblin Surveyor",
+  "collector_number": "131",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Scout",
+  "oracle_text": "Trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Trample",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "952300de-766e-4ceb-bd36-e0b721bebc17",
+  "id": "c8f0b123-fdb0-4f3e-ba78-fa155c227e20",
+  "lang": "en",
+  "name": "Greasewrench Goblin",
+  "collector_number": "132",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "Exhaust — {2}{R}: Discard up to two cards, then draw that many cards. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6c5d8599-75ca-4479-a02b-1b257b7aea57",
+  "id": "e2f66043-0872-4334-a91f-0e9bbbdddf66",
+  "lang": "en",
+  "name": "Hazoret, Godseeker",
+  "collector_number": "133",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — God",
+  "oracle_text": "Indestructible, haste\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{1}, {T}: Target creature with power 2 or less can't be blocked this turn.\nHazoret can't attack or block unless you have max speed.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Indestructible",
+   "Haste",
+   "Start your engines!"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "cd45a29f-73bc-435c-9d50-09a4ecaa77be",
+  "id": "df582f80-7b9a-4f71-95a9-70548ec7d2d7",
+  "lang": "en",
+  "name": "Howlsquad Heavy",
+  "collector_number": "134",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Mercenary",
+  "oracle_text": "Start your engines!\nOther Goblins you control have haste.\nAt the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able.\nMax speed — {T}: Add {R} for each Goblin you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "94868faf-9e88-4221-8db6-3ad10aa02da5",
+  "id": "4e5590e1-0ac0-4bdd-815b-136bf24ced03",
+  "lang": "en",
+  "name": "Kickoff Celebrations",
+  "collector_number": "135",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this enchantment enters, you may discard a card. If you do, draw two cards.\nMax speed — Sacrifice this enchantment: Creatures and Vehicles you control gain haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+  "id": "30077b49-b825-4dbb-a0c7-f3992f647df0",
+  "lang": "en",
+  "name": "Lightning Strike",
+  "collector_number": "136",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Strike deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "900b9409-9c16-414d-8674-2ea42c2415a1",
+  "id": "2ac26341-a100-424d-be84-33fbbf1b4078",
+  "lang": "en",
+  "name": "Magmakin Artillerist",
+  "collector_number": "137",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Pirate",
+  "oracle_text": "Whenever you discard one or more cards, this creature deals that much damage to each opponent.\nCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, it deals 1 damage to each opponent.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e349be42-5f14-44a9-9608-281985c10e2d",
+  "id": "9efbfd67-e0f5-43e0-9fff-1eb4a2bed0d8",
+  "lang": "en",
+  "name": "Marauding Mako",
+  "collector_number": "138",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Shark Pirate",
+  "oracle_text": "Whenever you discard one or more cards, put that many +1/+1 counters on this creature.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "4d92f48d-c851-4b71-b7fa-916459928d59",
+  "id": "c22e415f-636f-4394-9b21-600ab720ac98",
+  "lang": "en",
+  "name": "Outpace Oblivion",
+  "collector_number": "139",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this enchantment enters, it deals 5 damage to up to one target creature or planeswalker.\n{2}, Sacrifice this enchantment: It deals 2 damage to each player who doesn't have max speed.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1acb289f-fb7f-4d83-aaef-4e7b9462c593",
+  "id": "7364b4dc-8cce-498d-a62e-eabc612b062a",
+  "lang": "en",
+  "name": "Pacesetter Paragon",
+  "collector_number": "140",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "Exhaust — {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "22196948-9f30-4fcd-b43b-c7f81a0f4f36",
+  "id": "75d07295-78b7-4f90-82c7-e7a639db9993",
+  "lang": "en",
+  "name": "Pedal to the Metal",
+  "collector_number": "141",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+0 and gains first strike until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "594132ac-32a7-41d5-b7f0-3692bbed7f6f",
+  "id": "affbc8db-4ff7-4a86-954a-910493e5a2ef",
+  "lang": "en",
+  "name": "Prowcatcher Specialist",
+  "collector_number": "142",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Haste\nExhaust — {3}{R}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "62e54c6d-d775-4597-bd4d-dc38460b33ec",
+  "id": "21de84a2-2654-4e1a-a569-bf385bb43685",
+  "lang": "en",
+  "name": "Push the Limit",
+  "collector_number": "143",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the beginning of the next end step.\nVehicles you control become artifact creatures until end of turn. Creatures you control gain haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "367420cb-e77b-4d0c-9a83-0deee28f6d36",
+  "id": "8edd18be-3861-4510-ba6d-38ccba60bb5b",
+  "lang": "en",
+  "name": "Reckless Velocitaur",
+  "collector_number": "144",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Pilot",
+  "oracle_text": "Whenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gets +2/+0 and gains trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "da052082-b440-4abb-9c69-05d4d13e5fd2",
+  "id": "fca022de-0c7b-48ea-b3b5-af28987a5070",
+  "lang": "en",
+  "name": "Road Rage",
+  "collector_number": "145",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Road Rage deals X damage to target creature or planeswalker, where X is 2 plus the number of Mounts and Vehicles you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2343ebff-edf4-4132-ad9e-7800f8014072",
+  "id": "87e82be6-d2b4-4c95-8466-477e8c6832e9",
+  "lang": "en",
+  "name": "Skycrash",
+  "collector_number": "146",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.\nCycling {R} ({R}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7d347d59-0cd5-4207-86cb-5d6244c7c70a",
+  "id": "f483debe-9c54-4323-aec5-226587ece2c9",
+  "lang": "en",
+  "name": "Spire Mechcycle",
+  "collector_number": "147",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Haste\nExhaust — Tap another untapped Mount or Vehicle you control: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it for each Mount and/or Vehicle you control other than this Vehicle. (Activate each exhaust ability only once.)\nCrew 2",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Crew",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d9b6656d-d71f-4359-bf6f-b76089741e29",
+  "id": "ef537868-b2cb-4bbd-a935-b7f73f19bd06",
+  "lang": "en",
+  "name": "Thunderhead Gunner",
+  "collector_number": "148",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shark Pirate",
+  "oracle_text": "Reach\nDiscard a card: Draw a card. Activate only as a sorcery and only once each turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b24d95fa-3cf7-495e-9082-11f8db151906",
+  "id": "159dc5a8-5cba-4c20-8c07-28a3d86c8411",
+  "lang": "en",
+  "name": "Tyrox, Saurid Tyrant",
+  "collector_number": "149",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Dinosaur Warrior",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b4d19e3a-c2f8-4503-bcfa-1b46bde972e5",
+  "id": "555e1bfc-6d07-4979-a914-b2bd1fb031f2",
+  "lang": "en",
+  "name": "Afterburner Expert",
+  "collector_number": "150",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "Exhaust — {2}{G}{G}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)\nWhenever you activate an exhaust ability, return this card from your graveyard to the battlefield.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1ad5766b-9ae3-437b-bd91-c4c988a8b095",
+  "id": "5b11ec26-9e07-45e1-bcaa-5d44d1231586",
+  "lang": "en",
+  "name": "Agonasaur Rex",
+  "collector_number": "151",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample\nCycling {2}{G} ({2}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, put two +1/+1 counters on up to one target creature or Vehicle. It gains trample and indestructible until end of turn.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "caeb4ec1-a8ba-4ac4-ad32-edbc671e5a39",
+  "id": "2bd40bca-aa54-4e52-8d48-b3709a11e633",
+  "lang": "en",
+  "name": "Alacrian Jaguar",
+  "collector_number": "152",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cat Mount",
+  "oracle_text": "Vigilance\nWhenever this creature attacks while saddled, it gets +2/+2 until end of turn.\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Saddle",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "eb50b5f2-4840-4f90-9c85-40fc581be9c7",
+  "id": "4d313ea7-2456-48f3-8b12-97d8e8c2a5b3",
+  "lang": "en",
+  "name": "Autarch Mammoth",
+  "collector_number": "153",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elephant Mount",
+  "oracle_text": "When this creature enters and whenever it attacks while saddled, create a 3/3 green Elephant creature token.\nSaddle 5 (Tap any number of other creatures you control with total power 5 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Saddle"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "19a0d191-64c0-4e8a-8cb0-bf680cc681bb",
+  "id": "f4b99a61-49f1-46a2-9eb7-b6c88c236215",
+  "lang": "en",
+  "name": "Beastrider Vanguard",
+  "collector_number": "154",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{4}{G}: Look at the top three cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "58a17110-b2a7-4dbc-bba5-5ed3728ad261",
+  "id": "b6a5adee-3482-4c5b-9260-58efa8fec5ba",
+  "lang": "en",
+  "name": "Bestow Greatness",
+  "collector_number": "155",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/+4 and gains trample until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5e316864-d55c-496f-8f46-773567896864",
+  "id": "1d7d5b71-7c1b-4fc2-a5ec-7285e17ffe0f",
+  "lang": "en",
+  "name": "Broken Wings",
+  "collector_number": "156",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact, enchantment, or creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "561af57d-d43d-4d98-9ef6-18a0843f22ae",
+  "id": "59ed23a2-6153-47b2-ab73-062195cafb74",
+  "lang": "en",
+  "name": "Defend the Rider",
+  "collector_number": "157",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target permanent you control gains hexproof and indestructible until end of turn.\n• Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5fa7cf3a-2a4d-4dd7-890b-49c497570b16",
+  "id": "3171b16f-cd67-416d-be5e-5d9cccb8d0a0",
+  "lang": "en",
+  "name": "District Mascot",
+  "collector_number": "158",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dog Mount",
+  "oracle_text": "This creature enters with a +1/+1 counter on it.\n{1}{G}, Remove two +1/+1 counters from this creature: Destroy target artifact.\nWhenever this creature attacks while saddled, put a +1/+1 counter on it.\nSaddle 1",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Saddle"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3f21c1c6-7992-4036-ad3e-b599153e54fe",
+  "id": "148400a0-7819-4551-9815-9357eed1db4d",
+  "lang": "en",
+  "name": "Dredger's Insight",
+  "collector_number": "159",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever one or more artifact and/or creature cards leave your graveyard, you gain 1 life.\nWhen this enchantment enters, mill four cards. You may put an artifact, creature, or land card from among the milled cards into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ba5982a9-e8c1-4e7c-9a73-c4caad0f7336",
+  "id": "ee386cd0-934a-4b33-9db3-0a9033ab577e",
+  "lang": "en",
+  "name": "Earthrumbler",
+  "collector_number": "160",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Vigilance, trample\nExile an artifact or creature card from your graveyard: This Vehicle becomes an artifact creature until end of turn.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Crew",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "4b62f9fe-e3f4-4a21-aa6b-4dbd411d0c44",
+  "id": "25dfbcb6-9b67-4151-b10f-dde70c5fd16d",
+  "lang": "en",
+  "name": "Elvish Refueler",
+  "collector_number": "161",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated.\nExhaust — {1}{G}: Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1e0b9767-8e51-4021-a8fb-22259e2f5347",
+  "id": "6db483a7-c9f0-449d-be97-77dbd6d3a27a",
+  "lang": "en",
+  "name": "Fang Guardian",
+  "collector_number": "162",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ape Druid",
+  "oracle_text": "Flash\nWhen this creature enters, another target creature or Vehicle you control gets +2/+2 until end of turn.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1a9bfe76-6c74-4393-b04e-461422a29ddb",
+  "id": "496442f6-48c7-464e-bcf3-4c14f49fa065",
+  "lang": "en",
+  "name": "Fang-Druid Summoner",
+  "collector_number": "163",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ape Druid",
+  "oracle_text": "Reach\nWhen this creature enters, you may search your library and/or graveyard for a creature card with no abilities, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2d8aa053-289d-40d9-baa7-9bd1c5b8e957",
+  "id": "2f6b0000-5fd3-483b-bac5-f9b888d8755b",
+  "lang": "en",
+  "name": "Greenbelt Guardian",
+  "collector_number": "164",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Ranger",
+  "oracle_text": "{G}: Target creature gains trample until end of turn.\nExhaust — {3}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "799664fc-279c-40c1-8e40-44a68c38801b",
+  "id": "c3fbee7a-7e73-43cf-bc39-ccb1c63bf837",
+  "lang": "en",
+  "name": "Hazard of the Dunes",
+  "collector_number": "165",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Reach, trample\nExhaust — {6}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample",
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "9cda6cb8-c254-413a-babd-0e24e7b89cc4",
+  "id": "68a0569b-65c8-49ce-91ac-e639b8faf939",
+  "lang": "en",
+  "name": "Jibbirik Omnivore",
+  "collector_number": "166",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "970f26d4-c916-444a-a2d2-4c1f5bb5556b",
+  "id": "cd1cecb1-6776-4495-be56-b7dde65453f1",
+  "lang": "en",
+  "name": "Loxodon Surveyor",
+  "collector_number": "167",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elephant Scout",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7e60a641-1f2d-45ff-b3f2-d389be938b22",
+  "id": "9f989c59-7b2a-4036-9ea2-cd0c7e85c15b",
+  "lang": "en",
+  "name": "Lumbering Worldwagon",
+  "collector_number": "168",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "This Vehicle's power is equal to the number of lands you control.\nWhenever this Vehicle enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nCrew 4",
+  "power": "*",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a04696c4-4138-47e2-8da4-81d61748519f",
+  "id": "b1964ec5-0dd1-4b54-917c-cbeab05aba79",
+  "lang": "en",
+  "name": "March of the World Ooze",
+  "collector_number": "169",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types.\nWhenever an opponent casts a spell, if it's not their turn, you create a 3/3 green Elephant creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5d957045-acb2-4546-8c19-71511fd497ef",
+  "id": "a9ba2219-8184-4141-8708-845cb0957299",
+  "lang": "en",
+  "name": "Migrating Ketradon",
+  "collector_number": "170",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Reach\nWhen this creature enters, you gain 4 life.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "9a39ca64-e1a9-42ef-8efd-6aa3edde3d93",
+  "id": "f800bf4e-4bfb-45b6-950b-c76952f52bb1",
+  "lang": "en",
+  "name": "Molt Tender",
+  "collector_number": "171",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "{T}: Mill a card. (Put the top card of your library into your graveyard.)\n{T}, Exile a card from your graveyard: Add one mana of any color.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a9e3e8b0-4276-419d-9326-be56af3c41be",
+  "id": "101d22c6-830d-4908-9003-6b206f694eba",
+  "lang": "en",
+  "name": "Ooze Patrol",
+  "collector_number": "172",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "When this creature enters, mill two cards, then put a +1/+1 counter on this creature for each artifact and/or creature card in your graveyard. (To mill two cards, put the top two cards of your library into your graveyard.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b01649b8-b0b5-4cf6-aea7-291f3407859e",
+  "id": "ee5f504c-33fc-4a91-b69b-8ef555987c79",
+  "lang": "en",
+  "name": "Oviya, Automech Artisan",
+  "collector_number": "173",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "Each creature that's attacking one of your opponents has trample.\n{G}, {T}: You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield this way, put two +1/+1 counters on it.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a5492d28-b1bf-408d-a048-8f200158d6b1",
+  "id": "a311d4b3-ab2a-43c2-8480-6c5daac41178",
+  "lang": "en",
+  "name": "Plow Through",
+  "collector_number": "174",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Target creature you control fights target creature an opponent controls. (Each deals damage equal to its power to the other.)\n• Destroy target Vehicle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0ffe9c8b-e0cb-4a29-bc14-649dbec5d1f3",
+  "id": "8fd4c73d-0e9a-4ffe-8062-f2f4d0e601fe",
+  "lang": "en",
+  "name": "Point the Way",
+  "collector_number": "175",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{3}{G}, Sacrifice this enchantment: Search your library for up to X basic land cards, where X is your speed. Put those cards onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8a8bc537-b69f-441d-a10e-d7f17f2f75bb",
+  "id": "21c7b59f-fdae-4a11-9784-497a8165d75a",
+  "lang": "en",
+  "name": "Pothole Mole",
+  "collector_number": "176",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Mole",
+  "oracle_text": "When this creature enters, mill three cards, then you may return a land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "83a76601-ef59-4888-af70-5088dd1f504c",
+  "id": "36f569cc-ed09-4c27-b753-18b22ad7f425",
+  "lang": "en",
+  "name": "Regal Imperiosaur",
+  "collector_number": "177",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Other Dinosaurs you control get +1/+1.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8eeb83b4-dca1-497e-a6b7-0485807aeef3",
+  "id": "43e6ac32-a7a4-4c15-81b0-8485d6a0e7ca",
+  "lang": "en",
+  "name": "Rise from the Wreck",
+  "collector_number": "178",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to one target creature card, up to one target Mount card, up to one target Vehicle card, and up to one target creature card with no abilities from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2b1bec38-5aaf-4ca0-9a04-fb4367c59c1e",
+  "id": "642f8fdd-6c58-49a3-904c-27f717cae980",
+  "lang": "en",
+  "name": "Run Over",
+  "collector_number": "179",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {1} less to cast if it targets a Mount or Vehicle you control.\nTarget creature you control deals damage equal to its power to target creature an opponent controls.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "53a59ba9-f4e9-460b-928a-ce6d7ae883f7",
+  "id": "ce0e1ded-9b00-4d7b-884c-70a429783b1f",
+  "lang": "en",
+  "name": "Silken Strength",
+  "collector_number": "180",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature or Vehicle\nWhen this Aura enters, untap enchanted permanent.\nEnchanted permanent gets +1/+2 and has reach.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7b860806-0118-40f8-861b-225a7c1cf151",
+  "id": "7fc713d7-4a7e-4f1f-b461-e89bb1457d7d",
+  "lang": "en",
+  "name": "Stampeding Scurryfoot",
+  "collector_number": "181",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Mouse",
+  "oracle_text": "Exhaust — {3}{G}: Put a +1/+1 counter on this creature. Create a 3/3 green Elephant creature token. (Activate each exhaust ability only once.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "856245a6-c697-4f03-90be-77d8eb2d274e",
+  "id": "b44255cf-5264-4ead-9de0-20cc0f7cac6f",
+  "lang": "en",
+  "name": "Terrian, World Tyrant",
+  "collector_number": "182",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Dinosaur Ooze",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "899007b5-6a07-4491-9104-bb537106b07d",
+  "id": "98a79557-8ed6-4d9a-b4e1-cece05664984",
+  "lang": "en",
+  "name": "Thunderous Velocipede",
+  "collector_number": "183",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Trample\nEach other Vehicle and creature you control enters with an additional +1/+1 counter on it if its mana value is 4 or less. Otherwise, it enters with three additional +1/+1 counters on it.\nCrew 3",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Crew",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "fa123b21-518a-4f1d-9629-c44576d45f21",
+  "id": "85edde1a-f05c-4ce8-bedd-88359647aa0d",
+  "lang": "en",
+  "name": "Veloheart Bike",
+  "collector_number": "184",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, you gain 2 life.\n{T}: Add one mana of any color.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2fac62be-dcbe-409f-a362-f0e519ec14a9",
+  "id": "9142b1c9-09d7-42e4-8138-6c15d31f2470",
+  "lang": "en",
+  "name": "Venomsac Lagac",
+  "collector_number": "185",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Mount",
+  "oracle_text": "Deathtouch\nWhenever this creature attacks while saddled, it gets +0/+3 until end of turn.\nSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Saddle",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "48a1d55e-0b71-4724-ab2a-6d2c87e86b5b",
+  "id": "064cc22d-d424-4bc9-b8f0-88b170fd6c28",
+  "lang": "en",
+  "name": "Webstrike Elite",
+  "collector_number": "186",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Archer",
+  "oracle_text": "Reach\nCycling {X}{G}{G} ({X}{G}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, destroy up to one target artifact or enchantment with mana value X.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "405c4a7b-dbb3-48a1-9205-7dbe6e2ad363",
+  "id": "fbdaa29b-85ff-4a06-b27e-fcdbdfd4a3fe",
+  "lang": "en",
+  "name": "Aatchik, Emerald Radian",
+  "collector_number": "187",
+  "mana_cost": "{3}{B}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Insect Druid",
+  "oracle_text": "When Aatchik enters, create a 1/1 green Insect creature token for each artifact and/or creature card in your graveyard.\nWhenever another Insect you control dies, put a +1/+1 counter on Aatchik. Each opponent loses 1 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0ca1f76d-ae77-490a-8b32-d30ad33afc2d",
+  "id": "971286f5-77ea-4824-91de-f0ac88c46238",
+  "lang": "en",
+  "name": "Apocalypse Runner",
+  "collector_number": "188",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "{T}: Target creature you control with power 2 or less gains lifelink until end of turn and can't be blocked this turn.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "48296cc0-0141-47c6-9ec8-ada6171fee6f",
+  "id": "f2b84684-10c9-4635-a922-620f04809bb1",
+  "lang": "en",
+  "name": "Boom Scholar",
+  "collector_number": "189",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Advisor",
+  "oracle_text": "Exhaust abilities of other permanents you control cost {2} less to activate.\nExhaust — {4}{R}{G}: Creatures and Vehicles you control gain trample until end of turn. Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "cec10abd-2a2d-4d89-9ecc-ea50c2ac1538",
+  "id": "3563cb48-9dcb-4b92-af3a-4793adf03125",
+  "lang": "en",
+  "name": "Boosted Sloop",
+  "collector_number": "190",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Menace\nWhenever you attack, draw a card, then discard a card.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Crew",
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0c7019a7-3cca-481a-9af0-abedb89c15ad",
+  "id": "3dea5b45-925c-4732-8e9d-fa8232792736",
+  "lang": "en",
+  "name": "Brightglass Gearhulk",
+  "collector_number": "191",
+  "mana_cost": "{G}{G}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "First strike, trample\nWhen this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "dbf9feb3-0751-47bd-a8dc-ed1c076cf8c7",
+  "id": "d086e4e5-98fa-437e-85aa-d8849c94ce94",
+  "lang": "en",
+  "name": "Broadside Barrage",
+  "collector_number": "192",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Broadside Barrage deals 5 damage to target creature or planeswalker. Draw a card, then discard a card.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "1b759831-abe8-4996-a897-3c6d6d30a1c7",
+  "id": "ed09139b-a66e-4cd1-b45a-23a4648d3401",
+  "lang": "en",
+  "name": "Broodheart Engine",
+  "collector_number": "193",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, surveil 1.\n{2}{B}{G}, {T}, Sacrifice this artifact: Return target creature or Vehicle card from your graveyard to the battlefield. Activate only as a sorcery.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "46c99d67-8307-4af0-afd0-377714806614",
+  "id": "0957c90f-e10d-40f8-a4be-9e9ef623dd43",
+  "lang": "en",
+  "name": "Captain Howler, Sea Scourge",
+  "collector_number": "194",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Shark Pirate",
+  "oracle_text": "Ward—{2}, Pay 2 life.\nWhenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a9d60d80-bcef-45e0-8ded-d70bd3c2780f",
+  "id": "1256d22d-a2a9-41fb-b669-0661ba230bc7",
+  "lang": "en",
+  "name": "Caradora, Heart of Alacria",
+  "collector_number": "195",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "When Caradora enters, you may search your library for a Mount or Vehicle card, reveal it, put it into your hand, then shuffle.\nIf one or more +1/+1 counters would be put on a creature or Vehicle you control, that many plus one +1/+1 counters are put on it instead.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "65d8b481-ebe9-4029-98a8-dd4693340bff",
+  "id": "eef16cda-9150-4e7d-8490-d9f287b81b62",
+  "lang": "en",
+  "name": "Cloudspire Coordinator",
+  "collector_number": "196",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pilot",
+  "oracle_text": "When this creature enters, scry 2.\n{T}: Create X 1/1 colorless Pilot creature tokens, where X is the number of Mounts and/or Vehicles that entered the battlefield under your control this turn. The tokens have \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f7467fce-61e4-401a-8a3d-b0a2bc347088",
+  "id": "881f01a4-a923-4d56-bacb-984a389296fa",
+  "lang": "en",
+  "name": "Cloudspire Skycycle",
+  "collector_number": "197",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nWhen this Vehicle enters, distribute two +1/+1 counters among one or two other target Vehicles and/or creatures you control.\nCrew 1",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2cdbaa4e-8907-49dc-9fa9-0df70db3bf23",
+  "id": "73431628-b9b0-41e6-8e9b-8a090939b0c1",
+  "lang": "en",
+  "name": "Coalstoke Gearhulk",
+  "collector_number": "198",
+  "mana_cost": "{1}{B}{B}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Menace, deathtouch\nWhen this creature enters, put target creature card with mana value 4 or less from a graveyard onto the battlefield under your control with a finality counter on it. That creature gains menace, deathtouch, and haste. At the beginning of your next end step, exile that creature.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Menace",
+   "Deathtouch"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2b15d571-2f90-44f7-9153-20ed51253045",
+  "id": "405e7900-f6df-4033-b70b-b1d2a8b6d7c8",
+  "lang": "en",
+  "name": "Debris Beetle",
+  "collector_number": "199",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Trample\nWhen this Vehicle enters, each opponent loses 3 life and you gain 3 life.\nCrew 2",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Crew",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b32649cb-bf5c-45fa-86f0-8bf4e8555f06",
+  "id": "36185de4-55c2-4e5d-9bcc-ea12b7052728",
+  "lang": "en",
+  "name": "Dune Drifter",
+  "collector_number": "200",
+  "mana_cost": "{X}{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, return target artifact or creature card with mana value X or less from your graveyard to the battlefield.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2f4d7988-3f5b-45d7-9838-02897d7180be",
+  "id": "5cf181ae-daa7-42f9-b667-5e679d80cf34",
+  "lang": "en",
+  "name": "Embalmed Ascendant",
+  "collector_number": "201",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this creature enters, create a 2/2 black Zombie creature token.\nMax speed — Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c844cc98-b8b9-447d-92ee-64f4a4906e7c",
+  "id": "a876edac-b8c8-4994-94f5-548e0fe70fe4",
+  "lang": "en",
+  "name": "Explosive Getaway",
+  "collector_number": "202",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile up to one target artifact or creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\nExplosive Getaway deals 4 damage to each creature.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "8b9734c1-7185-40f6-8582-9f87109e3a09",
+  "id": "f523e96d-9df1-4854-accb-9876aef787e5",
+  "lang": "en",
+  "name": "Far Fortune, End Boss",
+  "collector_number": "203",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Mercenary",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhenever you attack, Far Fortune deals 1 damage to each opponent.\nMax speed — If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6a6cdb3e-c850-4b3c-bf4b-c53dd4eaf56e",
+  "id": "0d86d66b-481f-44ec-86d8-6fc91b52ef38",
+  "lang": "en",
+  "name": "Fearless Swashbuckler",
+  "collector_number": "204",
+  "mana_cost": "{1}{U}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fish Pirate",
+  "oracle_text": "Haste\nVehicles you control have haste.\nWhenever you attack, if a Pirate and a Vehicle attacked this combat, draw three cards, then discard two cards.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d185ad9f-c7fc-41f0-b852-4fe2cde0a8ae",
+  "id": "a8e5205d-d734-4292-a3c8-70cf5f131289",
+  "lang": "en",
+  "name": "Gastal Thrillseeker",
+  "collector_number": "205",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Berserker",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this creature enters, it deals 1 damage to target opponent and you gain 1 life.\nMax speed — This creature has deathtouch and haste.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f8103865-5086-4f16-a35a-a56acdab1547",
+  "id": "b2e00cd7-925e-4bab-b064-c96aa2935f8c",
+  "lang": "en",
+  "name": "Guidelight Pathmaker",
+  "collector_number": "206",
+  "mana_cost": "{4}{W}{U}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Vigilance\nWhen this Vehicle enters, you may search your library for an artifact card and reveal it. Put it onto the battlefield if its mana value is 2 or less. Otherwise, put it into your hand. If you search your library this way, shuffle.\nCrew 2",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7e074b14-0ec8-439b-9b83-5f7c1a904384",
+  "id": "478d236c-9778-435a-ac21-bd0017a17d5b",
+  "lang": "en",
+  "name": "Haunt the Network",
+  "collector_number": "207",
+  "mana_cost": "{3}{U}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose target opponent. Create two 1/1 colorless Thopter artifact creature tokens with flying. Then the chosen player loses X life and you gain X life, where X is the number of artifacts you control.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "47944bf1-b954-4143-b479-45c10071e35a",
+  "id": "e2ce0d37-d5d7-49dd-885e-9998bb8abede",
+  "lang": "en",
+  "name": "Haunted Hellride",
+  "collector_number": "208",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Whenever you attack, target creature you control gets +1/+0 and gains deathtouch until end of turn. Untap it.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "de41ad94-b9d7-4c2b-bfa6-394d18737228",
+  "id": "cffae8d0-7b4e-42ed-8124-24a86b38f490",
+  "lang": "en",
+  "name": "Ketramose, the New Dawn",
+  "collector_number": "209",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — God",
+  "oracle_text": "Menace, lifelink, indestructible\nKetramose can't attack or block unless there are seven or more cards in exile.\nWhenever one or more cards are put into exile from graveyards and/or the battlefield during your turn, you draw a card and lose 1 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Indestructible",
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "45682055-d02a-450c-a41d-aa67162ff015",
+  "id": "36bcd476-a236-4434-b191-5c8b6fa7be7b",
+  "lang": "en",
+  "name": "Kolodin, Triumph Caster",
+  "collector_number": "210",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Pilot",
+  "oracle_text": "Mounts and Vehicles you control have haste.\nWhenever a Mount you control enters, it becomes saddled until end of turn.\nWhenever a Vehicle you control enters, it becomes an artifact creature until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f7b6f5d4-b122-4ab4-a2c2-449ac781359a",
+  "id": "7b04e3f4-103b-4845-b3f0-5417971c7666",
+  "lang": "en",
+  "name": "Lagorin, Soul of Alacria",
+  "collector_number": "211",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Beast Mount",
+  "oracle_text": "Flying\nWhenever Lagorin attacks while saddled, put a +1/+1 counter on each of up to two target Mounts and/or Vehicles.\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Saddle"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "68c7e459-0932-4644-a3c0-9a1eae1db7a3",
+  "id": "33c59c04-4c0b-4a60-826e-3a7757d0b2a2",
+  "lang": "en",
+  "name": "Loot, the Pathfinder",
+  "collector_number": "212",
+  "mana_cost": "{2}{G}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Beast Noble",
+  "oracle_text": "Double strike, vigilance, haste\nExhaust — {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.)\nExhaust — {U}, {T}: Draw three cards.\nExhaust — {R}, {T}: Loot deals 3 damage to any target.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Haste",
+   "Exhaust",
+   "Double strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b20d74a4-0e08-4779-972a-499f1a2be15a",
+  "id": "f434b103-490f-424e-a0a1-efb1b931c8e6",
+  "lang": "en",
+  "name": "Mendicant Core, Guidelight",
+  "collector_number": "213",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact Creature — Robot",
+  "oracle_text": "Mendicant Core's power is equal to the number of artifacts you control.\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — Whenever you cast an artifact spell, you may pay {1}. If you do, copy it. (The copy becomes a token.)",
+  "power": "*",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2b8c2882-dbca-466a-a0af-dd1d65edfe7c",
+  "id": "34e4c342-dc22-4e9c-81fc-a691ae9e21c1",
+  "lang": "en",
+  "name": "Mimeoplasm, Revered One",
+  "collector_number": "214",
+  "mana_cost": "{X}{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Ooze",
+  "oracle_text": "As Mimeoplasm enters, exile up to X creature cards from your graveyard. It enters with three +1/+1 counters on it for each creature card exiled this way.\n{2}: Mimeoplasm becomes a copy of target creature card exiled with it, except it's 0/0 and has this ability.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "aff0740f-51d5-41c7-ac13-97c298cfd743",
+  "id": "a5e2d09e-b9f5-4a0d-96d3-984b5c2c387d",
+  "lang": "en",
+  "name": "Oildeep Gearhulk",
+  "collector_number": "215",
+  "mana_cost": "{U}{U}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Lifelink, ward {1}\nWhen this creature enters, look at target player's hand. You may choose a card from it. If you do, that player discards that card, then draws a card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Ward"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c4c6083a-b0b5-4c6b-9f11-9f4fe38417c2",
+  "id": "3d8493ee-bd06-4583-9908-a0dbcc5be6d7",
+  "lang": "en",
+  "name": "Pyrewood Gearhulk",
+  "collector_number": "216",
+  "mana_cost": "{2}{R}{R}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Vigilance, menace\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and menace until end of turn. Damage can't be prevented this turn.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Menace"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "49d149d6-de94-48cf-974b-6bb4a37ce77c",
+  "id": "1b238d2c-d10f-496d-aa34-5a1536e056b5",
+  "lang": "en",
+  "name": "Rangers' Aetherhive",
+  "collector_number": "217",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Vigilance\nWhenever you activate an exhaust ability, create a 1/1 colorless Thopter artifact creature token with flying.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "582c7e54-d64c-4ffb-ae5f-d2752b3ed10b",
+  "id": "5fba3820-32ba-47e9-9fa8-f985ff471b3f",
+  "lang": "en",
+  "name": "Redshift, Rocketeer Chief",
+  "collector_number": "218",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Goblin Pilot",
+  "oracle_text": "Vigilance\n{T}: Add X mana of any one color, where X is Redshift's power. Spend this mana only to activate abilities.\nExhaust — {10}{R}{G}: Put any number of permanent cards from your hand onto the battlefield. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "f3838ff1-5403-4f3f-8531-36029c13fcfc",
+  "id": "44bfb0f7-18ca-4f6e-ba64-92120010456e",
+  "lang": "en",
+  "name": "Riptide Gearhulk",
+  "collector_number": "219",
+  "mana_cost": "{1}{W}{W}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Double strike\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Prowess",
+   "Double strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2219e636-74d0-4f82-8704-e6d66c5f7f09",
+  "id": "4c80c91e-dd3d-4c7b-89e4-bfb253eeaee2",
+  "lang": "en",
+  "name": "Rocketeer Boostbuggy",
+  "collector_number": "220",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Whenever this Vehicle attacks, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nExhaust — {3}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)\nCrew 1",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Treasure",
+   "Crew",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "07e15387-f346-4fa0-b556-d1c52d4acc07",
+  "id": "2ef555b1-666d-4386-8983-0e88f9b6cdec",
+  "lang": "en",
+  "name": "Sab-Sunen, Luxa Embodied",
+  "collector_number": "221",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — God",
+  "oracle_text": "Reach, trample, indestructible\nSab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.)\nAt the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Reach",
+   "Indestructible",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ee89c719-5ae8-4316-bfd0-cfe3684b5859",
+  "id": "8efd8222-5c37-46d8-a2ec-1d7aae25320b",
+  "lang": "en",
+  "name": "Samut, the Driving Force",
+  "collector_number": "222",
+  "mana_cost": "{3}{R}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Warrior Cleric",
+  "oracle_text": "First strike, vigilance, haste\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nOther creatures you control get +X/+0, where X is your speed.\nNoncreature spells you cast cost {X} less to cast, where X is your speed.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "First strike",
+   "Haste",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "3b9bc41a-a43f-4be7-9452-f61f5ad5b482",
+  "id": "eb523c06-6f3e-4e19-b777-19aefc4a4e02",
+  "lang": "en",
+  "name": "Sita Varma, Masked Racer",
+  "collector_number": "223",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "Exhaust — {X}{G}{G}{U}: Put X +1/+1 counters on Sita Varma. Then you may have the base power and toughness of each other creature you control become equal to Sita Varma's power until end of turn. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5da8b86a-a7be-4fb5-9a45-a47d5cb4b372",
+  "id": "8dbd9fc0-c0df-4119-a0d3-2e1790998c21",
+  "lang": "en",
+  "name": "Skyserpent Seeker",
+  "collector_number": "224",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Flying, deathtouch\nExhaust — {4}: Reveal cards from the top of your library until you reveal two land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "817464d8-1e2d-4e12-96f8-5c7ec9b3e681",
+  "id": "2d1576d4-15a3-4e91-84ef-e71e258185e7",
+  "lang": "en",
+  "name": "Thundering Broodwagon",
+  "collector_number": "225",
+  "mana_cost": "{2}{B}{B}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Reach, menace\nWhen this Vehicle enters, destroy target nonland permanent an opponent controls with mana value 4 or less.\nCrew 3\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Crew",
+   "Menace",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "29f1484c-91b6-436a-a6be-3ab8b58c0fc1",
+  "id": "cab38f35-b60c-464c-a0b5-9d5f2dc6de7f",
+  "lang": "en",
+  "name": "Veteran Beastrider",
+  "collector_number": "226",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "At the beginning of your end step, untap each creature you control.\n{2}{G}{W}: Creatures you control get +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5c0cbc44-6c31-44fe-a3da-a97a37a01726",
+  "id": "4ba835da-0247-4716-9079-1b605297f6d5",
+  "lang": "en",
+  "name": "Voyage Home",
+  "collector_number": "227",
+  "mana_cost": "{5}{W}{U}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nYou draw three cards and gain 3 life.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "343833c1-19fd-4e8f-b82e-0f20903caaff",
+  "id": "02d46d0e-3161-45b5-a49e-5cd592c67ddd",
+  "lang": "en",
+  "name": "Winter, Cursed Rider",
+  "collector_number": "228",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Warlock",
+  "oracle_text": "Ward—Pay 2 life.\nArtifacts you control have \"Ward—Pay 2 life.\"\nExhaust — {2}{U}{B}, {T}, Exile X artifact cards from your graveyard: Each other nonartifact creature gets -X/-X until end of turn. (Activate each exhaust ability only once.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Exhaust",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "fb82cd81-0e71-43ab-88f9-b1fa158f5138",
+  "id": "31944ea5-045d-481d-9aff-3c7ed663813a",
+  "lang": "en",
+  "name": "Zahur, Glory's Past",
+  "collector_number": "229",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Zombie Cat Warrior",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nSacrifice another creature: Surveil 1. Activate only once each turn.\nMax speed — Whenever a nontoken creature you control dies, create a tapped 2/2 black Zombie creature token.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Surveil",
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "062c8e40-dea7-4df7-bcaa-f1d696fe61c3",
+  "id": "0a29c8a5-fd98-422c-9518-2db0993495e5",
+  "lang": "en",
+  "name": "Aetherjacket",
+  "collector_number": "230",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying, vigilance\n{2}, {T}, Sacrifice this creature: Destroy another target artifact. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "483c747a-b602-4747-95bc-72c2c17ed509",
+  "id": "05690d52-06c4-40b1-8360-380418a83250",
+  "lang": "en",
+  "name": "The Aetherspark",
+  "collector_number": "231",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact Planeswalker — Equipment",
+  "oracle_text": "As long as The Aetherspark is attached to a creature, The Aetherspark can't be attacked and has \"Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark.\"\n+1: Attach The Aetherspark to up to one target creature you control. Put a +1/+1 counter on that creature.\n−5: Draw two cards.\n−10: Add ten mana of any one color.",
+  "loyalty": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b46bac37-5b45-4be5-93d0-76e48dbd9f74",
+  "id": "968651db-92fb-46cd-acda-9e097668b7c9",
+  "lang": "en",
+  "name": "Camera Launcher",
+  "collector_number": "232",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Exhaust — {3}: Put a +1/+1 counter on this creature. Create a 1/1 colorless Thopter artifact creature token with flying. (Activate each exhaust ability only once.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Exhaust"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "98005890-d566-4a27-906f-625513171e85",
+  "id": "cccf7fb5-c043-4a1f-ad2f-edb280cb5037",
+  "lang": "en",
+  "name": "Guidelight Matrix",
+  "collector_number": "233",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw a card.\n{2}, {T}: Target Mount you control becomes saddled until end of turn. Activate only as a sorcery.\n{2}, {T}: Target Vehicle you control becomes an artifact creature until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "caa69b51-1efd-4d0e-803b-914a83ccb836",
+  "id": "40c92203-17df-4f10-92c6-ebcc79f01357",
+  "lang": "en",
+  "name": "Lifecraft Engine",
+  "collector_number": "234",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "As this Vehicle enters, choose a creature type.\nVehicle creatures you control are the chosen creature type in addition to their other types.\nEach creature you control of the chosen type other than this Vehicle gets +1/+1.\nCrew 3",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Crew"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0405e0a9-6d02-4691-bdb8-59c72b824dab",
+  "id": "c2152030-6007-493f-a616-545723a00249",
+  "lang": "en",
+  "name": "Marketback Walker",
+  "collector_number": "235",
+  "mana_cost": "{X}{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nWhen this creature dies, draw a card for each +1/+1 counter on it.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "60f20f32-b6db-4ee7-a0aa-535647e6fcd5",
+  "id": "8f920f83-6380-4e4f-be68-6bf9df3110d8",
+  "lang": "en",
+  "name": "Marshals' Pathcruiser",
+  "collector_number": "236",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "When this Vehicle enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nExhaust — {W}{U}{B}{R}{G}: This Vehicle becomes an artifact creature. Put two +1/+1 counters on it. (Activate each exhaust ability only once.)\nCrew 5",
+  "power": "6",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Crew",
+   "Exhaust"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e69e8de4-b521-4888-8074-17f1efe2f345",
+  "id": "d21433ba-0a14-42bc-ad0b-a4ef823a3295",
+  "lang": "en",
+  "name": "Monument to Endurance",
+  "collector_number": "237",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever you discard a card, choose one that hasn't been chosen this turn —\n• Draw a card.\n• Create a Treasure token.\n• Each opponent loses 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "49bfecc3-6258-454e-a8fd-fc49098a0898",
+  "id": "c72527ef-ac05-44c8-8c76-10532ce3da6e",
+  "lang": "en",
+  "name": "Pit Automaton",
+  "collector_number": "238",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Defender\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\n{2}, {T}: When you next activate an exhaust ability that isn't a mana ability this turn, copy it. You may choose new targets for the copy.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "54c2b3b3-e247-4146-8045-d49480b795f2",
+  "id": "50bae2ba-a6a0-4a6a-96e9-0e0372e55108",
+  "lang": "en",
+  "name": "Racers' Scoreboard",
+  "collector_number": "239",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhen this artifact enters, draw two cards, then discard a card.\nMax speed — Spells you cast cost {1} less to cast.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "307be184-176a-40a8-944c-48aa00cfdd29",
+  "id": "be6dac83-39c2-40dc-a322-76a3ea4e7aee",
+  "lang": "en",
+  "name": "Radiant Lotus",
+  "collector_number": "240",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way. (Activate only as an instant.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "0394846e-bc27-4d67-988e-b08a389690de",
+  "id": "8855a999-83f6-4c0d-9444-3ff292f77d58",
+  "lang": "en",
+  "name": "Rover Blades",
+  "collector_number": "241",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment Vehicle",
+  "oracle_text": "Double strike\nEquipped creature has double strike.\nEquip {4}\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn. Creatures can't be attached to other permanents.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Crew",
+   "Equip",
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "7f113875-a411-463b-8b4d-91d1dee95c2a",
+  "id": "12ccd555-60d4-49a1-b022-1e119344172a",
+  "lang": "en",
+  "name": "Scrap Compactor",
+  "collector_number": "242",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}, Sacrifice this artifact: It deals 3 damage to target creature.\n{6}, {T}, Sacrifice this artifact: Destroy target creature or Vehicle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "09726c3d-f700-4bf4-a9e7-326fe41b0a4a",
+  "id": "75d9ef34-ae95-4465-a30c-372e231bd733",
+  "lang": "en",
+  "name": "Skybox Ferry",
+  "collector_number": "243",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Crew",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d608a3fa-faee-44a4-9ab6-be701d3b7a49",
+  "id": "0530b343-98c2-440a-b32e-d1566d318c3b",
+  "lang": "en",
+  "name": "Starting Column",
+  "collector_number": "244",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{T}: Add one mana of any color.\nMax speed — {T}, Sacrifice this artifact: Draw two cards, then discard a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "952083c5-9ffa-4cd9-915f-b7de7f3e5326",
+  "id": "fa178ed7-8f3a-45f0-817d-5fbc7993b04a",
+  "lang": "en",
+  "name": "Ticket Tortoise",
+  "collector_number": "245",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Turtle",
+  "oracle_text": "Defender\nWhen this creature enters, if an opponent controls more lands than you, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Treasure",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "791b8ac8-8db8-44b4-8c85-fcc9017c17ef",
+  "id": "89ccbd73-9414-48a3-bdcf-e838fcffc08f",
+  "lang": "en",
+  "name": "Walking Sarcophagus",
+  "collector_number": "246",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Zombie Cat",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — This creature gets +1/+2.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "89c89499-23a8-412d-9406-1a7ffc88c64d",
+  "id": "e3151960-cc0c-47b5-b476-295d7a17ae14",
+  "lang": "en",
+  "name": "Wreck Remover",
+  "collector_number": "247",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Whenever this creature enters or attacks, exile up to one target card from a graveyard. You gain 1 life.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "fe174586-d36b-40f6-babd-1f98e76eec22",
+  "id": "4f312807-ea2a-4385-8774-4e23b4a5d4a6",
+  "lang": "en",
+  "name": "Amonkhet Raceway",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{T}: Add {C}.\nMax speed — {T}: Target creature gains haste until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "e2c35551-1ba5-4424-baf9-821b49bbcc8c",
+  "id": "08a6b378-c7fa-4226-a310-4ee7e550b4d6",
+  "lang": "en",
+  "name": "Avishkar Raceway",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{T}: Add {C}.\nMax speed — {3}, {T}, Discard a card: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2b8144a0-08d2-4c28-9fd7-5d90f90105e4",
+  "id": "52dcdabd-a186-45fe-9fee-6c0f1afeaf16",
+  "lang": "en",
+  "name": "Bleachbone Verge",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {B}.\n{T}: Add {W}. Activate only if you control a Plains or a Swamp.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "64e29bfc-9313-4e8c-808c-bc27f6b018a6",
+  "id": "49195d90-de0c-4290-aa1c-9f4d948b5521",
+  "lang": "en",
+  "name": "Bloodfell Caves",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "45429b2c-be3b-4b2e-9bab-a059ccbda8cd",
+  "id": "69949863-2510-4fe2-a815-0682beeb08a3",
+  "lang": "en",
+  "name": "Blossoming Sands",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c5a39f76-dd1b-442c-9f52-08561ecb91ad",
+  "id": "897acd91-12ba-4fa8-a26e-c09f009167a8",
+  "lang": "en",
+  "name": "Country Roads",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mount or Vehicle.\n{T}: Add {W}.\n{1}{W}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\" Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "865a2194-fca0-446e-aae3-ca475cd66e00",
+  "id": "f20aef3f-79f6-4357-8631-1d141f437def",
+  "lang": "en",
+  "name": "Dismal Backwater",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d4e4c8a5-e97b-4295-a403-d17834f73502",
+  "id": "a37c026a-c89f-41f3-8812-424124dd3760",
+  "lang": "en",
+  "name": "Foul Roads",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mount or Vehicle.\n{T}: Add {B}.\n{1}{B}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\" Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca",
+  "id": "7dd24a1a-08db-4fa7-8939-f5541677327e",
+  "lang": "en",
+  "name": "Jungle Hollow",
+  "collector_number": "256",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b5fa5651-d714-44d6-867b-be0e3224b7ed",
+  "id": "5041ae16-29ff-4ad5-8a37-4736e9409294",
+  "lang": "en",
+  "name": "Muraganda Raceway",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\n{T}: Add {C}.\nMax speed — {T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Max speed",
+   "Start your engines!"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "4cdb9f80-d08f-4986-99c8-573166d66082",
+  "id": "a8c1dce3-6136-4294-9d2b-5ef8527d733b",
+  "lang": "en",
+  "name": "Night Market",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped. As it enters, choose a color.\n{T}: Add one mana of the chosen color.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "32438050-5ae7-4c19-bcaf-5a07a673e0e0",
+  "id": "73a8171a-2629-4356-ae86-b4d03aa14bd3",
+  "lang": "en",
+  "name": "Reef Roads",
+  "collector_number": "259",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mount or Vehicle.\n{T}: Add {U}.\n{1}{U}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\" Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "510a6ac5-f098-4145-ac07-771b1b6f7cdf",
+  "id": "57a93a71-d77c-417f-85d0-cd420f573331",
+  "lang": "en",
+  "name": "Riverpyre Verge",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {R}.\n{T}: Add {U}. Activate only if you control an Island or a Mountain.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a659c29f-aaca-44c5-8426-cdafcb195f86",
+  "id": "6f0d4e8a-aab5-458e-bc0e-2b6b0054646a",
+  "lang": "en",
+  "name": "Rocky Roads",
+  "collector_number": "261",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mount or Vehicle.\n{T}: Add {R}.\n{1}{R}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\" Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "6c922206-6e68-4dcd-9559-88da1074f2c4",
+  "id": "73b7484f-923c-46c5-95bf-c2c6706c0d48",
+  "lang": "en",
+  "name": "Rugged Highlands",
+  "collector_number": "262",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "d37f858e-03c8-4594-9b92-cd03699a1591",
+  "id": "ac52be0c-49f4-4956-820e-bdd7d2744d2f",
+  "lang": "en",
+  "name": "Scoured Barrens",
+  "collector_number": "263",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a202276b-1f1b-4277-95ee-26877a204f5e",
+  "id": "94ed132f-b818-4dbf-9b4a-e5acb067e0a4",
+  "lang": "en",
+  "name": "Sunbillow Verge",
+  "collector_number": "264",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {W}.\n{T}: Add {R}. Activate only if you control a Mountain or a Plains.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "2f4ad084-2062-44c0-9975-15f100204531",
+  "id": "949bf6bb-1e97-48a3-8547-0a780664c275",
+  "lang": "en",
+  "name": "Swiftwater Cliffs",
+  "collector_number": "265",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "ec96cde2-f1e6-495c-94e2-3e8ae79e556c",
+  "id": "4723a303-7f20-4399-8bc6-6a27a61a3532",
+  "lang": "en",
+  "name": "Thornwood Falls",
+  "collector_number": "266",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "5d641bf6-0f93-4189-8dc1-ec7ea446dade",
+  "id": "70688800-7675-4e75-bb3c-9e05b95a685c",
+  "lang": "en",
+  "name": "Tranquil Cove",
+  "collector_number": "267",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c6e0574c-3e2b-4c40-b17a-05bce3d49309",
+  "id": "5ceacc7d-d407-4f82-af58-9bdf8426924e",
+  "lang": "en",
+  "name": "Wastewood Verge",
+  "collector_number": "268",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {G}.\n{T}: Add {B}. Activate only if you control a Swamp or a Forest.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "36fbc8ba-bb4c-4e5e-9031-78c36e376851",
+  "id": "4d3d48d1-a98e-40af-b04c-c40b9d52e9ee",
+  "lang": "en",
+  "name": "Wild Roads",
+  "collector_number": "269",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Mount or Vehicle.\n{T}: Add {G}.\n{1}{G}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\" Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "c52eaa87-9251-4a47-83fd-04e582ade612",
+  "id": "758d93d5-3f66-4395-a928-000485396c87",
+  "lang": "en",
+  "name": "Willowrush Verge",
+  "collector_number": "270",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {U}.\n{T}: Add {G}. Activate only if you control a Forest or an Island.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b0af0c54-2a59-4075-8543-d41ff20c4c87",
+  "id": "882969d8-7e3e-4f32-858a-00da20c67b83",
+  "lang": "en",
+  "name": "Wind-Scarred Crag",
+  "collector_number": "271",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "464723b3-0723-45f2-a258-32d098c39039",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "277",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "5a8e9b9e-4947-4b6a-b21b-6fe009760fc5",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "280",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "040d064e-b023-4750-afeb-1f58e36bc4ab",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "283",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "fb76cb6c-2f4d-4ca2-876f-d49ea529e59b",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "286",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "b69adddd-3626-45d6-8100-26cf1f314d00",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "289",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "dft",
+  "set_name": "Aetherdrift"
+ }
+]

@@ -1,0 +1,70 @@
+{
+  "oracle_id": "8c3495bf-02e7-4ad9-949d-92eb3d2b662a",
+  "name": "Torbran, Thane of Red Fell",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dwarf",
+    "Noble"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Color": [
+                      "Red"
+                    ]
+                  }
+                ]
+              },
+              "opponents_only": true,
+              "combat": null
+            }
+          },
+          "instead": {
+            "Plus": {
+              "Fixed": 2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

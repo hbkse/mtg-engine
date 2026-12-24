@@ -1,0 +1,246 @@
+{
+  "oracle_id": "a75b02ba-b0c8-47e3-a05c-e9ba221a7578",
+  "name": "Tarrian's Journal",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Book"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          {
+            "SacrificeMatching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Artifact",
+                    "Creature"
+                  ]
+                },
+                {
+                  "Not": {
+                    "Source": "Itself"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Sacrifice another artifact or creature: Draw a card. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          },
+          "Tap",
+          "DiscardHand"
+        ],
+        "targets": [],
+        "effect": {
+          "Transform": "This"
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}, {T}, Discard your hand: Transform Tarrian's Journal.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "double_faced": {
+    "kind": "Transforming",
+    "back": false,
+    "other_face": {
+      "oracle_id": "a75b02ba-b0c8-47e3-a05c-e9ba221a7578",
+      "name": "The Tomb of Aclazotz",
+      "mana_cost": null,
+      "colors": [],
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Cave"
+      ],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Activated": {
+            "costs": [
+              "Tap"
+            ],
+            "targets": [],
+            "effect": {
+              "ProduceMana": {
+                "mana": {
+                  "Fixed": [
+                    "Black"
+                  ]
+                },
+                "restriction": null,
+                "rider": null,
+                "persistent": false
+              }
+            },
+            "mana_ability": true,
+            "sorcery_speed": false,
+            "once_per_turn": false,
+            "from_graveyard": false,
+            "condition": null,
+            "text": null,
+            "once_ever": false
+          }
+        },
+        {
+          "Activated": {
+            "costs": [
+              "Tap"
+            ],
+            "targets": [],
+            "effect": {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "MayPlay": {
+                        "filter": {
+                          "zone": "Graveyard",
+                          "all": [
+                            {
+                              "Controller": "You"
+                            },
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            }
+                          ]
+                        },
+                        "cast_only": true,
+                        "free": false,
+                        "once_per_type": false,
+                        "condition": "PermissionUnusedThisTurn"
+                      }
+                    }
+                  },
+                  {
+                    "Static": {
+                      "GrantToPlayedThisWay": {
+                        "Static": {
+                          "EntersWithCounters": {
+                            "filter": {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Source": "Itself"
+                                }
+                              ]
+                            },
+                            "counter": {
+                              "Named": "finality"
+                            },
+                            "count": {
+                              "Fixed": 1
+                            },
+                            "condition": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Static": {
+                      "PlayedThisWayEntersAs": {
+                        "set_types": null,
+                        "add_types": [],
+                        "add_chosen_type": false,
+                        "set_subtypes": null,
+                        "add_subtypes": [
+                          "Vampire"
+                        ],
+                        "set_colors": null,
+                        "add_colors": [],
+                        "lose_all_abilities": false,
+                        "add_abilities": [],
+                        "set_base_pt": null,
+                        "set_base_power": null,
+                        "set_base_toughness": null,
+                        "base_pt_from_counters": null,
+                        "set_name": null
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "mana_ability": false,
+            "sorcery_speed": false,
+            "once_per_turn": false,
+            "from_graveyard": false,
+            "condition": null,
+            "text": "{T}: You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.",
+            "once_ever": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

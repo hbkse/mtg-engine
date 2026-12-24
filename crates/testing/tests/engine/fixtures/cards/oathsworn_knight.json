@@ -1,0 +1,97 @@
+{
+  "oracle_id": "16c293c8-bd1d-4db9-b197-da14f2f37cb1",
+  "name": "Oathsworn Knight",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Knight"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 4
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": "AttacksEachCombatIfAble"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Prevent": {
+          "combat": null,
+          "to": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              },
+              {
+                "Counter": "PlusOnePlusOne"
+              }
+            ]
+          },
+          "from": null,
+          "then": {
+            "RemoveCounters": {
+              "from": "This",
+              "counter": "PlusOnePlusOne",
+              "count": {
+                "Fixed": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

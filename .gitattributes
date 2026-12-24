@@ -1,0 +1,10 @@
+# Files that branches worked on side by side all append lines to, each line
+# independent of the others: keep both sides' lines on a merge instead of conflicting. The
+# card store's generated files (each shard's `src/lib.rs`, the token store's
+# `mod` declarations, the helpers' token constants) are rewritten by the
+# next build anyway.
+crates/cards/sets/*/src/lib.rs merge=union
+crates/cards/tokens/src/defs/mod.rs merge=union
+crates/cards/helpers/src/token_ids.rs merge=union
+crates/testing/tests/engine/main.rs merge=union
+tests/cards/main_*.rs merge=union

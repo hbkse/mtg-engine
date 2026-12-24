@@ -1,0 +1,6171 @@
+[
+ {
+  "oracle_id": "20dbfc9a-172e-4065-bfde-d40de3131787",
+  "id": "be8061c6-21b8-4146-8917-c73a82060ffe",
+  "lang": "en",
+  "name": "Will Kenrith",
+  "collector_number": "1",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Will",
+  "oracle_text": "+2: Until your next turn, up to two target creatures each have base power and toughness 0/3 and lose all abilities.\n−2: Target player draws two cards. Until your next turn, instant, sorcery, and planeswalker spells that player casts cost {2} less to cast.\n−8: Target player gets an emblem with \"Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy.\"\nPartner with Rowan Kenrith\nWill Kenrith can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e191976c-6ab1-4a23-aeb8-8a88bd4bd203",
+  "id": "789e690b-e4f3-499e-aa58-97c3b63b8d32",
+  "lang": "en",
+  "name": "Rowan Kenrith",
+  "collector_number": "2",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Rowan",
+  "oracle_text": "+2: During target player's next turn, each creature that player controls attacks if able.\n−2: Rowan Kenrith deals 3 damage to each tapped creature target player controls.\n−8: Target player gets an emblem with \"Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.\"\nPartner with Will Kenrith\nRowan Kenrith can be your commander.",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0e14f59f-021a-4ad3-a26b-8f79e680c426",
+  "id": "0c2bf475-9845-40ed-9f55-669325fb6183",
+  "lang": "en",
+  "name": "Regna, the Redeemer",
+  "collector_number": "3",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Partner with Krav, the Unredeemed (When this creature enters, target player may put Krav into their hand from their library, then shuffle.)\nFlying\nAt the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "316d49a0-620b-4942-a5e8-04cff15e6c01",
+  "id": "67bd3c49-ff73-4630-a4ee-c782f03e511d",
+  "lang": "en",
+  "name": "Krav, the Unredeemed",
+  "collector_number": "4",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Partner with Regna, the Redeemer (When this creature enters, target player may put Regna into their hand from their library, then shuffle.)\n{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "502849a6-8e65-40f3-b348-a41c4f939768",
+  "id": "76c33402-a022-4d2f-9a83-4b8ddc04e971",
+  "lang": "en",
+  "name": "Zndrsplt, Eye of Wisdom",
+  "collector_number": "5",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Homunculus",
+  "oracle_text": "Partner with Okaun, Eye of Chaos (When this creature enters, target player may put Okaun into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, draw a card.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6",
+  "id": "d53ee8c0-b27c-4556-b610-ff64edb7a18f",
+  "lang": "en",
+  "name": "Okaun, Eye of Chaos",
+  "collector_number": "6",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Cyclops Berserker",
+  "oracle_text": "Partner with Zndrsplt, Eye of Wisdom (When this creature enters, target player may put Zndrsplt into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, double Okaun's power and toughness until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6da4f16c-f187-479e-b19b-78a137b1abe5",
+  "id": "4a45a631-f899-4414-8e0a-64d987e9ba8b",
+  "lang": "en",
+  "name": "Virtus the Veiled",
+  "collector_number": "7",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Azra Assassin",
+  "oracle_text": "Partner with Gorm the Great (When this creature enters, target player may put Gorm into their hand from their library, then shuffle.)\nDeathtouch\nWhenever Virtus deals combat damage to a player, that player loses half their life, rounded up.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a7195e9f-53fa-4fb5-b1f1-099c0a772090",
+  "id": "41603938-9527-42fc-a870-b662c3871ae3",
+  "lang": "en",
+  "name": "Gorm the Great",
+  "collector_number": "8",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Giant Warrior",
+  "oracle_text": "Partner with Virtus the Veiled (When this creature enters, target player may put Virtus into their hand from their library, then shuffle.)\nVigilance\nGorm must be blocked if able, and Gorm must be blocked by two or more creatures if able.",
+  "power": "2",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b96b1341-0c15-4816-be2d-5cc98b2afb63",
+  "id": "5fa0404b-757a-4aee-bcd8-6150938d0fba",
+  "lang": "en",
+  "name": "Khorvath Brightflame",
+  "collector_number": "9",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Partner with Sylvia Brightspear (When this creature enters, target player may put Sylvia into their hand from their library, then shuffle.)\nFlying, haste\nKnights your team controls have flying and haste.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Haste",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "22a93a6d-fe58-4135-8ac2-6b92e9bb75a3",
+  "id": "ab2b349a-1555-4aaa-8302-28667404e630",
+  "lang": "en",
+  "name": "Sylvia Brightspear",
+  "collector_number": "10",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Partner with Khorvath Brightflame (When this creature enters, target player may put Khorvath into their hand from their library, then shuffle.)\nDouble strike\nDragons your team controls have double strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7683c2b2-a06f-4691-9cc5-1968dc032885",
+  "id": "5a7241f5-4d69-47fe-b037-95037008184c",
+  "lang": "en",
+  "name": "Pir, Imaginative Rascal",
+  "collector_number": "11",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human",
+  "oracle_text": "Partner with Toothy, Imaginary Friend (When this creature enters, target player may put Toothy into their hand from their library, then shuffle.)\nIf one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "41d6cce0-b852-4d0e-aee2-081df13dd9b8",
+  "id": "ebdf2f50-f69a-47c4-a75f-ff55781bb0c8",
+  "lang": "en",
+  "name": "Toothy, Imaginary Friend",
+  "collector_number": "12",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Illusion",
+  "oracle_text": "Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)\nWhenever you draw a card, put a +1/+1 counter on Toothy.\nWhen Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "33e9db5a-986d-4731-88c9-87de6f967db4",
+  "id": "959bb0f1-0af3-4070-9303-684a07edfcfa",
+  "lang": "en",
+  "name": "Blaring Recruiter",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Partner with Blaring Captain (When this creature enters, target player may put Blaring Captain into their hand from their library, then shuffle.)\n{2}{W}: Create a 1/1 white Warrior creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1675476c-25b1-46c2-81ce-fef9a2360bcc",
+  "id": "529ff592-88bd-4bab-8f6a-637bb08d9198",
+  "lang": "en",
+  "name": "Blaring Captain",
+  "collector_number": "14",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Azra Warrior",
+  "oracle_text": "Partner with Blaring Recruiter (When this creature enters, target player may put Blaring Recruiter into their hand from their library, then shuffle.)\nWhenever this creature attacks, attacking Warriors get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8ad2ecd5-2d50-4a54-a672-335d7e636a5a",
+  "id": "b57d518c-21bb-4451-8248-9ee838460c09",
+  "lang": "en",
+  "name": "Chakram Retriever",
+  "collector_number": "15",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "Partner with Chakram Slinger (When this creature enters, target player may put Chakram Slinger into their hand from their library, then shuffle.)\nWhenever you cast a spell during your turn, untap target creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5a2568fd-4c22-413e-87e2-a384002ded38",
+  "id": "3414b206-caff-4240-82ed-a1bb9c763d2f",
+  "lang": "en",
+  "name": "Chakram Slinger",
+  "collector_number": "16",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Partner with Chakram Retriever (When this creature enters, target player may put Chakram Retriever into their hand from their library, then shuffle.)\n{R}, {T}: This creature deals 2 damage to target player or planeswalker.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8d708573-10b8-44fb-b61b-9ad65e3eb465",
+  "id": "3d65c040-42f5-4ea0-a313-0e2b364e55df",
+  "lang": "en",
+  "name": "Soulblade Corrupter",
+  "collector_number": "17",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Partner with Soulblade Renewer (When this creature enters, target player may put Soulblade Renewer into their hand from their library, then shuffle.)\nDeathtouch\nWhenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7ccc2740-e659-452d-95e8-5dee958322fa",
+  "id": "8897c406-fdec-44af-bc66-eacf245874a8",
+  "lang": "en",
+  "name": "Soulblade Renewer",
+  "collector_number": "18",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Partner with Soulblade Corrupter (When this creature enters, target player may put Soulblade Corrupter into their hand from their library, then shuffle.)\nWhen this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support",
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a03059dd-f499-407a-9346-6710b0468202",
+  "id": "d83064ae-a4ce-445d-9cb3-a7ae9270cca9",
+  "lang": "en",
+  "name": "Impetuous Protege",
+  "collector_number": "19",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Partner with Proud Mentor (When this creature enters, target player may put Proud Mentor into their hand from their library, then shuffle.)\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among tapped creatures your opponents control.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9ad114d8-2123-4267-b30b-6f4e755bb0de",
+  "id": "a41ff277-d465-4e30-8291-3d5ca5763cff",
+  "lang": "en",
+  "name": "Proud Mentor",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Partner with Impetuous Protege (When this creature enters, target player may put Impetuous Protege into their hand from their library, then shuffle.)\n{W}, {T}: Tap target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "24f1f0e9-8c9b-4f32-95ec-7af883bbeef4",
+  "id": "2c7e9d68-d419-4ec5-97e9-2478ecb7007f",
+  "lang": "en",
+  "name": "Ley Weaver",
+  "collector_number": "21",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Partner with Lore Weaver (When this creature enters, target player may put Lore Weaver into their hand from their library, then shuffle.)\n{T}: Untap two target lands.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "040f6f11-7fbe-4635-b935-442e41f1e704",
+  "id": "f3366998-5ea0-4dcd-bf2a-f654b1c68e93",
+  "lang": "en",
+  "name": "Lore Weaver",
+  "collector_number": "22",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Partner with Ley Weaver (When this creature enters, target player may put Ley Weaver into their hand from their library, then shuffle.)\n{5}{U}{U}: Target player draws two cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6a23963c-21dc-4d21-8d28-5abad7f859a1",
+  "id": "60a24826-55fc-4b1b-98bf-3204ad852765",
+  "lang": "en",
+  "name": "Arena Rector",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature dies, you may exile it. If you do, search your library for a planeswalker card, put it onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a4499cf9-04a0-45c5-9c73-19f8e7e95da6",
+  "id": "35bb9e4e-3cfb-4794-bd03-04840b5fe1dc",
+  "lang": "en",
+  "name": "Aurora Champion",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Whenever this creature attacks, if your team controls another Warrior, tap target creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "909ff4a8-8bdd-4478-bd43-ce5175a02d68",
+  "id": "b11d200b-4bf0-4510-8bdb-9de310516286",
+  "lang": "en",
+  "name": "Brightling",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "{W}: This creature gains vigilance until end of turn.\n{W}: This creature gains lifelink until end of turn.\n{W}: Return this creature to its owner's hand.\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "05d2b89b-acc4-4289-95a3-a09ebb23a5d6",
+  "id": "e18146f9-369c-41c8-8a1d-7737edd2c18e",
+  "lang": "en",
+  "name": "Bring Down",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Assist (Another player can pay up to {3} of this spell's cost.)\nDestroy target creature with power 4 or greater.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "cb9210eb-f5cb-430d-b893-b1d814117043",
+  "id": "98689a75-aa88-4c83-8104-0352b829503e",
+  "lang": "en",
+  "name": "Dwarven Lightsmith",
+  "collector_number": "27",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dwarf Cleric",
+  "oracle_text": "Assist (Another player can pay up to {5} of this spell's cost.)\nWhen this creature enters, creatures your team controls get +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d160887f-f78e-4a66-9766-0b7dd852a784",
+  "id": "cc7c73fd-e5f8-40e6-97ed-bfff0d6cf8d8",
+  "lang": "en",
+  "name": "Jubilant Mascot",
+  "collector_number": "28",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Homunculus",
+  "oracle_text": "At the beginning of combat on your turn, you may pay {3}{W}. If you do, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "337287d6-cd22-4b70-8bbb-318e3cf91bee",
+  "id": "85b09595-0d81-4cc0-872f-9a6fb539298b",
+  "lang": "en",
+  "name": "Play of the Game",
+  "collector_number": "29",
+  "mana_cost": "{6}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nExile all nonland permanents.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b594f7f1-1db7-46e9-bbc7-42ccc16ce9a1",
+  "id": "3ea0c6c5-f782-40bf-a0c9-ee7e97963146",
+  "lang": "en",
+  "name": "Regna's Sanction",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, choose friend or foe. Each friend puts a +1/+1 counter on each creature they control. Each foe chooses one untapped creature they control, then taps the rest.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "aaf6d66b-67b1-43f1-a8bf-db83644f7d04",
+  "id": "89d87407-7f92-47d6-bd89-69f39e0e0820",
+  "lang": "en",
+  "name": "Skystreamer",
+  "collector_number": "31",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Assist (Another player can pay up to {4} of this spell's cost.)\nFlying\nWhen this creature enters, target player gains 4 life.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "36b19ec0-d581-4213-bfae-1d7808a2f60d",
+  "id": "baef97c2-9b1e-470f-8aeb-a64ef0e66eaa",
+  "lang": "en",
+  "name": "Together Forever",
+  "collector_number": "32",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, support 2. (Put a +1/+1 counter on each of up to two target creatures.)\n{1}: Choose target creature with a counter on it. When that creature dies this turn, return that card to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7dbf5f59-1246-4156-bb21-090cfddd9111",
+  "id": "6b2441e0-06f6-4455-8fa8-a34c3e241a56",
+  "lang": "en",
+  "name": "Arcane Artisan",
+  "collector_number": "33",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{U}, {T}: Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that player creates a token that's a copy of that card.\nWhen this creature leaves the battlefield, exile all tokens created with it at the beginning of the next end step.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "cbf68ddd-596f-4b2d-b93c-3b7976ba4d37",
+  "id": "64019dd4-b00b-4521-a869-e302f23167da",
+  "lang": "en",
+  "name": "Fumble",
+  "collector_number": "34",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Gain control of all Auras and Equipment that were attached to it, then attach them to another creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "02746b0e-3ef9-46c0-9517-6c52c2905d0b",
+  "id": "bc068891-c251-4eee-b5ca-342d9df33bdc",
+  "lang": "en",
+  "name": "Game Plan",
+  "collector_number": "35",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Assist (Another player can pay up to {5} of this spell's cost.)\nEach player shuffles their hand and graveyard into their library, then draws seven cards. Exile Game Plan.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "81776a16-bf38-450b-995b-beb29121cab2",
+  "id": "202e69fd-fdf6-4b40-815b-107049e19edf",
+  "lang": "en",
+  "name": "Huddle Up",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Assist (Another player can pay up to {2} of this spell's cost.)\nTwo target players each draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3a536065-d62a-44c9-886b-84209b6bce57",
+  "id": "0b247847-25d9-4220-bd7b-1db9df445ec8",
+  "lang": "en",
+  "name": "Nimbus Champion",
+  "collector_number": "37",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar Warrior",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may return target creature to its owner's hand if that creature's power is less than or equal to the number of Warriors your team controls.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "431b2e52-1290-47b1-920d-2c1817553d96",
+  "id": "8b457672-902b-42c0-9d53-a3c21be2f500",
+  "lang": "en",
+  "name": "Out of Bounds",
+  "collector_number": "38",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Assist (Another player can pay up to {3} of this spell's cost.)\nCounter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "04472c4f-0df3-4de8-9cc2-882d95b822be",
+  "id": "ae11adef-57b1-4f39-951b-cd4d5c0a0b80",
+  "lang": "en",
+  "name": "Saltwater Stalwart",
+  "collector_number": "39",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Merfolk Warrior",
+  "oracle_text": "Whenever this creature deals damage to an opponent, target player draws a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5ca0f4f3-6133-4f53-9124-f63942796a07",
+  "id": "2e6c52da-efc8-4279-b6b5-01e490bcb035",
+  "lang": "en",
+  "name": "Soaring Show-Off",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Warrior",
+  "oracle_text": "Flying\nWhen this creature enters, each player draws a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "47a785ed-8095-4685-8daa-02c4e2b0ffcd",
+  "id": "74b4c336-5d4c-4bc5-b82a-35084a6ad808",
+  "lang": "en",
+  "name": "Spellseeker",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1fd4204f-f627-4919-9d48-79b172f4560e",
+  "id": "87ba22f6-5299-46c3-bd01-9140634e60ea",
+  "lang": "en",
+  "name": "Spellweaver Duo",
+  "collector_number": "42",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nWhen this creature enters, you may return target tapped creature to its owner's hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7aacfc42-be6c-46a8-b474-f43a1b6b2ef8",
+  "id": "17eed02c-e2af-4642-b411-1b20494109a7",
+  "lang": "en",
+  "name": "Zndrsplt's Judgment",
+  "collector_number": "43",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe returns a creature they control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9c36760b-57c5-488b-afc9-ef141942c6ab",
+  "id": "11d8b7ac-fb65-4496-9d9f-184fa8ad8012",
+  "lang": "en",
+  "name": "Archfiend of Despair",
+  "collector_number": "44",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nYour opponents can't gain life.\nAt the beginning of each end step, each opponent loses life equal to the life that player lost this turn. (Damage causes loss of life.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "37c1de8d-30d6-4b08-9368-279cf66d3e85",
+  "id": "8750abff-ae70-4abe-a51a-b93f71b48ef1",
+  "lang": "en",
+  "name": "Bloodborn Scoundrels",
+  "collector_number": "45",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire Rogue",
+  "oracle_text": "Assist (Another player can pay up to {5} of this spell's cost.)\nWhen this creature enters, target opponent loses 2 life and you gain 2 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9991c9f2-cb6e-4cfe-a3b7-650212454195",
+  "id": "062fe308-f892-446d-8f85-f6e77bb00977",
+  "lang": "en",
+  "name": "Fan Favorite",
+  "collector_number": "46",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Assist (Another player can pay up to {3} of this spell's cost.)\n{2}: This creature gets +1/+1 until end of turn. Any player may activate this ability.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "dea311c3-9be3-4059-a206-5fbbdca4d6c9",
+  "id": "10d01449-3e4e-44ef-90aa-9489c86c57df",
+  "lang": "en",
+  "name": "Gang Up",
+  "collector_number": "47",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Assist (Another player can pay up to {X} of this spell's cost. You choose the value of X.)\nDestroy target creature with power X or less.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "2cee861f-d28c-47e6-baee-2da9b7fa89d8",
+  "id": "dcbfc305-f3b3-4f8f-b18f-bb7af01a39a4",
+  "lang": "en",
+  "name": "Inner Demon",
+  "collector_number": "48",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has flying, and is a Demon in addition to its other types.\nWhen this Aura enters, all non-Demon creatures get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "028dcef2-3de9-4dde-ba17-f9e077b3190d",
+  "id": "1f994e2b-1784-4bb7-9784-ac2de600cf5f",
+  "lang": "en",
+  "name": "Mindblade Render",
+  "collector_number": "49",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Azra Warrior",
+  "oracle_text": "Whenever your opponents are dealt combat damage, if any of that damage was dealt by a Warrior, you draw a card and you lose 1 life.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "836bfcad-014a-40cc-ab79-906fcab723a0",
+  "id": "2c0c1f54-3868-4009-b0eb-de787cd7e5cc",
+  "lang": "en",
+  "name": "Sickle Dancer",
+  "collector_number": "50",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Whenever this creature attacks, if your team controls another Warrior, this creature gets +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3db00947-d568-45d7-82cd-b54b4fcb1312",
+  "id": "6714197d-7420-43a1-8b08-4e1fd6355b54",
+  "lang": "en",
+  "name": "Stunning Reversal",
+  "collector_number": "51",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.\nExile Stunning Reversal.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8ac09649-3b6c-40fa-81f8-583384c9e0bb",
+  "id": "7c2a6f9c-49c4-433c-9269-fb075f2e0902",
+  "lang": "en",
+  "name": "Thrasher Brute",
+  "collector_number": "52",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "Whenever this creature or another Warrior your team controls enters, target opponent loses 1 life and you gain 1 life.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "2a114ff8-fa7d-41b8-b412-6232fbb68efc",
+  "id": "20b4d2f6-c49c-45d7-b172-2628d336e843",
+  "lang": "en",
+  "name": "Thrilling Encore",
+  "collector_number": "53",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Put onto the battlefield under your control all creature cards in all graveyards that were put there from the battlefield this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1c2d6b55-653a-41fd-8a5e-6463a992640b",
+  "id": "73f2e058-c1a8-4a66-b1da-1b3885c6736f",
+  "lang": "en",
+  "name": "Virtus's Maneuver",
+  "collector_number": "54",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ac4d065e-7eb6-4224-8a7c-e57f2c1a2733",
+  "id": "dc5ade73-12bc-46da-8dd4-3d4468858934",
+  "lang": "en",
+  "name": "Azra Bladeseeker",
+  "collector_number": "55",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Azra Warrior",
+  "oracle_text": "When this creature enters, each player on your team may discard a card, then each player who discarded a card this way draws a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "40ab2b22-9cf6-4a73-a05f-6ce496d10bf7",
+  "id": "e21aa266-4264-4e02-9403-02930e641573",
+  "lang": "en",
+  "name": "Bonus Round",
+  "collector_number": "56",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d5a7412a-2258-4d3e-9e0f-a150cc69081e",
+  "id": "f0270fed-4591-4111-a95f-91d4a0ab0d14",
+  "lang": "en",
+  "name": "Bull-Rush Bruiser",
+  "collector_number": "57",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Warrior",
+  "oracle_text": "Whenever this creature attacks, if your team controls another Warrior, this creature gains first strike until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "18543bb3-14f9-45a0-8ed3-5f11832527d9",
+  "id": "88cf8e2b-482e-4d40-a8d7-1a74cec3d983",
+  "lang": "en",
+  "name": "Cheering Fanatic",
+  "collector_number": "58",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Whenever this creature attacks, choose a card name. Spells with the chosen name cost {1} less to cast this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c3575cf9-847a-472c-94b3-ef70712c297d",
+  "id": "39107560-58d5-4a7d-84a0-df26f89856b4",
+  "lang": "en",
+  "name": "Khorvath's Fury",
+  "collector_number": "59",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f19a8c7e-1552-4786-a403-dd51c5cb2a7d",
+  "id": "8465c5dd-c246-49e4-89bf-18e022816162",
+  "lang": "en",
+  "name": "Lava-Field Overlord",
+  "collector_number": "60",
+  "mana_cost": "{7}{R}{R}",
+  "cmc": 9.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Assist (Another player can pay up to {7} of this spell's cost.)\nFlying\nWhen this creature enters, it deals 4 damage to target creature an opponent controls.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "88f6575d-a6cb-4b2c-90dd-c6239f3c6e4d",
+  "id": "ef9d02dc-4cb2-4ae1-84c3-e70aeb3c29ff",
+  "lang": "en",
+  "name": "Magma Hellion",
+  "collector_number": "61",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Hellion",
+  "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nTrample, haste",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Assist",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "09619943-6aec-4080-ace5-a0c6ebb23f1c",
+  "id": "2cb1d1da-6077-46b5-8c63-39882b8016f2",
+  "lang": "en",
+  "name": "Najeela, the Blade-Blossom",
+  "collector_number": "62",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Warrior",
+  "oracle_text": "Whenever a Warrior attacks, you may have its controller create a 1/1 white Warrior creature token that's tapped and attacking.\n{W}{U}{B}{R}{G}: Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "84904dd3-8987-47c2-b508-f87519157b00",
+  "id": "2d25baa1-4794-4bed-bf0c-7d99f39f9656",
+  "lang": "en",
+  "name": "Stadium Vendors",
+  "collector_number": "63",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, choose a player. That player adds two mana of any one color they choose.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6807167a-e290-4259-940e-3cbbfa75d0a1",
+  "id": "bb90e4b8-8f66-45f0-a457-a081f2ff231c",
+  "lang": "en",
+  "name": "Stolen Strategy",
+  "collector_number": "64",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5e26a688-67d7-48a5-8862-653851bf3784",
+  "id": "cc2d644f-6fb9-406b-ba57-a9b3d1c9646b",
+  "lang": "en",
+  "name": "Bramble Sovereign",
+  "collector_number": "65",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0f10f9d1-f9f9-4356-9208-0f21f44bfb97",
+  "id": "68222ab7-7b9c-43e5-b80e-db643d80a6d9",
+  "lang": "en",
+  "name": "Charging Binox",
+  "collector_number": "66",
+  "mana_cost": "{7}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Assist (Another player can pay up to {7} of this spell's cost.)\nTrample",
+  "power": "7",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Assist",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "037eccdb-21c3-4048-af4f-b25dcbe99134",
+  "id": "d7703507-e7f1-47fd-97f3-ef6319b807a8",
+  "lang": "en",
+  "name": "Combo Attack",
+  "collector_number": "67",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Two target creatures your team controls each deal damage equal to their power to target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "21302f37-0632-4202-9823-f08c5aec016e",
+  "id": "94ae9160-5bc0-4162-8ea6-ef11c387c195",
+  "lang": "en",
+  "name": "The Crowd Goes Wild",
+  "collector_number": "68",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Assist (Another player can pay up to {X} of this spell's cost. You choose the value of X.)\nSupport X. (Put a +1/+1 counter on each of up to X target creatures.)\nEach creature with a +1/+1 counter on it gains trample until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support",
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e7c0052e-6dda-4fcf-9368-7749aa9b9c5c",
+  "id": "0cee6784-3171-4f28-af3d-f7993bc45303",
+  "lang": "en",
+  "name": "Decorated Champion",
+  "collector_number": "69",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Whenever another Warrior your team controls enters, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fb084141-cb80-479e-b5d4-114c1f31eb6c",
+  "id": "59ea095b-af0e-4178-b6f4-816abb635fc0",
+  "lang": "en",
+  "name": "Generous Patron",
+  "collector_number": "70",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Advisor",
+  "oracle_text": "When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)\nWhenever you put one or more counters on a creature you don't control, draw a card.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "34fd52c1-3d81-4005-b826-eeefbd7fd874",
+  "id": "ab8935b1-ec87-4330-9952-9ef8cd344531",
+  "lang": "en",
+  "name": "Grothama, All-Devouring",
+  "collector_number": "71",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Wurm",
+  "oracle_text": "Other creatures have \"Whenever this creature attacks, you may have it fight Grothama, All-Devouring.\"\nWhen Grothama leaves the battlefield, each player draws cards equal to the amount of damage dealt to Grothama this turn by sources they controlled.",
+  "power": "10",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "794ad296-4718-45b7-ab85-6ae45903ada7",
+  "id": "b9f143f7-77e8-43c3-9da6-0d71d446a349",
+  "lang": "en",
+  "name": "Jungle Wayfinder",
+  "collector_number": "72",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "When this creature enters, each player may search their library for a basic land card, reveal it, put it into their hand, then shuffle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "01c2b66a-66d1-4282-a078-b1fa737c57f4",
+  "id": "b816ce6e-d876-4c6d-83ed-e3887dcfa5d5",
+  "lang": "en",
+  "name": "Pir's Whim",
+  "collector_number": "73",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "baff00b8-b109-4e31-942b-38aeb1e45ab2",
+  "id": "c43f47e3-ebb8-4d6e-a00c-4c190e2d3daf",
+  "lang": "en",
+  "name": "Archon of Valor's Reach",
+  "collector_number": "74",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Archon",
+  "oracle_text": "Flying, vigilance, trample\nAs this creature enters, choose artifact, enchantment, instant, sorcery, or planeswalker.\nPlayers can't cast spells of the chosen type.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "457470db-e664-4ca3-84ec-6cec2d4ae906",
+  "id": "7f5e6a5a-18ee-438f-ab16-694e19a2410e",
+  "lang": "en",
+  "name": "Azra Oddsmaker",
+  "collector_number": "75",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Azra Warrior",
+  "oracle_text": "At the beginning of combat on your turn, you may discard a card. If you do, choose a creature. Whenever that creature deals combat damage to a player this turn, you draw two cards.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b01465ea-cab9-4a59-81a6-8db4648b89f4",
+  "id": "87e2ee71-293d-452b-89a5-b15990186f5b",
+  "lang": "en",
+  "name": "Last One Standing",
+  "collector_number": "76",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a creature at random, then destroy the rest.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "14613521-a939-426e-9bd5-183186b51583",
+  "id": "f654a0de-50aa-448d-9bad-0870b32a0a49",
+  "lang": "en",
+  "name": "Rushblade Commander",
+  "collector_number": "77",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Azra Warrior",
+  "oracle_text": "Warriors your team controls have haste.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "993bc179-4e24-4161-866f-5e146cbdd2f5",
+  "id": "d26a4969-410c-4402-889e-d3623e1cb57c",
+  "lang": "en",
+  "name": "Vampire Charmseeker",
+  "collector_number": "78",
+  "mana_cost": "{6}{U}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Vampire Wizard",
+  "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nFlying\nWhen this creature enters, return target instant, sorcery, or creature card from a graveyard to its owner's hand.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Assist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "49b86b51-e1ef-4e27-84d2-66166481e0a5",
+  "id": "25d9500e-a536-4f8e-bfdd-6cb08f709890",
+  "lang": "en",
+  "name": "Sentinel Tower",
+  "collector_number": "79",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an instant or sorcery spell is cast during your turn, this artifact deals damage to any target equal to 1 plus the number of instant and sorcery spells cast before that spell this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "be8b36ce-52c1-4ca0-9141-4c9a80dca3ea",
+  "id": "9f24a267-ae8d-4889-8875-7c7cb901d36d",
+  "lang": "en",
+  "name": "Victory Chimes",
+  "collector_number": "80",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Untap this artifact during each other player's untap step.\n{T}: A player of your choice adds {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "761cb262-f83b-4a99-9345-b773182a7671",
+  "id": "21865ed6-5edd-41f4-9ae0-f501872d91dc",
+  "lang": "en",
+  "name": "Bountiful Promenade",
+  "collector_number": "81",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "819e1765-8325-4e6f-89c1-63ea86de369f",
+  "id": "81298b0b-9d47-4777-998e-0c17821ef536",
+  "lang": "en",
+  "name": "Luxury Suite",
+  "collector_number": "82",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "bd004c9d-771e-4e63-a97d-a2259c096af8",
+  "id": "63b9efd6-0709-4d4b-a907-d8a77ec1a327",
+  "lang": "en",
+  "name": "Morphic Pool",
+  "collector_number": "83",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "672e190d-8ea0-4a2e-b74f-5d35304631e4",
+  "id": "080aebe8-535e-4632-b733-8aba98abff22",
+  "lang": "en",
+  "name": "Sea of Clouds",
+  "collector_number": "84",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "45fe016e-1a09-410c-bbe3-4663ba06c5b7",
+  "id": "64943615-7543-4acd-a884-22ece8f0ed3e",
+  "lang": "en",
+  "name": "Spire Garden",
+  "collector_number": "85",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "248dcf69-b99e-4a71-b9b3-7fd865f873ab",
+  "id": "807f4edf-a961-4f52-a44e-abde0fd35722",
+  "lang": "en",
+  "name": "Angel of Retribution",
+  "collector_number": "86",
+  "mana_cost": "{6}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, first strike",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e66b12ff-45da-46dc-9148-bd8ea9b7fde0",
+  "id": "d9e966cb-bb42-49d8-b351-114619b31497",
+  "lang": "en",
+  "name": "Angelic Chorus",
+  "collector_number": "87",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control enters, you gain life equal to its toughness.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e5e04968-d9b7-4bd5-b826-be9502360cd3",
+  "id": "27534f38-5c21-4bad-84eb-0145a5ea682e",
+  "lang": "en",
+  "name": "Angelic Gift",
+  "collector_number": "88",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a06c7c1a-8534-40fb-8bb8-59f8f2530567",
+  "id": "5266595d-5320-4dea-8e4a-dd6c1a032871",
+  "lang": "en",
+  "name": "Battle Mastery",
+  "collector_number": "89",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has double strike. (It deals both first-strike and regular combat damage.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f688863f-b8eb-4143-8ea5-0b234cc91bd0",
+  "id": "2f7e5122-89ff-4a25-96a5-fee5f96da7f2",
+  "lang": "en",
+  "name": "Champion of Arashin",
+  "collector_number": "90",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dog Warrior",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a30907c0-fbde-4fd3-a8c7-f304305fcea7",
+  "id": "35c69ff9-00f1-4c65-9f73-90775bf9885a",
+  "lang": "en",
+  "name": "Doomed Traveler",
+  "collector_number": "91",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0a44da1d-7914-4592-a00f-7e40e0d07f91",
+  "id": "a00b9b2f-4cd8-4c36-a2b2-40673dfb9f39",
+  "lang": "en",
+  "name": "Expedition Raptor",
+  "collector_number": "92",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "2bfc7467-1316-43d3-9ca6-ff36cc2de607",
+  "id": "b17a0634-bb6b-4aaa-8e20-43b47d250aa4",
+  "lang": "en",
+  "name": "Kor Spiritdancer",
+  "collector_number": "93",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Wizard",
+  "oracle_text": "This creature gets +2/+2 for each Aura attached to it.\nWhenever you cast an Aura spell, you may draw a card.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d2d9ecea-7925-420e-98b9-2f87f41f387c",
+  "id": "810a3792-a689-4849-bc14-fb3c71153aba",
+  "lang": "en",
+  "name": "Land Tax",
+  "collector_number": "94",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6f4848d4-a5dc-4c71-955c-ad2b1cbb7ede",
+  "id": "76724f0d-d588-4043-9fe9-f741599fd214",
+  "lang": "en",
+  "name": "Lightwalker",
+  "collector_number": "95",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "This creature has flying as long as it has a +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a8f53018-c496-41f3-bc3f-3c4703b9e4e1",
+  "id": "6f883c9b-c9c0-4777-b0a4-186620243f02",
+  "lang": "en",
+  "name": "Long Road Home",
+  "collector_number": "96",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3b7b862a-7edd-4e96-b4b9-f7113b4c93f9",
+  "id": "e17387be-de9e-4006-851c-7dfdde693e69",
+  "lang": "en",
+  "name": "Loyal Pegasus",
+  "collector_number": "97",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying\nThis creature can't attack or block alone.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7a5789b3-68a2-4079-8ec5-3b5e1d2c739b",
+  "id": "9ec68ca8-a7d3-47d5-91cf-6806f3709e7a",
+  "lang": "en",
+  "name": "Mangara of Corondor",
+  "collector_number": "98",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "{T}: Exile Mangara and target permanent.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f5430b0e-e77f-47b8-ae6d-30bcff4d7e35",
+  "id": "87c1d85d-b2b8-4c9d-84fa-2566b14cb5ea",
+  "lang": "en",
+  "name": "Midnight Guard",
+  "collector_number": "99",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever another creature enters, untap this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a3055ae8-990d-495a-9cb5-971407990cfa",
+  "id": "0a4eff8a-ffb0-4d6c-b942-fe417d3283aa",
+  "lang": "en",
+  "name": "Oreskos Explorer",
+  "collector_number": "100",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Scout",
+  "oracle_text": "When this creature enters, search your library for up to X Plains cards, where X is the number of players who control more lands than you. Reveal those cards, put them into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+  "id": "73d4f469-ff5c-4122-a254-2a4a2b1b7bf7",
+  "lang": "en",
+  "name": "Pacifism",
+  "collector_number": "101",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "20e65887-c68c-4dc0-b74b-9ce093f40b06",
+  "id": "45385c8e-fff9-46e7-97e8-f946306b5147",
+  "lang": "en",
+  "name": "Raptor Companion",
+  "collector_number": "102",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "cf35ec1e-11e2-4028-89df-9755fd6772bf",
+  "id": "9671c116-98cb-43b4-ace2-1e4f51a4a4c6",
+  "lang": "en",
+  "name": "Rebuke",
+  "collector_number": "103",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e31510d5-b74e-4a8d-94e8-8bd098cac3c7",
+  "id": "d2ef5a76-e91c-4687-8323-7436ced35153",
+  "lang": "en",
+  "name": "Royal Trooper",
+  "collector_number": "104",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature blocks, it gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "4ffa7cc8-4774-430d-b898-5bd26366e124",
+  "id": "f18c12df-cbd4-41c3-9b0f-bd8dcdfea490",
+  "lang": "en",
+  "name": "Shoulder to Shoulder",
+  "collector_number": "105",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f277b082-dfc8-45c6-bab5-b63cd218224c",
+  "id": "c5fd3131-a37f-427e-9d4c-08c125ac767a",
+  "lang": "en",
+  "name": "Silverchase Fox",
+  "collector_number": "106",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fox",
+  "oracle_text": "{1}{W}, Sacrifice this creature: Exile target enchantment.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "aff51c27-fb61-41b3-a7ea-7092cd280c63",
+  "id": "e30d14b8-b431-4764-9b30-f511bd40fd08",
+  "lang": "en",
+  "name": "Solemn Offering",
+  "collector_number": "107",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or enchantment. You gain 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "414c97a3-cf31-4145-a431-3b1ad4343947",
+  "id": "337f8889-d814-4422-ac6e-1416e5e4d4d1",
+  "lang": "en",
+  "name": "Sparring Mummy",
+  "collector_number": "108",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, untap target creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "85eddd5e-1117-4d58-ac47-ba651050550f",
+  "id": "cca16c1b-92e1-40f5-9d1f-8106ab03d2f9",
+  "lang": "en",
+  "name": "Steppe Glider",
+  "collector_number": "109",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying, vigilance\n{1}{W}: Target creature with a +1/+1 counter on it gains flying and vigilance until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+  "id": "6ff9af62-1895-465a-b1f3-61f0d8318958",
+  "lang": "en",
+  "name": "Swords to Plowshares",
+  "collector_number": "110",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "61e2d557-f08d-489b-94c8-aff87e5189f9",
+  "id": "e707c745-0bb1-4a85-83c1-be97131bf488",
+  "lang": "en",
+  "name": "Take Up Arms",
+  "collector_number": "111",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Create three 1/1 white Warrior creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e42cd4da-f049-4304-a16f-911769985e6c",
+  "id": "6186835f-7e7f-4342-b981-f97f8f9f49df",
+  "lang": "en",
+  "name": "Tandem Tactics",
+  "collector_number": "112",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Up to two target creatures each get +1/+2 until end of turn. You gain 2 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "43c449d1-51a9-45e0-8102-823a6811ff54",
+  "id": "1ff8671d-4da4-4dc2-a8c4-d695ff1aca0f",
+  "lang": "en",
+  "name": "Benthic Giant",
+  "collector_number": "113",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8ef3dd68-f6a1-43b9-8837-40b326019b1b",
+  "id": "bdedbb84-7abe-420d-8429-c2d77ee0ae36",
+  "lang": "en",
+  "name": "Call to Heel",
+  "collector_number": "114",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Its controller draws a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1",
+  "id": "263c47d3-7804-47db-b8a1-4a1dc3837dff",
+  "lang": "en",
+  "name": "Claustrophobia",
+  "collector_number": "115",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "979e670e-bbd8-4595-8d9d-ad1c0bc422e3",
+  "id": "0389a652-4ca8-45ab-ab3f-624c8f2626f7",
+  "lang": "en",
+  "name": "Coralhelm Guide",
+  "collector_number": "116",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Scout Ally",
+  "oracle_text": "{4}{U}: Target creature can't be blocked this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3a2bb47d-228d-499e-a34b-9e10d99e9b2c",
+  "id": "8efa098b-9e52-4a5e-9554-007c5b1efdca",
+  "lang": "en",
+  "name": "Fog Bank",
+  "collector_number": "117",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying\nPrevent all combat damage that would be dealt to and dealt by this creature.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9400e348-b0c6-4aa3-b92c-1fbc8bc3baf9",
+  "id": "781f9dee-f246-4ea5-a829-79c23a097ffb",
+  "lang": "en",
+  "name": "Frost Lynx",
+  "collector_number": "118",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Cat",
+  "oracle_text": "When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01",
+  "id": "895c961f-61cf-49e8-9b80-97140a5de19a",
+  "lang": "en",
+  "name": "Impulse",
+  "collector_number": "119",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6103f294-f920-4307-af80-d44cc71167fd",
+  "id": "5a05eda9-0cfe-4a28-9f98-9f95c6fdba76",
+  "lang": "en",
+  "name": "Kitesail Corsair",
+  "collector_number": "120",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "This creature has flying as long as it's attacking.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "08e6c786-d553-4c23-9137-cfad84146739",
+  "id": "cc1f65c8-4941-41ac-9340-f741725ec71c",
+  "lang": "en",
+  "name": "Kraken Hatchling",
+  "collector_number": "121",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kraken",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "cd11c27b-9368-4622-bc5a-2e0b993cc42b",
+  "id": "f557a8f6-1b1f-493b-a064-f14fbdb8e0f4",
+  "lang": "en",
+  "name": "Mystic Confluence",
+  "collector_number": "122",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose three. You may choose the same mode more than once.\n• Counter target spell unless its controller pays {3}.\n• Return target creature to its owner's hand.\n• Draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "id": "fbd28be5-c493-433a-a19f-cace2214b83e",
+  "lang": "en",
+  "name": "Negate",
+  "collector_number": "123",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3d529824-8e82-4c44-8e28-ed3419740c11",
+  "id": "fbb41d25-b65b-4570-8523-ffb11779708f",
+  "lang": "en",
+  "name": "Nimbus of the Isles",
+  "collector_number": "124",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "43d7fcf3-acc2-4e9b-a466-c73b1b6c58af",
+  "id": "a026c260-eb95-4aa9-8310-73a4c4a453dd",
+  "lang": "en",
+  "name": "Omenspeaker",
+  "collector_number": "125",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1f544a9f-c238-4858-be19-d6cd7d023dcc",
+  "id": "49233196-82e4-44c4-86f0-6eb2db7293a3",
+  "lang": "en",
+  "name": "Opportunity",
+  "collector_number": "126",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws four cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3f1f27ca-15e6-4ac6-8bd3-1e6b3ca00857",
+  "id": "533d455a-88c9-4e41-b31e-5dcf821c6f6f",
+  "lang": "en",
+  "name": "Oracle's Insight",
+  "collector_number": "127",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: Scry 1, then draw a card.\" (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0bd67481-6bd9-48d6-92bd-8933b5ea1eae",
+  "id": "fbe5d85f-bfd3-49e1-a943-ed1ade6bb2a2",
+  "lang": "en",
+  "name": "Peregrine Drake",
+  "collector_number": "128",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature enters, untap up to five lands.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "23745133-e5e2-4ce3-b94a-73d0d3d8a013",
+  "id": "93044619-0c1e-4e42-a654-a8869c73f8c5",
+  "lang": "en",
+  "name": "Phantom Warrior",
+  "collector_number": "129",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion Warrior",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "604aded2-64c2-4474-b5b7-8c83e0e3fe76",
+  "id": "2e79bf8d-0248-49ff-adc2-3b735cbffc10",
+  "lang": "en",
+  "name": "Reckless Scholar",
+  "collector_number": "130",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Target player draws a card, then discards a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5881aac2-4f31-45cb-bdb5-64a29ec23316",
+  "id": "0d4a3eb3-8b28-49f7-a06c-eae26da6026b",
+  "lang": "en",
+  "name": "Sower of Temptation",
+  "collector_number": "131",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Faerie Wizard",
+  "oracle_text": "Flying\nWhen this creature enters, gain control of target creature for as long as this creature remains on the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "38877c68-b69b-4ee1-8e8f-5137a184a8f7",
+  "id": "72122836-a2f3-4001-9f08-93a7bf011ab1",
+  "lang": "en",
+  "name": "Spell Snare",
+  "collector_number": "132",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value 2.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "68227969-39cf-42cf-b3b8-cf8a04647d7e",
+  "id": "594c2f20-3e46-4cc6-a17c-ea1283e6d167",
+  "lang": "en",
+  "name": "Switcheroo",
+  "collector_number": "133",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exchange control of two target creatures.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "331b44e4-cf08-44f4-8afd-a7374e5dc5ed",
+  "id": "9a7c2716-35ab-411d-8456-267e09833358",
+  "lang": "en",
+  "name": "Tidespout Tyrant",
+  "collector_number": "134",
+  "mana_cost": "{5}{U}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nWhenever you cast a spell, return target permanent to its owner's hand.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e0462a2c-fb88-495f-813b-6476ee3e62bb",
+  "id": "8ccc3190-3220-4f23-b7aa-421e7ed104e9",
+  "lang": "en",
+  "name": "Totally Lost",
+  "collector_number": "135",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target nonland permanent on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "112322ad-8f66-4cd4-98a1-f425d61a69ce",
+  "id": "2da0b45b-0ca9-40c4-bc7f-791039bc1876",
+  "lang": "en",
+  "name": "True-Name Nemesis",
+  "collector_number": "136",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "As this creature enters, choose a player.\nThis creature has protection from the chosen player.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "65dd4ae3-432c-4d57-ac14-4d827262ea0b",
+  "id": "4826219d-c9f0-4589-8b5e-32128259c374",
+  "lang": "en",
+  "name": "Watercourser",
+  "collector_number": "137",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{U}: This creature gets +1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1ad6339d-6206-49bf-bf97-05e6d3bcaab7",
+  "id": "d06852b5-45dd-4351-a788-558e78d58126",
+  "lang": "en",
+  "name": "Assassin's Strike",
+  "collector_number": "138",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Its controller discards a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ce979f36-84f2-4419-b400-971263494cc6",
+  "id": "369521a4-0635-420f-81c3-352b2147974b",
+  "lang": "en",
+  "name": "Assassinate",
+  "collector_number": "139",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "894979ba-e4c7-4914-b0d3-133cbaed38c2",
+  "id": "6d9417ab-e2af-436b-9677-6e0120770d80",
+  "lang": "en",
+  "name": "Daggerdrome Imp",
+  "collector_number": "140",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "038519b9-bca8-4b27-b5ac-2409595469d0",
+  "id": "b58299a8-e674-46de-ae25-c98410e0b445",
+  "lang": "en",
+  "name": "Diabolic Intent",
+  "collector_number": "141",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "11cb509d-21af-48f1-b355-135ebd3e4bd1",
+  "id": "0992cacb-ba33-4f0c-a1b1-cf747f754fd3",
+  "lang": "en",
+  "name": "Doomed Dissenter",
+  "collector_number": "142",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "When this creature dies, create a 2/2 black Zombie creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "09cacd93-5c20-4993-9ee2-a756204796f7",
+  "id": "0e2a973f-772e-469b-8c70-c2cecfcc9353",
+  "lang": "en",
+  "name": "Eyeblight Assassin",
+  "collector_number": "143",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Assassin",
+  "oracle_text": "When this creature enters, target creature an opponent controls gets -1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "2abaab80-1d0d-4670-8e9e-f4dfc1778f98",
+  "id": "e666ad2c-eced-4d62-8533-bb6a1e76d122",
+  "lang": "en",
+  "name": "Fill with Fright",
+  "collector_number": "144",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards. Scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "058a8475-649f-433a-b258-42bc03bf40ba",
+  "id": "83684009-f91d-4503-bdbb-181c53f394de",
+  "lang": "en",
+  "name": "Grotesque Mutation",
+  "collector_number": "145",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 and gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e2714e1f-c883-41e0-bc2f-60e15462ef98",
+  "id": "d3cbb127-6149-4d0b-ad98-1968f2ebe8e4",
+  "lang": "en",
+  "name": "Hand of Silumgar",
+  "collector_number": "146",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a82c3860-4dd6-4ffd-aa8f-ab8df687db6c",
+  "id": "2305f05b-8ca6-4256-9d66-fe84063bda9f",
+  "lang": "en",
+  "name": "Last Gasp",
+  "collector_number": "147",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-3 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "aabea4a2-5107-4abd-a0c7-ac0024d98ae0",
+  "id": "fbe00ed2-d316-46f8-a5cf-6aad93fe88a0",
+  "lang": "en",
+  "name": "Liturgy of Blood",
+  "collector_number": "148",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Add {B}{B}{B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "59c620fb-a58d-4038-a7e2-0185324b5123",
+  "id": "03898f46-a26c-4765-8f1e-ea976fc53d7e",
+  "lang": "en",
+  "name": "Morbid Curiosity",
+  "collector_number": "149",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw cards equal to the mana value of the sacrificed permanent.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6dff1def-5b94-40c8-a942-dea8743ab47c",
+  "id": "e6990bf6-3b2a-44c8-b7fb-04d74249abfe",
+  "lang": "en",
+  "name": "Nirkana Revenant",
+  "collector_number": "150",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vampire Shade",
+  "oracle_text": "Whenever you tap a Swamp for mana, add an additional {B}.\n{B}: This creature gets +1/+1 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f27fb53f-a983-410a-821b-e48cd8c01f2e",
+  "id": "b8320434-70d6-48c6-a4cd-1cecc6a21ad4",
+  "lang": "en",
+  "name": "Noosegraf Mob",
+  "collector_number": "151",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature enters with five +1/+1 counters on it.\nWhenever a player casts a spell, remove a +1/+1 counter from this creature. If you do, create a 2/2 black Zombie creature token.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fe75b364-9e65-499d-9763-76844cf88cf7",
+  "id": "ac30ef04-3075-4e2a-a30a-b754456701ce",
+  "lang": "en",
+  "name": "Noxious Dragon",
+  "collector_number": "152",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature dies, you may destroy target creature with mana value 3 or less.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3c889b2e-380a-4bc4-8d56-5fb12bc7c78b",
+  "id": "303b99b9-449a-4611-8130-e7aeba42f3d1",
+  "lang": "en",
+  "name": "Nyxathid",
+  "collector_number": "153",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "As this creature enters, choose an opponent.\nThis creature gets -1/-1 for each card in the chosen player's hand.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6be78177-aef0-408c-9769-a1be0775f06d",
+  "id": "e16fa034-f89e-497a-8fd0-533b1932bff5",
+  "lang": "en",
+  "name": "Painful Lesson",
+  "collector_number": "154",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws two cards and loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9c5f130d-5972-449e-83db-41fb8cf76004",
+  "id": "c46da57d-bcb9-4303-aa1c-72d08bb2b5a8",
+  "lang": "en",
+  "name": "Prakhata Club Security",
+  "collector_number": "155",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Aetherborn Warrior",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c5f92560-dc82-4bd2-ae6b-4c3942d458b7",
+  "id": "5972edbd-ffe8-46e8-9c3e-5399c7d6879b",
+  "lang": "en",
+  "name": "Quest for the Gravelord",
+  "collector_number": "156",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature dies, you may put a quest counter on this enchantment.\nRemove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "67d0df0f-37d1-46da-b1c3-4fc9d1e3cc05",
+  "id": "41b5e1d4-2a7e-4d34-8ca7-ba8ccbf8f775",
+  "lang": "en",
+  "name": "Rotfeaster Maggot",
+  "collector_number": "157",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "When this creature enters, exile target creature card from a graveyard. You gain life equal to that card's toughness.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "89acea5a-5601-4341-83a0-bde281c4bd85",
+  "id": "ab285e6a-b937-4b34-ba20-662d36b9f3dc",
+  "lang": "en",
+  "name": "Screeching Buzzard",
+  "collector_number": "158",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature dies, each opponent discards a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "2acc1657-d716-41d7-aedf-9b080a58ec83",
+  "id": "95a52cb8-e02f-477a-adb6-2bfb7836c704",
+  "lang": "en",
+  "name": "Shambling Ghoul",
+  "collector_number": "159",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature enters tapped.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0cf742c1-feb5-4108-9976-37fa58528212",
+  "id": "221b02f6-12d1-4228-b56c-4fe66b1e66de",
+  "lang": "en",
+  "name": "Slum Reaper",
+  "collector_number": "160",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "767e4aa9-527f-425f-bffb-6d842e1fbb74",
+  "id": "c29ee93e-ca9d-4a36-9efe-806be1d537d9",
+  "lang": "en",
+  "name": "Swarm of Bloodflies",
+  "collector_number": "161",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nThis creature enters with two +1/+1 counters on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "81674138-08d0-4126-9e6d-27f6e7dd2403",
+  "id": "89b2fd2b-99b5-4262-a70a-93fd58699fb7",
+  "lang": "en",
+  "name": "Tavern Swindler",
+  "collector_number": "162",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9ae376d5-c68f-4a4b-851c-ebfd385b86dd",
+  "id": "7d88901c-3fa8-4b73-a584-3efa118338f1",
+  "lang": "en",
+  "name": "Tenacious Dead",
+  "collector_number": "163",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "When this creature dies, you may pay {1}{B}. If you do, return it to the battlefield tapped under its owner's control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "72d793e8-1d19-4ca1-894c-8851a2ebecde",
+  "id": "85eff8ed-ba1c-492f-ae29-0698bb7f9849",
+  "lang": "en",
+  "name": "Bathe in Dragonfire",
+  "collector_number": "164",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Bathe in Dragonfire deals 4 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ec187304-4c05-44da-8ad5-7c56f6b05212",
+  "id": "dca8dfb9-fda0-4eb8-a337-406689ece41a",
+  "lang": "en",
+  "name": "Battle Rampart",
+  "collector_number": "165",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\n{T}: Target creature gains haste until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "72dc807b-35fb-4d69-ae4c-04eed0646170",
+  "id": "57d68ac6-49ce-4df6-a140-98579fa02388",
+  "lang": "en",
+  "name": "Battle-Rattle Shaman",
+  "collector_number": "166",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "At the beginning of combat on your turn, you may have target creature get +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0596920f-9946-42f4-a03b-24aab67f9f1b",
+  "id": "b16d0422-61ea-4039-b1c1-e590ace9156e",
+  "lang": "en",
+  "name": "Blaze",
+  "collector_number": "167",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Blaze deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fc401d42-80fa-4a17-937a-c230e9317543",
+  "id": "9f0ec743-46ac-4ace-9c48-8573c3b7a0fe",
+  "lang": "en",
+  "name": "Blood Feud",
+  "collector_number": "168",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature fights another target creature. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6ad1d8d0-06c0-4804-af5f-60ffb358f371",
+  "id": "aba9a42c-6bb8-4f77-9d3a-e749713b2431",
+  "lang": "en",
+  "name": "Boldwyr Intimidator",
+  "collector_number": "169",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Giant Warrior",
+  "oracle_text": "Cowards can't block Warriors.\n{R}: Target creature becomes a Coward until end of turn.\n{2}{R}: Target creature becomes a Warrior until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "11fd2650-2150-4e62-8b64-e820d734a231",
+  "id": "a1ef17d5-2698-4a29-b6d3-59592849e759",
+  "lang": "en",
+  "name": "Borderland Marauder",
+  "collector_number": "170",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Whenever this creature attacks, it gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+  "id": "c9c607d3-a8bf-4ba3-9c10-7509f195b41f",
+  "lang": "en",
+  "name": "Chain Lightning",
+  "collector_number": "171",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3535daf2-7dce-4fda-92ce-ad2a1ee95197",
+  "id": "0900c3b6-cf56-4089-a1e3-c1f53edcf23a",
+  "lang": "en",
+  "name": "Dragon Breath",
+  "collector_number": "172",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has haste.\n{R}: Enchanted creature gets +1/+0 until end of turn.\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3f48f6a7-906d-4287-8440-06bfabc93b89",
+  "id": "83cb9ea2-ce64-437e-afac-5029a34bf10f",
+  "lang": "en",
+  "name": "Dragon Hatchling",
+  "collector_number": "173",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3c97c311-7ad5-47ec-b421-f6c3bfbda9fb",
+  "id": "659eeb25-b79b-4229-9d84-e28f6a636958",
+  "lang": "en",
+  "name": "Earth Elemental",
+  "collector_number": "174",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "58edb282-a124-47bc-b123-1c34b6804f48",
+  "id": "b5d53c2b-32fe-4b92-bff1-e7416c0acd7c",
+  "lang": "en",
+  "name": "Ember Beast",
+  "collector_number": "175",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature can't attack or block alone.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fa58591b-240f-4527-8308-7b87263e784f",
+  "id": "559a4875-2c91-4013-afc9-7832d8e1e818",
+  "lang": "en",
+  "name": "Enthralling Victor",
+  "collector_number": "176",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, gain control of target creature an opponent controls with power 2 or less until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3501a839-eef5-44e4-8637-b5754780454e",
+  "id": "44072f87-3a99-49dd-9709-85aa83d4819f",
+  "lang": "en",
+  "name": "Expedite",
+  "collector_number": "177",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains haste until end of turn.\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ee17706a-edc0-4301-8330-1da539679c7a",
+  "id": "d14eb0c1-7709-44da-ba7a-1aa033efb4f8",
+  "lang": "en",
+  "name": "Flamewave Invoker",
+  "collector_number": "178",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "{7}{R}: This creature deals 5 damage to target player or planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7b3e05e1-31b4-46af-b3d0-f2467f8551e9",
+  "id": "d55da0b4-92a5-48a3-bec1-24baf190e91a",
+  "lang": "en",
+  "name": "Goblin Razerunners",
+  "collector_number": "179",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{1}{R}, Sacrifice a land: Put a +1/+1 counter on this creature.\nAt the beginning of your end step, you may have this creature deal damage equal to the number of +1/+1 counters on it to target player or planeswalker.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "4a2a7eca-3477-4858-9dab-ba80d4d704cd",
+  "id": "5a7e5dd8-2c7d-4dc1-b991-ce90d8e86b43",
+  "lang": "en",
+  "name": "Lightning Talons",
+  "collector_number": "180",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ea73153b-1ecb-4593-a9ec-ce4f54e69824",
+  "id": "e98eb29b-af03-4a96-b84c-a0bd51f80f03",
+  "lang": "en",
+  "name": "Magmatic Force",
+  "collector_number": "181",
+  "mana_cost": "{5}{R}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "At the beginning of each upkeep, this creature deals 3 damage to any target.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c0247a19-9c8f-422c-88cf-9f298c3a8c96",
+  "id": "a2cfcb26-565d-451c-9a99-00a8a84a033d",
+  "lang": "en",
+  "name": "Pathmaker Initiate",
+  "collector_number": "182",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Target creature with power 2 or less can't be blocked this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "17d3ceeb-c972-49bc-a530-cf67c49a7e19",
+  "id": "cf7f2954-65f6-4944-ae68-8992cb0268f4",
+  "lang": "en",
+  "name": "Reckless Reveler",
+  "collector_number": "183",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Satyr",
+  "oracle_text": "{R}, Sacrifice this creature: Destroy target artifact.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+  "id": "c8828ece-9583-429b-8013-35cfca955721",
+  "lang": "en",
+  "name": "Shock",
+  "collector_number": "184",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a5f25e80-7a6a-4629-8201-901e0fcd4a02",
+  "id": "abdc38f3-194a-4f43-8ada-9cfc17094d20",
+  "lang": "en",
+  "name": "Thunder Strike",
+  "collector_number": "185",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d3b408e7-4d39-47a3-b00c-846903f8ae77",
+  "id": "4311547d-abed-4612-8fa2-1e1314f5d10e",
+  "lang": "en",
+  "name": "Trumpet Blast",
+  "collector_number": "186",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ba4e4afb-24bb-47de-aba8-89d21b11d45c",
+  "id": "3a08f7fe-8ca9-4604-85c8-9050298730ea",
+  "lang": "en",
+  "name": "War's Toll",
+  "collector_number": "187",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent taps a land for mana, tap all lands that player controls.\nIf a creature an opponent controls attacks, all creatures that opponent controls attack if able.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b46efd59-eda7-4fe6-ace7-67ca8f6c088d",
+  "id": "c059d868-2e4a-466b-9faa-1be76a3a0378",
+  "lang": "en",
+  "name": "Wrap in Flames",
+  "collector_number": "188",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Wrap in Flames deals 1 damage to each of up to three target creatures. Those creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c169929a-850b-4d46-9f14-a922f4465d85",
+  "id": "f7eda02d-ef3e-43e9-a557-8760221ee49a",
+  "lang": "en",
+  "name": "Aim High",
+  "collector_number": "189",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap target creature. It gets +2/+2 and gains reach until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "id": "ab3e096a-d6e8-4148-bbea-f26fc67e2fe2",
+  "lang": "en",
+  "name": "Beast Within",
+  "collector_number": "190",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "37f3733e-cc4e-4d84-b29b-d474f6e254a2",
+  "id": "39d29122-f10b-4172-aa38-28c42c27f21f",
+  "lang": "en",
+  "name": "Canopy Spider",
+  "collector_number": "191",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "26966ecb-15d3-47e5-ab63-e38510c87ecc",
+  "id": "f12724b4-3c73-4b16-b5f8-482dc3f56a3c",
+  "lang": "en",
+  "name": "Charging Rhino",
+  "collector_number": "192",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rhino",
+  "oracle_text": "This creature can't be blocked by more than one creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "67419470-3418-466f-b3c1-4ded1d0ee34b",
+  "id": "f372f545-b70c-470b-9aab-4a2ea900f777",
+  "lang": "en",
+  "name": "Cowl Prowler",
+  "collector_number": "193",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ea4d30c7-7c39-46d5-9b71-a7ebc3e219a1",
+  "id": "66587523-b973-4f05-a601-cf25d61a903a",
+  "lang": "en",
+  "name": "Daggerback Basilisk",
+  "collector_number": "194",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Basilisk",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6",
+  "id": "29ba5a2d-d787-4214-8cd7-7f2bcea938f8",
+  "lang": "en",
+  "name": "Doubling Season",
+  "collector_number": "195",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "id": "809051a2-398f-4f02-8510-d56711d60551",
+  "lang": "en",
+  "name": "Elvish Visionary",
+  "collector_number": "196",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31",
+  "id": "2b62df43-ff0b-4f2c-8d78-dafefb5e23f7",
+  "lang": "en",
+  "name": "Feral Hydra",
+  "collector_number": "197",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Hydra Beast",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "cf14d4e5-5965-45ad-97f7-26facf2884b5",
+  "id": "c1797305-1cb0-4330-a6f2-66951037e9be",
+  "lang": "en",
+  "name": "Fertile Ground",
+  "collector_number": "198",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "21f1c6d7-8289-44b2-b88f-c09e202be200",
+  "id": "a3244114-b854-4911-bc0d-76d18ce9d2ea",
+  "lang": "en",
+  "name": "Fertilid",
+  "collector_number": "199",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This creature enters with two +1/+1 counters on it.\n{1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+  "id": "9a487199-3ecc-4b22-9379-1be1f8406490",
+  "lang": "en",
+  "name": "Giant Growth",
+  "collector_number": "200",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "dc0593c2-ccb4-4648-a592-c5bcd121dc72",
+  "id": "e845f300-6a98-4057-9003-885185f30923",
+  "lang": "en",
+  "name": "Greater Good",
+  "collector_number": "201",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "698c9882-4117-4919-8a19-b1cbffc16692",
+  "id": "2bf7258f-83c0-4cb0-8b1c-1f0c131abcd3",
+  "lang": "en",
+  "name": "Hunted Wumpus",
+  "collector_number": "202",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, each other player may put a creature card from their hand onto the battlefield.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fc3e48c9-e303-435c-bdb1-7dc7881a9858",
+  "id": "77026cf6-7e89-41a6-8279-de1068569a02",
+  "lang": "en",
+  "name": "Karametra's Favor",
+  "collector_number": "203",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has \"{T}: Add one mana of any color.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b05d000d-39b4-4db5-bd32-9c77a7434127",
+  "id": "3e57df40-d73c-46fa-beef-014cc0df34a5",
+  "lang": "en",
+  "name": "Kraul Warrior",
+  "collector_number": "204",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Insect Warrior",
+  "oracle_text": "{5}{G}: This creature gets +3/+3 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "9a50418c-3cdc-4e3e-b02c-6da646093120",
+  "id": "3525b8f3-8b5b-4f1e-9b18-8e925cf45413",
+  "lang": "en",
+  "name": "Lead by Example",
+  "collector_number": "205",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Support 2. (Put a +1/+1 counter on each of up to two target creatures.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "30e58e88-ac99-4d32-b2fe-6d6cb6288af3",
+  "id": "f50583b8-6953-4094-b420-580d545e827f",
+  "lang": "en",
+  "name": "Magus of the Candelabra",
+  "collector_number": "206",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{X}, {T}: Untap X target lands.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "411f3ea6-36ad-4bbc-8cde-e79662a08ee9",
+  "id": "a5f38436-9edf-42a1-83ba-0f5210b2cb86",
+  "lang": "en",
+  "name": "Plated Crusher",
+  "collector_number": "207",
+  "mana_cost": "{4}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "44350127-f6b6-458f-8f2f-e57a78d83303",
+  "id": "56e027ec-430f-4c7d-9794-a431efa3693f",
+  "lang": "en",
+  "name": "Primal Huntbeast",
+  "collector_number": "208",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d5b446a4-a761-42f0-acf0-ea0a1a9538d6",
+  "id": "c591c615-69e8-4661-a089-8c4e152adac7",
+  "lang": "en",
+  "name": "Pulse of Murasa",
+  "collector_number": "209",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "722f2965-a1ec-4b97-a4bd-b99364f58b1e",
+  "id": "0e7a0409-02f1-43c2-b4f1-e7ce7f371789",
+  "lang": "en",
+  "name": "Return to the Earth",
+  "collector_number": "210",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact, enchantment, or creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3d720d55-3df8-40fd-bc93-ad99c1105249",
+  "id": "634f9544-5ac3-4566-aa73-65a3930b559b",
+  "lang": "en",
+  "name": "Saddleback Lagac",
+  "collector_number": "211",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Support"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "463865bc-087e-477b-9e86-84e77f1ad931",
+  "id": "5842e1fd-bdf9-45e4-a478-65e80c737581",
+  "lang": "en",
+  "name": "Seedborn Muse",
+  "collector_number": "212",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Untap all permanents you control during each other player's untap step.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "376c9d3f-21d3-4251-bb6a-026fa9e1b0e1",
+  "id": "4f1579c8-2ec9-49af-bc2e-f4d16a0f1221",
+  "lang": "en",
+  "name": "Skyshroud Claim",
+  "collector_number": "213",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two Forest cards, put them onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fa9677d2-1535-4c57-baa8-c0408e15da47",
+  "id": "e0cb5f09-4734-435e-bb40-76c449f3b199",
+  "lang": "en",
+  "name": "Veteran Explorer",
+  "collector_number": "214",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier Scout",
+  "oracle_text": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "70787d8b-0a40-43ea-837a-9617dc13e7e5",
+  "id": "ea7047d8-8d32-48a3-829b-7eb5427ed53a",
+  "lang": "en",
+  "name": "Vigor",
+  "collector_number": "215",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental Incarnation",
+  "oracle_text": "Trample\nIf damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that creature for each 1 damage prevented this way.\nWhen Vigor is put into a graveyard from anywhere, shuffle it into its owner's library.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1750cf0a-0709-4f02-90ea-572ff88a37a5",
+  "id": "96d4361f-a889-4031-8b95-27dbef3922f3",
+  "lang": "en",
+  "name": "Wandering Wolf",
+  "collector_number": "216",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Creatures with power less than this creature's power can't block it.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "1a840210-204d-41cd-afc0-46abf7ea5f87",
+  "id": "3a3bae04-6da2-485d-812e-ea2f7e45a9f3",
+  "lang": "en",
+  "name": "Apocalypse Hydra",
+  "collector_number": "217",
+  "mana_cost": "{X}{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it. If X is 5 or more, it enters with an additional X +1/+1 counters on it.\n{1}{R}, Remove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c0c96c7a-02d8-40cb-a08b-4a2a3b631eef",
+  "id": "35d7389d-0a65-4db2-ac3b-1ec369a84161",
+  "lang": "en",
+  "name": "Auger Spree",
+  "collector_number": "218",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/-4 until end of turn.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ff435f84-73ab-4a16-8af6-6576af4e4edb",
+  "id": "e92b32f0-01bd-4501-b0ad-90d2c296077a",
+  "lang": "en",
+  "name": "Centaur Healer",
+  "collector_number": "219",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur Cleric",
+  "oracle_text": "When this creature enters, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b1eb7a92-3055-426e-9716-cc6d2a69f0af",
+  "id": "7f7918de-71c8-4c46-bde2-f7357767dc08",
+  "lang": "en",
+  "name": "Dinrova Horror",
+  "collector_number": "220",
+  "mana_cost": "{4}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, return target permanent to its owner's hand, then that player discards a card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "270a21c1-4c44-46ef-8c4f-e08484f360e1",
+  "id": "68eb8367-f3cf-46d3-9af4-c4b46605e091",
+  "lang": "en",
+  "name": "Enduring Scalelord",
+  "collector_number": "221",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "da17da9b-f300-4613-978b-ba3026d4e275",
+  "id": "7b1969ce-3bf1-4beb-bbf8-22edfda8e3f8",
+  "lang": "en",
+  "name": "Evil Twin",
+  "collector_number": "222",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{U}{B}, {T}: Destroy target creature with the same name as this creature.\"",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7ba31f45-c178-4bac-ab7b-5ba4d050133c",
+  "id": "da097d1a-6e51-41d7-8dfe-f26acfb0038f",
+  "lang": "en",
+  "name": "Gwafa Hazid, Profiteer",
+  "collector_number": "223",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Rogue",
+  "oracle_text": "{W}{U}, {T}: Put a bribery counter on target creature you don't control. Its controller draws a card.\nCreatures with bribery counters on them can't attack or block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d23b514f-3081-45da-a2cf-7ed3cf49dc24",
+  "id": "5e868618-c1b0-4ab9-96b2-6435e52b8b07",
+  "lang": "en",
+  "name": "Jelenn Sphinx",
+  "collector_number": "224",
+  "mana_cost": "{3}{W}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying, vigilance\nWhenever this creature attacks, other attacking creatures get +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "779d3e58-de06-44be-98f8-f05f7711ecb2",
+  "id": "82843400-2705-4ec3-b677-1027df6db62e",
+  "lang": "en",
+  "name": "Kiss of the Amesha",
+  "collector_number": "225",
+  "mana_cost": "{4}{W}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains 7 life and draws two cards.",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "6881e3ac-9e3d-49d2-b2ac-63feb6f0f2ff",
+  "id": "5601725f-d733-4052-86eb-5d11baad8c34",
+  "lang": "en",
+  "name": "Relentless Hunter",
+  "collector_number": "226",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "{1}{R}{G}: This creature gets +1/+1 and gains trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c497c4f2-62c5-44fc-b485-f8d40868d8dc",
+  "id": "382fba19-78d3-4aa3-9508-c7c1f13e0b33",
+  "lang": "en",
+  "name": "Rhox Brute",
+  "collector_number": "227",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Rhino Warrior",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "8ae8a583-9843-474a-bd46-8090df883621",
+  "id": "cdf9f3fb-40f5-4833-8638-5ddc2ba591f3",
+  "lang": "en",
+  "name": "Riptide Crab",
+  "collector_number": "228",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "Vigilance\nWhen this creature dies, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "f743d85f-754e-4e70-9907-af54acb9e8d4",
+  "id": "471cd229-c80f-4dc5-a174-96984fc80a2f",
+  "lang": "en",
+  "name": "Savage Ventmaw",
+  "collector_number": "229",
+  "mana_cost": "{4}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhenever this creature attacks, add {R}{R}{R}{G}{G}{G}. Until end of turn, you don't lose this mana as steps and phases end.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "0e969a27-1609-4ab4-b0db-46b1af8066a9",
+  "id": "66b0ae8c-7fd7-4a2a-aba0-6b0e8a332650",
+  "lang": "en",
+  "name": "Unflinching Courage",
+  "collector_number": "230",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has trample and lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "57d93683-8739-49ef-856a-5a70f92d8763",
+  "id": "2c87088f-6613-413b-aef9-0ef08c6b637f",
+  "lang": "en",
+  "name": "Urborg Drake",
+  "collector_number": "231",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nThis creature attacks each combat if able.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "671db0d7-b103-4c13-9914-a444f2ecf9d6",
+  "id": "6d808a30-f1b5-484e-a90e-0a9f751ef597",
+  "lang": "en",
+  "name": "Consulate Skygate",
+  "collector_number": "232",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender\nReach (This creature can block creatures with flying.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Reach",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "42b03dd7-e796-47c3-b596-87960d72818b",
+  "id": "b1fd69d0-754c-4b8d-90ad-908ab191e2a4",
+  "lang": "en",
+  "name": "Culling Dais",
+  "collector_number": "233",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice a creature: Put a charge counter on this artifact.\n{1}, Sacrifice this artifact: Draw a card for each charge counter on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "39363190-7f79-4fae-bcfc-b17ec4e07bfe",
+  "id": "9adf2525-e555-4174-b89a-ed1bef8711ef",
+  "lang": "en",
+  "name": "Eager Construct",
+  "collector_number": "234",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, each player may scry 1. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "150ab025-5cc3-4468-a724-bbba8838445d",
+  "id": "93bd7e73-63dc-45b2-aaa8-984be8b900ab",
+  "lang": "en",
+  "name": "Genesis Chamber",
+  "collector_number": "235",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "c338fb29-2dd2-4f76-ba3d-fa6770adcce8",
+  "id": "ca1bcaee-52bf-4000-8ffa-ee5e04703de6",
+  "lang": "en",
+  "name": "Gold-Forged Sentinel",
+  "collector_number": "236",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Chimera",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "bacb9d63-5950-4bcd-a056-40c02ecf4ce8",
+  "id": "98534255-d8cd-4f42-8b90-f5672fb879a2",
+  "lang": "en",
+  "name": "Hexplate Golem",
+  "collector_number": "237",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "id": "ee7403f9-ee88-47dd-8d31-13976b895b34",
+  "lang": "en",
+  "name": "Juggernaut",
+  "collector_number": "238",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "fe07a23a-e526-4277-8c39-6bae5355f0d4",
+  "id": "068e7803-7c9f-43d7-b6dc-8e1390d902d0",
+  "lang": "en",
+  "name": "Millennial Gargoyle",
+  "collector_number": "239",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "63fd2a57-7a47-4e07-947c-f4e9da7ee538",
+  "id": "5a0e1ef4-fdb1-42bd-8e46-ba84cf850939",
+  "lang": "en",
+  "name": "Mind's Eye",
+  "collector_number": "240",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever an opponent draws a card, you may pay {1}. If you do, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+  "id": "94f89714-3b26-46a2-b9a8-3e664f391cd9",
+  "lang": "en",
+  "name": "Mycosynth Lattice",
+  "collector_number": "241",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "All permanents are artifacts in addition to their other types.\nAll cards that aren't on the battlefield, spells, and permanents are colorless.\nPlayers may spend mana as though it were mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "3a7a27fe-60f0-4a21-a1c1-5fef8a528391",
+  "id": "2098bb0f-6ab5-407c-93f7-fee3b385926e",
+  "lang": "en",
+  "name": "Night Market Guard",
+  "collector_number": "242",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature can block an additional creature each combat.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b0e96742-77c0-4de5-84b0-0d59a8bee3e0",
+  "id": "7bb1be52-0275-4938-8d3b-d9f06d77ce66",
+  "lang": "en",
+  "name": "Peace Strider",
+  "collector_number": "243",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "e2bbf963-794d-4600-bb92-cb9d1d00205a",
+  "id": "1dd4c278-4215-4582-8725-bc4b0b664d13",
+  "lang": "en",
+  "name": "Pierce Strider",
+  "collector_number": "244",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "When this creature enters, target opponent loses 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "4b3dd7e5-e0b5-4773-bb16-37b757ae74d8",
+  "id": "348c4c68-c16d-4b65-821f-dc7e2c3eaec7",
+  "lang": "en",
+  "name": "Seer's Lantern",
+  "collector_number": "245",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "511b1174-8ef7-4d17-93de-01b9b81bda6a",
+  "id": "17094ffd-a886-44cc-95c7-c6297aaf8767",
+  "lang": "en",
+  "name": "Spectral Searchlight",
+  "collector_number": "246",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Choose a player. That player adds one mana of any color they choose.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180",
+  "id": "a579b67a-a5ac-496e-be41-9eabe29d0e93",
+  "lang": "en",
+  "name": "Stone Golem",
+  "collector_number": "247",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "d9cb3d86-cb3a-4e2e-a24e-ed3cfe5233d0",
+  "id": "2c697b0b-edba-491a-b40e-f88572a6e955",
+  "lang": "en",
+  "name": "Tyrant's Machine",
+  "collector_number": "248",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, {T}: Tap target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "645571f1-a775-4834-8b79-8852d38c9587",
+  "id": "9e71190b-c96c-4aea-9696-780c69eff395",
+  "lang": "en",
+  "name": "Yotian Soldier",
+  "collector_number": "249",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Soldier",
+  "oracle_text": "Vigilance",
+  "power": "1",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "b9dbdef6-e141-45bc-9209-5c17a8ad135b",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "d660512c-8ebc-4d65-9590-700894cbb5d8",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "296d546a-7481-4cb9-9170-59402592507b",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "97a9360e-a02b-4dde-b14c-620ed0c54804",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "55b9e2db-d37e-4a87-ae5a-88a8e45d7419",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "bbd",
+  "set_name": "Battlebond"
+ }
+]

@@ -1,0 +1,45 @@
+{
+  "oracle_id": "867def48-4be8-4056-bcf1-d6b00450b9a3",
+  "name": "Library of Leng",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": "NoMaximumHandSize"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Discarded": {
+              "what": {
+                "zone": "Any",
+                "all": []
+              },
+              "by_opponent": false
+            }
+          },
+          "instead": {
+            "MayPutOnTopOfLibrary": {}
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

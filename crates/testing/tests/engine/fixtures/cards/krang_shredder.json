@@ -1,0 +1,201 @@
+{
+  "oracle_id": "2385c8fb-9c38-4ff3-8f61-4e25a8c7d46b",
+  "name": "Krang & Shredder",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Hybrid": [
+          "Blue",
+          "Black"
+        ]
+      },
+      {
+        "Hybrid": [
+          "Blue",
+          "Black"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Utrom",
+    "Human",
+    "Ninja"
+  ],
+  "power": 6,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "AnyOf": [
+            {
+              "On": {
+                "kind": "Entered",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "On": {
+                "kind": "Attacked",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ExileFromTopUntil": {
+            "player": "EachOpponent",
+            "until": {
+              "Matching": {
+                "zone": "Exile",
+                "all": [
+                  {
+                    "Not": {
+                      "Type": [
+                        "Land"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "with_source": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Krang & Shredder enter or attack, each opponent exiles cards from the top of their library until they exile a nonland card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "End"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Happened": {
+            "event": {
+              "kind": "ZoneChange",
+              "when": [
+                {
+                  "From": "Battlefield"
+                },
+                {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "window": "ThisTurn"
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Exile",
+                  "all": [
+                    {
+                      "Not": {
+                        "Type": [
+                          "Land"
+                        ]
+                      }
+                    },
+                    {
+                      "Source": "ExiledWithIt"
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "CastIfAble": {
+                "what": "LastChosen",
+                "player": "Controller",
+                "free": true,
+                "optional": true,
+                "exiled_instead_of_graveyard": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Disappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, you may cast a card exiled with Krang & Shredder without paying its mana cost.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

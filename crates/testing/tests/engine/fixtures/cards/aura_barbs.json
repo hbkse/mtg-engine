@@ -1,0 +1,100 @@
+{
+  "oracle_id": "1aa8fdc3-efeb-450d-9540-2ef0efaf270d",
+  "name": "Aura Barbs",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [
+    "Arcane"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DealDamage": {
+                "from": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Enchantment"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "to": "ItsController",
+                "amount": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "DealDamage": {
+                "from": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Enchantment"
+                        ]
+                      },
+                      {
+                        "Subtype": [
+                          "Aura"
+                        ]
+                      },
+                      {
+                        "AttachedTo": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "to": "WhatItsAttachedTo",
+                "amount": {
+                  "Fixed": 2
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

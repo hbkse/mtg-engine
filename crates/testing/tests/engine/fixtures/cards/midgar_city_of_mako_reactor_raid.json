@@ -1,0 +1,133 @@
+{
+  "oracle_id": "4e34a49d-f031-48ac-a458-97b79124b76c",
+  "name": "Midgar, City of Mako",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Town"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Black"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "4e34a49d-f031-48ac-a458-97b79124b76c",
+    "name": "Reactor Raid",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 2
+        },
+        {
+          "Colored": "Black"
+        }
+      ]
+    },
+    "colors": [
+      "Black"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "PayOrElse": {
+              "payer": "Controller",
+              "cost": {
+                "Sacrifice": {
+                  "filter": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Artifact",
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "DrawCards": {
+                  "player": "Controller",
+                  "count": {
+                    "Fixed": 2
+                  }
+                }
+              },
+              "otherwise": null
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

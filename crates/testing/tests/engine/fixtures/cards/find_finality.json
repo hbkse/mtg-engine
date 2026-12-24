@@ -1,0 +1,402 @@
+{
+  "oracle_id": "212af747-2ac1-4d33-9456-8b3cc8988f5d",
+  "name": "Find // Finality",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Black",
+          "Green"
+        ]
+      },
+      {
+        "Hybrid": [
+          "Black",
+          "Green"
+        ]
+      },
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 2
+            }
+          }
+        ],
+        "effect": {
+          "ReturnToHand": "EachTarget"
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 1
+                  }
+                },
+                "then": {
+                  "Optional": {
+                    "effect": {
+                      "Sequence": [
+                        {
+                          "ChooseObjects": {
+                            "chooser": "Controller",
+                            "filter": {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Creature"
+                                  ]
+                                },
+                                {
+                                  "Controller": "You"
+                                }
+                              ]
+                            },
+                            "count": {
+                              "Fixed": 1
+                            },
+                            "per_type": false
+                          }
+                        },
+                        {
+                          "PutCounters": {
+                            "on": "LastChosen",
+                            "counter": "PlusOnePlusOne",
+                            "count": {
+                              "Fixed": 2
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            },
+            {
+              "Pump": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "power": {
+                  "Fixed": -4
+                },
+                "toughness": {
+                  "Fixed": -4
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "212af747-2ac1-4d33-9456-8b3cc8988f5d",
+      "name": "Find",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Hybrid": [
+              "Black",
+              "Green"
+            ]
+          },
+          {
+            "Hybrid": [
+              "Black",
+              "Green"
+            ]
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": true,
+                "different_controller_from": null,
+                "any_number": true,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false,
+                "max_count": {
+                  "Fixed": 2
+                }
+              }
+            ],
+            "effect": {
+              "ReturnToHand": "EachTarget"
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "212af747-2ac1-4d33-9456-8b3cc8988f5d",
+      "name": "Finality",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 4
+          },
+          {
+            "Colored": "Black"
+          },
+          {
+            "Colored": "Green"
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "If": {
+                    "condition": {
+                      "AmountAtLeast": {
+                        "amount": {
+                          "Aggregate": {
+                            "over": {
+                              "Matching": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  },
+                                  {
+                                    "Controller": "You"
+                                  }
+                                ]
+                              }
+                            },
+                            "what": "Count"
+                          }
+                        },
+                        "n": 1
+                      }
+                    },
+                    "then": {
+                      "Optional": {
+                        "effect": {
+                          "Sequence": [
+                            {
+                              "ChooseObjects": {
+                                "chooser": "Controller",
+                                "filter": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Creature"
+                                      ]
+                                    },
+                                    {
+                                      "Controller": "You"
+                                    }
+                                  ]
+                                },
+                                "count": {
+                                  "Fixed": 1
+                                },
+                                "per_type": false
+                              }
+                            },
+                            {
+                              "PutCounters": {
+                                "on": "LastChosen",
+                                "counter": "PlusOnePlusOne",
+                                "count": {
+                                  "Fixed": 2
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "otherwise": null
+                  }
+                },
+                {
+                  "Pump": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "power": {
+                      "Fixed": -4
+                    },
+                    "toughness": {
+                      "Fixed": -4
+                    }
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

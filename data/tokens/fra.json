@@ -1,0 +1,431 @@
+[
+ {
+  "oracle_id": "2d321161-65cd-43ed-8285-551e3d4989e4",
+  "id": "8f4534d8-2783-484f-8ebf-a47b1cc4c6df",
+  "lang": "en",
+  "name": "Cadet",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wizard Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "9fcff433-c6f7-44c6-8279-04625703cb3e",
+  "id": "7801c326-d740-4cec-9268-05348ace8302",
+  "lang": "en",
+  "name": "Ajani's Pridemate",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Soldier",
+  "oracle_text": "Whenever you gain life, put a +1/+1 counter on Ajani's Pridemate.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "35030576-3f03-417a-a52a-c4356b78362f",
+  "id": "5165055a-89e1-471b-ac96-732e593c910b",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "58a1e3c9-a718-4413-b14e-d8d6257567bf",
+  "id": "7bda0b63-fd0f-495d-9eb0-20057571c0ee",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "a6a09b69-dd86-4fda-8971-b77a2a4abddb",
+  "id": "8d1e424f-6407-4f8c-bed2-eaf148237c81",
+  "lang": "en",
+  "name": "Jace",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Planeswalker — Jace",
+  "oracle_text": "−1: Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n−3: Draw a card.",
+  "loyalty": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Surveil"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "7aca8155-f42b-44f5-b27d-ca083f28faba",
+  "id": "a4339d5a-7c07-4326-b0e6-d2519332803d",
+  "lang": "en",
+  "name": "Leviathan",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Leviathan",
+  "oracle_text": "Hexproof",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "60fe4897-6760-4c5a-8074-c92bd64df52b",
+  "id": "991a5840-adc7-45b5-8d5f-b24dae384bab",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "7ed8a016-a259-4fda-aae5-02f8df94f2de",
+  "id": "859bda9a-fa90-4ad3-b0c1-6fc62e27c12f",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "Trample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "00ae3028-7b59-4166-96da-6b65859bd5db",
+  "id": "fc924972-5014-45d1-9676-6a76d862b205",
+  "lang": "en",
+  "name": "Forest Tentacle",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Land Creature — Forest Tentacle",
+  "oracle_text": "(This token has \"{T}: Add {G}.\" It's affected by summoning sickness until your next turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "78ef9d88-f629-4db4-95dd-f8ab7985dade",
+  "id": "5868190d-18f6-43b6-af83-9e0ef585687d",
+  "lang": "en",
+  "name": "Mowu",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Dog",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "ed1d8118-b182-413b-99ba-52844d35a35b",
+  "id": "eb4bf635-04d7-4994-9f70-4ff573a767e7",
+  "lang": "en",
+  "name": "Heartwood",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Heartwood",
+  "oracle_text": "{T}: Add {R} or {G}.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "9eafaa49-cf0b-470d-b8a3-c51cff3d26e0",
+  "id": "c59b7223-00a9-4c0d-896d-1cd463860c40",
+  "lang": "en",
+  "name": "Lotus",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact",
+  "oracle_text": "{T}, Sacrifice this token: Add three mana of any one color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "c0e859ec-aced-4514-a561-bc145bbd9061",
+  "id": "a0fec445-c6fb-4ca2-b63f-1d608c418a22",
+  "lang": "en",
+  "name": "Sculpture Treasure",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Sculpture Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "bfd6132f-c96b-4ce0-ac4d-c46356afc767",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "03992f88-7a15-4234-9bed-b7617d7ff09c",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "ee946840-7b8f-4ce2-8e7e-704a9042e4aa",
+  "id": "595a628e-218b-4df2-8bd2-d84ad22d302f",
+  "lang": "en",
+  "name": "Ajani Resolute Emblem",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Creatures you control get +2/+2.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "f28bd571-eccd-4d8e-afee-5a87ed8529e1",
+  "id": "ce0ece65-ba13-4243-b343-b4da443fceff",
+  "lang": "en",
+  "name": "Chandra, Chill of Compliance Emblem",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a spell, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ },
+ {
+  "oracle_id": "1c944fa3-ff6c-4638-a8cd-77d3ca68e599",
+  "id": "5fdc53ba-e023-4ee4-bb14-fd8c52955ee9",
+  "lang": "en",
+  "name": "Chandra, Torch of Defiance Emblem",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Chandra",
+  "oracle_text": "Whenever you cast a spell, this emblem deals 5 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tfra",
+  "set_name": "Reality Fracture Tokens"
+ }
+]

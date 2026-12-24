@@ -1,0 +1,44 @@
+{
+  "oracle_id": "492e0e6c-8c27-4376-938b-f8a8b6205810",
+  "name": "Leyline of Sanctity",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayBeginGameOnBattlefield": {}
+      }
+    },
+    {
+      "Static": {
+        "YouHave": {
+          "Keyword": "Hexproof"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

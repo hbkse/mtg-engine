@@ -1,0 +1,92 @@
+{
+  "oracle_id": "c4375bce-b13f-4a83-92ec-a2babcaa4b1f",
+  "name": "Alien Angel Token",
+  "mana_cost": null,
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Alien",
+    "Angel"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "SpellCast",
+            "when": [
+              {
+                "Player": "Opponent"
+              },
+              {
+                "Object": {
+                  "zone": "Stack",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": {
+              "Characteristics": {
+                "set_types": null,
+                "add_types": [],
+                "lose_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [],
+                "set_base_pt": null,
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an opponent casts a creature spell, this permanent isn't a creature until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

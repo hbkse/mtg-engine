@@ -1,0 +1,87 @@
+{
+  "oracle_id": "e5481431-c952-4ad9-94fe-355076ef632b",
+  "name": "Gnarlid Colony",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Beast"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Kicker": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Green"
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 2
+          },
+          "condition": "Kicked"
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Counter": "PlusOnePlusOne"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Trample"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

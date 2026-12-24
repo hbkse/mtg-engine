@@ -1,0 +1,95 @@
+{
+  "oracle_id": "93fc1ff8-6ef0-42a2-b090-ba95b6f3c98e",
+  "name": "Melee",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CastOnly": {
+        "All": [
+          "YourTurn",
+          {
+            "DuringCombat": {
+              "before_blockers": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "UntilEndOfCombat": {
+            "GrantPlayerAbilities": {
+              "abilities": [
+                {
+                  "Static": "ChoosesOpponentsBlocks"
+                },
+                {
+                  "Triggered": {
+                    "trigger": {
+                      "AttacksAndIsntBlocked": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "condition": null,
+                    "targets": [],
+                    "effect": {
+                      "Sequence": [
+                        {
+                          "Untap": "Triggering"
+                        },
+                        {
+                          "RemoveFromCombat": "Triggering"
+                        }
+                      ]
+                    },
+                    "modes": [],
+                    "once_per_turn": false,
+                    "modes_once": false,
+                    "choose": 0,
+                    "text": "Whenever a creature attacks and isn't blocked this combat, untap it and remove it from combat.",
+                    "do_only_once_each_turn": false,
+                    "choose_up_to": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

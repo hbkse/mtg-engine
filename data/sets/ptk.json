@@ -1,0 +1,4055 @@
+[
+ {
+  "oracle_id": "0f019387-4684-493f-80c4-de6023096306",
+  "id": "c94a92a9-060e-42d3-a8d1-49425defc08a",
+  "lang": "en",
+  "name": "Alert Shu Infantry",
+  "collector_number": "1",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "9097457c-ceb3-4944-8f01-c28ddefbb270",
+  "id": "cc8c377a-82c4-46ee-94c2-b970160a3205",
+  "lang": "en",
+  "name": "Eightfold Maze",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nDestroy target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b0391ea4-e37d-48c9-91df-79aefe376bcc",
+  "id": "4d37c84c-80e5-453d-bd2e-4f77ff864c89",
+  "lang": "en",
+  "name": "Empty City Ruse",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent skips all combat phases of their next turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "8b119579-38e1-4509-9dcb-019d5a160ac2",
+  "id": "5ca71ce3-8633-428a-8d9e-9b807b77a8e2",
+  "lang": "en",
+  "name": "False Defeat",
+  "collector_number": "4",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "47bbb630-2bf7-47a2-93bb-266e491803c3",
+  "id": "a219a031-2466-4850-b646-79a09e30cf18",
+  "lang": "en",
+  "name": "Flanking Troops",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, you may tap target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f7ee3935-4510-485a-a863-ac38dffa1908",
+  "id": "1575fadf-cd5c-4b4f-8965-c006e571334b",
+  "lang": "en",
+  "name": "Guan Yu, Sainted Warrior",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen Guan Yu is put into your graveyard from the battlefield, you may shuffle Guan Yu into your library.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a1b87d5d-9493-4001-8c7e-553f40de61ea",
+  "id": "8fa7526a-7a4e-4b3d-b96e-91f2bbf1c7bd",
+  "lang": "en",
+  "name": "Guan Yu's 1,000-Li March",
+  "collector_number": "7",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all tapped creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "7d6c4290-d46d-4b98-805c-3f537462c4c8",
+  "id": "c079037c-f4cf-423f-ad15-ee57136d6148",
+  "lang": "en",
+  "name": "Huang Zhong, Shu General",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Huang Zhong can't be blocked by more than one creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "21e9e1a9-5d6d-473e-adab-6a1e8e2b0ebd",
+  "id": "f4ae0a05-1870-4f4a-b8a2-bfb5381acacb",
+  "lang": "en",
+  "name": "Kongming, \"Sleeping Dragon\"",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "Other creatures you control get +1/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "c3327ffe-f47f-4f5b-b929-a7706ef4932d",
+  "id": "6729eb0b-5655-4191-af14-4f7e4a8dded7",
+  "lang": "en",
+  "name": "Kongming's Contraptions",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}: This creature deals 2 damage to target attacking creature. Activate only during the declare attackers step and only if you've been attacked this step.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f46416cc-0c3d-4d90-bdcb-910c5d4a2014",
+  "id": "b804c879-fe23-4d7f-9e7d-1da41b5c0973",
+  "lang": "en",
+  "name": "Liu Bei, Lord of Shu",
+  "collector_number": "11",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nLiu Bei gets +2/+2 as long as you control a permanent named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "55b88d43-ec45-4435-a316-1c8aee249ff0",
+  "id": "a2c37964-1c0d-40e6-9947-8be04fe14427",
+  "lang": "en",
+  "name": "Loyal Retainers",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "Sacrifice this creature: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "01b778d7-0965-48ab-a81f-e29f8a233d07",
+  "id": "80abd7c1-8f7a-4279-b76f-251a02624345",
+  "lang": "en",
+  "name": "Misfortune's Gain",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Its owner gains 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "6d9dc632-414e-480c-85ef-c2b98a6460ad",
+  "id": "f484d47a-fb1d-4746-8f1d-dd9d24e67c1a",
+  "lang": "en",
+  "name": "Pang Tong, \"Young Phoenix\"",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Target creature gets +0/+2 until end of turn. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ad66a99b-c7e7-4b2c-8525-299d3609d1df",
+  "id": "41bfd51a-0aca-4686-a9c5-11288f409a22",
+  "lang": "en",
+  "name": "Peach Garden Oath",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 2 life for each creature you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "555927b3-bbc8-48b7-9a04-e8ebaabccf3e",
+  "id": "04ee74d6-bd06-48e5-89de-f926e0c9413f",
+  "lang": "en",
+  "name": "Rally the Troops",
+  "collector_number": "16",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nUntap all creatures you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "265236d1-d96c-4424-835e-a0fe91c41170",
+  "id": "11dca9ba-b27f-4af8-9962-3794e743886f",
+  "lang": "en",
+  "name": "Ravages of War",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all lands.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ddd45d52-20c3-4731-8860-142af1ccaaa0",
+  "id": "c0504a24-4b92-471a-8da4-02ec57eb43be",
+  "lang": "en",
+  "name": "Riding Red Hare",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+3 and gains horsemanship until end of turn. (It can't be blocked except by creatures with horsemanship.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "d9180f63-c745-41a1-9f01-273e7ee13176",
+  "id": "0433bee7-406d-4dd3-8d1b-dfd6cb64d038",
+  "lang": "en",
+  "name": "Shu Cavalry",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0b6625cb-4177-45bd-ba99-2af43dfd6f46",
+  "id": "ee57a9ab-c385-4a51-aff7-6a654f5d7611",
+  "lang": "en",
+  "name": "Shu Defender",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature blocks, it gets +0/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "edf304b8-523e-4233-8d77-1d45d33cbb86",
+  "id": "11ac63f6-cd61-4334-902a-777410311b2d",
+  "lang": "en",
+  "name": "Shu Elite Companions",
+  "collector_number": "21",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "806b4f0c-f577-4d7f-b826-09e4479c314e",
+  "id": "36bcd751-1142-4e72-9d87-7a25c74c038b",
+  "lang": "en",
+  "name": "Shu Elite Infantry",
+  "collector_number": "22",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0d059577-0790-4033-b719-a74b6a62262e",
+  "id": "fc6d6524-d8bd-4eb9-9222-747443492b8c",
+  "lang": "en",
+  "name": "Shu Farmer",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "{T}: You gain 1 life. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "4d7ff9d5-dc06-4a70-a9c8-d6f88f02fd67",
+  "id": "cd4268d5-f27b-44a5-91f6-6c90521825fd",
+  "lang": "en",
+  "name": "Shu Foot Soldiers",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0fef6729-b044-4daf-834a-ac8c9711ad8a",
+  "id": "c9c3be7a-82a8-411c-bfe2-16749ada1244",
+  "lang": "en",
+  "name": "Shu General",
+  "collector_number": "25",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Horsemanship"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "587e9f15-1d79-458f-a073-229b828b2393",
+  "id": "7bf26eb7-8a31-4022-87bb-67394653f06a",
+  "lang": "en",
+  "name": "Shu Grain Caravan",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "174cf7cd-3e8c-4f90-abc1-a78a0ce832d2",
+  "id": "edb576e9-98ba-4bd1-9d1e-e316acf2e7f5",
+  "lang": "en",
+  "name": "Shu Soldier-Farmers",
+  "collector_number": "27",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you gain 4 life.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "1d001145-5d14-43a9-bf3b-3ce5c20b2a46",
+  "id": "a882fbcc-b2b9-44f3-b5cc-56759879f473",
+  "lang": "en",
+  "name": "Vengeance",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "5315ed83-cb93-4522-b439-3784e7f31e37",
+  "id": "72ad4c79-a85d-4fc6-95ab-5a6d6d667579",
+  "lang": "en",
+  "name": "Virtuous Charge",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "4f598459-b776-4ac1-bc69-8fde21674451",
+  "id": "0af243f6-ef28-49d1-afeb-ac03d568ed6a",
+  "lang": "en",
+  "name": "Volunteer Militia",
+  "collector_number": "30",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "1f08072d-7dec-4f0d-b465-dda62eb17630",
+  "id": "53bffc2e-67b6-4eb0-9742-e2a5918cc8d8",
+  "lang": "en",
+  "name": "Warrior's Stand",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nCreatures you control get +2/+2 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f3f815b8-75c6-40e0-9716-872f0f5c9d46",
+  "id": "2a58ec38-f1dc-4c69-9d26-a4599bce586a",
+  "lang": "en",
+  "name": "Zhang Fei, Fierce Warrior",
+  "collector_number": "32",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3",
+  "id": "2d16cf1d-a7c3-4038-a648-299c1bedae99",
+  "lang": "en",
+  "name": "Zhao Zilong, Tiger General",
+  "collector_number": "33",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Zhao Zilong blocks, it gets +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "c57ee68e-6832-4d4c-b710-fc03a2c10a9c",
+  "id": "ae27edb4-424b-4a2f-a588-d3b60c8d78e5",
+  "lang": "en",
+  "name": "Balance of Power",
+  "collector_number": "34",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "If target opponent has more cards in hand than you, draw cards equal to the difference.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a3f10772-d055-419d-a535-4f094eaf437c",
+  "id": "96b5362a-bbca-4dc3-a320-3664609fe169",
+  "lang": "en",
+  "name": "Borrowing 100,000 Arrows",
+  "collector_number": "35",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card for each tapped creature target opponent controls.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "d83e1a42-11d1-412a-b66c-850c7a528777",
+  "id": "6acae374-9d71-4f8d-ba75-a983756624c7",
+  "lang": "en",
+  "name": "Brilliant Plan",
+  "collector_number": "36",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "75fffc1b-db65-4c6b-9503-db50fccb837c",
+  "id": "a0f7b8b1-f1dc-46a3-8f4a-c6181e8a049f",
+  "lang": "en",
+  "name": "Broken Dam",
+  "collector_number": "37",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap one or two target creatures without horsemanship.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "89aa65d9-2502-40b0-90b6-b25a8e9f6155",
+  "id": "d2df84f2-08e8-43e4-825f-dccfe096d92b",
+  "lang": "en",
+  "name": "Capture of Jingzhou",
+  "collector_number": "38",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Take an extra turn after this one.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "8df38d95-1707-4f83-9d64-41f0be2a3b3b",
+  "id": "451ef657-8590-497a-9d98-a732d4de6165",
+  "lang": "en",
+  "name": "Champion's Victory",
+  "collector_number": "39",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn target attacking creature to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ff427657-173a-4845-89af-6f0a93467130",
+  "id": "0c59f45b-46fa-4494-9b25-cf9d3e462539",
+  "lang": "en",
+  "name": "Council of Advisors",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0c4e64d1-cdcf-4e96-8bf4-ed1414f6ad62",
+  "id": "eafbeafb-ef84-4a8d-9ca8-ca305b1feeea",
+  "lang": "en",
+  "name": "Counterintelligence",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return one or two target creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0e7b9caf-8285-4386-98bc-9a809827f447",
+  "id": "96ad34ed-c811-432d-b9c7-bff7c024cd4f",
+  "lang": "en",
+  "name": "Exhaustion",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures and lands target opponent controls don't untap during their next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b2c9f074-57ca-4709-976d-f432f632483f",
+  "id": "21140417-09f5-4d05-b94c-355fde9b4719",
+  "lang": "en",
+  "name": "Extinguish",
+  "collector_number": "43",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target sorcery spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ccf1336c-2ea5-4582-84a5-0b29b3cca6c2",
+  "id": "9753d211-3436-4a9b-86d9-54a541770ec2",
+  "lang": "en",
+  "name": "Forced Retreat",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "dcc363a7-652d-4d2b-9081-3e5735120f21",
+  "id": "0f45e837-7b98-46ef-b21b-e3508ce999e5",
+  "lang": "en",
+  "name": "Lady Sun",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Return Lady Sun and another target creature to their owners' hands. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a1e2a966-6aad-4325-b644-3ced319bdd7d",
+  "id": "77a8b376-eda5-4bf9-9093-9518c09e50e8",
+  "lang": "en",
+  "name": "Lu Meng, Wu General",
+  "collector_number": "46",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "59238ba1-fde4-4e43-9f24-b24125e59de0",
+  "id": "9d361823-31ce-42c4-997d-3d3b52c0599a",
+  "lang": "en",
+  "name": "Lu Su, Wu Advisor",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Draw a card. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ea658352-abef-4201-b20c-f5c5809d1d3e",
+  "id": "0882d4c8-32f1-4d86-b5c5-75a16697004c",
+  "lang": "en",
+  "name": "Lu Xun, Scholar General",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Lu Xun deals damage to an opponent, you may draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "d2bd23a6-4f77-4d6e-bf8f-339cb7a4184d",
+  "id": "1296ddc4-300d-44f6-95d8-1b392613d379",
+  "lang": "en",
+  "name": "Mystic Denial",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature or sorcery spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "250f8642-9754-48fd-8f09-70ed13d7a42c",
+  "id": "c2314bf1-b22d-48c2-860f-e1081f56296b",
+  "lang": "en",
+  "name": "Preemptive Strike",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "063884e0-1f5e-4be9-930b-e73895b2fa41",
+  "id": "c8fe0f33-35c7-439b-bece-4a9461b92352",
+  "lang": "en",
+  "name": "Red Cliffs Armada",
+  "collector_number": "51",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b8ffd53b-5b10-4866-83fe-630eee58c514",
+  "id": "156d7c70-6c6d-4052-9d44-029ba1bb66e4",
+  "lang": "en",
+  "name": "Sage's Knowledge",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target sorcery card from your graveyard to your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "02b5acf3-47cb-4d39-9307-e02656f1879b",
+  "id": "7727e7b5-39a3-46ba-935b-ee093c694c38",
+  "lang": "en",
+  "name": "Strategic Planning",
+  "collector_number": "53",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "8138a9d7-63cb-4d40-ac9e-1a9b10766113",
+  "id": "8ae5ba21-eb8e-4663-bfd8-3e19a0c10774",
+  "lang": "en",
+  "name": "Straw Soldiers",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Scarecrow Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "93b0185c-b86f-4137-bc6d-96212eee1708",
+  "id": "16114a68-58d1-4aad-9b3a-890e9c84b253",
+  "lang": "en",
+  "name": "Sun Ce, Young Conquerer",
+  "collector_number": "55",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen Sun Ce enters, you may return target creature to its owner's hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "70503280-6bdf-431d-8213-367a9783463a",
+  "id": "6def4492-3f67-4cdb-8a25-c3ddebd125c7",
+  "lang": "en",
+  "name": "Sun Quan, Lord of Wu",
+  "collector_number": "56",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "578c5b92-9f7e-4645-9624-f2c1a16b6aaf",
+  "id": "499ae191-80ac-42bf-b49d-db343803bd56",
+  "lang": "en",
+  "name": "Wu Admiral",
+  "collector_number": "57",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature gets +1/+1 as long as an opponent controls an Island.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "7dc5d729-0553-46fb-aff7-2f0d9573837b",
+  "id": "7cf562e2-be8e-4514-b2c8-3268dc1ab0db",
+  "lang": "en",
+  "name": "Wu Elite Cavalry",
+  "collector_number": "58",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a5a39eaf-104d-4dfa-b370-5d3de0d158fe",
+  "id": "ebe4115e-7ca3-4996-a390-133c2e6d09b7",
+  "lang": "en",
+  "name": "Wu Infantry",
+  "collector_number": "59",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "c24da532-311b-4b83-82d2-7dc80409ba12",
+  "id": "60e55b25-fde2-4b57-b5db-65b75262ff3d",
+  "lang": "en",
+  "name": "Wu Light Cavalry",
+  "collector_number": "60",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "68fc55b9-55cc-4caf-a052-b44ddc0b346f",
+  "id": "28e68635-b0ed-4a56-8b18-679f95db12b6",
+  "lang": "en",
+  "name": "Wu Longbowman",
+  "collector_number": "61",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier Archer",
+  "oracle_text": "{T}: This creature deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ef577d7d-7a24-4bd3-b86b-f69e37bb2ce7",
+  "id": "8d13330f-6e07-451f-b17a-4e1606a74c3f",
+  "lang": "en",
+  "name": "Wu Scout",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier Scout",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen this creature enters, look at target opponent's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "4b681770-eea3-459c-ad5b-138834213f8c",
+  "id": "f77b8e34-e7e9-4ac6-bc21-0ef52c6696c7",
+  "lang": "en",
+  "name": "Wu Spy",
+  "collector_number": "63",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier Rogue",
+  "oracle_text": "When this creature enters, look at the top two cards of target player's library. Put one of them into their graveyard.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f184e860-05c3-43cf-a625-ab53427406c5",
+  "id": "2e211d47-dab4-429a-a90b-5b8489441886",
+  "lang": "en",
+  "name": "Wu Warship",
+  "collector_number": "64",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0b4742b7-e769-4354-beaf-6b4d18768ec1",
+  "id": "6e2cf83b-417d-41ca-8e65-86aa65180c40",
+  "lang": "en",
+  "name": "Zhou Yu, Chief Commander",
+  "collector_number": "65",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Zhou Yu can't attack unless defending player controls an Island.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ce995d3f-be7c-4d2a-8ec4-c7f7f831f0bf",
+  "id": "60790b07-53da-41fa-b9e0-e7ce22fdcb11",
+  "lang": "en",
+  "name": "Zhuge Jin, Wu Strategist",
+  "collector_number": "66",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Target creature can't be blocked this turn. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "84de4fec-2f38-4293-93d3-b3882c5aac14",
+  "id": "0e0b1613-e879-4c28-b27e-f3997b9ebccd",
+  "lang": "en",
+  "name": "Ambition's Cost",
+  "collector_number": "67",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw three cards and lose 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "81a98b14-e827-4241-a401-64890def51af",
+  "id": "d7e5a530-c954-4696-85ce-6afaf7de1808",
+  "lang": "en",
+  "name": "Cao Cao, Lord of Wei",
+  "collector_number": "68",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "{T}: Target opponent discards two cards. Activate only during your turn, before attackers are declared.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "99cbc054-2757-4c07-ad04-9ac67dad4abc",
+  "id": "4f7e8366-82ba-4df0-b9df-7d0aa9b972eb",
+  "lang": "en",
+  "name": "Cao Ren, Wei Commander",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen Cao Ren enters, you lose 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "68413337-ddb9-46f8-8c8e-f3d2d672c652",
+  "id": "4a193b33-0db2-411d-8f91-2247cb2d924a",
+  "lang": "en",
+  "name": "Coercion",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ec84201d-757f-4a7a-b3a2-85ccd5ee81ae",
+  "id": "9d3ba2e3-e680-47cd-81c5-555deea7d00f",
+  "lang": "en",
+  "name": "Corrupt Court Official",
+  "collector_number": "71",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "When this creature enters, target opponent discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b80b6dd3-320b-4304-8073-f74c54e9a8fe",
+  "id": "5e31ede4-b0bb-4f63-b8df-1330152611a4",
+  "lang": "en",
+  "name": "Cunning Advisor",
+  "collector_number": "72",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "{T}: Target opponent discards a card. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ae1b44df-1d8c-453a-9efb-6d1c93e52418",
+  "id": "bdb63768-2d8a-4a74-a312-b981dd462cdc",
+  "lang": "en",
+  "name": "Deception",
+  "collector_number": "73",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "26074e44-cf2b-459f-9a5d-7eed231ed2b4",
+  "id": "a5587089-b17e-4187-97aa-1c3eec070a0b",
+  "lang": "en",
+  "name": "Desperate Charge",
+  "collector_number": "74",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +2/+0 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "1f82fe6b-1ec7-400b-a80d-40921b359723",
+  "id": "8d6c10ca-f6d6-4322-aa17-7e874cb10bb1",
+  "lang": "en",
+  "name": "Famine",
+  "collector_number": "75",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Famine deals 3 damage to each creature and each player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "73b6694a-47d4-417a-af9b-470da14b5b0e",
+  "id": "06f6938a-229a-4521-b5d5-7999ce5fb372",
+  "lang": "en",
+  "name": "Ghostly Visit",
+  "collector_number": "76",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ac2b3adb-45bb-4f56-9d52-e08771164b35",
+  "id": "c5a7f91d-b4ee-45c1-a229-bb23daf68e6b",
+  "lang": "en",
+  "name": "Imperial Edict",
+  "collector_number": "77",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent chooses a creature they control. Destroy that creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "16cd0b90-f70c-4efa-b252-8de8784ef9a3",
+  "id": "822e30db-40c5-4099-868b-185ad9b7c7dc",
+  "lang": "en",
+  "name": "Imperial Seal",
+  "collector_number": "78",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "bdccceb6-ad3c-4a75-a8a6-ca796ede4185",
+  "id": "c56c7fb4-8b7b-40fc-879c-76cfb5d417b8",
+  "lang": "en",
+  "name": "Overwhelming Forces",
+  "collector_number": "79",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "6d920c99-8a85-4b20-97c2-7aa0c79ae70a",
+  "id": "6b7b5f34-c250-484e-9bae-94789b2a87fb",
+  "lang": "en",
+  "name": "Poison Arrow",
+  "collector_number": "80",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target nonblack creature. You gain 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "cf6676b7-b40a-46bd-b166-bd3cbb49d80d",
+  "id": "1841e615-fdcd-4187-bd69-d07abde0e1ae",
+  "lang": "en",
+  "name": "Return to Battle",
+  "collector_number": "81",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "eefa9a94-9915-4dcd-b5dc-7f8e9aa621a7",
+  "id": "6500b690-d601-4c6d-baea-552e366ea242",
+  "lang": "en",
+  "name": "Sima Yi, Wei Field Marshal",
+  "collector_number": "82",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Sima Yi's power is equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "dc17836d-8edf-44bd-a9ee-346d6af25dbf",
+  "id": "e1f08862-5107-46a0-8c14-a961a5c4b135",
+  "lang": "en",
+  "name": "Stolen Grain",
+  "collector_number": "83",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Stolen Grain deals 5 damage to target opponent or planeswalker. You gain 5 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "c3ead850-3f22-4edb-ac96-40abbdf27905",
+  "id": "60303bfe-9158-4e25-a905-6522883ab671",
+  "lang": "en",
+  "name": "Stone Catapult",
+  "collector_number": "84",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}: Destroy target tapped nonblack creature. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "2d1446f4-cf71-4798-b921-8f6824350319",
+  "id": "9b241ba4-cff5-48ce-83bd-d70fb5e20ff4",
+  "lang": "en",
+  "name": "Wei Ambush Force",
+  "collector_number": "85",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, it gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e87dd341-416c-4e93-8eb4-1519ecd2674c",
+  "id": "9b448c08-140f-41d6-aed5-ce9b68efafa9",
+  "lang": "en",
+  "name": "Wei Assassins",
+  "collector_number": "86",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier Assassin",
+  "oracle_text": "When this creature enters, target opponent chooses a creature they control. Destroy that creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "2db5e0cd-c991-4fda-9001-9e4f10e8a805",
+  "id": "843cbf18-60ac-4d97-b156-874735db61c6",
+  "lang": "en",
+  "name": "Wei Elite Companions",
+  "collector_number": "87",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "41283a82-ce3f-41a6-995e-bc30d8ab5cf9",
+  "id": "72c6465f-3144-4faf-b248-a9fb941dc002",
+  "lang": "en",
+  "name": "Wei Infantry",
+  "collector_number": "88",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "d24ee48a-86a9-4a72-9311-79b6ea3f41f2",
+  "id": "f5a0292e-ecf4-42df-8abf-f4479f8ad6cb",
+  "lang": "en",
+  "name": "Wei Night Raiders",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever this creature deals damage to an opponent, that player discards a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f7fa054f-39cb-47d3-a55d-3f70ae164063",
+  "id": "a11d58fb-fb70-4e8f-8f64-232ad2c1f59b",
+  "lang": "en",
+  "name": "Wei Scout",
+  "collector_number": "90",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier Scout",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "002ad5fa-a20c-4d30-beef-401d89868d67",
+  "id": "6eae8ce1-b21f-4d64-91ff-e98bf6a4548a",
+  "lang": "en",
+  "name": "Wei Strike Force",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "9602f262-62cb-4c1e-91b6-d94780e571cf",
+  "id": "91bed8a9-ede6-4fdc-966e-d1e4261c68e4",
+  "lang": "en",
+  "name": "Xiahou Dun, the One-Eyed",
+  "collector_number": "92",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nSacrifice Xiahou Dun: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "fb5fea4a-1b04-45c6-a207-e2e8493ea968",
+  "id": "8f0a25ea-b414-423c-94a6-8a4795d60b46",
+  "lang": "en",
+  "name": "Xun Yu, Wei Advisor",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Target creature you control gets +2/+0 until end of turn. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "cdada8f0-d001-485c-a245-5e1c1ab748ab",
+  "id": "11431c4c-b0bb-4747-a34a-4a90238ec9c6",
+  "lang": "en",
+  "name": "Young Wei Recruits",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "fe35b809-7439-4bdc-bce2-42262095064f",
+  "id": "736e4bf1-fee9-47cc-9bbc-093f21c77297",
+  "lang": "en",
+  "name": "Zhang He, Wei General",
+  "collector_number": "95",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Zhang He attacks, each other creature you control gets +1/+0 until end of turn.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "244541f6-cbfc-4e89-9156-64e412f745a7",
+  "id": "8f42a953-3073-4e74-9bb8-c8c5a45d1dfa",
+  "lang": "en",
+  "name": "Zhang Liao, Hero of Hefei",
+  "collector_number": "96",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Whenever Zhang Liao deals damage to an opponent, that opponent discards a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "eb0a0515-7fa4-4319-9fc3-7a31c608ce9b",
+  "id": "52e364b5-55ca-4df5-8755-6643218b0969",
+  "lang": "en",
+  "name": "Zodiac Pig",
+  "collector_number": "97",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "5ea4d1d7-219b-4842-99ea-291842baca0d",
+  "id": "fb6e5814-e1b5-48d2-9c4f-62b5727f333f",
+  "lang": "en",
+  "name": "Zodiac Rat",
+  "collector_number": "98",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b97c4d9a-8ea0-40d0-839a-afcd785e807e",
+  "id": "6d30d6f0-ca4c-4442-a47f-ecdf52088ecc",
+  "lang": "en",
+  "name": "Zodiac Snake",
+  "collector_number": "99",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "d4f2e305-bec0-48c8-8040-f85618c71cc9",
+  "id": "060da652-03c7-45e3-ad83-f0a9fa9d1049",
+  "lang": "en",
+  "name": "Barbarian General",
+  "collector_number": "100",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Barbarian Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "eca9cb24-4dc8-48eb-b055-5fdf7c67bd43",
+  "id": "d1f930c2-e828-4566-b2df-3b054f311be5",
+  "lang": "en",
+  "name": "Barbarian Horde",
+  "collector_number": "101",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Barbarian Soldier",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0596920f-9946-42f4-a03b-24aab67f9f1b",
+  "id": "a8b6cfd3-4fb1-40a7-a090-de6f8b283cb3",
+  "lang": "en",
+  "name": "Blaze",
+  "collector_number": "102",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Blaze deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b3b58231-d532-423b-91d0-78d9c0f66f0f",
+  "id": "dee12f01-581e-4a3c-a8b5-41bef2516781",
+  "lang": "en",
+  "name": "Burning Fields",
+  "collector_number": "103",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Burning Fields deals 5 damage to target opponent or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "3a3cec13-4766-40d2-88e0-41bcdd5249e9",
+  "id": "33a1fe45-52d2-4c50-bedc-eee156ab69c8",
+  "lang": "en",
+  "name": "Burning of Xinye",
+  "collector_number": "104",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You destroy four lands you control, then target opponent destroys four lands they control. Then Burning of Xinye deals 4 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "755034b1-1859-4f18-9394-c0e1914a5b83",
+  "id": "3e4f0005-4f19-4352-9cd2-3993ae6db879",
+  "lang": "en",
+  "name": "Control of the Court",
+  "collector_number": "105",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw four cards, then discard three cards at random.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "77e604fe-d6ca-495f-ba22-a7d8ba88c8b5",
+  "id": "5e084664-2faf-4f7a-9068-d58d3f4b8456",
+  "lang": "en",
+  "name": "Corrupt Eunuchs",
+  "collector_number": "106",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "When this creature enters, it deals 2 damage to target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "230bf3a4-68a8-4553-b8d7-ad340cbd7371",
+  "id": "588ad2bf-405d-4c36-b485-e415c22f2703",
+  "lang": "en",
+  "name": "Desert Sandstorm",
+  "collector_number": "107",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Desert Sandstorm deals 1 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "bf20bc37-3205-45af-a3be-05d6835c0d87",
+  "id": "6180c476-dadf-4c03-ab1e-639386bd4319",
+  "lang": "en",
+  "name": "Diaochan, Artful Beauty",
+  "collector_number": "108",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "{T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a1da64bc-8cff-4c89-9b9c-db0ddff5abc4",
+  "id": "51ccdca0-2c29-4b5c-ba5a-364cc6945801",
+  "lang": "en",
+  "name": "Dong Zhou, the Tyrant",
+  "collector_number": "109",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "When Dong Zhou enters, target creature an opponent controls deals damage equal to its power to that player.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e34f8aae-bf55-4bba-9524-c841591bb14b",
+  "id": "5e7ca92f-770d-4147-8eaf-f1fa69340dc9",
+  "lang": "en",
+  "name": "Eunuchs' Intrigues",
+  "collector_number": "110",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent chooses a creature they control. Other creatures they control can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "50463946-1ce3-4ff0-ad68-2fb87adbe2fd",
+  "id": "4dd8bdbd-99c9-4fa7-936a-acc7f4238507",
+  "lang": "en",
+  "name": "Fire Ambush",
+  "collector_number": "111",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Fire Ambush deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "3f23d7d3-28c6-4388-afb5-8f101b973083",
+  "id": "18acc721-e9ae-4ba4-b435-754e41fb541e",
+  "lang": "en",
+  "name": "Fire Bowman",
+  "collector_number": "112",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier Archer",
+  "oracle_text": "Sacrifice this creature: It deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "4d6a1391-817a-4ddc-840d-886b138eeb3f",
+  "id": "1c473253-3992-4cc1-8b46-5d1da308c537",
+  "lang": "en",
+  "name": "Imperial Recruiter",
+  "collector_number": "113",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b9a8adf0-60f1-491c-8bbf-0b341fd23fab",
+  "id": "ff7a4769-7a64-4016-8db0-b56c6b98aff3",
+  "lang": "en",
+  "name": "Independent Troops",
+  "collector_number": "114",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ff959f1f-0982-4761-a6b0-3044dff1d617",
+  "id": "07d60c27-8625-48eb-a3f0-1e26d6930ae7",
+  "lang": "en",
+  "name": "Lu Bu, Master-at-Arms",
+  "collector_number": "115",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "023e26d8-b67d-43dd-89b1-8905b1183094",
+  "id": "39b8cf7f-8c40-40e9-8118-e8626c3c6433",
+  "lang": "en",
+  "name": "Ma Chao, Western Warrior",
+  "collector_number": "116",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Ma Chao attacks alone, it can't be blocked this combat.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e3638c54-e494-47d2-b614-94c9d9add85a",
+  "id": "34fd541d-9956-4595-9527-a83db4c5f74f",
+  "lang": "en",
+  "name": "Mountain Bandit",
+  "collector_number": "117",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier Rogue",
+  "oracle_text": "Haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b775b83c-0c3d-437d-9d3c-1d5c9cd418a8",
+  "id": "6278d679-fc54-4527-ab16-90735574ab9b",
+  "lang": "en",
+  "name": "Ravaging Horde",
+  "collector_number": "118",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, destroy target land.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc",
+  "id": "57f23cc3-da79-4e08-964f-b52815c40990",
+  "lang": "en",
+  "name": "Relentless Assault",
+  "collector_number": "119",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "83a81308-4a15-49cd-b2f6-51431cca79e9",
+  "id": "a75095f4-a77f-4237-ae25-2e6f2f8788c1",
+  "lang": "en",
+  "name": "Renegade Troops",
+  "collector_number": "120",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Haste",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "13958d6f-25f9-4a6c-a16c-e7a20e1b9117",
+  "id": "04e5faf1-25c9-46c0-88f2-c59e7b9c08c5",
+  "lang": "en",
+  "name": "Rockslide Ambush",
+  "collector_number": "121",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Rockslide Ambush deals damage to target creature equal to the number of Mountains you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "46b96552-830e-4732-9560-9872aeec858b",
+  "id": "3c1bf210-ecdb-4b49-8504-51360c269e66",
+  "lang": "en",
+  "name": "Rolling Earthquake",
+  "collector_number": "122",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Rolling Earthquake deals X damage to each creature without horsemanship and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+  "id": "67738ab8-75cf-4ea1-aa1d-b840d94b2601",
+  "lang": "en",
+  "name": "Stone Rain",
+  "collector_number": "123",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "574044cf-2e2f-4b5c-b4d1-cf05ba814ab2",
+  "id": "d582861a-ca6e-4b74-adf0-3eb588ea5ed2",
+  "lang": "en",
+  "name": "Warrior's Oath",
+  "collector_number": "124",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "8ff7e8e9-11b4-4a77-a423-70777f00482b",
+  "id": "84460666-4f6b-422c-b20e-dc1651c66e15",
+  "lang": "en",
+  "name": "Yellow Scarves Cavalry",
+  "collector_number": "125",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nThis creature can't block.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "6fbade4d-502d-45d7-a79e-3fd9e3e7ccdf",
+  "id": "06e98691-6227-41f2-a3f4-3131b07a3a6f",
+  "lang": "en",
+  "name": "Yellow Scarves General",
+  "collector_number": "126",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nThis creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "fcfa5671-a7b1-4170-9c72-f18a9eccfa31",
+  "id": "3ca36a8d-ca44-485e-a219-85814f160c4d",
+  "lang": "en",
+  "name": "Yellow Scarves Troops",
+  "collector_number": "127",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "2fc5fffa-2eb1-4a3c-af47-3ff8c7df608d",
+  "id": "5e9b3794-d0f0-4d28-85cb-22492e195ae1",
+  "lang": "en",
+  "name": "Yuan Shao, the Indecisive",
+  "collector_number": "128",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nEach creature you control can't be blocked by more than one creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "8ad91015-db7f-43ea-97c9-bf2bf5656858",
+  "id": "a2623481-cee3-4a9d-933b-235fcde9a27b",
+  "lang": "en",
+  "name": "Yuan Shao's Infantry",
+  "collector_number": "129",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks alone, this creature can't be blocked this combat.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "4431ec11-9bd7-4750-8bc7-378beba06201",
+  "id": "cc61aa62-25ee-40a4-9b6e-d6277316b464",
+  "lang": "en",
+  "name": "Zodiac Dog",
+  "collector_number": "130",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e5c2cf0f-c1c0-4fd6-9b5f-7d4aa25246a7",
+  "id": "46652ae3-6572-4296-939b-0789923180d5",
+  "lang": "en",
+  "name": "Zodiac Dragon",
+  "collector_number": "131",
+  "mana_cost": "{7}{R}{R}",
+  "cmc": 9.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "When this creature is put into your graveyard from the battlefield, you may return it to your hand.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "01800a0c-ad93-4e45-a904-38253a143638",
+  "id": "52510462-2802-4e16-87d4-da376ee2e3be",
+  "lang": "en",
+  "name": "Zodiac Goat",
+  "collector_number": "132",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goat",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "79334732-8db1-4393-9fed-3cde3c572c5c",
+  "id": "96ba9014-d750-4924-aa6f-8b9f421807f9",
+  "lang": "en",
+  "name": "Borrowing the East Wind",
+  "collector_number": "133",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Borrowing the East Wind deals X damage to each creature with horsemanship and each player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "31a331a0-3065-4ecb-9e6a-ab11e241833b",
+  "id": "61bdfefb-f2e2-409c-b5e1-66d24ab3ee5d",
+  "lang": "en",
+  "name": "False Mourning",
+  "collector_number": "134",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target card from your graveyard on top of your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "0994d596-0b15-4156-8e94-5b566dcad6cd",
+  "id": "fae9abc7-ecd3-4042-a5b0-5f2b24491fa6",
+  "lang": "en",
+  "name": "Forest Bear",
+  "collector_number": "135",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a2006755-8812-4aad-8567-e8df6e8923da",
+  "id": "499fee7b-1942-4eb9-b1d0-806a1f6c0cd8",
+  "lang": "en",
+  "name": "Heavy Fog",
+  "collector_number": "136",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nPrevent all damage that would be dealt to you this turn by attacking creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "00284955-0a1b-4939-9567-a7d34cbcee51",
+  "id": "bee9c02e-f569-43b5-929a-ec04f661f644",
+  "lang": "en",
+  "name": "Hua Tuo, Honored Physician",
+  "collector_number": "137",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human",
+  "oracle_text": "{T}: Put target creature card from your graveyard on top of your library. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "057e1cfc-d528-49e1-a386-9fb1edc1d135",
+  "id": "56a63628-17e6-4845-96b4-c82c3e7e8fb5",
+  "lang": "en",
+  "name": "Hunting Cheetah",
+  "collector_number": "138",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Whenever this creature deals damage to an opponent, you may search your library for a Forest card, reveal that card, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "531e6ffb-28e0-4e8e-ad88-2f3a243789cf",
+  "id": "009661e7-c704-43a1-82e3-7da0b609844e",
+  "lang": "en",
+  "name": "Lady Zhurong, Warrior Queen",
+  "collector_number": "139",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier Warrior",
+  "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Horsemanship"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f77dfcb6-72b0-4d50-8177-6f6c57a034b9",
+  "id": "6d085684-aabf-4b63-a0b3-3deb4679909b",
+  "lang": "en",
+  "name": "Lone Wolf",
+  "collector_number": "140",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "You may have this creature assign its combat damage as though it weren't blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f82c628c-c01a-4a1c-af9a-e296ba50f12f",
+  "id": "56e4df87-7908-4274-a07f-81d42be89f18",
+  "lang": "en",
+  "name": "Marshaling the Troops",
+  "collector_number": "141",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ea7fdff3-9d45-4a4a-b7fe-84b334f04291",
+  "id": "e340647c-fb6d-45a6-9f42-235390b40337",
+  "lang": "en",
+  "name": "Meng Huo, Barbarian King",
+  "collector_number": "142",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Barbarian Soldier",
+  "oracle_text": "Other green creatures you control get +1/+1.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "27e6de72-68c4-4154-807f-5944fe97c92b",
+  "id": "e1642802-055e-44d2-a261-c2a45ad515e8",
+  "lang": "en",
+  "name": "Meng Huo's Horde",
+  "collector_number": "143",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b7162f90-8430-4c1d-9f9a-a912bf1e9f50",
+  "id": "676fea93-7f39-4fc7-89ab-bb3ea3f15951",
+  "lang": "en",
+  "name": "Riding the Dilu Horse",
+  "collector_number": "144",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +2/+2 and gains horsemanship. (It can't be blocked except by creatures with horsemanship. This effect lasts indefinitely.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "c07a86de-ec29-478c-b6cb-057eb9d3e126",
+  "id": "4fbedd66-457a-4e1c-a9f3-fa37dec81c7a",
+  "lang": "en",
+  "name": "Slashing Tiger",
+  "collector_number": "145",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Whenever this creature becomes blocked, it gets +2/+2 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "79de2319-078d-46db-9044-0088c623b73f",
+  "id": "87e138c7-1166-4e20-b039-e94c1319ad42",
+  "lang": "en",
+  "name": "Southern Elephant",
+  "collector_number": "146",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "852bd598-6e48-43c8-9211-740ae9e0c42e",
+  "id": "54ed2d85-0e28-40d1-bd44-d36caa0d4e31",
+  "lang": "en",
+  "name": "Spoils of Victory",
+  "collector_number": "147",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Plains, Island, Swamp, Mountain, or Forest card and put that card onto the battlefield. Then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "6fcdb870-a1b6-49fe-8b5c-cdde074a7f7d",
+  "id": "f6862d7a-04ee-48ac-a5b3-46a4e8694d5b",
+  "lang": "en",
+  "name": "Spring of Eternal Peace",
+  "collector_number": "148",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 8 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e6af1429-276f-41a8-88d0-062661dc0cd4",
+  "id": "31d39e5c-40c7-4f1a-8576-c8b4d12a4bbc",
+  "lang": "en",
+  "name": "Stalking Tiger",
+  "collector_number": "149",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature can't be blocked by more than one creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "960b1251-12af-4766-8df1-bb98e7e967f5",
+  "id": "d818c231-8d66-4024-91de-fe29f8622902",
+  "lang": "en",
+  "name": "Taoist Hermit",
+  "collector_number": "150",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mystic",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "e705ec38-b8f7-4f99-8cb9-8448dc3e50ec",
+  "id": "023ae64a-7888-4ad2-b879-0649d8e341ac",
+  "lang": "en",
+  "name": "Taoist Mystic",
+  "collector_number": "151",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mystic",
+  "oracle_text": "This creature can't be blocked by creatures with horsemanship.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "50c52320-9f84-4655-a91a-e09b71f9025c",
+  "id": "4620867c-a3a6-4c81-b923-24007367132e",
+  "lang": "en",
+  "name": "Taunting Challenge",
+  "collector_number": "152",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures able to block target creature this turn do so.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+  "id": "306d22ae-657e-4b52-8cd9-6fc3df9e8376",
+  "lang": "en",
+  "name": "Three Visits",
+  "collector_number": "153",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "dad3b459-725e-4bf5-bf7a-bd89866ea8c4",
+  "id": "ab242eab-5cab-41a0-bcf8-93a6919e4558",
+  "lang": "en",
+  "name": "Trained Cheetah",
+  "collector_number": "154",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Whenever this creature becomes blocked, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "99545320-b6ad-4caf-b29a-47f637395ef7",
+  "id": "01deb3cc-91e8-4ef3-964f-f36c6a21207c",
+  "lang": "en",
+  "name": "Trained Jackal",
+  "collector_number": "155",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Jackal",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "5751df7a-aa9a-4a27-b7ab-445ec4bcbdee",
+  "id": "4eb1e16f-002e-4a81-ba41-cfe41f3a9071",
+  "lang": "en",
+  "name": "Trip Wire",
+  "collector_number": "156",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature with horsemanship.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "22fa9020-783e-4292-857e-9d45a3458d71",
+  "id": "2b138167-8129-4109-a58b-af26c95577e4",
+  "lang": "en",
+  "name": "Wielding the Green Dragon",
+  "collector_number": "157",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ec58a82f-8c78-4f88-90d5-e32d83be7a48",
+  "id": "290f395d-0827-4f62-b117-4766d4ab5dca",
+  "lang": "en",
+  "name": "Wolf Pack",
+  "collector_number": "158",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "You may have this creature assign its combat damage as though it weren't blocked.",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "f778bf66-e823-4b4c-8586-97e1d519efd8",
+  "id": "fb24cb19-3409-45f7-b0e0-7c652064d2dd",
+  "lang": "en",
+  "name": "Zodiac Horse",
+  "collector_number": "159",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horse",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "47dd7ef4-7645-4878-ab91-261aa8fcf834",
+  "id": "5e98eb0b-c3b5-4561-b8a2-f22bd0fe1115",
+  "lang": "en",
+  "name": "Zodiac Monkey",
+  "collector_number": "160",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Monkey",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "9c9e71d9-a636-4574-8b7e-e6dd0f71c7c8",
+  "id": "1a731b3a-0065-448d-841c-28700d78a4fd",
+  "lang": "en",
+  "name": "Zodiac Ox",
+  "collector_number": "161",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ox",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "048cc868-1657-448d-9f2c-97973e73f477",
+  "id": "ab4211d0-deef-4113-84e0-47ce0df7a5c6",
+  "lang": "en",
+  "name": "Zodiac Rabbit",
+  "collector_number": "162",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Rabbit",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "7280b7c5-e4d0-4a20-8634-5e240e6b3ca0",
+  "id": "81dd362e-42f6-4eeb-9fe7-0d9cbeb4f21e",
+  "lang": "en",
+  "name": "Zodiac Rooster",
+  "collector_number": "163",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Plainswalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "79aba9a7-b957-4139-8d50-f1c91fa17793",
+  "id": "aafd78d5-df9f-46a3-a634-ebf7634a6358",
+  "lang": "en",
+  "name": "Zodiac Tiger",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "ae8773a3-05f2-4074-9a53-033b0c127235",
+  "id": "e3425241-efdc-4261-a2bb-58fbf4a9fe8c",
+  "lang": "en",
+  "name": "Zuo Ci, the Mocking Sage",
+  "collector_number": "165",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Advisor",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nZuo Ci can't be blocked by creatures with horsemanship.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "ed82f466-ee1c-4942-9b4d-a8bffd548b30",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "166",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "76033c90-1e06-473b-ba44-a94e16ac5348",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "169",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "17b4a8a4-caa8-472d-bf90-ee70250bc0ab",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "172",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "95046649-bc6d-46f5-8dbc-85d3fa5097c4",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "175",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "6677baa6-a38f-48f2-9ff2-2e3321b22959",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "178",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ptk",
+  "set_name": "Portal Three Kingdoms"
+ }
+]

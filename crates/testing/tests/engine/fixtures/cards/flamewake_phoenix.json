@@ -1,0 +1,137 @@
+{
+  "oracle_id": "9e43805d-3576-47d4-9331-524869ab99d0",
+  "name": "Flamewake Phoenix",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Phoenix"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": "AttacksEachCombatIfAble"
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "BeginningOfCombat"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Power": {
+                          "min": 4,
+                          "max": null
+                        }
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "n": 1
+          }
+        },
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Colored": "Red"
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": {
+              "PutOntoBattlefield": {
+                "what": "This",
+                "owner_controls": true,
+                "tapped": false
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "functions_in": "Graveyard",
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ferocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return this card from your graveyard to the battlefield.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,95 @@
+{
+  "oracle_id": "fef9425d-82d5-470b-9cbc-8c03a001099e",
+  "name": "Suspend",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "Exile": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "until_source_leaves": false
+                  }
+                },
+                {
+                  "Name": "exiled"
+                }
+              ]
+            },
+            {
+              "PutCounters": {
+                "on": {
+                  "Called": "exiled"
+                },
+                "counter": {
+                  "Named": "time"
+                },
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "GainSuspend": {
+                "Called": "exiled"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

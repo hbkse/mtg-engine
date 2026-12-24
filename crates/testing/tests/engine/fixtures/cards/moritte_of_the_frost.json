@@ -1,0 +1,91 @@
+{
+  "oracle_id": "78699161-fc14-4a44-8a15-0f7c08be0343",
+  "name": "Moritte of the Frost",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary",
+    "Snow"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Shapeshifter"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Changeling"
+    },
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [],
+            "add_supertypes": [
+              "Legendary",
+              "Snow"
+            ],
+            "not_legendary": false,
+            "counters_if": [
+              [
+                {
+                  "CopyIs": "Creature"
+                },
+                "PlusOnePlusOne",
+                2
+              ]
+            ],
+            "keep_color": false,
+            "add_abilities": [],
+            "add_abilities_if": [
+              [
+                {
+                  "CopyIs": "Creature"
+                },
+                {
+                  "Keyword": "Changeling"
+                }
+              ]
+            ]
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

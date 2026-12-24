@@ -1,0 +1,157 @@
+{
+  "oracle_id": "33a7d29a-ebc0-4606-91b6-7381e2a16016",
+  "name": "Library",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Choice": {
+                "options": [
+                  "Blue",
+                  "Red"
+                ],
+                "count": 1
+              }
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+                  "name": "Clue Token",
+                  "mana_cost": null,
+                  "colors": [],
+                  "supertypes": [],
+                  "types": [
+                    "Artifact"
+                  ],
+                  "subtypes": [
+                    "Clue"
+                  ],
+                  "power": null,
+                  "toughness": null,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Activated": {
+                        "costs": [
+                          {
+                            "Mana": {
+                              "symbols": [
+                                {
+                                  "Generic": 2
+                                }
+                              ]
+                            }
+                          },
+                          "SacrificeThis"
+                        ],
+                        "targets": [],
+                        "effect": {
+                          "DrawCards": {
+                            "player": "Controller",
+                            "count": {
+                              "Fixed": 1
+                            }
+                          }
+                        },
+                        "mana_ability": false,
+                        "sorcery_speed": false,
+                        "once_per_turn": false,
+                        "from_graveyard": false,
+                        "condition": null,
+                        "text": "{2}, Sacrifice this token: Draw a card.",
+                        "once_ever": false
+                      }
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "Investigated": {
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

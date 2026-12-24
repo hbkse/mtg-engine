@@ -1,0 +1,123 @@
+{
+  "oracle_id": "b9447f25-f285-4b62-8976-4a49363dfdd7",
+  "name": "Sigil of Valor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 1
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "AmountAtMost": 1
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "EnchantedOrEquipped"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Pump": {
+            "what": "Triggering",
+            "power": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Not": {
+                          "Is": "Triggering"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "toughness": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Not": {
+                          "Is": "Triggering"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever equipped creature attacks alone, it gets +1/+1 until end of turn for each other creature you control.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

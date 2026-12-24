@@ -1,0 +1,103 @@
+{
+  "oracle_id": "c3ce3473-e3bc-4b7c-ae57-957e6c40dc7a",
+  "name": "Infernal Genesis",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Mill": {
+                "player": "Triggering",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "CreateTokens": {
+                "player": "Triggering",
+                "token": {
+                  "oracle_id": null,
+                  "name": "Minion Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Black"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Minion"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false
+                },
+                "count": {
+                  "Aggregate": {
+                    "over": "LastMoved",
+                    "what": "TotalManaValue"
+                  }
+                },
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of each player's upkeep, that player mills a card. Then they create X 1/1 black Minion creature tokens, where X is the milled card's mana value.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

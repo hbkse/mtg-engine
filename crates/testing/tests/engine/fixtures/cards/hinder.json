@@ -1,0 +1,81 @@
+{
+  "oracle_id": "c9db6b94-a7b1-4b93-b454-4dead8f85e34",
+  "name": "Hinder",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Stack",
+                "all": []
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChoiceOf": [
+            {
+              "CounterInstead": {
+                "target": 0,
+                "spells": {
+                  "zone": "Stack",
+                  "all": []
+                },
+                "to": "TopOfLibrary"
+              }
+            },
+            {
+              "CounterInstead": {
+                "target": 0,
+                "spells": {
+                  "zone": "Stack",
+                  "all": []
+                },
+                "to": "BottomOfLibrary"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

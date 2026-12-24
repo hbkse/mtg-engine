@@ -1,0 +1,195 @@
+{
+  "oracle_id": "f34be4b8-126d-4b5c-8ebb-23b5e5370012",
+  "name": "Rekindling Phoenix",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Phoenix"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "e0cb29c7-8689-4174-a65a-4b21f21dee03",
+              "name": "Elemental Token",
+              "mana_cost": null,
+              "colors": [
+                "Red"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Elemental"
+              ],
+              "power": 0,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Triggered": {
+                    "trigger": {
+                      "On": {
+                        "kind": "StepBegan",
+                        "when": [
+                          {
+                            "Step": "Upkeep"
+                          },
+                          {
+                            "Player": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "condition": null,
+                    "targets": [
+                      {
+                        "filter": {
+                          "Object": {
+                            "zone": "Graveyard",
+                            "all": [
+                              {
+                                "Owner": "You"
+                              },
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Name": "Rekindling Phoenix"
+                              }
+                            ]
+                          }
+                        },
+                        "optional": false,
+                        "different_controller_from": null,
+                        "any_number": false,
+                        "separate_word": false,
+                        "same_zone_as": null,
+                        "attached_to_target": null,
+                        "distinct_controllers": false,
+                        "one_per_card_type": false
+                      }
+                    ],
+                    "effect": {
+                      "Sequence": [
+                        {
+                          "Sacrifice": {
+                            "what": "This",
+                            "player": "Controller"
+                          }
+                        },
+                        {
+                          "PutOntoBattlefield": {
+                            "what": {
+                              "Target": 0
+                            },
+                            "owner_controls": false,
+                            "tapped": false
+                          }
+                        },
+                        {
+                          "Continuous": {
+                            "what": {
+                              "Target": 0
+                            },
+                            "kind": {
+                              "GainAbility": {
+                                "Keyword": "Haste"
+                              }
+                            },
+                            "until_end_of_turn": true
+                          }
+                        }
+                      ]
+                    },
+                    "modes": [],
+                    "once_per_turn": false,
+                    "modes_once": false,
+                    "choose": 0,
+                    "text": "At the beginning of your upkeep, sacrifice this creature and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.",
+                    "do_only_once_each_turn": false,
+                    "choose_up_to": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "trix",
+                "collector_number": "1"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.\"",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

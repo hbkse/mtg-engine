@@ -1,0 +1,157 @@
+{
+  "oracle_id": "14b839ef-80b1-4e7d-b2fd-38e973899cde",
+  "name": "Ragnarok, Divine Deliverance",
+  "mana_cost": null,
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Beast",
+    "Avatar"
+  ],
+  "power": 7,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Keyword": "Menace"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": []
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Owner": "You"
+                  },
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Battle",
+                      "Creature",
+                      "Enchantment",
+                      "Land",
+                      "Planeswalker"
+                    ]
+                  },
+                  {
+                    "Not": {
+                      "Supertype": [
+                        "Legendary"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            {
+              "PutOntoBattlefield": {
+                "what": {
+                  "Target": 1
+                },
+                "owner_controls": false,
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When Ragnarok dies, destroy target permanent and return target nonlegendary permanent card from your graveyard to the battlefield.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "BackFace": {
+      "fronts": [
+        "577725ae-290f-4081-8352-3317521a096f",
+        "04ac8b2c-95e9-40e9-8cc0-af9b075a94c0"
+      ]
+    }
+  }
+}

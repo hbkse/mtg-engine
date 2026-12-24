@@ -1,0 +1,257 @@
+{
+  "oracle_id": "577725ae-290f-4081-8352-3317521a096f",
+  "name": "Vanille, Cheerful l'Cie",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Cleric"
+  ],
+  "power": 3,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Mill": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "ChooseCards": {
+                "chooser": "Controller",
+                "from": "Graveyard",
+                "filter": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Artifact",
+                        "Battle",
+                        "Creature",
+                        "Enchantment",
+                        "Land",
+                        "Planeswalker"
+                      ]
+                    },
+                    {
+                      "Owner": "You"
+                    }
+                  ]
+                },
+                "min": 1,
+                "max": 1,
+                "destination": "Hand",
+                "rest": "Stay"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When Vanille enters, mill two cards, then return a permanent card from your graveyard to your hand.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "PrecombatMain"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "All": [
+            {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          },
+                          {
+                            "Owner": "You"
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            },
+            {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Name": "Fang, Fearless l'Cie"
+                          },
+                          {
+                            "Owner": "You"
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            }
+          ]
+        },
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 3
+                    },
+                    {
+                      "Colored": "Black"
+                    },
+                    {
+                      "Colored": "Green"
+                    }
+                  ]
+                },
+                "life": 0
+              }
+            },
+            "then": {
+              "Sequence": [
+                {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Name": "Fang, Fearless l'Cie"
+                        },
+                        {
+                          "Owner": "You"
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "per_type": false
+                  }
+                },
+                {
+                  "Meld": {
+                    "partner": "LastChosen"
+                  }
+                }
+              ]
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your first main phase, if you both own and control Vanille and a creature named Fang, Fearless l'Cie, you may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "04ac8b2c-95e9-40e9-8cc0-af9b075a94c0",
+      "melds_into": "14b839ef-80b1-4e7d-b2fd-38e973899cde"
+    }
+  }
+}

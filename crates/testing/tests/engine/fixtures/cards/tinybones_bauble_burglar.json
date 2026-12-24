@@ -1,0 +1,169 @@
+{
+  "oracle_id": "fd335b2f-e6a2-45ac-949e-a67278b21cb6",
+  "name": "Tinybones, Bauble Burglar",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Skeleton",
+    "Rogue"
+  ],
+  "power": 1,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Discarded",
+            "when": [
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "Matches": {
+                "what": "Triggering",
+                "filter": {
+                  "zone": "Graveyard",
+                  "all": []
+                }
+              }
+            },
+            "then": {
+              "Sequence": [
+                {
+                  "Exile": {
+                    "what": "Triggering",
+                    "until_source_leaves": false
+                  }
+                },
+                {
+                  "PutCounters": {
+                    "on": "Triggering",
+                    "counter": {
+                      "Named": "stash"
+                    },
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever an opponent discards a card, exile it from their graveyard with a stash counter on it.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Exile",
+            "all": [
+              {
+                "Controller": "Opponent"
+              },
+              {
+                "Counter": {
+                  "Named": "stash"
+                }
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": "YourTurn"
+        }
+      }
+    },
+    {
+      "Static": {
+        "AnyManaForSpells": {
+          "spells": {
+            "zone": "Any",
+            "all": [
+              {
+                "Controller": "Opponent"
+              },
+              {
+                "Counter": {
+                  "Named": "stash"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 3
+                },
+                {
+                  "Colored": "Black"
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Discard": {
+            "player": "EachOpponent",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

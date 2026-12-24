@@ -1,0 +1,124 @@
+{
+  "oracle_id": "74de3356-9779-40f9-9881-fe795a1d5bbd",
+  "name": "Dusk Mangler",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Horror"
+  ],
+  "power": 5,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "OneOf": [
+          {
+            "SacrificeMatching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                }
+              ]
+            }
+          },
+          "DiscardCard",
+          {
+            "PayLife": 4
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PlayerSacrifices": {
+                "player": "EachOpponent",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Discard": {
+                "player": "EachOpponent",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "LoseLife": {
+                "player": "EachOpponent",
+                "amount": {
+                  "Fixed": 4
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, each opponent sacrifices a creature of their choice, discards a card, and loses 4 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,90 @@
+{
+  "oracle_id": "2e56507d-af77-47c8-a29a-410cf14cfe20",
+  "name": "Wild Hypothesis",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                {
+                  "CreateTokens": {
+                    "player": "Controller",
+                    "token": {
+                      "oracle_id": "23c6a041-b8ff-449c-8a2c-e3939668c017",
+                      "name": "Fractal Token",
+                      "mana_cost": null,
+                      "colors": [
+                        "Green",
+                        "Blue"
+                      ],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Fractal"
+                      ],
+                      "power": 0,
+                      "toughness": 0,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "tsos",
+                        "collector_number": "4"
+                      }
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "tapped": false
+                  }
+                },
+                {
+                  "PutCounters": {
+                    "on": "LastMoved",
+                    "counter": "PlusOnePlusOne",
+                    "count": "X"
+                  }
+                }
+              ]
+            },
+            {
+              "Surveil": {
+                "Fixed": 2
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,148 @@
+{
+  "oracle_id": "ac7d1986-8388-4e4c-973e-d90382b12acf",
+  "name": "Sazacap's Brew",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Gift": {
+        "gift": "TappedFish",
+        "effect": {
+          "CreateTokens": {
+            "player": "GiftRecipient",
+            "token": {
+              "oracle_id": "bdb03306-355c-41e5-96bc-f60483e59b2a",
+              "name": "Fish Token",
+              "mana_cost": null,
+              "colors": [
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": true
+          }
+        }
+      }
+    },
+    {
+      "AdditionalCost": "DiscardCard"
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": "GiftPromised",
+                "then": {
+                  "Pump": {
+                    "what": {
+                      "Target": 1
+                    },
+                    "power": {
+                      "Fixed": 2
+                    },
+                    "toughness": {
+                      "Fixed": 0
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,138 @@
+{
+  "oracle_id": "c7efe6c6-3da1-47a6-a8ad-30c36502a7ab",
+  "name": "Mercurial Transformation",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [
+    "Lesson"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Not": {
+                      "Type": [
+                        "Land"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChoiceOf": [
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": [
+                      "Creature"
+                    ],
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": [
+                      "Frog"
+                    ],
+                    "add_subtypes": [],
+                    "set_colors": [
+                      "Blue"
+                    ],
+                    "add_colors": [],
+                    "lose_all_abilities": true,
+                    "add_abilities": [],
+                    "set_base_pt": [
+                      1,
+                      1
+                    ],
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "Characteristics": {
+                    "set_types": [
+                      "Creature"
+                    ],
+                    "add_types": [],
+                    "add_chosen_type": false,
+                    "set_subtypes": [
+                      "Octopus"
+                    ],
+                    "add_subtypes": [],
+                    "set_colors": [
+                      "Blue"
+                    ],
+                    "add_colors": [],
+                    "lose_all_abilities": true,
+                    "add_abilities": [],
+                    "set_base_pt": [
+                      4,
+                      4
+                    ],
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

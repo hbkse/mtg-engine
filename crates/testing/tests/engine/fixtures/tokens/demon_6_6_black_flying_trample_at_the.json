@@ -1,0 +1,125 @@
+{
+  "oracle_id": "b3dc62be-b52c-4259-a285-abdf611649a7",
+  "name": "Demon Token",
+  "mana_cost": null,
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Demon"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          },
+                          {
+                            "Not": {
+                              "Source": "Itself"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            },
+            "then": {
+              "PlayerSacrifices": {
+                "player": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Not": {
+                        "Source": "Itself"
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "otherwise": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Players": "Controller"
+                },
+                "amount": {
+                  "Fixed": 6
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, sacrifice another creature. If you can't, this creature deals 6 damage to you.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

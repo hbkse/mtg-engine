@@ -1,0 +1,272 @@
+{
+  "oracle_id": "958d81c2-ca09-4275-890e-3bb595317325",
+  "name": "Iron Man Armor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 2
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Attach": {
+            "what": "This",
+            "to": {
+              "Target": 0
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this Equipment enters, attach it to target creature you control.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 2
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Flying"
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "Not": {
+                "Matches": {
+                  "what": "This",
+                  "filter": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [
+                      "Creature"
+                    ],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [
+                      "Construct",
+                      "Hero"
+                    ],
+                    "lose_all_creature_types": true,
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [
+                      {
+                        "Keyword": "Flying"
+                      },
+                      {
+                        "Static": {
+                          "ModifyPowerToughness": {
+                            "filter": {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Source": "Itself"
+                                }
+                              ]
+                            },
+                            "power": {
+                              "Aggregate": {
+                                "over": {
+                                  "Matching": {
+                                    "zone": "Battlefield",
+                                    "all": [
+                                      {
+                                        "Type": [
+                                          "Artifact"
+                                        ]
+                                      },
+                                      {
+                                        "Controller": "You"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "what": "Count"
+                              }
+                            },
+                            "toughness": {
+                              "Aggregate": {
+                                "over": {
+                                  "Matching": {
+                                    "zone": "Battlefield",
+                                    "all": [
+                                      {
+                                        "Type": [
+                                          "Artifact"
+                                        ]
+                                      },
+                                      {
+                                        "Controller": "You"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "what": "Count"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "set_base_pt": [
+                      0,
+                      0
+                    ],
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

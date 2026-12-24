@@ -1,0 +1,40 @@
+{
+  "oracle_id": "9971697b-2acc-4bc2-a44e-074d03a51df7",
+  "name": "Archangel",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 5,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Vigilance"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

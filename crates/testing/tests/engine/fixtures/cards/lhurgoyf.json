@@ -1,0 +1,79 @@
+{
+  "oracle_id": "0fe76004-b2f4-4b11-abce-75fd76f68b4d",
+  "name": "Lhurgoyf",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Lhurgoyf"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          },
+          "toughness": {
+            "Plus": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Graveyard",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

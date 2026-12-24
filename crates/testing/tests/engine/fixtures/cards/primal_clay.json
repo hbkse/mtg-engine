@@ -1,0 +1,102 @@
+{
+  "oracle_id": "dccf2ca8-8c87-41c9-8373-351859396d05",
+  "name": "Primal Clay",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Shapeshifter"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersBecomes": {
+          "options": [
+            {
+              "set_types": null,
+              "add_types": [],
+              "add_chosen_type": false,
+              "set_subtypes": null,
+              "add_subtypes": [],
+              "set_colors": null,
+              "add_colors": [],
+              "lose_all_abilities": false,
+              "add_abilities": [],
+              "set_base_pt": [
+                3,
+                3
+              ],
+              "set_base_power": null,
+              "set_base_toughness": null,
+              "base_pt_from_counters": null,
+              "set_name": null
+            },
+            {
+              "set_types": null,
+              "add_types": [],
+              "add_chosen_type": false,
+              "set_subtypes": null,
+              "add_subtypes": [],
+              "set_colors": null,
+              "add_colors": [],
+              "lose_all_abilities": false,
+              "add_abilities": [
+                {
+                  "Keyword": "Flying"
+                }
+              ],
+              "set_base_pt": [
+                2,
+                2
+              ],
+              "set_base_power": null,
+              "set_base_toughness": null,
+              "base_pt_from_counters": null,
+              "set_name": null
+            },
+            {
+              "set_types": null,
+              "add_types": [],
+              "add_chosen_type": false,
+              "set_subtypes": null,
+              "add_subtypes": [
+                "Wall"
+              ],
+              "set_colors": null,
+              "add_colors": [],
+              "lose_all_abilities": false,
+              "add_abilities": [
+                {
+                  "Keyword": "Defender"
+                }
+              ],
+              "set_base_pt": [
+                1,
+                6
+              ],
+              "set_base_power": null,
+              "set_base_toughness": null,
+              "base_pt_from_counters": null,
+              "set_name": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

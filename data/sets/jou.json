@@ -1,0 +1,4090 @@
+[
+ {
+  "oracle_id": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6",
+  "id": "f2b2f381-86a2-42ac-b694-dcde437d574f",
+  "lang": "en",
+  "name": "Aegis of the Gods",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Human Soldier",
+  "oracle_text": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "925a0b9b-a1fa-4aad-89d9-e2698ac3582f",
+  "id": "e77e2fd5-5c46-4f6b-ac43-ec23fab57a1a",
+  "lang": "en",
+  "name": "Ajani's Presence",
+  "collector_number": "2",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{W} more to cast for each target beyond the first.\nAny number of target creatures each get +1/+1 and gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "6039b9b7-e49a-4ea3-887c-a17dd502d63f",
+  "id": "7e21938b-46b1-4b2f-8269-0cd0e998cddc",
+  "lang": "en",
+  "name": "Akroan Mastiff",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "{W}, {T}: Tap target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1a4d16eb-343e-41ca-9363-90dc79da4769",
+  "id": "4203df15-dd44-496b-889a-d7a8fe320330",
+  "lang": "en",
+  "name": "Armament of Nyx",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has double strike as long as it's an enchantment. Otherwise, prevent all damage that would be dealt by enchanted creature. (A creature with double strike deals both first-strike and regular combat damage.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+  "id": "fbaa4800-30cc-4a80-a6cc-9a24ada9eb40",
+  "lang": "en",
+  "name": "Banishing Light",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "29263d48-cb28-478b-a99e-5a18dbc924f0",
+  "id": "eca7b7d9-8b69-411a-8a1d-9b7d0492e7d0",
+  "lang": "en",
+  "name": "Dawnbringer Charioteers",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Flying, lifelink\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Heroic"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "e421d2bd-740a-40dd-8a10-205edd4991ee",
+  "id": "6012964c-eb76-4581-82ae-aec2d36f0d56",
+  "lang": "en",
+  "name": "Deicide",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target enchantment. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b989279c-665d-4f15-afc1-adf3872a4851",
+  "id": "95602d52-988c-472b-ba8e-cf25aa92f1fc",
+  "lang": "en",
+  "name": "Dictate of Heliod",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nCreatures you control get +2/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "954836f8-c225-450a-bb51-f2adb6923ef5",
+  "id": "dc4b6fb1-dc06-48f4-aae2-aa8bbb573548",
+  "lang": "en",
+  "name": "Eagle of the Watch",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying, vigilance",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "33017203-233e-498e-806e-94b1dccf5c35",
+  "id": "c3bc8b9e-4d22-41ba-b593-d383fd301ef9",
+  "lang": "en",
+  "name": "Eidolon of Rhetoric",
+  "collector_number": "10",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Spirit",
+  "oracle_text": "Each player can't cast more than one spell each turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "422876dd-2801-4d0e-93ad-d9d48178f0d0",
+  "id": "d4ef3a8e-ef8b-417a-a3a9-cb0ce88cb0c9",
+  "lang": "en",
+  "name": "Font of Vigor",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}{W}, Sacrifice this enchantment: You gain 7 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "dd91f4f2-ea46-48c5-8a80-0dc4ae5b79c4",
+  "id": "2dcf3975-7f81-4bdd-810d-476f46444b7a",
+  "lang": "en",
+  "name": "Godsend",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+3.\nWhenever equipped creature blocks or becomes blocked by one or more creatures, you may exile one of those creatures.\nYour opponents can't cast spells with the same name as a card exiled with Godsend.\nEquip {3}",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ad88bf37-bbb4-46f0-9994-1863c7c31a2a",
+  "id": "3b9256e2-b59c-4997-91c1-4c565746d53d",
+  "lang": "en",
+  "name": "Harvestguard Alseids",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Nymph",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, prevent all damage that would be dealt to target creature this turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "09cc0faa-71d7-428b-9fc4-5ba09e244e89",
+  "id": "38a6f533-6acb-4c24-ae9d-fe4977230156",
+  "lang": "en",
+  "name": "Lagonna-Band Trailblazer",
+  "collector_number": "14",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Centaur Scout",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3362dec2-b157-4a00-8abf-0d7b5a14c6f8",
+  "id": "bc3e52c0-2f79-4537-8f1c-70b68836bac0",
+  "lang": "en",
+  "name": "Launch the Fleet",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Strive — This spell costs {1} more to cast for each target beyond the first.\nUntil end of turn, any number of target creatures each gain \"Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "14d14ded-8831-47ad-ad90-f6f242cccf03",
+  "id": "7dfaa12e-f1d9-4a39-804f-14cdaf382257",
+  "lang": "en",
+  "name": "Leonin Iconoclast",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Monk",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, destroy target enchantment creature an opponent controls.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ea29c489-bd04-4f36-8b59-bccaac153152",
+  "id": "67652df1-f2cc-44cd-ac66-9722d4cd86e9",
+  "lang": "en",
+  "name": "Mortal Obstinacy",
+  "collector_number": "17",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+1.\nWhenever enchanted creature deals combat damage to a player, you may sacrifice this Aura. If you do, destroy target enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "5a20113c-7ea8-4edf-af9f-148ccd326a88",
+  "id": "98d13a98-e715-49a8-a59e-a2adfcdec70b",
+  "lang": "en",
+  "name": "Nyx-Fleece Ram",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Sheep",
+  "oracle_text": "At the beginning of your upkeep, you gain 1 life.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4a17fb46-70db-4c9a-ac0e-dfc774345673",
+  "id": "1eac995f-514d-4c65-8135-417f2b1a6fba",
+  "lang": "en",
+  "name": "Oppressive Rays",
+  "collector_number": "19",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack or block unless its controller pays {3}.\nActivated abilities of enchanted creature cost {3} more to activate.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "014d00fc-434a-4b06-84b2-afd930677d61",
+  "id": "03c67b91-7f05-44b1-9e99-3e2094434f6a",
+  "lang": "en",
+  "name": "Oreskos Swiftclaw",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "799e7bb4-b03c-4568-b321-7810868bdcd7",
+  "id": "7e9aaba1-e480-4667-b3c9-d5665a3b4806",
+  "lang": "en",
+  "name": "Phalanx Formation",
+  "collector_number": "21",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {1}{W} more to cast for each target beyond the first.\nAny number of target creatures each gain double strike until end of turn. (They deal both first-strike and regular combat damage.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ad5e2208-df68-4119-b225-a7c133b70359",
+  "id": "d921128a-ebfd-4e3c-8728-481a8c3c03f3",
+  "lang": "en",
+  "name": "Quarry Colossus",
+  "collector_number": "22",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "When this creature enters, put target creature into its owner's library just beneath the top X cards of that library, where X is the number of Plains you control.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "fae90808-bafa-44d8-972a-17ded87576ee",
+  "id": "343baad1-dd58-4d64-9b0a-258618094ceb",
+  "lang": "en",
+  "name": "Reprisal",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with power 4 or greater. It can't be regenerated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "0f7d76a9-3f47-4cfa-882b-1790256d15b2",
+  "id": "7e2fcd27-c068-468f-9825-2825c0cf217d",
+  "lang": "en",
+  "name": "Sightless Brawler",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Human Warrior",
+  "oracle_text": "Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature can't attack alone.\nEnchanted creature gets +3/+2 and can't attack alone.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Bestow"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "13d34f21-f0ce-4e59-ac3e-6635bf7292d3",
+  "id": "91e3117a-0955-47fc-81c0-7a662c8c487f",
+  "lang": "en",
+  "name": "Skybind",
+  "collector_number": "25",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Constellation — Whenever this enchantment or another enchantment you control enters, exile target nonenchantment permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b5868383-a0fb-40fc-b718-f1b5441c5ce3",
+  "id": "c86ab26f-0959-476f-9f83-939e9138ca8d",
+  "lang": "en",
+  "name": "Skyspear Cavalry",
+  "collector_number": "26",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Flying\nDouble strike (This creature deals both first-strike and regular combat damage.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ecfa6791-938a-4159-92bf-ff2b0ce69523",
+  "id": "4b1cd291-92a0-4f0f-b73a-64fc498da1ef",
+  "lang": "en",
+  "name": "Stonewise Fortifier",
+  "collector_number": "27",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{4}{W}: Prevent all damage that would be dealt to this creature by target creature this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "bf3811b3-f3d2-4ffb-8019-e403a2cc1d81",
+  "id": "764bd86e-4156-4c58-9ce0-ca3dffbc7298",
+  "lang": "en",
+  "name": "Supply-Line Cranes",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, put a +1/+1 counter on target creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f922150c-8f79-412b-a611-59064e3e3cea",
+  "id": "d901b9d7-6af9-40ce-afb7-d3c9f9143c18",
+  "lang": "en",
+  "name": "Tethmos High Priest",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat Cleric",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, return target creature card with mana value 2 or less from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b0168b7e-a8b8-4ce3-af12-a43f3818b6a1",
+  "id": "fce86785-bc03-451e-8422-8bb53082cc12",
+  "lang": "en",
+  "name": "Aerial Formation",
+  "collector_number": "30",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{U} more to cast for each target beyond the first.\nAny number of target creatures each get +1/+1 and gain flying until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "70d2f5f7-f727-48e1-9532-8d365b1c1ae5",
+  "id": "467ffc93-b107-457c-af04-a1b682a4b886",
+  "lang": "en",
+  "name": "Battlefield Thaumaturge",
+  "collector_number": "31",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Each instant and sorcery spell you cast costs {1} less to cast for each creature it targets.\nHeroic — Whenever you cast a spell that targets this creature, this creature gains hexproof until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "d38a33ae-59d1-4d08-8e14-5fa5a8c3762d",
+  "id": "79a639aa-91f4-49df-8671-122710073084",
+  "lang": "en",
+  "name": "Cloaked Siren",
+  "collector_number": "32",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Siren",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "43402a6c-9fba-4a80-90b3-14bac05c574b",
+  "id": "07815e32-0b64-4c2b-84e6-a72336c45cf5",
+  "lang": "en",
+  "name": "Countermand",
+  "collector_number": "33",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Its controller mills four cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "77661282-1c98-4f70-b617-c75633ab04c8",
+  "id": "88a60d25-b97f-40e7-a5ac-c456cee02aeb",
+  "lang": "en",
+  "name": "Crystalline Nautilus",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Nautilus",
+  "oracle_text": "Bestow {3}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nWhen this permanent becomes the target of a spell or ability, sacrifice it.\nEnchanted creature gets +4/+4 and has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Bestow"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "63f05280-74de-4fe3-a507-07fb125685c0",
+  "id": "8e5f71ca-e7d9-4f9a-adf1-40353693deea",
+  "lang": "en",
+  "name": "Dakra Mystic",
+  "collector_number": "35",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "{U}, {T}: Each player reveals the top card of their library. You may put the revealed cards into their owners' graveyards. If you don't, each player draws a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "e01289ea-634b-4be5-8b8e-5e1179761a9b",
+  "id": "c9d9378d-e553-48b5-8a23-59a35329eda2",
+  "lang": "en",
+  "name": "Daring Thief",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Inspired — Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Inspired"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "be74a4c1-d569-4203-b28a-3e2ac6a82990",
+  "id": "e8e7916c-f39a-48a0-a47d-7e83ebf028fa",
+  "lang": "en",
+  "name": "Dictate of Kruphix",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nAt the beginning of each player's draw step, that player draws an additional card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4aeaf1cd-7346-4492-847d-1c4dad14fafd",
+  "id": "25de3481-9b0d-4747-a97b-171b6aa41073",
+  "lang": "en",
+  "name": "Font of Fortunes",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{U}, Sacrifice this enchantment: Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "930b48b8-dbd1-4109-9eaa-7d7e9a04fa5b",
+  "id": "da106c23-fd1c-461b-9301-159f93ef489b",
+  "lang": "en",
+  "name": "Godhunter Octopus",
+  "collector_number": "39",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Octopus",
+  "oracle_text": "This creature can't attack unless defending player controls an enchantment or an enchanted permanent.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "2002dd67-2347-4869-98de-299074206684",
+  "id": "737b859d-d81e-4da3-a8bf-9a8f23c75a50",
+  "lang": "en",
+  "name": "Hour of Need",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {1}{U} more to cast for each target beyond the first.\nExile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "95fbd573-c04c-408a-a8c3-f7e1ad5ddac0",
+  "id": "05f5b473-edad-43a9-b4e7-b6d3fc877cf2",
+  "lang": "en",
+  "name": "Hubris",
+  "collector_number": "41",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature and all Auras attached to it to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "54aede54-4f7d-40f5-bad0-2448293e2cf0",
+  "id": "3b2f562f-00d1-41da-a6ac-bc019cce7fe7",
+  "lang": "en",
+  "name": "Hypnotic Siren",
+  "collector_number": "42",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment Creature — Siren",
+  "oracle_text": "Bestow {5}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nFlying\nYou control enchanted creature.\nEnchanted creature gets +1/+1 and has flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Bestow"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "834554f6-3b65-44fd-b1d1-8495b740dbfc",
+  "id": "696f2da6-3943-4555-9610-e6b925b3d6bc",
+  "lang": "en",
+  "name": "Interpret the Signs",
+  "collector_number": "43",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 3, then reveal the top card of your library. Draw cards equal to that card's mana value. (To scry 3, look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "6f866b14-dcdd-4c7d-b935-6db431d83b86",
+  "id": "21b040e5-651b-42ca-b487-66cf1d8180f9",
+  "lang": "en",
+  "name": "Kiora's Dismissal",
+  "collector_number": "44",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {U} more to cast for each target beyond the first.\nReturn any number of target enchantments to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "605624ee-b7ca-4728-993f-e13b18cc57f3",
+  "id": "c04e6915-39b0-4fbc-9114-2ecf371b6f72",
+  "lang": "en",
+  "name": "Pin to the Earth",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -6/-0.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3098626a-b786-4f54-83df-51833729c1ec",
+  "id": "2ff5f703-339f-430c-b342-77bcc2c63222",
+  "lang": "en",
+  "name": "Polymorphous Rush",
+  "collector_number": "46",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {1}{U} more to cast for each target beyond the first.\nChoose a creature on the battlefield. Any number of target creatures you control each become a copy of that creature until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1c0a72dc-4756-4d60-b6b4-4c2c69699efd",
+  "id": "a051b622-fa1d-4694-aef7-0fcdd7bff8d2",
+  "lang": "en",
+  "name": "Pull from the Deep",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to one target instant card and up to one target sorcery card from your graveyard to your hand. Exile Pull from the Deep.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "718d72c4-ad37-49b6-860a-0b921c0de978",
+  "id": "e9f88da5-b013-478a-8a0b-da9d1e8eb2c9",
+  "lang": "en",
+  "name": "Riptide Chimera",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Chimera",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, return an enchantment you control to its owner's hand.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "8fc154ff-f2a2-4089-a504-f483f545606e",
+  "id": "c3b5b278-b883-4703-9bfa-bab5a6da4660",
+  "lang": "en",
+  "name": "Rise of Eagles",
+  "collector_number": "49",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/2 blue Bird enchantment creature tokens with flying. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "bdbf70da-af38-4827-9b8b-39f553ebd34a",
+  "id": "8cb55caf-fc95-40dc-80af-5144f94333ee",
+  "lang": "en",
+  "name": "Sage of Hours",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.\nRemove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "57308fc8-8915-4211-a5fd-9363caea9ab9",
+  "id": "0aaf1de7-1476-4f8d-b8b3-67675891df23",
+  "lang": "en",
+  "name": "Scourge of Fleets",
+  "collector_number": "51",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Kraken",
+  "oracle_text": "When this creature enters, return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "94a4f70a-8aac-412a-99f0-933e3ff87fe0",
+  "id": "85a61f99-44f8-4a2b-b7f2-7899a694552d",
+  "lang": "en",
+  "name": "Sigiled Starfish",
+  "collector_number": "52",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Starfish",
+  "oracle_text": "{T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b9794b16-3ef4-424a-b1ee-e2077f53873d",
+  "id": "d4ebd8c0-bb03-434d-b669-d9b35d07b2c6",
+  "lang": "en",
+  "name": "Thassa's Devourer",
+  "collector_number": "53",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment Creature — Elemental",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target player mills two cards.",
+  "power": "2",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill",
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "fb3b365b-eb8c-4695-bfd6-88060ad20741",
+  "id": "4cc6245f-c60f-4674-8c6d-24fe3b78e00e",
+  "lang": "en",
+  "name": "Thassa's Ire",
+  "collector_number": "54",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{3}{U}: You may tap or untap target creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "0fd11de4-2dfd-4345-b3cb-d7d65e11c6d9",
+  "id": "4b9b6c6b-35f8-4c8a-aa29-ae71d5166121",
+  "lang": "en",
+  "name": "Triton Cavalry",
+  "collector_number": "55",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, you may return target enchantment to its owner's hand.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "71a60247-17e5-44bd-9fed-f7d550b09ef3",
+  "id": "881c554e-2324-41e2-89f1-db9f4017bc31",
+  "lang": "en",
+  "name": "Triton Shorestalker",
+  "collector_number": "56",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "0e49ec18-f979-4168-b7df-7728f3fe442e",
+  "id": "8d88c942-3a69-4975-a08d-80405a549beb",
+  "lang": "en",
+  "name": "War-Wing Siren",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Siren Soldier",
+  "oracle_text": "Flying\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Heroic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "6c73e533-9ed1-4df0-af12-c0174c0b52b9",
+  "id": "3f61c85c-03cf-411a-aa66-cbe178aeaa02",
+  "lang": "en",
+  "name": "Whitewater Naiads",
+  "collector_number": "58",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment Creature — Nymph",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target creature can't be blocked this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3fa5e109-4a67-4523-8183-90e48a906400",
+  "id": "1e07a595-5579-4d5a-b07c-84239d690459",
+  "lang": "en",
+  "name": "Agent of Erebos",
+  "collector_number": "59",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment Creature — Zombie",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, exile target player's graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4b65276e-7d03-4700-834c-48178fe98353",
+  "id": "be8956d0-5502-415d-bead-d8bbddf9871d",
+  "lang": "en",
+  "name": "Aspect of Gorgon",
+  "collector_number": "60",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+3 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b1f441ce-7619-4ab5-ab36-724ed0a76728",
+  "id": "f2a6556b-a4f1-4ff5-8e6e-a47618c8c66e",
+  "lang": "en",
+  "name": "Bloodcrazed Hoplite",
+  "collector_number": "61",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.\nWhenever a +1/+1 counter is put on this creature, remove a +1/+1 counter from target creature an opponent controls.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "419b5b4f-cac7-44bf-b1e2-655b5a5d37b1",
+  "id": "acdc31d5-6726-453e-94e0-69d2fe9447af",
+  "lang": "en",
+  "name": "Brain Maggot",
+  "collector_number": "62",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Insect",
+  "oracle_text": "When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card until this creature leaves the battlefield.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4160e621-3f13-486b-af17-728ce85f7ea5",
+  "id": "0c1880d4-90c7-46a2-bbc9-d2b52971d11c",
+  "lang": "en",
+  "name": "Cast into Darkness",
+  "collector_number": "63",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -2/-0 and can't block.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ef60bb5b-7cf5-4b4d-a725-4531fc0c852a",
+  "id": "a53624ee-2925-4a56-8706-e278db5d963d",
+  "lang": "en",
+  "name": "Cruel Feeding",
+  "collector_number": "64",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{B} more to cast for each target beyond the first.\nAny number of target creatures each get +1/+0 and gain lifelink until end of turn. (Damage dealt by a creature with lifelink also causes its controller to gain that much life.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "7c777a41-e40a-4b40-96bf-8ddd5c12924c",
+  "id": "9f06db70-95f9-41eb-8e5f-8bc56fd34c09",
+  "lang": "en",
+  "name": "Dictate of Erebos",
+  "collector_number": "65",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nWhenever a creature you control dies, each opponent sacrifices a creature of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ba069664-9f92-47c7-b556-9e5143a22579",
+  "id": "b20eabfb-f086-45dd-97e2-b2ed5286bc3c",
+  "lang": "en",
+  "name": "Doomwake Giant",
+  "collector_number": "66",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment Creature — Giant",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, creatures your opponents control get -1/-1 until end of turn.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "e65fa865-3f60-41f2-8b14-b0333c897b93",
+  "id": "0a2b4819-8aeb-49c0-b40a-3ff280604970",
+  "lang": "en",
+  "name": "Dreadbringer Lampads",
+  "collector_number": "67",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment Creature — Nymph",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target creature gains intimidate until end of turn. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "c7ca25f3-7a22-477b-8546-4c2597d5d1ff",
+  "id": "6895024f-a04b-46cf-b020-df4487d0c758",
+  "lang": "en",
+  "name": "Extinguish All Hope",
+  "collector_number": "68",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all nonenchantment creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "e86870b1-4028-4111-9717-7005f86afe85",
+  "id": "de07e21e-c12a-47a6-ad2c-ef6fed343407",
+  "lang": "en",
+  "name": "Feast of Dreams",
+  "collector_number": "69",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target enchanted creature or enchantment creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1ad604ed-c645-4f94-8c5f-8e0ce66a85ff",
+  "id": "4d6cce01-a0cb-4059-a0ad-fbf7d9b998b8",
+  "lang": "en",
+  "name": "Felhide Petrifier",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur Warrior",
+  "oracle_text": "Deathtouch\nOther Minotaur creatures you control have deathtouch.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b8805aa6-fa5f-4c70-ad90-8502611bef5a",
+  "id": "c13eacff-0fd1-4e2e-8213-5bf5fff973c8",
+  "lang": "en",
+  "name": "Font of Return",
+  "collector_number": "71",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{3}{B}, Sacrifice this enchantment: Return up to three target creature cards from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1ef73cc0-fe72-4040-a932-bcd4b1a704a3",
+  "id": "040af9b9-1e94-4dd1-b347-b54b6b9e0275",
+  "lang": "en",
+  "name": "Gnarled Scarhide",
+  "collector_number": "72",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment Creature — Minotaur",
+  "oracle_text": "Bestow {3}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature can't block.\nEnchanted creature gets +2/+1 and can't block.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Bestow"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "c1f1babf-13d0-4fc4-b192-127d2d5db7f1",
+  "id": "732b5444-0410-430b-87ca-cf2d9f165bd7",
+  "lang": "en",
+  "name": "Grim Guardian",
+  "collector_number": "73",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Zombie",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, each opponent loses 1 life.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1ebafd78-269a-4974-88d2-e75b44b744c2",
+  "id": "ff5987ab-570a-426c-ae4a-a270fac6b346",
+  "lang": "en",
+  "name": "King Macar, the Gold-Cursed",
+  "collector_number": "74",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Noble",
+  "oracle_text": "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Inspired"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "01dc86f3-5ebb-4b10-bf68-8fc9f232c724",
+  "id": "d528f7a3-0a7b-42e3-8e4f-f1eeab02e23a",
+  "lang": "en",
+  "name": "Master of the Feast",
+  "collector_number": "75",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Demon",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, each opponent draws a card.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "70f5e932-0dc5-4c34-b7be-16cd80ec10b7",
+  "id": "4bab0e0a-7eb9-4422-a1d4-82cc05b4374d",
+  "lang": "en",
+  "name": "Nightmarish End",
+  "collector_number": "76",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -X/-X until end of turn, where X is the number of cards in your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "52e3bcc0-0c1f-4846-bf52-4af66b7abd6f",
+  "id": "1910d072-1660-4918-a338-d9f87926541d",
+  "lang": "en",
+  "name": "Nyx Infusion",
+  "collector_number": "77",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b5a26a1b-d2be-406e-a6a9-1993045313b5",
+  "id": "8119ce0c-d709-463c-9abc-f7025673ea72",
+  "lang": "en",
+  "name": "Pharika's Chosen",
+  "collector_number": "78",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f90df69a-d53f-44b1-833a-5223d2e6c296",
+  "id": "9ea61098-2c6a-48d2-b99f-f3065c67d8e3",
+  "lang": "en",
+  "name": "Returned Reveler",
+  "collector_number": "79",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Satyr",
+  "oracle_text": "When this creature dies, each player mills three cards.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "c74e7441-7563-4954-a1d3-3c0463294455",
+  "id": "20bdf00a-e7f1-42f4-997f-388f3b28bf8f",
+  "lang": "en",
+  "name": "Ritual of the Returned",
+  "collector_number": "80",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature card from your graveyard. Create a black Zombie creature token. Its power is equal to that card's power and its toughness is equal to that card's toughness.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "44fd00d5-84e4-48ec-bd6a-d53afbc2dd62",
+  "id": "1066644a-ac62-4809-805c-607c645613c5",
+  "lang": "en",
+  "name": "Rotted Hulk",
+  "collector_number": "81",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3c2de008-5747-49c0-89c1-83331cb55896",
+  "id": "d6dc2bd1-a980-4eab-8bb3-1ce28c3f9ef4",
+  "lang": "en",
+  "name": "Silence the Believers",
+  "collector_number": "82",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{B} more to cast for each target beyond the first.\nExile any number of target creatures and all Auras attached to them.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "25a20f94-1703-4bcd-862d-f2db7014ba90",
+  "id": "fafaa798-e534-4cd0-b369-9e767a02fe3d",
+  "lang": "en",
+  "name": "Spiteful Blow",
+  "collector_number": "83",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature and target land.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "662a2158-4176-4b4a-be6a-13f4501d22f9",
+  "id": "af3fff48-ebc9-4fca-a098-77d973e7d238",
+  "lang": "en",
+  "name": "Squelching Leeches",
+  "collector_number": "84",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Leech",
+  "oracle_text": "Squelching Leeches's power and toughness are each equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "d97c4bca-6433-4cb0-b63a-fdf8360fc29c",
+  "id": "69799971-6e24-4b90-ba72-44c6393fc3c4",
+  "lang": "en",
+  "name": "Thoughtrender Lamia",
+  "collector_number": "85",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Enchantment Creature — Lamia",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, each opponent discards a card.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "18aee20d-ab73-4fdb-a65c-101beae5fcf5",
+  "id": "130655e0-af82-4d91-acc2-270eaa33e3d1",
+  "lang": "en",
+  "name": "Tormented Thoughts",
+  "collector_number": "86",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nTarget player discards a number of cards equal to the sacrificed creature's power.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "face0a43-6604-4508-b511-81ab0bef7b18",
+  "id": "8f4e21ac-4f3e-4a3e-83c0-0a59a1b84020",
+  "lang": "en",
+  "name": "Worst Fears",
+  "collector_number": "87",
+  "mana_cost": "{7}{B}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You control target player during that player's next turn. Exile Worst Fears. (You see all cards that player could see and make all decisions for them.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "01443d75-3f86-45c0-81fa-fbf1b3175d4f",
+  "id": "a5114db5-b545-43dc-85a3-c0e68ab22a95",
+  "lang": "en",
+  "name": "Akroan Line Breaker",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, this creature gets +2/+0 and gains intimidate until end of turn. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "54e86bc8-ff48-49be-902c-4923d59901a7",
+  "id": "061d9fa5-a8e0-4263-9804-22d648554eba",
+  "lang": "en",
+  "name": "Bearer of the Heavens",
+  "collector_number": "89",
+  "mana_cost": "{7}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "When this creature dies, destroy all permanents at the beginning of the next end step.",
+  "power": "10",
+  "toughness": "10",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f640a102-7ee8-4605-9e15-09938fb229b2",
+  "id": "5f157fb0-81ac-4108-aafc-7ee81df965a9",
+  "lang": "en",
+  "name": "Bladetusk Boar",
+  "collector_number": "90",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3c8b0a8a-8f80-4c3e-8f27-fb1df94aa0d4",
+  "id": "e07f43b6-e07f-4d0c-90d2-e5b0d23ba0f9",
+  "lang": "en",
+  "name": "Blinding Flare",
+  "collector_number": "91",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Strive — This spell costs {R} more to cast for each target beyond the first.\nAny number of target creatures can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f7875f87-d774-4811-a4a7-349ec01bf95b",
+  "id": "44a92b7a-7119-45b3-b9ed-5dbf5abca818",
+  "lang": "en",
+  "name": "Cyclops of Eternal Fury",
+  "collector_number": "92",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment Creature — Cyclops",
+  "oracle_text": "Creatures you control have haste.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3d960d33-623a-4415-ae00-f8cffbc15f5a",
+  "id": "69cc93f2-8198-45b1-9193-7cfd1cf7ced4",
+  "lang": "en",
+  "name": "Dictate of the Twin Gods",
+  "collector_number": "93",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nIf a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flash",
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "2fd7018e-1c36-4d7f-8f72-22f2f7f60c60",
+  "id": "a6c10816-e825-452a-90b0-80eb9f20bd6d",
+  "lang": "en",
+  "name": "Eidolon of the Great Revel",
+  "collector_number": "94",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Spirit",
+  "oracle_text": "Whenever a player casts a spell with mana value 3 or less, this creature deals 2 damage to that player.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3abc09a9-3baa-45ff-b048-53e42d4fa9f2",
+  "id": "32b5e3bb-f9e8-4a74-9798-41d8f8515e12",
+  "lang": "en",
+  "name": "Flamespeaker's Will",
+  "collector_number": "95",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+1.\nWhenever enchanted creature deals combat damage to a player, you may sacrifice this Aura. If you do, destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "0c8ab7bf-7b6a-4a34-b988-9f3f4d84a9ea",
+  "id": "333ff270-4bc7-48ee-9738-f8c70b8a7e40",
+  "lang": "en",
+  "name": "Flurry of Horns",
+  "collector_number": "96",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 2/3 red Minotaur creature tokens with haste.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "88d4c611-3211-41b2-8453-6210f8394a0c",
+  "id": "41509414-9faf-472d-8d38-391d9594cd56",
+  "lang": "en",
+  "name": "Font of Ire",
+  "collector_number": "97",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{3}{R}, Sacrifice this enchantment: It deals 5 damage to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "8289190c-b180-48e3-b92f-7dccbca61b39",
+  "id": "b80038ed-4206-4e44-943e-f332e4ce2f14",
+  "lang": "en",
+  "name": "Forgeborn Oreads",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment Creature — Nymph",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, this creature deals 1 damage to any target.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "35101c6c-0bcc-4b1f-9cb5-a82e4d2f8220",
+  "id": "e583f6be-3d78-4085-9059-c3c989a4977f",
+  "lang": "en",
+  "name": "Gluttonous Cyclops",
+  "collector_number": "99",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "8c7e2596-6c21-4ce0-95dc-5b4dccb4090a",
+  "id": "9bde89c1-aafa-43d9-adbf-671fa2b52d4f",
+  "lang": "en",
+  "name": "Harness by Force",
+  "collector_number": "100",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Strive — This spell costs {2}{R} more to cast for each target beyond the first.\nGain control of any number of target creatures until end of turn. Untap those creatures. They gain haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ed68b5ca-c52a-40e0-89ac-6276a3c4fdeb",
+  "id": "7cd48a18-df3d-4381-a7e7-a3e9ae18d4d7",
+  "lang": "en",
+  "name": "Knowledge and Power",
+  "collector_number": "101",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you scry, you may pay {2}. If you do, this enchantment deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "1e4de77b-27cb-4afd-8d4b-1cc89f2a6986",
+  "id": "4ce3f1c6-2e6f-4087-8619-a01fdcc6d4a3",
+  "lang": "en",
+  "name": "Lightning Diadem",
+  "collector_number": "102",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, it deals 2 damage to any target.\nEnchanted creature gets +2/+2.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "fe16f1ab-58b4-4452-abe4-cbd9addd348f",
+  "id": "9710889c-0fc6-43a9-83df-484ab0659030",
+  "lang": "en",
+  "name": "Magma Spray",
+  "collector_number": "103",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Magma Spray deals 2 damage to target creature. If that creature would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "bb87917f-33fb-4024-9317-0992c2f8f55e",
+  "id": "f2e73e06-d708-41dc-b20c-1f71651230e1",
+  "lang": "en",
+  "name": "Mogis's Warhound",
+  "collector_number": "104",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Dog",
+  "oracle_text": "Bestow {2}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature attacks each combat if able.\nEnchanted creature gets +2/+2 and attacks each combat if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Bestow"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "cafad9c8-9974-4596-92d4-b7fb615a0353",
+  "id": "902b462a-a552-42d4-91f0-bd33cd9cb719",
+  "lang": "en",
+  "name": "Pensive Minotaur",
+  "collector_number": "105",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur Warrior",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b290a59a-5752-46bb-90be-9792b57bd467",
+  "id": "73326c79-f884-42d5-8546-3db46ce4fe52",
+  "lang": "en",
+  "name": "Prophetic Flamespeaker",
+  "collector_number": "106",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Double strike, trample\nWhenever this creature deals combat damage to a player, exile the top card of your library. You may play it this turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Double strike"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ea480035-9f1b-40c9-a3a5-ce7cd093dfcf",
+  "id": "98f4250b-4493-4054-b0b2-465f76f0c2f0",
+  "lang": "en",
+  "name": "Riddle of Lightning",
+  "collector_number": "107",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose any target. Scry 3, then reveal the top card of your library. Riddle of Lightning deals damage equal to that card's mana value to that permanent or player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ecda721d-ec5d-484b-a834-f4de96083b08",
+  "id": "3f1a80c4-8119-437d-bf5b-549c5679c90a",
+  "lang": "en",
+  "name": "Rollick of Abandon",
+  "collector_number": "108",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get +2/-2 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "bc8b2b89-7118-4662-beda-9108cd08491b",
+  "id": "64a07e7d-e203-4ecd-98bf-f8ef08c38d78",
+  "lang": "en",
+  "name": "Rouse the Mob",
+  "collector_number": "109",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{R} more to cast for each target beyond the first.\nAny number of target creatures each get +2/+0 and gain trample until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ee7dc820-10ee-429a-a1ef-ecd6a11f5608",
+  "id": "b8754d66-facb-432e-a6c2-91430a6dec94",
+  "lang": "en",
+  "name": "Satyr Hoplite",
+  "collector_number": "110",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Satyr Soldier",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4c17f6c3-48d3-4bd0-b0dd-76229d9c5b09",
+  "id": "37f84b4d-82db-4e3a-a099-2e438c0a6418",
+  "lang": "en",
+  "name": "Sigiled Skink",
+  "collector_number": "111",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Whenever this creature attacks, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "52289774-d292-4028-91fb-8826fa004dc8",
+  "id": "e13aa40e-c626-486d-8abc-10aa68542c5b",
+  "lang": "en",
+  "name": "Spawn of Thraxes",
+  "collector_number": "112",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, it deals damage to any target equal to the number of Mountains you control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "aab5f76b-1eb0-4fbc-ab01-593161083c16",
+  "id": "5676d255-707e-4621-a0df-3305f999f124",
+  "lang": "en",
+  "name": "Spite of Mogis",
+  "collector_number": "113",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Spite of Mogis deals damage to target creature equal to the number of instant and sorcery cards in your graveyard. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b2c840a7-24b4-4ae3-a13f-ed524e18d488",
+  "id": "13921f0d-f163-4275-b025-045c1ccd99e5",
+  "lang": "en",
+  "name": "Starfall",
+  "collector_number": "114",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Starfall deals 3 damage to target creature. If that creature is an enchantment, Starfall deals 3 damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "83cf1169-5853-4332-b897-7b17d72d76ab",
+  "id": "207128b3-2de3-495a-bf29-eec50c3bd752",
+  "lang": "en",
+  "name": "Twinflame",
+  "collector_number": "115",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Strive — This spell costs {2}{R} more to cast for each target beyond the first.\nChoose any number of target creatures you control. For each of them, create a token that's a copy of that creature, except it has haste. Exile those tokens at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "2e6be9ad-d726-4598-92a7-1ba7eda317a5",
+  "id": "d7a26c23-abb9-41c3-aea1-bb241093119d",
+  "lang": "en",
+  "name": "Wildfire Cerberus",
+  "collector_number": "116",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "{5}{R}{R}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nWhen this creature becomes monstrous, it deals 2 damage to each opponent and each creature they control.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "39daa265-8d02-4449-9c45-ae8ec2b13e5b",
+  "id": "95a1e5c2-7f5b-4ae4-83d9-06e334ba57ea",
+  "lang": "en",
+  "name": "Bassara Tower Archer",
+  "collector_number": "117",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "Reach, hexproof",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Hexproof"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "5b01acaf-bcf4-4ac1-ac62-2f25a45c2589",
+  "id": "c6139443-e31c-4eea-a99e-df9498fe18a8",
+  "lang": "en",
+  "name": "Colossal Heroics",
+  "collector_number": "118",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {1}{G} more to cast for each target beyond the first.\nAny number of target creatures each get +2/+2 until end of turn. Untap those creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "8ac493f2-9519-44d7-b6ac-8c020ad2cede",
+  "id": "ee28c0ba-7305-4b64-8cb8-3ecd9c284c4a",
+  "lang": "en",
+  "name": "Consign to Dust",
+  "collector_number": "119",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{G} more to cast for each target beyond the first.\nDestroy any number of target artifacts and/or enchantments.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "131d55d1-7429-4940-b7d2-d759aabff47b",
+  "id": "42dbc5e5-5d46-47f7-a700-b65781a13c7a",
+  "lang": "en",
+  "name": "Desecration Plague",
+  "collector_number": "120",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target enchantment or land.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "01cb56d7-f859-46fd-b6c9-40d2c4965b69",
+  "id": "d5114607-df8f-4e44-8ef5-b6af89964bbc",
+  "lang": "en",
+  "name": "Dictate of Karametra",
+  "collector_number": "121",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nWhenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "77ccbea1-70af-4194-adad-39a904221c75",
+  "id": "8dbb2112-85b9-49cf-9ed5-9273829c34f1",
+  "lang": "en",
+  "name": "Eidolon of Blossoms",
+  "collector_number": "122",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment Creature — Spirit",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "7fb6f960-38f6-45fa-bfec-d43fc174daa7",
+  "id": "ac8d1ecb-de7c-4641-81da-13117820195c",
+  "lang": "en",
+  "name": "Font of Fertility",
+  "collector_number": "123",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{G}, Sacrifice this enchantment: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "82679258-345c-4062-ac62-e94a1e5ace78",
+  "id": "1ae883ea-191e-4571-be3d-1e3149e6965e",
+  "lang": "en",
+  "name": "Golden Hind",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "2934233a-b90c-45df-b604-ce462480bbb7",
+  "id": "d107c72f-483a-4af9-b86f-681669d99c46",
+  "lang": "en",
+  "name": "Goldenhide Ox",
+  "collector_number": "125",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment Creature — Ox",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target creature must be blocked this turn if able.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "bccd722a-b610-4017-93bd-313f08448f5e",
+  "id": "380e82f6-30ee-49c5-b5a2-85c5cf3e9bb1",
+  "lang": "en",
+  "name": "Heroes' Bane",
+  "collector_number": "126",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with four +1/+1 counters on it.\n{2}{G}{G}: Put X +1/+1 counters on this creature, where X is its power.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "91933f1a-4aad-4f67-8151-a47ab6d0e42c",
+  "id": "f12149b9-b450-4ad6-ab5d-9a0eeb36997e",
+  "lang": "en",
+  "name": "Humbler of Mortals",
+  "collector_number": "127",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment Creature — Elemental",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, creatures you control gain trample until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "9e4fb4b1-9b28-4a49-b4ac-d5549c08594d",
+  "id": "6b465289-676d-4c34-84d3-ce8daf0fd40e",
+  "lang": "en",
+  "name": "Hydra Broodmaster",
+  "collector_number": "128",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "{X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, create X X/X green Hydra creature tokens.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "fadfbceb-4392-4e7e-be29-cbf372135d16",
+  "id": "94e14f09-9629-443a-bc55-03152eabb2e7",
+  "lang": "en",
+  "name": "Kruphix's Insight",
+  "collector_number": "129",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top six cards of your library. Put up to three enchantment cards from among them into your hand and the rest of the revealed cards into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "15c63f9b-d071-4522-b9f0-a1f441a61b81",
+  "id": "c3a70329-ecae-4647-b912-75d936a6c8c5",
+  "lang": "en",
+  "name": "Market Festival",
+  "collector_number": "130",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional two mana in any combination of colors.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b3126751-27fe-42d3-a001-33ecee72b528",
+  "id": "32177b9c-eef3-4eea-b623-74bfea1afad6",
+  "lang": "en",
+  "name": "Nature's Panoply",
+  "collector_number": "131",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {2}{G} more to cast for each target beyond the first.\nChoose any number of target creatures. Put a +1/+1 counter on each of them.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b03397e5-56af-47c0-ab9a-746a0c99c568",
+  "id": "5099d18d-c8b5-4706-bc93-40d1bb12988d",
+  "lang": "en",
+  "name": "Nessian Game Warden",
+  "collector_number": "132",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, look at the top X cards of your library, where X is the number of Forests you control. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "60bac6e8-0c72-4665-9b01-d07c99dd1716",
+  "id": "d8ef63b9-c021-40fe-910e-93c06d660c20",
+  "lang": "en",
+  "name": "Oakheart Dryads",
+  "collector_number": "133",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Nymph Dryad",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "651a1f3d-d6f0-4a38-a776-bceba698127b",
+  "id": "a19a2e8e-9d8f-4537-838c-ac60e09d78bf",
+  "lang": "en",
+  "name": "Pheres-Band Thunderhoof",
+  "collector_number": "134",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Centaur Warrior",
+  "oracle_text": "Heroic — Whenever you cast a spell that targets this creature, put two +1/+1 counters on this creature.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Heroic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "79bc9b71-5b04-46b8-a9de-9e9f17936f29",
+  "id": "8456730a-607c-44c0-b18e-0df8f35b0634",
+  "lang": "en",
+  "name": "Pheres-Band Warchief",
+  "collector_number": "135",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Centaur Warrior",
+  "oracle_text": "Vigilance, trample\nOther Centaur creatures you control get +1/+1 and have vigilance and trample.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "dcc5ca3f-5309-4833-bee4-f2508382ea06",
+  "id": "1e91524b-4885-45fc-b22d-f9e5ee55845d",
+  "lang": "en",
+  "name": "Ravenous Leucrocota",
+  "collector_number": "136",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance\n{6}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "562684ca-6e3c-47df-9e94-8ff772c25a96",
+  "id": "240830be-53f8-4f46-a0fb-6ecc439d1349",
+  "lang": "en",
+  "name": "Renowned Weaver",
+  "collector_number": "137",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "{1}{G}, Sacrifice this creature: Create a 1/3 green Spider enchantment creature token with reach. (It can block creatures with flying.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "4834e6f2-1544-4e58-9092-ecc136cc0dee",
+  "id": "49b152cc-d39f-470e-8b62-e4a833db7b88",
+  "lang": "en",
+  "name": "Reviving Melody",
+  "collector_number": "138",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one or both —\n• Return target creature card from your graveyard to your hand.\n• Return target enchantment card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "49f3bd5a-9c2a-45b8-aa10-9c6471028a0f",
+  "id": "d46febca-f3c0-4467-aef4-4dfcdf3009fe",
+  "lang": "en",
+  "name": "Satyr Grovedancer",
+  "collector_number": "139",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Satyr Shaman",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "755e2f3e-bb32-4902-af8d-d80f9899c69f",
+  "id": "385a1939-15e5-4f13-b01b-7cdc6835da2a",
+  "lang": "en",
+  "name": "Setessan Tactics",
+  "collector_number": "140",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {G} more to cast for each target beyond the first.\nUntil end of turn, any number of target creatures each get +1/+1 and gain \"{T}: This creature fights another target creature.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight",
+   "Strive"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "3319b2df-7354-44b5-afa1-b9bc4a577254",
+  "id": "9ba88e10-d306-44df-bdbf-f5ba85887fe8",
+  "lang": "en",
+  "name": "Solidarity of Heroes",
+  "collector_number": "141",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Strive — This spell costs {1}{G} more to cast for each target beyond the first.\nChoose any number of target creatures. Double the number of +1/+1 counters on each of them.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Double",
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "de0edcc8-1595-4dbb-ac8a-46dcd96299cb",
+  "id": "ac71491f-3027-4257-a18f-ba4de6041feb",
+  "lang": "en",
+  "name": "Spirespine",
+  "collector_number": "142",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Beast",
+  "oracle_text": "Bestow {4}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature blocks each combat if able.\nEnchanted creature gets +4/+1 and blocks each combat if able.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Bestow"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "23643af9-00b7-45e1-8471-7031d08bbe30",
+  "id": "c76b3a8e-3cbb-47c4-9535-dfdeece7ee02",
+  "lang": "en",
+  "name": "Strength from the Fallen",
+  "collector_number": "143",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Constellation — Whenever this enchantment or another enchantment you control enters, target creature gets +X/+X until end of turn, where X is the number of creature cards in your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "9d09697f-8c5c-4bf9-811f-2f847ee374f0",
+  "id": "84a3ddf9-b682-4691-bb1d-abd1d3486f59",
+  "lang": "en",
+  "name": "Swarmborn Giant",
+  "collector_number": "144",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "When you're dealt combat damage, sacrifice this creature.\n{4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has reach.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "a612bd38-069f-4bdc-9aa6-c172435e3841",
+  "id": "4a30bcfa-6f95-450f-aea7-885983d7c6a5",
+  "lang": "en",
+  "name": "Ajani, Mentor of Heroes",
+  "collector_number": "145",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Ajani",
+  "oracle_text": "+1: Distribute three +1/+1 counters among one, two, or three target creatures you control.\n+1: Look at the top four cards of your library. You may reveal an Aura, creature, or planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\n−8: You gain 100 life.",
+  "loyalty": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "af206aed-1f58-4f5a-ba42-0e0d1f282940",
+  "id": "52705c53-883e-4b6a-9c08-3fa35f6f17d5",
+  "lang": "en",
+  "name": "Athreos, God of Passage",
+  "collector_number": "146",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment Creature — God",
+  "oracle_text": "Indestructible\nAs long as your devotion to white and black is less than seven, Athreos isn't a creature.\nWhenever another creature you own dies, return it to your hand unless target opponent pays 3 life.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "f8252564-3e61-4ed5-bef1-6ec22882854b",
+  "id": "e8a4fb8d-8ddd-4d1d-92c7-2bf6b0e6c488",
+  "lang": "en",
+  "name": "Desperate Stand",
+  "collector_number": "147",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Strive — This spell costs {R}{W} more to cast for each target beyond the first.\nAny number of target creatures each get +2/+0 and gain first strike and vigilance until end of turn.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Strive"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "34ace274-8401-4e3c-89cd-75fe2337bf7d",
+  "id": "fbfe88fd-9bb9-42af-8134-96fd264b8405",
+  "lang": "en",
+  "name": "Disciple of Deceit",
+  "collector_number": "148",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Inspired — Whenever this creature becomes untapped, you may discard a nonland card. If you do, search your library for a card with the same mana value as that card, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Inspired"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "d5006683-f1c4-4a18-bf64-2d075372534c",
+  "id": "1139236e-5d71-4fc1-937d-ba1efadee031",
+  "lang": "en",
+  "name": "Fleetfeather Cockatrice",
+  "collector_number": "149",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cockatrice",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying, deathtouch\n{5}{G}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Monstrosity",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "36041cf2-159f-4809-9377-930ac4db545f",
+  "id": "cacf28cb-feea-4afb-b22e-1b8d50ee66c1",
+  "lang": "en",
+  "name": "Iroas, God of Victory",
+  "collector_number": "150",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment Creature — God",
+  "oracle_text": "Indestructible\nAs long as your devotion to red and white is less than seven, Iroas isn't a creature.\nCreatures you control have menace.\nPrevent all damage that would be dealt to attacking creatures you control.",
+  "power": "7",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "2bd6f13a-ae02-426d-8f99-c20c5c08cf55",
+  "id": "ab70c262-37a9-4dcd-80bb-d4422368eade",
+  "lang": "en",
+  "name": "Keranos, God of Storms",
+  "collector_number": "151",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Enchantment Creature — God",
+  "oracle_text": "Indestructible\nAs long as your devotion to blue and red is less than seven, Keranos isn't a creature.\nReveal the first card you draw on each of your turns. Whenever you reveal a land card this way, draw a card. Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b2cefcd6-4b81-479c-86ff-1695b836972c",
+  "id": "27427233-da58-45af-ade8-e0727929efaa",
+  "lang": "en",
+  "name": "Kruphix, God of Horizons",
+  "collector_number": "152",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Enchantment Creature — God",
+  "oracle_text": "Indestructible\nAs long as your devotion to green and blue is less than seven, Kruphix isn't a creature.\nYou have no maximum hand size.\nIf you would lose unspent mana, that mana becomes colorless instead.",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "6f8bf968-0571-4582-8c04-9791e44d5df0",
+  "id": "0e8553cc-8f61-4022-97c9-e31183b65059",
+  "lang": "en",
+  "name": "Nyx Weaver",
+  "collector_number": "153",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment Creature — Spider",
+  "oracle_text": "Reach\nAt the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)\n{1}{B}{G}, Exile this creature: Return target card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "b7d05d00-1e69-4d11-bff0-c1ca2026aad6",
+  "id": "75ec8548-5790-4eac-8780-cdd126438192",
+  "lang": "en",
+  "name": "Pharika, God of Affliction",
+  "collector_number": "154",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment Creature — God",
+  "oracle_text": "Indestructible\nAs long as your devotion to black and green is less than seven, Pharika isn't a creature.\n{B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment creature token with deathtouch.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "5d46b8dd-2a4a-4d9f-b4c6-2b45f05081c2",
+  "id": "e1d2c774-aab9-4747-af91-da792ed7cfe1",
+  "lang": "en",
+  "name": "Revel of the Fallen God",
+  "collector_number": "155",
+  "mana_cost": "{3}{R}{R}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create four 2/2 red and green Satyr creature tokens with haste.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "fccc57f6-2555-4ab3-b85a-83b524abe892",
+  "id": "db6621dd-7220-4b53-a30f-7dd05b2e0134",
+  "lang": "en",
+  "name": "Stormchaser Chimera",
+  "collector_number": "156",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Chimera",
+  "oracle_text": "Flying\n{2}{U}{R}: Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "ae06e0e5-8a42-4d1f-a629-94152e5f1fe6",
+  "id": "ea5346e3-3fe4-47ea-a184-e237091cc4a1",
+  "lang": "en",
+  "name": "Underworld Coinsmith",
+  "collector_number": "157",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment Creature — Human Cleric",
+  "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, you gain 1 life.\n{W}{B}, Pay 1 life: Each opponent loses 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Constellation"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "7ac1aab0-9d2d-4fb7-b0bb-0af3e6d665db",
+  "id": "7ac44e4b-25ba-4b32-ad56-c87c202c310a",
+  "lang": "en",
+  "name": "Armory of Iroas",
+  "collector_number": "158",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Whenever equipped creature attacks, put a +1/+1 counter on it.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "5a40339d-7821-4f37-a957-1a6ebdd993e0",
+  "id": "c2dd03d2-05ef-4929-b973-3dbe49fc7592",
+  "lang": "en",
+  "name": "Chariot of Victory",
+  "collector_number": "159",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has first strike, trample, and haste.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "aa8e0e77-4bbe-42d3-a3db-034fd114f9d7",
+  "id": "8f7d3b2d-e06e-4d30-9ed8-2a52aa7e31c6",
+  "lang": "en",
+  "name": "Deserter's Quarters",
+  "collector_number": "160",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may choose not to untap this artifact during your untap step.\n{6}, {T}: Tap target creature. It doesn't untap during its controller's untap step for as long as this artifact remains tapped.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "c338fb29-2dd2-4f76-ba3d-fa6770adcce8",
+  "id": "4e154012-5922-45d1-8e20-d2a2b1de0785",
+  "lang": "en",
+  "name": "Gold-Forged Sentinel",
+  "collector_number": "161",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Chimera",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "716632dd-2947-4641-a1db-50e0a2b0b4e8",
+  "id": "634fd988-5d5c-4637-b7fd-05a41798ead8",
+  "lang": "en",
+  "name": "Hall of Triumph",
+  "collector_number": "162",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "As Hall of Triumph enters, choose a color.\nCreatures you control of the chosen color get +1/+1.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "d0ee5bdc-2b69-4b73-9a20-ffcc18783b29",
+  "id": "504a69eb-3c2d-4bb1-b117-252b15acf0c2",
+  "lang": "en",
+  "name": "Mana Confluence",
+  "collector_number": "163",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "79f94050-d850-41ca-b1db-5ae0cf743f0a",
+  "id": "b882c6bf-b795-49fe-8242-a928aadb6f13",
+  "lang": "en",
+  "name": "Temple of Epiphany",
+  "collector_number": "164",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ },
+ {
+  "oracle_id": "dc55421f-dee8-4263-9df0-2365df5f14bb",
+  "id": "f30220f1-1992-4b5c-9e13-1762fb673155",
+  "lang": "en",
+  "name": "Temple of Malady",
+  "collector_number": "165",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "jou",
+  "set_name": "Journey into Nyx"
+ }
+]

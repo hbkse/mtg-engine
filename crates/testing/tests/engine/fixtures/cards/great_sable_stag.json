@@ -1,0 +1,77 @@
+{
+  "oracle_id": "d6dbb83d-3215-4446-8480-8f1bf8cf2938",
+  "name": "Great Sable Stag",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elk"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "SpellCountered": {
+              "by": "Any",
+              "what": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Blue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Black"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

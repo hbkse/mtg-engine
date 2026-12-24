@@ -1,0 +1,111 @@
+{
+  "oracle_id": "d611c594-dd2d-4f4b-a958-1f05f22f7f36",
+  "name": "Roar of Jukai",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [
+    "Arcane"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Subtype": [
+                              "Forest"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 1
+              }
+            },
+            "then": {
+              "Pump": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      "Blocked"
+                    ]
+                  }
+                },
+                "power": {
+                  "Fixed": 2
+                },
+                "toughness": {
+                  "Fixed": 2
+                }
+              }
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Splice": {
+        "onto": {
+          "zone": "Stack",
+          "all": [
+            {
+              "Subtype": [
+                "Arcane"
+              ]
+            }
+          ]
+        },
+        "costs": [
+          {
+            "OpponentGainsLife": 5
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

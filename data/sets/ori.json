@@ -1,0 +1,6634 @@
+[
+ {
+  "oracle_id": "e3ad2c77-2a41-4a4a-a6bf-e542d0162b88",
+  "id": "8d96bc2b-2e31-4654-b192-c3f023d9fde6",
+  "lang": "en",
+  "name": "Akroan Jailer",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{2}{W}, {T}: Tap target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4ae19803-23a7-4724-a4cd-dc6f3c16fb24",
+  "id": "82a2e1d9-6763-4024-a18b-982d96395553",
+  "lang": "en",
+  "name": "Ampryn Tactician",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, creatures you control get +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f74ef5b0-9222-43d0-a919-aaf28dc21b59",
+  "id": "36d060c9-8385-40af-87eb-b4688ebb8e7c",
+  "lang": "en",
+  "name": "Anointer of Champions",
+  "collector_number": "3",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Target attacking creature gets +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ff5caed4-0276-476d-8fae-edae2536df7f",
+  "id": "1af50bf1-c51e-4592-86bf-4197ec85a45d",
+  "lang": "en",
+  "name": "Archangel of Tithes",
+  "collector_number": "4",
+  "mana_cost": "{1}{W}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nAs long as this creature is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.\nAs long as this creature is attacking, creatures can't block unless their controller pays {1} for each of those creatures.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "bd5eb181-6a69-4dc2-93a0-fa000291bc3d",
+  "id": "598ebb91-57d6-4800-8931-4d0016e9fec1",
+  "lang": "en",
+  "name": "Auramancer",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may return target enchantment card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "696fb1fa-5535-4f73-8235-ad4416dcfdd0",
+  "id": "b0060e75-a5a4-4d9a-894c-45bb7e2feffc",
+  "lang": "en",
+  "name": "Aven Battle Priest",
+  "collector_number": "6",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5fb899c1-3a2f-4b5e-a82d-fece51bdf786",
+  "id": "150dd602-5f61-4f1e-a422-e64c079de141",
+  "lang": "en",
+  "name": "Blessed Spirits",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhenever you cast an enchantment spell, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "efdaa3eb-e5d1-4438-b21d-2ec0fff44721",
+  "id": "89bb3b06-b33b-4897-882e-75b75790ea02",
+  "lang": "en",
+  "name": "Celestial Flare",
+  "collector_number": "8",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices an attacking or blocking creature of their choice.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "1c99a5cc-d974-4a4b-a03b-a78bfe738ed7",
+  "id": "d86bd259-bc2f-402c-9e7a-030f9a3781e2",
+  "lang": "en",
+  "name": "Charging Griffin",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "84a2a592-0e31-434f-b3b4-f2013d86f29d",
+  "id": "cfcea783-e9f0-4d44-ac74-5aee9a07aa69",
+  "lang": "en",
+  "name": "Cleric of the Forward Order",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, you gain 2 life for each creature you control named Cleric of the Forward Order.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a38b672f-4739-4b7e-8958-2a455510656e",
+  "id": "301a1b68-2890-4702-a90e-bad8d309c40d",
+  "lang": "en",
+  "name": "Consul's Lieutenant",
+  "collector_number": "11",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhenever this creature attacks, if it's renowned, other attacking creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown",
+   "First strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8fe257e5-b54a-4e56-8040-d2eaa0bb0a6a",
+  "id": "76549fc3-5798-4c70-bb70-802b6f597eb7",
+  "lang": "en",
+  "name": "Enlightened Ascetic",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Monk",
+  "oracle_text": "When this creature enters, you may destroy target enchantment.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e513c05c-14c0-4d2e-a5b3-e4f29cb4c1a2",
+  "id": "b059bd3e-451c-445a-b299-544c82fc0eb9",
+  "lang": "en",
+  "name": "Enshrouding Mist",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn. Prevent all damage that would be dealt to it this turn. If it's renowned, untap it.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f9489831-a9a2-47ab-abae-2f389c9fae2c",
+  "id": "30142729-de9a-4a0b-b060-8f68e1ef234d",
+  "lang": "en",
+  "name": "Gideon's Phalanx",
+  "collector_number": "14",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Instant",
+  "oracle_text": "Create four 2/2 white Knight creature tokens with vigilance.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, creatures you control gain indestructible until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "51310af7-796d-4cf0-871e-5055765ffcdd",
+  "id": "6a8740d2-7fcf-4bdf-afea-0c28c025370c",
+  "lang": "en",
+  "name": "Grasp of the Hieromancer",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature attacks, tap target creature defending player controls.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e9541db2-2874-4307-b896-c403f6d82e68",
+  "id": "94fd0c0f-4a6a-47cf-9f50-df0bbf19aae4",
+  "lang": "en",
+  "name": "Hallowed Moonlight",
+  "collector_number": "16",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, if a creature would enter and it wasn't cast, exile it instead.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3cc48835-3ac0-4774-b380-f9b21d2dc974",
+  "id": "9a26559c-0ac5-42a7-b6ac-b39938c31026",
+  "lang": "en",
+  "name": "Healing Hands",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains 4 life.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d07707ef-fa4e-423f-8a1f-095d19100321",
+  "id": "2b904b1c-bf35-4bc1-8022-7f632160733d",
+  "lang": "en",
+  "name": "Heavy Infantry",
+  "collector_number": "18",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, tap target creature an opponent controls.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "02bff648-fbad-4d61-ab09-93993a5fda58",
+  "id": "d0c21a35-4b70-4de4-93ff-c0ccabdc39e0",
+  "lang": "en",
+  "name": "Hixus, Prison Warden",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever a creature deals combat damage to you, if Hixus entered this turn, exile that creature until Hixus leaves the battlefield. (That creature returns under its owner's control.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "40999aa6-6424-42e4-9d47-33bee6bbb886",
+  "id": "b9de5f39-b07a-4272-8992-ed971132c9c4",
+  "lang": "en",
+  "name": "Knight of the Pilgrim's Road",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "7d0efc64-151f-45b4-8c0b-c32609f9d862",
+  "id": "049a601d-de5c-412c-87a2-69500c08809a",
+  "lang": "en",
+  "name": "Knight of the White Orchid",
+  "collector_number": "21",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike\nWhen this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9ba6cec6-97bf-4a83-9ffa-77e187d0945b",
+  "id": "20930fab-eb4f-4179-94a7-84dc7055710a",
+  "lang": "en",
+  "name": "Knightly Valor",
+  "collector_number": "22",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, create a 2/2 white Knight creature token with vigilance. (Attacking doesn't cause it to tap.)\nEnchanted creature gets +2/+2 and has vigilance.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e49d745c-5130-4b54-bcbb-643b08528456",
+  "id": "58c39df6-b237-40d1-bdcb-2fe5d05392a9",
+  "lang": "en",
+  "name": "Kytheon, Hero of Akros // Gideon, Battle-Forged",
+  "collector_number": "23",
+  "cmc": 1.0,
+  "type_line": "Legendary Creature — Human Soldier // Legendary Planeswalker — Gideon",
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Kytheon, Hero of Akros",
+    "mana_cost": "{W}",
+    "type_line": "Legendary Creature — Human Soldier",
+    "oracle_text": "At end of combat, if Kytheon and at least two other creatures attacked this combat, exile Kytheon, then return him to the battlefield transformed under his owner's control.\n{2}{W}: Kytheon gains indestructible until end of turn.",
+    "power": "2",
+    "toughness": "1",
+    "colors": [
+     "W"
+    ]
+   },
+   {
+    "name": "Gideon, Battle-Forged",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Gideon",
+    "oracle_text": "+2: Up to one target creature an opponent controls attacks Gideon during its controller's next turn if able.\n+1: Until your next turn, target creature gains indestructible. Untap that creature.\n0: Until end of turn, Gideon becomes a 4/4 Human Soldier creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.",
+    "loyalty": "3",
+    "colors": [
+     "W"
+    ]
+   }
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ccfddb1a-1b7f-44f9-89c4-1907e27e1c4a",
+  "id": "440f9dbb-6d31-4c03-9c6d-c4910adc5497",
+  "lang": "en",
+  "name": "Kytheon's Irregulars",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\n{W}{W}: Tap target creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8ecbbf14-68c3-4378-9fce-383f9d901bfa",
+  "id": "b0521669-206e-4909-be6f-a74603203a70",
+  "lang": "en",
+  "name": "Kytheon's Tactics",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +2/+1 until end of turn.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, those creatures also gain vigilance until end of turn. (Attacking doesn't cause them to tap.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "593caa15-e1d1-477f-bbb4-124d7a7b81f3",
+  "id": "06dad608-5f8d-49a8-a1f1-c80aae207945",
+  "lang": "en",
+  "name": "Mighty Leap",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains flying until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "42ca56c5-a9c4-4a2c-ae05-bce47aa6e16c",
+  "id": "07d8d6f7-ed22-4e01-9aeb-c6bc0065c89c",
+  "lang": "en",
+  "name": "Murder Investigation",
+  "collector_number": "27",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhen enchanted creature dies, create X 1/1 white Soldier creature tokens, where X is its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4d36ea21-e8cb-442d-ba3f-c399289ac208",
+  "id": "1b5c0526-ac1f-40ca-a597-bf004f2e2377",
+  "lang": "en",
+  "name": "Patron of the Valiant",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhen this creature enters, put a +1/+1 counter on each creature you control with a +1/+1 counter on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "1f101363-c7d1-405a-b3a9-e93b46928dbf",
+  "id": "60a4b00c-5bd5-4931-be05-121f09a3fae4",
+  "lang": "en",
+  "name": "Relic Seeker",
+  "collector_number": "29",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhen this creature becomes renowned, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "572b1aeb-d2a0-433d-b167-86e683c2127d",
+  "id": "0a7b01ce-2729-4b70-ae0a-b9a1007be78f",
+  "lang": "en",
+  "name": "Sentinel of the Eternal Watch",
+  "collector_number": "30",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nAt the beginning of combat on each opponent's turn, tap target creature that player controls.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3b9b5b22-5a7d-4e37-a870-ca0f0efa4f36",
+  "id": "386f050c-0233-490f-94ab-92a7b5dc65cf",
+  "lang": "en",
+  "name": "Sigil of the Empty Throne",
+  "collector_number": "31",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "09cc2cda-14d1-424e-a688-1b49b1b4c392",
+  "id": "bc4dccbe-877a-4c1e-b46c-711d7c45a506",
+  "lang": "en",
+  "name": "Stalwart Aven",
+  "collector_number": "32",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Renown"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "922d603e-6623-4455-b91f-fad76f94045a",
+  "id": "861dc1a5-4e84-47bc-83a2-f289804086d8",
+  "lang": "en",
+  "name": "Starfield of Nyx",
+  "collector_number": "33",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you may return target enchantment card from your graveyard to the battlefield.\nAs long as you control five or more enchantments, each other non-Aura enchantment you control is a creature in addition to its other types and has base power and base toughness each equal to its mana value.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e844ded0-821a-4378-8f58-bf1e1c0269d5",
+  "id": "d34c717b-224b-4289-826d-f5b1f7c3dbfb",
+  "lang": "en",
+  "name": "Suppression Bonds",
+  "collector_number": "34",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant nonland permanent\nEnchanted permanent can't attack or block, and its activated abilities can't be activated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "82b0c006-bf58-4f05-8801-e5d2857a6fd6",
+  "id": "904cb2f5-eb62-4416-8236-d2fbeadf1dc4",
+  "lang": "en",
+  "name": "Swift Reckoning",
+  "collector_number": "35",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you may cast this spell as though it had flash. (You may cast it any time you could cast an instant.)\nDestroy target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9e2cd0d5-1537-412b-9ecd-989ab4ac2700",
+  "id": "b9ef727b-3e67-46d2-80f9-b1d483977b05",
+  "lang": "en",
+  "name": "Topan Freeblade",
+  "collector_number": "36",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Renown",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c3a1bb65-556a-4016-a06a-3894710cb190",
+  "id": "589346d3-b32b-40f2-8513-741ceb88bf7b",
+  "lang": "en",
+  "name": "Totem-Guide Hartebeest",
+  "collector_number": "37",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Antelope",
+  "oracle_text": "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8a29bd35-33ef-4317-9fe5-8aaff5d7d64d",
+  "id": "16acf619-0f45-4985-a8ec-074a4ec33fa7",
+  "lang": "en",
+  "name": "Tragic Arrogance",
+  "collector_number": "38",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker. Then each player sacrifices all other nonland permanents they control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "56a60fcb-f9b7-438f-9221-eaca8fb2649b",
+  "id": "22fa0acd-84c3-492e-adf7-e7438db47e0a",
+  "lang": "en",
+  "name": "Valor in Akros",
+  "collector_number": "39",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control enters, creatures you control get +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c7c241f2-d3cc-4032-a9da-149de73c2539",
+  "id": "a34291dc-103f-493d-b217-bd1b0e946d8d",
+  "lang": "en",
+  "name": "Vryn Wingmare",
+  "collector_number": "40",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying\nNoncreature spells cost {1} more to cast.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "aa26fb50-1b53-488e-90d1-b0c7af273622",
+  "id": "3d8827bf-11c3-4f78-b7aa-ae953442c709",
+  "lang": "en",
+  "name": "War Oracle",
+  "collector_number": "41",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Renown"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "19b4cf0b-e1e4-4e50-80bc-673bc6ef8bb8",
+  "id": "431069f2-3eba-42f3-b42d-05a7d066b665",
+  "lang": "en",
+  "name": "Yoked Ox",
+  "collector_number": "42",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Ox",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c2531360-61f8-4edc-886b-408811a0639d",
+  "id": "4200b101-19d3-4442-bddd-3eb77d5f99a9",
+  "lang": "en",
+  "name": "Alhammarret, High Arbiter",
+  "collector_number": "43",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Sphinx",
+  "oracle_text": "Flying\nAs Alhammarret enters, each opponent reveals their hand. You choose the name of a nonland card revealed this way.\nYour opponents can't cast spells with the chosen name (as long as this creature is on the battlefield).",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3e00326d-2bf4-4731-a6cd-1c015f94f553",
+  "id": "15058f91-d266-4804-96af-fc050b6c8436",
+  "lang": "en",
+  "name": "Anchor to the Aether",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature on top of its owner's library. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ed10bb4c-f7ef-4046-8dde-465041b55078",
+  "id": "4c847774-c76d-44bd-acf6-bc1bc865ac77",
+  "lang": "en",
+  "name": "Artificer's Epiphany",
+  "collector_number": "45",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw two cards. If you control no artifacts, discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b2e31c0f-8914-4a18-bc05-44efb7e0f18c",
+  "id": "1ae6c87f-003b-44b7-96fd-ab8fca9af6f1",
+  "lang": "en",
+  "name": "Aspiring Aeronaut",
+  "collector_number": "46",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "31be5bf4-9950-456c-8365-74b48e132ef5",
+  "id": "db7a29e0-02a8-4d04-8b80-831a7bed58f7",
+  "lang": "en",
+  "name": "Bone to Ash",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d8e63065-9ebc-419d-b7af-5867fd81edff",
+  "id": "2c42ab35-6050-42b2-9c3c-3252f2e69442",
+  "lang": "en",
+  "name": "Calculated Dismissal",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {3}.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, scry 2. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Spell mastery",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "56aec5bd-a8e8-403f-b339-0fc817426428",
+  "id": "665ee42f-8d76-4f8b-9dd3-7455a90f0da7",
+  "lang": "en",
+  "name": "Clash of Wills",
+  "collector_number": "49",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1",
+  "id": "4d249de3-4a84-4e98-9557-06e23e78de15",
+  "lang": "en",
+  "name": "Claustrophobia",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "810a6cf5-e9f4-48e1-8e06-3e0af85633ce",
+  "id": "1a11287a-8002-4679-9f69-a7360e7f4d3c",
+  "lang": "en",
+  "name": "Day's Undoing",
+  "collector_number": "51",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. If it's your turn, end the turn. (Exile all spells and abilities from the stack, including this card. Discard down to your maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "36775412-0280-4acc-bae8-3ea5d4e341be",
+  "id": "007b526c-5387-4ed4-a320-b826d507e014",
+  "lang": "en",
+  "name": "Deep-Sea Terror",
+  "collector_number": "52",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "This creature can't attack unless there are seven or more cards in your graveyard.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f06209e6-475e-47e0-b84c-3ec1215633a9",
+  "id": "3d344f86-a02d-4de3-82c1-2586dd9ddbfe",
+  "lang": "en",
+  "name": "Disciple of the Ring",
+  "collector_number": "53",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}, Exile an instant or sorcery card from your graveyard: Choose one —\n• Counter target noncreature spell unless its controller pays {2}.\n• This creature gets +1/+1 until end of turn.\n• Tap target creature.\n• Untap target creature.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9d8fe3f8-5027-4f9e-999e-e277caa96478",
+  "id": "f790b0b5-ed67-40f8-b23b-10cf0a71f285",
+  "lang": "en",
+  "name": "Disperse",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "2b3fc609-7b19-441a-ab7e-58ccd70d955b",
+  "id": "ad6fef1f-6cc9-4e24-a1be-fc313774f28d",
+  "lang": "en",
+  "name": "Displacement Wave",
+  "collector_number": "55",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all nonland permanents with mana value X or less to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e6e70eb3-3da5-4052-9f62-2960a30d4b41",
+  "id": "c4c1434a-4832-4008-a091-e0703dedd0a2",
+  "lang": "en",
+  "name": "Dreadwaters",
+  "collector_number": "56",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills X cards, where X is the number of lands you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "dd2510cd-356c-4d5a-8e5d-e44872eba60b",
+  "id": "1c487f1a-a51d-449c-827d-c7b9381acb34",
+  "lang": "en",
+  "name": "Faerie Miscreant",
+  "collector_number": "57",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Faerie Rogue",
+  "oracle_text": "Flying\nWhen this creature enters, if you control another creature named Faerie Miscreant, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9f5277e8-1cbe-478c-a8bc-ac028f13305e",
+  "id": "94ca53de-cffb-4740-b318-a4ebfb3a31af",
+  "lang": "en",
+  "name": "Harbinger of the Tides",
+  "collector_number": "58",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)\nWhen this creature enters, you may return target tapped creature an opponent controls to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "31279757-499a-4d52-aa81-76b6f1983b53",
+  "id": "eeaaa583-bdd3-448a-921e-527df5f7f548",
+  "lang": "en",
+  "name": "Hydrolash",
+  "collector_number": "59",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get -2/-0 until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "594f6881-c059-46f8-aa4e-7151d502de73",
+  "id": "02d6d693-f1f3-4317-bcc0-c21fa8490d38",
+  "lang": "en",
+  "name": "Jace, Vryn's Prodigy // Jace, Telepath Unbound",
+  "collector_number": "60",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Wizard // Legendary Planeswalker — Jace",
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Transform",
+   "Mill"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Jace, Vryn's Prodigy",
+    "mana_cost": "{1}{U}",
+    "type_line": "Legendary Creature — Human Wizard",
+    "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him to the battlefield transformed under his owner's control.",
+    "power": "0",
+    "toughness": "2",
+    "colors": [
+     "U"
+    ]
+   },
+   {
+    "name": "Jace, Telepath Unbound",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Jace",
+    "oracle_text": "+1: Up to one target creature gets -2/-0 until your next turn.\n−3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.\n−9: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+    "loyalty": "5",
+    "colors": [
+     "U"
+    ]
+   }
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "22d7048e-d538-4fd3-9fb3-2e99e74875fe",
+  "id": "6c3fe038-a982-4cbf-a158-c45fdc3d727e",
+  "lang": "en",
+  "name": "Jace's Sanctum",
+  "collector_number": "61",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever you cast an instant or sorcery spell, scry 1.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b917c3aa-2d54-49e0-924a-dfd02eaf4b2d",
+  "id": "33b8553d-d326-4280-bc3a-2fffdd377cd2",
+  "lang": "en",
+  "name": "Jhessian Thief",
+  "collector_number": "62",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever this creature deals combat damage to a player, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0bb1c704-47f1-4d0c-8158-cfcd0b5e4d06",
+  "id": "1008ff1b-7fb0-4570-b23e-9fda14b97640",
+  "lang": "en",
+  "name": "Maritime Guard",
+  "collector_number": "63",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "48a909b6-e6ee-4148-8b50-b35f11bc065f",
+  "id": "762d568d-a2d6-449b-85c2-a92755efe4c3",
+  "lang": "en",
+  "name": "Mizzium Meddler",
+  "collector_number": "64",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vedalken Wizard",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, you may change a target of target spell or ability to this creature.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "id": "e848b632-e08a-4341-a99c-d8207f9ffe48",
+  "lang": "en",
+  "name": "Negate",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "aa4cb5fb-e81c-410f-8986-645671b0a1d3",
+  "id": "0b9b968d-b0cc-411d-9366-8358be28aef2",
+  "lang": "en",
+  "name": "Nivix Barrier",
+  "collector_number": "66",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion Wall",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nDefender (This creature can't attack.)\nWhen this creature enters, target attacking creature gets -4/-0 until end of turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "08dd393f-12d8-4801-882c-6d76009b4f12",
+  "id": "67a105f8-0c01-4c09-a3bf-8c912b6dc741",
+  "lang": "en",
+  "name": "Psychic Rebuttal",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or sorcery spell that targets you.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you may copy the spell countered this way. You may choose new targets for the copy.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4a8b3316-a01a-4206-bbed-d7aac6c834bd",
+  "id": "1acf216d-ef8f-431b-9b65-1e2e91285517",
+  "lang": "en",
+  "name": "Ringwarden Owl",
+  "collector_number": "68",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "910e8269-6001-479a-ab2e-5a935569c33c",
+  "id": "f5a1b7fc-6b0e-4228-b320-b1274e5ed14b",
+  "lang": "en",
+  "name": "Scrapskin Drake",
+  "collector_number": "69",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Drake",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nThis creature can block only creatures with flying.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c339982a-45d6-4c1a-aefc-c72427b40744",
+  "id": "a8f65037-d382-4a95-8cde-15f5d9f41297",
+  "lang": "en",
+  "name": "Screeching Skaab",
+  "collector_number": "70",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, mill two cards.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9e3fd1e9-7db6-40de-b1de-cd8cc9f60590",
+  "id": "aa34d648-da0a-4615-8dd8-d2c8b1a1a574",
+  "lang": "en",
+  "name": "Send to Sleep",
+  "collector_number": "71",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap up to two target creatures.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, those creatures don't untap during their controllers' next untap steps.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d9fabfa8-b930-428d-af4e-640fb310a5b2",
+  "id": "e5634d1a-ca4b-4528-9e0e-b88f1025d434",
+  "lang": "en",
+  "name": "Separatist Voidmage",
+  "collector_number": "72",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may return target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "94a4f70a-8aac-412a-99f0-933e3ff87fe0",
+  "id": "d5849fa3-6296-4ca9-b2ac-519cf90f6b62",
+  "lang": "en",
+  "name": "Sigiled Starfish",
+  "collector_number": "73",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Starfish",
+  "oracle_text": "{T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "498707db-258f-423a-9ff6-9e294fce84d6",
+  "id": "3682b3d3-cb3d-4c2c-a419-f08e3a370cd1",
+  "lang": "en",
+  "name": "Skaab Goliath",
+  "collector_number": "74",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Giant",
+  "oracle_text": "As an additional cost to cast this spell, exile two creature cards from your graveyard.\nTrample",
+  "power": "6",
+  "toughness": "9",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a598e6ce-21ee-49c1-989e-ee864208262f",
+  "id": "e2a48455-dde4-4263-9146-af547c0aad48",
+  "lang": "en",
+  "name": "Soulblade Djinn",
+  "collector_number": "75",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nWhenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "158db438-52ba-4c30-b7bf-d1c4f76da917",
+  "id": "4d90c3b0-f958-4a15-94a1-9bf1b0a9ac2a",
+  "lang": "en",
+  "name": "Sphinx's Tutelage",
+  "collector_number": "76",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you draw a card, target opponent mills two cards. If two nonland cards that share a color were milled this way, repeat this process.\n{5}{U}: Draw a card, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "eda37caa-d676-460a-804b-3ba9d8a8d044",
+  "id": "947bb8f3-51f5-4fbe-9098-7e48f9fe1452",
+  "lang": "en",
+  "name": "Stratus Walk",
+  "collector_number": "77",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has flying. (It can't be blocked except by creatures with flying or reach.)\nEnchanted creature can block only creatures with flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a3a26df4-a9d5-48f5-942f-76862bdcd146",
+  "id": "c5da13a1-8be2-4312-a660-f3e102c552b6",
+  "lang": "en",
+  "name": "Talent of the Telepath",
+  "collector_number": "78",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals the top seven cards of their library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you may cast up to two instant and/or sorcery spells from among the revealed cards instead of one.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "49be65fd-3755-410d-b0dc-2e5861ea2552",
+  "id": "5516d86e-539a-4ba8-8d25-1a3b27b1267a",
+  "lang": "en",
+  "name": "Thopter Spy Network",
+  "collector_number": "79",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "10e19453-84fb-4845-8db0-c9da52847e09",
+  "id": "c62815ee-d1d6-4c96-8ab0-4c0a8250ae86",
+  "lang": "en",
+  "name": "Tower Geist",
+  "collector_number": "80",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67",
+  "id": "f13c604f-b2a7-4370-b7e4-698d8e8647bb",
+  "lang": "en",
+  "name": "Turn to Frog",
+  "collector_number": "81",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "65dd4ae3-432c-4d57-ac14-4d827262ea0b",
+  "id": "60b12e87-ccd6-4c84-80b2-9ac7d099be89",
+  "lang": "en",
+  "name": "Watercourser",
+  "collector_number": "82",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{U}: This creature gets +1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "7060f2c8-fca0-4b7a-bddf-37682f434596",
+  "id": "0feb66d2-c50f-4296-af2f-b374c57443b0",
+  "lang": "en",
+  "name": "Whirler Rogue",
+  "collector_number": "83",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Rogue Artificer",
+  "oracle_text": "When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.\nTap two untapped artifacts you control: Target creature can't be blocked this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "7c365041-806f-42d6-a2ff-40e20dd8e9f0",
+  "id": "2465eafc-453c-4e4f-b369-0951b8a4b7bf",
+  "lang": "en",
+  "name": "Willbreaker",
+  "collector_number": "84",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b40e2aae-3a1d-4bc2-bf67-e821ec800434",
+  "id": "b8986163-6362-4c70-8ece-22ae22da5031",
+  "lang": "en",
+  "name": "Blightcaster",
+  "collector_number": "85",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "1b0b5264-2810-4ac5-8b2e-8abbf4016287",
+  "id": "d30d6df7-6199-4b06-9d45-785ee1e2ed3b",
+  "lang": "en",
+  "name": "Catacomb Slug",
+  "collector_number": "86",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Slug",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "270508aa-b2e7-4066-be2f-4308cffe2b94",
+  "id": "3d896df9-f897-4786-b1a1-d2375e81c9ef",
+  "lang": "en",
+  "name": "Consecrated by Blood",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has flying and \"Sacrifice two other creatures: Regenerate this creature.\" (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "836d074a-8888-42a0-8dce-11ffce00d2f5",
+  "id": "a863ae27-a99a-4a60-ab07-25c1bacec64d",
+  "lang": "en",
+  "name": "Cruel Revival",
+  "collector_number": "88",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target non-Zombie creature. It can't be regenerated. Return up to one target Zombie card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "342daae1-f7f0-4bce-94bc-e9bdce53e48e",
+  "id": "b3d5a047-2315-41a5-a78d-6a690622c457",
+  "lang": "en",
+  "name": "Dark Dabbling",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Regenerate target creature. Draw a card. (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, also regenerate each other creature you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "79acdb37-8d52-4bc8-a7be-a7e92b6166e5",
+  "id": "e9df9c5e-7087-42b2-9001-c89d40a66c68",
+  "lang": "en",
+  "name": "Dark Petition",
+  "collector_number": "90",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, add {B}{B}{B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a57389ad-7f2a-47a6-8ae6-2821503cbb28",
+  "id": "2b62a4c2-e66d-4fc3-8703-a90b84f567bf",
+  "lang": "en",
+  "name": "Deadbridge Shaman",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature dies, target opponent discards a card.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "19a2f0a0-9e68-4982-a5f5-b77d805befd7",
+  "id": "82c04014-91f9-4197-b4b4-f62c4739a5c2",
+  "lang": "en",
+  "name": "Demonic Pact",
+  "collector_number": "92",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, choose one that hasn't been chosen —\n• This enchantment deals 4 damage to any target and you gain 4 life.\n• Target opponent discards two cards.\n• Draw two cards.\n• You lose the game.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cabb0cf3-124a-4f5f-9ca7-2d45a72159ca",
+  "id": "04a09fe4-d7a0-4065-968d-0837c3eafda0",
+  "lang": "en",
+  "name": "Despoiler of Souls",
+  "collector_number": "93",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "This creature can't block.\n{B}{B}, Exile two other creature cards from your graveyard: Return this card from your graveyard to the battlefield.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "1341b64e-1f8f-4613-abea-a337cd0169de",
+  "id": "f5972911-2d41-4a0c-8a8f-b3d35a6594d8",
+  "lang": "en",
+  "name": "Erebos's Titan",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "As long as your opponents control no creatures, this creature has indestructible. (Damage and effects that say \"destroy\" don't destroy it.)\nWhenever a creature card leaves an opponent's graveyard, you may discard a card. If you do, return this card from your graveyard to your hand.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "09cacd93-5c20-4993-9ee2-a756204796f7",
+  "id": "7f8aaaf1-6b21-465d-8450-0718beb9106b",
+  "lang": "en",
+  "name": "Eyeblight Assassin",
+  "collector_number": "95",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Assassin",
+  "oracle_text": "When this creature enters, target creature an opponent controls gets -1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3b90dd70-798e-4dc4-99e7-b36d6823af2b",
+  "id": "d73484db-5fd0-4a01-83fd-54748cc21a0f",
+  "lang": "en",
+  "name": "Eyeblight Massacre",
+  "collector_number": "96",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Non-Elf creatures get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cdb68656-633d-436e-ad56-0fdb4814bd19",
+  "id": "891718e9-bef3-470a-80c5-514f7f43abe8",
+  "lang": "en",
+  "name": "Fetid Imp",
+  "collector_number": "97",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\n{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4b1bf05e-753e-4350-a913-894cf3cecc0c",
+  "id": "9eb8ea7b-dfac-47bf-b608-efd54e4fe0f1",
+  "lang": "en",
+  "name": "Fleshbag Marauder",
+  "collector_number": "98",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "53b99846-3f80-4e9d-ad3c-52a4906b8823",
+  "id": "c9667cae-6801-434b-9d91-ea1f2bd2449e",
+  "lang": "en",
+  "name": "Gilt-Leaf Winnower",
+  "collector_number": "99",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, you may destroy target non-Elf creature whose power and toughness aren't equal.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d3cc22ea-2ccf-409b-b471-51adb63c7fda",
+  "id": "e05572ba-3a26-41f5-96c1-960ec9367178",
+  "lang": "en",
+  "name": "Gnarlroot Trapper",
+  "collector_number": "100",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}, Pay 1 life: Add {G}. Spend this mana only to cast an Elf creature spell.\n{T}: Target attacking Elf you control gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "33f29fcb-c9ea-4d81-afa2-5c9575b4d58e",
+  "id": "85880be1-65b2-432f-8788-79716e4c8066",
+  "lang": "en",
+  "name": "Graveblade Marauder",
+  "collector_number": "101",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature deals combat damage to a player, that player loses life equal to the number of creature cards in your graveyard.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3fc640dd-6292-4d36-82fb-bd366bc00bd3",
+  "id": "d1ead8cc-5b7d-4a6d-a56f-95da91a958d2",
+  "lang": "en",
+  "name": "Infernal Scarring",
+  "collector_number": "102",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has \"When this creature dies, draw a card.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3bea62dc-14cd-4cbc-b55d-3791c444bdc7",
+  "id": "71a6f6a0-3670-4b72-8c8e-668f47252fa0",
+  "lang": "en",
+  "name": "Infinite Obliteration",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a creature card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. Then that player shuffles.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "85e1791f-f9a0-4e82-baf6-33cff2dcf60b",
+  "id": "036e696a-b2aa-40ba-9ed6-3a859c4288a0",
+  "lang": "en",
+  "name": "Kothophed, Soul Hoarder",
+  "collector_number": "104",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying\nWhenever a permanent owned by another player is put into a graveyard from the battlefield, you draw a card and you lose 1 life.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ef1a83f2-6707-41a2-b5ed-861c8e45ae07",
+  "id": "d3593efa-0a05-4061-9f6e-edd0a5ca9a1f",
+  "lang": "en",
+  "name": "Languish",
+  "collector_number": "105",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get -4/-4 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b96a8ad2-3d86-459b-a34f-19c9dc07c3c4",
+  "id": "9f25e1cf-eeb4-458d-8fb2-b3a2f86bdd54",
+  "lang": "en",
+  "name": "Liliana, Heretical Healer // Liliana, Defiant Necromancer",
+  "collector_number": "106",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Cleric // Legendary Planeswalker — Liliana",
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Liliana, Heretical Healer",
+    "mana_cost": "{1}{B}{B}",
+    "type_line": "Legendary Creature — Human Cleric",
+    "oracle_text": "Lifelink\nWhenever another nontoken creature you control dies, exile Liliana, Heretical Healer, then return her to the battlefield transformed under her owner's control. If you do, create a 2/2 black Zombie creature token.",
+    "power": "2",
+    "toughness": "3",
+    "colors": [
+     "B"
+    ]
+   },
+   {
+    "name": "Liliana, Defiant Necromancer",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Liliana",
+    "oracle_text": "+2: Each player discards a card.\n−X: Return target nonlegendary creature card with mana value X from your graveyard to the battlefield.\n−8: You get an emblem with \"Whenever a creature dies, return it to the battlefield under your control at the beginning of the next end step.\"",
+    "loyalty": "3",
+    "colors": [
+     "B"
+    ]
+   }
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cf75dbd8-b65a-48d9-b96b-4afb43f336d1",
+  "id": "b958e5da-ca77-4f22-972f-5d6e2777509a",
+  "lang": "en",
+  "name": "Macabre Waltz",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creature cards from your graveyard to your hand, then discard a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4fbaf052-a8c3-4395-8f40-0cb3a10d5ccd",
+  "id": "70861692-1eb2-4cb1-8d7f-b881386c37d1",
+  "lang": "en",
+  "name": "Malakir Cullblade",
+  "collector_number": "108",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire Warrior",
+  "oracle_text": "Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0dcefc00-9425-43e3-bd47-1e34fff8b0e2",
+  "id": "3915c0be-7e9c-45bc-9c83-80beba469a81",
+  "lang": "en",
+  "name": "Nantuko Husk",
+  "collector_number": "109",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Insect",
+  "oracle_text": "Sacrifice a creature: This creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "2f921740-de98-4276-8196-47a38a1e4591",
+  "id": "3afe7891-09d5-470e-aa41-71d89249875b",
+  "lang": "en",
+  "name": "Necromantic Summons",
+  "collector_number": "110",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, that creature enters with two additional +1/+1 counters on it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b9efd1bd-d82a-43ad-aba7-df172b9751ce",
+  "id": "391a1023-69e7-425c-ac54-987ba366f8f4",
+  "lang": "en",
+  "name": "Nightsnare",
+  "collector_number": "111",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card. If you don't, that player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "441cdd7d-6c4c-4a91-a118-7eaa35276660",
+  "id": "118ba6f2-a2f0-4554-ad87-a932c951cdd4",
+  "lang": "en",
+  "name": "Priest of the Blood Rite",
+  "collector_number": "112",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature enters, create a 5/5 black Demon creature token with flying.\nAt the beginning of your upkeep, you lose 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e6b0c47b-9758-4ee3-b831-0af0650660fe",
+  "id": "7335da62-3b59-4c73-a19e-b1733393ed88",
+  "lang": "en",
+  "name": "Rabid Bloodsucker",
+  "collector_number": "113",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, each player loses 2 life.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5bf4d8d9-a2b2-4dba-ac05-9d4470a89db2",
+  "id": "0cc51b90-7f1e-4e20-bc36-e3a198bc71bf",
+  "lang": "en",
+  "name": "Read the Bones",
+  "collector_number": "114",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 2, then draw two cards. You lose 2 life. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8eb328e6-332e-435c-9733-4c5336f17824",
+  "id": "db3d5e9d-07e8-43e1-aaf0-1f9e4ed2834a",
+  "lang": "en",
+  "name": "Reave Soul",
+  "collector_number": "115",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature with power 3 or less.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "223c97fb-dc96-41ba-be9d-bad9b5e4876f",
+  "id": "103b369c-da58-40e7-98aa-5a5471434bca",
+  "lang": "en",
+  "name": "Returned Centaur",
+  "collector_number": "116",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Centaur",
+  "oracle_text": "When this creature enters, target player mills four cards.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "05fc62d3-9b3c-409a-a623-9f81f395a5a0",
+  "id": "c7c6dbe5-3375-42c2-88f5-8ead0dc2b094",
+  "lang": "en",
+  "name": "Revenant",
+  "collector_number": "117",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nRevenant's power and toughness are each equal to the number of creature cards in your graveyard.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a5ba544f-b223-47c8-a408-b00512772107",
+  "id": "02962013-fc5a-46be-9021-8fd40ab3027c",
+  "lang": "en",
+  "name": "Shadows of the Past",
+  "collector_number": "118",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature dies, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{4}{B}: Each opponent loses 2 life and you gain 2 life. Activate only if there are four or more creature cards in your graveyard.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "2acc1657-d716-41d7-aedf-9b080a58ec83",
+  "id": "fd8061d2-84ce-4e4a-9911-ffc9833749da",
+  "lang": "en",
+  "name": "Shambling Ghoul",
+  "collector_number": "119",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature enters tapped.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "51b114cd-c174-4d74-a854-07c68b41fc9d",
+  "id": "cbb8edd0-4573-4b52-a3ea-83ed19dbf58d",
+  "lang": "en",
+  "name": "Tainted Remedy",
+  "collector_number": "120",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If an opponent would gain life, that player loses that much life instead.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a9b35457-0f1c-495c-a508-6f6693835051",
+  "id": "3290c60a-f9a0-464d-a15e-8473a6d50d96",
+  "lang": "en",
+  "name": "Thornbow Archer",
+  "collector_number": "121",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "Whenever this creature attacks, each opponent who doesn't control an Elf loses 1 life.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "18aee20d-ab73-4fdb-a65c-101beae5fcf5",
+  "id": "6be2be08-5bad-4813-b6f3-45b564e10b2f",
+  "lang": "en",
+  "name": "Tormented Thoughts",
+  "collector_number": "122",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nTarget player discards a number of cards equal to the sacrificed creature's power.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d3a6bff6-ea85-4e8a-b256-7427d15326b6",
+  "id": "bf659f2f-983c-4a62-a969-4176e5fbe193",
+  "lang": "en",
+  "name": "Touch of Moonglove",
+  "collector_number": "123",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+0 and gains deathtouch until end of turn. Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5bf9f397-0216-4ec9-a57b-406758dcc233",
+  "id": "36afdfd4-8db7-45b6-9b6d-b9293fe6c26d",
+  "lang": "en",
+  "name": "Undead Servant",
+  "collector_number": "124",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, create a 2/2 black Zombie creature token for each card named Undead Servant in your graveyard.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ed8d8eb5-fbc8-4b7f-9b75-53ab118e72de",
+  "id": "5994b7b0-3bca-480b-b265-ed269f15c17e",
+  "lang": "en",
+  "name": "Unholy Hunger",
+  "collector_number": "125",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b960d17b-3679-4dc5-9a5d-c8e7fd81fa9a",
+  "id": "e2f31943-e26c-4bd2-bdbd-d980836f99b9",
+  "lang": "en",
+  "name": "Weight of the Underworld",
+  "collector_number": "126",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -3/-2.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "09be0f69-9c7f-491f-964d-bfbbc2d4251f",
+  "id": "cb7a2770-9a20-4f52-aac4-24502f50e374",
+  "lang": "en",
+  "name": "Abbot of Keral Keep",
+  "collector_number": "127",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, exile the top card of your library. Until end of turn, you may play that card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "35bf67e0-8141-4664-b762-2c613353e1eb",
+  "id": "186581c7-81a6-4c27-b8a9-ff7f7a4b1d40",
+  "lang": "en",
+  "name": "Acolyte of the Inferno",
+  "collector_number": "128",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhenever this creature becomes blocked by a creature, it deals 2 damage to that creature.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9d08af23-9f4a-4097-9abc-3b17475ab744",
+  "id": "57a71ba3-e5f0-4f36-bafa-db96611681dd",
+  "lang": "en",
+  "name": "Act of Treason",
+  "collector_number": "129",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8a206c6f-4f6f-4c31-9dab-d73a57db989c",
+  "id": "31913547-460c-45b3-be23-89f0e3a43325",
+  "lang": "en",
+  "name": "Akroan Sergeant",
+  "collector_number": "130",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Renown",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9be9d534-470d-463a-ba2f-9817a6723692",
+  "id": "354255d7-dc29-403b-aa90-9044cde669d0",
+  "lang": "en",
+  "name": "Avaricious Dragon",
+  "collector_number": "131",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nAt the beginning of your draw step, draw an additional card.\nAt the beginning of your end step, discard your hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "667dae0b-5006-4e38-be80-eae79c2a2a95",
+  "id": "285d2e99-13f1-4ce8-9a54-139de193c1b3",
+  "lang": "en",
+  "name": "Bellows Lizard",
+  "collector_number": "132",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "{1}{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "880793a2-84b0-4ae1-9bb8-6e942e3dc723",
+  "id": "9d735ebf-61a4-4507-9399-6d32c8903ded",
+  "lang": "en",
+  "name": "Boggart Brute",
+  "collector_number": "133",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3e34a3de-ae30-4d7b-88f1-03e2b79c4451",
+  "id": "369d837a-a19b-457c-8146-cc1766a63ec1",
+  "lang": "en",
+  "name": "Call of the Full Moon",
+  "collector_number": "134",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each upkeep, if a player cast two or more spells last turn, sacrifice this Aura.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "6f6b8e14-c247-4dfd-8b39-38c7a5f2f354",
+  "id": "b0d6caf0-4fa8-4ec5-b7f4-1307474d1b13",
+  "lang": "en",
+  "name": "Chandra, Fire of Kaladesh // Chandra, Roaring Flame",
+  "collector_number": "135",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Shaman // Legendary Planeswalker — Chandra",
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Chandra, Fire of Kaladesh",
+    "mana_cost": "{1}{R}{R}",
+    "type_line": "Legendary Creature — Human Shaman",
+    "oracle_text": "Whenever you cast a red spell, untap Chandra.\n{T}: Chandra deals 1 damage to target player or planeswalker. If Chandra has dealt 3 or more damage this turn, exile her, then return her to the battlefield transformed under her owner's control.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "R"
+    ]
+   },
+   {
+    "name": "Chandra, Roaring Flame",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Chandra",
+    "oracle_text": "+1: Chandra deals 2 damage to target player or planeswalker.\n−2: Chandra deals 2 damage to target creature.\n−7: Chandra deals 6 damage to each opponent. Each player dealt damage this way gets an emblem with \"At the beginning of your upkeep, this emblem deals 3 damage to you.\"",
+    "loyalty": "4",
+    "colors": [
+     "R"
+    ]
+   }
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "eb16f188-fe12-4a13-9947-d43cd6ce270c",
+  "id": "d2b85237-98a8-4b52-9cc6-6fd14849b069",
+  "lang": "en",
+  "name": "Chandra's Fury",
+  "collector_number": "136",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Chandra's Fury deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f61680da-606e-4d16-b0a0-361aa5210901",
+  "id": "7d4c90de-49aa-43ed-a18a-f7f96268e5eb",
+  "lang": "en",
+  "name": "Chandra's Ignition",
+  "collector_number": "137",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "6d4ed1f2-0918-444c-95ef-d58beb5aa216",
+  "id": "ffa87a70-c9fb-4ab3-ac16-367888aa775b",
+  "lang": "en",
+  "name": "Cobblebrute",
+  "collector_number": "138",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "08c6d2fd-d9ae-4f95-bb9d-7e16b1039814",
+  "id": "ae7c95da-458d-4914-9e7c-2c5fc1aa626b",
+  "lang": "en",
+  "name": "Demolish",
+  "collector_number": "139",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+  "id": "b19fc806-f1b7-4f82-be0e-b960699f9a36",
+  "lang": "en",
+  "name": "Dragon Fodder",
+  "collector_number": "140",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "01c39670-3677-49df-a4f6-e5062e0909d5",
+  "id": "664f60a8-e80a-4fe0-b76c-2d76c728329e",
+  "lang": "en",
+  "name": "Embermaw Hellion",
+  "collector_number": "141",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hellion",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nIf another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "fa58591b-240f-4527-8308-7b87263e784f",
+  "id": "3607d63b-82ab-44f0-aef5-d9063e17c76f",
+  "lang": "en",
+  "name": "Enthralling Victor",
+  "collector_number": "142",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, gain control of target creature an opponent controls with power 2 or less until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e83c617f-1e07-40db-9b12-ae01122a3e24",
+  "id": "42eca98e-a164-4f70-a0b0-7a604863f30b",
+  "lang": "en",
+  "name": "Exquisite Firecraft",
+  "collector_number": "143",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exquisite Firecraft deals 4 damage to any target.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, this spell can't be countered.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "91af3c81-615a-4b89-acf2-34c72001ebbd",
+  "id": "104365ec-7452-4542-b409-b7eb5d314735",
+  "lang": "en",
+  "name": "Fiery Conclusion",
+  "collector_number": "144",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFiery Conclusion deals 5 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "27c84ad1-1491-459b-bf8a-0146062084dc",
+  "id": "5b81a589-44bf-4441-9079-1ae66d067519",
+  "lang": "en",
+  "name": "Fiery Impulse",
+  "collector_number": "145",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Fiery Impulse deals 2 damage to target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Fiery Impulse deals 3 damage instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "59c898d8-14f0-4645-84e7-aeedb2ee6c5e",
+  "id": "55051412-8749-4b65-ac76-c20ef57fd2e3",
+  "lang": "en",
+  "name": "Firefiend Elemental",
+  "collector_number": "146",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Renown",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "343460ea-7999-4d9e-b425-97fa1621f9d6",
+  "id": "b473ee0c-b037-4968-9dda-82c2288e54f7",
+  "lang": "en",
+  "name": "Flameshadow Conjuring",
+  "collector_number": "147",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken creature you control enters, you may pay {R}. If you do, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "05d75b10-4f20-4083-af27-f85c6e207fd0",
+  "id": "2e4a0c29-a759-465f-9136-9d709b6f30fc",
+  "lang": "en",
+  "name": "Ghirapur Aether Grid",
+  "collector_number": "148",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Tap two untapped artifacts you control: This enchantment deals 1 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "710dc9b1-7d32-4330-95a8-3e91a668202a",
+  "id": "f05cafb6-8812-42bb-ad14-3dde4bcb7034",
+  "lang": "en",
+  "name": "Ghirapur Gearcrafter",
+  "collector_number": "149",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying. (A creature with flying can't be blocked except by creatures with flying or reach.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cad1cd10-4810-495e-9305-0ae812596f6a",
+  "id": "e2779415-9e0e-4c61-b590-e15ac089cf30",
+  "lang": "en",
+  "name": "Goblin Glory Chaser",
+  "collector_number": "150",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nAs long as this creature is renowned, it has menace. (It can't be blocked except by two or more creatures.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4d74d12b-1ffb-482f-8bac-635a8d4d32e9",
+  "id": "4b332e3d-dcf4-4f62-8130-124ec5d23b90",
+  "lang": "en",
+  "name": "Goblin Piledriver",
+  "collector_number": "151",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\nWhenever this creature attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9cd8ca01-e8a9-47ea-8899-b016a2dcaea8",
+  "id": "ee44df88-45a4-46ef-a8bd-f7fb7b9542b8",
+  "lang": "en",
+  "name": "Infectious Bloodlust",
+  "collector_number": "152",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1, has haste, and attacks each combat if able.\nWhen enchanted creature dies, you may search your library for a card named Infectious Bloodlust, reveal it, put it into your hand, then shuffle.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a6f6b062-cd7e-4631-9921-40e054ab835d",
+  "id": "c1ccaeed-9670-4432-8a45-d5c06119fa9f",
+  "lang": "en",
+  "name": "Lightning Javelin",
+  "collector_number": "153",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Lightning Javelin deals 3 damage to any target. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a0b4fa95-4c61-40ff-b645-a1dbe8825750",
+  "id": "1a129f22-dd7e-4b2c-a514-a2ac55bb5661",
+  "lang": "en",
+  "name": "Mage-Ring Bully",
+  "collector_number": "154",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nThis creature attacks each combat if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "6a9031b6-3f4d-4a36-90e1-ac77b8518cee",
+  "id": "f00192e0-439d-43b2-882c-90a2d52103f8",
+  "lang": "en",
+  "name": "Magmatic Insight",
+  "collector_number": "155",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a land card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "da5ee877-143e-4f53-ad20-1bc527a8fff8",
+  "id": "d99fd073-c249-4cd2-9d71-be417c88c493",
+  "lang": "en",
+  "name": "Molten Vortex",
+  "collector_number": "156",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{R}, Discard a land card: This enchantment deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "86084ed9-b8bb-4289-9579-6056194787bc",
+  "id": "0dcafa9e-3637-42ca-bdb2-45a2b5da7294",
+  "lang": "en",
+  "name": "Pia and Kiran Nalaar",
+  "collector_number": "157",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "When Pia and Kiran Nalaar enters, create two 1/1 colorless Thopter artifact creature tokens with flying.\n{2}{R}, Sacrifice an artifact: Pia and Kiran Nalaar deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a023deaa-c393-44f9-9c9c-6bb9aae05c1a",
+  "id": "3191a8fd-2c54-4e47-9d5a-692bb38c811f",
+  "lang": "en",
+  "name": "Prickleboar",
+  "collector_number": "158",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "During your turn, this creature gets +2/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a41760a2-d359-4581-b8d3-c1b572ac15c2",
+  "id": "5d9404b2-f0ea-4a31-bc7b-6748574c57d3",
+  "lang": "en",
+  "name": "Ravaging Blaze",
+  "collector_number": "159",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Ravaging Blaze deals X damage to target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Ravaging Blaze also deals X damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d4f659ba-c277-47a2-8b95-ce81ddac34fb",
+  "id": "38d600b0-8649-424a-acad-879f3067b55e",
+  "lang": "en",
+  "name": "Scab-Clan Berserker",
+  "collector_number": "160",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "Haste\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhenever an opponent casts a noncreature spell, if this creature is renowned, this creature deals 2 damage to that player.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Renown",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "61ec78da-979c-45cf-8be6-12aa24dc833a",
+  "id": "a60d957b-f71a-403e-82fe-30ea87d1e142",
+  "lang": "en",
+  "name": "Seismic Elemental",
+  "collector_number": "161",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "When this creature enters, creatures without flying can't block this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d481630c-83c4-47d2-a770-db331154d2b9",
+  "id": "c5f0d87a-8f37-4598-9106-c3545dadf6fd",
+  "lang": "en",
+  "name": "Skyraker Giant",
+  "collector_number": "162",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e0583f29-c344-4b56-b0dc-bef1089a95c7",
+  "id": "655c489f-bffb-45a4-8e7c-2d1a35220197",
+  "lang": "en",
+  "name": "Smash to Smithereens",
+  "collector_number": "163",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "19f66bfa-bdfc-430a-ae39-4535f0b28324",
+  "id": "3c9289dd-f1a3-4be5-8ed1-4b4dd4e97743",
+  "lang": "en",
+  "name": "Subterranean Scout",
+  "collector_number": "164",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Scout",
+  "oracle_text": "When this creature enters, target creature with power 2 or less can't be blocked this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4ac53b34-20d2-4a53-bade-4f998fb6ae67",
+  "id": "a5e6c48a-29d0-40ae-aac6-df7319873f50",
+  "lang": "en",
+  "name": "Thopter Engineer",
+  "collector_number": "165",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.\nArtifact creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b0206b34-68b4-4b1f-ae79-6e2d0432ad4b",
+  "id": "0e48f309-8e56-4741-a9ff-e899dafb333a",
+  "lang": "en",
+  "name": "Titan's Strength",
+  "collector_number": "166",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "97f929ce-3eb3-4040-972f-0b21d5f2f61f",
+  "id": "7fc075ee-16e9-4cf5-bbb0-7b3b4b9eb3f4",
+  "lang": "en",
+  "name": "Volcanic Rambler",
+  "collector_number": "167",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{2}{R}: This creature deals 1 damage to target player or planeswalker.",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ab855992-34da-42a2-b7c7-dec4db849159",
+  "id": "c5178301-f766-48d3-af07-6bd6f822c725",
+  "lang": "en",
+  "name": "Aerial Volley",
+  "collector_number": "168",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Aerial Volley deals 3 damage divided as you choose among one, two, or three target creatures with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "6f1bfe50-b61a-4fdd-963c-40d59117bdf4",
+  "id": "e3b62616-c1a3-45f7-a329-f1305c462eaf",
+  "lang": "en",
+  "name": "Animist's Awakening",
+  "collector_number": "169",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, untap those lands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "45d35128-76e6-43f9-8d23-41f7506c3a71",
+  "id": "f03d4e0d-bddd-4835-91b8-11c2f15e54c3",
+  "lang": "en",
+  "name": "Caustic Caterpillar",
+  "collector_number": "170",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cb5de977-d420-41cc-85f0-6ffee8bbeff1",
+  "id": "3759fc28-9adb-41ed-851c-566a3a424e09",
+  "lang": "en",
+  "name": "Conclave Naturalists",
+  "collector_number": "171",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "When this creature enters, you may destroy target artifact or enchantment.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "30d0d75f-e94c-460b-b957-9f1d655c0f65",
+  "id": "91c143a9-c642-425a-a469-a9d158e43c21",
+  "lang": "en",
+  "name": "Dwynen, Gilt-Leaf Daen",
+  "collector_number": "172",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nOther Elf creatures you control get +1/+1.\nWhenever Dwynen attacks, you gain 1 life for each attacking Elf you control.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3d4a7dd3-9258-4bd1-adc4-08f0205e196a",
+  "id": "c203722b-3f16-4b6c-9b2e-18169d3f80c9",
+  "lang": "en",
+  "name": "Dwynen's Elite",
+  "collector_number": "173",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "When this creature enters, if you control another Elf, create a 1/1 green Elf Warrior creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d9a7e5a6-3e41-4fc6-987a-18fe1b9d67dd",
+  "id": "554a8769-c840-4c9d-9959-b075c174457b",
+  "lang": "en",
+  "name": "Elemental Bond",
+  "collector_number": "174",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control with power 3 or greater enters, draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "id": "367ef35a-528b-407c-8b8d-679109662bae",
+  "lang": "en",
+  "name": "Elvish Visionary",
+  "collector_number": "175",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "44cf5ef4-2b0f-4d9d-bf87-8835424721d0",
+  "id": "c27f3193-3083-409e-99d8-10f5b1afe9f1",
+  "lang": "en",
+  "name": "Evolutionary Leap",
+  "collector_number": "176",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{G}, Sacrifice a creature: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df",
+  "id": "50fad73f-c6eb-46d7-8971-9be4d7d7b75f",
+  "lang": "en",
+  "name": "Gaea's Revenge",
+  "collector_number": "177",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This spell can't be countered.\nHaste\nThis creature can't be the target of nongreen spells or abilities from nongreen sources.",
+  "power": "8",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8f31d870-872d-4671-80d1-8d2ecd2c38d2",
+  "id": "9a4f5b00-ac50-485f-a38a-b9f409307d5c",
+  "lang": "en",
+  "name": "Gather the Pack",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top five cards of your library. You may put a creature card from among them into your hand. Put the rest into your graveyard.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, put up to two creature cards from among the revealed cards into your hand instead of one.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b9d7341e-10e7-43f9-bee2-e8053b287acd",
+  "id": "b1d0eb3b-00b9-42ca-9f7d-5543bffc3480",
+  "lang": "en",
+  "name": "The Great Aurora",
+  "collector_number": "179",
+  "mana_cost": "{6}{G}{G}{G}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards. Each player may put any number of land cards from their hand onto the battlefield. Exile The Great Aurora.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9ef24a79-fade-4c38-b63c-22983206b4ad",
+  "id": "ffeca7a7-2a14-4166-9e89-0f4eb94b79f5",
+  "lang": "en",
+  "name": "Herald of the Pantheon",
+  "collector_number": "180",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Centaur Shaman",
+  "oracle_text": "Enchantment spells you cast cost {1} less to cast.\nWhenever you cast an enchantment spell, you gain 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "241ec1fc-cc50-468e-8ee3-f95a82a3e07b",
+  "id": "bf335eac-e57b-44ec-afe2-8aed567469e7",
+  "lang": "en",
+  "name": "Hitchclaw Recluse",
+  "collector_number": "181",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ae42fa8a-b0f6-43dc-a4c6-e2531890ca3a",
+  "id": "769d0447-2c8f-41ef-a950-3a3022161c7f",
+  "lang": "en",
+  "name": "Honored Hierarch",
+  "collector_number": "182",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nAs long as this creature is renowned, it has vigilance and \"{T}: Add one mana of any color.\"",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "216d3eed-cb07-40c5-869a-962e074e757d",
+  "id": "65c89431-0881-4aa6-ac15-d4c13b075273",
+  "lang": "en",
+  "name": "Joraga Invocation",
+  "collector_number": "183",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each creature you control gets +3/+3 until end of turn and must be blocked this turn if able.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "61324e37-4b79-4325-bf46-621b4270afe2",
+  "id": "99f0c9b4-9b79-4e61-8386-a36b26d9963c",
+  "lang": "en",
+  "name": "Leaf Gilder",
+  "collector_number": "184",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0f71416c-e244-48b4-acbe-2a8ef540db0f",
+  "id": "363bdc8e-7c12-4838-9017-0d5abfc94463",
+  "lang": "en",
+  "name": "Llanowar Empath",
+  "collector_number": "185",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, scry 2, then reveal the top card of your library. If it's a creature card, put it into your hand. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b3f2265b-dd65-4b74-8b74-35ee0b147617",
+  "id": "1a08e5ab-1ff9-4470-ab28-fea19bb79845",
+  "lang": "en",
+  "name": "Managorger Hydra",
+  "collector_number": "186",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "Trample\nWhenever a player casts a spell, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "7549206e-22a9-4d56-b3bc-f6f2f5e87e8a",
+  "id": "3b09e36a-ad53-44ae-8586-2b658e3c533c",
+  "lang": "en",
+  "name": "Mantle of Webs",
+  "collector_number": "187",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+3 and has reach. (It can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f73416a8-40e5-4791-948f-147ef2221ee7",
+  "id": "c3b53cc0-ef96-40da-b9b8-d93fdae40cb8",
+  "lang": "en",
+  "name": "Might of the Masses",
+  "collector_number": "188",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn for each creature you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "35754a21-9fba-4370-a254-292918a777ba",
+  "id": "ff0063da-ab6b-499d-8e87-8b34d46f0372",
+  "lang": "en",
+  "name": "Nissa, Vastwood Seer // Nissa, Sage Animist",
+  "collector_number": "189",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Scout // Legendary Planeswalker — Nissa",
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Nissa, Vastwood Seer",
+    "mana_cost": "{2}{G}",
+    "type_line": "Legendary Creature — Elf Scout",
+    "oracle_text": "When Nissa enters, you may search your library for a basic Forest card, reveal it, put it into your hand, then shuffle.\nWhenever a land you control enters, if you control seven or more lands, exile Nissa, then return her to the battlefield transformed under her owner's control.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Nissa, Sage Animist",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Nissa",
+    "oracle_text": "+1: Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand.\n−2: Create Ashaya, the Awoken World, a legendary 4/4 green Elemental creature token.\n−7: Untap up to six target lands. They become 6/6 Elemental creatures. They're still lands.",
+    "loyalty": "3",
+    "colors": [
+     "G"
+    ]
+   }
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "e83236f8-1c45-4d31-8937-1c76db549955",
+  "id": "800cef89-e90c-4f84-a7a0-3cd203532169",
+  "lang": "en",
+  "name": "Nissa's Pilgrimage",
+  "collector_number": "190",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic Forest cards, reveal those cards, and put one onto the battlefield tapped and the rest into your hand. Then shuffle.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, search your library for up to three basic Forest cards instead of two.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Spell mastery"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ba9cd7bc-846f-4b5c-a1dc-9763a60dafc9",
+  "id": "71143665-012f-4723-a58b-d5cfdbe82e8f",
+  "lang": "en",
+  "name": "Nissa's Revelation",
+  "collector_number": "191",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 5, then reveal the top card of your library. If it's a creature card, you draw cards equal to its power and you gain life equal to its toughness.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b6eb56a7-4dfe-4d51-a1df-55f892c1b014",
+  "id": "1bd3077a-0446-4cf4-9a32-366b4c4085a3",
+  "lang": "en",
+  "name": "Orchard Spirit",
+  "collector_number": "192",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked except by creatures with flying or reach.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5b034e04-70e5-4783-8ac8-04d8e5a9f961",
+  "id": "1caad298-52cb-46f1-8212-fe657ab80159",
+  "lang": "en",
+  "name": "Outland Colossus",
+  "collector_number": "193",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Renown 6 (When this creature deals combat damage to a player, if it isn't renowned, put six +1/+1 counters on it and it becomes renowned.)\nThis creature can't be blocked by more than one creature.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d7798312-657c-4f4a-9e2d-906284caf50f",
+  "id": "f0b3d8f7-6a41-49ba-b111-d34a345394c0",
+  "lang": "en",
+  "name": "Pharika's Disciple",
+  "collector_number": "194",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Centaur Warrior",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "797155cd-faf4-4321-8629-c8c352392748",
+  "id": "88f3c600-66f1-4a5e-ba4f-61e9f7f7a1d9",
+  "lang": "en",
+  "name": "Reclaim",
+  "collector_number": "195",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target card from your graveyard on top of your library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "019461d9-63ae-43d3-a9d4-bd745d0cf46c",
+  "id": "64c3c972-82f6-46ea-8f9f-090c65c22e44",
+  "lang": "en",
+  "name": "Rhox Maulers",
+  "collector_number": "196",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rhino Soldier",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nRenown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b820c29e-2428-4074-a024-9502848484d6",
+  "id": "f1743227-94fd-44c0-884d-fa269bcfd67d",
+  "lang": "en",
+  "name": "Skysnare Spider",
+  "collector_number": "197",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nReach (This creature can block creatures with flying.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "11b12954-dd1b-4c50-8433-15d8c1a15e29",
+  "id": "492808ec-7e23-4266-adc5-519e74a06bbb",
+  "lang": "en",
+  "name": "Somberwald Alpha",
+  "collector_number": "198",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Whenever a creature you control becomes blocked, it gets +1/+1 until end of turn.\n{1}{G}: Target creature you control gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ba310102-8272-4d64-a00b-9e7346cb5f46",
+  "id": "95e0550c-d3ad-4bd4-a259-d597991079b1",
+  "lang": "en",
+  "name": "Sylvan Messenger",
+  "collector_number": "199",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, reveal the top four cards of your library. Put all Elf cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c9375dca-2b32-4185-b88a-4bd5dde9a5d6",
+  "id": "f326b12b-cf16-4a71-b4b6-4842c1402726",
+  "lang": "en",
+  "name": "Timberpack Wolf",
+  "collector_number": "200",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "This creature gets +1/+1 for each other creature you control named Timberpack Wolf.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692",
+  "id": "24f80ad0-2420-4de4-886c-1168166c7dae",
+  "lang": "en",
+  "name": "Titanic Growth",
+  "collector_number": "201",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b7851b17-faa2-4767-9716-86997b882690",
+  "id": "873d901f-1425-4a0e-a820-015dcf4803f6",
+  "lang": "en",
+  "name": "Undercity Troll",
+  "collector_number": "202",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\n{2}{G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown",
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d1202573-2105-4d4d-ae7d-7164974b6d89",
+  "id": "e693a7e7-d95e-4cd8-9524-ca5fc517189a",
+  "lang": "en",
+  "name": "Valeron Wardens",
+  "collector_number": "203",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)\nWhenever a creature you control becomes renowned, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Renown"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a17a86a3-9f9c-4e09-93e6-e543a70733bc",
+  "id": "72f53dc9-5397-49e1-97d4-3b0b6858f2b2",
+  "lang": "en",
+  "name": "Vastwood Gorger",
+  "collector_number": "204",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f3303d45-b3ee-4389-8172-d9ffa8bf251b",
+  "id": "d2241f71-4319-49bf-905a-b6b774ffcb27",
+  "lang": "en",
+  "name": "Vine Snare",
+  "collector_number": "205",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn by creatures with power 4 or less.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "99d9d928-a426-431a-85ee-cdec86a283cd",
+  "id": "58fafd9d-777f-4d88-ad93-63af6d7ef274",
+  "lang": "en",
+  "name": "Wild Instincts",
+  "collector_number": "206",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn. It fights target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5859fd59-8732-414a-8932-007980af495d",
+  "id": "a706d4bb-0b44-4e43-b340-7de799c086b8",
+  "lang": "en",
+  "name": "Woodland Bellower",
+  "collector_number": "207",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature enters, you may search your library for a nonlegendary green creature card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "785e451d-87b6-4772-97e5-d2744818e0fd",
+  "id": "50b9fdbf-d7c3-43f7-ad4c-54a6d37440c1",
+  "lang": "en",
+  "name": "Yeva's Forcemage",
+  "collector_number": "208",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, target creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a842cc2b-52eb-4dc5-86c6-6575c2ed913d",
+  "id": "f75c0783-936d-4fa2-bdcb-01dae7a67fdb",
+  "lang": "en",
+  "name": "Zendikar's Roil",
+  "collector_number": "209",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "598a7410-35e8-4d62-9bf1-d44ee7717040",
+  "id": "332769b1-1eb5-4c77-8317-27addc28650b",
+  "lang": "en",
+  "name": "Blazing Hellhound",
+  "collector_number": "210",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "{1}, Sacrifice another creature: This creature deals 1 damage to any target.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "fdf51294-6270-4c94-a2a9-8df37dfcaa0d",
+  "id": "644bb558-113e-4e49-a395-7e0036c3419c",
+  "lang": "en",
+  "name": "Blood-Cursed Knight",
+  "collector_number": "211",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Knight",
+  "oracle_text": "As long as you control an enchantment, this creature gets +1/+1 and has lifelink. (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c6736bac-314b-48af-8722-c16a0d66affa",
+  "id": "660befe5-9c98-4aa3-9ca7-e643eaf91490",
+  "lang": "en",
+  "name": "Bounding Krasis",
+  "collector_number": "212",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fish Lizard",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, you may tap or untap target creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b9e93832-93b7-409d-91aa-13757225824d",
+  "id": "9aa11f30-f2b7-4279-9176-c336c74538bf",
+  "lang": "en",
+  "name": "Citadel Castellan",
+  "collector_number": "213",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nRenown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Renown",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "8f2252f6-69b9-4c56-b078-803db301a874",
+  "id": "c0441583-c9d5-47a1-8754-c9162cec64bc",
+  "lang": "en",
+  "name": "Iroas's Champion",
+  "collector_number": "214",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a42b567d-6bfc-49e7-8f91-917e2bb3046c",
+  "id": "6ebc94e5-a595-43ab-929b-426009190669",
+  "lang": "en",
+  "name": "Possessed Skaab",
+  "collector_number": "215",
+  "mana_cost": "{3}{U}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, return target instant, sorcery, or creature card from your graveyard to your hand.\nIf this creature would die, exile it instead.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "de2c7724-647c-4ca2-be4d-f0e348a59262",
+  "id": "5299a549-06cf-47e8-b6cd-7e44d9f1efb8",
+  "lang": "en",
+  "name": "Reclusive Artificer",
+  "collector_number": "216",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, you may have it deal damage to target creature equal to the number of artifacts you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "39c7d2cc-4fd1-4f1a-be1a-a6ae56d2356d",
+  "id": "304687b1-2294-4144-b2bd-7e36f9aaac34",
+  "lang": "en",
+  "name": "Shaman of the Pack",
+  "collector_number": "217",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "When this creature enters, target opponent loses life equal to the number of Elves you control.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "15276d3b-a117-44bf-87c3-c17e032e4a26",
+  "id": "dd20971a-11aa-452b-8507-0f48229062a0",
+  "lang": "en",
+  "name": "Thunderclap Wyvern",
+  "collector_number": "218",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nOther creatures you control with flying get +1/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ecd307e6-9096-401f-bd82-ad190532d389",
+  "id": "eb12b1d8-c53e-4d48-89e5-2168ff34a853",
+  "lang": "en",
+  "name": "Zendikar Incarnate",
+  "collector_number": "219",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Zendikar Incarnate's power is equal to the number of lands you control.",
+  "power": "*",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f574bd9f-4246-42cb-bf4e-d2888daa44c9",
+  "id": "251f89c5-d4da-4754-83fa-218c8864ef41",
+  "lang": "en",
+  "name": "Alchemist's Vial",
+  "collector_number": "220",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw a card.\n{1}, {T}, Sacrifice this artifact: Target creature can't attack or block this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d5c4d36c-54b3-4149-906b-a57a670260fc",
+  "id": "70afb856-6697-411b-b1aa-e9290a0bfd68",
+  "lang": "en",
+  "name": "Alhammarret's Archive",
+  "collector_number": "221",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "If you would gain life, you gain twice that much life instead.\nIf you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "de3ed52e-7cc2-49ea-96d9-4254aac46168",
+  "id": "fffaa737-ce46-4f35-aa8c-bd9bb77ed9f6",
+  "lang": "en",
+  "name": "Angel's Tomb",
+  "collector_number": "222",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature you control enters, you may have this artifact become a 3/3 white Angel artifact creature with flying until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c7556be3-649a-4994-8aaa-a0f258856682",
+  "id": "43361897-f853-4cab-a132-5af48dad3b54",
+  "lang": "en",
+  "name": "Bonded Construct",
+  "collector_number": "223",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature can't attack alone.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "9249adf2-8607-424f-a73b-fcddaf124af9",
+  "id": "da0a017e-eb8e-4f92-91f7-7d980461e284",
+  "lang": "en",
+  "name": "Brawler's Plate",
+  "collector_number": "224",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4fdfa41a-75a5-4b36-8c9e-083e26d137e2",
+  "id": "f2c65947-bc1d-4f47-b60b-2f76ab5ebde9",
+  "lang": "en",
+  "name": "Chief of the Foundry",
+  "collector_number": "225",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Other artifact creatures you control get +1/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c338fb29-2dd2-4f76-ba3d-fa6770adcce8",
+  "id": "c9fdf08b-b812-4ad9-a4ca-3a9b7000b749",
+  "lang": "en",
+  "name": "Gold-Forged Sentinel",
+  "collector_number": "226",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Chimera",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "cd29d0fd-685f-4c26-b69c-e96f1c0d59c4",
+  "id": "7e8916b7-f5e4-4fae-8db8-9859d69212ec",
+  "lang": "en",
+  "name": "Guardian Automaton",
+  "collector_number": "227",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "7604aac7-82ae-4f5b-888d-a008754f716a",
+  "id": "2ff39de2-d071-4568-baac-25b505a2da56",
+  "lang": "en",
+  "name": "Guardians of Meletis",
+  "collector_number": "228",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "dde55256-5259-44e7-a267-fca45a7f0d04",
+  "id": "791c21fb-fc78-4106-9a42-abc73f41ab8b",
+  "lang": "en",
+  "name": "Hangarback Walker",
+  "collector_number": "229",
+  "mana_cost": "{X}{X}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a 1/1 colorless Thopter artifact creature token with flying for each +1/+1 counter on this creature.\n{1}, {T}: Put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "52804094-47b9-40b9-999d-7c050d220e63",
+  "id": "1ba006c8-0ffc-4e68-9a55-c7b842d3add9",
+  "lang": "en",
+  "name": "Helm of the Gods",
+  "collector_number": "230",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 for each enchantment you control.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+  "id": "518af905-f518-4269-89b4-781085be8dd2",
+  "lang": "en",
+  "name": "Jayemdae Tome",
+  "collector_number": "231",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{4}, {T}: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "1d84fb81-2de5-4be1-9638-9ae28e3d867a",
+  "id": "7c60473d-5065-4e63-bfc2-a041a8ca48ed",
+  "lang": "en",
+  "name": "Mage-Ring Responder",
+  "collector_number": "232",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "This creature doesn't untap during your untap step.\n{7}: Untap this creature.\nWhenever this creature attacks, it deals 7 damage to target creature defending player controls.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0c3c3bcc-d485-4a01-92fe-8bf29c0fc926",
+  "id": "23a8969f-d7a6-479a-9277-1270ee533c4a",
+  "lang": "en",
+  "name": "Meteorite",
+  "collector_number": "233",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, it deals 2 damage to any target.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c420d9c8-dc54-46b8-bd22-39c21019c3d7",
+  "id": "c33ba4e5-217f-47e3-a6ce-f935a70c7566",
+  "lang": "en",
+  "name": "Orbs of Warding",
+  "collector_number": "234",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)\nIf a creature would deal damage to you, prevent 1 of that damage.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "129ee7d6-e3df-40ef-9502-7aad10183031",
+  "id": "403f99de-493a-4f0f-81e4-fcd29d6e9340",
+  "lang": "en",
+  "name": "Prism Ring",
+  "collector_number": "235",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a color.\nWhenever you cast a spell of the chosen color, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f76bcbfe-483f-4e63-8425-76feca1abf3e",
+  "id": "1163ce9f-cf22-422e-a4b5-0240b88e2816",
+  "lang": "en",
+  "name": "Pyromancer's Goggles",
+  "collector_number": "236",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{T}: Add {R}. When that mana is spent to cast a red instant or sorcery spell, copy that spell and you may choose new targets for the copy.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d670d937-aaa7-4a96-9c6a-916ff7a6b935",
+  "id": "07f7ba4d-26bb-4631-a135-f27d94f376d1",
+  "lang": "en",
+  "name": "Ramroller",
+  "collector_number": "237",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature gets +2/+0 as long as you control another artifact.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4e5e81e1-ab47-4f08-9c42-dba0adc5cf9a",
+  "id": "0616483f-3169-41ac-b7a8-6a543d483b87",
+  "lang": "en",
+  "name": "Runed Servitor",
+  "collector_number": "238",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, each player draws a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b9447f25-f285-4b62-8976-4a49363dfdd7",
+  "id": "f134f242-cbb5-4a3d-bfd4-46e8b8669b4b",
+  "lang": "en",
+  "name": "Sigil of Valor",
+  "collector_number": "239",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Whenever equipped creature attacks alone, it gets +1/+1 until end of turn for each other creature you control.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d79cbc61-6c15-48ea-bbba-3cffb819ccba",
+  "id": "f3687c36-c0ae-4dba-9379-b420236bf529",
+  "lang": "en",
+  "name": "Sword of the Animist",
+  "collector_number": "240",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c3973121-ed59-48b3-8efa-754a1b2c704d",
+  "id": "5dfce9be-67a2-4e8a-a71f-e88f64067691",
+  "lang": "en",
+  "name": "Throwing Knife",
+  "collector_number": "241",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, you may sacrifice this Equipment. If you do, this Equipment deals 2 damage to any target.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f038c11e-b070-40fd-9d0f-e031f7bc2bd2",
+  "id": "9c1b3e7d-0fd8-4324-be7b-382e75ae9c17",
+  "lang": "en",
+  "name": "Veteran's Sidearm",
+  "collector_number": "242",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "99bc739e-c745-47d8-8401-2f34b6becd85",
+  "id": "45c17671-7c4a-4114-b2b7-d34af4e2f8c1",
+  "lang": "en",
+  "name": "War Horn",
+  "collector_number": "243",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Attacking creatures you control get +1/+0.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "6b75b94e-83b7-457e-ac41-7ca90b5a59aa",
+  "id": "034c5944-aad3-4bf2-b79d-8da61ab1bd52",
+  "lang": "en",
+  "name": "Battlefield Forge",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {R} or {W}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "W"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "33de01e9-ce5a-42d4-afcb-343cd54a6d80",
+  "id": "ca145c1c-537a-459e-9241-0b95368aaf3a",
+  "lang": "en",
+  "name": "Caves of Koilos",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {W} or {B}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "W"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "id": "b14a3dd4-27bd-4825-a525-2d6cc2201046",
+  "lang": "en",
+  "name": "Evolving Wilds",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0498ea14-53d9-4655-a616-0ff3cf73de4e",
+  "id": "73f29e03-0a71-46cd-992e-7baa61f16ac5",
+  "lang": "en",
+  "name": "Foundry of the Consuls",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{5}, {T}, Sacrifice this land: Create two 1/1 colorless Thopter artifact creature tokens with flying.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "32116127-cf96-4a1b-8896-a1ebc087b597",
+  "id": "924d4025-a6f7-4ab0-8f0d-f4ba9ed0a232",
+  "lang": "en",
+  "name": "Llanowar Wastes",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {G}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "136596a0-b179-40be-b42d-c0b992621c95",
+  "id": "4988180b-a374-43fd-b299-fb61c781df2e",
+  "lang": "en",
+  "name": "Mage-Ring Network",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+  "id": "e9851abd-ec17-4b97-9e5f-c335985a5f29",
+  "lang": "en",
+  "name": "Rogue's Passage",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}: Target creature can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+  "id": "f1d33afd-6f2a-43c8-ae5d-17a0674fcdd3",
+  "lang": "en",
+  "name": "Shivan Reef",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "40b36bc6-c185-4bda-99e7-0118953c2c97",
+  "id": "7ae3d45b-a40c-4003-960a-2d1d0847e750",
+  "lang": "en",
+  "name": "Yavimaya Coast",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {G} or {U}. This land deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "G",
+   "U"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "88f96591-4f22-451e-bfb5-32561cc4640d",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "d3a9df3b-b542-4915-96ac-0c9027f6870a",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "e1ae0b13-c9f6-4659-ba85-a87a81f6e730",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "261",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "e7b95522-a9de-4ec1-8158-c66813919e62",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "265",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "b4ee8330-f1bf-460b-9345-00d08665e9cf",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "269",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "5902e074-7154-4fc7-8776-b87e8b1925e7",
+  "id": "29edd82c-8d47-4417-85fb-c38a02d7e0fa",
+  "lang": "en",
+  "name": "Aegis Angel",
+  "collector_number": "273",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, another target permanent gains indestructible for as long as you control this creature. (Effects that say \"destroy\" don't destroy it. A creature with indestructible can't be destroyed by damage.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "3070f997-24f2-471d-af96-a2f3b588198e",
+  "id": "562f1a7b-149d-42ba-aaea-345ccae7227c",
+  "lang": "en",
+  "name": "Divine Verdict",
+  "collector_number": "274",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking or blocking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "954836f8-c225-450a-bb51-f2adb6923ef5",
+  "id": "8af7956d-f811-49d3-bef7-07f294dcea3c",
+  "lang": "en",
+  "name": "Eagle of the Watch",
+  "collector_number": "275",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying, vigilance",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "d740a59f-0a46-4ad2-90a7-ac8c4d753a38",
+  "lang": "en",
+  "name": "Serra Angel",
+  "collector_number": "276",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "4d5a970b-dd36-4871-a2aa-36ba21917cdf",
+  "id": "236fbb72-3aea-4737-bf90-bd4d4e80b527",
+  "lang": "en",
+  "name": "Into the Void",
+  "collector_number": "277",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "c39ea5f9-6ec0-4697-897b-779e326754a7",
+  "id": "1035c7d3-2a5b-4404-93cf-e46abd716a10",
+  "lang": "en",
+  "name": "Mahamoti Djinn",
+  "collector_number": "278",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ff568a29-e31a-4bc3-b8a3-8fa56f91d52d",
+  "id": "04e57fc1-1633-447f-ae32-ad7da25a4177",
+  "lang": "en",
+  "name": "Weave Fate",
+  "collector_number": "279",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "2f05f3ed-e3b7-4225-b3f2-c12eda335237",
+  "id": "4fd4b0f6-fc67-48aa-9f17-21a79bd0c3d3",
+  "lang": "en",
+  "name": "Flesh to Dust",
+  "collector_number": "280",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature. It can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+  "id": "9df7f95a-0629-4568-9f0a-9074daa0d743",
+  "lang": "en",
+  "name": "Mind Rot",
+  "collector_number": "281",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "375932e6-1b3e-48dc-8154-9b664c3add34",
+  "id": "192bb40a-3ecd-41eb-acee-819f3138875a",
+  "lang": "en",
+  "name": "Nightmare",
+  "collector_number": "282",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Nightmare Horse",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNightmare's power and toughness are each equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "749141aa-f6c4-4ad8-b146-406e68ae9b0b",
+  "id": "8926224e-aeae-4e5d-b33f-5bfd5d3766c1",
+  "lang": "en",
+  "name": "Sengir Vampire",
+  "collector_number": "283",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "ab71c8ba-c7ac-4ad2-a6db-29d903bbca78",
+  "id": "8980efa5-bd21-4980-91a7-5e66528b1011",
+  "lang": "en",
+  "name": "Fiery Hellhound",
+  "collector_number": "284",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+  "id": "b6fd9b74-8e5b-4c57-bb4f-4a7222183c44",
+  "lang": "en",
+  "name": "Shivan Dragon",
+  "collector_number": "285",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "85bde6ac-3dd4-4946-8b57-24f57e3eae2b",
+  "id": "fa8bee44-410b-46a9-be40-03f000cad9a9",
+  "lang": "en",
+  "name": "Plummet",
+  "collector_number": "286",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "766787ef-654a-4544-b5d7-d2f96949edf1",
+  "id": "500c1ede-8f4a-4009-8057-c65411550487",
+  "lang": "en",
+  "name": "Prized Unicorn",
+  "collector_number": "287",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "All creatures able to block this creature do so.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ },
+ {
+  "oracle_id": "d688baac-0574-4d88-b7eb-a7384c298ef5",
+  "id": "652db782-cf79-4626-9eb2-ad214cb39c86",
+  "lang": "en",
+  "name": "Terra Stomper",
+  "collector_number": "288",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This spell can't be countered.\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "ori",
+  "set_name": "Magic Origins"
+ }
+]

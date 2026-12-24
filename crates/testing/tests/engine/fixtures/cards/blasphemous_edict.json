@@ -1,0 +1,91 @@
+{
+  "oracle_id": "6cf50e21-0f60-4e9a-b910-ebe1bad2a29e",
+  "name": "Blasphemous Edict",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AlternativeCost": {
+        "cost": {
+          "symbols": [
+            {
+              "Colored": "Black"
+            }
+          ]
+        },
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "n": 13
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "PlayerSacrifices": {
+            "player": "EachPlayer",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                }
+              ]
+            },
+            "count": {
+              "Fixed": 13
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

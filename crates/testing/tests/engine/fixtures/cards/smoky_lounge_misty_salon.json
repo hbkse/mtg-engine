@@ -1,0 +1,392 @@
+{
+  "oracle_id": "4f70b0ee-c24c-45fa-b878-9ba69266344f",
+  "name": "Smoky Lounge // Misty Salon",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Room"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "PrecombatMain"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Red",
+                "Red"
+              ]
+            },
+            "restriction": {
+              "spells": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Room"
+                    ]
+                  }
+                ]
+              },
+              "abilities_of": null,
+              "other_costs": false,
+              "special_actions": [
+                "UnlockDoor"
+              ]
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DoorUnlocked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Door": "Right"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateSizedTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "5d1db6b0-0a95-4de8-9d47-ce2e6fc3d6cc",
+              "name": "Spirit Token",
+              "mana_cost": null,
+              "colors": [
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Spirit"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Flying"
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tdsk",
+                "collector_number": "8"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "size": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Subtype": [
+                          "Room"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "what": "UnlockedDoors"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When you unlock this door, create an X/X blue Spirit creature token with flying, where X is the number of unlocked doors among Rooms you control.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "4f70b0ee-c24c-45fa-b878-9ba69266344f",
+      "name": "Smoky Lounge",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Room"
+      ],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Triggered": {
+            "trigger": {
+              "On": {
+                "kind": "StepBegan",
+                "when": [
+                  {
+                    "Step": "PrecombatMain"
+                  },
+                  {
+                    "Player": "You"
+                  }
+                ]
+              }
+            },
+            "condition": null,
+            "targets": [],
+            "effect": {
+              "ProduceMana": {
+                "mana": {
+                  "Fixed": [
+                    "Red",
+                    "Red"
+                  ]
+                },
+                "restriction": {
+                  "spells": {
+                    "zone": "Stack",
+                    "all": [
+                      {
+                        "Subtype": [
+                          "Room"
+                        ]
+                      }
+                    ]
+                  },
+                  "abilities_of": null,
+                  "other_costs": false,
+                  "special_actions": [
+                    "UnlockDoor"
+                  ]
+                },
+                "rider": null,
+                "persistent": false
+              }
+            },
+            "modes": [],
+            "once_per_turn": false,
+            "modes_once": false,
+            "choose": 0,
+            "text": "At the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors.",
+            "do_only_once_each_turn": false,
+            "choose_up_to": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "4f70b0ee-c24c-45fa-b878-9ba69266344f",
+      "name": "Misty Salon",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 3
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Room"
+      ],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Triggered": {
+            "trigger": {
+              "On": {
+                "kind": "DoorUnlocked",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "Door": "Right"
+                  }
+                ]
+              }
+            },
+            "condition": null,
+            "targets": [],
+            "effect": {
+              "CreateSizedTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "5d1db6b0-0a95-4de8-9d47-ce2e6fc3d6cc",
+                  "name": "Spirit Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Blue"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Spirit"
+                  ],
+                  "power": null,
+                  "toughness": null,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tdsk",
+                    "collector_number": "8"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "size": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Subtype": [
+                              "Room"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "UnlockedDoors"
+                  }
+                }
+              }
+            },
+            "modes": [],
+            "once_per_turn": false,
+            "modes_once": false,
+            "choose": 0,
+            "text": "When you unlock this door, create an X/X blue Spirit creature token with flying, where X is the number of unlocked doors among Rooms you control.",
+            "do_only_once_each_turn": false,
+            "choose_up_to": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

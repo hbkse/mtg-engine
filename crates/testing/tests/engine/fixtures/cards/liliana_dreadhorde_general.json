@@ -1,0 +1,234 @@
+{
+  "oracle_id": "5e958212-6a5b-4288-8d31-f1572619d7dc",
+  "name": "Liliana, Dreadhorde General",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Liliana"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 6,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control dies, draw a card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+              "name": "Zombie Token",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Zombie"
+              ],
+              "power": 2,
+              "toughness": 2,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "15"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Create a 2/2 black Zombie creature token.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -4
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "PlayerSacrifices": {
+            "player": "EachPlayer",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                }
+              ]
+            },
+            "count": {
+              "Fixed": 2
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−4: Each player sacrifices two creatures of their choice.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -9
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ForEachPlayer": {
+            "players": "EachOpponent",
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseObjects": {
+                    "chooser": "ThatPlayer",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Controller": "ThatPlayer"
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "per_type": true
+                  }
+                },
+                {
+                  "Sacrifice": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Controller": "ThatPlayer"
+                          },
+                          {
+                            "Not": {
+                              "Last": "Chosen"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "player": "ThatPlayer"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,236 @@
+{
+  "oracle_id": "f1eb489d-104c-4801-b6d2-3f1a7ee73a75",
+  "name": "Mechtitan Core",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Vehicle"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 5
+                }
+              ]
+            }
+          },
+          "ExileThis",
+          {
+            "ExileAnyNumber": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Not": {
+                      "Source": "Itself"
+                    }
+                  },
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Type": [
+                              "Artifact"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Subtype": [
+                              "Vehicle"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "together": [
+                {
+                  "AtLeast": {
+                    "Fixed": 4
+                  }
+                },
+                {
+                  "AtMost": {
+                    "Fixed": 4
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "a4fecf0a-a7b3-49e4-bbb2-9690dff5a8f4",
+                  "name": "Mechtitan",
+                  "mana_cost": null,
+                  "colors": [
+                    "White",
+                    "Blue",
+                    "Black",
+                    "Red",
+                    "Green"
+                  ],
+                  "supertypes": [
+                    "Legendary"
+                  ],
+                  "types": [
+                    "Artifact",
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Construct"
+                  ],
+                  "power": 10,
+                  "toughness": 10,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    },
+                    {
+                      "Keyword": "Vigilance"
+                    },
+                    {
+                      "Keyword": "Trample"
+                    },
+                    {
+                      "Keyword": "Lifelink"
+                    },
+                    {
+                      "Keyword": "Haste"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tneo",
+                    "collector_number": "14"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "Delayed": {
+                "at": {
+                  "LeavesBattlefield": {
+                    "target": "LastMoved",
+                    "to_graveyard": true,
+                    "to_exile": true,
+                    "elsewhere": true
+                  }
+                },
+                "effect": {
+                  "PutOntoBattlefield": {
+                    "what": "ExiledForCost",
+                    "owner_controls": true,
+                    "tapped": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Crew": 2
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Continuous": {
+                "what": "This",
+                "kind": {
+                  "Characteristics": {
+                    "set_types": null,
+                    "add_types": [
+                      "Creature"
+                    ],
+                    "add_chosen_type": false,
+                    "set_subtypes": null,
+                    "add_subtypes": [],
+                    "set_colors": null,
+                    "add_colors": [],
+                    "lose_all_abilities": false,
+                    "add_abilities": [],
+                    "set_base_pt": null,
+                    "set_base_power": null,
+                    "set_base_toughness": null,
+                    "base_pt_from_counters": null,
+                    "set_name": null
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            "BecomesCrewed"
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Crew 2",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

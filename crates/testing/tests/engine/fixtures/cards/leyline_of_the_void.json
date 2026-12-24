@@ -1,0 +1,57 @@
+{
+  "oracle_id": "f4e32fc1-1b8d-441e-8e76-71f19f98e925",
+  "name": "Leyline of the Void",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayBeginGameOnBattlefield": {}
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "PutIntoGraveyard": {
+              "what": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Owner": "Opponent"
+                  },
+                  "Card"
+                ]
+              }
+            }
+          },
+          "instead": "Exile"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

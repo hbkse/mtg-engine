@@ -1,0 +1,116 @@
+{
+  "oracle_id": "dfe1a112-97aa-4e81-8431-81552ba2cdcf",
+  "name": "Crawling Barrens",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "This",
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            {
+              "Optional": {
+                "effect": {
+                  "Continuous": {
+                    "what": "This",
+                    "kind": {
+                      "Characteristics": {
+                        "set_types": null,
+                        "add_types": [
+                          "Creature"
+                        ],
+                        "add_chosen_type": false,
+                        "set_subtypes": null,
+                        "add_subtypes": [
+                          "Elemental"
+                        ],
+                        "set_colors": null,
+                        "add_colors": [],
+                        "lose_all_abilities": false,
+                        "add_abilities": [],
+                        "set_base_pt": [
+                          0,
+                          0
+                        ],
+                        "set_base_power": null,
+                        "set_base_toughness": null,
+                        "base_pt_from_counters": null,
+                        "set_name": null
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{4}: Put two +1/+1 counters on this land. Then you may have it become a 0/0 Elemental creature until end of turn. It's still a land.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

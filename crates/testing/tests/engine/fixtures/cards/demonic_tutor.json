@@ -1,0 +1,51 @@
+{
+  "oracle_id": "82004860-e589-4e38-8d61-8c0210e4ea39",
+  "name": "Demonic Tutor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": "Library",
+            "filter": {
+              "zone": "Library",
+              "all": []
+            },
+            "min": 1,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "ShuffleLibrary"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,32 @@
+[package]
+name = "mtg-engine-core"
+version = "0.1.0"
+edition = "2024"
+description = "The engine without card definitions: rules, game state, the card vocabulary and the card registry"
+license = "MIT"
+
+[lib]
+name = "mtg_engine_core"
+path = "src/lib.rs"
+# Tested by the engine suite (crates/testing/tests/engine).
+test = false
+doctest = false
+
+[features]
+# Card lookups also consult the compiled cards, which `mtg-engine-cards`
+# supplies at link time (see `registry`); depending on that crate turns this
+# on. Without it (the wasm build) the registry knows the cards a program
+# installs at startup (`registry::install`) and those registered at runtime.
+linked-cards = []
+
+[dependencies]
+# `#[derive(Walk)]` (`walk`).
+mtg-engine-derive = { path = "../derive" }
+# Localization (`i18n`): Fluent message catalogs.
+fluent-bundle = "0.16"
+fluent-syntax = "0.12"
+unic-langid = "0.9"
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

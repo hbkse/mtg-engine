@@ -1,0 +1,39 @@
+[package]
+name = "mtg-engine-wasm"
+version = "0.1.0"
+edition = "2024"
+description = "WebAssembly bindings for mtg-engine: JSON state and actions in, JSON state out, with every card embedded as data"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Language packs to embed (`languages()`, `set_language`): `lang-<tag>`.
+# Any other language can still be loaded at runtime (`load_language`).
+lang-ja = ["mtg-engine-cards/lang-ja"]
+
+[dependencies]
+# The engine without compiled cards: the cards are embedded as data
+# (build.rs) and installed in the registry at startup (`src/catalog.rs`).
+mtg_engine = { package = "mtg-engine-core", path = "../crates/core" }
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+# Host only: build.rs serializes every card and token, the sets' manifests
+# and the display data (`mtg_engine_cards::export`). Build-dependencies
+# don't share features with the target's dependencies, so the wasm's core
+# stays without `linked-cards`.
+mtg-engine-cards = { path = "../crates/cards" }
+mtg_engine = { package = "mtg-engine-core", path = "../crates/core" }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+
+# Its own workspace root: excluded from the repo workspace, and it must also
+# build from a git worktree nested inside the repo (cargo would otherwise
+# find the enclosing checkout's workspace).
+[workspace]

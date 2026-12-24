@@ -1,0 +1,25 @@
+{
+  "oracle_id": "87d64dcf-bbd9-47ac-ba04-35af18a70987",
+  "name": "Dog Token",
+  "mana_cost": null,
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dog"
+  ],
+  "power": 3,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

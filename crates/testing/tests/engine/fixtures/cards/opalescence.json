@@ -1,0 +1,92 @@
+{
+  "oracle_id": "59489b46-9d02-4f3c-bcd0-884e7605e9a5",
+  "name": "Opalescence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Enchantment"
+                ]
+              },
+              {
+                "Not": {
+                  "Subtype": [
+                    "Aura"
+                  ]
+                }
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [
+              "Creature"
+            ],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [],
+            "set_colors": null,
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [],
+            "set_base_pt": null,
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_base_pt_amounts": [
+              {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "ManaValue"
+                }
+              },
+              {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "ManaValue"
+                }
+              }
+            ],
+            "set_name": null
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

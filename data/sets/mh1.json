@@ -1,0 +1,6257 @@
+[
+ {
+  "oracle_id": "bf418a2f-e639-4e52-9cad-5a0713a1829b",
+  "id": "9693e59b-032d-4ddc-a7d1-88a0f52dcc6c",
+  "lang": "en",
+  "name": "Morophon, the Boundless",
+  "collector_number": "1",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nAs Morophon enters, choose a creature type.\nSpells of the chosen type you cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of colored mana you pay.\nOther creatures you control of the chosen type get +1/+1.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7b238254-51b4-4e68-a8c6-93ab1180012e",
+  "id": "175b6e34-9cb3-4c8d-9cc0-960082a9ee71",
+  "lang": "en",
+  "name": "Answered Prayers",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control enters, you gain 1 life. If this enchantment isn't a creature, it becomes a 3/3 Angel creature with flying in addition to its other types until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7aa5db50-5057-45fd-bce9-fb4a5e874263",
+  "id": "5be49ed9-a078-4a57-a84a-03cfaf184fef",
+  "lang": "en",
+  "name": "Astral Drift",
+  "collector_number": "3",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cycle this card or cycle another card while this enchantment is on the battlefield, you may exile target creature. If you do, return that card to the battlefield under its owner's control at the beginning of the next end step.\nCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e73131cd-b454-405b-9539-9d777e232b9e",
+  "id": "eacf7dd0-5855-4e7b-b75c-8119cc3d1460",
+  "lang": "en",
+  "name": "Battle Screech",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 white Bird creature tokens with flying.\nFlashback—Tap three untapped white creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "300cba5a-adbb-4852-be06-ac00d9d6fd37",
+  "id": "70edc5da-4477-49f6-bbcc-f208fdaae0d3",
+  "lang": "en",
+  "name": "Dismantling Blow",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nDestroy target artifact or enchantment. If this spell was kicked, draw two cards.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f9726123-f87b-41bb-9b6f-6d2fbcf0eae2",
+  "id": "6ed0f6a5-ed40-44fc-a5e1-3f8bb968d1d9",
+  "lang": "en",
+  "name": "Enduring Sliver",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Outlast {2} ({2}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nOther Sliver creatures you control have outlast {2}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Outlast"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0fd57894-b917-41c8-a394-360d1d31b236",
+  "id": "2da5f3f8-5eef-498f-ba2c-2f3fbc3745aa",
+  "lang": "en",
+  "name": "Ephemerate",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature you control, then return it to the battlefield under its owner's control.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Rebound"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "90b5ed05-7a67-4bd3-a8c4-2a4565d084fc",
+  "id": "14167f33-00e2-41f9-b545-b476562881c6",
+  "lang": "en",
+  "name": "Face of Divinity",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nAs long as another Aura is attached to enchanted creature, it has first strike and lifelink.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f664596a-9ad1-4db3-95b0-457698ad2f66",
+  "id": "7f5c4368-4f2e-4f5f-8944-8b0d49ab3e38",
+  "lang": "en",
+  "name": "First Sliver's Chosen",
+  "collector_number": "9",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have exalted. (Whenever a creature you control attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents you control.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4262893c-8cbe-4854-9762-b3b6b75c0e35",
+  "id": "9736d6f4-5ff6-4006-b45d-8e630382d160",
+  "lang": "en",
+  "name": "Force of Virtue",
+  "collector_number": "10",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If it's not your turn, you may exile a white card from your hand rather than pay this spell's mana cost.\nFlash\nCreatures you control get +1/+1.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fae37e28-e137-4177-b973-fa8b4dd8f409",
+  "id": "983f4711-20a8-4023-8201-9a74deab10be",
+  "lang": "en",
+  "name": "Generous Gift",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f7e7b2aa-9fd2-41dd-b11e-3a233530dc83",
+  "id": "8ff59aa2-5e97-4e6c-b568-470ac2371bd7",
+  "lang": "en",
+  "name": "Gilded Light",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain shroud until end of turn. (You can't be the target of spells or abilities.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4ec85850-f274-4c0c-9a03-0488267caa14",
+  "id": "4e117771-5a8b-4812-b487-32ba34b7f724",
+  "lang": "en",
+  "name": "Giver of Runes",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Kor Cleric",
+  "oracle_text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a2b8185a-9ff2-4d65-9bdd-b060b7ce69bb",
+  "id": "83298c8a-02c4-4ada-9a41-4b973bb58ac6",
+  "lang": "en",
+  "name": "Impostor of the Sixth Pride",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c0636d16-671c-4e80-af8c-67d80d2cd979",
+  "id": "92c46961-cf1a-4f20-83aa-3d256db2388f",
+  "lang": "en",
+  "name": "Irregular Cohort",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nWhen this creature enters, create a 2/2 colorless Shapeshifter creature token with changeling.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "96d0e4dd-6cc2-4349-ac44-785b50f8dd90",
+  "id": "c4e83abd-6f15-491e-9253-90af9f6f1025",
+  "lang": "en",
+  "name": "King of the Pride",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Other Cats you control get +2/+1.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "673ddb72-d800-49c3-9ea9-ff74a0e20a97",
+  "id": "6d919fc0-0117-4dad-a368-e76b216cdd2a",
+  "lang": "en",
+  "name": "Knight of Old Benalia",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Suspend 5—{W} (Rather than cast this card from your hand, you may pay {W} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)\nWhen this creature enters, other creatures you control get +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Suspend"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8ca33b31-4707-40d0-b4ed-cbe625793122",
+  "id": "9a4f8d9a-3760-449e-b8a6-72b2a641ff23",
+  "lang": "en",
+  "name": "Lancer Sliver",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have first strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "886382dc-5284-4b84-ad8c-8d8463d42fa0",
+  "id": "7c17428c-e31d-42f3-8811-6734abd96b0b",
+  "lang": "en",
+  "name": "Martyr's Soul",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit Soldier",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nWhen this creature enters, if you control no tapped lands, put two +1/+1 counters on it.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "6736bb96-6718-48bb-9385-789d3349dc20",
+  "id": "b7d4f6b0-ea17-4374-a80c-ba4dd207e9d6",
+  "lang": "en",
+  "name": "On Thin Ice",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Snow Enchantment — Aura",
+  "oracle_text": "Enchant snow land you control\nWhen this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "cada3481-cc2b-4412-b9b5-0436af53aad2",
+  "id": "af3928b4-813a-4120-8799-de34235d60ac",
+  "lang": "en",
+  "name": "Ranger-Captain of Eos",
+  "collector_number": "21",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier Ranger",
+  "oracle_text": "When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\nSacrifice this creature: Your opponents can't cast noncreature spells this turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e25e2a3f-4add-4744-b1f8-2e880998a51f",
+  "id": "fb025c0c-7fdf-4f71-afd5-ef11cd2804eb",
+  "lang": "en",
+  "name": "Recruit the Worthy",
+  "collector_number": "22",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate a 1/1 white Soldier creature token.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "445dfef5-358e-49b1-880c-b30fc45f0a9a",
+  "id": "b1349c3d-39ad-40ba-897e-59e5b76de853",
+  "lang": "en",
+  "name": "Reprobation",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature loses all abilities and is a Coward creature with base power and toughness 0/1. (It keeps all supertypes but loses all other types and creature types.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a681c6ea-b10a-4061-abf4-7b45e06ccebd",
+  "id": "6384e266-d0dc-4af1-b3ab-ecaf9be2553c",
+  "lang": "en",
+  "name": "Rhox Veteran",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Rhino Soldier",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nWhenever this creature attacks, tap target creature an opponent controls.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "50372c54-359c-4ee6-9e21-1e40ba53652d",
+  "id": "b5dbaec5-502d-48c2-9e71-c12cd0bccc6a",
+  "lang": "en",
+  "name": "Segovian Angel",
+  "collector_number": "25",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8b0e2382-dd91-42e6-aba3-5e8a15418a49",
+  "id": "88bf4af9-4b14-43e7-9d50-0e6a895cece1",
+  "lang": "en",
+  "name": "Serra the Benevolent",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Serra",
+  "oracle_text": "+2: Creatures you control with flying get +1/+1 until end of turn.\n−3: Create a 4/4 white Angel creature token with flying and vigilance.\n−6: You get an emblem with \"If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.\"",
+  "loyalty": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2debd9f1-6d3a-4f0a-8488-603447c44490",
+  "id": "72ed8e57-61bb-4e89-9484-ff2be800a449",
+  "lang": "en",
+  "name": "Settle Beyond Reality",
+  "collector_number": "27",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one or both —\n• Exile target creature you don't control.\n• Exile target creature you control, then return it to the battlefield under its owner's control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c1909d70-d8f4-4c54-8587-0a910f123238",
+  "id": "1a50984b-5bf5-4432-a149-96492d1683de",
+  "lang": "en",
+  "name": "Shelter",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fb777610-7562-4d9d-8497-62c562e6d7cb",
+  "id": "5a293c45-1e73-4527-be2f-2dcd5c47b610",
+  "lang": "en",
+  "name": "Sisay, Weatherlight Captain",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Sisay gets +1/+1 for each color among other legendary permanents you control.\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2a6b32cd-a0f5-4e3e-9069-b525d485f84f",
+  "id": "b6ab5f70-8f69-467f-9fa5-f69181edcb80",
+  "lang": "en",
+  "name": "Soul-Strike Technique",
+  "collector_number": "30",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has vigilance.\nWhen enchanted creature dies, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Manifest",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "96fe9bab-0ffa-4d8a-81b7-a48fd532d3f2",
+  "id": "c59dfb0f-45c7-431f-b5a3-d9b429fc6dde",
+  "lang": "en",
+  "name": "Splicer's Skill",
+  "collector_number": "31",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 colorless Phyrexian Golem artifact creature token.\nSplice onto instant or sorcery {3}{W} (As you cast an instant or sorcery spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Splice"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "45a60f56-35e4-46e5-838f-8b4407a67cd6",
+  "id": "2de3e3b0-6ecf-4bf6-9595-0e5e59ef1d6a",
+  "lang": "en",
+  "name": "Stirring Address",
+  "collector_number": "32",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn.\nOverload {5}{W} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "51d7b287-90d5-4e3b-a82c-6b98996154e1",
+  "id": "8a65f118-3812-4698-8f43-669ceb6b7982",
+  "lang": "en",
+  "name": "Trustworthy Scout",
+  "collector_number": "33",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "{1}{W}, Exile this card from your graveyard: Search your library for a card named Trustworthy Scout, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "65d9b8b6-5215-4037-8e50-e0ca80c5dc9e",
+  "id": "ad9fadff-a506-4546-b994-71e9e971b44e",
+  "lang": "en",
+  "name": "Valiant Changeling",
+  "collector_number": "34",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "This spell costs {1} less to cast for each creature type among creatures you control. This effect can't reduce the amount of mana this spell costs by more than {5}.\nChangeling (This card is every creature type.)\nDouble strike",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike",
+   "Changeling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b801a701-15ce-4792-a3d7-d632e7bd9f72",
+  "id": "32776159-3fb6-4a70-be84-837ccd1d54a7",
+  "lang": "en",
+  "name": "Vesperlark",
+  "collector_number": "35",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nWhen this creature leaves the battlefield, return target creature card with power 1 or less from your graveyard to the battlefield.\nEvoke {1}{W} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Evoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b97341a7-fc96-4281-b875-fb81065e0157",
+  "id": "f4e5388a-1c1e-4809-99d0-bbdd93436c5e",
+  "lang": "en",
+  "name": "Wall of One Thousand Cuts",
+  "collector_number": "36",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender, flying\n{W}: This creature can attack this turn as though it didn't have defender.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "499a4715-6776-461b-bee4-22ed172d455e",
+  "id": "3bb17913-fe4d-4acd-9b75-71f5a90f898b",
+  "lang": "en",
+  "name": "Winds of Abandon",
+  "collector_number": "37",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.\nOverload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b302bce5-d7ad-46d8-9dbf-8159e8709b4f",
+  "id": "f8326bd2-83a8-4600-b12a-0bda47168f7b",
+  "lang": "en",
+  "name": "Wing Shards",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices an attacking creature of their choice.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b22e55ef-fb74-4991-a43b-9d3ce06c23e5",
+  "id": "b93b824c-414d-4dd5-848f-bff678a289ba",
+  "lang": "en",
+  "name": "Zhalfirin Decoy",
+  "collector_number": "39",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}: Tap target creature. Activate only if you had a creature enter the battlefield under your control this turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "85cbb035-25df-43bb-ae06-ab098f448b02",
+  "id": "57b852b6-4388-4a41-a5c0-bba37a5c1451",
+  "lang": "en",
+  "name": "Archmage's Charm",
+  "collector_number": "40",
+  "mana_cost": "{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target spell.\n• Target player draws two cards.\n• Gain control of target nonland permanent with mana value 1 or less.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "6c94a255-c031-48d7-aa07-1189ad3da3b6",
+  "id": "9d75faf7-fc27-4fc2-9e80-e35232c42542",
+  "lang": "en",
+  "name": "Bazaar Trademage",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flying\nWhen this creature enters, draw two cards, then discard three cards.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c687af9b-2159-4965-a068-ce4db1ce801c",
+  "id": "217dfa26-d3ad-4fe8-9db4-ddd753a4b679",
+  "lang": "en",
+  "name": "Blizzard Strix",
+  "collector_number": "42",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Snow Creature — Bird",
+  "oracle_text": "Flash\nFlying\nWhen this creature enters, if you control another snow permanent, exile target permanent other than this creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5607bc18-f3b7-40b0-b97d-2e06affa99ac",
+  "id": "7f57005c-414d-4c83-9b4f-cd26e547d54d",
+  "lang": "en",
+  "name": "Chillerpillar",
+  "collector_number": "43",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Snow Creature — Insect",
+  "oracle_text": "{4}{S}{S}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous. {S} can be paid with one mana from a snow source.)\nAs long as this creature is monstrous, it has flying.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a60348fa-b182-4667-9e38-15bdf3511f82",
+  "id": "eb0d0c81-8698-41db-a687-47af028e910e",
+  "lang": "en",
+  "name": "Choking Tethers",
+  "collector_number": "44",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap up to four target creatures.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, you may tap target creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3e56606d-562e-4c77-9769-213997fea28e",
+  "id": "300a431c-48a9-4d63-8256-cb6bdaa67b4c",
+  "lang": "en",
+  "name": "Cunning Evasion",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
+  "id": "ff590af2-2d6c-4f16-a9b8-1a6dab6e9ad5",
+  "lang": "en",
+  "name": "Echo of Eons",
+  "collector_number": "46",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5b17d3c5-6085-416e-9afd-8ed0639ae7d2",
+  "id": "e744c42c-6bcc-42c0-9346-102b8368c377",
+  "lang": "en",
+  "name": "Everdream",
+  "collector_number": "47",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw a card.\nSplice onto instant or sorcery {2}{U} (As you cast an instant or sorcery spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Splice"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a8c9f91a-b1e7-451d-b6db-ae865e2b853c",
+  "id": "077ffa65-542f-4b83-9fcb-d3384b74633c",
+  "lang": "en",
+  "name": "Exclude",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fb3f2677-a31d-49ad-a9d1-7324733938d6",
+  "id": "49f7bda8-949a-42aa-9254-f39b791cb9a8",
+  "lang": "en",
+  "name": "Eyekite",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nThis creature gets +2/+0 as long as you've drawn two or more cards this turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "437b2dab-15e0-4b9a-a204-58622d37a3b3",
+  "id": "55d51a2b-450c-4e6d-a660-67d58d1dd4ba",
+  "lang": "en",
+  "name": "Fact or Fiction",
+  "collector_number": "50",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b2e65e8b-5f08-4cc2-ab1d-00f8903dbea2",
+  "id": "d1fcfeb4-1818-4e08-be4c-27b8a9dc12e6",
+  "lang": "en",
+  "name": "Faerie Seer",
+  "collector_number": "51",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Faerie Wizard",
+  "oracle_text": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+  "id": "e9be371c-c688-44ad-ab71-bd4c9f242d58",
+  "lang": "en",
+  "name": "Force of Negation",
+  "collector_number": "52",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "93a0e938-b916-47ec-9803-369e885e253c",
+  "id": "639cb483-ffe2-4abc-a050-5cdc8aebd5a2",
+  "lang": "en",
+  "name": "Future Sight",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Play with the top card of your library revealed.\nYou may play lands and cast spells from the top of your library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9e00188a-0743-4a39-9229-977a0a115659",
+  "id": "d84b1444-a609-4c23-935d-fa25aef16179",
+  "lang": "en",
+  "name": "Iceberg Cancrix",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Snow Creature — Crab",
+  "oracle_text": "Whenever another snow permanent you control enters, you may have target player mill two cards.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "67a3541c-8408-40c8-b44f-90035b860f57",
+  "id": "5eaa4199-df9b-494a-af7a-2491e8b0ef70",
+  "lang": "en",
+  "name": "Man-o'-War",
+  "collector_number": "55",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish",
+  "oracle_text": "When this creature enters, return target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a11d890e-38d4-467c-bc04-948979c142e0",
+  "id": "4f5d2a6e-22cd-4493-9e58-e9c2aa3a31ab",
+  "lang": "en",
+  "name": "Marit Lage's Slumber",
+  "collector_number": "56",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Snow Enchantment",
+  "oracle_text": "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1.\nAt the beginning of your upkeep, if you control ten or more snow permanents, sacrifice Marit Lage's Slumber. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "674e2683-31c0-4fee-95fb-98b1201e41e7",
+  "id": "d8423d8d-744a-4bbe-a853-8ad756451bdb",
+  "lang": "en",
+  "name": "Mirrodin Besieged",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose Mirran or Phyrexian.\n• Mirran — Whenever you cast an artifact spell, create a 1/1 colorless Myr artifact creature token.\n• Phyrexian — At the beginning of your end step, draw a card, then discard a card. Then if there are fifteen or more artifact cards in your graveyard, target opponent loses the game.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "08109241-690f-4d09-ad2f-1cddab9b3c64",
+  "id": "65c8f074-e260-4f8e-85d1-1904ca928b51",
+  "lang": "en",
+  "name": "Mist-Syndicate Naga",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake Ninja",
+  "oracle_text": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "046e25ee-c96d-4cff-93be-f7e3379d713c",
+  "id": "f4ab7f30-ca75-4656-9738-1d965f18a22d",
+  "lang": "en",
+  "name": "Moonblade Shinobi",
+  "collector_number": "59",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, create a 1/1 blue Illusion creature token with flying.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "48c97aeb-6591-4175-a24b-d3488bf3ab0b",
+  "id": "caefbac6-b2a0-4a70-a912-25173eafd7b3",
+  "lang": "en",
+  "name": "Oneirophage",
+  "collector_number": "60",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Squid Illusion",
+  "oracle_text": "Flying\nWhenever you draw a card, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d21facb6-27c2-49cb-9f13-7d6079096eda",
+  "id": "f106e515-511a-48c7-b7a7-3ca820950122",
+  "lang": "en",
+  "name": "Phantasmal Form",
+  "collector_number": "61",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, up to two target creatures each have base power and toughness 3/3, gain flying, and become blue Illusions in addition to their other colors and types.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e7a13f43-1171-4808-9964-c5ad424027cb",
+  "id": "a392b557-e809-4371-92d7-6e93caed4f1b",
+  "lang": "en",
+  "name": "Phantom Ninja",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion Ninja",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3f278970-201d-4a93-b038-cc7218f2ac57",
+  "id": "c08c5ac8-5c0b-4c89-8f06-e5aadfccee01",
+  "lang": "en",
+  "name": "Pondering Mage",
+  "collector_number": "63",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d95f1797-56f9-41be-a5fe-8398961f4b8b",
+  "id": "0ae544bf-7229-4b82-99ad-32c3af36e30f",
+  "lang": "en",
+  "name": "Prohibit",
+  "collector_number": "64",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\nCounter target spell if its mana value is 2 or less. If this spell was kicked, counter that spell if its mana value is 4 or less instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7d5dfa6b-f685-4925-b93a-ae5815a3c0a7",
+  "id": "42230b38-c81a-4d76-ad17-1166f5f62312",
+  "lang": "en",
+  "name": "Rain of Revelation",
+  "collector_number": "65",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "496999a7-a82a-45ea-9c4e-1b6aabc781cd",
+  "id": "fd683b0b-1ac1-4fa7-9657-d3b29db2ae51",
+  "lang": "en",
+  "name": "Rebuild",
+  "collector_number": "66",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all artifacts to their owners' hands.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3fb9f0d9-6514-4005-b65a-7929f7c4df06",
+  "id": "7c6466cb-d1d0-4461-b48d-7497bdc9c474",
+  "lang": "en",
+  "name": "Scour All Possibilities",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 2, then draw a card.\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flashback",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7c3dcfea-f42c-4515-9b7d-6e9d8cb4d7f9",
+  "id": "e0e63efe-b5ec-426e-8860-a881c495c39e",
+  "lang": "en",
+  "name": "Scuttling Sliver",
+  "collector_number": "68",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver Trilobite",
+  "oracle_text": "Sliver creatures you control have \"{2}: Untap this creature.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a621c5f6-c1c6-4bc9-88b1-f459efa07a39",
+  "id": "e07c876e-ae1c-4b54-8d8a-9f3fd76ca64c",
+  "lang": "en",
+  "name": "Smoke Shroud",
+  "collector_number": "69",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has flying.\nWhen a Ninja you control enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "19f3ec61-f334-4708-ad93-04ebe15c1798",
+  "id": "efadce19-07f4-47af-abc0-a436bafcdd65",
+  "lang": "en",
+  "name": "Spell Snuff",
+  "collector_number": "70",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.\nFateful hour — If you have 5 or less life, draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Fateful hour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e5b29094-0bb4-4c18-ad47-dce4d4379a4f",
+  "id": "8b75bef5-a039-4edf-8e43-56b8d089605e",
+  "lang": "en",
+  "name": "Stream of Thought",
+  "collector_number": "71",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills four cards. You shuffle up to four cards from your graveyard into your library.\nReplicate {2}{U}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Replicate",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "23985249-c54e-4bfa-b69a-512422a46a77",
+  "id": "99ef4f41-211c-4302-b112-1d85ab33952f",
+  "lang": "en",
+  "name": "String of Disappearances",
+  "collector_number": "72",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand. Then that creature's controller may pay {U}{U}. If the player does, they may copy this spell and may choose a new target for that copy.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c2b51295-8820-425f-a517-55231123c7de",
+  "id": "6c180888-6acd-401b-815a-6ed434482681",
+  "lang": "en",
+  "name": "Tribute Mage",
+  "collector_number": "73",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may search your library for an artifact card with mana value 2, reveal that card, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "57fdf496-c31e-4a3b-a8a6-4f053b808267",
+  "id": "f1d4d408-df74-45f7-925b-3cbff9a0304c",
+  "lang": "en",
+  "name": "Twisted Reflection",
+  "collector_number": "74",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target creature gets -6/-0 until end of turn.\n• Switch target creature's power and toughness until end of turn.\nEntwine {B} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e87906d2-db1a-4e19-b910-adb4eb339945",
+  "id": "9e7fb3c0-5159-4d1f-8490-ce4c9a60f567",
+  "lang": "en",
+  "name": "Urza, Lord High Artificer",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "When Urza enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\nTap an untapped artifact you control: Add {U}.\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "277aafa6-4270-4d24-a888-cf9e8e635d4b",
+  "id": "15f01a3c-0a66-48da-a7d2-46260e3b721f",
+  "lang": "en",
+  "name": "Watcher for Tomorrow",
+  "collector_number": "76",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Hideaway 4 (When this creature enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis creature enters tapped.\nWhen this creature leaves the battlefield, put the exiled card into its owner's hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hideaway"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1da1aa95-b587-4bc3-8bc1-7daa1fc33f00",
+  "id": "88d26568-be8f-4a04-82b6-4c37b55d4cfd",
+  "lang": "en",
+  "name": "Windcaller Aven",
+  "collector_number": "77",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\nCycling {U} ({U}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature gains flying until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9df37d14-89fa-4a28-98ee-426062b5740d",
+  "id": "1fdaf6b6-aca7-49e5-a4da-bf8c08b4a055",
+  "lang": "en",
+  "name": "Winter's Rest",
+  "collector_number": "78",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Snow Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nAs long as you control another snow permanent, enchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "6f6e0abb-18d0-4a15-9b21-0a72542998ac",
+  "id": "f627e521-2b8f-4d0f-a9d3-cc4e331ce57d",
+  "lang": "en",
+  "name": "Azra Smokeshaper",
+  "collector_number": "79",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Azra Ninja",
+  "oracle_text": "Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhen this creature enters, target creature you control gains indestructible until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9b7870df-6bca-499f-bc6e-e57f2ddfe640",
+  "id": "eaa8f485-0f3d-4a0b-bcdf-6c27d1d2bce0",
+  "lang": "en",
+  "name": "Cabal Therapist",
+  "collector_number": "80",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Menace\nAt the beginning of your first main phase, you may sacrifice a creature. When you do, choose a nonland card name, then target player reveals their hand and discards all cards with that name.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a1cc5e37-b09a-4b7f-afd5-77c1c35aa425",
+  "id": "0a19da90-880e-4eca-8cf7-6d7baf090d53",
+  "lang": "en",
+  "name": "Carrion Feeder",
+  "collector_number": "81",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature can't block.\nSacrifice a creature: Put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a61ef0cc-1da9-49f9-b0dc-01cf9f6205be",
+  "id": "08151d00-513a-4957-aa16-01c0f0245112",
+  "lang": "en",
+  "name": "Changeling Outcast",
+  "collector_number": "82",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nThis creature can't block and can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d61fb9e8-d05a-481a-a90f-5def300c9abb",
+  "id": "a90a1c44-ee0f-4c12-bfaf-6f371bcce167",
+  "lang": "en",
+  "name": "Cordial Vampire",
+  "collector_number": "83",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "104095ed-55e3-408e-bf70-4fe06bb16d2f",
+  "id": "96916db2-5121-4ff1-880c-369744f11ecf",
+  "lang": "en",
+  "name": "Crypt Rats",
+  "collector_number": "84",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4d877c28-5276-4ea6-91c6-eeed890ca545",
+  "id": "f480df6d-e227-4ccb-ad6d-a4ad48a360ad",
+  "lang": "en",
+  "name": "Dead of Winter",
+  "collector_number": "85",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All nonsnow creatures get -X/-X until end of turn, where X is the number of snow permanents you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "49dddec0-d958-4810-8c6e-225fc8118c8f",
+  "id": "5bcb4398-edd1-41a7-a496-b12bce22ceb6",
+  "lang": "en",
+  "name": "Defile",
+  "collector_number": "86",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn for each Swamp you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "058917c1-21ab-488a-9f9c-591c55f3c596",
+  "id": "4eabbed2-1399-4cf1-9eba-b53c56caced4",
+  "lang": "en",
+  "name": "Diabolic Edict",
+  "collector_number": "87",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices a creature of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d1678eed-a335-454c-9fa1-749317500a36",
+  "id": "4a835b7e-cd63-486d-8b58-2f443f686e32",
+  "lang": "en",
+  "name": "Dregscape Sliver",
+  "collector_number": "88",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Each Sliver creature card in your graveyard has unearth {2}.\nUnearth {2} ({2}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4da3e510-e495-4077-997f-8efc04f01892",
+  "id": "337b6047-3f8d-4530-9e45-b5ce397a2829",
+  "lang": "en",
+  "name": "Endling",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Shapeshifter",
+  "oracle_text": "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3e3d4f28-93a0-4313-a9a0-48fd06540cf8",
+  "id": "4472ad84-b548-4ed8-a315-ecf9ba9d49ff",
+  "lang": "en",
+  "name": "Feaster of Fools",
+  "collector_number": "90",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying\nDevour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Devour",
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e101edcd-34d8-4bcd-8ba6-d5941584f9fa",
+  "id": "a59f4e5c-fdc7-485f-aadb-2a71b3701dcc",
+  "lang": "en",
+  "name": "First-Sphere Gargantua",
+  "collector_number": "91",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "When this creature enters, you draw a card and you lose 1 life.\nUnearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Unearth"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0f2d038e-6dab-4352-9ba7-ed9e063bb304",
+  "id": "8f497b0d-4448-4201-bd55-c147da1a216d",
+  "lang": "en",
+  "name": "Force of Despair",
+  "collector_number": "92",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If it's not your turn, you may exile a black card from your hand rather than pay this spell's mana cost.\nDestroy all creatures that entered this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "68fbc13c-00b3-49bb-b343-4f2f1e8f5a7c",
+  "id": "9514ce0d-8d61-4cce-b2ad-8f417869d04e",
+  "lang": "en",
+  "name": "Gluttonous Slug",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Slug Horror",
+  "oracle_text": "Menace\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Evolve",
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1eebc02a-9a64-49b0-8322-c5ce671457ce",
+  "id": "128c516b-7eb1-4f81-8b54-428bd0649d92",
+  "lang": "en",
+  "name": "Graveshifter",
+  "collector_number": "94",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nWhen this creature enters, you may return target creature card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9aa9c7ca-e160-4bfa-8ba5-87114222fd86",
+  "id": "888b4b76-6af9-4479-8cfd-cde3b8694fe5",
+  "lang": "en",
+  "name": "Headless Specter",
+  "collector_number": "95",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nHellbent — Whenever this creature deals combat damage to a player, if you have no cards in hand, that player discards a card at random.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Hellbent"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1d8e0d40-ab2c-46e2-80c2-69dfdd47aefc",
+  "id": "682ccb0a-5e73-462e-a035-87d4dac59779",
+  "lang": "en",
+  "name": "Mind Rake",
+  "collector_number": "96",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.\nOverload {1}{B} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5307a61f-2142-4e12-8329-ceb729f6eb79",
+  "id": "3c216e13-3779-4734-b481-9aad7aba9925",
+  "lang": "en",
+  "name": "Mob",
+  "collector_number": "97",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "194e2563-c0bf-4151-bbb0-0d626130b055",
+  "id": "82f1f3e1-d986-4c0b-850e-5e8f2eaa0642",
+  "lang": "en",
+  "name": "Nether Spirit",
+  "collector_number": "98",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "At the beginning of your upkeep, if this card is the only creature card in your graveyard, you may return this card to the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "bf44b9b7-180c-4d8c-a410-9561e4c8fb9b",
+  "id": "08be60eb-15ec-4112-919c-995062a9ed54",
+  "lang": "en",
+  "name": "Ninja of the New Moon",
+  "collector_number": "99",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit Ninja",
+  "oracle_text": "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+  "id": "8f32b0e9-5eb2-4b26-8c06-5d4561f0295d",
+  "lang": "en",
+  "name": "Plague Engineer",
+  "collector_number": "100",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Carrier",
+  "oracle_text": "Deathtouch\nAs this creature enters, choose a creature type.\nCreatures of the chosen type your opponents control get -1/-1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "27faa94b-c7a7-45e7-8630-80126fab74ba",
+  "id": "333406d5-abcc-4629-a33b-395d0662ba1b",
+  "lang": "en",
+  "name": "Putrid Goblin",
+  "collector_number": "101",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Goblin",
+  "oracle_text": "Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Persist"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "52c73c88-3b87-4184-b8e1-cd2b5688800d",
+  "id": "7a05edf6-ade4-4052-924d-6057faa51693",
+  "lang": "en",
+  "name": "Rank Officer",
+  "collector_number": "102",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Soldier",
+  "oracle_text": "When this creature enters, you may discard a card. If you do, create a 2/2 black Zombie creature token.\n{1}{B}, {T}, Exile a creature card from your graveyard: Each opponent loses 2 life.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9b97a7fe-c5d9-4698-a49c-183b3f1ce4db",
+  "id": "b547513d-8b69-41cd-84c9-4b08b6426f1d",
+  "lang": "en",
+  "name": "Ransack the Lab",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3937a96c-3be1-465d-98b6-1db67d2215e6",
+  "id": "c6db664e-f0c4-4e60-add7-89b9f210cbc7",
+  "lang": "en",
+  "name": "Return from Extinction",
+  "collector_number": "104",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Return target creature card from your graveyard to your hand.\n• Return two target creature cards that share a creature type from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1c55af05-7fbe-4078-9463-689b21c0d3e4",
+  "id": "64080d0d-163b-450d-8919-79a0465f3645",
+  "lang": "en",
+  "name": "Sadistic Obsession",
+  "collector_number": "105",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"{B}, {T}: Put a -1/-1 counter on target creature.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c1372f18-9b33-40e8-bfe2-dc4ca3b3ef55",
+  "id": "7f224f64-513f-4c01-9b1b-bb89e366f1c4",
+  "lang": "en",
+  "name": "Shatter Assumptions",
+  "collector_number": "106",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Target opponent reveals their hand and discards all colorless nonland cards.\n• Target opponent reveals their hand and discards all multicolored cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ce068b46-9301-42fb-9db1-9c0da5275d89",
+  "id": "49c37d70-799d-464a-972c-11a78ae31272",
+  "lang": "en",
+  "name": "Silumgar Scavenger",
+  "collector_number": "107",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Bird",
+  "oracle_text": "Flying\nExploit (When this creature enters, you may sacrifice a creature.)\nWhenever another creature you control dies, put a +1/+1 counter on this creature. It gains haste until end of turn if it exploited that creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Exploit"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4e93b23c-a7f7-4bdd-bbca-0dc48bb5c223",
+  "id": "f82aec21-441b-4fcd-b666-61723bd79531",
+  "lang": "en",
+  "name": "Sling-Gang Lieutenant",
+  "collector_number": "108",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, create two 1/1 red Goblin creature tokens.\nSacrifice a Goblin: Target player loses 1 life and you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "19d19e32-af13-4bb3-925f-8ed54cce2fcb",
+  "id": "5fa3e132-125a-492f-aab7-c560ea36b779",
+  "lang": "en",
+  "name": "Smiting Helix",
+  "collector_number": "109",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Smiting Helix deals 3 damage to any target and you gain 3 life.\nFlashback {R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "edb7bd88-971a-4fcc-9d76-d73f21a4926a",
+  "id": "b07b3736-25e7-46f2-bea5-543ec13995b1",
+  "lang": "en",
+  "name": "Throatseeker",
+  "collector_number": "110",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Ninja",
+  "oracle_text": "Unblocked attacking Ninjas you control have lifelink.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7cfd7606-1dab-4627-ba42-37d6e375f9f1",
+  "id": "afbbb742-0317-4266-bcf5-cfea8d21f108",
+  "lang": "en",
+  "name": "Umezawa's Charm",
+  "collector_number": "111",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target creature gets +2/+2 until end of turn.\n• Target creature gets -1/-1 until end of turn.\n• You gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c26887e1-27f4-4550-921b-53460e43c079",
+  "id": "c6e3049e-9397-4bef-914b-e9664661419c",
+  "lang": "en",
+  "name": "Undead Augur",
+  "collector_number": "112",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "Whenever this creature or another Zombie you control dies, you draw a card and lose 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4e0b647a-6e1a-421b-bca9-8d5e346bda80",
+  "id": "b62abd0c-ec3e-45d7-989d-da269812aeef",
+  "lang": "en",
+  "name": "Unearth",
+  "collector_number": "113",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card with mana value 3 or less from your graveyard to the battlefield.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f1929f1f-6aa3-4308-bbff-cab03883ac68",
+  "id": "4c5a1d73-d102-469b-82ca-ec18f616375e",
+  "lang": "en",
+  "name": "Venomous Changeling",
+  "collector_number": "114",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nDeathtouch",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Changeling",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "594a57f6-7827-41c7-aa37-00b498720b16",
+  "id": "e0d4dd61-cc7e-4fc5-afce-73a4b326cfdb",
+  "lang": "en",
+  "name": "Warteye Witch",
+  "collector_number": "115",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "Whenever this creature or another creature you control dies, scry 1.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a1e232c0-dc38-47be-a5a0-f68bc1d86a29",
+  "id": "8690cbcc-f8fd-41f7-9e28-e61c12b04014",
+  "lang": "en",
+  "name": "Yawgmoth, Thran Physician",
+  "collector_number": "116",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "Protection from Humans\nPay 1 life, Sacrifice another creature: Put a -1/-1 counter on up to one target creature and draw a card.\n{B}{B}, Discard a card: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Protection",
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "55b12241-2495-45e6-b618-3746d5521291",
+  "id": "e54423c1-ebea-4b5c-b563-1d14c104eb91",
+  "lang": "en",
+  "name": "Alpine Guide",
+  "collector_number": "117",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Snow Creature — Human Scout",
+  "oracle_text": "When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.\nThis creature attacks each combat if able.\nWhen this creature leaves the battlefield, sacrifice a Mountain.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "406fad02-e1a6-4c24-b46d-976c548e1c78",
+  "id": "95a96eb1-f87c-4b1d-82c7-f239bcbc62b8",
+  "lang": "en",
+  "name": "Aria of Flame",
+  "collector_number": "118",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, each opponent gains 10 life.\nWhenever you cast an instant or sorcery spell, put a verse counter on this enchantment, then it deals damage equal to the number of verse counters on it to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a64656b2-0f0c-4239-9dfe-a9ddc7ada733",
+  "id": "7066c9ab-9420-46f9-a6c7-ce4d5273e2fa",
+  "lang": "en",
+  "name": "Bladeback Sliver",
+  "collector_number": "119",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Hellbent — As long as you have no cards in hand, Sliver creatures you control have \"{T}: This creature deals 1 damage to target player or planeswalker.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Hellbent"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3f0dc347-adac-428b-8f04-858799e91243",
+  "id": "feb81f44-8f22-4d28-a452-a50bef69a3e3",
+  "lang": "en",
+  "name": "Bogardan Dragonheart",
+  "collector_number": "120",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Sacrifice another creature: Until end of turn, this creature becomes a Dragon with base power and toughness 4/4, flying, and haste.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9b33059c-c862-4452-8609-14a0e2551fb3",
+  "id": "51b657f0-6636-4d8a-9176-81027816e0ec",
+  "lang": "en",
+  "name": "Cleaving Sliver",
+  "collector_number": "121",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control get +2/+0.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7aa31280-12c3-479d-a6dd-f1c669043083",
+  "id": "882b8f98-ee51-4c94-a3eb-c79eb2b50d78",
+  "lang": "en",
+  "name": "Firebolt",
+  "collector_number": "122",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Firebolt deals 2 damage to any target.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e05abb6b-e9f4-4d9e-ad1e-7805ebc09914",
+  "id": "4fa3c0d8-0a3e-43b0-b81e-a3d22ce6a4b2",
+  "lang": "en",
+  "name": "Fists of Flame",
+  "collector_number": "123",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw a card. Until end of turn, target creature gains trample and gets +1/+0 for each card you've drawn this turn. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c019ed4d-33a3-48be-a38e-93e5d6161b1f",
+  "id": "0aaa2d10-3725-4b3a-94fe-3c6648db9a2a",
+  "lang": "en",
+  "name": "Force of Rage",
+  "collector_number": "124",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If it's not your turn, you may exile a red card from your hand rather than pay this spell's mana cost.\nCreate two 3/1 red Elemental creature tokens with trample and haste. Sacrifice those tokens at the beginning of your next upkeep.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "33bb4aff-6476-4787-b3fe-028b1b1bd1bc",
+  "id": "23b67031-76b8-4511-a6dc-433d9450496e",
+  "lang": "en",
+  "name": "Geomancer's Gambit",
+  "collector_number": "125",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "060e7187-0c7d-4022-9a1f-36a6f75314ca",
+  "id": "709d4928-e976-4c7c-ba09-cce95d1797b2",
+  "lang": "en",
+  "name": "Goatnap",
+  "collector_number": "126",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If that creature is a Goat, it also gets +3/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "414446e7-44fa-455c-8cf4-8afa170b6586",
+  "id": "9543660a-6797-4719-bbe7-ff6e40709599",
+  "lang": "en",
+  "name": "Goblin Champion",
+  "collector_number": "127",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Haste\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Exalted",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a",
+  "id": "a55c4d47-5252-40af-961d-c08bc688028a",
+  "lang": "en",
+  "name": "Goblin Engineer",
+  "collector_number": "128",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "When this creature enters, you may search your library for an artifact card, put it into your graveyard, then shuffle.\n{R}, {T}, Sacrifice an artifact: Return target artifact card with mana value 3 or less from your graveyard to the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "145737a7-c597-4dec-b752-207c2d0501e3",
+  "id": "2092e6db-1196-43bf-b7c9-07498fa7ca90",
+  "lang": "en",
+  "name": "Goblin Matron",
+  "collector_number": "129",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "836bd011-2da5-443a-a814-19a664b98a1a",
+  "id": "33ec7cbe-16a0-4dbb-91fe-7e445a5268c8",
+  "lang": "en",
+  "name": "Goblin Oriflamme",
+  "collector_number": "130",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Attacking creatures you control get +1/+0.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fa4417e5-229a-4465-9bc5-0b3d6209b4a4",
+  "id": "2b4155d1-0a87-4d2c-a1a0-06b2553eaae4",
+  "lang": "en",
+  "name": "Goblin War Party",
+  "collector_number": "131",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Create three 1/1 red Goblin creature tokens.\n• Creatures you control get +1/+1 and gain haste until end of turn.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "739ad367-a4ff-4779-8888-3c27f0f60253",
+  "id": "7f05b162-90aa-4c95-903f-775a17d20359",
+  "lang": "en",
+  "name": "Hollowhead Sliver",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"{T}, Discard a card: Draw a card.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4dc8e91a-2c00-4de2-bada-80f323a4ec9d",
+  "id": "974bf524-5322-4287-ac49-face12655874",
+  "lang": "en",
+  "name": "Igneous Elemental",
+  "collector_number": "133",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This spell costs {2} less to cast if there is a land card in your graveyard.\nWhen this creature enters, you may have it deal 2 damage to target creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e48891e3-30a2-4fc8-a858-cec33c6e4ab5",
+  "id": "b16dd041-451d-4914-8c46-aa315a90d802",
+  "lang": "en",
+  "name": "Lava Dart",
+  "collector_number": "134",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Lava Dart deals 1 damage to any target.\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2da7f1b7-316b-4e8e-9fa3-5880b258d601",
+  "id": "94db1674-d72b-4c1f-b436-490e5363bee7",
+  "lang": "en",
+  "name": "Magmatic Sinkhole",
+  "collector_number": "135",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nMagmatic Sinkhole deals 5 damage to target creature or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Delve"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "dd21cbaa-7537-414b-b720-3c7d6fc7c93d",
+  "id": "56ea32e5-b164-4a8d-9312-c35ae5cd8b2a",
+  "lang": "en",
+  "name": "Orcish Hellraiser",
+  "collector_number": "136",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "Echo {R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature dies, it deals 2 damage to target player or planeswalker.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c4224ae5-4807-45cb-bd4b-70f2c0d9d9f4",
+  "id": "e789333b-21ee-4613-8eba-52a719b0f1e5",
+  "lang": "en",
+  "name": "Ore-Scale Guardian",
+  "collector_number": "137",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "This spell costs {1} less to cast for each land card in your graveyard.\nFlying, haste",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "bdb94ccd-1bb5-4bb7-9539-e1b1c97c19c5",
+  "id": "11616853-34b1-4bb1-9590-461e12970ec3",
+  "lang": "en",
+  "name": "Pashalik Mons",
+  "collector_number": "138",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Goblin Warrior",
+  "oracle_text": "Whenever Pashalik Mons or another Goblin you control dies, Pashalik Mons deals 1 damage to any target.\n{3}{R}, Sacrifice a Goblin: Create two 1/1 red Goblin creature tokens.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0b137853-7cb9-424b-8285-12938991eafb",
+  "id": "bdd06d55-a40f-4b0e-905b-3cd0ce12eb82",
+  "lang": "en",
+  "name": "Pillage",
+  "collector_number": "139",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or land. It can't be regenerated.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "01076e04-3106-4968-8ef4-b26fc3786699",
+  "id": "85fb9418-a22b-4f92-b494-f68c29bcb92a",
+  "lang": "en",
+  "name": "Planebound Accomplice",
+  "collector_number": "140",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{R}: You may put a planeswalker card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fa70903d-3c8b-49f7-8817-f708b5ba250f",
+  "id": "ff02b3f1-d70f-4e44-bc1c-7fc90ec611dc",
+  "lang": "en",
+  "name": "Pyrophobia",
+  "collector_number": "141",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Pyrophobia deals 3 damage to target creature. Cowards can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "cbb6139f-827f-490b-b9b7-e8c3ef714d44",
+  "id": "27573ee0-156a-4bf3-95eb-5e7b63c638e7",
+  "lang": "en",
+  "name": "Quakefoot Cyclops",
+  "collector_number": "142",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "When this creature enters, up to two target creatures can't block this turn.\nCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature can't block this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "46c7a552-4a98-4e1a-8651-8fb0e7153aec",
+  "id": "52337d8d-e0ee-4229-848d-9bbd989e15b7",
+  "lang": "en",
+  "name": "Ravenous Giant",
+  "collector_number": "143",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "At the beginning of your upkeep, this creature deals 1 damage to you.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "45bee121-0beb-4901-9473-20e4704ba6dc",
+  "id": "1754a8db-060e-470f-94c0-37f12d82978a",
+  "lang": "en",
+  "name": "Reckless Charge",
+  "collector_number": "144",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+0 and gains haste until end of turn.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flashback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "02238355-9c84-4ae0-b850-269f460144a8",
+  "id": "2e139ad1-1079-49e9-babd-6399c44ad333",
+  "lang": "en",
+  "name": "Seasoned Pyromancer",
+  "collector_number": "145",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "When this creature enters, discard two cards, then draw two cards. For each nonland card discarded this way, create a 1/1 red Elemental creature token.\n{3}{R}{R}, Exile this card from your graveyard: Create two 1/1 red Elemental creature tokens.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1d9b94af-3bfa-4257-8347-675468f0b0e5",
+  "id": "580c6fe2-ab43-491e-a1b2-d076a5c2a74e",
+  "lang": "en",
+  "name": "Shenanigans",
+  "collector_number": "146",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact.\nDredge 1 (If you would draw a card, you may mill a card instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "db46b8f4-22bb-4042-abe8-dd83b2426142",
+  "id": "86b9479d-7b6a-40c8-94ea-fdf0ec980b42",
+  "lang": "en",
+  "name": "Spinehorn Minotaur",
+  "collector_number": "147",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur Berserker",
+  "oracle_text": "As long as you've drawn two or more cards this turn, this creature has double strike.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c4d2c804-1448-4639-b41b-0a86bac083b9",
+  "id": "6506d58f-9825-4384-9012-1d037543fb59",
+  "lang": "en",
+  "name": "Spiteful Sliver",
+  "collector_number": "148",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "10da681b-50bd-4a1b-9934-f0c90e0af55c",
+  "id": "36223e7e-bfa7-4393-b2a4-047f1dd30b93",
+  "lang": "en",
+  "name": "Tectonic Reformation",
+  "collector_number": "149",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each land card in your hand has cycling {R}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e3444fcf-70ed-4d6e-aea9-030af15cad56",
+  "id": "6c02cc57-f589-4c5d-b306-cceb0ab3ce8b",
+  "lang": "en",
+  "name": "Throes of Chaos",
+  "collector_number": "150",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Retrace",
+   "Cascade"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "363f8c66-fe0c-44b9-987d-1d160e3f9c54",
+  "id": "5c91e364-c157-494e-bb1b-f2cef004900f",
+  "lang": "en",
+  "name": "Urza's Rage",
+  "collector_number": "151",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Kicker {8}{R} (You may pay an additional {8}{R} as you cast this spell.)\nThis spell can't be countered.\nUrza's Rage deals 3 damage to any target. If this spell was kicked, instead it deals 10 damage to that permanent or player and the damage can't be prevented.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Kicker"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ba771caa-2cfb-4373-bbd9-6160b0543010",
+  "id": "1265d65e-3f26-46d9-8b8b-e75048a02e95",
+  "lang": "en",
+  "name": "Vengeful Devil",
+  "collector_number": "152",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Haste\nMorbid — {T}: This creature deals 1 damage to any target. Activate only if a creature died this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Morbid"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "6560517d-41c0-4c9c-b9d5-3ecfcb2b99fd",
+  "id": "f7d1def0-1450-44ec-b7c4-0fa50fe12c15",
+  "lang": "en",
+  "name": "Viashino Sandsprinter",
+  "collector_number": "153",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "Trample, haste\nAt the beginning of the end step, return this creature to its owner's hand. (Return it only if it's on the battlefield.)\nCycling {R} ({R}, Discard this card: Draw a card.)",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0a064c10-5bd1-41ec-b2b5-d0eb33c73c9b",
+  "id": "36cb119b-dd15-40d2-8f75-c92f5d41d1e1",
+  "lang": "en",
+  "name": "Volatile Claws",
+  "collector_number": "154",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, creatures you control get +2/+0 and gain all creature types.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a79d2fc8-467f-464d-9e73-2dae4b059628",
+  "id": "c046dfb0-9ca3-4219-a6b0-d7503bc2fbd0",
+  "lang": "en",
+  "name": "Ayula, Queen Among Bears",
+  "collector_number": "155",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Bear",
+  "oracle_text": "Whenever another Bear you control enters, choose one —\n• Put two +1/+1 counters on target Bear.\n• Target Bear you control fights target creature you don't control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "25d955e3-2b98-4a75-bb51-6072000111be",
+  "id": "1b9296ca-39a8-4aad-be92-0a56c704e950",
+  "lang": "en",
+  "name": "Ayula's Influence",
+  "collector_number": "156",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Discard a land card: Create a 2/2 green Bear creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d17a1109-3a7f-4a39-b602-155da819235f",
+  "id": "cec6cf54-79ff-44e8-af83-786fd72867dd",
+  "lang": "en",
+  "name": "Bellowing Elk",
+  "collector_number": "157",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elk",
+  "oracle_text": "As long as you had another creature enter the battlefield under your control this turn, this creature has trample and indestructible.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0c4bc9ea-a5fd-4f44-96a1-5448eee228c4",
+  "id": "085107a2-c1ec-473c-81d8-23e5a7197776",
+  "lang": "en",
+  "name": "Collector Ouphe",
+  "collector_number": "158",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ouphe",
+  "oracle_text": "Activated abilities of artifacts can't be activated.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8f780497-23bb-44c3-982c-e2b8a7a29999",
+  "id": "84f99d23-5d3e-4f36-b1c7-3a893e4b4c32",
+  "lang": "en",
+  "name": "Conifer Wurm",
+  "collector_number": "159",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Snow Creature — Wurm",
+  "oracle_text": "Trample\n{3}{G}: This creature gets +X/+X until end of turn, where X is the number of snow permanents you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2b166d97-c2c1-4642-b151-9bb1ad32e362",
+  "id": "a8cca2a2-69e3-4136-936c-7a2774c19351",
+  "lang": "en",
+  "name": "Crashing Footfalls",
+  "collector_number": "160",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Suspend 4—{G} (Rather than cast this card from your hand, pay {G} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nCreate two 4/4 green Rhino creature tokens with trample.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Suspend"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "80e9a42e-f4f4-4bfc-91a2-ad124737dca2",
+  "id": "3287775f-7bec-4e8f-bb8d-daf5ce92e4a8",
+  "lang": "en",
+  "name": "Deep Forest Hermit",
+  "collector_number": "161",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhen this creature enters, create four 1/1 green Squirrel creature tokens.\nSquirrels you control get +1/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vanishing"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "557d2af0-04c5-461d-826b-7208c4535dc2",
+  "id": "e5a24943-0121-4c64-9624-2e4cff37e6ca",
+  "lang": "en",
+  "name": "Elvish Fury",
+  "collector_number": "162",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Buyback {4} (You may pay an additional {4} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget creature gets +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Buyback"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0239b661-80be-4b52-b3b7-fca229192b58",
+  "id": "d353d315-5790-417d-adf5-270df1ff34b0",
+  "lang": "en",
+  "name": "Excavating Anurid",
+  "collector_number": "163",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Frog Beast",
+  "oracle_text": "When this creature enters, you may sacrifice a land. If you do, draw a card.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has vigilance.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Threshold"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5f627e45-deee-4a4f-8128-57b0d8ebc553",
+  "id": "017c415b-d635-43c6-92b8-8c95d1c4ff8d",
+  "lang": "en",
+  "name": "Force of Vigor",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.\nDestroy up to two target artifacts and/or enchantments.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "90772e8f-9b39-4cdd-864f-5e2c917f645e",
+  "id": "fad4fc18-6f2c-45e4-a2c7-c2068b4f1a92",
+  "lang": "en",
+  "name": "Frostwalla",
+  "collector_number": "165",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Snow Creature — Lizard",
+  "oracle_text": "{S}: This creature gets +2/+2 until end of turn. Activate only once each turn. ({S} can be paid with one mana from a snow source.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "15afdd88-05fc-4335-8a55-c6ee702f3bef",
+  "id": "9b741d88-513a-4f47-a4fd-af42c5e44b6d",
+  "lang": "en",
+  "name": "Genesis",
+  "collector_number": "166",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Incarnation",
+  "oracle_text": "At the beginning of your upkeep, if this creature is in your graveyard, you may pay {2}{G}. If you do, return target creature card from your graveyard to your hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "92359752-74aa-499e-b2db-0342d7596691",
+  "id": "f615a5e9-deec-46cc-9444-de81cb0da9c0",
+  "lang": "en",
+  "name": "Glacial Revelation",
+  "collector_number": "167",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top six cards of your library. You may put any number of snow permanent cards from among them into your hand. Put the rest into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "69bc2afd-9f53-47f2-b9c8-f12732784e10",
+  "id": "89f5cc05-5d9d-4709-b3c5-a6249c294acc",
+  "lang": "en",
+  "name": "Hexdrinker",
+  "collector_number": "168",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 3-7\n4/4\nProtection from instants\nLEVEL 8+\n6/6\nProtection from everything",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Level Up",
+   "Protection"
+  ],
+  "rarity": "mythic",
+  "layout": "leveler",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "82406175-63b3-4972-be8b-db0e70c908cb",
+  "id": "6391ba8b-7d9a-4077-8eeb-1b2ced14d973",
+  "lang": "en",
+  "name": "Krosan Tusker",
+  "collector_number": "169",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Boar Beast",
+  "oracle_text": "Cycling {2}{G} ({2}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. (Do this before you draw.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "cfd0f0e6-1bbf-4450-97d2-c54907abb7e4",
+  "id": "723d3d8d-e78b-40b8-aed5-888a2d0baa60",
+  "lang": "en",
+  "name": "Llanowar Tribe",
+  "collector_number": "170",
+  "mana_cost": "{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}{G}{G}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fe742976-ef13-4c25-972f-254b1ed436de",
+  "id": "efae4d84-8134-461a-a352-a5bdff7259a7",
+  "lang": "en",
+  "name": "Mother Bear",
+  "collector_number": "171",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0dfdeaa0-fa12-49cf-b361-efa49d3ffcb2",
+  "id": "480ddde1-81d3-4939-b232-cb1ced6cfc4d",
+  "lang": "en",
+  "name": "Murasa Behemoth",
+  "collector_number": "172",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nThis creature gets +3/+3 as long as there is a land card in your graveyard.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b8dab16c-681c-4abe-b164-fcfb5dc66678",
+  "id": "33a7e43a-4028-41e5-b5dd-be8ef6a1b510",
+  "lang": "en",
+  "name": "Nantuko Cultivator",
+  "collector_number": "173",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "When this creature enters, you may discard any number of land cards. Put that many +1/+1 counters on this creature and draw that many cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1059f089-2693-4c89-92c5-39fe49beebb3",
+  "id": "8a6374ad-71be-422e-bd76-4f08fbf43048",
+  "lang": "en",
+  "name": "Nimble Mongoose",
+  "collector_number": "174",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Mongoose",
+  "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nThreshold — This creature gets +2/+2 as long as there are seven or more cards in your graveyard.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Shroud",
+   "Threshold"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e6e4a8bd-5c40-4654-8de1-0da9afed90fd",
+  "id": "d771fc5d-b9a1-4637-8241-3f54616b64af",
+  "lang": "en",
+  "name": "Regrowth",
+  "collector_number": "175",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1141a12a-2ebd-4e7b-8c8c-c7a1f160244c",
+  "id": "8ce0ab73-4df6-479f-8710-61ef87cce3b4",
+  "lang": "en",
+  "name": "Rime Tender",
+  "collector_number": "176",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Snow Creature — Human Druid",
+  "oracle_text": "{T}: Untap another target snow permanent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "731898d3-465b-4ecb-a346-b91881714ebc",
+  "id": "a0e8491f-9c51-41c0-994e-d3f0f5f6a411",
+  "lang": "en",
+  "name": "Saddled Rimestag",
+  "collector_number": "177",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Snow Creature — Elk",
+  "oracle_text": "This creature gets +2/+2 as long as you had another creature enter the battlefield under your control this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c74c87f7-3120-4fd7-8735-1d7a7a429643",
+  "id": "eea7e77c-ede5-41bd-b766-9a76ce691607",
+  "lang": "en",
+  "name": "Savage Swipe",
+  "collector_number": "178",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn if its power is 2. Then it fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2fd025ef-14f5-4621-831d-dd12b7c604dd",
+  "id": "3f2d9bae-2753-486c-be79-2438208ac353",
+  "lang": "en",
+  "name": "Scale Up",
+  "collector_number": "179",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, target creature you control becomes a green Wurm with base power and toughness 6/4.\nOverload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Overload"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "97db6c39-e690-49b6-93a6-e51b8dfad10b",
+  "id": "6d42fd52-34ea-4d1b-80dc-58fb0593bb5b",
+  "lang": "en",
+  "name": "Spore Frog",
+  "collector_number": "180",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Frog",
+  "oracle_text": "Sacrifice this creature: Prevent all combat damage that would be dealt this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "788a4896-3414-40bf-b391-d2efea2fb5f9",
+  "id": "6161d2ed-7cff-4c90-9e74-1d179a6c1498",
+  "lang": "en",
+  "name": "Springbloom Druid",
+  "collector_number": "181",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "When this creature enters, you may sacrifice a land. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2d584333-b25e-4291-a2c9-80c6d9f8732a",
+  "id": "6914d43c-bc5a-47c5-a01c-59ddb1ee8eca",
+  "lang": "en",
+  "name": "Squirrel Nest",
+  "collector_number": "182",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}: Create a 1/1 green Squirrel creature token.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "536c36d9-5ef4-441c-a6c8-5806644d805c",
+  "id": "69026075-adfa-48b0-b30e-04b0a76904c3",
+  "lang": "en",
+  "name": "Tempered Sliver",
+  "collector_number": "183",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7476a14a-611e-4f81-b603-fd600e88568f",
+  "id": "eadffd6b-d707-4fc5-a600-44eb9124b195",
+  "lang": "en",
+  "name": "Thornado",
+  "collector_number": "184",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying.\nCycling {1}{G} ({1}{G}, Discard this card: Draw a card.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fa321366-9bc1-48c7-873a-0b12a026ce49",
+  "id": "677166cf-4e1e-43ac-a67b-afaf33c0d14e",
+  "lang": "en",
+  "name": "Treefolk Umbra",
+  "collector_number": "185",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "72949d87-76cd-472c-86b3-2b7d5fce3159",
+  "id": "e1722a55-850c-4924-be98-45539f4676a2",
+  "lang": "en",
+  "name": "Treetop Ambusher",
+  "collector_number": "186",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Berserker",
+  "oracle_text": "Dash {1}{G} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)\nWhenever this creature attacks, target creature you control gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "69501650-ed48-4ebf-9287-b0338c5bc5d5",
+  "id": "b0f3b68e-f616-4687-bc2d-075165162cd1",
+  "lang": "en",
+  "name": "Trumpeting Herd",
+  "collector_number": "187",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Elephant creature token.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Rebound"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a2193302-402a-4cf0-8014-5facecad647b",
+  "id": "7cf3188c-879b-4b18-88b4-6237d7162271",
+  "lang": "en",
+  "name": "Twin-Silk Spider",
+  "collector_number": "188",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\nWhen this creature enters, create a 1/2 green Spider creature token with reach.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4db030f5-d7c4-4aa0-ae2e-12943e2683d7",
+  "id": "6f594d07-932e-4fe6-832d-d0a0be3530aa",
+  "lang": "en",
+  "name": "Unbound Flourishing",
+  "collector_number": "189",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a permanent spell with a mana cost that contains {X}, double the value of X.\nWhenever you cast an instant or sorcery spell or activate an ability, if that spell's mana cost or that ability's activation cost contains {X}, copy that spell or ability. You may choose new targets for the copy.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f",
+  "id": "05ef5786-7786-4418-b245-038b58fd7123",
+  "lang": "en",
+  "name": "Wall of Blossoms",
+  "collector_number": "190",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "3a091f7b-efc9-4aaa-9da8-157ef8099a36",
+  "id": "f6a9fa51-78c3-42e6-8c2e-39658f59ed87",
+  "lang": "en",
+  "name": "Weather the Storm",
+  "collector_number": "191",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 3 life.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c8cf9387-54df-45b1-ad8d-9de57ed8916b",
+  "id": "91571765-8da8-49f9-a776-7778d86cfb99",
+  "lang": "en",
+  "name": "Webweaver Changeling",
+  "collector_number": "192",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nReach\nWhen this creature enters, if there are three or more creature cards in your graveyard, you gain 5 life.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Changeling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4e48e76c-8756-4378-a722-2e2929feb74f",
+  "id": "4e5d9776-b6ce-4ad6-8acc-69115ba5de76",
+  "lang": "en",
+  "name": "Winding Way",
+  "collector_number": "193",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose creature or land. Reveal the top four cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest into your graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9d341ed4-4f9b-40df-9bd9-3bfeaf0fe595",
+  "id": "1eddb834-ea01-44e2-afca-bd9a4ebbdb94",
+  "lang": "en",
+  "name": "Abominable Treefolk",
+  "collector_number": "194",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Snow Creature — Treefolk",
+  "oracle_text": "Trample\nAbominable Treefolk's power and toughness are each equal to the number of snow permanents you control.\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f943c005-9b77-411a-b522-1182e22724e1",
+  "id": "27933191-dad6-43d5-b02e-a94ad8033f2f",
+  "lang": "en",
+  "name": "Cloudshredder Sliver",
+  "collector_number": "195",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have flying and haste.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a0a79e9e-38cb-45d8-a7ec-7cf10ef7e5fc",
+  "id": "ba1d0ac1-e805-4213-a46e-cf124680d082",
+  "lang": "en",
+  "name": "Collected Conjuring",
+  "collector_number": "196",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile the top six cards of your library. You may cast up to two sorcery spells with mana value 3 or less from among them without paying their mana costs. Put the exiled cards not cast this way on the bottom of your library in a random order.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4acb6612-54e8-428d-acb6-c7259a5ad6a8",
+  "id": "ea751fe2-b64a-4265-8885-a9016b29b5b3",
+  "lang": "en",
+  "name": "Eladamri's Call",
+  "collector_number": "197",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "0114f97f-b196-4af1-90aa-eba164cb8f22",
+  "id": "7036ab83-94a3-4634-9f0a-dde7af3be450",
+  "lang": "en",
+  "name": "Etchings of the Chosen",
+  "collector_number": "198",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\n{1}, Sacrifice a creature of the chosen type: Target creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "4fc5f871-a809-4a4a-adfb-eb4cd52837c8",
+  "id": "900c9dfd-ece1-4b09-a801-0fa05e1994b9",
+  "lang": "en",
+  "name": "Fallen Shinobi",
+  "collector_number": "199",
+  "mana_cost": "{3}{U}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Ninja",
+  "oracle_text": "Ninjutsu {2}{U}{B} ({2}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, that player exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "55e4d4b2-1bd8-4c29-a21a-c014a974b715",
+  "id": "06d4fbe1-8a2f-4958-bb85-1a1e5f1e8d87",
+  "lang": "en",
+  "name": "The First Sliver",
+  "collector_number": "200",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Sliver",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nSliver spells you cast have cascade.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "1e0cdff3-3ec5-41fc-8053-f072bae156b3",
+  "id": "49d68905-e13e-4751-b028-90c795c11cd5",
+  "lang": "en",
+  "name": "Good-Fortune Unicorn",
+  "collector_number": "201",
+  "mana_cost": "{1}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "Whenever another creature you control enters, put a +1/+1 counter on that creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "97acd977-164d-49d5-b3a1-72e0d75c9016",
+  "id": "0049e68d-0caf-474f-9523-dad343f1250a",
+  "lang": "en",
+  "name": "Hogaak, Arisen Necropolis",
+  "collector_number": "202",
+  "mana_cost": "{5}{B/G}{B/G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "You can't spend mana to cast this spell.\nConvoke, delve (Each creature you tap while casting this spell pays for {1} or one mana of that creature's color. Each card you exile from your graveyard pays for {1}.)\nYou may cast this card from your graveyard.\nTrample",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Delve",
+   "Trample",
+   "Convoke"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f4b1bbd1-f1b2-4c7d-bafd-9d2857f92a89",
+  "id": "6a55cfed-e76c-4ade-ac78-a546e05fe8da",
+  "lang": "en",
+  "name": "Ice-Fang Coatl",
+  "collector_number": "203",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Snow Creature — Snake",
+  "oracle_text": "Flash\nFlying\nWhen this creature enters, draw a card.\nThis creature has deathtouch as long as you control at least three other snow permanents.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "354defd2-f63f-4a48-9fd4-2526b3878a84",
+  "id": "919cd266-b796-4a1c-937f-76b565c82495",
+  "lang": "en",
+  "name": "Ingenious Infiltrator",
+  "collector_number": "204",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Ninja",
+  "oracle_text": "Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a6becd5f-d279-4df8-81d9-deeb1b513c95",
+  "id": "179bd74b-c458-49d6-90ac-6075454e43dd",
+  "lang": "en",
+  "name": "Kaya's Guile",
+  "collector_number": "205",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose two —\n• Each opponent sacrifices a creature of their choice.\n• Exile all opponents' graveyards.\n• Create a 1/1 white and black Spirit creature token with flying.\n• You gain 4 life.\nEntwine {3} (Choose all if you pay the entwine cost.)",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Entwine"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f5092c14-eec4-472c-999c-ba96c36b2fbb",
+  "id": "3651483f-6077-4b4e-b2c7-9d57f22c65dc",
+  "lang": "en",
+  "name": "Kess, Dissident Mage",
+  "collector_number": "206",
+  "mana_cost": "{1}{U}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Flying\nOnce during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "334f673e-7cfa-432c-93aa-41adfbb99113",
+  "id": "f6f0c9d6-cffc-4d8c-b455-e9feb8748aa7",
+  "lang": "en",
+  "name": "Lavabelly Sliver",
+  "collector_number": "207",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Sliver creatures you control have \"When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7c3f2b3d-1517-4818-9675-189949175623",
+  "id": "5734012b-31db-4125-8fea-c88666969cd6",
+  "lang": "en",
+  "name": "Lightning Skelemental",
+  "collector_number": "208",
+  "mana_cost": "{B}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Skeleton",
+  "oracle_text": "Trample, haste\nWhenever this creature deals combat damage to a player, that player discards two cards.\nAt the beginning of the end step, sacrifice this creature.",
+  "power": "6",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a0b16b11-69d9-4e94-aae3-298aa44ce3d4",
+  "id": "a8572dfd-9da1-4727-b549-47f9b119f6ac",
+  "lang": "en",
+  "name": "Munitions Expert",
+  "collector_number": "209",
+  "mana_cost": "{B}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Flash\nWhen this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "46e4ace2-e8bf-4b72-81de-286215886a10",
+  "id": "9a17cbf6-3f38-4bc6-8448-881e19cffe06",
+  "lang": "en",
+  "name": "Nature's Chant",
+  "collector_number": "210",
+  "mana_cost": "{1}{G/W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "27bc0219-3fc1-4c84-92cc-da2273a5fd16",
+  "id": "c0b7e59a-5302-4a73-816a-b759adff3ee6",
+  "lang": "en",
+  "name": "Reap the Past",
+  "collector_number": "211",
+  "mana_cost": "{X}{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return X cards at random from your graveyard to your hand. Exile Reap the Past.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "27b5d9d8-cc19-46be-9862-405cf7ef5408",
+  "id": "2cda35eb-ae42-43be-9015-3c468c7ebede",
+  "lang": "en",
+  "name": "Rotwidow Pack",
+  "collector_number": "212",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\n{3}{B}{G}, Exile a creature card from your graveyard: Create a 1/2 green Spider creature token with reach, then each opponent loses 1 life for each Spider you control.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8b3cec74-0d32-4762-b3e0-3f4e5eb6f179",
+  "id": "5a00ac82-a884-40c4-9d09-3190a1099726",
+  "lang": "en",
+  "name": "Ruination Rioter",
+  "collector_number": "213",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "When this creature dies, you may have it deal damage to any target equal to the number of land cards in your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "92019547-f6db-4ea6-8356-d0a90ace5662",
+  "id": "ea23111b-ccc1-4d5c-a9d2-9db14c728820",
+  "lang": "en",
+  "name": "Soulherder",
+  "collector_number": "214",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.\nAt the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "da0042a7-89a1-4500-b689-b0ea7cab5ed8",
+  "id": "28642fbe-90c8-4beb-9950-91af28d93326",
+  "lang": "en",
+  "name": "Thundering Djinn",
+  "collector_number": "215",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nWhenever this creature attacks, it deals damage to any target equal to the number of cards you've drawn this turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7e4d1ce3-92f0-4acc-962b-8073d41d3673",
+  "id": "eaea2e54-ee50-47b9-a2a5-e3353831248c",
+  "lang": "en",
+  "name": "Unsettled Mariner",
+  "collector_number": "216",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)\nWhenever you or a permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "108ae90a-50fa-4cfd-b751-d630e41425fe",
+  "id": "4a706ecf-3277-40e3-871c-4ba4ead16e20",
+  "lang": "en",
+  "name": "Wrenn and Six",
+  "collector_number": "217",
+  "mana_cost": "{R}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Planeswalker — Wrenn",
+  "oracle_text": "+1: Return up to one target land card from your graveyard to your hand.\n−1: Wrenn and Six deals 1 damage to any target.\n−7: You get an emblem with \"Instant and sorcery cards in your graveyard have retrace.\" (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)",
+  "loyalty": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d64e9152-ef24-4394-aeb0-9c3befc56549",
+  "id": "169356e0-46dc-4096-8e66-36726454f104",
+  "lang": "en",
+  "name": "Altar of Dementia",
+  "collector_number": "218",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fe340efa-6b69-4ccc-a13c-3688f1c44c29",
+  "id": "8d149ede-3201-451a-a640-d0c10b024dbc",
+  "lang": "en",
+  "name": "Amorphous Axe",
+  "collector_number": "219",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +3/+0 and is every creature type.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ec463bde-dadf-4044-8e41-71338fd4d62f",
+  "id": "c2462fdf-a594-47d0-8e10-b55901e350d9",
+  "lang": "en",
+  "name": "Arcum's Astrolabe",
+  "collector_number": "220",
+  "mana_cost": "{S}",
+  "cmc": 1.0,
+  "type_line": "Snow Artifact",
+  "oracle_text": "({S} can be paid with one mana from a snow source.)\nWhen this artifact enters, draw a card.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "c6836d78-ca71-4413-aced-d4de19976221",
+  "id": "1345ee24-ffa3-44d1-a983-f25f54cda3f3",
+  "lang": "en",
+  "name": "Birthing Boughs",
+  "collector_number": "221",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, {T}: Create a 2/2 colorless Shapeshifter creature token with changeling. (It is every creature type.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "e26f7255-8b18-47d6-aafa-22ca22c35d2e",
+  "id": "edafd52f-2dda-4981-baee-404f47ee8969",
+  "lang": "en",
+  "name": "Farmstead Gleaner",
+  "collector_number": "222",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Scarecrow",
+  "oracle_text": "This creature doesn't untap during your untap step.\n{2}, {Q}: Put a +1/+1 counter on this creature. ({Q} is the untap symbol.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9082d364-9fe4-47bd-9097-8888ae75b2e1",
+  "id": "b022a628-4883-427a-8477-0e87d1a71028",
+  "lang": "en",
+  "name": "Fountain of Ichor",
+  "collector_number": "223",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color.\n{3}: This artifact becomes a 3/3 Dinosaur artifact creature until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "29b925e9-1e98-471c-9b23-e0372ac86485",
+  "id": "b2671c36-96fa-49e3-90dc-52820b2c8a62",
+  "lang": "en",
+  "name": "Icehide Golem",
+  "collector_number": "224",
+  "mana_cost": "{S}",
+  "cmc": 1.0,
+  "type_line": "Snow Artifact Creature — Golem",
+  "oracle_text": "({S} can be paid with one mana from a snow source.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "a6a257bd-ee19-4246-b997-5288e6fa41e1",
+  "id": "c4c7cba5-6111-40ce-828a-e811301bb283",
+  "lang": "en",
+  "name": "Lesser Masticore",
+  "collector_number": "225",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Masticore",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\n{4}: This creature deals 1 damage to target creature.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Persist"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "cc319819-68f9-4c1e-8d60-25a5e3e50669",
+  "id": "dcd05b01-dc73-4dd2-970a-32ec6e153c86",
+  "lang": "en",
+  "name": "Mox Tantalite",
+  "collector_number": "226",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Suspend"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ecf09f2d-a886-4ec8-8ff6-fe15d87b1375",
+  "id": "8945f5e0-c143-47ca-910e-32ad9ac34487",
+  "lang": "en",
+  "name": "Scrapyard Recombiner",
+  "collector_number": "227",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)\n{T}, Sacrifice an artifact: Search your library for a Construct card, reveal it, put it into your hand, then shuffle.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Modular"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ccab4509-f189-4610-9597-547e7f6b0775",
+  "id": "c081e5cf-81e2-4afb-a912-8267de29e88d",
+  "lang": "en",
+  "name": "Sword of Sinew and Steel",
+  "collector_number": "228",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from black and from red.\nWhenever equipped creature deals combat damage to a player, destroy up to one target planeswalker and up to one target artifact.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "7a8baaf9-e21f-41a0-9f15-80764f6e5e68",
+  "id": "2be8d24e-1370-4e85-90f2-66b6d6e9c4a4",
+  "lang": "en",
+  "name": "Sword of Truth and Justice",
+  "collector_number": "229",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from white and from blue.\nWhenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Proliferate",
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "6c326439-5620-4ec6-a56a-fe9c3d5d2a46",
+  "id": "71148fd3-0c2c-459e-b8f5-735a0a8dd87f",
+  "lang": "en",
+  "name": "Talisman of Conviction",
+  "collector_number": "230",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {R} or {W}. This artifact deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "14d2979d-5728-42d7-a027-0eb1f754655d",
+  "id": "4d9dbadd-c1b6-44fe-92ac-6f69d7178342",
+  "lang": "en",
+  "name": "Talisman of Creativity",
+  "collector_number": "231",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This artifact deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8c34b089-aad1-476e-958a-3077bf1bbb51",
+  "id": "fd52688a-39fd-430f-b950-cb56e0004396",
+  "lang": "en",
+  "name": "Talisman of Curiosity",
+  "collector_number": "232",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {G} or {U}. This artifact deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C",
+   "G",
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "b693c3de-2eaf-4850-b405-e79d00adefda",
+  "id": "826f99c7-f534-4183-8f0d-efe1609808ac",
+  "lang": "en",
+  "name": "Talisman of Hierarchy",
+  "collector_number": "233",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {W} or {B}. This artifact deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "42b8aa14-10bc-4bd6-88d9-4bb287eadd19",
+  "id": "cc25a254-edd2-4817-ab80-7373239da7d2",
+  "lang": "en",
+  "name": "Talisman of Resilience",
+  "collector_number": "234",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {G}. This artifact deals 1 damage to you.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d50b1d2e-1825-432a-ab73-068fdc356f50",
+  "id": "53c682e2-c90f-4f4b-9010-00b099e85518",
+  "lang": "en",
+  "name": "Universal Automaton",
+  "collector_number": "235",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "Changeling (This card is every creature type.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "326ba371-124c-4949-a048-3a0c8962e567",
+  "id": "de4d8706-1b2f-41e9-8329-d0186b401227",
+  "lang": "en",
+  "name": "Barren Moor",
+  "collector_number": "236",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "75540897-53f6-433b-bd70-9851551df6ef",
+  "id": "d86e9149-6fd9-44fc-b765-3e646c7d83d6",
+  "lang": "en",
+  "name": "Cave of Temptation",
+  "collector_number": "237",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{4}, {T}, Sacrifice this land: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "026f4a4b-eedd-44e1-9d37-ca4fb8d6db98",
+  "id": "a3aab13c-9d9d-4507-ae5d-da979990ae1b",
+  "lang": "en",
+  "name": "Fiery Islet",
+  "collector_number": "238",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {U} or {R}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "394c6de5-7957-4a0b-a6b9-ee0c707cd022",
+  "id": "9d41b5e4-6b9a-419a-ba49-611c4699eda2",
+  "lang": "en",
+  "name": "Forgotten Cave",
+  "collector_number": "239",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\nCycling {R} ({R}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ae4a18ec-70a3-4d21-b9e5-b13ab4901600",
+  "id": "bfb5d83f-2b7c-4c22-ac37-938e7cd1654a",
+  "lang": "en",
+  "name": "Frostwalk Bastion",
+  "collector_number": "240",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Snow Land",
+  "oracle_text": "{T}: Add {C}.\n{1}{S}: Until end of turn, this land becomes a 2/3 Construct artifact creature. It's still a land. ({S} can be paid with one mana from a snow source.)\nWhenever this land deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "2fc070dc-f2f7-4648-8069-31d74790a39c",
+  "id": "b5cbd10a-b9a6-4c00-8280-72bb4add4390",
+  "lang": "en",
+  "name": "Hall of Heliod's Generosity",
+  "collector_number": "241",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {C}.\n{1}{W}, {T}: Put target enchantment card from your graveyard on top of your library.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "765863c8-1be0-4bb1-9e9c-db7701cffde3",
+  "id": "54e0fcc2-2409-4e00-95d5-418ffa161c20",
+  "lang": "en",
+  "name": "Lonely Sandbar",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\nCycling {U} ({U}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8ed932ff-986c-4592-ad70-53b3fac80d69",
+  "id": "2744ac83-a79f-4042-8720-688b5adda382",
+  "lang": "en",
+  "name": "Nurturing Peatland",
+  "collector_number": "243",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {B} or {G}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "032b8a0d-491a-4a12-ab9f-689010054d5b",
+  "id": "e37da81e-be12-45a2-9128-376f1ad7b3e8",
+  "lang": "en",
+  "name": "Prismatic Vista",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "8dec6fcf-1254-4b1b-ba23-7a3e492a7241",
+  "id": "cb40724c-62ca-43ab-b4cd-b5fd8e454bfe",
+  "lang": "en",
+  "name": "Secluded Steppe",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\nCycling {W} ({W}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "fd45063f-c83c-431c-9104-f139c497ec0d",
+  "id": "ac07e230-0297-4e1d-bdfe-119010e0ad8e",
+  "lang": "en",
+  "name": "Silent Clearing",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {W} or {B}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "f97fd068-b83a-4621-bf8c-cc96e880ce90",
+  "id": "c36820fa-ee86-4206-9a0d-737a67cf5208",
+  "lang": "en",
+  "name": "Sunbaked Canyon",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {R} or {W}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "9f8fe514-77ed-41b4-a6f3-c6f095bb97be",
+  "id": "b73571bd-b6e5-4338-a9b1-d847a8ad43d1",
+  "lang": "en",
+  "name": "Tranquil Thicket",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nCycling {G} ({G}, Discard this card: Draw a card.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa",
+  "id": "0ab6bfbd-d2e1-4c4c-9f91-6f69c5b8e3bb",
+  "lang": "en",
+  "name": "Waterlogged Grove",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {G} or {U}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ac8cc74d-e43b-4118-bba0-dfa8b9c04d45",
+  "id": "7a961768-6166-4852-b518-23eb4cced47d",
+  "lang": "en",
+  "name": "Snow-Covered Plains",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Snow Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0",
+  "id": "8ac1fceb-8427-409c-98a4-9a5c1ff980b4",
+  "lang": "en",
+  "name": "Snow-Covered Island",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Snow Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "d8239a86-7184-4005-ba1e-2dddcd756c47",
+  "id": "c835f235-4196-4281-9788-13e5d54a92d0",
+  "lang": "en",
+  "name": "Snow-Covered Swamp",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Snow Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "ca9f660b-e07d-4f42-a46e-abd0ca72510c",
+  "id": "d2209e6f-1d9d-43bb-a314-a8fefc509e78",
+  "lang": "en",
+  "name": "Snow-Covered Mountain",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Snow Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d",
+  "id": "1c59fc48-704b-4187-b9d3-2a2cff6dd54b",
+  "lang": "en",
+  "name": "Snow-Covered Forest",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Snow Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ },
+ {
+  "oracle_id": "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+  "id": "46a00405-13ad-4531-9bfb-fea0ca57f196",
+  "lang": "en",
+  "name": "Flusterstorm",
+  "collector_number": "255",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mh1",
+  "set_name": "Modern Horizons"
+ }
+]

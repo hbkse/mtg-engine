@@ -1,0 +1,55 @@
+{
+  "oracle_id": "b8ca5877-ac9e-4b15-8c23-c70f61b01895",
+  "name": "Dryad Militant",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Green",
+          "White"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dryad",
+    "Soldier"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "PutIntoGraveyard": {
+              "what": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Type": [
+                      "Instant",
+                      "Sorcery"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "instead": "Exile"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

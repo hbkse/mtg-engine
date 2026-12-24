@@ -1,0 +1,72 @@
+{
+  "oracle_id": "ba1d34ab-7529-4f47-a5e7-7d8f66d7b901",
+  "name": "Leveler",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Juggernaut"
+  ],
+  "power": 10,
+  "toughness": 10,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Exile": {
+            "what": {
+              "Matching": {
+                "zone": "Library",
+                "all": [
+                  {
+                    "Owner": "You"
+                  }
+                ]
+              }
+            },
+            "until_source_leaves": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, exile all cards from your library.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,179 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "a31d4312-08cd-4f1e-9d8f-72cbe4abb285",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "b9ad70d0-7e71-4ec1-a39e-7d9363501322",
+  "id": "d20ad1e6-d698-4a0a-8ed5-903e1d463004",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "12930853-763a-482f-9cd8-1d4e29abbacd",
+  "id": "05946b39-0b54-4f63-b521-4d5deb238541",
+  "lang": "en",
+  "name": "Human Rogue",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Rogue",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "e3b8309b-bea0-4489-8063-6a228ff09ad0",
+  "id": "19cb2062-86f0-4ce3-b5fb-d3c310f36ec3",
+  "lang": "en",
+  "name": "Assassin",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Assassin",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "bbec414d-1270-410c-8118-633dde6e2a18",
+  "id": "447bd736-6b47-440c-86ed-db54bd655274",
+  "lang": "en",
+  "name": "Phobos",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Horse",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "536a82d3-f5e2-46b7-969e-84683f937b38",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "472966b0-5f74-4abf-b99a-9d574bfa3f98",
+  "id": "05402b51-8cf9-4f69-aa12-8a9d5981f8b1",
+  "lang": "en",
+  "name": "The Capitoline Triad Emblem",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Creatures you control have base power and toughness 9/9.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ },
+ {
+  "oracle_id": "6481a124-6859-4f02-9fd3-b1302528dd2e",
+  "id": "c76a6163-6fd9-4cdf-9b14-07f75c2f0fa1",
+  "lang": "en",
+  "name": "A Mysterious Creature",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "You can cover a face-down creature with this reminder card. A face-down creature that was cloaked or cast with disguise has ward {2}. (Whenever that creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tacr",
+  "set_name": "Assassin's Creed Tokens"
+ }
+]

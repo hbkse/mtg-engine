@@ -1,0 +1,130 @@
+{
+  "oracle_id": "c984787c-f883-42c9-ae5d-9277c84dba01",
+  "name": "Crackling Emergence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Land"
+            ]
+          },
+          {
+            "Controller": "You"
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": null,
+            "add_types": [
+              "Creature"
+            ],
+            "add_chosen_type": false,
+            "set_subtypes": null,
+            "add_subtypes": [
+              "Spirit"
+            ],
+            "set_colors": [
+              "Red"
+            ],
+            "add_colors": [],
+            "lose_all_abilities": false,
+            "add_abilities": [
+              {
+                "Keyword": "Haste"
+              }
+            ],
+            "set_base_pt": [
+              3,
+              3
+            ],
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": null
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Destroyed": {
+              "what": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "EnchantedOrEquipped"
+                  }
+                ]
+              }
+            }
+          },
+          "instead": {
+            "Effect": {
+              "Sequence": [
+                {
+                  "Sacrifice": {
+                    "what": "This",
+                    "player": "Controller"
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": "Triggering",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Indestructible"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

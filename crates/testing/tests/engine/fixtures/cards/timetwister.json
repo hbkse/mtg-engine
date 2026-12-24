@@ -1,0 +1,86 @@
+{
+  "oracle_id": "c823e687-6311-4c99-974b-fd77d204141a",
+  "name": "Timetwister",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ForEachPlayer": {
+                "players": "EachPlayer",
+                "effect": {
+                  "PutIntoLibrary": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Any",
+                        "all": [
+                          {
+                            "AnyOf": [
+                              {
+                                "zone": "Hand",
+                                "all": [
+                                  {
+                                    "Owner": "ThatPlayer"
+                                  }
+                                ]
+                              },
+                              {
+                                "zone": "Graveyard",
+                                "all": [
+                                  {
+                                    "Owner": "ThatPlayer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "position": "Shuffled"
+                  }
+                }
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "EachPlayer",
+                "count": {
+                  "Fixed": 7
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

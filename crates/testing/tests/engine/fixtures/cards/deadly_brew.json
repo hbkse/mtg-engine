@@ -1,0 +1,99 @@
+{
+  "oracle_id": "b831d3f8-07ce-4172-ba29-213cac414c9a",
+  "name": "Deadly Brew",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PlayerSacrifices": {
+                "player": "EachPlayer",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature",
+                        "Planeswalker"
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": "YouSacrificedThisWay",
+                "then": {
+                  "ChooseCards": {
+                    "chooser": "Controller",
+                    "from": "Graveyard",
+                    "filter": {
+                      "zone": "Graveyard",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        },
+                        {
+                          "Type": [
+                            "Creature",
+                            "Artifact",
+                            "Enchantment",
+                            "Land",
+                            "Planeswalker"
+                          ]
+                        },
+                        {
+                          "Not": {
+                            "Last": "Sacrificed"
+                          }
+                        }
+                      ]
+                    },
+                    "min": 0,
+                    "max": 1,
+                    "destination": "Hand",
+                    "rest": "Stay"
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

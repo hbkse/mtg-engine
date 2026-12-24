@@ -1,0 +1,9 @@
+# Cargo config of the card suite in CI (.github/workflows/,
+# `cargo test --config scripts/ci/card-suite.toml`): the engine and its
+# dependencies optimized. The every-card sweeps spend all their time in the
+# engine, and take a fraction of it this way, for a longer clean build. The
+# card shards stay unoptimized (Cargo.toml says why).
+[profile.dev.package.mtg-engine-core]
+opt-level = 2
+[profile.dev.package."*"]
+opt-level = 2

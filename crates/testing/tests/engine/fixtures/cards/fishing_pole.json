@@ -1,0 +1,205 @@
+{
+  "oracle_id": "2c1d3e9e-213e-492a-ad5a-91139d70bc0f",
+  "name": "Fishing Pole",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Equip": {
+        "symbols": [
+          {
+            "Generic": 2
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                {
+                  "Mana": {
+                    "symbols": [
+                      {
+                        "Generic": 1
+                      }
+                    ]
+                  }
+                },
+                "Tap",
+                {
+                  "TapMatching": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Granter"
+                        }
+                      ]
+                    },
+                    "count": 1
+                  }
+                }
+              ],
+              "targets": [],
+              "effect": {
+                "PutCounters": {
+                  "on": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Granter"
+                        }
+                      ]
+                    }
+                  },
+                  "counter": {
+                    "Named": "bait"
+                  },
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              "mana_ability": false,
+              "sorcery_speed": false,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": null,
+              "once_ever": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Untapped",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "EnchantedOrEquipped"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "AmountAtLeast": {
+                "amount": {
+                  "Quantity": {
+                    "of": "This",
+                    "what": {
+                      "Counters": {
+                        "Named": "bait"
+                      }
+                    }
+                  }
+                },
+                "n": 1
+              }
+            },
+            "then": {
+              "Sequence": [
+                {
+                  "RemoveCounters": {
+                    "from": "This",
+                    "counter": {
+                      "Named": "bait"
+                    },
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                {
+                  "CreateTokens": {
+                    "player": "Controller",
+                    "token": {
+                      "oracle_id": "bdb03306-355c-41e5-96bc-f60483e59b2a",
+                      "name": "Fish Token",
+                      "mana_cost": null,
+                      "colors": [
+                        "Blue"
+                      ],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Fish"
+                      ],
+                      "power": 1,
+                      "toughness": 1,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "tfdn",
+                        "collector_number": "10"
+                      }
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "tapped": false
+                  }
+                }
+              ]
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever equipped creature becomes untapped, remove a bait counter from this Equipment. If you do, create a 1/1 blue Fish creature token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

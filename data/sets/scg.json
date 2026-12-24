@@ -1,0 +1,3492 @@
+[
+ {
+  "oracle_id": "9023c530-f329-4301-8b24-4cf676194265",
+  "id": "ccaa4a19-8eba-4c43-8a9a-636e234df751",
+  "lang": "en",
+  "name": "Ageless Sentinels",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying\nWhen this creature blocks, it becomes a Bird Giant, and it loses defender. (It's no longer a Wall. This effect lasts indefinitely.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ef8ac291-3789-4147-a11f-c62fd8566dbe",
+  "id": "64f836d3-52c8-4628-b18a-8c8fb67969c9",
+  "lang": "en",
+  "name": "Astral Steel",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+2 until end of turn.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "4591e1e5-5cac-4812-80e0-67c1237862d3",
+  "id": "47854e89-4d22-4eb6-a77d-6f04407bd2e5",
+  "lang": "en",
+  "name": "Aven Farseer",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nWhenever a permanent is turned face up, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "0f3fff7a-cc46-4c72-9edc-fdbddd3b51b5",
+  "id": "b2804006-2a60-400c-be0b-8aa042469372",
+  "lang": "en",
+  "name": "Aven Liberator",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nMorph {3}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature you control gains protection from the color of your choice until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e58a5631-dd00-4b1b-a2aa-2558bb0ff62f",
+  "id": "18f26b88-cffc-47ed-a70a-7d704a32c8bb",
+  "lang": "en",
+  "name": "Daru Spiritualist",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Whenever a Cleric creature you control becomes the target of a spell or ability, it gets +0/+2 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "3fce53fb-6914-4f43-b46b-18ca32ab21b2",
+  "id": "2630d3b5-8f3a-4aad-a45e-22a7979429f3",
+  "lang": "en",
+  "name": "Daru Warchief",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Soldier spells you cast cost {1} less to cast.\nSoldier creatures you control get +1/+2.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "307421ed-aa59-4518-a0eb-689c60d7b709",
+  "id": "fd90a303-25fb-460b-bd55-6249f61c361c",
+  "lang": "en",
+  "name": "Dawn Elemental",
+  "collector_number": "7",
+  "mana_cost": "{W}{W}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nPrevent all damage that would be dealt to this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "67a98359-6f02-4556-ad47-c01b643686d6",
+  "id": "5e8a7e5c-f252-4de8-94d7-e7327210bf26",
+  "lang": "en",
+  "name": "Decree of Justice",
+  "collector_number": "8",
+  "mana_cost": "{X}{X}{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create X 4/4 white Angel creature tokens with flying.\nCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, you may pay {X}. If you do, create X 1/1 white Soldier creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "70d4f764-fca1-477a-9b0f-bbfcc1f7dfb1",
+  "id": "f18f2832-07c5-47be-8966-b250fb997f78",
+  "lang": "en",
+  "name": "Dimensional Breach",
+  "collector_number": "9",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile all permanents. For as long as any of those cards remain exiled, at the beginning of each player's upkeep, that player returns one of the exiled cards they own to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "04628d92-bd5e-4aff-830d-7b302bd6459e",
+  "id": "8e78b364-015d-4074-ad9e-55c973ce2f4b",
+  "lang": "en",
+  "name": "Dragon Scales",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2 and has vigilance.\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "d9410a82-1b7f-4f3a-a0fd-53099d7594ec",
+  "id": "58017ff1-74d2-4be2-976a-8dff53e16150",
+  "lang": "en",
+  "name": "Dragonstalker",
+  "collector_number": "11",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying, protection from Dragons",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "04d8615c-3883-4251-9790-1d8a4a40e142",
+  "id": "0596928c-2b20-4dbb-aa78-3ab6c3ce0d72",
+  "lang": "en",
+  "name": "Eternal Dragon",
+  "collector_number": "12",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon Spirit",
+  "oracle_text": "Flying\n{3}{W}{W}: Return this card from your graveyard to your hand. Activate only during your upkeep.\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Plainscycling",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7a4c2d47-3489-4e56-b38b-de2dddd942ad",
+  "id": "74aaf095-143a-43fc-a858-b1e82a4b906e",
+  "lang": "en",
+  "name": "Exiled Doomsayer",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "All morph costs cost {2} more. (This doesn't affect the cost to cast creature spells face down.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "655ae8e7-372b-4d8d-b33f-4aca46831abb",
+  "id": "742ac116-86ed-4ce6-9805-76f47a41c4c4",
+  "lang": "en",
+  "name": "Force Bubble",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If damage would be dealt to you, put that many depletion counters on this enchantment instead.\nWhen there are four or more depletion counters on this enchantment, sacrifice it.\nAt the beginning of each end step, remove all depletion counters from this enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "6e202114-48f3-46d2-bc54-df766d149d9d",
+  "id": "1c43fac2-62fb-4924-848d-a8d739773d6e",
+  "lang": "en",
+  "name": "Frontline Strategist",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Morph {W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, prevent all combat damage non-Soldier creatures would deal this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f7e7b2aa-9fd2-41dd-b11e-3a233530dc83",
+  "id": "01b92597-cb1e-4b8f-9ee9-07b48cf1a5c6",
+  "lang": "en",
+  "name": "Gilded Light",
+  "collector_number": "16",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain shroud until end of turn. (You can't be the target of spells or abilities.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a1439ace-5880-4fb8-a321-ec8063e7ed0e",
+  "id": "67b8701c-0f03-4ad0-9097-3caf885abd59",
+  "lang": "en",
+  "name": "Guilty Conscience",
+  "collector_number": "17",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage, this Aura deals that much damage to that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "dff66bcf-e126-49d2-b67e-ea3b0a38d390",
+  "id": "914a1200-b77c-4a2c-96c6-7cc624ee9a6a",
+  "lang": "en",
+  "name": "Karona's Zealot",
+  "collector_number": "18",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Morph {3}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, all damage that would be dealt to it this turn is dealt to target creature instead.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e7079969-8d88-4f18-a872-2661bed6ff74",
+  "id": "6a9ede92-e64f-44a5-afb6-c7495077fb0b",
+  "lang": "en",
+  "name": "Noble Templar",
+  "collector_number": "19",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Cleric Soldier",
+  "oracle_text": "Vigilance\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Plainscycling",
+   "Vigilance",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c7d398a4-0eb3-43cc-9952-35f3b791aa7a",
+  "id": "418476cd-94da-47a5-ba77-6bb4771e9c89",
+  "lang": "en",
+  "name": "Rain of Blades",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Rain of Blades deals 1 damage to each attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "07d7f9d2-5414-4aaf-b6f2-1fedf16c3af7",
+  "id": "a5945397-0906-48dd-80d1-c65bfa2b31a6",
+  "lang": "en",
+  "name": "Recuperate",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• You gain 6 life.\n• Prevent the next 6 damage that would be dealt to target creature this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7fb7c848-377c-4476-9b3f-d95d145137f1",
+  "id": "df6e8844-3736-4fb1-bedb-6a6bfa6ccdc8",
+  "lang": "en",
+  "name": "Reward the Faithful",
+  "collector_number": "22",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Any number of target players each gain life equal to the greatest mana value among permanents you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "aa7cd6e6-35a6-4c18-9d66-dc2a95206401",
+  "id": "93f559da-08ad-402d-8c6b-3050bce5867b",
+  "lang": "en",
+  "name": "Silver Knight",
+  "collector_number": "23",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike, protection from red",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "91857f68-4b0e-4fdf-8782-74324b496648",
+  "id": "05cd76bf-db08-45f8-b3ae-501bcca6df3c",
+  "lang": "en",
+  "name": "Trap Digger",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{2}{W}, {T}: Put a trap counter on target land you control.\nSacrifice a land with a trap counter on it: This creature deals 3 damage to target attacking creature without flying.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "b302bce5-d7ad-46d8-9dbf-8159e8709b4f",
+  "id": "65efa443-666a-45c1-8784-e98c510854b5",
+  "lang": "en",
+  "name": "Wing Shards",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player sacrifices an attacking creature of their choice.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f5cbc4f3-4e73-405f-9daf-e5b7c73fa6ee",
+  "id": "cf7c14c9-cb5a-49f0-be2c-eb3166f02510",
+  "lang": "en",
+  "name": "Wipe Clean",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target enchantment.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e85f6251-8801-414b-adc9-5488794e7456",
+  "id": "1fb821b6-4e73-4970-b1ac-b67c93990ec0",
+  "lang": "en",
+  "name": "Zealous Inquisitor",
+  "collector_number": "27",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{1}{W}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature instead.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "949eb86a-94b2-4c9f-8040-f4ad8e1a7e33",
+  "id": "7c5de028-91ce-48d8-8557-ae12542adea2",
+  "lang": "en",
+  "name": "Aphetto Runecaster",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever a permanent is turned face up, you may draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "464c0150-3dbc-403b-9ada-fef25ab1f29d",
+  "id": "59a43ef5-08f0-44fc-802d-b6cfd56b7d1f",
+  "lang": "en",
+  "name": "Brain Freeze",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player mills three cards.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Storm",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "02eef375-5166-4b6b-bb17-b38074a6ba53",
+  "id": "6bbbc67d-99d0-4277-a8f2-64509e59ec00",
+  "lang": "en",
+  "name": "Coast Watcher",
+  "collector_number": "30",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying, protection from green",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Protection"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c4df259a-cdd4-420a-8e3d-7b69da5c9f6f",
+  "id": "366a934c-eb01-48c6-8393-c2fe0708ff91",
+  "lang": "en",
+  "name": "Day of the Dragons",
+  "collector_number": "31",
+  "mana_cost": "{4}{U}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, exile all creatures you control. Then create that many 5/5 red Dragon creature tokens with flying.\nWhen this enchantment leaves the battlefield, sacrifice all Dragons you control. Then return the exiled cards to the battlefield under your control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "920684d0-aef3-4408-a66b-a0c9394c58f4",
+  "id": "f2fc46e2-5e19-4999-a4cd-1e84697066c1",
+  "lang": "en",
+  "name": "Decree of Silence",
+  "collector_number": "32",
+  "mana_cost": "{6}{U}{U}",
+  "cmc": 8.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent casts a spell, counter that spell and put a depletion counter on this enchantment. If there are three or more depletion counters on this enchantment, sacrifice it.\nCycling {4}{U}{U} ({4}{U}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, you may counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "aefb1463-76fb-419e-8cda-8c5bfb88a3d2",
+  "id": "0c257df6-f275-40db-bfe3-a9291356cdf7",
+  "lang": "en",
+  "name": "Dispersal Shield",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell if its mana value is less than or equal to the greatest mana value among permanents you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "85271333-af96-447a-8a16-9fadf0eaedb2",
+  "id": "7674ab4d-9bc0-45c3-88e1-3fd2c947cfaa",
+  "lang": "en",
+  "name": "Dragon Wings",
+  "collector_number": "34",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c8cd2b52-6d32-413f-9b26-2f9d436dbeae",
+  "id": "0f6dc35b-eb26-498f-ae35-0e860871446e",
+  "lang": "en",
+  "name": "Faces of the Past",
+  "collector_number": "35",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature dies, tap all untapped creatures that share a creature type with it or untap all tapped creatures that share a creature type with it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7101f0ab-89ce-4b13-a5a8-4cabd6c8670d",
+  "id": "9b89b98d-0245-4b64-b835-d101ce2bd3fa",
+  "lang": "en",
+  "name": "Frozen Solid",
+  "collector_number": "36",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature is dealt damage, destroy it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "90c6f338-fc41-4499-8f39-1cd202a2cd31",
+  "id": "db9735d9-4aac-4175-8ec8-fc9bfd8f2c5c",
+  "lang": "en",
+  "name": "Hindering Touch",
+  "collector_number": "37",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {2}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "d1dfb359-d8f9-491e-88f7-95193b220200",
+  "id": "7e0422d9-9694-45b6-9c2b-2ca31198cebf",
+  "lang": "en",
+  "name": "Long-Term Plans",
+  "collector_number": "38",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Search your library for a card, then shuffle and put that card third from the top.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "92f2a27d-3ec6-445c-9962-96b099f793ee",
+  "id": "a6bc8655-ae27-40be-8d61-e80a5924e955",
+  "lang": "en",
+  "name": "Mercurial Kite",
+  "collector_number": "39",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a creature, tap that creature. That creature doesn't untap during its controller's next untap step.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "77d6c141-5670-4120-9346-dc2fdcb66e50",
+  "id": "a0f0c20c-184e-4d27-ae8b-933abb6fee0c",
+  "lang": "en",
+  "name": "Metamorphose",
+  "collector_number": "40",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target permanent an opponent controls on top of its owner's library. That opponent may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "b3739b5a-5731-4c64-a244-815a363b0d5c",
+  "id": "3c7474e1-cfae-4867-a11a-d5cf9ff7ea5f",
+  "lang": "en",
+  "name": "Mind's Desire",
+  "collector_number": "41",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Shuffle your library. Then exile the top card of your library. Until end of turn, you may play that card without paying its mana cost.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "30e3e48c-98dc-4d27-b7ea-e81d39f7d24e",
+  "id": "dc48c2db-f5b4-4c24-a5fa-00750b7ff56f",
+  "lang": "en",
+  "name": "Mischievous Quanar",
+  "collector_number": "42",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{3}{U}{U}: Turn this creature face down.\nMorph {1}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, copy target instant or sorcery spell. You may choose new targets for that copy.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "97f1ac0d-a3a6-46d8-ae99-b17b636fe47c",
+  "id": "a633d85b-4be1-44a2-8fd8-1ccec4a95ecb",
+  "lang": "en",
+  "name": "Mistform Warchief",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Creature spells you cast that share a creature type with this creature cost {1} less to cast.\n{T}: This creature becomes the creature type of your choice until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "2daee7cb-6736-4aa6-9921-0371c1abe69f",
+  "id": "d913c541-a8fb-4383-bbab-988be3e0f5d5",
+  "lang": "en",
+  "name": "Parallel Thoughts",
+  "collector_number": "44",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, search your library for seven cards, exile them in a face-down pile, and shuffle that pile. Then shuffle your library.\nIf you would draw a card, you may instead put the top card of the pile you exiled into your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ada2f380-bca7-4d64-9587-bab11c776ba8",
+  "id": "9fb3e38b-086e-4fbc-b7b1-8564c18276d7",
+  "lang": "en",
+  "name": "Pemmin's Aura",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{U}: Untap enchanted creature.\n{U}: Enchanted creature gains flying until end of turn.\n{U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\n{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "67a1529f-aa37-4df8-97e3-5b1d8c03a76f",
+  "id": "c1e11f70-06c3-4dc5-aafe-82d65080085e",
+  "lang": "en",
+  "name": "Raven Guild Initiate",
+  "collector_number": "46",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph—Return a Bird you control to its owner's hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "1dfaa773-7cd5-4489-9790-661cef4ed6f3",
+  "id": "9843f847-6a8f-4042-86b6-f7fe5a47cc57",
+  "lang": "en",
+  "name": "Raven Guild Master",
+  "collector_number": "47",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Mutant",
+  "oracle_text": "Whenever this creature deals combat damage to a player, that player exiles the top ten cards of their library.\nMorph {2}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "10a64ae9-919f-4c04-8c8a-cce12554502c",
+  "id": "7515187f-4821-400d-b78f-cec173df6b84",
+  "lang": "en",
+  "name": "Riptide Survivor",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {1}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, discard two cards, then draw three cards.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "34282c99-68ef-4855-b683-7bb205fa6374",
+  "id": "65b03b40-671f-4973-8d75-c3fa878ef603",
+  "lang": "en",
+  "name": "Rush of Knowledge",
+  "collector_number": "49",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw cards equal to the greatest mana value among permanents you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "455cbf35-f340-4f1f-a331-5b082c9034ec",
+  "id": "fec6b189-97e7-4627-9785-a9ce2f1ad89f",
+  "lang": "en",
+  "name": "Scornful Egotist",
+  "collector_number": "50",
+  "mana_cost": "{7}{U}",
+  "cmc": 8.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "606fbf99-d3e3-4131-b991-3cb71c003834",
+  "id": "eed813c4-fff0-43f1-bc62-cbc3a126d600",
+  "lang": "en",
+  "name": "Shoreline Ranger",
+  "collector_number": "51",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Soldier Ranger",
+  "oracle_text": "Flying\nIslandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Islandcycling",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "b3b00911-ece7-4484-bc36-f211ce72b6cc",
+  "id": "2d7643c0-b2db-478f-944e-b27b77bad3eb",
+  "lang": "en",
+  "name": "Stifle",
+  "collector_number": "52",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target activated or triggered ability. (Mana abilities can't be targeted.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "8a9525f4-74a6-44f0-a1b1-d57937d7783b",
+  "id": "97949c53-aef7-4c0c-b846-8d4003193ced",
+  "lang": "en",
+  "name": "Temporal Fissure",
+  "collector_number": "53",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target permanent to its owner's hand.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "24b44a35-496a-48e9-91ee-98b327d867e4",
+  "id": "597aea42-43e0-41ed-bfe7-fc92b6b8e680",
+  "lang": "en",
+  "name": "Thundercloud Elemental",
+  "collector_number": "54",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\n{3}{U}: Tap all creatures with toughness 2 or less.\n{3}{U}: All other creatures lose flying until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f068a0f3-48bc-4d5d-be79-c23c0be11c27",
+  "id": "f07e0d28-6383-4846-89d3-72910a7bbdcd",
+  "lang": "en",
+  "name": "Bladewing's Thrall",
+  "collector_number": "55",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature has flying as long as you control a Dragon.\nWhen a Dragon enters, you may return this card from your graveyard to the battlefield.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "37a04d5a-9272-42bd-b448-c658375bbbc3",
+  "id": "eb81c6e6-fded-4cd3-a6fa-486419a5408a",
+  "lang": "en",
+  "name": "Cabal Conditioning",
+  "collector_number": "56",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Any number of target players each discard a number of cards equal to the greatest mana value among permanents you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "769ae101-73cc-4ac5-8f46-8af8e7de6581",
+  "id": "256a7a37-6f47-47a3-b149-5692aee8b34a",
+  "lang": "en",
+  "name": "Cabal Interrogator",
+  "collector_number": "57",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "{X}{B}, {T}: Target player reveals X cards from their hand and you choose one of them. That player discards that card. Activate only as a sorcery.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "db5a4c25-5ae5-4a04-be79-bdee39b9152c",
+  "id": "2a346b4a-ac8a-4f99-9ed7-dd41102e56ce",
+  "lang": "en",
+  "name": "Call to the Grave",
+  "collector_number": "58",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, that player sacrifices a non-Zombie creature of their choice.\nAt the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a1cc5e37-b09a-4b7f-afd5-77c1c35aa425",
+  "id": "88042031-64af-4f84-85d5-95992b43aa6c",
+  "lang": "en",
+  "name": "Carrion Feeder",
+  "collector_number": "59",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature can't block.\nSacrifice a creature: Put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ebe61471-e236-4ff8-9416-151970b5efd6",
+  "id": "91035d03-2bf8-4e6b-945b-4dfbed0873ec",
+  "lang": "en",
+  "name": "Chill Haunting",
+  "collector_number": "60",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, exile X creature cards from your graveyard.\nTarget creature gets -X/-X until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "5a68c925-db79-44f2-a5c1-5a607298f6cf",
+  "id": "7301fdec-ca17-47ae-9a0a-84ea8665ece1",
+  "lang": "en",
+  "name": "Clutch of Undeath",
+  "collector_number": "61",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "4bbfa49e-4460-439e-8f31-2e54316fbb5f",
+  "id": "0f0f549f-6607-483a-9d89-2019ca9ef571",
+  "lang": "en",
+  "name": "Consumptive Goo",
+  "collector_number": "62",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "{2}{B}{B}: Target creature gets -1/-1 until end of turn. Put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "0dd73855-6a7a-4eb4-80e0-1509f9397e5a",
+  "id": "8a8d4fd9-1f9e-41f0-9114-d1a698506ad9",
+  "lang": "en",
+  "name": "Death's-Head Buzzard",
+  "collector_number": "63",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature dies, all creatures get -1/-1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "932668fa-d6e3-41c0-ad0c-8e0a00e68d11",
+  "id": "e1958a07-fc75-41cd-ac45-d92d49587754",
+  "lang": "en",
+  "name": "Decree of Pain",
+  "collector_number": "64",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated. Draw a card for each creature destroyed this way.\nCycling {3}{B}{B} ({3}{B}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, all creatures get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c9708a12-96b5-43c1-ac2d-d6dc6b03beb7",
+  "id": "0ec35e03-022b-417c-9987-7379cf3956f9",
+  "lang": "en",
+  "name": "Dragon Shadow",
+  "collector_number": "65",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+0 and has fear. (It can't be blocked except by artifact creatures and/or black creatures.)\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "26d3077f-ad1f-47fb-a96d-8aac4bdef8a3",
+  "id": "57cf9f50-8858-44a6-8bd5-0ce1e281a584",
+  "lang": "en",
+  "name": "Fatal Mutation",
+  "collector_number": "66",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature is turned face up, destroy it. It can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "74344ca9-b057-4864-a374-3b399389765f",
+  "id": "097dbfae-1a18-4c10-8d1f-b2c20971c75e",
+  "lang": "en",
+  "name": "Final Punishment",
+  "collector_number": "67",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player loses life equal to the damage already dealt to that player this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "9fe9650d-6c9b-4988-9ea4-79ba0d55a77b",
+  "id": "f96acfea-009a-4ac9-8746-64f65199024f",
+  "lang": "en",
+  "name": "Lethal Vapors",
+  "collector_number": "68",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature enters, destroy it.\n{0}: Destroy this enchantment. You skip your next turn. Any player may activate this ability.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "53463d3d-fa97-46fb-a73b-35bb0e0dac72",
+  "id": "f174fd76-f28d-4272-8cb0-7f66cd60579e",
+  "lang": "en",
+  "name": "Lingering Death",
+  "collector_number": "69",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of the end step of enchanted creature's controller, that player sacrifices that creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "9391f8ee-3435-400c-8a50-79a75de18a90",
+  "id": "7046acc2-e2fd-43e6-9d46-a729d48ba562",
+  "lang": "en",
+  "name": "Nefashu",
+  "collector_number": "70",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Mutant",
+  "oracle_text": "Whenever this creature attacks, up to five target creatures each get -1/-1 until end of turn.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "31b43ad8-a20b-4948-bfd2-56d7fe1a78f0",
+  "id": "9127942b-d73d-42a9-9f97-6a39fa798a8b",
+  "lang": "en",
+  "name": "Putrid Raptor",
+  "collector_number": "71",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Dinosaur Beast",
+  "oracle_text": "Morph—Discard a Zombie card. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "80c663a5-2794-4748-b47a-34352fb2112f",
+  "id": "760a66bd-2821-4710-8f02-3c30772dd884",
+  "lang": "en",
+  "name": "Reaping the Graves",
+  "collector_number": "72",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature card from your graveyard to your hand.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "17c7878f-891f-40a6-80a7-47fcc7b8e29b",
+  "id": "48a90779-008e-401f-9877-be0a935d2ccd",
+  "lang": "en",
+  "name": "Skulltap",
+  "collector_number": "73",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7b7b3a34-13ff-45d4-ad0d-ac4bad9d0581",
+  "id": "ec78c0e8-a354-46d2-95ad-012f120c3df8",
+  "lang": "en",
+  "name": "Soul Collector",
+  "collector_number": "74",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nWhenever a creature dealt damage by this creature this turn dies, return that card to the battlefield under your control.\nMorph {B}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "78db3190-59bc-4033-95bc-32d8ed872b6a",
+  "id": "0559352e-95c1-403b-bd8f-d0679717cfa2",
+  "lang": "en",
+  "name": "Tendrils of Agony",
+  "collector_number": "75",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player loses 2 life and you gain 2 life.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "139af10d-a3e5-4ade-b876-87324e6c8017",
+  "id": "446e672f-87aa-4308-98bb-d00548c5bcef",
+  "lang": "en",
+  "name": "Twisted Abomination",
+  "collector_number": "76",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Mutant",
+  "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)\nSwampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Landcycling",
+   "Regenerate",
+   "Typecycling",
+   "Cycling",
+   "Swampcycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "97acd3aa-ae4a-4e9d-a5b9-36eaba158735",
+  "id": "bd5fc0e0-4ee5-40eb-a9f0-9b1fff2adefc",
+  "lang": "en",
+  "name": "Unburden",
+  "collector_number": "77",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e6af56bf-bd78-4801-8f6e-033cdd68de3d",
+  "id": "e6b3bcfe-be82-458b-ba59-ecb84436d747",
+  "lang": "en",
+  "name": "Undead Warchief",
+  "collector_number": "78",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Zombie spells you cast cost {1} less to cast.\nZombie creatures you control get +2/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a5690d5f-633c-4a1e-afba-5fd79dcbf20e",
+  "id": "2cc4601b-5f34-4733-8c32-9779de4c502c",
+  "lang": "en",
+  "name": "Unspeakable Symbol",
+  "collector_number": "79",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Pay 3 life: Put a +1/+1 counter on target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "277c8ee9-0157-4e45-96ad-1b67716955ee",
+  "id": "7c11c11d-9809-4031-8cbc-21aef07d7f1f",
+  "lang": "en",
+  "name": "Vengeful Dead",
+  "collector_number": "80",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Whenever this creature or another Zombie dies, each opponent loses 1 life.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a0b6aa7d-a8cd-4af7-8fb2-d2fa0861e123",
+  "id": "fe491cba-6ec7-4c44-ad1e-832d936986a0",
+  "lang": "en",
+  "name": "Zombie Cutthroat",
+  "collector_number": "81",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Morph—Pay 5 life. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "32bb6d53-3b9e-4f13-a17e-46b564afd366",
+  "id": "297d7326-ad03-464d-97e2-443042d48f92",
+  "lang": "en",
+  "name": "Bonethorn Valesk",
+  "collector_number": "82",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever a permanent is turned face up, this creature deals 1 damage to any target.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a32795a2-a965-4a85-9944-fd9eed464e65",
+  "id": "6f565fa1-a1a0-4dd0-b7f4-df65a807d156",
+  "lang": "en",
+  "name": "Carbonize",
+  "collector_number": "83",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Carbonize deals 3 damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "717152c3-2082-49aa-9274-a1a6abe54b65",
+  "id": "6b2c9c07-c3db-46ca-a204-b710c3a34ae9",
+  "lang": "en",
+  "name": "Chartooth Cougar",
+  "collector_number": "84",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "{R}: This creature gets +1/+0 until end of turn.\nMountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Mountaincycling",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "6679b462-3c90-418c-8727-acd1a61d988b",
+  "id": "73744717-518c-478e-9da9-201c49124f37",
+  "lang": "en",
+  "name": "Decree of Annihilation",
+  "collector_number": "85",
+  "mana_cost": "{8}{R}{R}",
+  "cmc": 10.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and all cards from all hands.\nCycling {5}{R}{R} ({5}{R}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, destroy all lands.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "3535daf2-7dce-4fda-92ce-ad2a1ee95197",
+  "id": "1832aaed-e164-4f78-9bc9-ec6c015835f5",
+  "lang": "en",
+  "name": "Dragon Breath",
+  "collector_number": "86",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has haste.\n{R}: Enchanted creature gets +1/+0 until end of turn.\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "eab71e4e-27c3-4c41-b95f-259c1d14b97a",
+  "id": "7687a201-0ecc-4739-86e3-3b4090d345a8",
+  "lang": "en",
+  "name": "Dragon Mage",
+  "collector_number": "87",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon Wizard",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "6288865d-7f64-411f-a044-ca350cf6fb8d",
+  "id": "04d1a29b-af80-4f9a-881b-ef7374ecbce1",
+  "lang": "en",
+  "name": "Dragon Tyrant",
+  "collector_number": "88",
+  "mana_cost": "{8}{R}{R}",
+  "cmc": 10.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, trample\nDouble strike (This creature deals both first-strike and regular combat damage.)\nAt the beginning of your upkeep, sacrifice this creature unless you pay {R}{R}{R}{R}.\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "6a29f36b-7911-4d84-a3ae-546b131d5159",
+  "id": "49f5fa96-dcfb-4d29-bea9-7dd99e8c43d8",
+  "lang": "en",
+  "name": "Dragonspeaker Shaman",
+  "collector_number": "89",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Barbarian Shaman",
+  "oracle_text": "Dragon spells you cast cost {2} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "d74c3871-018a-4450-a613-f67703bb0d72",
+  "id": "4b9aa594-39e6-4824-aed9-75d1a301ac51",
+  "lang": "en",
+  "name": "Dragonstorm",
+  "collector_number": "90",
+  "mana_cost": "{8}{R}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Dragon permanent card, put it onto the battlefield, then shuffle.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "0f6e66d5-4f27-485b-999d-ee55c1e218b9",
+  "id": "d6ed7866-9eef-49c3-9b9e-4247b6e71a6c",
+  "lang": "en",
+  "name": "Enrage",
+  "collector_number": "91",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "1470f614-88eb-4d3c-bc4f-270dfb512b6c",
+  "id": "28efa11c-6aeb-4c22-bbb3-b41f26d65c65",
+  "lang": "en",
+  "name": "Extra Arms",
+  "collector_number": "92",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, it deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7b389f2b-fddc-46fb-85d5-4470565323f3",
+  "id": "2058bcb4-50ac-4323-ab49-3b80a5891894",
+  "lang": "en",
+  "name": "Form of the Dragon",
+  "collector_number": "93",
+  "mana_cost": "{4}{R}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, this enchantment deals 5 damage to any target.\nAt the beginning of each end step, your life total becomes 5.\nCreatures without flying can't attack you.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "22134489-efce-4903-9f14-37a2248e8546",
+  "id": "4b024afe-7a28-4e3b-afbd-b42f1c45f338",
+  "lang": "en",
+  "name": "Goblin Brigand",
+  "collector_number": "94",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "This creature attacks each combat if able.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "9369f131-3356-4926-9a9f-88a636305bd0",
+  "id": "52287036-00f1-4b6d-8cd8-b8cbc70c5135",
+  "lang": "en",
+  "name": "Goblin Psychopath",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "Whenever this creature attacks or blocks, flip a coin. If you lose the flip, the next time it would deal combat damage this turn, it deals that damage to you instead.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "5944d5c7-65ab-425f-a453-ed5871ca3d73",
+  "id": "dce59945-37a2-4f09-8831-9d44b4a59ea7",
+  "lang": "en",
+  "name": "Goblin War Strike",
+  "collector_number": "96",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "39882df0-c20f-469d-94ba-1617224e71a1",
+  "id": "66864a4b-8924-40ef-a337-15b12413a158",
+  "lang": "en",
+  "name": "Goblin Warchief",
+  "collector_number": "97",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Goblin spells you cast cost {1} less to cast.\nGoblins you control have haste.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ca2e0c8f-7ece-465f-9103-ba60712eacf7",
+  "id": "defbbd3a-0e7d-4af2-b25f-9003ddad0bf5",
+  "lang": "en",
+  "name": "Grip of Chaos",
+  "collector_number": "98",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a spell or ability is put onto the stack, if it has a single target, reselect its target at random. (Select from among all legal targets.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f5c77355-96dc-46af-a7de-f547a1368ff1",
+  "id": "74b5e00a-fef0-4711-9112-2fd067321890",
+  "lang": "en",
+  "name": "Misguided Rage",
+  "collector_number": "99",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player sacrifices a permanent of their choice.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "3b5b87da-5a00-449a-97ef-fa1e2c1c4b4b",
+  "id": "5973cd53-f6cd-4edc-b952-f6d3eef97988",
+  "lang": "en",
+  "name": "Pyrostatic Pillar",
+  "collector_number": "100",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player casts a spell with mana value 3 or less, this enchantment deals 2 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "09fff6a3-6a54-4101-a587-55d7113b9639",
+  "id": "8f836e90-3255-48bd-a174-6a127528551e",
+  "lang": "en",
+  "name": "Rock Jockey",
+  "collector_number": "101",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "You can't cast Rock Jockey if you've played a land this turn.\nYou can't play lands if this creature was cast this turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ed3652da-0127-4c9e-9913-f20becdd0ba9",
+  "id": "cf22f3e7-1626-4bab-9f62-7d4774704395",
+  "lang": "en",
+  "name": "Scattershot",
+  "collector_number": "102",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Scattershot deals 1 damage to target creature.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "ddc7f59a-bbb1-4ba1-82c8-6813fd191940",
+  "id": "92e78cec-aaf9-4fe8-887b-b7e356d63315",
+  "lang": "en",
+  "name": "Siege-Gang Commander",
+  "collector_number": "103",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature enters, create three 1/1 red Goblin creature tokens.\n{1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "cbcf6924-3e97-4940-867a-3cedd4052c9f",
+  "id": "8cdfb7e3-e077-400a-868d-3f3811e7a35c",
+  "lang": "en",
+  "name": "Skirk Volcanist",
+  "collector_number": "104",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Morph—Sacrifice two Mountains. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, it deals 3 damage divided as you choose among one, two, or three target creatures.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c37f1921-7ac3-4185-8579-1dfdfe647ea2",
+  "id": "f60d8716-4297-484c-8e02-c30ce2773a65",
+  "lang": "en",
+  "name": "Spark Spray",
+  "collector_number": "105",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Spark Spray deals 1 damage to any target.\nCycling {R} ({R}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "7652f328-e142-494b-a869-772ced10c26a",
+  "id": "79955e27-eef7-43bd-9895-e9209ed1537f",
+  "lang": "en",
+  "name": "Sulfuric Vortex",
+  "collector_number": "106",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, this enchantment deals 2 damage to that player.\nIf a player would gain life, that player gains no life instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "00181784-9213-492a-ba8c-2028969b049e",
+  "id": "feeee859-f64a-4cd8-be0b-ad60cff8812e",
+  "lang": "en",
+  "name": "Torrent of Fire",
+  "collector_number": "107",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Torrent of Fire deals damage to any target equal to the greatest mana value among permanents you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "1de91c79-e9e6-4e37-98ff-ed92fc89d4bc",
+  "id": "d9ead6c3-a4e9-43e0-ae2a-6eb73033bc49",
+  "lang": "en",
+  "name": "Uncontrolled Infestation",
+  "collector_number": "108",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant nonbasic land\nWhen enchanted land becomes tapped, destroy it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f8a9c279-0f11-4a22-8651-f9caf013ca3c",
+  "id": "282f808c-0b58-4b98-aeda-f606a10d1a4b",
+  "lang": "en",
+  "name": "Accelerated Mutation",
+  "collector_number": "109",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "839fb071-6585-4f3e-a13e-1c14779b401a",
+  "id": "fd210c45-57f3-4d7d-93ba-81fe4298ade3",
+  "lang": "en",
+  "name": "Alpha Status",
+  "collector_number": "110",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 for each other creature on the battlefield that shares a creature type with it.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e75b2a97-b28d-43fe-8b1e-ba87a09f339c",
+  "id": "7485da91-a051-4680-8a25-c81fdaa77130",
+  "lang": "en",
+  "name": "Ambush Commander",
+  "collector_number": "111",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Forests you control are 1/1 green Elf creatures that are still lands.\n{1}{G}, Sacrifice an Elf: Target creature gets +3/+3 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "2076b2a7-6e07-4b6d-ae17-c1cfd0961022",
+  "id": "3b57b41c-f99c-4525-8541-f025b7e31974",
+  "lang": "en",
+  "name": "Ancient Ooze",
+  "collector_number": "112",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Ancient Ooze's power and toughness are each equal to the total mana value of other creatures you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "d2c53737-c265-46e3-a779-52c6b4f82d7d",
+  "id": "fb989895-a5c7-4151-8620-ab277d826303",
+  "lang": "en",
+  "name": "Break Asunder",
+  "collector_number": "113",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact or enchantment.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "4ef6ec4a-bbd2-487f-98c2-c0e78aebb550",
+  "id": "b94cd33f-40b6-4b11-97a4-8676ef27631e",
+  "lang": "en",
+  "name": "Claws of Wirewood",
+  "collector_number": "114",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Claws of Wirewood deals 3 damage to each creature with flying and each player.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "96a6a8d4-6077-470f-984e-b576a24557a2",
+  "id": "e643fbf1-74d5-412b-beba-ab3c712edb3b",
+  "lang": "en",
+  "name": "Decree of Savagery",
+  "collector_number": "115",
+  "mana_cost": "{7}{G}{G}",
+  "cmc": 9.0,
+  "type_line": "Instant",
+  "oracle_text": "Put four +1/+1 counters on each creature you control.\nCycling {4}{G}{G} ({4}{G}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may put four +1/+1 counters on target creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "0123b162-0413-4022-acc0-e5bd061d3fb4",
+  "id": "0e609448-7868-4e28-b399-3750556a693c",
+  "lang": "en",
+  "name": "Divergent Growth",
+  "collector_number": "116",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, lands you control gain \"{T}: Add one mana of any color.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "0131d2ac-d677-45fd-9729-a5428139cb5b",
+  "id": "9754f52f-8937-4402-8956-2c18b520898a",
+  "lang": "en",
+  "name": "Dragon Fangs",
+  "collector_number": "117",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has trample.\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "1d25b831-c1de-4f79-bbb3-1582eda96452",
+  "id": "137d326f-83e1-449a-b934-71c7986c64e7",
+  "lang": "en",
+  "name": "Elvish Aberration",
+  "collector_number": "118",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elf Mutant",
+  "oracle_text": "{T}: Add {G}{G}{G}.\nForestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Forestcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "5104053a-d394-4b00-82a4-60fd9f051a6e",
+  "id": "d237e169-f152-4ddf-a5a1-32ca46cfa16d",
+  "lang": "en",
+  "name": "Fierce Empath",
+  "collector_number": "119",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+  "id": "49d3b91d-2e4f-4574-89f8-7b804f1d21bf",
+  "lang": "en",
+  "name": "Forgotten Ancient",
+  "collector_number": "120",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "d3e1848a-c236-4352-a7be-b0b4699af968",
+  "id": "8b0f5d29-5342-4591-bdc9-c2bc9289ed41",
+  "lang": "en",
+  "name": "Hunting Pack",
+  "collector_number": "121",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Instant",
+  "oracle_text": "Create a 4/4 green Beast creature token.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "cd8ae400-4f40-42aa-a905-2787de443471",
+  "id": "e92a7141-119f-4bf8-a82d-eb7c0c37185c",
+  "lang": "en",
+  "name": "Krosan Drover",
+  "collector_number": "122",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Creature spells you cast with mana value 6 or greater cost {2} less to cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "88350861-244c-4634-9bc9-e9a79401bd02",
+  "id": "435b700b-2072-47c0-9725-ad04414d2474",
+  "lang": "en",
+  "name": "Krosan Warchief",
+  "collector_number": "123",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Beast spells you cast cost {1} less to cast.\n{1}{G}: Regenerate target Beast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "6ce6aed2-b959-4572-96fd-fee340d5a5ee",
+  "id": "52a1758c-849a-4de3-b674-857c3c9bf399",
+  "lang": "en",
+  "name": "Kurgadon",
+  "collector_number": "124",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever you cast a creature spell with mana value 6 or greater, put three +1/+1 counters on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "e48d3de9-a5e0-4a69-8377-9e3ad5fc5b77",
+  "id": "2321b01c-7eef-48cc-a86b-4074dfa5b86b",
+  "lang": "en",
+  "name": "One with Nature",
+  "collector_number": "125",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "dddda9a2-dc59-446d-bfc4-3240d12a3654",
+  "id": "eae26b8d-c3af-42d1-94f4-56950ceac1c7",
+  "lang": "en",
+  "name": "Primitive Etchings",
+  "collector_number": "126",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Reveal the first card you draw each turn. Whenever you reveal a creature card this way, draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "182d38b4-48bb-4050-a19a-c0a6bb241bbd",
+  "id": "5161968e-b757-45b8-826f-98415291024d",
+  "lang": "en",
+  "name": "Root Elemental",
+  "collector_number": "127",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Morph {5}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may put a creature card from your hand onto the battlefield.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "a38ad1aa-fc12-49be-b9f7-fe287597a5ca",
+  "id": "3a3246a6-b604-4f9f-adb9-3692e0fa8638",
+  "lang": "en",
+  "name": "Sprouting Vines",
+  "collector_number": "128",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Search your library for a basic land card, reveal that card, put it into your hand, then shuffle.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Storm"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "2cc63297-7eb9-422e-838c-a9260756d689",
+  "id": "3f42c4d7-b555-449c-a539-119c1ae62232",
+  "lang": "en",
+  "name": "Titanic Bulvox",
+  "collector_number": "129",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nMorph {4}{G}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "7",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "f62d4910-4547-43f6-909c-fc6a86ecc922",
+  "id": "2fa39646-a609-4b37-b8de-97893ae43c49",
+  "lang": "en",
+  "name": "Treetop Scout",
+  "collector_number": "130",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "This creature can't be blocked except by creatures with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "420ff0f4-6056-4b40-9a28-fd4c23d6b81c",
+  "id": "21ab4600-1f71-48fa-a291-f5c5628c7395",
+  "lang": "en",
+  "name": "Upwelling",
+  "collector_number": "131",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players don't lose unspent mana as steps and phases end.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "61ade140-5b11-4882-82e5-a075fc80b260",
+  "id": "e8676b1f-e37c-4ae1-9dbe-d000369fa422",
+  "lang": "en",
+  "name": "Wirewood Guardian",
+  "collector_number": "132",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elf Mutant",
+  "oracle_text": "Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Forestcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "67a52a74-9474-4f4e-8785-6ff54078a8ca",
+  "id": "49488b76-abaf-4dba-b01f-7b418e4ff295",
+  "lang": "en",
+  "name": "Wirewood Symbiote",
+  "collector_number": "133",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "92d17a26-bf73-4b62-b826-4cbe913d5c5e",
+  "id": "4aa85e09-a1cd-473d-98cd-c6a7c7aff949",
+  "lang": "en",
+  "name": "Woodcloaker",
+  "collector_number": "134",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Morph {2}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gains trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "13ba9ef8-2010-4d3f-8c62-85b7c5620031",
+  "id": "6a87911a-3931-46aa-9348-2728c4b73b96",
+  "lang": "en",
+  "name": "Xantid Swarm",
+  "collector_number": "135",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying\nWhenever this creature attacks, defending player can't cast spells this turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c22cc70a-9533-4bfc-b3ce-b2d43a73f0c1",
+  "id": "2bd3e13d-53f8-42bf-aa83-09a9ca94a9f0",
+  "lang": "en",
+  "name": "Bladewing the Risen",
+  "collector_number": "136",
+  "mana_cost": "{3}{B}{B}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Zombie Dragon",
+  "oracle_text": "Flying\nWhen Bladewing enters, you may return target Dragon permanent card from your graveyard to the battlefield.\n{B}{R}: Dragon creatures get +1/+1 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "71a7f695-06b9-461d-9646-ffb975b375fc",
+  "id": "c8b477c2-2cd5-41f2-8754-d4d5000df58d",
+  "lang": "en",
+  "name": "Edgewalker",
+  "collector_number": "137",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Cleric spells you cast cost {W}{B} less to cast. This effect reduces only the amount of colored mana you pay. (For example, if you cast a Cleric spell with mana cost {1}{W}, it costs {1} to cast.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "9ea1f10c-5ceb-4ac0-84c6-29046dea649a",
+  "id": "de53d083-251e-42a4-9e2e-c2978c80615b",
+  "lang": "en",
+  "name": "Karona, False God",
+  "collector_number": "138",
+  "mana_cost": "{1}{W}{U}{B}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "Haste\nAt the beginning of each player's upkeep, that player untaps Karona and gains control of it.\nWhenever Karona attacks, creatures of the creature type of your choice get +3/+3 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "762d864b-69bc-43ac-af2f-e18186010169",
+  "id": "3c16915b-c50d-4fb5-830f-9ca4597a9c0f",
+  "lang": "en",
+  "name": "Sliver Overlord",
+  "collector_number": "139",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Sliver Mutant",
+  "oracle_text": "{3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle.\n{3}: Gain control of target Sliver. (This effect lasts indefinitely.)",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "b4505b07-ac99-4706-88b2-6164389e447c",
+  "id": "f3b09956-cc34-4472-8b9f-ae355522bd5a",
+  "lang": "en",
+  "name": "Ark of Blight",
+  "collector_number": "140",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}, Sacrifice this artifact: Destroy target land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "c3acf94e-3adc-4397-a736-3f6072a5967d",
+  "id": "d1c8cff1-b289-41a4-9fa3-cc5e7ba70802",
+  "lang": "en",
+  "name": "Proteus Machine",
+  "collector_number": "141",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "Morph {0} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, it becomes the creature type of your choice. (This effect lasts indefinitely.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "856c79ae-feab-4df9-8269-fffee7a44193",
+  "id": "b72dbe81-96d0-4b0d-97a7-c59345f081e8",
+  "lang": "en",
+  "name": "Stabilizer",
+  "collector_number": "142",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Players can't cycle cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "scg",
+  "set_name": "Scourge"
+ },
+ {
+  "oracle_id": "cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df",
+  "id": "d7036f51-10a6-4036-8650-9bc12d2a55cb",
+  "lang": "en",
+  "name": "Temple of the False God",
+  "collector_number": "143",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}{C}. Activate only if you control five or more lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "scg",
+  "set_name": "Scourge"
+ }
+]

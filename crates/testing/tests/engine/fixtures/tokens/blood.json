@@ -1,0 +1,54 @@
+{
+  "oracle_id": "03f45075-9423-454f-a256-94dcafb2a779",
+  "name": "Blood Token",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Blood"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap",
+          "DiscardCard",
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

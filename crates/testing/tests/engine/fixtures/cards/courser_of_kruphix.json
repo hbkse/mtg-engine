@@ -1,0 +1,105 @@
+{
+  "oracle_id": "46779609-4fa7-4fd2-b5b4-7d4d749339e6",
+  "name": "Courser of Kruphix",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature",
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Centaur"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": "PlayWithTopCardRevealed"
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Library",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Type": [
+                  "Land"
+                ]
+              },
+              "TopOfLibrary"
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": null
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "GainLife": {
+            "player": "Controller",
+            "amount": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Landfall — Whenever a land you control enters, you gain 1 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

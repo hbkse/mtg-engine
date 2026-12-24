@@ -1,0 +1,355 @@
+{
+  "oracle_id": "a40bebe3-6f00-4754-9f70-351055e3b524",
+  "name": "Trial // Error",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ReturnToHand": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "AnyOf": [
+                    {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Blocking": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "IsTarget": 0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "BeingBlockedBy": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "IsTarget": 0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Stack",
+                "all": [
+                  "Multicolored"
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Counter": {
+            "target": {
+              "Target": 0
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "a40bebe3-6f00-4754-9f70-351055e3b524",
+      "name": "Trial",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "ReturnToHand": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "AnyOf": [
+                        {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Blocking": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  },
+                                  {
+                                    "IsTarget": 0
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "BeingBlockedBy": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Creature"
+                                    ]
+                                  },
+                                  {
+                                    "IsTarget": 0
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "a40bebe3-6f00-4754-9f70-351055e3b524",
+      "name": "Error",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      },
+      "colors": [
+        "Blue",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Stack",
+                    "all": [
+                      "Multicolored"
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Counter": {
+                "target": {
+                  "Target": 0
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

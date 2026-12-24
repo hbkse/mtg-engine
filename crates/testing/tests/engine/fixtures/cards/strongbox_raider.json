@@ -1,0 +1,110 @@
+{
+  "oracle_id": "ba5a2689-3578-4b1a-99d6-6b6d2356330e",
+  "name": "Strongbox Raider",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Orc",
+    "Pirate"
+  ],
+  "power": 5,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Happened": {
+            "event": {
+              "kind": "Attacked",
+              "when": [
+                {
+                  "Player": "You"
+                }
+              ]
+            },
+            "window": "ThisTurn"
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": {
+                      "Fixed": 2
+                    }
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "MayPlay": {
+                "what": "LastMoved",
+                "choose": 1,
+                "until": "EndOfYourNextTurn",
+                "free": false,
+                "cast_only": false,
+                "terms": {
+                  "player": null,
+                  "any_mana": false,
+                  "extra_generic": 0,
+                  "lands_enter_tapped": false,
+                  "exiled_instead_of_graveyard": false
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Raid — When this creature enters, if you attacked this turn, exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

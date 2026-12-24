@@ -1,0 +1,25 @@
+{
+  "oracle_id": "65742c00-2809-4085-a950-8f93845c03d2",
+  "name": "Cat Token",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Lifelink"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

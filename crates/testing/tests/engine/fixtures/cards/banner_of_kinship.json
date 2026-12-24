@@ -1,0 +1,115 @@
+{
+  "oracle_id": "8c220dbd-6572-4715-aae6-dd09a4252d68",
+  "name": "Banner of Kinship",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "CreatureType",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": {
+            "Named": "fellowship"
+          },
+          "count": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Source": "ChosenType"
+                    }
+                  ]
+                }
+              },
+              "what": "Count"
+            }
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Source": "ChosenType"
+              }
+            ]
+          },
+          "power": {
+            "Quantity": {
+              "of": "This",
+              "what": {
+                "Counters": {
+                  "Named": "fellowship"
+                }
+              }
+            }
+          },
+          "toughness": {
+            "Quantity": {
+              "of": "This",
+              "what": {
+                "Counters": {
+                  "Named": "fellowship"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

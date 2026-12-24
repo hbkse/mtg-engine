@@ -1,0 +1,126 @@
+{
+  "oracle_id": "989b93fe-cad0-4890-a228-8a20ca666f10",
+  "name": "Uneasy Alliance",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "restriction": "CantAttackOrBlock"
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 5
+                }
+              ]
+            }
+          },
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": "Attached",
+                "until_source_leaves": false
+              }
+            },
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "640ee47b-ed18-424b-9e04-e03ec031ba66",
+                  "name": "Ninja Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "Black"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Ninja"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "ttmt",
+                    "collector_number": "5"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{5}, Sacrifice this Aura: Exile enchanted creature. You create a 1/1 black Ninja creature token. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

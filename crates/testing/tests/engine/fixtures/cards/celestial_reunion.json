@@ -1,0 +1,130 @@
+{
+  "oracle_id": "ba0a815c-1dfe-47c1-890f-496c670124f3",
+  "name": "Celestial Reunion",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "OptionalAdditionalCost": "ChooseCreatureType"
+    },
+    {
+      "OptionalAdditionalCost": {
+        "Behold": {
+          "filter": {
+            "zone": "Any",
+            "all": [
+              {
+                "Source": "ChosenType"
+              },
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "count": 2,
+          "exile": false
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "ManaValueAmount": {
+                        "min": null,
+                        "max": "X"
+                      }
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "Stay"
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": "LastCount",
+                    "n": 1
+                  }
+                },
+                "then": {
+                  "If": {
+                    "condition": {
+                      "All": [
+                        "AdditionalCostPaid",
+                        {
+                          "Matches": {
+                            "what": "LastChosen",
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "Source": "ChosenType"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "then": {
+                      "PutOntoBattlefield": {
+                        "what": "LastChosen",
+                        "owner_controls": true,
+                        "tapped": false
+                      }
+                    },
+                    "otherwise": {
+                      "ReturnToHand": "LastChosen"
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

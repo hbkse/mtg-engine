@@ -1,0 +1,44 @@
+{
+  "oracle_id": "9cc092f9-e8f0-40ea-847d-813b70f889db",
+  "name": "Wall of Denial",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wall"
+  ],
+  "power": 0,
+  "toughness": 8,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Defender"
+    },
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Shroud"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

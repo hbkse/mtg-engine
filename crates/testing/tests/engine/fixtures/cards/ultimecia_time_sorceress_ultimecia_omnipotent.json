@@ -1,0 +1,221 @@
+{
+  "oracle_id": "70773879-b773-4e81-99ca-8f4bba478962",
+  "name": "Ultimecia, Time Sorceress",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Warlock"
+  ],
+  "power": 4,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "AnyOf": [
+            {
+              "On": {
+                "kind": "Entered",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "On": {
+                "kind": "Attacked",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Surveil": {
+            "Fixed": 2
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Ultimecia enters or attacks, surveil 2.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "End"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Controller",
+            "cost": {
+              "ManaAndExileFromGraveyard": {
+                "mana": {
+                  "symbols": [
+                    {
+                      "Generic": 4
+                    },
+                    {
+                      "Colored": "Blue"
+                    },
+                    {
+                      "Colored": "Blue"
+                    },
+                    {
+                      "Colored": "Black"
+                    },
+                    {
+                      "Colored": "Black"
+                    }
+                  ]
+                },
+                "count": 8
+              }
+            },
+            "then": {
+              "Transform": "This"
+            },
+            "otherwise": null
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your end step, you may pay {4}{U}{U}{B}{B} and exile eight cards from your graveyard. If you do, transform Ultimecia.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "double_faced": {
+    "kind": "Transforming",
+    "back": false,
+    "other_face": {
+      "oracle_id": "70773879-b773-4e81-99ca-8f4bba478962",
+      "name": "Ultimecia, Omnipotent",
+      "mana_cost": null,
+      "colors": [
+        "Blue",
+        "Black"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Nightmare",
+        "Warlock"
+      ],
+      "power": 7,
+      "toughness": 7,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Keyword": "Menace"
+        },
+        {
+          "Triggered": {
+            "trigger": {
+              "On": {
+                "kind": "Transformed",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "condition": null,
+            "targets": [],
+            "effect": {
+              "ExtraTurn": {
+                "player": "Controller"
+              }
+            },
+            "modes": [],
+            "once_per_turn": false,
+            "modes_once": false,
+            "choose": 0,
+            "text": "Time Compression — When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one.",
+            "do_only_once_each_turn": false,
+            "choose_up_to": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

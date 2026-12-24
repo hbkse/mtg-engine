@@ -1,0 +1,115 @@
+{
+  "oracle_id": "ba8156cd-2e78-4763-b61d-8bc85b2f3657",
+  "name": "Mimic",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Treasure"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          "SacrificeThis"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Choice": {
+                "options": [
+                  "White",
+                  "Blue",
+                  "Black",
+                  "Red",
+                  "Green"
+                ],
+                "count": 1
+              }
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "This",
+            "kind": {
+              "Characteristics": {
+                "set_types": null,
+                "add_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": [
+                  "Shapeshifter"
+                ],
+                "add_subtypes": [],
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [],
+                "set_base_pt": [
+                  3,
+                  3
+                ],
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}: This artifact becomes a Shapeshifter artifact creature with base power and toughness 3/3 until end of turn.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

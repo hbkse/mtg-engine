@@ -1,0 +1,202 @@
+{
+  "oracle_id": "a7e7059e-83f8-4124-9cc0-64ba150b5d96",
+  "name": "Warren Warleader",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Rabbit",
+    "Knight"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Offspring": {
+        "symbols": [
+          {
+            "Generic": 2
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "OffspringPaid": 0
+        },
+        "targets": [],
+        "effect": {
+          "CreateTokenCopies": {
+            "of": "This",
+            "count": {
+              "Fixed": 1
+            },
+            "extra": [],
+            "extra_subtypes": [],
+            "except": {
+              "name": null,
+              "power_toughness": [
+                1,
+                1
+              ],
+              "add_types": [],
+              "add_subtypes": [],
+              "not_legendary": false,
+              "counters_if": [],
+              "keep_color": false,
+              "add_abilities": []
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "AmountAtLeast": 1
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "CreateTokens": {
+                    "player": "Controller",
+                    "token": {
+                      "oracle_id": "fee35fc4-a5b5-4c2c-8c6a-62dad166ea72",
+                      "name": "Rabbit Token",
+                      "mana_cost": null,
+                      "colors": [
+                        "White"
+                      ],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Rabbit"
+                      ],
+                      "power": 1,
+                      "toughness": 1,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "tblb",
+                        "collector_number": "3"
+                      }
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "tapped": true
+                  }
+                },
+                {
+                  "PutIntoCombatAttacking": "LastMoved"
+                }
+              ]
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Pump": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      "Attacking"
+                    ]
+                  }
+                },
+                "power": {
+                  "Fixed": 1
+                },
+                "toughness": {
+                  "Fixed": 1
+                }
+              }
+            }
+          }
+        ],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you attack, choose one —\n• Create a 1/1 white Rabbit creature token that's tapped and attacking.\n• Attacking creatures you control get +1/+1 until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

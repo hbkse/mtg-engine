@@ -1,0 +1,61 @@
+{
+  "oracle_id": "7c340a39-4ee0-4ba1-bb66-6674f8020fda",
+  "name": "Gratuitous Violence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              },
+              "opponents_only": false,
+              "combat": null
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

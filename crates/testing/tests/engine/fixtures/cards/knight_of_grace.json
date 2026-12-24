@@ -1,0 +1,93 @@
+{
+  "oracle_id": "7b51a979-47e0-4b98-8ec5-8064c83422e1",
+  "name": "Knight of Grace",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Knight"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "HexproofFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Color": [
+              "Black"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Color": [
+                            "Black"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 1
+            }
+          },
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 1
+              },
+              "toughness": {
+                "Fixed": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,62 @@
+{
+  "oracle_id": "b1b6a840-2dc6-4af3-869a-b3bfe64ff7c0",
+  "name": "Bloodrage Vampire",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire"
+  ],
+  "power": 3,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 1
+          },
+          "condition": {
+            "Happened": {
+              "event": {
+                "kind": "DamageDealt",
+                "when": [
+                  {
+                    "Player": "Opponent"
+                  }
+                ]
+              },
+              "window": "ThisTurn"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

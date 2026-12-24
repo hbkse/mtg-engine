@@ -1,0 +1,69 @@
+{
+  "oracle_id": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+  "name": "Brainstorm",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 3
+                }
+              }
+            },
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Hand",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 2
+                },
+                "per_type": false
+              }
+            },
+            {
+              "PutIntoLibrary": {
+                "what": "LastChosen",
+                "position": "TopInAnyOrder"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,22 @@
+[package]
+name = "mtg-engine-card-tokens"
+description = "The token store of mtg-engine: one definition per token, keyed by its token oracle id; no shard of the card store depends on it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mtg_engine_card_tokens"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+mtg-engine-core.workspace = true
+mtg-engine-card-data.workspace = true
+mtg-engine-card-helpers.workspace = true
+
+[build-dependencies]
+# build.rs checks the token files against data/tokens and writes the index.
+mtg-engine-card-build.workspace = true

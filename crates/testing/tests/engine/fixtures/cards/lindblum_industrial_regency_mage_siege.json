@@ -1,0 +1,184 @@
+{
+  "oracle_id": "4cc014f3-05e0-442e-9dee-03eab1aa65a3",
+  "name": "Lindblum, Industrial Regency",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Town"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Red"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "4cc014f3-05e0-442e-9dee-03eab1aa65a3",
+    "name": "Mage Siege",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 2
+        },
+        {
+          "Colored": "Red"
+        }
+      ]
+    },
+    "colors": [
+      "Red"
+    ],
+    "supertypes": [],
+    "types": [
+      "Instant"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "CreateTokens": {
+              "player": "Controller",
+              "token": {
+                "oracle_id": "27a141bd-611c-4127-83c7-fbd7682c1427",
+                "name": "Wizard Token",
+                "mana_cost": null,
+                "colors": [
+                  "Black"
+                ],
+                "supertypes": [],
+                "types": [
+                  "Creature"
+                ],
+                "subtypes": [
+                  "Wizard"
+                ],
+                "power": 0,
+                "toughness": 1,
+                "loyalty": null,
+                "abilities": [
+                  {
+                    "Triggered": {
+                      "trigger": {
+                        "On": {
+                          "kind": "SpellCast",
+                          "when": [
+                            {
+                              "Player": "You"
+                            },
+                            {
+                              "Object": {
+                                "zone": "Stack",
+                                "all": [
+                                  {
+                                    "Not": {
+                                      "Type": [
+                                        "Creature"
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "condition": null,
+                      "targets": [],
+                      "effect": {
+                        "DealDamage": {
+                          "from": "This",
+                          "to": {
+                            "Players": "EachOpponent"
+                          },
+                          "amount": {
+                            "Fixed": 1
+                          }
+                        }
+                      },
+                      "modes": [],
+                      "once_per_turn": false,
+                      "modes_once": false,
+                      "choose": 0,
+                      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+                      "do_only_once_each_turn": false,
+                      "choose_up_to": false
+                    }
+                  }
+                ],
+                "is_token": true,
+                "unknown": false,
+                "printing": {
+                  "set": "tfin",
+                  "collector_number": "14"
+                }
+              },
+              "count": {
+                "Fixed": 1
+              },
+              "tapped": false
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

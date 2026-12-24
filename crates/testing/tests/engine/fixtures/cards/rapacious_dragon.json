@@ -1,0 +1,132 @@
+{
+  "oracle_id": "0944ec2e-1dd9-459f-8f1d-667242cf52fe",
+  "name": "Rapacious Dragon",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dragon"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+              "name": "Treasure Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Treasure"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "ProduceMana": {
+                        "mana": {
+                          "Choice": {
+                            "options": [
+                              "White",
+                              "Blue",
+                              "Black",
+                              "Red",
+                              "Green"
+                            ],
+                            "count": 1
+                          }
+                        },
+                        "restriction": null,
+                        "rider": null,
+                        "persistent": false
+                      }
+                    },
+                    "mana_ability": true,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": null,
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "23"
+              }
+            },
+            "count": {
+              "Fixed": 2
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,125 @@
+{
+  "oracle_id": "61fbaaf2-4286-4e9a-b9cb-aa31262b596a",
+  "name": "Jinnie Fay, Jetmir's Second",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Red",
+          "Green"
+        ]
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Hybrid": [
+          "Green",
+          "White"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Red",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Druid"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "TokensCreated": {
+              "by": "You",
+              "what": null
+            }
+          },
+          "instead": {
+            "Optional": {
+              "OneOf": [
+                {
+                  "CreateTokens": {
+                    "oracle_id": "f6aa9961-6d5f-4ea6-8db0-4e03ffd8d5ea",
+                    "name": "Cat Token",
+                    "mana_cost": null,
+                    "colors": [
+                      "Green"
+                    ],
+                    "supertypes": [],
+                    "types": [
+                      "Creature"
+                    ],
+                    "subtypes": [
+                      "Cat"
+                    ],
+                    "power": 2,
+                    "toughness": 2,
+                    "loyalty": null,
+                    "abilities": [
+                      {
+                        "Keyword": "Haste"
+                      }
+                    ],
+                    "is_token": true,
+                    "unknown": false,
+                    "printing": {
+                      "set": "tsnc",
+                      "collector_number": "9"
+                    }
+                  }
+                },
+                {
+                  "CreateTokens": {
+                    "oracle_id": "87d64dcf-bbd9-47ac-ba04-35af18a70987",
+                    "name": "Dog Token",
+                    "mana_cost": null,
+                    "colors": [
+                      "Green"
+                    ],
+                    "supertypes": [],
+                    "types": [
+                      "Creature"
+                    ],
+                    "subtypes": [
+                      "Dog"
+                    ],
+                    "power": 3,
+                    "toughness": 1,
+                    "loyalty": null,
+                    "abilities": [
+                      {
+                        "Keyword": "Vigilance"
+                      }
+                    ],
+                    "is_token": true,
+                    "unknown": false,
+                    "printing": {
+                      "set": "tsnc",
+                      "collector_number": "10"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

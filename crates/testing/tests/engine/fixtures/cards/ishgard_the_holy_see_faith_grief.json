@@ -1,0 +1,137 @@
+{
+  "oracle_id": "4f4358cb-59df-46d9-be27-69929f5a615c",
+  "name": "Ishgard, the Holy See",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Town"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "White"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "4f4358cb-59df-46d9-be27-69929f5a615c",
+    "name": "Faith & Grief",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 3
+        },
+        {
+          "Colored": "White"
+        },
+        {
+          "Colored": "White"
+        }
+      ]
+    },
+    "colors": [
+      "White"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Type": [
+                        "Artifact",
+                        "Enchantment"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": true,
+              "different_controller_from": null,
+              "any_number": true,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false,
+              "max_count": {
+                "Fixed": 2
+              }
+            }
+          ],
+          "effect": {
+            "ReturnToHand": "EachTarget"
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

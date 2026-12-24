@@ -1,0 +1,71 @@
+{
+  "oracle_id": "97b97728-bfe6-483a-a323-c758f41ff9dc",
+  "name": "Fossil Find",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Red",
+          "Green"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "Red",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseAtRandom": {
+                "among": {
+                  "Matching": {
+                    "zone": "Graveyard",
+                    "all": [
+                      {
+                        "Owner": "You"
+                      }
+                    ]
+                  }
+                },
+                "filter": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Owner": "You"
+                    }
+                  ]
+                },
+                "count": 1
+              }
+            },
+            {
+              "ReturnToHand": "LastChosen"
+            },
+            {
+              "ArrangeGraveyard": "Controller"
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

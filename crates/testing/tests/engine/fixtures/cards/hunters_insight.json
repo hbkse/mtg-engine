@@ -1,0 +1,134 @@
+{
+  "oracle_id": "cf8a0782-f545-445e-abac-d9063dad696b",
+  "name": "Hunter's Insight",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Delayed": {
+            "at": {
+              "WheneverThisTurn": {
+                "AnyOf": [
+                  {
+                    "On": {
+                      "kind": "DamageDealt",
+                      "when": [
+                        {
+                          "Source": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "IsTarget": 0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Combat": true
+                        },
+                        {
+                          "Player": "Any"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "On": {
+                      "kind": "DamageDealt",
+                      "when": [
+                        {
+                          "Source": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "IsTarget": 0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Combat": true
+                        },
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Planeswalker"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "effect": {
+              "DrawCards": {
+                "player": "Controller",
+                "count": "EventAmount"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

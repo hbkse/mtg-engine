@@ -1,0 +1,45 @@
+{
+  "oracle_id": "1463795b-ec0c-44d6-ae1a-55f78d9843ec",
+  "name": "Spirit of the Labyrinth",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature",
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Spirit"
+  ],
+  "power": 3,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "Draw": {
+              "who": "Any",
+              "condition": null,
+              "already_drawn": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

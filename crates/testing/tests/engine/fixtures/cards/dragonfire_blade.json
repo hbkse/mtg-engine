@@ -1,0 +1,98 @@
+{
+  "oracle_id": "e809b847-b712-4558-95ea-9bb7356cde91",
+  "name": "Dragonfire Blade",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Equipment"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 2
+          },
+          "toughness": {
+            "Fixed": 2
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "HexproofFrom": {
+              "zone": "Any",
+              "all": [
+                {
+                  "Color": [
+                    "White",
+                    "Blue",
+                    "Black",
+                    "Red",
+                    "Green"
+                  ]
+                },
+                {
+                  "Not": "Multicolored"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "EquipCostsLess": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 4
+            }
+          ]
+        },
+        "less": {
+          "Quantity": {
+            "of": {
+              "Target": 0
+            },
+            "what": "ColorCount"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

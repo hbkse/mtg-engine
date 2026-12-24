@@ -1,0 +1,501 @@
+[
+ {
+  "oracle_id": "5e985bd1-fd93-4399-9080-fec66d7bd4ae",
+  "id": "a33fda72-e61d-478f-bc33-ff1a23b5f45b",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "29ff8699-53d8-413b-8a3c-0e3ea1e13ff0",
+  "id": "91808554-23ab-44f9-92a1-87ee7d58cd9a",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "43c72f53-db47-48d1-85f0-626440b0c88c",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "c61b83cf-791a-48bf-81c8-c6c940b89d83",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "bd0289dc-f406-4157-9776-401b662df719",
+  "id": "ebccb29b-8b69-4813-94bb-d96e117b609e",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "48e9147e-59f7-4693-83d7-7f514be871bc",
+  "id": "7b993828-e139-4cb6-a329-487accc1c515",
+  "lang": "en",
+  "name": "Marit Lage",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Avatar",
+  "oracle_text": "Flying, indestructible",
+  "power": "20",
+  "toughness": "20",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "9c722fe8-05f1-4da0-a23b-25e20359fcef",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "1a6c2152-71ca-46be-ab83-c84633442257",
+  "id": "e5b57672-c346-42f5-ac3e-82466a13b957",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "e2931f20-e58a-480d-bc07-4a18030a4f67",
+  "id": "addc39de-db64-41d8-9185-67a09d3e326d",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Trample, haste",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "c5522b39-802a-4508-a671-2f73b0633032",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "a62a374d-ccdd-418d-9bcd-5ca8bf9b05e8",
+  "id": "c6610846-00d8-4cc2-a90a-4dc043ba7fa6",
+  "lang": "en",
+  "name": "Bear",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "1ae11d5f-f29d-44f4-8d90-cdada1040435",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "a685171a-616f-42e1-9161-4a64fb51a977",
+  "id": "007c828b-5854-41ac-9c18-f9d41c69ed33",
+  "lang": "en",
+  "name": "Rhino",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rhino",
+  "oracle_text": "Trample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "01591603-d903-419d-9957-cf0ae7f79240",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "67f21c0c-2083-4eda-9dc3-cc8aee42289f",
+  "id": "7b997fe7-69f3-4ccd-b3a7-ef5e0cb7db46",
+  "lang": "en",
+  "name": "Squirrel",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squirrel",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "18ef473d-f958-4bff-8045-154f6adc6b04",
+  "id": "cf24e9fa-7d7f-4693-a9ed-b8e725d0ad5c",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "ee740c48-59cd-4fcc-b4a5-fe3dde1361d5",
+  "id": "85f212cd-4fc6-42fe-b268-22d8e3b2b7eb",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "This creature gets +1/+1 for each artifact you control.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "9859c54d-695b-4bb1-940e-cfd1c3301e89",
+  "id": "dc77b308-9d0c-492f-b3fe-e00d60470767",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "323e26b2-1f7d-4a30-a0ef-1aa91e91d551",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "757a42bb-ac7e-496c-a923-226e2bdcd67b",
+  "id": "87dbb0b0-d898-491a-8ed9-efefca04e6e6",
+  "lang": "en",
+  "name": "Serra the Benevolent Emblem",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Serra",
+  "oracle_text": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ },
+ {
+  "oracle_id": "bc4edccc-255a-4e34-8fdb-92c7c0e3723e",
+  "id": "58c8a9fc-755a-4bff-8e13-41fbf4d9e546",
+  "lang": "en",
+  "name": "Wrenn and Six Emblem",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Wrenn",
+  "oracle_text": "Instant and sorcery cards in your graveyard have retrace. (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tmh1",
+  "set_name": "Modern Horizons Tokens"
+ }
+]

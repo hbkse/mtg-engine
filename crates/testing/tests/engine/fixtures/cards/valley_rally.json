@@ -1,0 +1,179 @@
+{
+  "oracle_id": "5b919920-b1b6-499b-a7fe-c630778a7831",
+  "name": "Valley Rally",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Gift": {
+        "gift": "Food",
+        "effect": {
+          "CreateTokens": {
+            "player": "GiftRecipient",
+            "token": {
+              "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+              "name": "Food Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Food"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      {
+                        "Mana": {
+                          "symbols": [
+                            {
+                              "Generic": 2
+                            }
+                          ]
+                        }
+                      },
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "GainLife": {
+                        "player": "Controller",
+                        "amount": {
+                          "Fixed": 3
+                        }
+                      }
+                    },
+                    "mana_ability": false,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "power": {
+                  "Fixed": 2
+                },
+                "toughness": {
+                  "Fixed": 0
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": "GiftPromised",
+                "then": {
+                  "Continuous": {
+                    "what": {
+                      "Target": 0
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "FirstStrike"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

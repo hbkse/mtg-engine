@@ -1,0 +1,46 @@
+{
+  "oracle_id": "bd0c0e85-ff24-46c9-a547-4f633355c131",
+  "name": "Giant Cindermaw",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dinosaur",
+    "Beast"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Static": {
+        "Cant": [
+          {
+            "LifeGained": {
+              "who": "Any"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

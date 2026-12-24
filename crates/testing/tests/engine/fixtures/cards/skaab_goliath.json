@@ -1,0 +1,69 @@
+{
+  "oracle_id": "498707db-258f-423a-9ff6-9e294fce84d6",
+  "name": "Skaab Goliath",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Zombie",
+    "Giant"
+  ],
+  "power": 6,
+  "toughness": 9,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "ExileMatching": {
+          "zone": "Graveyard",
+          "all": [
+            {
+              "Controller": "You"
+            },
+            {
+              "Type": [
+                "Creature"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "AdditionalCost": {
+        "ExileMatching": {
+          "zone": "Graveyard",
+          "all": [
+            {
+              "Controller": "You"
+            },
+            {
+              "Type": [
+                "Creature"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

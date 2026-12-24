@@ -1,0 +1,107 @@
+{
+  "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+  "name": "Aspect of Wolf",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Half": {
+              "of": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        },
+                        {
+                          "Subtype": [
+                            "Forest"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "round_up": false
+            }
+          },
+          "toughness": {
+            "Half": {
+              "of": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        },
+                        {
+                          "Subtype": [
+                            "Forest"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "round_up": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

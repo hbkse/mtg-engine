@@ -1,0 +1,65 @@
+{
+  "oracle_id": "978e0d87-3ff2-4a73-916c-ff0dc0ab2797",
+  "name": "Urza's Ruinous Blast",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Exile": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Not": {
+                      "Type": [
+                        "Land"
+                      ]
+                    }
+                  },
+                  {
+                    "Not": {
+                      "Supertype": [
+                        "Legendary"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "until_source_leaves": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

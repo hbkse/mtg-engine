@@ -1,0 +1,79 @@
+{
+  "oracle_id": "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+  "name": "Grafdigger's Cage",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "Enters": {
+              "what": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Graveyard",
+                        "all": []
+                      },
+                      {
+                        "zone": "Library",
+                        "all": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "CantCastFrom": {
+          "filter": {
+            "zone": "Any",
+            "all": [
+              {
+                "AnyOf": [
+                  {
+                    "zone": "Graveyard",
+                    "all": []
+                  },
+                  {
+                    "zone": "Library",
+                    "all": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

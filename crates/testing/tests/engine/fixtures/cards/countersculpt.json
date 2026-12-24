@@ -1,0 +1,245 @@
+{
+  "oracle_id": "fc3353e9-fe24-4ca7-bff8-9da767f2903a",
+  "name": "Countersculpt",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "BeholdOrPay": {
+          "filter": {
+            "zone": "Any",
+            "all": [
+              {
+                "Subtype": [
+                  "Jace"
+                ]
+              }
+            ]
+          },
+          "mana": {
+            "symbols": [
+              {
+                "Generic": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Stack",
+                "all": []
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Counter": {
+                "target": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "Sequence": [
+                {
+                  "If": {
+                    "condition": {
+                      "Not": {
+                        "AmountAtLeast": {
+                          "amount": {
+                            "Aggregate": {
+                              "over": {
+                                "Matching": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Type": [
+                                        "Planeswalker"
+                                      ]
+                                    },
+                                    {
+                                      "Subtype": [
+                                        "Jace"
+                                      ]
+                                    },
+                                    "Token",
+                                    {
+                                      "Controller": "You"
+                                    }
+                                  ]
+                                }
+                              },
+                              "what": "Count"
+                            }
+                          },
+                          "n": 1
+                        }
+                      }
+                    },
+                    "then": {
+                      "CreateTokens": {
+                        "player": "Controller",
+                        "token": {
+                          "oracle_id": "a6a09b69-dd86-4fda-8971-b77a2a4abddb",
+                          "name": "Jace Token",
+                          "mana_cost": null,
+                          "colors": [
+                            "Blue"
+                          ],
+                          "supertypes": [],
+                          "types": [
+                            "Planeswalker"
+                          ],
+                          "subtypes": [
+                            "Jace"
+                          ],
+                          "power": null,
+                          "toughness": null,
+                          "loyalty": 0,
+                          "abilities": [
+                            {
+                              "Activated": {
+                                "costs": [
+                                  {
+                                    "Loyalty": -1
+                                  }
+                                ],
+                                "targets": [],
+                                "effect": {
+                                  "Surveil": {
+                                    "Fixed": 1
+                                  }
+                                },
+                                "mana_ability": false,
+                                "sorcery_speed": true,
+                                "once_per_turn": false,
+                                "from_graveyard": false,
+                                "condition": null,
+                                "text": "−1: Surveil 1",
+                                "once_ever": false
+                              }
+                            },
+                            {
+                              "Activated": {
+                                "costs": [
+                                  {
+                                    "Loyalty": -3
+                                  }
+                                ],
+                                "targets": [],
+                                "effect": {
+                                  "DrawCards": {
+                                    "player": "Controller",
+                                    "count": {
+                                      "Fixed": 1
+                                    }
+                                  }
+                                },
+                                "mana_ability": false,
+                                "sorcery_speed": true,
+                                "once_per_turn": false,
+                                "from_graveyard": false,
+                                "condition": null,
+                                "text": "−3: Draw a card.",
+                                "once_ever": false
+                              }
+                            }
+                          ],
+                          "is_token": true,
+                          "unknown": false
+                        },
+                        "count": {
+                          "Fixed": 1
+                        },
+                        "tapped": false
+                      }
+                    },
+                    "otherwise": null
+                  }
+                },
+                {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Planeswalker"
+                          ]
+                        },
+                        {
+                          "Subtype": [
+                            "Jace"
+                          ]
+                        },
+                        "Token",
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "per_type": false
+                  }
+                },
+                {
+                  "PutCounters": {
+                    "on": "LastChosen",
+                    "counter": "Loyalty",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

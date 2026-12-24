@@ -1,0 +1,3478 @@
+[
+ {
+  "oracle_id": "6891c8b7-7112-40dc-8b94-b84ad1885e5e",
+  "id": "df0a4370-729d-40e7-b68b-21902648492d",
+  "lang": "en",
+  "name": "Accorder Paladin",
+  "collector_number": "1",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "9275108c-7eaf-4edd-aa6d-e5263d5ac7fd",
+  "id": "69c42dac-f0b3-41aa-b3b2-f203e265131d",
+  "lang": "en",
+  "name": "Ardent Recruit",
+  "collector_number": "2",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "567b676b-54f3-44c7-8654-4d2b0262ea12",
+  "id": "2c5f605c-9d16-493e-bc44-0e15bdf8c0bf",
+  "lang": "en",
+  "name": "Banishment Decree",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Put target artifact, creature, or enchantment on top of its owner's library.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "51bd7bc4-12cd-434e-8691-3123a018e634",
+  "id": "1b9af543-5273-4754-ab7d-75d0b632240f",
+  "lang": "en",
+  "name": "Choking Fumes",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a -1/-1 counter on each attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "231f8edb-4ea1-44be-8794-b76a31462dfc",
+  "id": "fe7c7a65-5a96-4986-877b-b34583092bb6",
+  "lang": "en",
+  "name": "Divine Offering",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. You gain life equal to its mana value.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "9d2e7099-dcd5-428f-a732-2a82b8d1dd1a",
+  "id": "aff909bc-0bda-4e8a-b7a3-ebc963552246",
+  "lang": "en",
+  "name": "Frantic Salvage",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Put any number of target artifact cards from your graveyard on top of your library.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e4f44a37-1e66-4f60-9af2-1e67ba58445b",
+  "id": "c2889bba-58a8-46e1-959c-0fd38c1732f9",
+  "lang": "en",
+  "name": "Gore Vassal",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Dog",
+  "oracle_text": "Sacrifice this creature: Put a -1/-1 counter on target creature. Then if that creature's toughness is 1 or greater, regenerate it.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "454a8902-8120-4373-96ee-bbf352b04e8d",
+  "id": "8a3853ec-e307-46e0-96d7-0706b5c45c5e",
+  "lang": "en",
+  "name": "Hero of Bladehold",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nWhenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "338ad8c4-c89f-4e78-be28-7224fac0fd0f",
+  "id": "30731756-81a8-480b-938f-48c1d0cb95d7",
+  "lang": "en",
+  "name": "Kemba's Legion",
+  "collector_number": "9",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Cat Soldier",
+  "oracle_text": "Vigilance\nThis creature can block an additional creature each combat for each Equipment attached to this creature.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "8e720216-a980-4a34-8aef-62ac3ef15a6e",
+  "id": "dd0900e1-df78-466d-b747-33f22c273d67",
+  "lang": "en",
+  "name": "Leonin Relic-Warder",
+  "collector_number": "10",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Cleric",
+  "oracle_text": "When this creature enters, you may exile target artifact or enchantment.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "517c7295-8ba2-47a6-a1c6-aee722f8ca88",
+  "id": "f7eb723d-aa4c-4a38-98de-1faefffab56b",
+  "lang": "en",
+  "name": "Leonin Skyhunter",
+  "collector_number": "11",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Cat Knight",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "9d2bfbb2-84df-4d7c-9989-7f5577f90d97",
+  "id": "a4a76016-96a1-40f5-9002-4b3bed65cd5c",
+  "lang": "en",
+  "name": "Loxodon Partisan",
+  "collector_number": "12",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elephant Soldier",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "d6c9c1f0-050f-40e2-ab6c-6566d0af418c",
+  "id": "04f54188-2cfc-4964-add7-b452f32d57ef",
+  "lang": "en",
+  "name": "Master's Call",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Create two 1/1 colorless Myr artifact creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "fe69d9bd-2a60-4b33-a0d8-1ca18c2b6705",
+  "id": "aaf7a821-3587-4aad-8411-fca5c96ab5c4",
+  "lang": "en",
+  "name": "Mirran Crusader",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Double strike, protection from black and from green",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Protection",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6ef3c75d-6af2-4ea0-b98d-96c5d7d3af58",
+  "id": "36b7536d-6b0b-4906-ba88-7fcfe9b854ee",
+  "lang": "en",
+  "name": "Phyrexian Rebirth",
+  "collector_number": "15",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures, then create an X/X colorless Phyrexian Horror artifact creature token, where X is the number of creatures destroyed this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "793fe31a-2b11-49f8-9851-719469ad1726",
+  "id": "a978c49d-483a-42fe-971c-858288d07e40",
+  "lang": "en",
+  "name": "Priests of Norn",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Vigilance\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e20ad2f7-cb41-4e6e-8f3b-bd260f4a2ecf",
+  "id": "845b665e-8236-4ab9-bee4-414f075461d2",
+  "lang": "en",
+  "name": "Tine Shrike",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e410f80f-cf67-46ff-aeb3-da0204237d66",
+  "id": "ac76f857-faf6-482d-a82e-7ff681f8007b",
+  "lang": "en",
+  "name": "Victory's Herald",
+  "collector_number": "18",
+  "mana_cost": "{3}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nWhenever this creature attacks, attacking creatures gain flying and lifelink until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ea4a9299-c2b3-4092-89dd-28142b203d60",
+  "id": "a879940e-6632-47c5-a30e-d29a82d16e9d",
+  "lang": "en",
+  "name": "White Sun's Zenith",
+  "collector_number": "19",
+  "mana_cost": "{X}{W}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Create X 2/2 white Cat creature tokens. Shuffle White Sun's Zenith into its owner's library.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "613a41b8-0b4f-4995-bf1e-ca41f96e6438",
+  "id": "a8150f78-e187-4949-9746-fec64d1675d1",
+  "lang": "en",
+  "name": "Blue Sun's Zenith",
+  "collector_number": "20",
+  "mana_cost": "{X}{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "311a449d-dc74-46e6-9a47-6a597931f736",
+  "id": "b7f6b20c-9871-433c-8557-44493447e914",
+  "lang": "en",
+  "name": "Consecrated Sphinx",
+  "collector_number": "21",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhenever an opponent draws a card, you may draw two cards.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "c645fab4-51ac-440c-b112-57777c8f4676",
+  "id": "7276c584-76ed-4c20-a5ea-627c8f7751e6",
+  "lang": "en",
+  "name": "Corrupted Conscience",
+  "collector_number": "22",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.\nEnchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e7bef318-2720-45bc-b663-aafd724bc511",
+  "id": "15a31710-c1d6-45e4-9dbe-a75453a74da0",
+  "lang": "en",
+  "name": "Cryptoplasm",
+  "collector_number": "23",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "At the beginning of your upkeep, you may have this creature become a copy of another target creature, except it has this ability.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "12c78cc4-7fbe-4639-bef7-bf959a0d6d68",
+  "id": "158da0aa-8317-498b-89ed-2f84317fe256",
+  "lang": "en",
+  "name": "Distant Memories",
+  "collector_number": "24",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "667cffdd-8951-4223-8895-fa46e9f14b96",
+  "id": "4126e0e5-9b23-496f-8a09-7a35499f9a09",
+  "lang": "en",
+  "name": "Fuel for the Cause",
+  "collector_number": "25",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "8e5d72a1-6ae0-445d-bac7-62da3bd3a8d6",
+  "id": "50e576ad-3e03-424c-8857-88ec8898a92e",
+  "lang": "en",
+  "name": "Mirran Spy",
+  "collector_number": "26",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drone",
+  "oracle_text": "Flying\nWhenever you cast an artifact spell, you may untap target creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "69cc006d-172f-4e4c-bb75-10d772b061b1",
+  "id": "2abd4521-62c8-4b2f-a406-a8ddfa8f475a",
+  "lang": "en",
+  "name": "Mitotic Manipulation",
+  "collector_number": "27",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top seven cards of your library. You may put one of those cards onto the battlefield if it has the same name as a permanent. Put the rest on the bottom of your library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "48936751-429b-4c40-88f5-72acde6278cc",
+  "id": "aa7084f3-9335-401f-9a62-6f131351338d",
+  "lang": "en",
+  "name": "Neurok Commando",
+  "collector_number": "28",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Shroud"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e793ede9-044a-44e9-bc9c-99b0034503eb",
+  "id": "673bebb4-9c82-40ca-8552-b9030e961005",
+  "lang": "en",
+  "name": "Oculus",
+  "collector_number": "29",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Homunculus",
+  "oracle_text": "When this creature dies, you may draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6ee7b00b-b875-48e2-92f2-889c154b0f82",
+  "id": "fb209cf5-ac7b-4521-b488-ef72451e3a25",
+  "lang": "en",
+  "name": "Quicksilver Geyser",
+  "collector_number": "30",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Return up to two target nonland permanents to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7bb7b937-a7ad-4f5c-b173-df71556c48e9",
+  "id": "f157d08a-7cd7-4120-a8bb-1b50fa0ba99b",
+  "lang": "en",
+  "name": "Serum Raker",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Drake",
+  "oracle_text": "Flying\nWhen this creature dies, each player discards a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6c0c5832-416f-405f-bb44-c24be6f9d081",
+  "id": "9a14e2a4-484b-46e4-a5a1-c66cb13be178",
+  "lang": "en",
+  "name": "Spire Serpent",
+  "collector_number": "32",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "Defender\nMetalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Metalcraft",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "0e71fc56-0332-4e5e-8658-9257cc0d8a1d",
+  "id": "bb40de7c-1905-4615-844b-4abc231fb01e",
+  "lang": "en",
+  "name": "Steel Sabotage",
+  "collector_number": "33",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target artifact spell.\n• Return target artifact to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "0848bb49-5758-41d6-a3e8-0c62e1768f52",
+  "id": "6fe4fea1-bb23-46e4-b7b0-e83f8b99ce5d",
+  "lang": "en",
+  "name": "Treasure Mage",
+  "collector_number": "34",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may search your library for an artifact card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "2546db90-1f6e-43f7-a116-2fefe67d489d",
+  "id": "bdc91fc7-7927-4c5d-888a-f40cbf658866",
+  "lang": "en",
+  "name": "Turn the Tide",
+  "collector_number": "35",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures your opponents control get -2/-0 until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7719fd5d-c9dc-49b8-87b4-24f7d42af62f",
+  "id": "0c13bb9b-c4e9-4b82-852a-dbd5602b1aa9",
+  "lang": "en",
+  "name": "Vedalken Anatomist",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Vedalken Wizard",
+  "oracle_text": "{2}{U}, {T}: Put a -1/-1 counter on target creature. You may tap or untap that creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "68cce1e6-1043-41b2-abd6-7e27ae0125e3",
+  "id": "1e4f4db7-913c-4dd2-931e-630d90eb98ab",
+  "lang": "en",
+  "name": "Vedalken Infuser",
+  "collector_number": "37",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Wizard",
+  "oracle_text": "At the beginning of your upkeep, you may put a charge counter on target artifact.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "46f78c42-85d1-4cd4-9fc3-d5fdec04a4c8",
+  "id": "684a3631-f2d6-4a64-a04a-893f452e3a60",
+  "lang": "en",
+  "name": "Vivisection",
+  "collector_number": "38",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "038c0165-32b6-4e81-8180-604b49905207",
+  "id": "03bdcf52-50b8-42c0-9665-931d83f5f314",
+  "lang": "en",
+  "name": "Black Sun's Zenith",
+  "collector_number": "39",
+  "mana_cost": "{X}{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "032cc574-f7e7-4753-9a30-76cbd45d9563",
+  "id": "2a54115f-150a-4ae2-a5c7-20e2ba884dd1",
+  "lang": "en",
+  "name": "Caustic Hound",
+  "collector_number": "40",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Dog",
+  "oracle_text": "When this creature dies, each player loses 4 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "4b63bf36-cd0e-41d8-b0ca-aac459d91f3f",
+  "id": "0017de60-ee1c-4675-b04e-cdfa2c2a596e",
+  "lang": "en",
+  "name": "Flensermite",
+  "collector_number": "41",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Gremlin",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b1aae085-2dca-425c-911a-19a89a0a4993",
+  "id": "6d5ee9f3-80fe-43b0-be5b-0c93103e1077",
+  "lang": "en",
+  "name": "Flesh-Eater Imp",
+  "collector_number": "42",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Imp",
+  "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nSacrifice a creature: This creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "2f092562-9e17-43cd-aeb8-d0567f99363e",
+  "id": "1c665cfc-7e9a-444b-96b5-e8e4ef57a98a",
+  "lang": "en",
+  "name": "Go for the Throat",
+  "collector_number": "43",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonartifact creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "f87bf51e-6218-4418-ae3e-98055e9601e4",
+  "id": "3f7f31fb-af96-4c8c-80fa-219ebd7c3d4d",
+  "lang": "en",
+  "name": "Gruesome Encore",
+  "collector_number": "44",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "36ee4179-83a1-472a-a48c-394c4c0457bc",
+  "id": "27ff5fbd-7ce8-4188-8228-0eab0d69a7a1",
+  "lang": "en",
+  "name": "Horrifying Revelation",
+  "collector_number": "45",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards a card, then mills a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "93cf50cf-0ecc-4d3e-abea-778c1ebacec4",
+  "id": "cdd32ec2-02a8-41fc-bf45-c9585bb2b3ee",
+  "lang": "en",
+  "name": "Massacre Wurm",
+  "collector_number": "46",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Wurm",
+  "oracle_text": "When this creature enters, creatures your opponents control get -2/-2 until end of turn.\nWhenever a creature an opponent controls dies, that player loses 2 life.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "1bb7009b-aeb0-4545-be4c-c8c5d723bcf5",
+  "id": "bd6a8817-05fc-400e-9464-b7d925c5c312",
+  "lang": "en",
+  "name": "Morbid Plunder",
+  "collector_number": "47",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creature cards from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e60b6b71-eea8-42b3-81e2-c8fb1af5e218",
+  "id": "c035ff58-9df3-4db4-b9d0-97d58080ecfe",
+  "lang": "en",
+  "name": "Nested Ghoul",
+  "collector_number": "48",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Zombie Warrior",
+  "oracle_text": "Whenever a source deals damage to this creature, create a 2/2 black Phyrexian Zombie creature token.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "958628af-243c-4eb0-8620-5d483b6da768",
+  "id": "0059d21b-0725-4806-8691-2451db36787f",
+  "lang": "en",
+  "name": "Phyresis",
+  "collector_number": "49",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "91760bdf-a82a-4f3d-b925-3bc81ffbd41f",
+  "id": "32aaa8b9-987b-4809-8a54-aa29bdc18805",
+  "lang": "en",
+  "name": "Phyrexian Crusader",
+  "collector_number": "50",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Zombie Knight",
+  "oracle_text": "First strike, protection from red and from white\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection",
+   "Infect"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e409c9be-0c9a-43c3-adb4-8c47afc1d551",
+  "id": "f11889da-d5dd-4bb3-b3d0-0d90698f4f34",
+  "lang": "en",
+  "name": "Phyrexian Rager",
+  "collector_number": "51",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "When this creature enters, you draw a card and you lose 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e9162478-0b10-422a-a11c-7b39b00f026e",
+  "id": "f0024556-0317-4c28-83c3-0a6020d72a2b",
+  "lang": "en",
+  "name": "Phyrexian Vatmother",
+  "collector_number": "52",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nAt the beginning of your upkeep, you get a poison counter.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "920445ab-0ac2-4de7-bc1c-f5e58eb4424c",
+  "id": "9c374193-4ebb-4f33-a24d-e567aea57b01",
+  "lang": "en",
+  "name": "Sangromancer",
+  "collector_number": "53",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Shaman",
+  "oracle_text": "Flying\nWhenever a creature an opponent controls dies, you may gain 3 life.\nWhenever an opponent discards a card, you may gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "561d514d-060e-491f-a703-8a7f9da5204d",
+  "id": "45ded51b-2ced-46d6-a1d4-0f49d4b1ed2d",
+  "lang": "en",
+  "name": "Scourge Servant",
+  "collector_number": "54",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Zombie",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "c7335845-ace9-402d-a5be-3bfe3fe9b089",
+  "id": "8e7915d9-b941-4675-9a1b-18e579977144",
+  "lang": "en",
+  "name": "Septic Rats",
+  "collector_number": "55",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Rat",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever this creature attacks, if defending player is poisoned, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "142af8f1-6d6b-4043-8cc4-6632481972c1",
+  "id": "de42a771-4f5c-4295-b070-8cb857a0279e",
+  "lang": "en",
+  "name": "Spread the Sickness",
+  "collector_number": "56",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6a555c10-4dc2-455d-87b4-c7fdbf3d29a6",
+  "id": "7ae09e1a-c257-45e9-88c8-7b1a7a6d714b",
+  "lang": "en",
+  "name": "Virulent Wound",
+  "collector_number": "57",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a -1/-1 counter on target creature. When that creature dies this turn, its controller gets a poison counter.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6f76fec2-6fd0-4d33-b39a-f1684922d478",
+  "id": "f8187e90-6a60-4ed0-9b3a-3a679743b7d0",
+  "lang": "en",
+  "name": "Blisterstick Shaman",
+  "collector_number": "58",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "When this creature enters, it deals 1 damage to any target.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "9503c801-eb6f-4f34-9062-c56105509b7b",
+  "id": "b5641730-428d-4484-866e-ec1ac669537f",
+  "lang": "en",
+  "name": "Burn the Impure",
+  "collector_number": "59",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Burn the Impure deals 3 damage to target creature. If that creature has infect, Burn the Impure deals 3 damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e99958bf-458c-403b-aae2-91d60c055ee2",
+  "id": "41b68e85-a381-441d-aa18-491f9e202a10",
+  "lang": "en",
+  "name": "Concussive Bolt",
+  "collector_number": "60",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Concussive Bolt deals 4 damage to target player or planeswalker.\nMetalcraft — If you control three or more artifacts, creatures controlled by that player or by that planeswalker's controller can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ad4dda1e-2236-45bf-b2f3-f63e790d837d",
+  "id": "a29d5e01-6f83-4749-8340-774054bd2956",
+  "lang": "en",
+  "name": "Crush",
+  "collector_number": "61",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target noncreature artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "0b4fa1ba-9597-4db1-a77c-975ed839f57f",
+  "id": "fc1a696b-642a-419f-bd43-09af39a9401b",
+  "lang": "en",
+  "name": "Galvanoth",
+  "collector_number": "62",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "At the beginning of your upkeep, you may look at the top card of your library. You may cast it without paying its mana cost if it's an instant or sorcery spell.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7f52993c-a20a-48fe-b463-2a33873b489a",
+  "id": "27dcb0c8-e6d5-4f6b-a74f-e495b5e42606",
+  "lang": "en",
+  "name": "Gnathosaur",
+  "collector_number": "63",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Sacrifice an artifact: This creature gains trample until end of turn.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "10849bbb-50ca-4194-a7cb-fa872272b29b",
+  "id": "2e220c87-1223-4998-b0e5-23e2d930fa6b",
+  "lang": "en",
+  "name": "Goblin Wardriver",
+  "collector_number": "64",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "12aba1d4-477f-4d36-96bb-c3c7bbd51b75",
+  "id": "83715873-9330-4d29-b106-cf1e6a66d1e9",
+  "lang": "en",
+  "name": "Hellkite Igniter",
+  "collector_number": "65",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste\n{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "f18799c4-ec54-4435-be51-03ea25809289",
+  "id": "1a516bce-3d2d-4e0f-afc7-27be3d88848c",
+  "lang": "en",
+  "name": "Hero of Oxid Ridge",
+  "collector_number": "66",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Haste\nBattle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nWhenever this creature attacks, creatures with power 1 or less can't block this turn.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Battle Cry",
+   "Haste"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ad08ad3a-bc58-43da-b7f3-4a478132da8a",
+  "id": "9cb91ecb-1962-4cd1-80c1-c9e2485822ae",
+  "lang": "en",
+  "name": "Into the Core",
+  "collector_number": "67",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile two target artifacts.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "59f57c25-ebb7-49df-8cdd-c6f069d1358d",
+  "id": "978cc53c-c038-4442-bd46-e0b9e8cdd924",
+  "lang": "en",
+  "name": "Koth's Courier",
+  "collector_number": "68",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e93089b1-e790-402b-a994-69a7e422e4f2",
+  "id": "189fea03-24db-4574-bbc2-4d3bc9e629a5",
+  "lang": "en",
+  "name": "Kuldotha Flamefiend",
+  "collector_number": "69",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "dff72513-b67a-4732-a8fc-269cbf21ae99",
+  "id": "3cda5434-c0a5-4551-8e30-b1923f0001b8",
+  "lang": "en",
+  "name": "Kuldotha Ringleader",
+  "collector_number": "70",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant Berserker",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nThis creature attacks each combat if able.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7de034a4-a42a-4e60-9ec9-5e9bb9987cfa",
+  "id": "b939ded0-7033-4fee-864c-9e235d8720bb",
+  "lang": "en",
+  "name": "Metallic Mastery",
+  "collector_number": "71",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target artifact until end of turn. Untap that artifact. It gains haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "d626bd7f-c993-49ff-b05b-262330d8540c",
+  "id": "60b7407d-f677-403b-893c-361df456009a",
+  "lang": "en",
+  "name": "Ogre Resister",
+  "collector_number": "72",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "4145c75d-d052-40d2-8ef4-0a08071582b8",
+  "id": "8f251c71-0e83-424d-9e0e-85790289087c",
+  "lang": "en",
+  "name": "Rally the Forces",
+  "collector_number": "73",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get +1/+0 and gain first strike until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "82e61db8-4625-488f-8a5f-66ace9bbf34a",
+  "id": "373eb109-0e30-41c1-b2df-6bc78d968890",
+  "lang": "en",
+  "name": "Red Sun's Zenith",
+  "collector_number": "74",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Red Sun's Zenith deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Shuffle Red Sun's Zenith into its owner's library.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "2ed1879a-83b8-48df-a6d2-fe28e912b4c5",
+  "id": "9e318b03-2aad-462b-a2a9-8b6bdf0e93d6",
+  "lang": "en",
+  "name": "Slagstorm",
+  "collector_number": "75",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Slagstorm deals 3 damage to each creature.\n• Slagstorm deals 3 damage to each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "cc803d43-cbbe-4964-8077-ba405a741047",
+  "id": "81ac77ab-e51a-4c5c-ab6b-3fb610a5fa27",
+  "lang": "en",
+  "name": "Spiraling Duelist",
+  "collector_number": "76",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "Metalcraft — This creature has double strike as long as you control three or more artifacts.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "282003f4-862a-4f80-8f45-e470fc0fe2fe",
+  "id": "26da4278-ba44-4555-8837-e24627b46533",
+  "lang": "en",
+  "name": "Blightwidow",
+  "collector_number": "77",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "33eefb22-51a6-4630-9bd2-0895997f6f33",
+  "id": "05d5a7b3-18b6-4b1d-85cc-2253e605390c",
+  "lang": "en",
+  "name": "Creeping Corrosion",
+  "collector_number": "78",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all artifacts.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e154e612-4041-4fb7-903f-917588dbe58e",
+  "id": "f5cf62a2-d03a-495d-924a-bf79524175fa",
+  "lang": "en",
+  "name": "Fangren Marauder",
+  "collector_number": "79",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever an artifact is put into a graveyard from the battlefield, you may gain 5 life.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "25fb2a67-fd7f-4a06-bd59-118d82c86d6e",
+  "id": "45da44df-a83a-4974-bc22-5243dcda7cbd",
+  "lang": "en",
+  "name": "Glissa's Courier",
+  "collector_number": "80",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "0d96b60b-a060-48ee-bb83-93f1c4a10669",
+  "id": "02335747-54e3-4827-ae19-4e362863da9b",
+  "lang": "en",
+  "name": "Green Sun's Zenith",
+  "collector_number": "81",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ea91be73-40f5-461a-bb39-d60216829a53",
+  "id": "66ed14c8-38c6-4da5-a6ee-f814478161d2",
+  "lang": "en",
+  "name": "Lead the Stampede",
+  "collector_number": "82",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. You may reveal any number of creature cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "6f2f4c31-74dc-4a52-96ad-94c3d51398d1",
+  "id": "d9a935b4-347c-46d9-a7c5-8c5079948959",
+  "lang": "en",
+  "name": "Melira's Keepers",
+  "collector_number": "83",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "This creature can't have counters put on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "35506b6b-6476-4830-9baa-4051c18322f0",
+  "id": "edbb5778-fa9a-4a1f-be4f-627630c3e3ca",
+  "lang": "en",
+  "name": "Mirran Mettle",
+  "collector_number": "84",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn.\nMetalcraft — That creature gets +4/+4 until end of turn instead if you control three or more artifacts.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b16085d5-6d00-4d47-ab8b-d18d55c72141",
+  "id": "cb135aa1-9f46-4d60-a1a4-97aa0e852ced",
+  "lang": "en",
+  "name": "Phyrexian Hydra",
+  "collector_number": "85",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Hydra",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nIf damage would be dealt to this creature, prevent that damage. Put a -1/-1 counter on this creature for each 1 damage prevented this way.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "138f9daa-19d4-4290-94a7-09e00dbcebb0",
+  "id": "1a2918d6-50f7-4bc1-aef2-930a5c84be8d",
+  "lang": "en",
+  "name": "Pistus Strike",
+  "collector_number": "86",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying. Its controller gets a poison counter.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "22252186-15d0-468f-8cab-c74db9b71439",
+  "id": "52341830-8cea-421f-b901-9229004f2d45",
+  "lang": "en",
+  "name": "Plaguemaw Beast",
+  "collector_number": "87",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "{T}, Sacrifice a creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "83d8eda7-b8d2-479a-b1ec-de56833a3182",
+  "id": "b67c8bea-d4c9-4759-8a37-10546b234472",
+  "lang": "en",
+  "name": "Praetor's Counsel",
+  "collector_number": "88",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all cards from your graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand size for the rest of the game.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "5114f3e0-339d-46d6-9d44-97fa0afbd7c5",
+  "id": "12c597b9-5024-42bd-b500-5ef6a3accda6",
+  "lang": "en",
+  "name": "Quilled Slagwurm",
+  "collector_number": "89",
+  "mana_cost": "{4}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Wurm",
+  "oracle_text": "",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7409906d-7111-48fa-bfea-8b95e0fdb7dc",
+  "id": "7a81dfcf-a7c4-41a4-b1e9-b9e9c3f75742",
+  "lang": "en",
+  "name": "Rot Wolf",
+  "collector_number": "90",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Wolf",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever a creature dealt damage by Rot Wolf this turn dies, you may draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "d52397bf-e3fb-4894-996d-7c1cc8d92603",
+  "id": "c0e4d333-78f7-4710-9b26-36e285c0d9f8",
+  "lang": "en",
+  "name": "Tangle Mantis",
+  "collector_number": "91",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "1149e5ac-554a-41b1-84ae-bac42579c1aa",
+  "id": "5d393da0-4cb6-4ae8-b747-8e6d0fa7f55a",
+  "lang": "en",
+  "name": "Thrun, the Last Troll",
+  "collector_number": "92",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Troll Shaman",
+  "oracle_text": "This spell can't be countered.\nHexproof (This creature can't be the target of spells or abilities your opponents control.)\n{1}{G}: Regenerate Thrun.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof",
+   "Regenerate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "120446cc-f55b-40db-915d-2669c1083e56",
+  "id": "2798fdff-0b39-41b6-b0ec-c4f449ca3314",
+  "lang": "en",
+  "name": "Unnatural Predation",
+  "collector_number": "93",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 and gains trample until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "8ba5e97b-3eac-4291-8674-4b402a5554bc",
+  "id": "0cc13aee-5a74-4dab-a6af-7dc31255981d",
+  "lang": "en",
+  "name": "Viridian Corrupter",
+  "collector_number": "94",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Elf Shaman",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhen this creature enters, destroy target artifact.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "c93bce5a-48cc-4dc5-930b-1e084c2bae7d",
+  "id": "129fa334-f561-4fbd-9f51-2fa044b674e1",
+  "lang": "en",
+  "name": "Viridian Emissary",
+  "collector_number": "95",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Elf Scout",
+  "oracle_text": "When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "cafacba9-195c-44ea-ba80-3e489274759c",
+  "id": "755e0fbf-4f00-4b05-a535-27e78e96d6b6",
+  "lang": "en",
+  "name": "Glissa, the Traitor",
+  "collector_number": "96",
+  "mana_cost": "{B}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Zombie Elf",
+  "oracle_text": "First strike, deathtouch\nWhenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "First strike",
+   "Deathtouch"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "8ab7358e-a0f5-4220-8769-25177237bcdf",
+  "id": "0f3c8470-1cc8-4383-8782-c022867d46e8",
+  "lang": "en",
+  "name": "Tezzeret, Agent of Bolas",
+  "collector_number": "97",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Tezzeret",
+  "oracle_text": "+1: Look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\n−1: Target artifact becomes an artifact creature with base power and toughness 5/5.\n−4: Target player loses X life and you gain X life, where X is twice the number of artifacts you control.",
+  "loyalty": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "00f579f4-2d18-4c7c-91b2-34726b384535",
+  "id": "69959c54-1350-4c64-8e5a-fc8447bb979c",
+  "lang": "en",
+  "name": "Bladed Sentinel",
+  "collector_number": "98",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{W}: This creature gains vigilance until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e80772e2-8623-4094-81a2-70828b2b151c",
+  "id": "7928bb14-7631-4830-a756-26d1ea832ba2",
+  "lang": "en",
+  "name": "Blightsteel Colossus",
+  "collector_number": "99",
+  "mana_cost": "{12}",
+  "cmc": 12.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "Trample, infect, indestructible\nIf Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+  "power": "11",
+  "toughness": "11",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Trample",
+   "Infect"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "83c69c05-173d-4c1b-9541-1dde474fef5f",
+  "id": "e14613bc-0083-48d6-ac10-b2839657e84b",
+  "lang": "en",
+  "name": "Bonehoard",
+  "collector_number": "100",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +X/+X, where X is the number of creature cards in all graveyards.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "5a10c3a5-6724-4e5a-ae4f-b27dde12735a",
+  "id": "37928b90-ab31-4c73-99b2-fe31feb2afea",
+  "lang": "en",
+  "name": "Brass Squire",
+  "collector_number": "101",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Attach target Equipment you control to target creature you control.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "8ffbff60-a59d-4f71-864e-3c16cb61e43b",
+  "id": "60ccb013-4641-400f-a035-86030ac55582",
+  "lang": "en",
+  "name": "Copper Carapace",
+  "collector_number": "102",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and can't block.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "0ad44727-41c3-471c-b038-1bf43c5f296a",
+  "id": "05414ba7-0f59-4c73-931c-e599d149d3ba",
+  "lang": "en",
+  "name": "Core Prowler",
+  "collector_number": "103",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhen this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Proliferate",
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b5b4cf54-ed5e-42d0-9d98-5fec76b0b0b8",
+  "id": "ba60731f-ed96-4eba-b2de-94965745f35a",
+  "lang": "en",
+  "name": "Darksteel Plate",
+  "collector_number": "104",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Indestructible\nEquipped creature has indestructible.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible",
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "eeabf42a-b1ac-4579-b82a-aabf9052ec20",
+  "id": "fa1fe29f-cf84-45d3-b8fe-e4de1d2bebbf",
+  "lang": "en",
+  "name": "Decimator Web",
+  "collector_number": "105",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, {T}: Target opponent loses 2 life, gets a poison counter, then mills six cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "bf3b7489-e9d6-4b3c-9fb8-3bb727584db9",
+  "id": "55d54f08-53f0-41b2-8b86-8244515224eb",
+  "lang": "en",
+  "name": "Dross Ripper",
+  "collector_number": "106",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Dog",
+  "oracle_text": "{2}{B}: This creature gets +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "5cfdfcac-57fb-4507-a97a-cccbac2d1327",
+  "id": "cbd47a02-5a6e-4daa-9877-f65c8639c569",
+  "lang": "en",
+  "name": "Flayer Husk",
+  "collector_number": "107",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "3f49dfa6-d0d4-4b58-8417-ed11c062e220",
+  "id": "5970d053-e2e8-471b-b342-2e9b9177724c",
+  "lang": "en",
+  "name": "Gust-Skimmer",
+  "collector_number": "108",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Insect",
+  "oracle_text": "{U}: This creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "bacb9d63-5950-4bcd-a056-40c02ecf4ce8",
+  "id": "49b913f3-6581-45ae-9cdb-274c2ccd8899",
+  "lang": "en",
+  "name": "Hexplate Golem",
+  "collector_number": "109",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "5b5ef43b-13fd-4461-8d2d-18be65e9a790",
+  "id": "2d1ea522-a0f6-45a8-8985-6fcca95d60cc",
+  "lang": "en",
+  "name": "Ichor Wellspring",
+  "collector_number": "110",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters or is put into a graveyard from the battlefield, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "cb53bd72-dee8-46fa-b0f9-1eee3a99379a",
+  "id": "393454c2-b256-4a6e-9bc2-56a47cab5073",
+  "lang": "en",
+  "name": "Knowledge Pool",
+  "collector_number": "111",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "Imprint — When this artifact enters, each player exiles the top three cards of their library.\nWhenever a player casts a spell from their hand, that player exiles it. If the player does, they may cast a spell from among other cards exiled with this artifact without paying its mana cost.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "1070ede7-c81d-4c77-a1a9-6f243432a640",
+  "id": "45350c4b-def2-4b93-ab66-9f32bd426cff",
+  "lang": "en",
+  "name": "Lumengrid Gargoyle",
+  "collector_number": "112",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "bbb50cf5-cd07-4ae8-bfa8-d747e44fb1ef",
+  "id": "5ed2f7dc-3ada-4490-8c1f-1d03bd4840f5",
+  "lang": "en",
+  "name": "Magnetic Mine",
+  "collector_number": "113",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever another artifact is put into a graveyard from the battlefield, this artifact deals 2 damage to that artifact's controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "fd9c4ebe-cc9c-427c-8105-adb1703c191b",
+  "id": "cade6dde-1edf-44b8-a37e-a22f9207db51",
+  "lang": "en",
+  "name": "Mirrorworks",
+  "collector_number": "114",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of that artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "77248a76-373c-48fc-939f-aa378ab57f7c",
+  "id": "fbd23da5-421f-41d0-bb60-59560da7dece",
+  "lang": "en",
+  "name": "Mortarpod",
+  "collector_number": "115",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +0/+1 and has \"Sacrifice this creature: This creature deals 1 damage to any target.\"\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "25794033-bd17-4056-b116-68d3acf52569",
+  "id": "507979fd-5459-4933-8707-adc303750ce9",
+  "lang": "en",
+  "name": "Myr Sire",
+  "collector_number": "116",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Myr",
+  "oracle_text": "When this creature dies, create a 1/1 colorless Phyrexian Myr artifact creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b9043dcd-234f-4144-80db-1cb903c009ea",
+  "id": "71a76840-47f7-4e1e-b68b-00cb7da98cdf",
+  "lang": "en",
+  "name": "Myr Turbine",
+  "collector_number": "117",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Create a 1/1 colorless Myr artifact creature token.\n{T}, Tap five untapped Myr you control: Search your library for a Myr creature card, put it onto the battlefield, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ea2cbf5a-2def-450b-9db8-40a5b6a604d0",
+  "id": "eff75f16-413c-4618-b766-67bd8ff4d161",
+  "lang": "en",
+  "name": "Myr Welder",
+  "collector_number": "118",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "Imprint — {T}: Exile target artifact card from a graveyard.\nThis creature has all activated abilities of all cards exiled with it.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Imprint"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b0e96742-77c0-4de5-84b0-0d59a8bee3e0",
+  "id": "55710eb0-ae16-420a-9f99-6a245e0f4c14",
+  "lang": "en",
+  "name": "Peace Strider",
+  "collector_number": "119",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, you gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "9e7b03ae-dcf5-4892-9000-aee7e2cd2fed",
+  "id": "f9112062-1a1b-462b-85d3-821ea91778b8",
+  "lang": "en",
+  "name": "Phyrexian Digester",
+  "collector_number": "120",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "009fcd1e-5c5f-435b-afc1-099f1622e45c",
+  "id": "a9f6ed6c-8095-4a81-b428-36b2916eec88",
+  "lang": "en",
+  "name": "Phyrexian Juggernaut",
+  "collector_number": "121",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Phyrexian Juggernaut",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nThis creature attacks each combat if able.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "786b3657-b595-4b38-83f2-d40915e51e2b",
+  "id": "7c7bec21-61b0-4e72-848b-82f38e1910e0",
+  "lang": "en",
+  "name": "Phyrexian Revoker",
+  "collector_number": "122",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "As this creature enters, choose a nonland card name.\nActivated abilities of sources with the chosen name can't be activated.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e2bbf963-794d-4600-bb92-cb9d1d00205a",
+  "id": "88b449a5-634f-47b1-a757-86a6849f6777",
+  "lang": "en",
+  "name": "Pierce Strider",
+  "collector_number": "123",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "When this creature enters, target opponent loses 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ba5d8c0d-3e4e-4652-86d2-80ce2f48dc0f",
+  "id": "cf6a88da-0b51-42d1-aa63-8c4b5e5c03c3",
+  "lang": "en",
+  "name": "Piston Sledge",
+  "collector_number": "124",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +3/+1.\nEquip—Sacrifice an artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "2f328e05-5edf-4b21-9c2a-50dcf1e7b3ec",
+  "id": "8f932690-9a38-4a3f-8805-a192208152a3",
+  "lang": "en",
+  "name": "Plague Myr",
+  "collector_number": "125",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Myr",
+  "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{T}: Add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Infect"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "2876e74f-a242-4995-9702-0b737a1ab67a",
+  "id": "4dd84701-857e-4948-8cb8-39b8a321a177",
+  "lang": "en",
+  "name": "Psychosis Crawler",
+  "collector_number": "126",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.\nWhenever you draw a card, each opponent loses 1 life.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "834efbf7-7b93-42ac-ab20-0b7b8ca58a16",
+  "id": "2019a1b4-7f88-4c8a-9ef4-bdfbd2f9e9cc",
+  "lang": "en",
+  "name": "Razorfield Rhino",
+  "collector_number": "127",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Rhino",
+  "oracle_text": "Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Metalcraft"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "098cc111-493b-470b-929c-67deb981240c",
+  "id": "f2228ee5-507a-46ba-82ae-72ba3088a568",
+  "lang": "en",
+  "name": "Rusted Slasher",
+  "collector_number": "128",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "Sacrifice an artifact: Regenerate this creature.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "e110ee80-37af-4989-a5fb-95d51dc7f102",
+  "id": "478c1a5b-237b-4ecb-be73-3c6dafd5ae53",
+  "lang": "en",
+  "name": "Shimmer Myr",
+  "collector_number": "129",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "Flash\nYou may cast artifact spells as though they had flash.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "571c1923-790f-48b7-86d2-70c3e79fdba3",
+  "id": "bb41269f-007d-43ba-a682-d3929cc69696",
+  "lang": "en",
+  "name": "Shriekhorn",
+  "collector_number": "130",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Target player mills two cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "724f3d2f-0513-4efd-961f-56a7ea7b5731",
+  "id": "be065962-f2ed-4ab9-be6b-bfc66d63ff4e",
+  "lang": "en",
+  "name": "Signal Pest",
+  "collector_number": "131",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Pest",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nThis creature can't be blocked except by creatures with flying or reach.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "4eb24ae3-da1a-4565-934f-e25f56036d71",
+  "id": "d1dba839-bd1e-4ce8-ab90-005eb1f0102e",
+  "lang": "en",
+  "name": "Silverskin Armor",
+  "collector_number": "132",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and is an artifact in addition to its other types.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "100c877d-4cce-4b96-8f21-a4f8a43e7d84",
+  "id": "d11bc5d8-378a-441f-b92a-a60005745f25",
+  "lang": "en",
+  "name": "Skinwing",
+  "collector_number": "133",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +2/+2 and has flying.\nEquip {6}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "7c709413-dacf-48af-8ac9-8f61b2699bf1",
+  "id": "7a2c0735-1816-489b-9793-89d1060d78f7",
+  "lang": "en",
+  "name": "Sphere of the Suns",
+  "collector_number": "134",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped and with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "88e98269-fe0e-42f8-830d-776aa06a58dc",
+  "id": "fc820134-ae9a-4c99-a869-cee7f1f6d79b",
+  "lang": "en",
+  "name": "Spin Engine",
+  "collector_number": "135",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{R}: Target creature can't block this creature this turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "02f062f5-8012-4440-ac12-49fc49822106",
+  "id": "59313b00-ac75-484a-ad74-db9d8960c0f8",
+  "lang": "en",
+  "name": "Spine of Ish Sah",
+  "collector_number": "136",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, destroy target permanent.\nWhen this artifact is put into a graveyard from the battlefield, return it to its owner's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "55a4b186-c6d4-4b08-bf45-481429693948",
+  "id": "d0d7ff8f-7733-4323-8575-c50b3e730dbc",
+  "lang": "en",
+  "name": "Strandwalker",
+  "collector_number": "137",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +2/+4 and has reach.\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "d0901053-6de0-46d0-9ee3-8d40510236c1",
+  "id": "580b4818-2a01-46ad-b4d9-7d895a625bb3",
+  "lang": "en",
+  "name": "Sword of Feast and Famine",
+  "collector_number": "138",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from black and from green.\nWhenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "f6d0360c-ebc6-48b5-80ad-d52dadcdd5f5",
+  "id": "8ed3c301-8d8e-45fe-902a-af03a79525be",
+  "lang": "en",
+  "name": "Tangle Hulk",
+  "collector_number": "139",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Beast",
+  "oracle_text": "{2}{G}: Regenerate this creature.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "007c110d-4364-41e5-a8bc-6ac05ecbbd00",
+  "id": "644ab412-0603-447d-b8ef-dfd79f78e2a5",
+  "lang": "en",
+  "name": "Thopter Assembly",
+  "collector_number": "140",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "3b02dfca-bcaa-4e22-b143-401ed250d016",
+  "id": "7a3bb4ab-6fe7-4926-a929-3e37691f287a",
+  "lang": "en",
+  "name": "Titan Forge",
+  "collector_number": "141",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Put a charge counter on this artifact.\n{T}, Remove three charge counters from this artifact: Create a 9/9 colorless Golem artifact creature token.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "4b40ad5f-b270-44e9-b62f-e94912bc3346",
+  "id": "8b7e986f-5b28-46d2-8ec2-ee719b07dbfd",
+  "lang": "en",
+  "name": "Training Drone",
+  "collector_number": "142",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Drone",
+  "oracle_text": "This creature can't attack or block unless it's equipped.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "11ba27f4-decf-4447-9808-0d58844655cf",
+  "id": "2154e3c6-ab69-4661-b1ef-a50cc0f6f763",
+  "lang": "en",
+  "name": "Viridian Claw",
+  "collector_number": "143",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has first strike.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "ed73de2b-d7f4-48d9-9be2-aa9d111b7aa7",
+  "id": "bee9b696-5203-4235-9bdd-f2a389d69813",
+  "lang": "en",
+  "name": "Contested War Zone",
+  "collector_number": "144",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "Whenever a creature deals combat damage to you, that creature's controller gains control of this land.\n{T}: Add {C}.\n{1}, {T}: Attacking creatures get +1/+0 until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "675281ff-b81f-4e5e-9f85-9f8cd202b50b",
+  "id": "ec50c1c3-885e-47d3-ada7-cc0edbf09df1",
+  "lang": "en",
+  "name": "Inkmoth Nexus",
+  "collector_number": "145",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "0eb24b22-d812-466b-b8bf-6562283ee335",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "146",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "39c7b858-61e1-43ea-95b6-2a0079a802d2",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "148",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "ca98a492-5c4e-4527-8c03-2ab2442ba7e1",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "150",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "47a55065-555a-4bdb-8ab1-8830ca5ba6fd",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "152",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "c8c84076-d503-48df-9b6c-9d4a835501b6",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "154",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mbs",
+  "set_name": "Mirrodin Besieged"
+ }
+]

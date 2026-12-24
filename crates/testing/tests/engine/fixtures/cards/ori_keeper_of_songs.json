@@ -1,0 +1,84 @@
+{
+  "oracle_id": "69cc089a-abd3-4edb-bc79-f02daac70837",
+  "name": "Ori, Keeper of Songs",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dwarf",
+    "Bard"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": "Storied"
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": "YouHaveEnduringStory",
+          "ability": {
+            "ModifyPowerToughness": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "power": {
+                "Fixed": 1
+              },
+              "toughness": {
+                "Fixed": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": "YouHaveEnduringStory",
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "ability": {
+                "Keyword": "Vigilance"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

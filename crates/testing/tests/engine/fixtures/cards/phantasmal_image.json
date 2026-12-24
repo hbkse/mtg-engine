@@ -1,0 +1,109 @@
+{
+  "oracle_id": "bde94af8-faea-41ff-8eed-ba642eac9968",
+  "name": "Phantasmal Image",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Illusion"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [
+              "Illusion"
+            ],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": [
+              {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "Targeted",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Player": "Any"
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [],
+                  "effect": {
+                    "Sacrifice": {
+                      "what": {
+                        "Matching": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Source": "Itself"
+                            }
+                          ]
+                        }
+                      },
+                      "player": "Controller"
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": "When this creature becomes the target of a spell or ability, sacrifice it.",
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            ]
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

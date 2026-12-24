@@ -1,0 +1,83 @@
+{
+  "oracle_id": "c99f59c0-5cce-41a4-908f-d34e2c697419",
+  "name": "The Ninth Doctor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Time Lord",
+    "Doctor"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "During": {
+            "trigger": {
+              "On": {
+                "kind": "Untapped",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "step": "Untap",
+            "yours": true
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "AdditionalStep": {
+            "step": "Upkeep",
+            "player": "Controller"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Into the TARDIS — Whenever The Ninth Doctor becomes untapped during your untap step, you get an additional upkeep step after this step.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

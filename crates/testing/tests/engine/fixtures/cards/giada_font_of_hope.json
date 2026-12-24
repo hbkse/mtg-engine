@@ -1,0 +1,130 @@
+{
+  "oracle_id": "48e6d3d8-2f27-4017-acdd-40bce8cdbc02",
+  "name": "Giada, Font of Hope",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Controller": "You"
+              },
+              {
+                "Subtype": [
+                  "Angel"
+                ]
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Plus": [
+              {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        },
+                        {
+                          "Subtype": [
+                            "Angel"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              -1
+            ]
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "White"
+              ]
+            },
+            "restriction": {
+              "spells": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Angel"
+                    ]
+                  }
+                ]
+              },
+              "abilities_of": null,
+              "other_costs": false
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,146 @@
+{
+  "oracle_id": "19a2f0a0-9e68-4982-a5f5-b77d805befd7",
+  "name": "Demonic Pact",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [
+              {
+                "filter": "AnyTarget",
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Sequence": [
+                {
+                  "DealDamage": {
+                    "from": "This",
+                    "to": {
+                      "Target": 0
+                    },
+                    "amount": {
+                      "Fixed": 4
+                    }
+                  }
+                },
+                {
+                  "GainLife": {
+                    "player": "Controller",
+                    "amount": {
+                      "Fixed": 4
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Opponent"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Discard": {
+                "player": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "LoseGame": {
+                "player": "Controller"
+              }
+            }
+          }
+        ],
+        "once_per_turn": false,
+        "modes_once": true,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, choose one that hasn't been chosen —\n• This enchantment deals 4 damage to any target and you gain 4 life.\n• Target opponent discards two cards.\n• Draw two cards.\n• You lose the game.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

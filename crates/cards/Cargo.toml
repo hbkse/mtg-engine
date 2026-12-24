@@ -1,0 +1,721 @@
+[package]
+name = "mtg-engine-cards"
+description = "The card store of mtg-engine: the aggregator over its shards (one crate per home set), supplying the registry's compiled cards, with the sets' manifests and the tables generated from the card data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "mtg_engine_cards"
+path = "src/lib.rs"
+# Tested through the workspace's `tests/`.
+test = false
+doctest = false
+
+[features]
+# Every shard (`crates/cards/sets/<code>`: the cards whose home set is
+# <code>) is a `set-<code>` feature, all on by default. The lists between
+# `# shards:` lines are kept by
+# `cargo run -q -p mtg-engine-card-build -- sync` (and `place`/`shard`,
+# which create shards); the build fails if one misses a shard.
+default = [
+    # shards: begin
+    "set-10e",
+    "set-2x2",
+    "set-2xm",
+    "set-40k",
+    "set-5dn",
+    "set-6ed",
+    "set-7ed",
+    "set-8ed",
+    "set-9ed",
+    "set-a25",
+    "set-acr",
+    "set-aer",
+    "set-afc",
+    "set-afr",
+    "set-akh",
+    "set-ala",
+    "set-all",
+    "set-apc",
+    "set-arb",
+    "set-arn",
+    "set-atq",
+    "set-avr",
+    "set-bbd",
+    "set-bfz",
+    "set-big",
+    "set-blb",
+    "set-blc",
+    "set-bng",
+    "set-bok",
+    "set-bot",
+    "set-brc",
+    "set-bro",
+    "set-c13",
+    "set-c14",
+    "set-c15",
+    "set-c16",
+    "set-c17",
+    "set-c18",
+    "set-c19",
+    "set-c20",
+    "set-c21",
+    "set-chk",
+    "set-clb",
+    "set-clu",
+    "set-cmd",
+    "set-cmm",
+    "set-cmr",
+    "set-cn2",
+    "set-cns",
+    "set-con",
+    "set-csp",
+    "set-dft",
+    "set-dgm",
+    "set-dis",
+    "set-dka",
+    "set-dmc",
+    "set-dmr",
+    "set-dmu",
+    "set-dom",
+    "set-drc",
+    "set-drk",
+    "set-dsc",
+    "set-dsk",
+    "set-dst",
+    "set-dtk",
+    "set-ecc",
+    "set-ecl",
+    "set-eld",
+    "set-ema",
+    "set-emn",
+    "set-eoc",
+    "set-eoe",
+    "set-eve",
+    "set-exo",
+    "set-fdn",
+    "set-fem",
+    "set-fic",
+    "set-fin",
+    "set-fra",
+    "set-frc",
+    "set-frf",
+    "set-fut",
+    "set-g18",
+    "set-gn3",
+    "set-gnt",
+    "set-gpt",
+    "set-grn",
+    "set-gs1",
+    "set-gtc",
+    "set-hml",
+    "set-hob",
+    "set-hoc",
+    "set-hou",
+    "set-ice",
+    "set-iko",
+    "set-ima",
+    "set-inr",
+    "set-inv",
+    "set-isd",
+    "set-j22",
+    "set-j25",
+    "set-jmp",
+    "set-jou",
+    "set-jud",
+    "set-khc",
+    "set-khm",
+    "set-kld",
+    "set-ktk",
+    "set-lcc",
+    "set-lci",
+    "set-lea",
+    "set-leb",
+    "set-leg",
+    "set-lgn",
+    "set-lrw",
+    "set-ltc",
+    "set-ltr",
+    "set-m10",
+    "set-m11",
+    "set-m12",
+    "set-m13",
+    "set-m14",
+    "set-m15",
+    "set-m19",
+    "set-m20",
+    "set-m21",
+    "set-m3c",
+    "set-mat",
+    "set-mb2",
+    "set-mbc",
+    "set-mbs",
+    "set-mdc",
+    "set-mdd",
+    "set-mh1",
+    "set-mh2",
+    "set-mh3",
+    "set-mic",
+    "set-mid",
+    "set-mir",
+    "set-mkc",
+    "set-mkm",
+    "set-mmq",
+    "set-moc",
+    "set-mom",
+    "set-mor",
+    "set-mrd",
+    "set-msc",
+    "set-msh",
+    "set-nac",
+    "set-nau",
+    "set-ncc",
+    "set-nec",
+    "set-nem",
+    "set-neo",
+    "set-nph",
+    "set-ody",
+    "set-ogw",
+    "set-onc",
+    "set-one",
+    "set-ons",
+    "set-ori",
+    "set-otc",
+    "set-otj",
+    "set-p02",
+    "set-pc2",
+    "set-pcy",
+    "set-phpr",
+    "set-pip",
+    "set-plc",
+    "set-pls",
+    "set-plst",
+    "set-por",
+    "set-ptk",
+    "set-rav",
+    "set-rex",
+    "set-rix",
+    "set-rna",
+    "set-roe",
+    "set-rtr",
+    "set-rvr",
+    "set-s99",
+    "set-scg",
+    "set-shm",
+    "set-sld",
+    "set-slx",
+    "set-snc",
+    "set-soc",
+    "set-soi",
+    "set-sok",
+    "set-som",
+    "set-sos",
+    "set-spe",
+    "set-spm",
+    "set-sth",
+    "set-stx",
+    "set-tdc",
+    "set-tdm",
+    "set-thb",
+    "set-ths",
+    "set-tla",
+    "set-tle",
+    "set-tmc",
+    "set-tmp",
+    "set-tmt",
+    "set-tor",
+    "set-trc",
+    "set-trk",
+    "set-tsb",
+    "set-tsp",
+    "set-uds",
+    "set-ulg",
+    "set-uma",
+    "set-usg",
+    "set-vis",
+    "set-voc",
+    "set-vow",
+    "set-war",
+    "set-who",
+    "set-woc",
+    "set-woe",
+    "set-wth",
+    "set-wwk",
+    "set-xln",
+    "set-zen",
+    "set-znc",
+    "set-znr",
+    # shards: end
+]
+# Language packs (`language_pack`): `lang-<tag>` includes that language's
+# pack. English is always there.
+lang-ja = ["mtg-engine-card-data/lang-ja"]
+# shards: begin
+set-10e = ["dep:mtg-engine-cards-10e"]
+set-2x2 = ["dep:mtg-engine-cards-2x2"]
+set-2xm = ["dep:mtg-engine-cards-2xm"]
+set-40k = ["dep:mtg-engine-cards-40k"]
+set-5dn = ["dep:mtg-engine-cards-5dn"]
+set-6ed = ["dep:mtg-engine-cards-6ed"]
+set-7ed = ["dep:mtg-engine-cards-7ed"]
+set-8ed = ["dep:mtg-engine-cards-8ed"]
+set-9ed = ["dep:mtg-engine-cards-9ed"]
+set-a25 = ["dep:mtg-engine-cards-a25"]
+set-acr = ["dep:mtg-engine-cards-acr"]
+set-aer = ["dep:mtg-engine-cards-aer"]
+set-afc = ["dep:mtg-engine-cards-afc"]
+set-afr = ["dep:mtg-engine-cards-afr"]
+set-akh = ["dep:mtg-engine-cards-akh"]
+set-ala = ["dep:mtg-engine-cards-ala"]
+set-all = ["dep:mtg-engine-cards-all"]
+set-apc = ["dep:mtg-engine-cards-apc"]
+set-arb = ["dep:mtg-engine-cards-arb"]
+set-arn = ["dep:mtg-engine-cards-arn"]
+set-atq = ["dep:mtg-engine-cards-atq"]
+set-avr = ["dep:mtg-engine-cards-avr"]
+set-bbd = ["dep:mtg-engine-cards-bbd"]
+set-bfz = ["dep:mtg-engine-cards-bfz"]
+set-big = ["dep:mtg-engine-cards-big"]
+set-blb = ["dep:mtg-engine-cards-blb"]
+set-blc = ["dep:mtg-engine-cards-blc"]
+set-bng = ["dep:mtg-engine-cards-bng"]
+set-bok = ["dep:mtg-engine-cards-bok"]
+set-bot = ["dep:mtg-engine-cards-bot"]
+set-brc = ["dep:mtg-engine-cards-brc"]
+set-bro = ["dep:mtg-engine-cards-bro"]
+set-c13 = ["dep:mtg-engine-cards-c13"]
+set-c14 = ["dep:mtg-engine-cards-c14"]
+set-c15 = ["dep:mtg-engine-cards-c15"]
+set-c16 = ["dep:mtg-engine-cards-c16"]
+set-c17 = ["dep:mtg-engine-cards-c17"]
+set-c18 = ["dep:mtg-engine-cards-c18"]
+set-c19 = ["dep:mtg-engine-cards-c19"]
+set-c20 = ["dep:mtg-engine-cards-c20"]
+set-c21 = ["dep:mtg-engine-cards-c21"]
+set-chk = ["dep:mtg-engine-cards-chk"]
+set-clb = ["dep:mtg-engine-cards-clb"]
+set-clu = ["dep:mtg-engine-cards-clu"]
+set-cmd = ["dep:mtg-engine-cards-cmd"]
+set-cmm = ["dep:mtg-engine-cards-cmm"]
+set-cmr = ["dep:mtg-engine-cards-cmr"]
+set-cn2 = ["dep:mtg-engine-cards-cn2"]
+set-cns = ["dep:mtg-engine-cards-cns"]
+set-con = ["dep:mtg-engine-cards-con"]
+set-csp = ["dep:mtg-engine-cards-csp"]
+set-dft = ["dep:mtg-engine-cards-dft"]
+set-dgm = ["dep:mtg-engine-cards-dgm"]
+set-dis = ["dep:mtg-engine-cards-dis"]
+set-dka = ["dep:mtg-engine-cards-dka"]
+set-dmc = ["dep:mtg-engine-cards-dmc"]
+set-dmr = ["dep:mtg-engine-cards-dmr"]
+set-dmu = ["dep:mtg-engine-cards-dmu"]
+set-dom = ["dep:mtg-engine-cards-dom"]
+set-drc = ["dep:mtg-engine-cards-drc"]
+set-drk = ["dep:mtg-engine-cards-drk"]
+set-dsc = ["dep:mtg-engine-cards-dsc"]
+set-dsk = ["dep:mtg-engine-cards-dsk"]
+set-dst = ["dep:mtg-engine-cards-dst"]
+set-dtk = ["dep:mtg-engine-cards-dtk"]
+set-ecc = ["dep:mtg-engine-cards-ecc"]
+set-ecl = ["dep:mtg-engine-cards-ecl"]
+set-eld = ["dep:mtg-engine-cards-eld"]
+set-ema = ["dep:mtg-engine-cards-ema"]
+set-emn = ["dep:mtg-engine-cards-emn"]
+set-eoc = ["dep:mtg-engine-cards-eoc"]
+set-eoe = ["dep:mtg-engine-cards-eoe"]
+set-eve = ["dep:mtg-engine-cards-eve"]
+set-exo = ["dep:mtg-engine-cards-exo"]
+set-fdn = ["dep:mtg-engine-cards-fdn"]
+set-fem = ["dep:mtg-engine-cards-fem"]
+set-fic = ["dep:mtg-engine-cards-fic"]
+set-fin = ["dep:mtg-engine-cards-fin"]
+set-fra = ["dep:mtg-engine-cards-fra"]
+set-frc = ["dep:mtg-engine-cards-frc"]
+set-frf = ["dep:mtg-engine-cards-frf"]
+set-fut = ["dep:mtg-engine-cards-fut"]
+set-g18 = ["dep:mtg-engine-cards-g18"]
+set-gn3 = ["dep:mtg-engine-cards-gn3"]
+set-gnt = ["dep:mtg-engine-cards-gnt"]
+set-gpt = ["dep:mtg-engine-cards-gpt"]
+set-grn = ["dep:mtg-engine-cards-grn"]
+set-gs1 = ["dep:mtg-engine-cards-gs1"]
+set-gtc = ["dep:mtg-engine-cards-gtc"]
+set-hml = ["dep:mtg-engine-cards-hml"]
+set-hob = ["dep:mtg-engine-cards-hob"]
+set-hoc = ["dep:mtg-engine-cards-hoc"]
+set-hou = ["dep:mtg-engine-cards-hou"]
+set-ice = ["dep:mtg-engine-cards-ice"]
+set-iko = ["dep:mtg-engine-cards-iko"]
+set-ima = ["dep:mtg-engine-cards-ima"]
+set-inr = ["dep:mtg-engine-cards-inr"]
+set-inv = ["dep:mtg-engine-cards-inv"]
+set-isd = ["dep:mtg-engine-cards-isd"]
+set-j22 = ["dep:mtg-engine-cards-j22"]
+set-j25 = ["dep:mtg-engine-cards-j25"]
+set-jmp = ["dep:mtg-engine-cards-jmp"]
+set-jou = ["dep:mtg-engine-cards-jou"]
+set-jud = ["dep:mtg-engine-cards-jud"]
+set-khc = ["dep:mtg-engine-cards-khc"]
+set-khm = ["dep:mtg-engine-cards-khm"]
+set-kld = ["dep:mtg-engine-cards-kld"]
+set-ktk = ["dep:mtg-engine-cards-ktk"]
+set-lcc = ["dep:mtg-engine-cards-lcc"]
+set-lci = ["dep:mtg-engine-cards-lci"]
+set-lea = ["dep:mtg-engine-cards-lea"]
+set-leb = ["dep:mtg-engine-cards-leb"]
+set-leg = ["dep:mtg-engine-cards-leg"]
+set-lgn = ["dep:mtg-engine-cards-lgn"]
+set-lrw = ["dep:mtg-engine-cards-lrw"]
+set-ltc = ["dep:mtg-engine-cards-ltc"]
+set-ltr = ["dep:mtg-engine-cards-ltr"]
+set-m10 = ["dep:mtg-engine-cards-m10"]
+set-m11 = ["dep:mtg-engine-cards-m11"]
+set-m12 = ["dep:mtg-engine-cards-m12"]
+set-m13 = ["dep:mtg-engine-cards-m13"]
+set-m14 = ["dep:mtg-engine-cards-m14"]
+set-m15 = ["dep:mtg-engine-cards-m15"]
+set-m19 = ["dep:mtg-engine-cards-m19"]
+set-m20 = ["dep:mtg-engine-cards-m20"]
+set-m21 = ["dep:mtg-engine-cards-m21"]
+set-m3c = ["dep:mtg-engine-cards-m3c"]
+set-mat = ["dep:mtg-engine-cards-mat"]
+set-mb2 = ["dep:mtg-engine-cards-mb2"]
+set-mbc = ["dep:mtg-engine-cards-mbc"]
+set-mbs = ["dep:mtg-engine-cards-mbs"]
+set-mdc = ["dep:mtg-engine-cards-mdc"]
+set-mdd = ["dep:mtg-engine-cards-mdd"]
+set-mh1 = ["dep:mtg-engine-cards-mh1"]
+set-mh2 = ["dep:mtg-engine-cards-mh2"]
+set-mh3 = ["dep:mtg-engine-cards-mh3"]
+set-mic = ["dep:mtg-engine-cards-mic"]
+set-mid = ["dep:mtg-engine-cards-mid"]
+set-mir = ["dep:mtg-engine-cards-mir"]
+set-mkc = ["dep:mtg-engine-cards-mkc"]
+set-mkm = ["dep:mtg-engine-cards-mkm"]
+set-mmq = ["dep:mtg-engine-cards-mmq"]
+set-moc = ["dep:mtg-engine-cards-moc"]
+set-mom = ["dep:mtg-engine-cards-mom"]
+set-mor = ["dep:mtg-engine-cards-mor"]
+set-mrd = ["dep:mtg-engine-cards-mrd"]
+set-msc = ["dep:mtg-engine-cards-msc"]
+set-msh = ["dep:mtg-engine-cards-msh"]
+set-nac = ["dep:mtg-engine-cards-nac"]
+set-nau = ["dep:mtg-engine-cards-nau"]
+set-ncc = ["dep:mtg-engine-cards-ncc"]
+set-nec = ["dep:mtg-engine-cards-nec"]
+set-nem = ["dep:mtg-engine-cards-nem"]
+set-neo = ["dep:mtg-engine-cards-neo"]
+set-nph = ["dep:mtg-engine-cards-nph"]
+set-ody = ["dep:mtg-engine-cards-ody"]
+set-ogw = ["dep:mtg-engine-cards-ogw"]
+set-onc = ["dep:mtg-engine-cards-onc"]
+set-one = ["dep:mtg-engine-cards-one"]
+set-ons = ["dep:mtg-engine-cards-ons"]
+set-ori = ["dep:mtg-engine-cards-ori"]
+set-otc = ["dep:mtg-engine-cards-otc"]
+set-otj = ["dep:mtg-engine-cards-otj"]
+set-p02 = ["dep:mtg-engine-cards-p02"]
+set-pc2 = ["dep:mtg-engine-cards-pc2"]
+set-pcy = ["dep:mtg-engine-cards-pcy"]
+set-phpr = ["dep:mtg-engine-cards-phpr"]
+set-pip = ["dep:mtg-engine-cards-pip"]
+set-plc = ["dep:mtg-engine-cards-plc"]
+set-pls = ["dep:mtg-engine-cards-pls"]
+set-plst = ["dep:mtg-engine-cards-plst"]
+set-por = ["dep:mtg-engine-cards-por"]
+set-ptk = ["dep:mtg-engine-cards-ptk"]
+set-rav = ["dep:mtg-engine-cards-rav"]
+set-rex = ["dep:mtg-engine-cards-rex"]
+set-rix = ["dep:mtg-engine-cards-rix"]
+set-rna = ["dep:mtg-engine-cards-rna"]
+set-roe = ["dep:mtg-engine-cards-roe"]
+set-rtr = ["dep:mtg-engine-cards-rtr"]
+set-rvr = ["dep:mtg-engine-cards-rvr"]
+set-s99 = ["dep:mtg-engine-cards-s99"]
+set-scg = ["dep:mtg-engine-cards-scg"]
+set-shm = ["dep:mtg-engine-cards-shm"]
+set-sld = ["dep:mtg-engine-cards-sld"]
+set-slx = ["dep:mtg-engine-cards-slx"]
+set-snc = ["dep:mtg-engine-cards-snc"]
+set-soc = ["dep:mtg-engine-cards-soc"]
+set-soi = ["dep:mtg-engine-cards-soi"]
+set-sok = ["dep:mtg-engine-cards-sok"]
+set-som = ["dep:mtg-engine-cards-som"]
+set-sos = ["dep:mtg-engine-cards-sos"]
+set-spe = ["dep:mtg-engine-cards-spe"]
+set-spm = ["dep:mtg-engine-cards-spm"]
+set-sth = ["dep:mtg-engine-cards-sth"]
+set-stx = ["dep:mtg-engine-cards-stx"]
+set-tdc = ["dep:mtg-engine-cards-tdc"]
+set-tdm = ["dep:mtg-engine-cards-tdm"]
+set-thb = ["dep:mtg-engine-cards-thb"]
+set-ths = ["dep:mtg-engine-cards-ths"]
+set-tla = ["dep:mtg-engine-cards-tla"]
+set-tle = ["dep:mtg-engine-cards-tle"]
+set-tmc = ["dep:mtg-engine-cards-tmc"]
+set-tmp = ["dep:mtg-engine-cards-tmp"]
+set-tmt = ["dep:mtg-engine-cards-tmt"]
+set-tor = ["dep:mtg-engine-cards-tor"]
+set-trc = ["dep:mtg-engine-cards-trc"]
+set-trk = ["dep:mtg-engine-cards-trk"]
+set-tsb = ["dep:mtg-engine-cards-tsb"]
+set-tsp = ["dep:mtg-engine-cards-tsp"]
+set-uds = ["dep:mtg-engine-cards-uds"]
+set-ulg = ["dep:mtg-engine-cards-ulg"]
+set-uma = ["dep:mtg-engine-cards-uma"]
+set-usg = ["dep:mtg-engine-cards-usg"]
+set-vis = ["dep:mtg-engine-cards-vis"]
+set-voc = ["dep:mtg-engine-cards-voc"]
+set-vow = ["dep:mtg-engine-cards-vow"]
+set-war = ["dep:mtg-engine-cards-war"]
+set-who = ["dep:mtg-engine-cards-who"]
+set-woc = ["dep:mtg-engine-cards-woc"]
+set-woe = ["dep:mtg-engine-cards-woe"]
+set-wth = ["dep:mtg-engine-cards-wth"]
+set-wwk = ["dep:mtg-engine-cards-wwk"]
+set-xln = ["dep:mtg-engine-cards-xln"]
+set-zen = ["dep:mtg-engine-cards-zen"]
+set-znc = ["dep:mtg-engine-cards-znc"]
+set-znr = ["dep:mtg-engine-cards-znr"]
+# shards: end
+
+[dependencies]
+# With `linked-cards` (the workspace's dependency): this crate supplies the
+# registry's compiled cards.
+mtg-engine-core.workspace = true
+mtg-engine-card-data.workspace = true
+mtg-engine-card-tokens.workspace = true
+# The cards as data (`export`).
+serde_json.workspace = true
+# shards: begin
+mtg-engine-cards-10e = { path = "sets/10e", optional = true }
+mtg-engine-cards-2x2 = { path = "sets/2x2", optional = true }
+mtg-engine-cards-2xm = { path = "sets/2xm", optional = true }
+mtg-engine-cards-40k = { path = "sets/40k", optional = true }
+mtg-engine-cards-5dn = { path = "sets/5dn", optional = true }
+mtg-engine-cards-6ed = { path = "sets/6ed", optional = true }
+mtg-engine-cards-7ed = { path = "sets/7ed", optional = true }
+mtg-engine-cards-8ed = { path = "sets/8ed", optional = true }
+mtg-engine-cards-9ed = { path = "sets/9ed", optional = true }
+mtg-engine-cards-a25 = { path = "sets/a25", optional = true }
+mtg-engine-cards-acr = { path = "sets/acr", optional = true }
+mtg-engine-cards-aer = { path = "sets/aer", optional = true }
+mtg-engine-cards-afc = { path = "sets/afc", optional = true }
+mtg-engine-cards-afr = { path = "sets/afr", optional = true }
+mtg-engine-cards-akh = { path = "sets/akh", optional = true }
+mtg-engine-cards-ala = { path = "sets/ala", optional = true }
+mtg-engine-cards-all = { path = "sets/all", optional = true }
+mtg-engine-cards-apc = { path = "sets/apc", optional = true }
+mtg-engine-cards-arb = { path = "sets/arb", optional = true }
+mtg-engine-cards-arn = { path = "sets/arn", optional = true }
+mtg-engine-cards-atq = { path = "sets/atq", optional = true }
+mtg-engine-cards-avr = { path = "sets/avr", optional = true }
+mtg-engine-cards-bbd = { path = "sets/bbd", optional = true }
+mtg-engine-cards-bfz = { path = "sets/bfz", optional = true }
+mtg-engine-cards-big = { path = "sets/big", optional = true }
+mtg-engine-cards-blb = { path = "sets/blb", optional = true }
+mtg-engine-cards-blc = { path = "sets/blc", optional = true }
+mtg-engine-cards-bng = { path = "sets/bng", optional = true }
+mtg-engine-cards-bok = { path = "sets/bok", optional = true }
+mtg-engine-cards-bot = { path = "sets/bot", optional = true }
+mtg-engine-cards-brc = { path = "sets/brc", optional = true }
+mtg-engine-cards-bro = { path = "sets/bro", optional = true }
+mtg-engine-cards-c13 = { path = "sets/c13", optional = true }
+mtg-engine-cards-c14 = { path = "sets/c14", optional = true }
+mtg-engine-cards-c15 = { path = "sets/c15", optional = true }
+mtg-engine-cards-c16 = { path = "sets/c16", optional = true }
+mtg-engine-cards-c17 = { path = "sets/c17", optional = true }
+mtg-engine-cards-c18 = { path = "sets/c18", optional = true }
+mtg-engine-cards-c19 = { path = "sets/c19", optional = true }
+mtg-engine-cards-c20 = { path = "sets/c20", optional = true }
+mtg-engine-cards-c21 = { path = "sets/c21", optional = true }
+mtg-engine-cards-chk = { path = "sets/chk", optional = true }
+mtg-engine-cards-clb = { path = "sets/clb", optional = true }
+mtg-engine-cards-clu = { path = "sets/clu", optional = true }
+mtg-engine-cards-cmd = { path = "sets/cmd", optional = true }
+mtg-engine-cards-cmm = { path = "sets/cmm", optional = true }
+mtg-engine-cards-cmr = { path = "sets/cmr", optional = true }
+mtg-engine-cards-cn2 = { path = "sets/cn2", optional = true }
+mtg-engine-cards-cns = { path = "sets/cns", optional = true }
+mtg-engine-cards-con = { path = "sets/con", optional = true }
+mtg-engine-cards-csp = { path = "sets/csp", optional = true }
+mtg-engine-cards-dft = { path = "sets/dft", optional = true }
+mtg-engine-cards-dgm = { path = "sets/dgm", optional = true }
+mtg-engine-cards-dis = { path = "sets/dis", optional = true }
+mtg-engine-cards-dka = { path = "sets/dka", optional = true }
+mtg-engine-cards-dmc = { path = "sets/dmc", optional = true }
+mtg-engine-cards-dmr = { path = "sets/dmr", optional = true }
+mtg-engine-cards-dmu = { path = "sets/dmu", optional = true }
+mtg-engine-cards-dom = { path = "sets/dom", optional = true }
+mtg-engine-cards-drc = { path = "sets/drc", optional = true }
+mtg-engine-cards-drk = { path = "sets/drk", optional = true }
+mtg-engine-cards-dsc = { path = "sets/dsc", optional = true }
+mtg-engine-cards-dsk = { path = "sets/dsk", optional = true }
+mtg-engine-cards-dst = { path = "sets/dst", optional = true }
+mtg-engine-cards-dtk = { path = "sets/dtk", optional = true }
+mtg-engine-cards-ecc = { path = "sets/ecc", optional = true }
+mtg-engine-cards-ecl = { path = "sets/ecl", optional = true }
+mtg-engine-cards-eld = { path = "sets/eld", optional = true }
+mtg-engine-cards-ema = { path = "sets/ema", optional = true }
+mtg-engine-cards-emn = { path = "sets/emn", optional = true }
+mtg-engine-cards-eoc = { path = "sets/eoc", optional = true }
+mtg-engine-cards-eoe = { path = "sets/eoe", optional = true }
+mtg-engine-cards-eve = { path = "sets/eve", optional = true }
+mtg-engine-cards-exo = { path = "sets/exo", optional = true }
+mtg-engine-cards-fdn = { path = "sets/fdn", optional = true }
+mtg-engine-cards-fem = { path = "sets/fem", optional = true }
+mtg-engine-cards-fic = { path = "sets/fic", optional = true }
+mtg-engine-cards-fin = { path = "sets/fin", optional = true }
+mtg-engine-cards-fra = { path = "sets/fra", optional = true }
+mtg-engine-cards-frc = { path = "sets/frc", optional = true }
+mtg-engine-cards-frf = { path = "sets/frf", optional = true }
+mtg-engine-cards-fut = { path = "sets/fut", optional = true }
+mtg-engine-cards-g18 = { path = "sets/g18", optional = true }
+mtg-engine-cards-gn3 = { path = "sets/gn3", optional = true }
+mtg-engine-cards-gnt = { path = "sets/gnt", optional = true }
+mtg-engine-cards-gpt = { path = "sets/gpt", optional = true }
+mtg-engine-cards-grn = { path = "sets/grn", optional = true }
+mtg-engine-cards-gs1 = { path = "sets/gs1", optional = true }
+mtg-engine-cards-gtc = { path = "sets/gtc", optional = true }
+mtg-engine-cards-hml = { path = "sets/hml", optional = true }
+mtg-engine-cards-hob = { path = "sets/hob", optional = true }
+mtg-engine-cards-hoc = { path = "sets/hoc", optional = true }
+mtg-engine-cards-hou = { path = "sets/hou", optional = true }
+mtg-engine-cards-ice = { path = "sets/ice", optional = true }
+mtg-engine-cards-iko = { path = "sets/iko", optional = true }
+mtg-engine-cards-ima = { path = "sets/ima", optional = true }
+mtg-engine-cards-inr = { path = "sets/inr", optional = true }
+mtg-engine-cards-inv = { path = "sets/inv", optional = true }
+mtg-engine-cards-isd = { path = "sets/isd", optional = true }
+mtg-engine-cards-j22 = { path = "sets/j22", optional = true }
+mtg-engine-cards-j25 = { path = "sets/j25", optional = true }
+mtg-engine-cards-jmp = { path = "sets/jmp", optional = true }
+mtg-engine-cards-jou = { path = "sets/jou", optional = true }
+mtg-engine-cards-jud = { path = "sets/jud", optional = true }
+mtg-engine-cards-khc = { path = "sets/khc", optional = true }
+mtg-engine-cards-khm = { path = "sets/khm", optional = true }
+mtg-engine-cards-kld = { path = "sets/kld", optional = true }
+mtg-engine-cards-ktk = { path = "sets/ktk", optional = true }
+mtg-engine-cards-lcc = { path = "sets/lcc", optional = true }
+mtg-engine-cards-lci = { path = "sets/lci", optional = true }
+mtg-engine-cards-lea = { path = "sets/lea", optional = true }
+mtg-engine-cards-leb = { path = "sets/leb", optional = true }
+mtg-engine-cards-leg = { path = "sets/leg", optional = true }
+mtg-engine-cards-lgn = { path = "sets/lgn", optional = true }
+mtg-engine-cards-lrw = { path = "sets/lrw", optional = true }
+mtg-engine-cards-ltc = { path = "sets/ltc", optional = true }
+mtg-engine-cards-ltr = { path = "sets/ltr", optional = true }
+mtg-engine-cards-m10 = { path = "sets/m10", optional = true }
+mtg-engine-cards-m11 = { path = "sets/m11", optional = true }
+mtg-engine-cards-m12 = { path = "sets/m12", optional = true }
+mtg-engine-cards-m13 = { path = "sets/m13", optional = true }
+mtg-engine-cards-m14 = { path = "sets/m14", optional = true }
+mtg-engine-cards-m15 = { path = "sets/m15", optional = true }
+mtg-engine-cards-m19 = { path = "sets/m19", optional = true }
+mtg-engine-cards-m20 = { path = "sets/m20", optional = true }
+mtg-engine-cards-m21 = { path = "sets/m21", optional = true }
+mtg-engine-cards-m3c = { path = "sets/m3c", optional = true }
+mtg-engine-cards-mat = { path = "sets/mat", optional = true }
+mtg-engine-cards-mb2 = { path = "sets/mb2", optional = true }
+mtg-engine-cards-mbc = { path = "sets/mbc", optional = true }
+mtg-engine-cards-mbs = { path = "sets/mbs", optional = true }
+mtg-engine-cards-mdc = { path = "sets/mdc", optional = true }
+mtg-engine-cards-mdd = { path = "sets/mdd", optional = true }
+mtg-engine-cards-mh1 = { path = "sets/mh1", optional = true }
+mtg-engine-cards-mh2 = { path = "sets/mh2", optional = true }
+mtg-engine-cards-mh3 = { path = "sets/mh3", optional = true }
+mtg-engine-cards-mic = { path = "sets/mic", optional = true }
+mtg-engine-cards-mid = { path = "sets/mid", optional = true }
+mtg-engine-cards-mir = { path = "sets/mir", optional = true }
+mtg-engine-cards-mkc = { path = "sets/mkc", optional = true }
+mtg-engine-cards-mkm = { path = "sets/mkm", optional = true }
+mtg-engine-cards-mmq = { path = "sets/mmq", optional = true }
+mtg-engine-cards-moc = { path = "sets/moc", optional = true }
+mtg-engine-cards-mom = { path = "sets/mom", optional = true }
+mtg-engine-cards-mor = { path = "sets/mor", optional = true }
+mtg-engine-cards-mrd = { path = "sets/mrd", optional = true }
+mtg-engine-cards-msc = { path = "sets/msc", optional = true }
+mtg-engine-cards-msh = { path = "sets/msh", optional = true }
+mtg-engine-cards-nac = { path = "sets/nac", optional = true }
+mtg-engine-cards-nau = { path = "sets/nau", optional = true }
+mtg-engine-cards-ncc = { path = "sets/ncc", optional = true }
+mtg-engine-cards-nec = { path = "sets/nec", optional = true }
+mtg-engine-cards-nem = { path = "sets/nem", optional = true }
+mtg-engine-cards-neo = { path = "sets/neo", optional = true }
+mtg-engine-cards-nph = { path = "sets/nph", optional = true }
+mtg-engine-cards-ody = { path = "sets/ody", optional = true }
+mtg-engine-cards-ogw = { path = "sets/ogw", optional = true }
+mtg-engine-cards-onc = { path = "sets/onc", optional = true }
+mtg-engine-cards-one = { path = "sets/one", optional = true }
+mtg-engine-cards-ons = { path = "sets/ons", optional = true }
+mtg-engine-cards-ori = { path = "sets/ori", optional = true }
+mtg-engine-cards-otc = { path = "sets/otc", optional = true }
+mtg-engine-cards-otj = { path = "sets/otj", optional = true }
+mtg-engine-cards-p02 = { path = "sets/p02", optional = true }
+mtg-engine-cards-pc2 = { path = "sets/pc2", optional = true }
+mtg-engine-cards-pcy = { path = "sets/pcy", optional = true }
+mtg-engine-cards-phpr = { path = "sets/phpr", optional = true }
+mtg-engine-cards-pip = { path = "sets/pip", optional = true }
+mtg-engine-cards-plc = { path = "sets/plc", optional = true }
+mtg-engine-cards-pls = { path = "sets/pls", optional = true }
+mtg-engine-cards-plst = { path = "sets/plst", optional = true }
+mtg-engine-cards-por = { path = "sets/por", optional = true }
+mtg-engine-cards-ptk = { path = "sets/ptk", optional = true }
+mtg-engine-cards-rav = { path = "sets/rav", optional = true }
+mtg-engine-cards-rex = { path = "sets/rex", optional = true }
+mtg-engine-cards-rix = { path = "sets/rix", optional = true }
+mtg-engine-cards-rna = { path = "sets/rna", optional = true }
+mtg-engine-cards-roe = { path = "sets/roe", optional = true }
+mtg-engine-cards-rtr = { path = "sets/rtr", optional = true }
+mtg-engine-cards-rvr = { path = "sets/rvr", optional = true }
+mtg-engine-cards-s99 = { path = "sets/s99", optional = true }
+mtg-engine-cards-scg = { path = "sets/scg", optional = true }
+mtg-engine-cards-shm = { path = "sets/shm", optional = true }
+mtg-engine-cards-sld = { path = "sets/sld", optional = true }
+mtg-engine-cards-slx = { path = "sets/slx", optional = true }
+mtg-engine-cards-snc = { path = "sets/snc", optional = true }
+mtg-engine-cards-soc = { path = "sets/soc", optional = true }
+mtg-engine-cards-soi = { path = "sets/soi", optional = true }
+mtg-engine-cards-sok = { path = "sets/sok", optional = true }
+mtg-engine-cards-som = { path = "sets/som", optional = true }
+mtg-engine-cards-sos = { path = "sets/sos", optional = true }
+mtg-engine-cards-spe = { path = "sets/spe", optional = true }
+mtg-engine-cards-spm = { path = "sets/spm", optional = true }
+mtg-engine-cards-sth = { path = "sets/sth", optional = true }
+mtg-engine-cards-stx = { path = "sets/stx", optional = true }
+mtg-engine-cards-tdc = { path = "sets/tdc", optional = true }
+mtg-engine-cards-tdm = { path = "sets/tdm", optional = true }
+mtg-engine-cards-thb = { path = "sets/thb", optional = true }
+mtg-engine-cards-ths = { path = "sets/ths", optional = true }
+mtg-engine-cards-tla = { path = "sets/tla", optional = true }
+mtg-engine-cards-tle = { path = "sets/tle", optional = true }
+mtg-engine-cards-tmc = { path = "sets/tmc", optional = true }
+mtg-engine-cards-tmp = { path = "sets/tmp", optional = true }
+mtg-engine-cards-tmt = { path = "sets/tmt", optional = true }
+mtg-engine-cards-tor = { path = "sets/tor", optional = true }
+mtg-engine-cards-trc = { path = "sets/trc", optional = true }
+mtg-engine-cards-trk = { path = "sets/trk", optional = true }
+mtg-engine-cards-tsb = { path = "sets/tsb", optional = true }
+mtg-engine-cards-tsp = { path = "sets/tsp", optional = true }
+mtg-engine-cards-uds = { path = "sets/uds", optional = true }
+mtg-engine-cards-ulg = { path = "sets/ulg", optional = true }
+mtg-engine-cards-uma = { path = "sets/uma", optional = true }
+mtg-engine-cards-usg = { path = "sets/usg", optional = true }
+mtg-engine-cards-vis = { path = "sets/vis", optional = true }
+mtg-engine-cards-voc = { path = "sets/voc", optional = true }
+mtg-engine-cards-vow = { path = "sets/vow", optional = true }
+mtg-engine-cards-war = { path = "sets/war", optional = true }
+mtg-engine-cards-who = { path = "sets/who", optional = true }
+mtg-engine-cards-woc = { path = "sets/woc", optional = true }
+mtg-engine-cards-woe = { path = "sets/woe", optional = true }
+mtg-engine-cards-wth = { path = "sets/wth", optional = true }
+mtg-engine-cards-wwk = { path = "sets/wwk", optional = true }
+mtg-engine-cards-xln = { path = "sets/xln", optional = true }
+mtg-engine-cards-zen = { path = "sets/zen", optional = true }
+mtg-engine-cards-znc = { path = "sets/znc", optional = true }
+mtg-engine-cards-znr = { path = "sets/znr", optional = true }
+# shards: end
+
+[build-dependencies]
+mtg-engine-card-build.workspace = true

@@ -1,0 +1,34 @@
+{
+  "oracle_id": "28a52ba1-95da-44e1-8ac5-0dc23c902394",
+  "name": "Healer's Hawk",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bird"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Lifelink"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

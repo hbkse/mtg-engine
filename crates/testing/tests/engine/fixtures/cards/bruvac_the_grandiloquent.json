@@ -1,0 +1,46 @@
+{
+  "oracle_id": "274b999f-f193-48fd-9a4a-0fdaf535e6c3",
+  "name": "Bruvac the Grandiloquent",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Advisor"
+  ],
+  "power": 1,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "Mill": {
+              "who": "Opponent"
+            }
+          },
+          "instead": "Double"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,53 @@
+{
+  "oracle_id": "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+  "name": "Omniscience",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 7
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Hand",
+            "all": [
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "cast_only": true,
+          "free": true,
+          "once_per_type": false,
+          "condition": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

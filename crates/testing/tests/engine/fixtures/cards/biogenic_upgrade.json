@@ -1,0 +1,86 @@
+{
+  "oracle_id": "30812870-87c0-469c-95a5-811d5a181e72",
+  "name": "Biogenic Upgrade",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 3
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 3
+            }
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": "EachTarget",
+                "counter": "PlusOnePlusOne",
+                "count": "Listings"
+              }
+            },
+            {
+              "DoubleCounters": {
+                "on": "EachTarget",
+                "counter": "PlusOnePlusOne"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

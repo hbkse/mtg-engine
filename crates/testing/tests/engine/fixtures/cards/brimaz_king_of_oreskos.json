@@ -1,0 +1,191 @@
+{
+  "oracle_id": "49471b65-be9d-4ded-b2e5-dfc81b306b54",
+  "name": "Brimaz, King of Oreskos",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat",
+    "Soldier"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "53c009a1-b9b6-43d6-8543-77688fedf8ae",
+                  "name": "Cat Soldier Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "White"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Cat",
+                    "Soldier"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Vigilance"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tbng",
+                    "collector_number": "2"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "PutIntoCombatAttacking": "LastMoved"
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Brimaz attacks, create a 1/1 white Cat Soldier creature token with vigilance that's attacking.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "Blocks": {
+            "what": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            },
+            "each_creature": true
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "53c009a1-b9b6-43d6-8543-77688fedf8ae",
+                  "name": "Cat Soldier Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "White"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Cat",
+                    "Soldier"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Vigilance"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "tbng",
+                    "collector_number": "2"
+                  }
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "PutIntoCombatBlocking": {
+                "what": "LastMoved",
+                "attacker": "Triggering"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Brimaz blocks a creature, create a 1/1 white Cat Soldier creature token with vigilance that's blocking that creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

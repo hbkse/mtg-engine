@@ -1,0 +1,6673 @@
+[
+ {
+  "oracle_id": "f4a73cde-58bf-4719-8eb0-e039fdde4f62",
+  "id": "3cd8dd4e-6892-49d7-8fae-97d04f9f6c84",
+  "lang": "en",
+  "name": "Against All Odds",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one or both —\n• Exile target artifact or creature you control, then return it to the battlefield under its owner's control.\n• Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "be31fa46-d5ac-4c85-9c19-3f0e2b1f223b",
+  "id": "04baad61-1b51-4602-9e33-0de4a9f34793",
+  "lang": "en",
+  "name": "Annex Sentry",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Cleric",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature enters, exile target artifact or creature an opponent controls with mana value 3 or less until this creature leaves the battlefield.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d56f1543-2b2d-4ce3-bcfe-41224a0cece4",
+  "id": "8a973487-5def-4771-bb77-5748cbd2f469",
+  "lang": "en",
+  "name": "Apostle of Invasion",
+  "collector_number": "3",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Angel",
+  "oracle_text": "Flying\nCorrupted — As long as an opponent has three or more poison counters, this creature has double strike.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "929c67aa-49ff-4401-85e8-76990fe1a369",
+  "id": "81ef3cfa-63e6-4450-af65-da7f05d13cf3",
+  "lang": "en",
+  "name": "Basilica Shepherd",
+  "collector_number": "4",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Angel",
+  "oracle_text": "Flying\nWhen this creature enters, create two 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and \"This token can't block.\" (Players dealt combat damage by them also get a poison counter.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "3088ee75-3b51-4cbc-8987-76cb93f416b1",
+  "id": "0bd8d2b8-4caf-4349-9538-0dfbebf0ce1b",
+  "lang": "en",
+  "name": "Bladed Ambassador",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "This creature enters with an oil counter on it.\n{1}, Remove an oil counter from this creature: This creature gains indestructible until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "fa47c190-d66a-41b0-aa08-21036cda4223",
+  "id": "42060b9d-de58-485e-817a-1e64839943aa",
+  "lang": "en",
+  "name": "Charge of the Mites",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Charge of the Mites deals damage equal to the number of creatures you control to target creature or planeswalker.\n• Create two 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and \"This token can't block.\" (Players dealt combat damage by them also get a poison counter.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c2a6cfb7-e5bd-49c8-aa51-fd5203eca8b8",
+  "id": "2bb29a69-3e42-4268-8026-f01072d7b56c",
+  "lang": "en",
+  "name": "Compleat Devotion",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn. If that creature has toxic, draw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "99ba0d4f-b2bf-48ea-95d6-b6b85ee077ab",
+  "id": "aace4c44-7250-414b-aac4-df042a1e2e1d",
+  "lang": "en",
+  "name": "Crawling Chorus",
+  "collector_number": "8",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\"",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "30d69e88-2bf6-43b8-8678-2cf37f6a5cf5",
+  "id": "56444440-a9e6-4583-a289-9f0571a98093",
+  "lang": "en",
+  "name": "Duelist of Deep Faith",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nDuring your turn, this creature has first strike.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f",
+  "id": "44dcab01-1d13-4dfc-ae2f-fbaa3dd35087",
+  "lang": "en",
+  "name": "Elesh Norn, Mother of Machines",
+  "collector_number": "10",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Phyrexian Praetor",
+  "oracle_text": "Vigilance\nIf a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nPermanents entering don't cause abilities of permanents your opponents control to trigger.",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e",
+  "id": "905f0dd4-0197-45f8-8e7f-396d6dcef600",
+  "lang": "en",
+  "name": "The Eternal Wanderer",
+  "collector_number": "11",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker",
+  "oracle_text": "No more than one creature can attack The Eternal Wanderer each combat.\n+1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that player's next end step.\n0: Create a 2/2 white Samurai creature token with double strike.\n−4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way.",
+  "loyalty": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5d55c397-3828-4e4b-8a61-8c7272ba4800",
+  "id": "134aecf0-dc48-4fb3-8c8b-4e5272077856",
+  "lang": "en",
+  "name": "Flensing Raptor",
+  "collector_number": "12",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature enters, another target creature you control with toxic gets +1/+1 and gains flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4c35f41a-55e4-49ca-b211-f57d7b1b90f6",
+  "id": "f4057210-ef07-4496-94c8-95c3b807c23c",
+  "lang": "en",
+  "name": "Goldwarden's Helm",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +0/+1.\nEquip {1}{W} ({1}{W}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "63018d1c-f7fb-44c8-bcd2-292e74ab5b54",
+  "id": "c498dbf9-c68c-400c-9349-c3c3fc8efcae",
+  "lang": "en",
+  "name": "Hexgold Hoverwings",
+  "collector_number": "14",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature has flying.\nCreatures you control that are equipped get +1/+0.\nEquip {2}{W}",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e51f89c8-3d7f-4f1a-bc35-67b92db20e10",
+  "id": "b3cf4c4f-bda6-454c-991d-429c0dca0e85",
+  "lang": "en",
+  "name": "Incisor Glider",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "Flying\nCorrupted — Whenever this creature attacks, if an opponent has three or more poison counters, creatures you control get +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9587bdb3-fb6a-47c0-898d-404bf60fcb6b",
+  "id": "d051bfc7-b402-444d-896e-c3a9562cdb0d",
+  "lang": "en",
+  "name": "Indoctrination Attendant",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature enters, you may return another permanent you control to its owner's hand. If you do, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\"",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e9c03ed6-34dd-46f7-ab41-8004348328cc",
+  "id": "9f03d6bf-cbba-4ad7-8cec-065a47f03dbe",
+  "lang": "en",
+  "name": "Infested Fleshcutter",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter.)\nEquip {2}{W}",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "14af3ec5-d90a-4560-a70a-8645765f1253",
+  "id": "b00ea7bb-705b-4669-bb2a-560bed04b14a",
+  "lang": "en",
+  "name": "Jawbone Duelist",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "Double strike\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic",
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "93c97e1a-bd7e-4307-8ada-58f53a887cf8",
+  "id": "945d283d-4592-485f-808a-6e5a721f3cf7",
+  "lang": "en",
+  "name": "Kemba, Kha Enduring",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Cat Cleric",
+  "oracle_text": "Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that creature.\nEquipped creatures you control get +1/+1.\n{3}{W}{W}: Create a 2/2 white Cat creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1f874f7f-b959-4de5-a5db-e65a90ac2f9d",
+  "id": "96ae13df-670e-49a0-99b0-baf908ac9eb4",
+  "lang": "en",
+  "name": "Leonin Lightbringer",
+  "collector_number": "20",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat Rebel",
+  "oracle_text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nAs long as this creature is equipped, it gets +1/+1.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Ward"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ee8f3dbd-6e86-46c2-9393-7da6c3c4b46d",
+  "id": "544a707d-4090-4a74-91aa-60fbd8a4ae96",
+  "lang": "en",
+  "name": "Mandible Justiciar",
+  "collector_number": "21",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Cleric",
+  "oracle_text": "Lifelink\nWhenever another artifact you control enters, this creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1fd04d9e-cf89-49ba-a932-5d278f65bf77",
+  "id": "3006ea5a-5391-41eb-b0c8-092741dca2eb",
+  "lang": "en",
+  "name": "Mirran Bardiche",
+  "collector_number": "22",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+1 and has vigilance.\nEquip {3}{W} ({3}{W}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "fe83087d-c6c1-40be-9295-baaa1c6b2db1",
+  "id": "8296a455-21d5-498e-9029-2bdf0da855a8",
+  "lang": "en",
+  "name": "Mondrak, Glory Dominus",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "If one or more tokens would be created under your control, twice that many of those tokens are created instead.\n{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on Mondrak. ({W/P} can be paid with either {W} or 2 life.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "56a55f45-2cc6-407d-b212-5619c98456d9",
+  "id": "eeebc0ab-89fb-47d5-a20f-8f1fe5e3c149",
+  "lang": "en",
+  "name": "Norn's Wellspring",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature you control dies, scry 1 and put an oil counter on this artifact.\n{1}, {T}, Remove two oil counters from this artifact: Draw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8e8875dc-72a4-47a4-bb99-ca817c177b82",
+  "id": "8c938a0f-531c-4293-a89c-c7440d5acc5d",
+  "lang": "en",
+  "name": "Orthodoxy Enforcer",
+  "collector_number": "25",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Vigilance\nThis creature gets +2/+0 as long as you control two or more artifacts.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e29bfd62-286f-4982-813f-7086573c333b",
+  "id": "0da03224-c1af-438f-96c2-b0e41e1070b7",
+  "lang": "en",
+  "name": "Ossification",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant basic land you control\nWhen this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da",
+  "id": "e18780ce-add4-4346-8028-4bc3b4099d71",
+  "lang": "en",
+  "name": "Phyrexian Vindicator",
+  "collector_number": "27",
+  "mana_cost": "{W}{W}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Flying\nIf damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6128679e-7e54-41e4-ab6e-25aeeffed49f",
+  "id": "8ee69a1f-aeed-4eb4-8987-fa720fc99715",
+  "lang": "en",
+  "name": "Planar Disruption",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact, creature, or planeswalker\nEnchanted permanent can't attack or block, and its activated abilities can't be activated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1589d90d-411a-4e77-9771-51518b2b224b",
+  "id": "472a635a-a581-4c00-89d6-464f30887944",
+  "lang": "en",
+  "name": "Plated Onslaught",
+  "collector_number": "29",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nCreatures you control get +2/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4c11bda3-903f-4b7c-9e5e-f6c5c91977cf",
+  "id": "0409bacf-b728-473d-bf9b-41fdf364e783",
+  "lang": "en",
+  "name": "Porcelain Zealot",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "At the beginning of combat on your turn, target creature you control gets +1/+1 until end of turn. If that creature has toxic, instead it gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e68fa0e6-9f55-498b-a13e-197cb30ca4aa",
+  "id": "bbc4b5ca-557e-4465-9725-9e7a15590258",
+  "lang": "en",
+  "name": "Resistance Reunited",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn.\nEquipped creatures you control gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a605864a-f46f-4ebc-8e56-ce7322c918b0",
+  "id": "ebad4fcc-4f78-48dc-b236-c78c22edc1e9",
+  "lang": "en",
+  "name": "Sinew Dancer",
+  "collector_number": "32",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "{3}{W}, {T}: Tap target creature.\nCorrupted — {W}, {T}: Tap target creature. Activate only if an opponent has three or more poison counters.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "20053847-6623-493c-8cdb-a69cda3b1577",
+  "id": "60b565da-a49b-479c-b0c4-8ff3dd20cc0b",
+  "lang": "en",
+  "name": "Skrelv, Defector Mite",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Legendary Artifact Creature — Phyrexian Mite",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nSkrelv can't block.\n{W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn. ({W/P} can be paid with either {W} or 2 life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "06d219ff-0083-4c2a-b5b3-2b84bb58f57e",
+  "id": "ffbd77ec-fc81-41d5-934f-c3dd844cb053",
+  "lang": "en",
+  "name": "Skrelv's Hive",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\"\nCorrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0594f19c-c4c2-4812-8f4d-5630fc24c47a",
+  "id": "b62c740d-260d-4dfa-b6b3-9a1527538f89",
+  "lang": "en",
+  "name": "Swooping Lookout",
+  "collector_number": "35",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "Flying, vigilance",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c14e422b-6412-45ce-8e82-d47ba61557a0",
+  "id": "8f0b3308-9c0b-4461-9094-38deec20e1bc",
+  "lang": "en",
+  "name": "Vanish into Eternity",
+  "collector_number": "36",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "This spell costs {3} more to cast if it targets a creature.\nExile target nonland permanent.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "3dd81e3e-e57a-4b6f-9043-bba0cebb3e90",
+  "id": "1f9d8d87-e32f-4ad9-8d72-d1b88cd14510",
+  "lang": "en",
+  "name": "Veil of Assimilation",
+  "collector_number": "37",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever this artifact or another artifact you control enters, target creature you control gets +1/+1 and gains vigilance until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a38828be-781e-4340-9c6f-f40b1d34773f",
+  "id": "fff13d77-8133-4328-b91e-efce229bc331",
+  "lang": "en",
+  "name": "White Sun's Twilight",
+  "collector_number": "38",
+  "mana_cost": "{X}{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain X life. Create X 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and \"This token can't block.\" If X is 5 or more, destroy all other creatures. (Players dealt combat damage by a creature with toxic 1 also get a poison counter.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "79ab207f-e7ff-4236-b260-5a109a73fbed",
+  "id": "3a419ba1-7bd3-48e3-8f88-d9f833b25d6d",
+  "lang": "en",
+  "name": "Zealot's Conviction",
+  "collector_number": "39",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets +1/+1.\nCorrupted — As long as an opponent has three or more poison counters, enchanted creature gets an additional +1/+0 and has first strike.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant",
+   "Corrupted",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ed9c488a-9d44-4d2d-bcf8-81352193b8c2",
+  "id": "57551332-e2a4-4e6a-9bd8-e3a9baafcd17",
+  "lang": "en",
+  "name": "Aspirant's Ascent",
+  "collector_number": "40",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gets +1/+3 and gains flying and toxic 1. (Players dealt combat damage by that creature also get a poison counter.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "af22ed78-7054-4f5c-84ab-2a274c3d47fb",
+  "id": "c66988ca-29d5-45ea-8d68-c8e0e4c3ffb1",
+  "lang": "en",
+  "name": "Atmosphere Surgeon",
+  "collector_number": "41",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "Whenever you cast a noncreature spell, put an oil counter on this creature.\nRemove an oil counter from this creature: Target creature gains flying until end of turn. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "bfecd486-8326-426b-ac2b-54946f6ae707",
+  "id": "277aeb73-4c7c-4132-b9f9-55181d57e75d",
+  "lang": "en",
+  "name": "Blade of Shared Souls",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that creature become a copy of another target creature you control.\nEquip {2}",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "11e637b4-6ce0-4514-98d6-02a2d073f73b",
+  "id": "3a836e6b-6854-4f6f-bc78-2da1fd4dd224",
+  "lang": "en",
+  "name": "Blue Sun's Twilight",
+  "collector_number": "43",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature with mana value X or less. If X is 5 or more, create a token that's a copy of that creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "57b37690-0fb6-4e78-9210-4a529a6ade7c",
+  "id": "ba9d9d26-0c76-4a09-aa25-b32854e70c0b",
+  "lang": "en",
+  "name": "Bring the Ending",
+  "collector_number": "44",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {2}.\nCorrupted — Counter that spell instead if its controller has three or more poison counters.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6d16c2fa-4118-4b81-92ca-6c8e9efe03b6",
+  "id": "a94378a2-cbde-4adf-b889-43e90fc6ba28",
+  "lang": "en",
+  "name": "Chrome Prowler",
+  "collector_number": "45",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Cat",
+  "oracle_text": "Flash\nWhen this creature enters, tap target creature an opponent controls.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6ebbf025-2996-46f2-ac23-992909251525",
+  "id": "f932ddd3-beb4-4dc8-8c15-e1c9c2276986",
+  "lang": "en",
+  "name": "Distorted Curiosity",
+  "collector_number": "46",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Corrupted — This spell costs {2} less to cast if an opponent has three or more poison counters.\nDraw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1f0bb053-4967-4289-b2b1-f6309f2eca7d",
+  "id": "65a2fcc9-2317-48a1-a5eb-234fb3300364",
+  "lang": "en",
+  "name": "Encroaching Mycosynth",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d1faaa3e-8e99-48e9-bb04-98bd46b7217c",
+  "id": "611497d2-83df-4c69-bbeb-6a807c686bc4",
+  "lang": "en",
+  "name": "Escaped Experiment",
+  "collector_number": "48",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Beast",
+  "oracle_text": "Whenever this creature attacks, target creature an opponent controls gets -X/-0 until end of turn, where X is the number of artifacts you control.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "2ee08dcd-5558-45be-b619-8a550f3865ad",
+  "id": "e508ae5d-ffb5-4480-be90-a4394954b559",
+  "lang": "en",
+  "name": "Experimental Augury",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7270b5b6-a571-4e6d-91de-03f7cc035b3c",
+  "id": "7cc4246b-ff59-44b2-acff-c0bb6e4cd6ac",
+  "lang": "en",
+  "name": "Eye of Malcator",
+  "collector_number": "50",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\nWhenever another artifact you control enters, this artifact becomes a 4/4 Phyrexian Eye artifact creature until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ec1fcec2-ba7a-44d7-b251-22a7cd417493",
+  "id": "272c9888-ef13-4d47-a4bc-f5239b357a1b",
+  "lang": "en",
+  "name": "Font of Progress",
+  "collector_number": "51",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with two oil counters on it.\n{3}, {T}: Target player mills X cards, where X is the number of oil counters on this artifact.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "aa9bde06-098c-41b3-b816-49daacc02c50",
+  "id": "63517062-77da-4b60-aa24-f91553a81bed",
+  "lang": "en",
+  "name": "Gitaxian Anatomist",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "When this creature enters, you may tap it. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6096b221-7b6e-4528-8b5d-8ad0fcef3fba",
+  "id": "4f5e95f8-c04d-405f-bba4-e83a8f6bf463",
+  "lang": "en",
+  "name": "Gitaxian Raptor",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nThis creature enters with three oil counters on it.\nRemove an oil counter from this creature: This creature gets +1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "bcbb318d-0ebc-48a2-afd7-69cf5351893d",
+  "id": "c22aaaec-bad5-43e9-8e92-9c4bde95fcfd",
+  "lang": "en",
+  "name": "Glistener Seer",
+  "collector_number": "54",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Advisor",
+  "oracle_text": "This creature enters with three oil counters on it.\n{T}, Remove an oil counter from this creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e82f46f3-143b-46ae-ab5d-4aa177437a64",
+  "id": "7f516ee6-8f7b-40b2-82e5-9c4ea3e0a355",
+  "lang": "en",
+  "name": "Ichor Synthesizer",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "Whenever you cast a noncreature spell, put an oil counter on this creature.\nAs long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9fc7aba7-eda2-4134-9c10-31ee35201b72",
+  "id": "2c093ce0-2561-4847-ab58-f6f1650d743e",
+  "lang": "en",
+  "name": "Ichormoon Gauntlet",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Planeswalkers you control have \"[0]: Proliferate\" and \"[−12]: Take an extra turn after this one.\"\nWhenever you cast a noncreature spell, choose a counter on target permanent. Put an additional counter of that kind on that permanent.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "03dafab4-841f-41cb-8f2e-8188f5177837",
+  "id": "64e6a8d1-ae75-45bd-af62-9a622620cb5c",
+  "lang": "en",
+  "name": "Jace, the Perfected Mind",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}{U/P}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "Compleated ({U/P} can be paid with {U} or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n+1: Until your next turn, up to one target creature gets -3/-0.\n−2: Target player mills three cards. Then if a graveyard has twenty or more cards in it, you draw three cards. Otherwise, you draw a card.\n−X: Target player mills three times X cards.",
+  "loyalty": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill",
+   "Compleated"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b0493924-dc6d-4655-865f-7e9b40f547ea",
+  "id": "95a7e5ff-ba81-4b45-933e-0ac747525ab8",
+  "lang": "en",
+  "name": "Malcator's Watcher",
+  "collector_number": "58",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Drone",
+  "oracle_text": "Flying, vigilance\nWhen this creature dies, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "26d6a089-b867-4b89-be8e-2ad11bff0d64",
+  "id": "f0d392b2-1dac-432d-930c-66b238f7512b",
+  "lang": "en",
+  "name": "Meldweb Curator",
+  "collector_number": "59",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "When this creature enters, put up to one target instant or sorcery card from your graveyard on top of your library.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b66dd751-fef7-4310-9c09-8d1b1fc78fef",
+  "id": "c5efd9b5-05e5-440f-b28c-658e461cf644",
+  "lang": "en",
+  "name": "Meldweb Strider",
+  "collector_number": "60",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Vigilance\nThis Vehicle enters with an oil counter on it.\nRemove an oil counter from this Vehicle: It becomes an artifact creature until end of turn.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5b90f8ed-84b2-4306-9dfa-b5654ea0e4cd",
+  "id": "cf28c75d-1fb3-44cc-b651-5b2830e22add",
+  "lang": "en",
+  "name": "Mercurial Spelldancer",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Rogue",
+  "oracle_text": "This creature can't be blocked.\nWhenever you cast a noncreature spell, put an oil counter on this creature.\nWhenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "195ab0c7-0848-4803-a299-9155e1f56a85",
+  "id": "dac28e27-78aa-48b1-96fa-edca1fbcfb77",
+  "lang": "en",
+  "name": "Mesmerizing Dose",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4d0760fb-4e04-4f29-a268-14c13c30232d",
+  "id": "7f4ad1cb-4bbb-4485-b322-0b003f06d034",
+  "lang": "en",
+  "name": "Mindsplice Apparatus",
+  "collector_number": "63",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Flash\nAt the beginning of your upkeep, put an oil counter on this artifact.\nInstant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d91b3c6f-f8a1-4859-90ca-22cd79517552",
+  "id": "360ca37b-5bbd-4923-a493-7674786a36af",
+  "lang": "en",
+  "name": "Minor Misstep",
+  "collector_number": "64",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value 1 or less.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "3f661b58-e8ca-412c-bdac-af151162de12",
+  "id": "ac625f30-ed91-4b21-ada8-aaa5b2ad79b8",
+  "lang": "en",
+  "name": "Prologue to Phyresis",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Each opponent gets a poison counter.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b3e3d037-992b-4718-913d-7ab509d2047e",
+  "id": "bad0e96a-b4cc-4439-aab9-731a1036145d",
+  "lang": "en",
+  "name": "Quicksilver Fisher",
+  "collector_number": "66",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Drake",
+  "oracle_text": "Flying\nWhen this creature enters, draw a card, then discard a card.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "25781dc5-d6ea-4273-9fe3-06a8808b3718",
+  "id": "c7ce5296-f28f-4105-9c79-b9c63ea720e7",
+  "lang": "en",
+  "name": "Reject Imperfection",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. If that spell's mana value was 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "fbc7350c-d392-44bf-92f7-8dd4743a73b4",
+  "id": "d326bff1-5370-4817-8370-6da87a061058",
+  "lang": "en",
+  "name": "Serum Snare",
+  "collector_number": "68",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent to its owner's hand. If that permanent had mana value 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c2c7a9c2-28f8-4cf0-a042-420f6a4ba8bd",
+  "id": "daa20112-2955-439d-8802-3a228ba0832e",
+  "lang": "en",
+  "name": "Tamiyo's Immobilizer",
+  "collector_number": "69",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with four oil counters on it.\n{T}, Remove an oil counter from this artifact: Tap target artifact or creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d9356199-4ce3-44fa-9463-90fc134088f9",
+  "id": "0edb2d01-9a94-410c-8ab7-ca1b404ab5f0",
+  "lang": "en",
+  "name": "Tamiyo's Logbook",
+  "collector_number": "70",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{5}{U}, {T}: Draw a card. This ability costs {1} less to activate for each other artifact you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8",
+  "id": "f1d4b157-2c77-4355-8c65-78dec9d44c85",
+  "lang": "en",
+  "name": "Tekuthal, Inquiry Dominus",
+  "collector_number": "71",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "Flying\nIf you would proliferate, proliferate twice instead.\n{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "eac94269-4baa-4b8e-a0fd-d6b227d1cde3",
+  "id": "67f0a63e-0866-423e-b917-fc7c71063021",
+  "lang": "en",
+  "name": "Thrummingbird",
+  "collector_number": "72",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Bird Horror",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4a60db66-0347-4efc-8507-ab7ed8d984fe",
+  "id": "f912c4ec-08e9-4524-a2ba-98f6dfabdc18",
+  "lang": "en",
+  "name": "Transplant Theorist",
+  "collector_number": "73",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Artificer",
+  "oracle_text": "Whenever this creature or another artifact you control enters, you may draw a card. If you do, discard a card.\n{2}: Put target card from your graveyard on the bottom of your library.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4fe38c9e-6fa0-4e05-9d3f-8fd635c457fb",
+  "id": "f442442d-2e5d-4913-82d8-bab2f31541f8",
+  "lang": "en",
+  "name": "Trawler Drake",
+  "collector_number": "74",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Drake",
+  "oracle_text": "Flying\nThis creature enters with an oil counter on it.\nThis creature gets +1/+1 for each oil counter on it.\nWhenever you cast a noncreature spell, put an oil counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "54c18f09-5c5a-46e7-9f66-ff91bc12537c",
+  "id": "164b07e6-48ba-4789-bd8f-7cada1fec8a9",
+  "lang": "en",
+  "name": "Unctus, Grand Metatect",
+  "collector_number": "75",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact Creature — Phyrexian Vedalken",
+  "oracle_text": "Other blue creatures you control have \"Whenever this creature becomes tapped, draw a card, then discard a card.\"\nOther artifact creatures you control get +1/+1.\n{U/P}: Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types. Activate only as a sorcery. ({U/P} can be paid with either {U} or 2 life.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "998d8d8a-743d-43f9-8e9b-42460f170243",
+  "id": "30225e40-4bde-4e2e-b0f0-48ed16aebafd",
+  "lang": "en",
+  "name": "Unctus's Retrofitter",
+  "collector_number": "76",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Artificer",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature enters, up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 for as long as this creature remains on the battlefield.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "cf6ff089-63d7-4a98-b95d-2837c017a866",
+  "id": "cd244359-781e-4e1d-946d-243664f40c7c",
+  "lang": "en",
+  "name": "Vivisurgeon's Insight",
+  "collector_number": "77",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ca130ba1-a4a8-4225-9799-75d56bac6fb3",
+  "id": "a895f63f-3c59-4249-9346-55ef489944fc",
+  "lang": "en",
+  "name": "Watchful Blisterzoa",
+  "collector_number": "78",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Jellyfish",
+  "oracle_text": "Flying\nThis creature enters with an oil counter on it.\nWhen this creature dies, draw cards equal to the number of oil counters on it.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b46351cf-73c7-493c-b8a7-5d7bedc8b205",
+  "id": "43c9005c-0574-4b75-8dbf-0a6641c3ae33",
+  "lang": "en",
+  "name": "Ambulatory Edifice",
+  "collector_number": "79",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "When this creature enters, you may pay 2 life. When you do, target creature gets -1/-1 until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a75087aa-41bd-4e0f-a118-61b5209356f5",
+  "id": "be5d0b95-ec12-4e8e-99a0-7aca457f9107",
+  "lang": "en",
+  "name": "Annihilating Glare",
+  "collector_number": "80",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\nDestroy target creature or planeswalker.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "402c3afe-7041-41a3-8fcd-64a060c12d4a",
+  "id": "f7dc55a8-290f-4666-90ce-aa632e87c5e7",
+  "lang": "en",
+  "name": "Anoint with Affliction",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature if it has mana value 3 or less.\nCorrupted — Exile that creature instead if its controller has three or more poison counters.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9188031e-1c24-4981-a3d2-461a2bf917b6",
+  "id": "86b0edaf-8cfd-4508-9554-6f0fddc2dfc4",
+  "lang": "en",
+  "name": "Archfiend of the Dross",
+  "collector_number": "82",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Demon",
+  "oracle_text": "Flying\nThis creature enters with four oil counters on it.\nAt the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game.\nWhenever a creature an opponent controls dies, its controller loses 2 life.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "83bf5610-a798-4508-88d2-c60d96f60d23",
+  "id": "dfb81cb1-ac56-4803-a962-359854a447df",
+  "lang": "en",
+  "name": "Bilious Skulldweller",
+  "collector_number": "83",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "Deathtouch\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "af105cda-1f7c-4868-9407-a97c46bd762d",
+  "id": "e5bb4def-c67c-44c2-b3b2-8c53a077432d",
+  "lang": "en",
+  "name": "Black Sun's Twilight",
+  "collector_number": "84",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Up to one target creature gets -X/-X until end of turn. If X is 5 or more, return a creature card with mana value X or less from your graveyard to the battlefield tapped.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b0102259-7a2c-470e-b04b-4a1f615d057c",
+  "id": "9255cd01-a611-4fec-b9ec-b271687740ba",
+  "lang": "en",
+  "name": "Blightbelly Rat",
+  "collector_number": "85",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Rat",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic",
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c42833e6-3e42-4bd6-acbc-d8e284e9833e",
+  "id": "b83f4e41-a5f5-4929-9816-06dc1c228474",
+  "lang": "en",
+  "name": "Bonepicker Skirge",
+  "collector_number": "86",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Imp",
+  "oracle_text": "Flying\nCorrupted — As long as an opponent has three or more poison counters, this creature has deathtouch and lifelink.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "864fc52a-e9f4-4254-901e-b949d96b34eb",
+  "id": "e0328d43-ae9b-462a-a1e5-8ed408eea1a7",
+  "lang": "en",
+  "name": "Chittering Skitterling",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Rat",
+  "oracle_text": "Corrupted — Sacrifice an artifact or creature: Draw a card. Activate only if an opponent has three or more poison counters and only once each turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4c27b7cd-dcbf-45a7-9e15-a6d8dfd3a087",
+  "id": "e3f571b5-ce50-4856-a151-fe6610d27bca",
+  "lang": "en",
+  "name": "Cruel Grimnarch",
+  "collector_number": "88",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Deathtouch\nWhen this creature enters, each opponent discards a card. For each opponent who can't, you gain 4 life.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5707c278-dab9-43bc-b3a3-a6b7923511f4",
+  "id": "b3890961-d636-4ccc-9c42-2088a8531c9b",
+  "lang": "en",
+  "name": "Cutthroat Centurion",
+  "collector_number": "89",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Warrior",
+  "oracle_text": "Sacrifice another artifact or creature: This creature gets +2/+2 until end of turn. Activate only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "51780f71-bf60-4208-94ea-76fa84790fb6",
+  "id": "6bc26bca-c4d8-4e8b-a96a-9529fc2daed7",
+  "lang": "en",
+  "name": "Drivnod, Carnage Dominus",
+  "collector_number": "90",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\n{B/P}{B/P}, Exile three creature cards from your graveyard: Put an indestructible counter on Drivnod. ({B/P} can be paid with either {B} or 2 life.)",
+  "power": "8",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e4912bc3-bee9-4a2f-a13e-3a99018f8a65",
+  "id": "bf148ef4-0ed7-4fbe-8ab6-01dd3981c8d3",
+  "lang": "en",
+  "name": "Drown in Ichor",
+  "collector_number": "91",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets -4/-4 until end of turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+  "id": "3557e601-9b71-4ce9-9047-1a8baa72e574",
+  "lang": "en",
+  "name": "Duress",
+  "collector_number": "92",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "405a2cf9-62a0-460c-bf2a-ce4c351b61ce",
+  "id": "9f013a1a-d4b9-4380-9802-c299ee6c4492",
+  "lang": "en",
+  "name": "Feed the Infection",
+  "collector_number": "93",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw three cards and you lose 3 life.\nCorrupted — Each opponent who has three or more poison counters loses 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8e33d6e5-30a2-48b4-826c-09aa75bbba27",
+  "id": "0b2a32c9-f0ae-4ae4-a5c5-72bea05018fb",
+  "lang": "en",
+  "name": "Fleshless Gladiator",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Skeleton",
+  "oracle_text": "Corrupted — {2}{B}: Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activate only if an opponent has three or more poison counters.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b868de48-3271-4f33-94a4-3dd9b67dd72c",
+  "id": "c26e18be-81a1-4645-866a-fae5c2fdf7c9",
+  "lang": "en",
+  "name": "Geth, Thane of Contracts",
+  "collector_number": "95",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Zombie",
+  "oracle_text": "Other creatures you control get -1/-1.\n{1}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains \"If this creature would leave the battlefield, exile it instead of putting it anywhere else.\" Activate only as a sorcery.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d9e48750-d930-4095-abf0-dec2ac53be81",
+  "id": "28f48394-c6aa-4453-954a-68195d9bd6ea",
+  "lang": "en",
+  "name": "Gulping Scraptrap",
+  "collector_number": "96",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "When this creature enters or dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "66051196-53ea-4461-b241-205df9395b3b",
+  "id": "0a10f284-b043-4307-bdc7-6dad47cc9221",
+  "lang": "en",
+  "name": "Infectious Inquiry",
+  "collector_number": "97",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw two cards and you lose 2 life. Each opponent gets a poison counter.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c017f54c-e4c0-411e-b8c1-eb20b1b86c56",
+  "id": "f16e282d-8941-46c7-a974-c05b6f73c964",
+  "lang": "en",
+  "name": "Karumonix, the Rat King",
+  "collector_number": "98",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Rat",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nOther Rats you control have toxic 1.\nWhen Karumonix enters, look at the top five cards of your library. You may reveal any number of Rat cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in a random order.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ff58459a-0015-4012-86c0-580da4e02676",
+  "id": "6ac8cd7c-992f-4953-b5bf-42e5a9ff09ad",
+  "lang": "en",
+  "name": "Necrogen Communion",
+  "collector_number": "99",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nEnchanted creature has toxic 2. (Players dealt combat damage by it also get two poison counters.)\nWhen enchanted creature dies, return that card to the battlefield under your control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "41dd7ec7-a238-4723-a244-9a112d4fbfd2",
+  "id": "72af72d2-5995-4cad-82f1-e2d0c465d6f1",
+  "lang": "en",
+  "name": "Necrosquito",
+  "collector_number": "100",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "Flying\nThis creature enters with two oil counters on it.\nThis creature gets +1/+1 for each oil counter on it.\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c9daff24-1af8-4133-bff1-e0e4d1042db4",
+  "id": "a99fe9a8-d9e7-4286-81a1-adfb753e4741",
+  "lang": "en",
+  "name": "Nimraiser Paladin",
+  "collector_number": "101",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Knight",
+  "oracle_text": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhen this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "be4499e6-616a-4c11-b37e-9201d2492682",
+  "id": "b0aac10a-6d47-4a6c-8a10-2b7c06f3ff32",
+  "lang": "en",
+  "name": "Offer Immortality",
+  "collector_number": "102",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains deathtouch and indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1b27303b-756e-45b9-956f-6bbbd83d31ab",
+  "id": "947a1e44-3485-4e24-a34d-6c318584743c",
+  "lang": "en",
+  "name": "Pestilent Syphoner",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ee579a32-a048-4335-b966-231ba731cdea",
+  "id": "54f69d43-de01-46a8-b102-b47e23e0e947",
+  "lang": "en",
+  "name": "Phyrexian Arena",
+  "collector_number": "104",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you draw a card and lose 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "41820f91-27cf-41c0-bb5e-9adf6845a6a4",
+  "id": "67a9c38b-6b3a-4056-a87c-fc48446f854f",
+  "lang": "en",
+  "name": "Phyrexian Obliterator",
+  "collector_number": "105",
+  "mana_cost": "{B}{B}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Trample\nWhenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "90109cb4-1e16-4d54-9332-b5fb1e71042c",
+  "id": "ce7e1e9b-ad7f-4f4c-bdb5-2ccb6f147037",
+  "lang": "en",
+  "name": "Ravenous Necrotitan",
+  "collector_number": "106",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Corrupted — When this creature enters, sacrifice a creature unless an opponent has three or more poison counters.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "cf4a3b1a-4b87-473e-be1f-3aa3da45c28e",
+  "id": "8de80f71-82b5-499c-afc0-6bbae6b896ad",
+  "lang": "en",
+  "name": "Scheming Aspirant",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Advisor",
+  "oracle_text": "Whenever you proliferate, each opponent loses 2 life and you gain 2 life.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "217062f5-96f1-454c-9507-17f34ef37070",
+  "id": "a9225cc3-90f0-448f-a8d9-7c6c2796d077",
+  "lang": "en",
+  "name": "Sheoldred's Edict",
+  "collector_number": "108",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a7df9a4e-d556-4345-9884-0724a3f9d5f8",
+  "id": "8c6b818f-6912-4ea1-a35a-c8cd7ee9aead",
+  "lang": "en",
+  "name": "Sheoldred's Headcleaver",
+  "collector_number": "109",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "Menace\nToxic 2 (Players dealt combat damage by this creature also get two poison counters.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic",
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6b1f750c-0f01-4b1c-ad8f-260e26fbbfea",
+  "id": "cdbbcbe1-5317-455e-8d71-a4e2ad0addfc",
+  "lang": "en",
+  "name": "Stinging Hivemaster",
+  "collector_number": "110",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Warlock",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\"",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ce0f6cd6-35d5-4f52-b81e-6d15e3bf916e",
+  "id": "a5424859-628a-4c19-acd0-0c63c21c8338",
+  "lang": "en",
+  "name": "Testament Bearer",
+  "collector_number": "111",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "When this creature dies, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "03e59169-d8f8-40da-b5f7-645d16365e7b",
+  "id": "3a2aeaeb-7853-4588-8a5e-cfd997ba8515",
+  "lang": "en",
+  "name": "Vat Emergence",
+  "collector_number": "112",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "10c31317-71e8-42e0-85e0-3e64bd0c3dd3",
+  "id": "20a961ea-0639-4f5d-8cf4-f909c59a4ae1",
+  "lang": "en",
+  "name": "Vat of Rebirth",
+  "collector_number": "113",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.\n{2}{B}, {T}, Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b2f2645f-5f74-456a-bd02-83169d8b8a7e",
+  "id": "4c4a3119-c70a-46ff-8ede-6356f2b7bc13",
+  "lang": "en",
+  "name": "Vraan, Executioner Thane",
+  "collector_number": "114",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Phyrexian Vampire",
+  "oracle_text": "Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "05d09c55-f551-4cb4-a8d2-4811dccc848d",
+  "id": "f59f2b07-47ad-4efd-ae8c-1c04b9265024",
+  "lang": "en",
+  "name": "Vraska, Betrayal's Sting",
+  "collector_number": "115",
+  "mana_cost": "{4}{B}{B/P}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Vraska",
+  "oracle_text": "Compleated ({B/P} can be paid with {B} or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n0: You draw a card and lose 1 life. Proliferate.\n−2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.\n−9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
+  "loyalty": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate",
+   "Compleated"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "33fd9192-3e9b-4d3a-92aa-06de29d449df",
+  "id": "0173b7b4-2832-4943-ba45-8ba498d7a056",
+  "lang": "en",
+  "name": "Vraska's Fall",
+  "collector_number": "116",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Each opponent sacrifices a creature or planeswalker of their choice and gets a poison counter.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "23c2cdc9-2b16-423a-b932-2daadeb1021b",
+  "id": "58d287e8-5297-415a-97d5-02002470c52b",
+  "lang": "en",
+  "name": "Whisper of the Dross",
+  "collector_number": "117",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "477374dc-042c-48f7-9ebe-99c15d8ae04f",
+  "id": "6d75e1f4-bd63-428e-8e6e-131594b3ba44",
+  "lang": "en",
+  "name": "All Will Be One",
+  "collector_number": "118",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d4df1710-7402-45a7-966f-b51ddc087fbe",
+  "id": "3b92f866-2522-4f2a-a5ca-7d01ad79b927",
+  "lang": "en",
+  "name": "Awaken the Sleeper",
+  "collector_number": "119",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If it's equipped, you may destroy all Equipment attached to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a7ee67a6-0ac7-4079-a947-4e52d09ace8e",
+  "id": "c9b3b785-396e-4240-bfa3-58ab53497686",
+  "lang": "en",
+  "name": "Axiom Engraver",
+  "collector_number": "120",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "This creature enters with two oil counters on it.\n{T}, Remove an oil counter from this creature, Discard a card: Draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "93c2b91d-7d4e-483c-a11f-4a525f881503",
+  "id": "de1d02d1-91dc-47d6-bdbe-87602428abfb",
+  "lang": "en",
+  "name": "Barbed Batterfist",
+  "collector_number": "121",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +1/-1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "644c785d-3061-44bc-9f78-bc939c565bf4",
+  "id": "2d6cf933-73fe-4e79-8d0b-29dc0f18b25d",
+  "lang": "en",
+  "name": "Bladegraft Aspirant",
+  "collector_number": "122",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "Menace\nEquipment spells you cast cost {1} less to cast.\nActivated abilities of Equipment you control that target this creature cost {1} less to activate.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6344c96a-efa5-4125-8219-d333228391cf",
+  "id": "d6bfc16a-2871-40a4-b279-636b80491a06",
+  "lang": "en",
+  "name": "Blazing Crescendo",
+  "collector_number": "123",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+1 until end of turn.\nExile the top card of your library. Until the end of your next turn, you may play that card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4854a41e-db49-462f-ae57-0ba4005bae75",
+  "id": "3553dcef-7b99-49d5-b071-06b894696952",
+  "lang": "en",
+  "name": "Cacophony Scamp",
+  "collector_number": "124",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Goblin Warrior",
+  "oracle_text": "Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nWhen this creature dies, it deals damage equal to its power to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "eb7b024c-da9b-4544-8648-0ac0395cf7fc",
+  "id": "23afca1a-62a8-497f-994f-ceb479d020ba",
+  "lang": "en",
+  "name": "Capricious Hellraiser",
+  "collector_number": "125",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Dragon",
+  "oracle_text": "This spell costs {3} less to cast if you have nine or more cards in your graveyard.\nFlying\nWhen this creature enters, exile three cards at random from your graveyard. Choose a noncreature, nonland card from among them and copy it. You may cast the copy without paying its mana cost.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "f6b499d5-0e39-46ce-9de9-f64a2cc2cb32",
+  "id": "5668699d-8df8-426b-a04a-99cfe55e570b",
+  "lang": "en",
+  "name": "Chimney Rabble",
+  "collector_number": "126",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Goblin Warrior",
+  "oracle_text": "Haste\nWhen this creature enters, create a 1/1 red Phyrexian Goblin creature token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9d1c5987-3572-4bf9-b01c-eb6e98a7da77",
+  "id": "0c117239-8e40-4e7e-ab1b-82f2ddf55cf4",
+  "lang": "en",
+  "name": "Churning Reservoir",
+  "collector_number": "127",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, put an oil counter on another target nontoken artifact or creature you control.\n{2}, {T}: Create a 1/1 red Phyrexian Goblin creature token. Activate only if an oil counter was removed from a permanent you controlled this turn or a permanent with an oil counter on it was put into a graveyard this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4cd4c6da-a84e-4cba-893b-799a7cb5c411",
+  "id": "5456b036-231e-4a64-b060-0709f5254664",
+  "lang": "en",
+  "name": "Dragonwing Glider",
+  "collector_number": "128",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+2 and has flying and haste.\nEquip {3}{R}{R}",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "754e5238-00a2-45fa-9b20-40980b73f1cc",
+  "id": "a6e8d7b9-ff5e-48ae-9e38-d2b6a45b119b",
+  "lang": "en",
+  "name": "Exuberant Fuseling",
+  "collector_number": "129",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Goblin Warrior",
+  "oracle_text": "Trample\nThis creature gets +1/+0 for each oil counter on it.\nWhen this creature enters and whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "fa519a46-11ab-4ab8-9286-904ce2746c03",
+  "id": "c4c2c914-e9a7-450b-88d9-8885fe0f6643",
+  "lang": "en",
+  "name": "Forgehammer Centurion",
+  "collector_number": "130",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.\nWhenever this creature attacks, you may remove two oil counters from it. When you do, target creature can't block this turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e4a96cc7-8a4f-4007-8477-e1f30720db7b",
+  "id": "2c83600d-ea4d-4219-8dbb-34c4215a2005",
+  "lang": "en",
+  "name": "Free from Flesh",
+  "collector_number": "131",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 until end of turn. Put two oil counters on it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "606af824-e711-4957-99c0-d02b0f6c729d",
+  "id": "65e5fc08-7a04-4bba-81ba-990889cae96a",
+  "lang": "en",
+  "name": "Furnace Punisher",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "Menace\nAt the beginning of each player's upkeep, this creature deals 2 damage to that player unless they control two or more basic lands.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "85488433-3c23-4a29-b063-53dba71f26c4",
+  "id": "aa625ab0-1e79-4497-a5da-98fe1abfd024",
+  "lang": "en",
+  "name": "Furnace Strider",
+  "collector_number": "133",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "This creature enters with two oil counters on it.\nRemove an oil counter from this creature: Target creature you control gains haste until end of turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "66465bc1-4a34-4951-be53-57f90002976a",
+  "id": "a3e4efa6-5783-4a51-99c6-116d1a8f01cf",
+  "lang": "en",
+  "name": "Gleeful Demolition",
+  "collector_number": "134",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact. If you controlled that artifact, create three 1/1 red Phyrexian Goblin creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ffd666c7-a8ca-4467-8733-878efb127268",
+  "id": "0380a4c9-a5d3-465f-8584-e546b54f91e0",
+  "lang": "en",
+  "name": "Hazardous Blast",
+  "collector_number": "135",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Hazardous Blast deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c43b176a-9001-4fe4-bd9b-809880134067",
+  "id": "f22108ec-28f0-44d3-ba6b-3075f5f6bc65",
+  "lang": "en",
+  "name": "Hexgold Halberd",
+  "collector_number": "136",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nDuring your turn, equipped creature has first strike and trample.\nEquip {2}{R}",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "573a3afb-3a2a-41b7-ac1a-9685b90bffa3",
+  "id": "0ec44465-68d4-4dca-a313-7f2ab0ce2e63",
+  "lang": "en",
+  "name": "Hexgold Slash",
+  "collector_number": "137",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Hexgold Slash deals 2 damage to target creature. If that creature has toxic, Hexgold Slash deals 4 damage to that creature instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "2c75b870-263b-41ab-9ece-6e3845bc3d8d",
+  "id": "6528e012-4091-4722-b706-c51772676167",
+  "lang": "en",
+  "name": "Koth, Fire of Resistance",
+  "collector_number": "138",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Koth",
+  "oracle_text": "+2: Search your library for a basic Mountain card, reveal it, put it into your hand, then shuffle.\n−3: Koth deals damage to target creature equal to the number of Mountains you control.\n−7: You get an emblem with \"Whenever a Mountain you control enters, this emblem deals 4 damage to any target.\"",
+  "loyalty": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e1a41091-6ff1-42bb-b248-90040107efe1",
+  "id": "f7155c42-a824-4bbe-9f7a-fa01e7625fd6",
+  "lang": "en",
+  "name": "Kuldotha Cackler",
+  "collector_number": "139",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Hyena",
+  "oracle_text": "Trample\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of permanents you control with oil counters on them.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "85d025d9-158d-4bf1-b3b2-361f3fe59663",
+  "id": "2e6af42f-35ec-432f-9879-2a0fb938a9f6",
+  "lang": "en",
+  "name": "Magmatic Sprinter",
+  "collector_number": "140",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "Haste\nWhen this creature enters, put two oil counters on target artifact or creature you control.\nAt the beginning of your end step, return this creature to its owner's hand unless you remove two oil counters from it.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "af05cc39-725b-4535-919a-ddbcb89c2210",
+  "id": "d2e3291b-de5c-4a10-9915-2cd2d84a815c",
+  "lang": "en",
+  "name": "Molten Rebuke",
+  "collector_number": "141",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one or both —\n• Molten Rebuke deals 5 damage to target creature or planeswalker.\n• Destroy target Equipment.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a84cc828-8d1b-4e61-a13f-60124e2ee35f",
+  "id": "98395039-1353-4fa8-b51d-c4e1cadf9263",
+  "lang": "en",
+  "name": "Nahiri's Sacrifice",
+  "collector_number": "142",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature with mana value X.\nNahiri's Sacrifice deals X damage divided as you choose among any number of target creatures.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "f308a1de-94a6-4f9f-8f46-6f2018959b40",
+  "id": "7177431e-5cc4-4ecd-8848-f51903289072",
+  "lang": "en",
+  "name": "Oxidda Finisher",
+  "collector_number": "143",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Ogre Rebel",
+  "oracle_text": "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nTrample",
+  "power": "7",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Affinity",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a35b7fd3-fdef-4414-b720-978f7ce70bff",
+  "id": "cd37d1b1-70ce-466e-890d-36be82433035",
+  "lang": "en",
+  "name": "Rebel Salvo",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nRebel Salvo deals 5 damage to target creature or planeswalker. That permanent loses indestructible until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Affinity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "21c77cdb-9ba1-4621-b096-7eb94c076cef",
+  "id": "7cac1827-69af-469d-b88c-fb9f2f33866a",
+  "lang": "en",
+  "name": "Red Sun's Twilight",
+  "collector_number": "145",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy up to X target artifacts. If X is 5 or more, for each artifact destroyed this way, create a token that's a copy of it. Those tokens gain haste. Exile them at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "419e9ab0-fe79-4a4f-8bcb-fe4e5373e292",
+  "id": "6249aabe-8f21-4257-9e04-ceffd44d42a5",
+  "lang": "en",
+  "name": "Resistance Skywarden",
+  "collector_number": "146",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ogre Rebel",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nMenace (This creature can't be blocked except by two or more creatures.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach",
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8cac286c-1a17-4ee1-9858-d7a2f8c09037",
+  "id": "7f04c2e5-9100-439a-9aa4-28d388518e4a",
+  "lang": "en",
+  "name": "Sawblade Scamp",
+  "collector_number": "147",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Haste\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{T}, Remove an oil counter from this creature: It deals 1 damage to each opponent.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b400536c-ea8b-4237-90da-1d3ac139881d",
+  "id": "a6147bdc-4e02-48be-9ab9-c212f70d9194",
+  "lang": "en",
+  "name": "Shrapnel Slinger",
+  "collector_number": "148",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Beast",
+  "oracle_text": "When this creature enters, you may sacrifice a creature. When you do, destroy target artifact an opponent controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "72062fb6-0329-424d-936a-882b638d6d57",
+  "id": "2b7dadf0-7323-403e-b353-33c121bdb0db",
+  "lang": "en",
+  "name": "Slobad, Iron Goblin",
+  "collector_number": "149",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Goblin Artificer",
+  "oracle_text": "{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value. Spend this mana only to cast artifact spells or activate abilities of artifacts.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "895f23a2-55b7-4cc0-8939-2efaaf097e6f",
+  "id": "c3a0c7f3-7fb9-43de-a9af-96532c31e5ed",
+  "lang": "en",
+  "name": "Solphim, Mayhem Dominus",
+  "collector_number": "150",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals double that damage to that player or permanent instead.\n{1}{R/P}{R/P}, Discard two cards: Put an indestructible counter on Solphim. ({R/P} can be paid with either {R} or 2 life.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1cb0610b-a731-42c2-b93f-0a29f63cebf4",
+  "id": "1efd4ae5-0076-46a0-a113-58cfff53144f",
+  "lang": "en",
+  "name": "Thrill of Possibility",
+  "collector_number": "151",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a09c134b-7802-4526-9250-ec5cc637d9c0",
+  "id": "b3ef034f-37e5-4baa-a7a9-5fd0de792535",
+  "lang": "en",
+  "name": "Urabrask's Anointer",
+  "collector_number": "152",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Wizard",
+  "oracle_text": "When this creature enters, it deals X damage to any target, where X is the number of permanents you control with oil counters on them.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7c4b2203-a937-4d91-8e39-2283fe686b45",
+  "id": "68f9f9d8-9ea0-4608-a79c-a09a87918186",
+  "lang": "en",
+  "name": "Urabrask's Forge",
+  "collector_number": "153",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of combat on your turn, put an oil counter on this artifact, then create an X/1 red Phyrexian Horror creature token with trample and haste, where X is the number of oil counters on this artifact. Sacrifice that token at the beginning of the next end step.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7ed9a887-9942-4482-942e-b3b05feb6342",
+  "id": "f67e7a16-ff30-4fb9-9fcb-6561eec50caf",
+  "lang": "en",
+  "name": "Vindictive Flamestoker",
+  "collector_number": "154",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Wizard",
+  "oracle_text": "Whenever you cast a noncreature spell, put an oil counter on this creature.\n{6}{R}, Sacrifice this creature: Discard your hand, then draw four cards. This ability costs {1} less to activate for each oil counter on this creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c57907d1-c5a1-45c7-80a8-38fedf86dd19",
+  "id": "73d74045-cc9b-4b01-bc5f-0f2eb4b01580",
+  "lang": "en",
+  "name": "Volt Charge",
+  "collector_number": "155",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Volt Charge deals 3 damage to any target. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6253f9d4-83ff-4a0b-b465-e9f9a565f664",
+  "id": "f05078dd-b928-4b3f-9636-f299ebac180b",
+  "lang": "en",
+  "name": "Vulshok Splitter",
+  "collector_number": "156",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+0.\nEquip {2}{R} ({2}{R}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "f6311b7a-7482-4b13-9f8f-13e80c98e98e",
+  "id": "3db6d202-9c6f-4485-9224-173b23de7054",
+  "lang": "en",
+  "name": "Adaptive Sporesinger",
+  "collector_number": "157",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Druid",
+  "oracle_text": "Vigilance\nWhen this creature enters, choose one —\n• Target creature gets +2/+2 and gains vigilance until end of turn.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0d3a4db2-df79-4946-8f87-b174cf9c293c",
+  "id": "61e220d0-38c9-4584-940b-8a9e983ecfe7",
+  "lang": "en",
+  "name": "Armored Scrapgorger",
+  "collector_number": "158",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "This creature gets +3/+0 as long as it has three or more oil counters on it.\n{T}: Add one mana of any color.\nWhenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "090018e0-4dcb-4b3c-b4e0-7ba62de0484d",
+  "id": "411bda96-6c65-475d-9850-0a9b3eefa553",
+  "lang": "en",
+  "name": "Bloated Contaminator",
+  "collector_number": "159",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Trample\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic",
+   "Trample",
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ae685a9b-4cb8-4a8a-935d-378102431c51",
+  "id": "e5290a4c-1f98-4e97-a407-f951e386b8b0",
+  "lang": "en",
+  "name": "Branchblight Stalker",
+  "collector_number": "160",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Elf Scout",
+  "oracle_text": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d5b80895-621a-40df-bf48-6c7295658f21",
+  "id": "89b39293-6f57-4294-85fc-c718bdbb4d40",
+  "lang": "en",
+  "name": "Cankerbloom",
+  "collector_number": "161",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Fungus",
+  "oracle_text": "{1}, Sacrifice this creature: Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b3360259-19df-43c6-95a9-e76770f2fb77",
+  "id": "7b43ba43-f7ae-4e00-b797-2360c3ccd839",
+  "lang": "en",
+  "name": "Carnivorous Canopy",
+  "collector_number": "162",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ed14be15-8f8d-4fe3-a147-f5da8ed873bf",
+  "id": "635146da-d415-4107-a7f9-2c46189e5c52",
+  "lang": "en",
+  "name": "Conduit of Worlds",
+  "collector_number": "163",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may play lands from your graveyard.\n{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1b6da140-0d91-4fae-a3ee-33e6808acf34",
+  "id": "18af2c85-e58f-4043-99d3-e90121348aca",
+  "lang": "en",
+  "name": "Contagious Vorrac",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Boar Beast",
+  "oracle_text": "When this creature enters, look at the top four cards of your library. You may reveal a land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "066f6a3d-5e7b-40a4-b348-6dfb5d5239de",
+  "id": "f8855fbf-4f1e-4c44-9653-bbbfc3f2fafd",
+  "lang": "en",
+  "name": "Copper Longlegs",
+  "collector_number": "165",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Spider",
+  "oracle_text": "Reach\n{1}{G}, Sacrifice this creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "482ec736-7d4a-49c6-a757-e134123329ca",
+  "id": "dd4bcb42-f5cf-410d-8f20-1006b0f92abe",
+  "lang": "en",
+  "name": "Evolved Spinoderm",
+  "collector_number": "166",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "This creature enters with four oil counters on it.\nThis creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof.\nAt the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, sacrifice it.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e350c2d5-0ca2-4b9c-b01f-a3c31cbf8d10",
+  "id": "13366c60-1200-4ad2-bbf4-77596121fcd2",
+  "lang": "en",
+  "name": "Evolving Adaptive",
+  "collector_number": "167",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "This creature enters with an oil counter on it.\nThis creature gets +1/+1 for each oil counter on it.\nWhenever another creature you control enters, if that creature has greater power or toughness than this creature, put an oil counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0fac3187-9b86-4854-854b-a4c203526a64",
+  "id": "572e174e-99f7-4b5e-8506-1833adddbf07",
+  "lang": "en",
+  "name": "Expand the Sphere",
+  "collector_number": "168",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top six cards of your library. Put up to two land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order. If you put fewer than two lands onto the battlefield this way, proliferate a number of times equal to the difference. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0221330a-3e7a-40aa-9c78-85c88a4c1a53",
+  "id": "184c985d-cb70-41a7-9f66-3506708b7e26",
+  "lang": "en",
+  "name": "Green Sun's Twilight",
+  "collector_number": "169",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5a2f8474-b032-4567-a569-3f9725805f10",
+  "id": "0955b64f-6721-4fa6-b161-cae404cb5b9f",
+  "lang": "en",
+  "name": "Ichorspit Basilisk",
+  "collector_number": "170",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Basilisk",
+  "oracle_text": "Deathtouch\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "478cc55b-dd71-4adc-909d-c39d435587ee",
+  "id": "a6b36e23-a414-400c-a3a5-e23883e866d3",
+  "lang": "en",
+  "name": "Incubation Sac",
+  "collector_number": "171",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters with three oil counters on it.\n{4}, {T}, Remove an oil counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7b740cd6-e07d-4273-8a7f-e084bdaf0f1c",
+  "id": "83dfb2a5-cd5c-46c6-9bb8-7c5d00f3e003",
+  "lang": "en",
+  "name": "Infectious Bite",
+  "collector_number": "172",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6755a7af-5b55-4245-a777-27e69979479b",
+  "id": "f7427def-c4b2-475a-8dc9-7e89409d9abb",
+  "lang": "en",
+  "name": "Lattice-Blade Mantis",
+  "collector_number": "173",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Insect",
+  "oracle_text": "This creature enters with two oil counters on it.\nWhenever this creature attacks, you may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b4e85b7c-3047-46d1-a6e6-2ec5eac0268a",
+  "id": "bc79106b-9aa2-4add-b9ca-e3c7aafd9821",
+  "lang": "en",
+  "name": "Maze's Mantle",
+  "collector_number": "174",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash\nEnchant creature\nWhen this Aura enters, if enchanted creature has toxic, that creature gains hexproof until end of turn.\nEnchanted creature gets +2/+2.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9c8845d6-fa65-4731-b348-dc724fc2d285",
+  "id": "1dd64b1d-bcef-476c-bf0b-3ac7df7cbed3",
+  "lang": "en",
+  "name": "Nissa, Ascended Animist",
+  "collector_number": "175",
+  "mana_cost": "{3}{G}{G}{G/P}{G/P}",
+  "cmc": 7.0,
+  "type_line": "Legendary Planeswalker — Nissa",
+  "oracle_text": "Compleated ({G/P} can be paid with {G} or 2 life. For each {G/P} paid with life, this planeswalker enters with two fewer loyalty counters.)\n+1: Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty.\n−1: Destroy target artifact or enchantment.\n−7: Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample.",
+  "loyalty": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Compleated"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "95c0611a-b6f1-4cb8-8b47-73aa9c2a7d2c",
+  "id": "9649de6c-a9f7-4f0a-8bf7-cacaea60ed54",
+  "lang": "en",
+  "name": "Noxious Assault",
+  "collector_number": "176",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +2/+2 until end of turn. Whenever a creature blocks this turn, its controller gets a poison counter.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "238f2c86-4376-48f2-ae71-c10d3d785163",
+  "id": "78493579-1fad-4664-96d7-195bf59ceef2",
+  "lang": "en",
+  "name": "Oil-Gorger Troll",
+  "collector_number": "177",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Troll Warrior",
+  "oracle_text": "When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a card.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "fb5a02ce-6080-47f9-815a-fef3758d753b",
+  "id": "758dbe61-6dc7-4b08-bdd6-7262257955fc",
+  "lang": "en",
+  "name": "Paladin of Predation",
+  "collector_number": "178",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Knight",
+  "oracle_text": "Toxic 6 (Players dealt combat damage by this creature also get six poison counters.)\nThis creature can't be blocked by creatures with power 2 or less.",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "af7abd22-3134-4872-bbe2-0ad84742d9e5",
+  "id": "5e7eef9e-68ae-4743-ad89-64f6fafbe365",
+  "lang": "en",
+  "name": "Plague Nurse",
+  "collector_number": "179",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Toxic 2\n{2}{G}: Each other creature you control with toxic gains toxic 1 until end of turn. Activate only once each turn. (A player dealt combat damage by a creature with toxic also gets poison counters equal to that creature's total toxic value.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5e3d2b03-4c44-49a3-ab11-871ca9c372f7",
+  "id": "419fab07-f921-4eff-91e2-1974ae121077",
+  "lang": "en",
+  "name": "Predation Steward",
+  "collector_number": "180",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Elf Warrior",
+  "oracle_text": "This creature enters with two oil counters on it.\n{2}{G}, {T}, Remove an oil counter from this creature: Target creature gets +2/+2 until end of turn. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7a49731b-bd95-4f0a-ac47-1aa318c12fec",
+  "id": "6b71fd8f-e688-4210-bc5b-a3f19b5b3497",
+  "lang": "en",
+  "name": "Rustvine Cultivator",
+  "collector_number": "181",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Elf Druid",
+  "oracle_text": "{T}: Put an oil counter on this creature.\n{T}, Remove an oil counter from this creature: Untap target land.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "478e59b8-03ad-4f8e-8c18-6ab5ad77a6f8",
+  "id": "123f0c76-1fde-439e-a76d-eccf96f8d941",
+  "lang": "en",
+  "name": "Ruthless Predation",
+  "collector_number": "182",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +1/+2 until end of turn. It fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b7cc831c-c1a1-4ea4-ae78-5be2b6173407",
+  "id": "d7898399-3c52-402c-9cd7-baad2cb7f00e",
+  "lang": "en",
+  "name": "Skyscythe Engulfer",
+  "collector_number": "183",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "Reach, trample\nThis creature can't be blocked by creatures with flying.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "2f6c21a1-d618-497c-bfde-c0f2e1014d99",
+  "id": "71c1a1d0-5616-42f8-a59c-42c1ccd48d26",
+  "lang": "en",
+  "name": "Sylvok Battle-Chair",
+  "collector_number": "184",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +4/+4 and has trample.\nEquip {5}{G}{G}",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c0ef21d5-f4bf-4417-b701-d98c2dbbaa43",
+  "id": "75a4a340-453b-471a-82ba-48ebf20b271a",
+  "lang": "en",
+  "name": "Thirsting Roots",
+  "collector_number": "185",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "789b7af5-ac15-40b6-b5b7-f3fcdcfb52e1",
+  "id": "6d9f51dd-0393-4b3c-bea5-8f74634ab0e5",
+  "lang": "en",
+  "name": "Thrun, Breaker of Silence",
+  "collector_number": "186",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Troll Shaman",
+  "oracle_text": "This spell can't be countered.\nTrample\nThrun can't be the target of nongreen spells your opponents control or abilities from nongreen sources your opponents control.\nDuring your turn, Thrun has indestructible.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692",
+  "id": "3583ea03-525f-4c70-9d7e-ccc6002ee9e1",
+  "lang": "en",
+  "name": "Titanic Growth",
+  "collector_number": "187",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "08261b68-b261-4e47-a085-c489ba394108",
+  "id": "157cf43c-f7f2-4362-bfc8-11682e94b747",
+  "lang": "en",
+  "name": "Tyrranax Atrocity",
+  "collector_number": "188",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Dinosaur",
+  "oracle_text": "Haste\nToxic 3 (Players dealt combat damage by this creature also get three poison counters.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6e42da0c-151e-468d-91cb-5a5b117a9298",
+  "id": "0fb52b44-da5f-4f7a-a6c2-7924b855e051",
+  "lang": "en",
+  "name": "Tyrranax Rex",
+  "collector_number": "189",
+  "mana_cost": "{4}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Phyrexian Dinosaur",
+  "oracle_text": "This spell can't be countered.\nTrample, ward {4}, haste\nToxic 4 (Players dealt combat damage by this creature also get four poison counters.)",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic",
+   "Haste",
+   "Trample",
+   "Ward"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "4247b667-a0a8-4995-97c7-622d20132f7d",
+  "id": "c7b362a5-382a-4016-b4f2-aa7b683354c4",
+  "lang": "en",
+  "name": "Tyvar's Stand",
+  "collector_number": "190",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. (It can't be the target of spells or abilities your opponents control. Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "05d1e797-bda2-4411-a546-919493768650",
+  "id": "4d4e6a91-59cc-4f7f-af25-16acabdafb1a",
+  "lang": "en",
+  "name": "Unnatural Restoration",
+  "collector_number": "191",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target permanent card from your graveyard to your hand. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "eafd7ba5-691d-4f8d-94bb-70a5612245a1",
+  "id": "d1b032e3-14e3-48ba-ab8a-d2b4f8d31a7d",
+  "lang": "en",
+  "name": "Venerated Rotpriest",
+  "collector_number": "192",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Phyrexian Druid",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhenever a creature you control becomes the target of a spell, target opponent gets a poison counter.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "766c3528-2c5c-4e92-aa85-b1e0e115d491",
+  "id": "dd9df44a-a0ab-435f-914c-aa11cd88f4ec",
+  "lang": "en",
+  "name": "Venomous Brutalizer",
+  "collector_number": "193",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Knight",
+  "oracle_text": "Toxic 3 (Players dealt combat damage by this creature also get three poison counters.)\nWhen this creature enters, you may pay {1}{G}. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Toxic",
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9945c7eb-97a9-42df-a051-1ea514973280",
+  "id": "85ad30a1-3ecc-42ca-afe8-85df5bad9196",
+  "lang": "en",
+  "name": "Viral Spawning",
+  "collector_number": "194",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a 3/3 green Phyrexian Beast creature token with toxic 1. (Players dealt combat damage by it also get a poison counter.)\nCorrupted — As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b168e4e6-f572-4d9f-b98f-95b2611354cb",
+  "id": "fb419d9d-e06f-48c8-a4f8-a57f9be39e50",
+  "lang": "en",
+  "name": "Zopandrel, Hunger Dominus",
+  "collector_number": "195",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Phyrexian Horror",
+  "oracle_text": "Reach\nAt the beginning of each combat, double the power and toughness of each creature you control until end of turn.\n{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel. ({G/P} can be paid with either {G} or 2 life.)",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Double"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "abbcb153-0763-44c6-964f-b4ff0eb64257",
+  "id": "4a1f905f-1d55-4d02-9d24-e58070793d3f",
+  "lang": "en",
+  "name": "Atraxa, Grand Unifier",
+  "collector_number": "196",
+  "mana_cost": "{3}{G}{W}{U}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Phyrexian Angel",
+  "oracle_text": "Flying, vigilance, deathtouch, lifelink\nWhen Atraxa enters, reveal the top ten cards of your library. For each card type, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order. (Artifact, battle, creature, enchantment, instant, land, planeswalker, and sorcery are card types.)",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B",
+   "G",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Lifelink",
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d3142c6b-86e9-42b7-916c-ce7c34e7bd53",
+  "id": "563e9ba5-e0ec-4fb3-8301-689aa145cc19",
+  "lang": "en",
+  "name": "Bladehold War-Whip",
+  "collector_number": "197",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquip abilities you activate of other Equipment cost {1} less to activate.\nEquipped creature has double strike.\nEquip {3}{R}{W}",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "For Mirrodin!",
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e8270c29-1887-4d3f-b70f-6b79ada8fe47",
+  "id": "30c22eb9-5056-4c0b-a5d8-41e09161eb40",
+  "lang": "en",
+  "name": "Cephalopod Sentry",
+  "collector_number": "198",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Squid",
+  "oracle_text": "Flying\nCephalopod Sentry's power is equal to the number of artifacts you control.",
+  "power": "*",
+  "toughness": "5",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d6ded5b0-1309-4f1e-be10-d84ca0a5dd20",
+  "id": "45db6b46-c4b4-4684-8a49-53a64ffc82f2",
+  "lang": "en",
+  "name": "Charforger",
+  "collector_number": "199",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Beast",
+  "oracle_text": "When this creature enters, create a 1/1 red Phyrexian Goblin creature token.\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.\nRemove three oil counters from this creature: Exile the top card of your library. You may play that card this turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a1c6bd47-19ef-44f9-921a-e4ffa80b25e1",
+  "id": "eee24300-fff8-4405-9629-9f62b4a839ef",
+  "lang": "en",
+  "name": "Cinderslash Ravager",
+  "collector_number": "200",
+  "mana_cost": "{4}{R}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Warrior",
+  "oracle_text": "This spell costs {1} less to cast for each permanent you control with oil counters on it.\nVigilance\nWhen this creature enters, it deals 1 damage to each creature your opponents control.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "cffec16f-373b-43e7-a04c-4452987d7e02",
+  "id": "d38961ce-0257-412f-acec-c5c9886061f8",
+  "lang": "en",
+  "name": "Ezuri, Stalker of Spheres",
+  "collector_number": "201",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Elf Warrior",
+  "oracle_text": "When Ezuri enters, you may pay {3}. If you do, proliferate twice.\nWhenever you proliferate, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8859a692-d107-4de2-9110-4681fc2761c7",
+  "id": "b2bf633e-0470-4b87-99ed-5ad1683b0954",
+  "lang": "en",
+  "name": "Glissa Sunslayer",
+  "collector_number": "202",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Zombie Elf",
+  "oracle_text": "First strike, deathtouch\nWhenever Glissa Sunslayer deals combat damage to a player, choose one —\n• You draw a card and lose 1 life.\n• Destroy target enchantment.\n• Remove up to three counters from target permanent.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "First strike",
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "967897db-a34b-493c-bd48-04e2650902d2",
+  "id": "e7e4d8f7-874d-4b2a-ad23-afab479784ea",
+  "lang": "en",
+  "name": "Jor Kadeen, First Goldwarden",
+  "collector_number": "203",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Rebel",
+  "oracle_text": "Trample\nWhenever Jor Kadeen attacks, it gets +X/+X until end of turn, where X is the number of equipped creatures you control. Then if Jor Kadeen's power is 4 or greater, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "17fd42f6-f388-4ffc-8fec-ca9ada2506ee",
+  "id": "0d97f59a-07b8-47ef-aa88-d94f8c3feae4",
+  "lang": "en",
+  "name": "Kaito, Dancing Shadow",
+  "collector_number": "204",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Kaito",
+  "oracle_text": "Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather than only once.\n+1: Up to one target creature can't attack or block until your next turn.\n0: Draw a card.\n−2: Create a 2/2 colorless Drone artifact creature token with deathtouch and \"When this token leaves the battlefield, each opponent loses 2 life and you gain 2 life.\"",
+  "loyalty": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9260ae3d-59bf-4e46-a13e-930754c3f0d2",
+  "id": "6865b8c7-b260-48e8-a905-64cbf06b7e57",
+  "lang": "en",
+  "name": "Kaya, Intangible Slayer",
+  "collector_number": "205",
+  "mana_cost": "{3}{W}{W}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Planeswalker — Kaya",
+  "oracle_text": "Hexproof\n+2: Each opponent loses 3 life and you gain 3 life.\n0: You draw two cards. Then each opponent may scry 1.\n−3: Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature with flying in addition to its other types.",
+  "loyalty": "6",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Hexproof",
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "26747bdc-6bd4-4218-ae83-bd46c7668880",
+  "id": "4152a5a8-e5a1-46b0-8f75-b9ac341da474",
+  "lang": "en",
+  "name": "Kethek, Crucible Goliath",
+  "collector_number": "206",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Beast",
+  "oracle_text": "At the beginning of your end step, you may sacrifice another creature. If you do, reveal cards from the top of your library until you reveal a nonlegendary creature card with lesser mana value, put it onto the battlefield, then put the rest on the bottom of your library in a random order.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8e68eba1-65ac-4c03-956f-45e7b5695e2a",
+  "id": "6df77017-c4a7-4b79-a16b-26463bd6a96a",
+  "lang": "en",
+  "name": "Lukka, Bound to Ruin",
+  "collector_number": "207",
+  "mana_cost": "{2}{R}{R/G/P}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Lukka",
+  "oracle_text": "Compleated ({R/G/P} can be paid with {R}, {G}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.\n−1: Create a 3/3 green Phyrexian Beast creature token with toxic 1.\n−4: Lukka deals X damage divided as you choose among any number of target creatures and/or planeswalkers, where X is the greatest power among creatures you control as you activate this ability.",
+  "loyalty": "5",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Compleated"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0d1c6a82-943a-46bd-97ed-6055226ef2ab",
+  "id": "36bda977-e5d1-4813-a5f5-265023965142",
+  "lang": "en",
+  "name": "Malcator, Purity Overseer",
+  "collector_number": "208",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Elephant Wizard",
+  "oracle_text": "When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nAt the beginning of your end step, if three or more artifacts entered the battlefield under your control this turn, create a 3/3 colorless Phyrexian Golem artifact creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6bb8c22c-8b01-45f8-8c9e-f683e6b4f022",
+  "id": "e1329ad9-5989-4920-b17b-943b9b4a0cd9",
+  "lang": "en",
+  "name": "Melira, the Living Cure",
+  "collector_number": "209",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scout",
+  "oracle_text": "If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn.\nExile Melira: Choose another target creature or artifact. When it's put into a graveyard this turn, return that card to the battlefield under its owner's control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "85eb890e-a5e1-48f8-b813-e8424d18b28a",
+  "id": "c1171899-07d8-4e60-a79b-f162f59dc3ce",
+  "lang": "en",
+  "name": "Migloz, Maze Crusher",
+  "collector_number": "210",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Phyrexian Beast",
+  "oracle_text": "Migloz enters with five oil counters on it.\n{1}, Remove an oil counter from Migloz: It gains vigilance and menace until end of turn.\n{2}, Remove two oil counters from Migloz: It gets +2/+2 until end of turn.\n{3}, Remove three oil counters from Migloz: Destroy target artifact or enchantment.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d71d42e0-cd56-4f53-95ff-ecab7f8c6552",
+  "id": "578e35b9-7252-4767-a1f3-aecd71256515",
+  "lang": "en",
+  "name": "Nahiri, the Unforgiving",
+  "collector_number": "211",
+  "mana_cost": "{1}{R}{R/W/P}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Nahiri",
+  "oracle_text": "Compleated ({R/W/P} can be paid with {R}, {W}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n+1: Until your next turn, up to one target creature attacks a player each combat if able.\n+1: Discard a card, then draw a card.\n0: Exile target creature or Equipment card with mana value less than Nahiri's loyalty from your graveyard. Create a token that's a copy of it. That token gains haste. Exile it at the beginning of the next end step.",
+  "loyalty": "5",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Compleated"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7d9a424e-cab1-410f-9c04-ee0025d04169",
+  "id": "87519b36-1d95-4020-a61d-6afb75555e3e",
+  "lang": "en",
+  "name": "Necrogen Rotpriest",
+  "collector_number": "212",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Zombie Cleric",
+  "oracle_text": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter.\n{1}{B}{G}: Target creature you control with toxic gains deathtouch until end of turn.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b05a2b5f-1b5c-4f1b-8a6b-525c5c8b8ba1",
+  "id": "b298cf34-7aa5-4f97-a86c-7f28d2113b87",
+  "lang": "en",
+  "name": "Ovika, Enigma Goliath",
+  "collector_number": "213",
+  "mana_cost": "{5}{U}{R}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Phyrexian Nightmare",
+  "oracle_text": "Flying\nWard—{3}, Pay 3 life.\nWhenever you cast a noncreature spell, create X 1/1 red Phyrexian Goblin creature tokens, where X is the mana value of that spell. They gain haste until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Ward"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "785f55bb-d47c-470c-94d4-95f69055e35f",
+  "id": "f7531ed3-235f-4368-98a8-e4e1947c53fb",
+  "lang": "en",
+  "name": "Ria Ivor, Bane of Bladehold",
+  "collector_number": "214",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Phyrexian Knight",
+  "oracle_text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nAt the beginning of combat on your turn, the next time target creature would deal combat damage to one or more players this combat, prevent that damage. If damage is prevented this way, create that many 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and \"This token can't block.\"",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Battle Cry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "ed54a59b-b24c-4681-b862-fa634fe759fd",
+  "id": "31147651-9a5e-4329-923b-e464f67135e9",
+  "lang": "en",
+  "name": "Serum-Core Chimera",
+  "collector_number": "215",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Chimera",
+  "oracle_text": "Flying\nWhenever you cast a noncreature spell, put an oil counter on this creature.\nRemove three oil counters from this creature: Draw a card. Then you may discard a nonland card. When you discard a card this way, this creature deals 3 damage to target creature or planeswalker. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1c832491-6b78-49c6-baf2-63f17847f5f5",
+  "id": "4a37aa46-bcf3-48a5-9f74-05e4878ad96f",
+  "lang": "en",
+  "name": "Slaughter Singer",
+  "collector_number": "216",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhenever another creature you control with toxic attacks, it gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "420aaa77-f429-4f3d-a73e-91dc25cb38db",
+  "id": "b9cba67a-b714-49b0-9797-24aca283f162",
+  "lang": "en",
+  "name": "Tainted Observer",
+  "collector_number": "217",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Bird",
+  "oracle_text": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhenever another creature you control enters, you may pay {2}. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Toxic",
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "848c2b8f-8086-4047-8ad0-24b701dc4d0d",
+  "id": "66605fe1-9a20-4c95-b53e-1249cedb978b",
+  "lang": "en",
+  "name": "Tyvar, Jubilant Brawler",
+  "collector_number": "218",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Tyvar",
+  "oracle_text": "You may activate abilities of creatures you control as though those creatures had haste.\n+1: Untap up to one target creature.\n−2: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.",
+  "loyalty": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "17c934a7-3480-4309-a217-ca2550538ae7",
+  "id": "1b5b94b8-0420-40f2-b989-39cb43cff916",
+  "lang": "en",
+  "name": "Venser, Corpse Puppet",
+  "collector_number": "219",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Phyrexian Zombie Wizard",
+  "oracle_text": "Lifelink, toxic 1\nWhenever you proliferate, choose one —\n• If you don't control a creature named The Hollow Sentinel, create The Hollow Sentinel, a legendary 3/3 colorless Phyrexian Golem artifact creature token.\n• Target artifact creature you control gains flying and lifelink until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Toxic",
+   "Proliferate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "007f3b20-d58b-4986-8de8-9e419af88628",
+  "id": "626c46a3-72b8-4e04-adf2-c9c7aaf94f04",
+  "lang": "en",
+  "name": "Vivisection Evangelist",
+  "collector_number": "220",
+  "mana_cost": "{3}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Vigilance\nCorrupted — When this creature enters, if an opponent has three or more poison counters, destroy target creature or planeswalker an opponent controls.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Corrupted"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0dab592c-a230-408d-a383-044e561dbe5d",
+  "id": "8a48705f-bd8a-43f1-b1fe-14a5c9a83ccd",
+  "lang": "en",
+  "name": "Voidwing Hybrid",
+  "collector_number": "221",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Bat",
+  "oracle_text": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen you proliferate, return this card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Toxic",
+   "Proliferate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "3ceee5c2-321c-49ec-ba49-1fac7f6ee2cc",
+  "id": "9746e3ab-c0a6-46c1-a418-275b419962e4",
+  "lang": "en",
+  "name": "Argentum Masticore",
+  "collector_number": "222",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Masticore",
+  "oracle_text": "First strike, protection from multicolored\nAt the beginning of your upkeep, sacrifice this creature unless you discard a card. When you discard a card this way, destroy target nonland permanent an opponent controls with mana value less than or equal to the mana value of the discarded card.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8255b408-cc8c-453f-982c-f361b5559cec",
+  "id": "cdedebad-f71e-4434-871e-5bbbd3c07a12",
+  "lang": "en",
+  "name": "Atraxa's Skitterfang",
+  "collector_number": "223",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Insect",
+  "oracle_text": "This creature enters with three oil counters on it.\nAt the beginning of combat on your turn, you may remove an oil counter from this creature. When you do, target creature you control gains your choice of flying, vigilance, deathtouch, or lifelink until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "43057d84-b424-489c-abec-3fb4cb823d80",
+  "id": "8e2f0ae2-db68-4338-93f9-9d9268cec41e",
+  "lang": "en",
+  "name": "Basilica Skullbomb",
+  "collector_number": "224",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Draw a card.\n{2}{W}, Sacrifice this artifact: Target creature you control gets +2/+2 and gains flying until end of turn. Draw a card. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "0c43e9b4-013a-47ee-9805-f41afb0a3bde",
+  "id": "66270dd2-9139-4329-9621-852962836688",
+  "lang": "en",
+  "name": "Dross Skullbomb",
+  "collector_number": "225",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Draw a card.\n{2}{B}, Sacrifice this artifact: Return target creature card from your graveyard to your hand. Draw a card. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "38d2176c-1a1e-4030-9c63-e28ba4a69b6d",
+  "id": "29d2c689-af37-433a-a012-e8d384702811",
+  "lang": "en",
+  "name": "Dune Mover",
+  "collector_number": "226",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "38347ab3-ae43-4d10-b665-8520ace0eb76",
+  "id": "6e0958a1-1bac-48be-888d-f7573f409a9b",
+  "lang": "en",
+  "name": "The Filigree Sylex",
+  "collector_number": "227",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "{T}: Put an oil counter on The Filigree Sylex.\n{T}, Sacrifice The Filigree Sylex: Destroy each nonland permanent with mana value equal to the number of oil counters on The Filigree Sylex.\n{T}, Remove ten oil counters from among permanents you control and sacrifice The Filigree Sylex: It deals 10 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "77e0c121-724c-43a0-84e3-1800e2d94a34",
+  "id": "cb530f9d-cf35-48a7-8711-f74b3d9a35a7",
+  "lang": "en",
+  "name": "Furnace Skullbomb",
+  "collector_number": "228",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Draw a card.\n{1}{R}, Sacrifice this artifact: Put two oil counters on target artifact or creature you control. Draw a card. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "aebfdcc0-c5b9-4737-8498-764a5021b087",
+  "id": "e0e73b63-17cc-4dca-abd6-728b74bc37a8",
+  "lang": "en",
+  "name": "Graaz, Unstoppable Juggernaut",
+  "collector_number": "229",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Legendary Artifact Creature — Juggernaut",
+  "oracle_text": "Juggernauts you control attack each combat if able.\nJuggernauts you control can't be blocked by Walls.\nOther creatures you control have base power and toughness 5/3 and are Juggernauts in addition to their other creature types.",
+  "power": "7",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "2feca0cd-6bd3-4e19-8cfd-81d7bd1118ee",
+  "id": "e555abb1-ffd4-4143-9be8-ec8a758f5c2a",
+  "lang": "en",
+  "name": "Ichorplate Golem",
+  "collector_number": "230",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "Whenever a creature you control enters, if it has one or more oil counters on it, put an oil counter on it.\nCreatures you control with oil counters on them get +1/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "3cb91e96-285d-4191-97cd-ee7ce5d86eb2",
+  "id": "1073aee2-aea6-473d-97c6-248778d79d80",
+  "lang": "en",
+  "name": "Maze Skullbomb",
+  "collector_number": "231",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Draw a card.\n{2}{G}, Sacrifice this artifact: Target creature you control gets +3/+3 and gains trample until end of turn. Draw a card. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "08826de5-a2d7-4732-a5f7-f580507a7844",
+  "id": "d76fe2f2-ce2c-49e4-9f00-89c82f2fae8d",
+  "lang": "en",
+  "name": "Mirran Safehouse",
+  "collector_number": "232",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is on the battlefield, it has all activated abilities of all land cards in all graveyards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "df4bb104-d939-434f-8a1c-e89beda27c90",
+  "id": "ab892e7b-6797-4ede-ab5d-d9d0fa488c80",
+  "lang": "en",
+  "name": "Monument to Perfection",
+  "collector_number": "233",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Search your library for a basic, Sphere, or Locus land card, reveal it, put it into your hand, then shuffle.\n{3}: This artifact becomes a 9/9 Phyrexian Construct artifact creature, loses all abilities, and gains indestructible and toxic 9. Activate only if there are nine or more lands with different names among the basic, Sphere, and Locus lands you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6abf433e-27da-4abb-b262-3af792a1db23",
+  "id": "9df0adcf-7ad0-4d70-8dcd-28f69471495b",
+  "lang": "en",
+  "name": "Myr Convert",
+  "collector_number": "234",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Myr",
+  "oracle_text": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\n{T}, Pay 2 life: Add one mana of any color.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Toxic"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "43923f24-7e95-4934-9a5c-8d9a5e06ddea",
+  "id": "56bfdd21-4d46-4ec2-ba25-f16b6993f1a8",
+  "lang": "en",
+  "name": "Myr Custodian",
+  "collector_number": "235",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "When this creature enters, scry 2. Then each opponent may scry 1. (To scry X, a player looks at the top X cards of their library, then puts any number of them on the bottom and the rest on top in any order.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "97bb382b-16b2-44db-a2bd-de09ca90bfcc",
+  "id": "6046e50a-f4c9-4029-a589-62a19371b734",
+  "lang": "en",
+  "name": "Myr Kinsmith",
+  "collector_number": "236",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "When this creature enters, you may search your library for a Myr card, reveal it, put it into your hand, then shuffle.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b85d54e9-4f21-4440-9fd4-7b73b560c99d",
+  "id": "b5adb509-6ad3-4838-925d-1cafa926b83a",
+  "lang": "en",
+  "name": "Phyrexian Atlas",
+  "collector_number": "237",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color.\nCorrupted — Whenever this artifact becomes tapped, each opponent who has three or more poison counters loses 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "134a9877-5cfb-4a2a-a0f0-930dce45f58b",
+  "id": "3056ac38-7630-4301-88bb-a012a5b186ed",
+  "lang": "en",
+  "name": "Prophetic Prism",
+  "collector_number": "238",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw a card.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8026533d-c0e7-48b7-9e1a-9a370899aa57",
+  "id": "75a1beec-bafe-4243-b91e-040a88fb0e95",
+  "lang": "en",
+  "name": "Prosthetic Injector",
+  "collector_number": "239",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +0/+2 and has toxic 1. (Players dealt combat damage by equipped creature also get a poison counter.)\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8f761657-7127-4552-a200-532e063e2419",
+  "id": "1ec8f984-5ed4-4b34-8b2a-a113cbba001d",
+  "lang": "en",
+  "name": "Ribskiff",
+  "collector_number": "240",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhen this Vehicle enters, draw a card.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Toxic",
+   "Crew"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "7866ab01-22f3-4d87-bdb0-c0ae0e91ffc9",
+  "id": "bf9991fd-ea6a-4ed7-b5f1-46a95f8d0634",
+  "lang": "en",
+  "name": "Soulless Jailer",
+  "collector_number": "241",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "Permanent cards in graveyards can't enter the battlefield.\nPlayers can't cast noncreature spells from graveyards or exile.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "11c7662f-e688-40a6-98fd-6ae89d231b44",
+  "id": "d2934af5-aa4f-4c88-adbd-dcd847ef43a2",
+  "lang": "en",
+  "name": "Staff of Compleation",
+  "collector_number": "242",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Pay 1 life: Destroy target permanent you own.\n{T}, Pay 2 life: Add one mana of any color.\n{T}, Pay 3 life: Proliferate.\n{T}, Pay 4 life: Draw a card.\n{5}: Untap this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Proliferate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6d364283-617a-4661-865d-abd9c304b2f9",
+  "id": "98c2b2af-739f-413c-8c36-da6f78df0acb",
+  "lang": "en",
+  "name": "Surgical Skullbomb",
+  "collector_number": "243",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Draw a card.\n{2}{U}, Sacrifice this artifact: Return target creature to its owner's hand. Draw a card. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c6331ce3-21f7-4784-80fe-df1f541a4c46",
+  "id": "2daa3621-8a2c-4b4b-87ac-f981192a0567",
+  "lang": "en",
+  "name": "Sword of Forge and Frontier",
+  "collector_number": "244",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from green.\nWhenever equipped creature deals combat damage to a player, exile the top two cards of your library. You may play those cards this turn. You may play an additional land this turn.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "6eca2ac9-16ba-4a11-b6ee-3caf2d7d8254",
+  "id": "9747e4b0-fcf9-4f1d-b990-2a3e461adfee",
+  "lang": "en",
+  "name": "Tablet of Compleation",
+  "collector_number": "245",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Put an oil counter on this artifact.\n{T}: Add {C}. Activate only if this artifact has two or more oil counters on it.\n{1}, {T}: Draw a card. Activate only if this artifact has five or more oil counters on it.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9fed6494-3bdd-4bc6-901f-da5fb623b152",
+  "id": "1431fe83-7dc7-4c40-8d66-6525560e4323",
+  "lang": "en",
+  "name": "Zenith Chronicler",
+  "collector_number": "246",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Phyrexian Construct",
+  "oracle_text": "Whenever a player casts their first multicolored spell each turn, each other player draws a card.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e2dd05d5-312e-47f1-873e-c0741ee6ef4a",
+  "id": "c16f96f5-a2a6-4ac4-bdae-326cee92bf2e",
+  "lang": "en",
+  "name": "The Autonomous Furnace",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5ad94412-6f79-4c5d-bbd4-4ef5779a7b6d",
+  "id": "1441fba4-fe06-4b5f-a103-aa6cf59a3859",
+  "lang": "en",
+  "name": "Blackcleave Cliffs",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a05f641c-15c9-43dc-ae0d-1ea372fd33d5",
+  "id": "78b0f36b-7d8c-4e77-adc2-a4dad93a81d5",
+  "lang": "en",
+  "name": "Copperline Gorge",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a2b48695-f7d7-42ce-a8a0-2a723428542a",
+  "id": "bcbda15b-e49a-4445-a0e1-f221aa82c1e8",
+  "lang": "en",
+  "name": "Darkslick Shores",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8110fe69-c66c-4e2c-86ee-dcc8dc9a13d1",
+  "id": "19d469f1-2219-4466-9f8a-769ee43e28db",
+  "lang": "en",
+  "name": "The Dross Pits",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{1}{B}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "8618f8e8-fd86-47e3-905d-e6624b599b9b",
+  "id": "01d6ba55-7bc0-41c6-84be-8cd528e46a05",
+  "lang": "en",
+  "name": "The Fair Basilica",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W}.\n{1}{W}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b0ea4975-a944-4585-8711-60f203cffa4a",
+  "id": "6389c242-2139-4f12-af30-2b080a1c5e83",
+  "lang": "en",
+  "name": "The Hunter Maze",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{1}{G}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "5502741a-e3b9-454e-8121-4360a6db6750",
+  "id": "54a702cd-ca49-4570-b47e-8b090452a3c3",
+  "lang": "en",
+  "name": "Mirrex",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Activate only if this land entered this turn.\n{3}, {T}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "63e8d282-d038-4a8c-a0cb-f51ddf87d8ea",
+  "id": "d6785057-0d06-4f91-b45f-c05f7c4e2b19",
+  "lang": "en",
+  "name": "The Monumental Facade",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters with two oil counters on it.\n{T}: Add {C}.\n{T}, Remove an oil counter from this land: Put an oil counter on target artifact or creature you control. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "03f5c566-825c-4c46-9c01-a2f9b1e70a13",
+  "id": "5a931463-25f6-4e31-95b4-bb4a9388009b",
+  "lang": "en",
+  "name": "The Mycosynth Gardens",
+  "collector_number": "256",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "94f6c407-e665-4032-be13-a01e40c1f306",
+  "id": "65b26f68-3a25-4c4e-bc76-a199ab479a50",
+  "lang": "en",
+  "name": "Razorverge Thicket",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "9e7a240d-dc33-47ac-9f17-77fab4c1c340",
+  "id": "9ed7441f-f624-49c8-8611-d9bba0e441ac",
+  "lang": "en",
+  "name": "Seachrome Coast",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "249fdd3e-376c-4ec2-a612-4353e0e61ee2",
+  "id": "29c91aad-bf33-448e-b122-65940fb2e33b",
+  "lang": "en",
+  "name": "The Seedcore",
+  "collector_number": "259",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast Phyrexian creature spells.\nCorrupted — {T}: Target 1/1 creature gets +2/+1 until end of turn. Activate only if an opponent has three or more poison counters.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "db9c155f-b342-41bb-9e1a-50358fb9f40e",
+  "id": "1b49ec35-2c4f-4144-85fe-226f7cb67266",
+  "lang": "en",
+  "name": "The Surgical Bay",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Sphere",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{1}{U}, {T}, Sacrifice this land: Draw a card.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a",
+  "id": "5adceb34-78c7-40dd-af31-6fb282d577ca",
+  "lang": "en",
+  "name": "Terramorphic Expanse",
+  "collector_number": "261",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "db14da86-6721-4e22-9b61-4a5680d4e5a3",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "272",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "fa641d46-d002-4903-af72-e96971f558bc",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "273",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "d485c620-f1fb-4715-b7c5-d2d56588308d",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "274",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "cd95f833-27ce-447c-b505-02137daaba4c",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "275",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "9f9e911e-7e12-4d99-806c-5cfba19ea8f3",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "276",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d92411b3-cb25-4123-a78e-4f785dfdae0c",
+  "id": "a55a5edb-edf3-4f6c-90b8-1780b1e73997",
+  "lang": "en",
+  "name": "Mite Overseer",
+  "collector_number": "404",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Soldier",
+  "oracle_text": "First strike\nDuring your turn, creature tokens you control get +1/+0 and have first strike.\n{3}{W/P}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter. {W/P} can be paid with either {W} or 2 life.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "d52ecb32-26ed-484b-b1a7-ee47b66f0f94",
+  "id": "70d562aa-8b49-40a3-a5c1-3af8afa98edc",
+  "lang": "en",
+  "name": "Serum Sovereign",
+  "collector_number": "405",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Sphinx",
+  "oracle_text": "Flying\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{U}, Remove an oil counter from this creature: Draw a card, then scry 2.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "e4f4c41b-2533-497f-96bb-7083ef597268",
+  "id": "28934cf3-c1e0-49c9-93ce-fd60b1881884",
+  "lang": "en",
+  "name": "Kinzu of the Bleak Coven",
+  "collector_number": "406",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Phyrexian Vampire",
+  "oracle_text": "Flying\nWhenever another nontoken creature you control dies, you may pay 2 life and exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and has toxic 1. (Players dealt combat damage by it also get a poison counter.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "06607cba-76ba-4145-a5b5-24d3428142ac",
+  "id": "d7c25806-1da6-4789-a17e-d2440184ec40",
+  "lang": "en",
+  "name": "Rhuk, Hexgold Nabber",
+  "collector_number": "407",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Goblin Rebel",
+  "oracle_text": "Trample, haste\nWhenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ },
+ {
+  "oracle_id": "c4d65bcd-f6c5-40c3-825d-06b5183e7dbe",
+  "id": "0e1141ca-78c0-46e5-99f8-28069d69f23a",
+  "lang": "en",
+  "name": "Goliath Hatchery",
+  "collector_number": "408",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, create two 3/3 green Phyrexian Beast creature tokens with toxic 1. (Players dealt combat damage by them also get a poison counter.)\nCorrupted — At the beginning of your upkeep, if an opponent has three or more poison counters, choose a creature you control, then draw cards equal to its total toxic value.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Corrupted"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "one",
+  "set_name": "Phyrexia: All Will Be One"
+ }
+]

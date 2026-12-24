@@ -1,0 +1,37 @@
+{
+  "oracle_id": "b2580667-88dc-4916-a64c-3080956b24bc",
+  "name": "Rat Token",
+  "mana_cost": null,
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Rat"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": "CantBlock"
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

@@ -1,0 +1,136 @@
+{
+  "oracle_id": "7f2ba562-8d5e-4915-967e-54916c3c5876",
+  "name": "Eager Trufflesnout",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Boar"
+  ],
+  "power": 4,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+              "name": "Food Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Food"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      {
+                        "Mana": {
+                          "symbols": [
+                            {
+                              "Generic": 2
+                            }
+                          ]
+                        }
+                      },
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "GainLife": {
+                        "player": "Controller",
+                        "amount": {
+                          "Fixed": 3
+                        }
+                      }
+                    },
+                    "mana_ability": false,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "22"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature deals combat damage to a player, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

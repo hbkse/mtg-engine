@@ -1,0 +1,37 @@
+{
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+  "name": "Colossal Dreadmaw",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dinosaur"
+  ],
+  "power": 6,
+  "toughness": 6,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

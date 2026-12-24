@@ -1,0 +1,109 @@
+{
+  "oracle_id": "c20a96f7-aa5a-4c15-b8b1-806685c99b27",
+  "name": "Bolt Bend",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CostsLess": {
+        "amount": 3,
+        "per": null,
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      {
+                        "Power": {
+                          "min": 4,
+                          "max": null
+                        }
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "n": 1
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "AnyOf": [
+                {
+                  "Object": {
+                    "zone": "Stack",
+                    "all": [
+                      "WithSingleTarget"
+                    ]
+                  }
+                },
+                {
+                  "StackAbility": {
+                    "controller": "Any",
+                    "triggered_only": false,
+                    "single_target": true
+                  }
+                }
+              ]
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChangeTargetOfTarget": {
+            "target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

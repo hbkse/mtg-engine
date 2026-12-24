@@ -1,0 +1,64 @@
+{
+  "oracle_id": "d8ae8c38-501e-44ea-9faf-cf9d11ba6616",
+  "name": "The Scarlet Witch",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Mutant",
+    "Warlock",
+    "Hero"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CostReductionBy": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Type": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              },
+              {
+                "ManaValue": {
+                  "min": 4,
+                  "max": null
+                }
+              }
+            ]
+          },
+          "amount": {
+            "Quantity": {
+              "of": "This",
+              "what": "Power"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

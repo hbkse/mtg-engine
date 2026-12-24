@@ -1,0 +1,62 @@
+{
+  "oracle_id": "17039058-822d-409f-938c-b727a366ba63",
+  "name": "Steam Vents",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Island",
+    "Mountain"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Choice": {
+                "options": [
+                  "Blue",
+                  "Red"
+                ],
+                "count": 1
+              }
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": {
+            "PayLifeOrEnterTapped": 2
+          },
+          "look_at_opponents_hand": false
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,632 @@
+{
+  "oracle_id": "30d0398c-bf5a-4b30-936f-afdb5a109b4b",
+  "name": "Dungeon of the Mad Mage",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Dungeon"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 0
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "GainLife": {
+            "player": "Controller",
+            "amount": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Yawning Portal — You gain 1 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 1
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Scry": {
+            "Fixed": 1
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Dungeon Level — Scry 1.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 2
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+              "name": "Treasure Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Treasure"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "ProduceMana": {
+                        "mana": {
+                          "Choice": {
+                            "options": [
+                              "White",
+                              "Blue",
+                              "Black",
+                              "Red",
+                              "Green"
+                            ],
+                            "count": 1
+                          }
+                        },
+                        "restriction": null,
+                        "rider": null,
+                        "persistent": false
+                      }
+                    },
+                    "mana_ability": true,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": null,
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tafr",
+                "collector_number": "15"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Goblin Bazaar — Create a Treasure token.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 3
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "UntilYourNextTurn": {
+            "GrantPlayerAbilities": {
+              "abilities": [
+                {
+                  "Static": {
+                    "Restriction": {
+                      "filter": {
+                        "zone": "Any",
+                        "all": [
+                          {
+                            "Source": "WhatItsAbout"
+                          }
+                        ]
+                      },
+                      "restriction": "CantAttack"
+                    }
+                  }
+                }
+              ],
+              "about": {
+                "Target": 0
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Twisted Caverns — Target creature can't attack until your next turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 4
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Scry": {
+            "Fixed": 2
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Lost Level — Scry 2.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 5
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ChooseCards": {
+                    "chooser": "Controller",
+                    "from": {
+                      "TopOfLibrary": 2
+                    },
+                    "filter": {
+                      "zone": "Library",
+                      "all": []
+                    },
+                    "min": 2,
+                    "max": 2,
+                    "destination": "Exile",
+                    "rest": "Stay"
+                  }
+                },
+                {
+                  "Name": "taken"
+                }
+              ]
+            },
+            {
+              "MayPlay": {
+                "what": {
+                  "Called": "taken"
+                },
+                "choose": null,
+                "until": "WhileExiled",
+                "free": false,
+                "cast_only": false,
+                "terms": {
+                  "player": null,
+                  "any_mana": false,
+                  "extra_generic": 0,
+                  "lands_enter_tapped": false,
+                  "exiled_instead_of_graveyard": false
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Runestone Caverns — Exile the top two cards of your library. You may play them.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 6
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "8556740e-653e-4866-9e57-5e8da844113f",
+              "name": "Skeleton Token",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Skeleton"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tafr",
+                "collector_number": "6"
+              }
+            },
+            "count": {
+              "Fixed": 2
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Muiral's Graveyard — Create two 1/1 black Skeleton creature tokens.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 7
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Scry": {
+            "Fixed": 3
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Deep Mines — Scry 3.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "RoomEntered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Room": 8
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "DrawCards": {
+                    "player": "Controller",
+                    "count": {
+                      "Fixed": 3
+                    }
+                  }
+                },
+                {
+                  "Name": "drawn"
+                }
+              ]
+            },
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "Reveal": {
+                    "Called": "drawn"
+                  }
+                },
+                {
+                  "Name": "revealed"
+                }
+              ]
+            },
+            {
+              "CastAnyNumber": {
+                "what": {
+                  "Called": "revealed"
+                },
+                "free": true,
+                "max": 1
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Mad Wizard's Lair — Draw three cards and reveal them. You may cast one of them without paying its mana cost.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "rooms": [
+    {
+      "name": "Yawning Portal",
+      "next": [
+        1
+      ]
+    },
+    {
+      "name": "Dungeon Level",
+      "next": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Goblin Bazaar",
+      "next": [
+        4
+      ]
+    },
+    {
+      "name": "Twisted Caverns",
+      "next": [
+        4
+      ]
+    },
+    {
+      "name": "Lost Level",
+      "next": [
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Runestone Caverns",
+      "next": [
+        7
+      ]
+    },
+    {
+      "name": "Muiral's Graveyard",
+      "next": [
+        7
+      ]
+    },
+    {
+      "name": "Deep Mines",
+      "next": [
+        8
+      ]
+    },
+    {
+      "name": "Mad Wizard's Lair"
+    }
+  ]
+}

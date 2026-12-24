@@ -1,0 +1,25 @@
+{
+  "oracle_id": "f6aa9961-6d5f-4ea6-8db0-4e03ffd8d5ea",
+  "name": "Cat Token",
+  "mana_cost": null,
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Cat"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Haste"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

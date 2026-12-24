@@ -1,0 +1,976 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "db388be3-ff31-4415-bc4b-de62f7223b1f",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "41014a6a-0f5b-48ae-8cb8-9a89f0f0180f",
+  "id": "5658b0e1-2c8e-4901-a478-f2a50ced40af",
+  "lang": "en",
+  "name": "Eldrazi",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi",
+  "oracle_text": "",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "72328455-560b-4ead-98bb-3c71b1e8baac",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "3b6d8366-9459-43f7-9d3e-371b8398aee2",
+  "id": "6c6c62a5-dd1d-4d37-a2da-6e4e6b5bec40",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "3805aa7a-6384-45e0-868c-01265822c078",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "602f3817-fde4-4982-822d-0a2953561118",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "48703f7a-98af-4cf1-9782-4f344eeb2066",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "10da848f-7f50-4bc4-b13e-a58acf3516e8",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "5e981782-d6ca-4d84-a69c-7571df51e9f3",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "f3b82966-c474-4825-8beb-58a180c0b26a",
+  "id": "e3d40cb6-e227-40bc-9f6f-baa67e4edcec",
+  "lang": "en",
+  "name": "Steelburr Champion",
+  "collector_number": "10",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Token Creature — Mouse Soldier",
+  "oracle_text": "Vigilance\nWhenever an opponent casts a noncreature spell, put a +1/+1 counter on this creature. (This token's mana cost is {2}{W}.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48",
+  "id": "e0796ccd-b8ba-49c9-b76b-4fce55c242dc",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "03fc0cae-a6d3-4fae-995d-038eb32c48ac",
+  "id": "7561a5dd-56a3-41ee-a342-f7088930df0b",
+  "lang": "en",
+  "name": "Faerie",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "ec406831-a1d0-4e41-bd09-f76d0ba206ae",
+  "id": "13374c5a-d39d-40c8-b9eb-c283dbad2cb9",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "0ca71a08-8a2d-4b0a-a174-85cd7d2f36b6",
+  "id": "9fc10475-5eaf-47ea-a45c-3948a632f365",
+  "lang": "en",
+  "name": "Octopus",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Octopus",
+  "oracle_text": "",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "2bb2f9ed-6378-40c9-9170-976711919014",
+  "id": "0e0f1e76-ccc0-4643-b4f2-c8e3042230ee",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "9782efac-0b2d-4300-9ae0-46d89920d76d",
+  "id": "f9424ef2-d271-4929-83e0-12775420bac3",
+  "lang": "en",
+  "name": "Shark",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shark",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "dd85fcd6-9bfd-4deb-a56a-77c6bca8eb97",
+  "id": "2c7e1ec8-ee84-4806-bd89-defd79902e41",
+  "lang": "en",
+  "name": "Squid",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squid",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "38d87b87-0c67-47a5-8093-b49aa11f6196",
+  "id": "d4498fac-e345-4cea-8d7e-7e0759600f33",
+  "lang": "en",
+  "name": "Storm Crow",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "7c753b68-b519-43ba-9c58-4902f4850626",
+  "id": "d32015d8-9441-4ba6-a59d-a2b6d9f0979c",
+  "lang": "en",
+  "name": "Rat",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "2c80aa40-e38f-4a57-9efb-30d90c59b66b",
+  "id": "917f0578-eb06-4317-9279-70f5e1eff5b2",
+  "lang": "en",
+  "name": "Agate Instigator",
+  "collector_number": "20",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Token Creature — Lizard Rogue",
+  "oracle_text": "Whenever another creature you control enters, this creature deals 1 damage to each opponent.\n(This token's mana cost is {1}{R}.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "3186f5e2-8078-4fa3-b61e-866c2d4c495d",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "189b3b19-e917-4c66-8157-856140d77958",
+  "id": "711274ae-1a4e-491c-aa71-b2d29c890578",
+  "lang": "en",
+  "name": "Hamster",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Hamster",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "528f0ae4-f19c-4139-b035-03c04d4031d9",
+  "id": "9b338247-1f5c-43b7-a66d-ddee01426917",
+  "lang": "en",
+  "name": "Prosperous Bandit",
+  "collector_number": "23",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Token Creature — Raccoon Rogue",
+  "oracle_text": "First strike\nWhenever this creature deals combat damage to a player, create that many tapped Treasure tokens.\n(This token's mana cost is {2}{R}.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Treasure"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "d93d0098-2147-4e84-af15-91dec8b98d21",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "df60cd9d-44f3-41d3-8ed3-b511bdee3fc6",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "2069c2cb-3cb7-4f3b-be72-ae783de82c42",
+  "id": "21450a75-26ec-4344-bebc-d55c2cf3fc1c",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "f0a8841d-1d2d-429f-a14d-bb2251dbf898",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "8653c69b-99a9-4881-a14c-68ba928c34d5",
+  "id": "48c184d8-159a-47e3-8107-c7e7c5788e1d",
+  "lang": "en",
+  "name": "Frog Lizard",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Frog Lizard",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "eb1cf857-5738-4c11-824a-f8efed7594af",
+  "id": "af257e8b-9bed-4c6b-9510-11fe950fa80e",
+  "lang": "en",
+  "name": "Raccoon",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Raccoon",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "590abe94-9c71-4429-b1b5-8b5de877de03",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "858dec67-4839-45ce-91c9-85709b392c07",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+  "id": "e7fcf482-2241-4263-acf8-3c34a498bfd5",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "ffbc4833-01db-45f8-b8b4-c2e2c8235d0c",
+  "id": "fa605271-03c0-401b-a470-4301898c2124",
+  "lang": "en",
+  "name": "Citizen",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Citizen",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "37c4adc8-7455-4725-95fb-169a8b0254e5",
+  "id": "2b613822-b9c2-439e-9533-a91bed12b5e9",
+  "lang": "en",
+  "name": "Pest",
+  "collector_number": "34",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pest",
+  "oracle_text": "When this creature dies, you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "21c3b763-b6a2-4e9e-8621-d2ab62e448f2",
+  "id": "61ea0e0e-13cf-4de3-80bf-89e66fa9b200",
+  "lang": "en",
+  "name": "Wolf",
+  "collector_number": "35",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wolf",
+  "oracle_text": "When this creature dies, put a loyalty counter on each Garruk you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "03f45075-9423-454f-a256-94dcafb2a779",
+  "id": "f90d1006-e8f9-4f62-b58b-6e711129e992",
+  "lang": "en",
+  "name": "Blood",
+  "collector_number": "36",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Blood",
+  "oracle_text": "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "5117d654-dabb-4f97-b3d7-b6e1e3157758",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "37",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "2dc8033c-8ad9-4888-8705-efeda938ebf0",
+  "id": "46161339-7173-4265-9691-106be5536b2d",
+  "lang": "en",
+  "name": "Phyrexian Golem",
+  "collector_number": "38",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "0bb68ae3-e74c-416f-a393-c42ad3f0312e",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "39",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "73d60ab9-1c38-4592-a5b5-ab84788bcc84",
+  "id": "30758c2e-fc01-4037-838c-bdabe8a4e5a3",
+  "lang": "en",
+  "name": "City's Blessing",
+  "collector_number": "40",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ },
+ {
+  "oracle_id": "60acebe2-e1e5-478a-ab88-6a9c1409bca5",
+  "id": "7afb0ba4-9a1b-4cd5-8d0f-2f697c6d3ab1",
+  "lang": "en",
+  "name": "Poison Counter",
+  "collector_number": "41",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(A player with ten or more poison counters loses the game.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "tblc",
+  "set_name": "Bloomburrow Commander Tokens"
+ }
+]

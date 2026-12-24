@@ -1,0 +1,62 @@
+{
+  "oracle_id": "b0b6be0c-41cf-4757-9f0e-87227b6ba6b3",
+  "name": "Ghalta, Primal Hunger",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 10
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elder",
+    "Dinosaur"
+  ],
+  "power": 12,
+  "toughness": 12,
+  "loyalty": null,
+  "abilities": [
+    {
+      "CostsLessBy": {
+        "Aggregate": {
+          "over": {
+            "Matching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                }
+              ]
+            }
+          },
+          "what": "TotalPower"
+        }
+      }
+    },
+    {
+      "Keyword": "Trample"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

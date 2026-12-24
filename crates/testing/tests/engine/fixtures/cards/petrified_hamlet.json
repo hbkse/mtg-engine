@@ -1,0 +1,143 @@
+{
+  "oracle_id": "78a2972c-14f4-41f3-99f9-167948bdd73a",
+  "name": "Petrified Hamlet",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCardName": "LandCardName"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this land enters, choose a land card name.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Any",
+            "all": [
+              {
+                "Source": "ChosenName"
+              }
+            ]
+          },
+          "restriction": {
+            "AbilitiesCantBeActivated": {
+              "abilities": "Excluded"
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Land"
+                ]
+              },
+              {
+                "Source": "ChosenName"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                "Tap"
+              ],
+              "targets": [],
+              "effect": {
+                "ProduceMana": {
+                  "mana": {
+                    "Fixed": [
+                      "Colorless"
+                    ]
+                  },
+                  "restriction": null,
+                  "rider": null,
+                  "persistent": false
+                }
+              },
+              "mana_ability": true,
+              "sorcery_speed": false,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": null,
+              "once_ever": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

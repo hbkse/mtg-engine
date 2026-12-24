@@ -1,0 +1,34 @@
+{
+  "oracle_id": "60d640a4-032b-4279-ac75-8f200ca776fb",
+  "name": "Vedalken Orrery",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CastAsThoughFlash": {
+          "spells": {
+            "zone": "Stack",
+            "all": []
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,94 @@
+{
+  "oracle_id": "43b5dbe9-41f7-4082-944b-ea9d6292c6fd",
+  "name": "Danitha, Benalia's Hope",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Knight"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": "HandAndGraveyard",
+            "filter": {
+              "zone": "Any",
+              "all": [
+                {
+                  "Subtype": [
+                    "Aura",
+                    "Equipment"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "BattlefieldAttachedToSource",
+            "rest": "Stay"
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,274 @@
+[
+ {
+  "oracle_id": "97af46cb-6209-4ae7-81cc-792894999937",
+  "id": "09293ae7-0629-417b-9eda-9bd3f6d8e118",
+  "lang": "en",
+  "name": "Vampire",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "479045c5-adc1-4c31-aa58-3e29214e94b2",
+  "id": "4a8b3030-5495-404b-938c-8c4a387a1341",
+  "lang": "en",
+  "name": "Ixalan Checklist",
+  "collector_number": "CH1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(You can mark this card to represent a double-faced card in your library or hand.)\n☐ Legion's Landing {W}\n☐ Search for Azcanta {1}{U}\n☐ Arguel's Blood Fast {1}{B}\n☐ Vance's Blasting Cannons {3}{R}\n☐ Growing Rites of Itlimoc {2}{G}\n☐ Conqueror's Galleon {4}\n☐ Dowsing Dagger {2}\n☐ Primal Amulet {4}\n☐ Thaumatic Compass {2}\n☐ Treasure Map {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "b667447a-96d8-4908-a34d-309666e2180a",
+  "id": "a10729a5-061a-4daf-91d6-0f6ce813a992",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "When this creature becomes the target of a spell, sacrifice it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "fd6663bc-49ae-4e31-b0aa-60f142dfd18c",
+  "id": "90317f5e-d121-4c00-86cc-5bbee953f600",
+  "lang": "en",
+  "name": "Merfolk",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Merfolk",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3fb1576f-b9e7-4150-ab6e-2c1e56ac1c57",
+  "id": "2d7fc721-6b5b-4920-86fa-0fbfd90adaf5",
+  "lang": "en",
+  "name": "Pirate",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pirate",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "240300bd-5088-43c5-a873-290507515843",
+  "id": "1ccee594-e1e6-4a82-bc17-93bcdeb36198",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "639d5f0d-d0ea-49bf-9075-12252315601e",
+  "id": "642d1d93-22d0-43f9-8691-6790876185a0",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "720f3e68-84c0-462e-a0d1-90236ccc494a",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "21e89101-f1cf-4bbd-a1d5-c5d48512e0dd",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "56f06ec6-634d-454b-a46a-dfefe4600d27",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "bbe8bced-9524-47f6-a600-bf4ddc072698",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "txln",
+  "set_name": "Ixalan Tokens"
+ }
+]

@@ -1,0 +1,124 @@
+{
+  "oracle_id": "159284fd-b02a-5524-a223-889bfa622dc0",
+  "name": "Royal",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura",
+    "Role"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "power": {
+            "Fixed": 1
+          },
+          "toughness": {
+            "Fixed": 1
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "Targeted",
+                  "when": [
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Player": "Opponent"
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "PayOrElse": {
+                  "payer": "Triggering",
+                  "cost": {
+                    "Mana": {
+                      "mana": {
+                        "symbols": [
+                          {
+                            "Generic": 1
+                          }
+                        ]
+                      },
+                      "life": 0
+                    }
+                  },
+                  "then": null,
+                  "otherwise": {
+                    "Counter": {
+                      "target": "Triggering"
+                    }
+                  }
+                }
+              },
+              "modes": [],
+              "once_per_turn": false,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Ward {1}",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false,
+              "ward": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

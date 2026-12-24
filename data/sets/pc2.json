@@ -1,0 +1,3378 @@
+[
+ {
+  "oracle_id": "ad3d6003-66d3-486d-aa54-ddce1adb5ff1",
+  "id": "0f638ffc-20b3-4e8c-8f0a-0d034902bddd",
+  "lang": "en",
+  "name": "Armored Griffin",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying, vigilance",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "bd5eb181-6a69-4dc2-93a0-fa000291bc3d",
+  "id": "441012c4-b9f8-40dc-b0be-907d03573360",
+  "lang": "en",
+  "name": "Auramancer",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may return target enchantment card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "3c7ffc6c-88be-4127-a673-fba8c1aa5fa1",
+  "id": "28c2d4ee-c3cf-4faf-97ef-415d0253fd72",
+  "lang": "en",
+  "name": "Auratouched Mage",
+  "collector_number": "3",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, search your library for an Aura card that could enchant it. If this creature is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "18ffd8ad-1556-450d-8bc1-8103a3d0404e",
+  "id": "36895e57-e355-403f-ba52-1d444ca5ffed",
+  "lang": "en",
+  "name": "Cage of Hands",
+  "collector_number": "4",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.\n{1}{W}: Return this Aura to its owner's hand.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "41797e0c-94bb-42a1-81ed-ed8c6af79e80",
+  "id": "5d80e221-a996-428f-817a-c86e4b3f73d0",
+  "lang": "en",
+  "name": "Celestial Ancient",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nWhenever you cast an enchantment spell, put a +1/+1 counter on each creature you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "278574f6-e083-461b-8bac-52ed51f0cf63",
+  "id": "fe83a23c-723e-4b34-a121-a10fc0efe1b5",
+  "lang": "en",
+  "name": "Felidar Umbra",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has lifelink.\n{1}{W}: Attach this Aura to target creature you control.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "e828b189-0e8f-43b8-b909-4c23e742e028",
+  "id": "f1a0e932-f93b-4799-9075-9257192d7cf5",
+  "lang": "en",
+  "name": "Ghostly Prison",
+  "collector_number": "7",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "354affb3-1be7-4a9e-91da-2989eb54f62d",
+  "id": "ea926378-5434-409e-906d-4c429703a774",
+  "lang": "en",
+  "name": "Hyena Umbra",
+  "collector_number": "8",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has first strike.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "2bfc7467-1316-43d3-9ca6-ff36cc2de607",
+  "id": "b4539575-a8b9-4745-84d2-a0fbd6d12794",
+  "lang": "en",
+  "name": "Kor Spiritdancer",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Kor Wizard",
+  "oracle_text": "This creature gets +2/+2 for each Aura attached to it.\nWhenever you cast an Aura spell, you may draw a card.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "cd0e6cdb-9b7f-47d6-9478-fb50003165af",
+  "id": "08361019-31cb-43a3-8f00-1c6ff6934533",
+  "lang": "en",
+  "name": "Mammoth Umbra",
+  "collector_number": "10",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 and has vigilance.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "3b9b5b22-5a7d-4e37-a870-ca0f0efa4f36",
+  "id": "1dff2430-506e-4ffa-86fc-aa655e2ba306",
+  "lang": "en",
+  "name": "Sigil of the Empty Throne",
+  "collector_number": "11",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "81a51328-b995-4f3b-90bc-a20ae21dd254",
+  "id": "8d90584a-5677-444b-80b4-1b4bbd6bc83d",
+  "lang": "en",
+  "name": "Spirit Mantle",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has protection from creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b3f9da94-c822-49b8-a1fc-be82189206af",
+  "id": "5181dab4-1256-40d4-ab86-20f366ba3b10",
+  "lang": "en",
+  "name": "Three Dreams",
+  "collector_number": "13",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "44c5f8e1-d9b8-4067-a60a-1ecc8bd11145",
+  "id": "51351173-2ac0-44a9-a744-9dbf3cedbba5",
+  "lang": "en",
+  "name": "Augury Owl",
+  "collector_number": "14",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, scry 3. (Look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "1d80da62-80cd-46bc-b7cf-e98410651efe",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "15",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+  "id": "83174466-117b-4f25-9ff9-d6e7bfbc0ad4",
+  "lang": "en",
+  "name": "Concentrate",
+  "collector_number": "16",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7c565975-aebc-4599-ac32-5594c718e2cb",
+  "id": "07700062-28fc-4d30-8859-14f200618f6a",
+  "lang": "en",
+  "name": "Guard Gomazoa",
+  "collector_number": "17",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish",
+  "oracle_text": "Defender, flying\nPrevent all combat damage that would be dealt to this creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "01197456-62f1-4bc0-9f2f-127f97f9b05d",
+  "id": "412495fc-b4eb-4d57-89da-036b6bc378f0",
+  "lang": "en",
+  "name": "Higure, the Still Wind",
+  "collector_number": "18",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {2}{U}{U} ({2}{U}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Higure deals combat damage to a player, you may search your library for a Ninja card, reveal it, put it into your hand, then shuffle.\n{2}: Target Ninja creature can't be blocked this turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "6ee32b5e-3b29-47ff-87f8-913ec05f6b2f",
+  "id": "5f7c0cb1-1102-4125-b9cd-a9a0478e3cb2",
+  "lang": "en",
+  "name": "Illusory Angel",
+  "collector_number": "19",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Angel Illusion",
+  "oracle_text": "Cast this spell only if you've cast another spell this turn.\nFlying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "16856e22-6f9e-4f8e-b4ee-622a7c2ee453",
+  "id": "2a60b9b8-06ac-415e-8c0a-eb5311d3d3af",
+  "lang": "en",
+  "name": "Mistblade Shinobi",
+  "collector_number": "20",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may return target creature that player controls to its owner's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1f3c2b00-0000-4ae1-9650-9553accac52e",
+  "id": "6e603e05-2cf1-49f6-9280-f2bcbc457748",
+  "lang": "en",
+  "name": "Ninja of the Deep Hours",
+  "collector_number": "21",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "0bd67481-6bd9-48d6-92bd-8933b5ea1eae",
+  "id": "17a652f0-1e46-4022-8be8-b55bbd3cc40e",
+  "lang": "en",
+  "name": "Peregrine Drake",
+  "collector_number": "22",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature enters, untap up to five lands.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "540c5225-845e-4498-baae-0fbb836c1f38",
+  "id": "44ef3cce-21cf-48ef-90de-72426e481ba6",
+  "lang": "en",
+  "name": "Primal Plasma",
+  "collector_number": "23",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental Shapeshifter",
+  "oracle_text": "As this creature enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "afcc68e2-3634-43ce-ae99-dd2ec735d146",
+  "id": "8c3d4d71-c750-4146-80fb-7cfd2427c62f",
+  "lang": "en",
+  "name": "Sakashima's Student",
+  "collector_number": "24",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nYou may have this creature enter as a copy of any creature on the battlefield, except it's a Ninja in addition to its other creature types.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "4f9942ee-d3fd-4c01-93eb-870d642ebd83",
+  "id": "91f1825a-63e4-4e80-a1a2-9602de193fb3",
+  "lang": "en",
+  "name": "See Beyond",
+  "collector_number": "25",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards, then shuffle a card from your hand into your library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1820b6e9-83fd-40b9-953e-ba1a8ae69614",
+  "id": "2568546b-fc6c-46c8-9456-c9dd70237ea4",
+  "lang": "en",
+  "name": "Sunken Hope",
+  "collector_number": "26",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, that player returns a creature they control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "451a3f52-9810-4137-93b1-9594e7727c29",
+  "id": "da7905c0-3791-4ae5-802e-42d6972dbb4e",
+  "lang": "en",
+  "name": "Walker of Secret Ways",
+  "collector_number": "27",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Ninja",
+  "oracle_text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, look at that player's hand.\n{1}{U}: Return target Ninja you control to its owner's hand. Activate only during your turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "741e4f32-0587-40fa-a73d-5bcf66b52348",
+  "id": "53670dc6-256f-416a-abea-30c48f721c66",
+  "lang": "en",
+  "name": "Wall of Frost",
+  "collector_number": "28",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\nWhenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b7a1c54b-bb2f-4423-865a-ad114cd18c76",
+  "id": "18edf3c6-a078-4a8e-9e85-a47f54bd48db",
+  "lang": "en",
+  "name": "Whirlpool Warrior",
+  "collector_number": "29",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Warrior",
+  "oracle_text": "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards.\n{R}, Sacrifice this creature: Each player shuffles the cards from their hand into their library, then draws that many cards.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ce979f36-84f2-4419-b400-971263494cc6",
+  "id": "c3fd1bd2-b255-4dc2-b410-2849bf0524fc",
+  "lang": "en",
+  "name": "Assassinate",
+  "collector_number": "30",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7265d768-b79f-44eb-9873-d834e55f6463",
+  "id": "1e20385c-a093-43a4-8573-68746b2d8d1e",
+  "lang": "en",
+  "name": "Cadaver Imp",
+  "collector_number": "31",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nWhen this creature enters, you may return target creature card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "36633b43-855b-4620-8afb-70c39fc07280",
+  "id": "d71ead99-f5dc-4a81-b792-a2fef70d60f5",
+  "lang": "en",
+  "name": "Dark Hatchling",
+  "collector_number": "32",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Flying\nWhen this creature enters, destroy target nonblack creature. It can't be regenerated.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5d520476-740a-4005-801e-472b24fa6497",
+  "id": "e103987b-3c88-44ce-bc97-2efb92620347",
+  "lang": "en",
+  "name": "Ink-Eyes, Servant of Oni",
+  "collector_number": "33",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Rat Ninja",
+  "oracle_text": "Ninjutsu {3}{B}{B} ({3}{B}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Ink-Eyes deals combat damage to a player, you may put target creature card from that player's graveyard onto the battlefield under your control.\n{1}{B}: Regenerate Ink-Eyes.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1a7e0e55-41c3-4fd8-b718-55b59b5cab90",
+  "id": "9595f5ea-e659-4ef2-b75e-8d48f1fb1931",
+  "lang": "en",
+  "name": "Liliana's Specter",
+  "collector_number": "34",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nWhen this creature enters, each opponent discards a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "efe3b58f-6f83-45d5-beb1-7dde1cae9dd7",
+  "id": "6c64d146-103d-4b5c-8d48-d9aadcbf6fe9",
+  "lang": "en",
+  "name": "Okiba-Gang Shinobi",
+  "collector_number": "35",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rat Ninja",
+  "oracle_text": "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, that player discards two cards.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5326381e-e5e7-4c3e-9565-4837b3ffaec0",
+  "id": "e8c77b13-073a-4834-9999-0e0a6879dfe0",
+  "lang": "en",
+  "name": "Skullsnatcher",
+  "collector_number": "36",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat Ninja",
+  "oracle_text": "Ninjutsu {B} ({B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, exile up to two target cards from that player's graveyard.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "56f782b7-d46c-4aa1-ae16-66d6401c72ae",
+  "id": "3244bb0f-bbc7-4b5b-a9b6-78eb06da241b",
+  "lang": "en",
+  "name": "Throat Slitter",
+  "collector_number": "37",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rat Ninja",
+  "oracle_text": "Ninjutsu {2}{B} ({2}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, destroy target nonblack creature that player controls.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ee334bd7-d344-4684-85c8-d0464bbaf2b4",
+  "id": "5241b906-7d39-4110-89f2-a04f0163f1a6",
+  "lang": "en",
+  "name": "Tormented Soul",
+  "collector_number": "38",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't block and can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f1c26b25-371e-4fbf-a43d-7fd59a364d3a",
+  "id": "d12257a2-254d-4ef7-add1-4be45c87b7a5",
+  "lang": "en",
+  "name": "Arc Trail",
+  "collector_number": "39",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Arc Trail deals 2 damage to any target and 1 damage to any other target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f5c5f64c-6911-430c-a825-b32b96d39c7d",
+  "id": "1e3ccf3d-583c-46b4-b51e-ae1b0628d506",
+  "lang": "en",
+  "name": "Beetleback Chief",
+  "collector_number": "40",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "When this creature enters, create two 1/1 red Goblin creature tokens.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "8e560a3a-c81b-43b3-b622-5c66ef655647",
+  "id": "f1d5d805-7fc5-4669-b094-b7d0dc0c97c7",
+  "lang": "en",
+  "name": "Erratic Explosion",
+  "collector_number": "41",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. Erratic Explosion deals damage equal to that card's mana value to that permanent or player. Put the revealed cards on the bottom of your library in any order.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "91af3c81-615a-4b89-acf2-34c72001ebbd",
+  "id": "d1e04968-b6e4-4abb-8d52-202854665b8b",
+  "lang": "en",
+  "name": "Fiery Conclusion",
+  "collector_number": "42",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFiery Conclusion deals 5 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f014b1a1-20ef-475c-bf83-f1a82e68ab97",
+  "id": "d971d77b-3ff9-4454-8971-8b7493af9010",
+  "lang": "en",
+  "name": "Fiery Fall",
+  "collector_number": "43",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Fiery Fall deals 5 damage to target creature.\nBasic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "24227761-b50e-4b9e-93a2-e82d053b3e3d",
+  "id": "8eb78633-cc01-4364-b028-988bdb73de5b",
+  "lang": "en",
+  "name": "Fling",
+  "collector_number": "44",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4",
+  "id": "2ed2da5b-28ad-4fbe-be42-19fd52973b75",
+  "lang": "en",
+  "name": "Hellion Eruption",
+  "collector_number": "45",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7c4fc524-4734-4fb8-a5ca-ac2617242c3f",
+  "id": "fa215c80-decf-40b5-8002-eac8b20a779e",
+  "lang": "en",
+  "name": "Hissing Iguanar",
+  "collector_number": "46",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Whenever another creature dies, you may have this creature deal 1 damage to target player or planeswalker.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5599ddb6-1404-4884-b6ca-c1852a521079",
+  "id": "8e1f8070-c5a5-49b0-9910-cff3769fda13",
+  "lang": "en",
+  "name": "Mark of Mutiny",
+  "collector_number": "47",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn. (It can attack and {T} this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d96763a0-6a6e-4520-899a-468b4bb307c8",
+  "id": "6d18e6fb-e4ae-4ff4-9412-f16edb2e56c6",
+  "lang": "en",
+  "name": "Mass Mutiny",
+  "collector_number": "48",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "045b2b84-96bd-46fb-8aae-a33968e741c7",
+  "id": "c911fc0c-c53d-486b-a699-6d4a25500ff9",
+  "lang": "en",
+  "name": "Mudbutton Torchrunner",
+  "collector_number": "49",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "When this creature dies, it deals 3 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1b36eb85-0b1e-41fb-8ecd-dda13c4feffc",
+  "id": "a1c0caa9-f124-4859-881b-72ecaf8084bb",
+  "lang": "en",
+  "name": "Preyseizer Dragon",
+  "collector_number": "50",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nDevour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nWhenever this creature attacks, it deals damage to any target equal to the number of +1/+1 counters on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "4ade4e30-4008-4931-b88e-605776a96b58",
+  "id": "53c9a286-eaba-4964-9db1-8b1cf99bc884",
+  "lang": "en",
+  "name": "Rivals' Duel",
+  "collector_number": "51",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose two target creatures that share no creature types. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "83d9a5a2-09b0-44bf-b0b8-82a5fc53b00a",
+  "id": "e3d44c65-d7f8-4325-9bd9-fa8786cf833e",
+  "lang": "en",
+  "name": "Thorn-Thrash Viashino",
+  "collector_number": "52",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\n{G}: This creature gains trample until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "aef6c5b3-824f-4b7d-9671-1ed61d547717",
+  "id": "3c5a5a2a-feec-43c4-9998-3f1e29202f04",
+  "lang": "en",
+  "name": "Thunder-Thrash Elder",
+  "collector_number": "53",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "42fb1a1c-ab3d-4cdc-a6ff-a591f7481583",
+  "id": "09b7729f-31ba-42d3-97b4-c8f8a13de264",
+  "lang": "en",
+  "name": "Warstorm Surge",
+  "collector_number": "54",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature you control enters, it deals damage equal to its power to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "586aebf2-4653-49fa-8425-13bd1f511bf0",
+  "id": "185a6693-3a9e-4948-a865-beff718667cb",
+  "lang": "en",
+  "name": "Aura Gnarlid",
+  "collector_number": "55",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Creatures with power less than this creature's power can't block it.\nThis creature gets +1/+1 for each Aura on the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f955bc96-d602-4142-a9a2-87009cc7028c",
+  "id": "fa1fade1-821a-42bb-8df6-b77870138985",
+  "lang": "en",
+  "name": "Awakening Zone",
+  "collector_number": "56",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you may create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "id": "b0a99f59-627d-4cba-a27c-5b38b12369ac",
+  "lang": "en",
+  "name": "Beast Within",
+  "collector_number": "57",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "75e4448b-5bd7-4ed4-8db8-820cd6d04c12",
+  "id": "bf6e8df5-afe6-42f9-a9b6-487be1a59483",
+  "lang": "en",
+  "name": "Boar Umbra",
+  "collector_number": "58",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ac5c0078-e2f1-4ac1-8748-575d69e09cf8",
+  "id": "35c9463e-0d9d-4366-a33b-2e1c1ea6dfc5",
+  "lang": "en",
+  "name": "Bramble Elemental",
+  "collector_number": "59",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Whenever an Aura becomes attached to this creature, create two 1/1 green Saproling creature tokens.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d385c2e1-a62e-43ad-80ef-a6178deac82c",
+  "id": "2e40569c-640b-4a1a-a586-bde37de5591f",
+  "lang": "en",
+  "name": "Brindle Shoat",
+  "collector_number": "60",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "When this creature dies, create a 3/3 green Boar creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "bdec14d1-1b38-4223-869e-a0ffc76b2b0c",
+  "id": "32544e56-aa3d-44d2-92ed-91c0f779896b",
+  "lang": "en",
+  "name": "Brutalizer Exarch",
+  "collector_number": "61",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "When this creature enters, choose one —\n• Search your library for a creature card, reveal it, then shuffle and put that card on top.\n• Put target noncreature permanent on the bottom of its owner's library.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+  "id": "bd8fd397-76ec-481e-bd53-8dbac0f10265",
+  "lang": "en",
+  "name": "Cultivate",
+  "collector_number": "62",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "c9cb34df-75b1-4dda-8f22-daadf59c5332",
+  "id": "5dd11a62-bbee-4251-9670-2bc95cacecb2",
+  "lang": "en",
+  "name": "Dowsing Shaman",
+  "collector_number": "63",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Centaur Shaman",
+  "oracle_text": "{2}{G}, {T}: Return target enchantment card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "db2af2b0-a5aa-4e4a-b5bc-52a5ac3968fc",
+  "id": "2908c551-6798-4f05-826b-714b4ef131f7",
+  "lang": "en",
+  "name": "Dreampod Druid",
+  "collector_number": "64",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "At the beginning of each upkeep, if this creature is enchanted, create a 1/1 green Saproling creature token.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5797684a-a022-45d2-aa2e-4d375b33017e",
+  "id": "9ba0ace8-dcc0-4ecb-bc5a-156577a52684",
+  "lang": "en",
+  "name": "Gluttonous Slime",
+  "collector_number": "65",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Flash\nDevour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash",
+   "Devour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "6a9d6f32-c4a6-41ea-8188-235ea064dc53",
+  "id": "d011276d-4084-4102-9437-88f488b71ace",
+  "lang": "en",
+  "name": "Lumberknot",
+  "collector_number": "66",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever a creature dies, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1162c7ff-c0cb-469a-ad3c-322b0981ae1d",
+  "id": "5026b865-f05d-46a8-9e03-91a916bfc532",
+  "lang": "en",
+  "name": "Mitotic Slime",
+  "collector_number": "67",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "When this creature dies, create two 2/2 green Ooze creature tokens. They have \"When this token dies, create two 1/1 green Ooze creature tokens.\"",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+  "id": "84008382-29b9-48a5-ba0b-ba9271569f73",
+  "lang": "en",
+  "name": "Mycoloth",
+  "collector_number": "68",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nAt the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "a7584a28-0829-4897-abf4-6be1a9232347",
+  "id": "3592a974-a1a5-4ff6-9c35-59d6373dd239",
+  "lang": "en",
+  "name": "Nest Invader",
+  "collector_number": "69",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Eldrazi Drone",
+  "oracle_text": "When this creature enters, create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "558568a6-5e22-482f-9096-e76682965c21",
+  "id": "dd5f1917-c36c-472a-84d2-dba9789d3578",
+  "lang": "en",
+  "name": "Nullmage Advocate",
+  "collector_number": "70",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect Druid",
+  "oracle_text": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target artifact or enchantment.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ed8b2887-15fa-4e62-83ac-55973ac6f76c",
+  "id": "dbadfbe3-9d84-48ed-b791-f8cb5cfb63a8",
+  "lang": "en",
+  "name": "Ondu Giant",
+  "collector_number": "71",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant Druid",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "204f9afe-c20b-4933-b5cd-aa572784762a",
+  "id": "2e5798f9-e2d2-4470-be87-490d9e202e96",
+  "lang": "en",
+  "name": "Overrun",
+  "collector_number": "72",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +3/+3 and gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "47678f44-b595-492e-af00-4e73f941e24e",
+  "id": "f4614a69-e137-4839-b31b-493a143876bb",
+  "lang": "en",
+  "name": "Penumbra Spider",
+  "collector_number": "73",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\nWhen this creature dies, create a 2/4 black Spider creature token with reach.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f6175cca-0e19-4db8-a175-3369fb650f24",
+  "id": "3dea4718-6942-4384-808a-0fa3b3f94c69",
+  "lang": "en",
+  "name": "Predatory Urge",
+  "collector_number": "74",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "311666bf-705b-4f78-a0b3-0d5bf46db205",
+  "id": "477c177a-629b-4dcf-acfb-73840da0699f",
+  "lang": "en",
+  "name": "Quiet Disrepair",
+  "collector_number": "75",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact or enchantment\nAt the beginning of your upkeep, choose one —\n• Destroy enchanted permanent.\n• You gain 2 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64",
+  "id": "b7b0cefc-27e6-45ef-889f-711452692328",
+  "lang": "en",
+  "name": "Rancor",
+  "collector_number": "76",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5b15dcac-38dc-4957-bc01-40153ea07559",
+  "id": "41de4f75-bb42-4d91-8a03-6d444b0a6173",
+  "lang": "en",
+  "name": "Silhana Ledgewalker",
+  "collector_number": "77",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Rogue",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nThis creature can't be blocked except by creatures with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "70ed2052-f03c-461d-b32a-8835c97c559f",
+  "id": "48837e30-d025-4951-bcce-a81017608863",
+  "lang": "en",
+  "name": "Snake Umbra",
+  "collector_number": "78",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature deals damage to an opponent, you may draw a card.\"\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "c7dbd008-e941-497e-8305-80c53b1dffe2",
+  "id": "8e7e2570-f473-473d-9c67-dd753aafb6ae",
+  "lang": "en",
+  "name": "Tukatongue Thallid",
+  "collector_number": "79",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "When this creature dies, create a 1/1 green Saproling creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "c93bce5a-48cc-4dc5-930b-1e084c2bae7d",
+  "id": "b4ff04db-7173-41a6-b9ca-e905d53f93d9",
+  "lang": "en",
+  "name": "Viridian Emissary",
+  "collector_number": "80",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Phyrexian Elf Scout",
+  "oracle_text": "When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ef4d5fb3-70a3-433d-a9d3-18b2beb8d79f",
+  "id": "a9d98a42-fa8d-44bb-a926-3380ccdf85e7",
+  "lang": "en",
+  "name": "Wall of Blossoms",
+  "collector_number": "81",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "37688720-03de-4eca-a82d-a0afe8d58adc",
+  "id": "62090c97-7e3e-4854-bc44-c4a900133ec5",
+  "lang": "en",
+  "name": "Baleful Strix",
+  "collector_number": "82",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying, deathtouch\nWhen this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d291d8f7-bb67-470c-8794-cd553c91e5cc",
+  "id": "ad6b813a-3033-41f8-a750-511b168ecd3c",
+  "lang": "en",
+  "name": "Bituminous Blast",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nBituminous Blast deals 4 damage to target creature.",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "3f0c9466-5ab9-4205-a84f-b4b27b5a678e",
+  "id": "13a35076-fc69-42f9-bae8-695462c67425",
+  "lang": "en",
+  "name": "Bloodbraid Elf",
+  "collector_number": "84",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Berserker",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Cascade"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f9e31993-bfe1-46fb-8a32-418e97f9cfe1",
+  "id": "0d6df801-abe1-4c49-84c9-c2737bb4fbf2",
+  "lang": "en",
+  "name": "Deny Reality",
+  "collector_number": "85",
+  "mana_cost": "{3}{U}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nReturn target permanent to its owner's hand.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d215127b-5f1d-4d3c-935b-c228c9c7f874",
+  "id": "98534f14-8a15-4b48-9541-8f9f1123892f",
+  "lang": "en",
+  "name": "Dimir Infiltrator",
+  "collector_number": "86",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked.\nTransmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "f17d3aa4-6e88-4973-b2a4-942098a1c463",
+  "id": "56a23047-04c8-4f37-8296-f489370859aa",
+  "lang": "en",
+  "name": "Dragonlair Spider",
+  "collector_number": "87",
+  "mana_cost": "{2}{R}{R}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\nWhenever an opponent casts a spell, create a 1/1 green Insect creature token.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "99c8647f-e08d-4217-b637-3f8f2bffdaa3",
+  "id": "ea8855fe-6734-462f-8786-0bde324409d0",
+  "lang": "en",
+  "name": "Elderwood Scion",
+  "collector_number": "88",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Trample, lifelink\nSpells you cast that target this creature cost {2} less to cast.\nSpells your opponents cast that target this creature cost {2} more to cast.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "6fb84ecd-ab60-4c2c-987d-8a0749db5777",
+  "id": "25109db4-1f03-415b-b3f3-52984bcd39c2",
+  "lang": "en",
+  "name": "Enigma Sphinx",
+  "collector_number": "89",
+  "mana_cost": "{4}{W}{U}{B}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Sphinx",
+  "oracle_text": "Flying\nWhen this creature is put into your graveyard from the battlefield, put it into your library third from the top.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Cascade",
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "69191459-36ca-4e71-b4bb-0270c4cdaee9",
+  "id": "45b77d4b-467b-47ae-a9d8-57d073fe1993",
+  "lang": "en",
+  "name": "Enlisted Wurm",
+  "collector_number": "90",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "01afb7a1-6427-4bb6-935a-613e9bda9de3",
+  "id": "3df330d3-7687-4a05-b215-adca15f332da",
+  "lang": "en",
+  "name": "Etherium-Horn Sorcerer",
+  "collector_number": "91",
+  "mana_cost": "{4}{U}{R}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Minotaur Wizard Sorcerer",
+  "oracle_text": "{1}{U}{R}: Return this creature to its owner's hand.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "e23d6f3b-0e18-423b-943b-15db7837255b",
+  "id": "2a42096d-b5f3-4be7-bc66-e6adf64ea6c4",
+  "lang": "en",
+  "name": "Fires of Yavimaya",
+  "collector_number": "92",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control have haste.\nSacrifice this enchantment: Target creature gets +2/+2 until end of turn.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "a152674f-be29-40ab-8dd9-376fd4eb3bb8",
+  "id": "de5a1e9e-ac2b-4db7-8d6e-554c4c65f1cb",
+  "lang": "en",
+  "name": "Fusion Elemental",
+  "collector_number": "93",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "946bba74-0951-408c-b06f-167739b10934",
+  "id": "b42f2e85-c321-42f2-b466-2e7af3259a4b",
+  "lang": "en",
+  "name": "Glen Elendra Liege",
+  "collector_number": "94",
+  "mana_cost": "{1}{U/B}{U/B}{U/B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Faerie Knight",
+  "oracle_text": "Flying\nOther blue creatures you control get +1/+1.\nOther black creatures you control get +1/+1.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "17b1094f-be67-465c-a91e-4010113bb352",
+  "id": "3d05666c-bcd0-41b0-9550-7355c373cd04",
+  "lang": "en",
+  "name": "Hellkite Hatchling",
+  "collector_number": "95",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)\nThis creature has flying and trample if it devoured a creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b585c218-1793-49a0-8a16-cb23b6efcc3c",
+  "id": "fc8b5e68-1938-4775-a015-bdfcb85c0593",
+  "lang": "en",
+  "name": "Indrik Umbra",
+  "collector_number": "96",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "60b6e96a-63e6-4520-b2dd-b20b7dfbcd57",
+  "id": "685c7615-5f14-481a-be36-e3f46f6883b4",
+  "lang": "en",
+  "name": "Inkfathom Witch",
+  "collector_number": "97",
+  "mana_cost": "{1}{U/B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{2}{U}{B}: Each unblocked creature has base power and toughness 4/1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "bbf07946-33d0-48fe-85af-022e9b0b834c",
+  "id": "0f4fa5b2-0d16-4149-993c-364dc4d2c962",
+  "lang": "en",
+  "name": "Kathari Remnant",
+  "collector_number": "98",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Skeleton",
+  "oracle_text": "Flying\n{B}: Regenerate this creature.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Cascade",
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "62ca69ed-ebd3-4e84-b17a-4bcc9488f8b3",
+  "id": "63d25986-2d71-43b8-b660-502acef9a70c",
+  "lang": "en",
+  "name": "Krond the Dawn-Clad",
+  "collector_number": "99",
+  "mana_cost": "{G}{G}{G}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Archon",
+  "oracle_text": "Flying, vigilance\nWhenever Krond attacks, if it's enchanted, exile target permanent.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "4d2a465e-9ebd-4002-b6cd-e0eab08bad54",
+  "id": "105631fe-3d20-4f64-826f-71da76beef97",
+  "lang": "en",
+  "name": "Last Stand",
+  "collector_number": "100",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent loses 2 life for each Swamp you control. Last Stand deals damage to target creature equal to the number of Mountains you control. Create a 1/1 green Saproling creature token for each Forest you control. You gain 2 life for each Plains you control. Draw a card for each Island you control, then discard that many cards.",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ad9b7fbc-61c8-43ee-a65c-99206fd1e4df",
+  "id": "9129baf5-ffa9-4ffb-bcab-19d6a42dbfcc",
+  "lang": "en",
+  "name": "Maelstrom Wanderer",
+  "collector_number": "101",
+  "mana_cost": "{5}{G}{U}{R}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Elemental",
+  "oracle_text": "Creatures you control have haste.\nCascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)",
+  "power": "7",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "162aed84-f87f-4bd4-9cac-5008766bdfb7",
+  "id": "efdd54bb-cce1-4510-9eb9-097fc0ce3ca2",
+  "lang": "en",
+  "name": "Noggle Ransacker",
+  "collector_number": "102",
+  "mana_cost": "{2}{U/R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Noggle Rogue",
+  "oracle_text": "When this creature enters, each player draws two cards, then discards a card at random.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "582c8030-1d41-4c63-8ed6-06aad398a96c",
+  "id": "1058765f-cf3f-4fd9-945c-f41f49ef1926",
+  "lang": "en",
+  "name": "Pollenbright Wings",
+  "collector_number": "103",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.\nWhenever enchanted creature deals combat damage to a player, create that many 1/1 green Saproling creature tokens.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "2afbaa9a-c171-4a8b-90f3-5250d8498356",
+  "id": "ceb4df89-a97e-4479-b7f0-7083417a9565",
+  "lang": "en",
+  "name": "Shardless Agent",
+  "collector_number": "104",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Rogue",
+  "oracle_text": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Cascade"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "4f515250-0f1f-4fb7-aa75-b703b81ccd4a",
+  "id": "63fb057c-a70f-49e4-ba39-f5ce17b09c7f",
+  "lang": "en",
+  "name": "Silent-Blade Oni",
+  "collector_number": "105",
+  "mana_cost": "{3}{U}{U}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon Ninja",
+  "oracle_text": "Ninjutsu {4}{U}{B} ({4}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, look at that player's hand. You may cast a spell from among those cards without paying its mana cost.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Ninjutsu"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "fbb6ec41-3017-4d8d-bca0-c93040f1b291",
+  "id": "59d8d22b-d5e7-412e-86e6-b7cd7c71dbb5",
+  "lang": "en",
+  "name": "Thromok the Insatiable",
+  "collector_number": "106",
+  "mana_cost": "{3}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Hellion",
+  "oracle_text": "Devour X, where X is the number of creatures devoured this way (As this creature enters, you may sacrifice any number of creatures. It enters with X +1/+1 counters on it for each of those creatures.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Devour"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "185e34f0-60ae-4b07-94ac-96cef11b1604",
+  "id": "8e23b9df-2419-4906-8b21-29af6f65a2c3",
+  "lang": "en",
+  "name": "Vela the Night-Clad",
+  "collector_number": "107",
+  "mana_cost": "{4}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nOther creatures you control have intimidate.\nWhenever Vela or another creature you control leaves the battlefield, each opponent loses 1 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Intimidate"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "3963140c-da67-43e6-9514-fe9dc0a43c4d",
+  "id": "53a949d8-0d20-4058-be06-a2a22e7d337d",
+  "lang": "en",
+  "name": "Armillary Sphere",
+  "collector_number": "108",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "c82091b2-f2f1-4a85-80d6-91ab218f0a94",
+  "id": "2d5b1da0-7709-4981-8230-936b49302fcb",
+  "lang": "en",
+  "name": "Farsight Mask",
+  "collector_number": "109",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a source an opponent controls deals damage to you, if this artifact is untapped, you may draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "5cfdfcac-57fb-4507-a97a-cccbac2d1327",
+  "id": "30638901-f12c-467d-89ca-074041b388eb",
+  "lang": "en",
+  "name": "Flayer Husk",
+  "collector_number": "110",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Living weapon"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "af4f192a-9565-4377-b359-835fe4396e85",
+  "id": "b18bdf58-99b7-4307-b6a5-186ff1594fbb",
+  "lang": "en",
+  "name": "Fractured Powerstone",
+  "collector_number": "111",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Roll the planar die. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "0ff0a309-9b4a-4f9e-9ea6-c4d07906ebec",
+  "id": "c0b790fd-5866-4c78-89e9-653dd2c2ab0b",
+  "lang": "en",
+  "name": "Quietus Spike",
+  "collector_number": "112",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has deathtouch.\nWhenever equipped creature deals combat damage to a player, that player loses half their life, rounded up.\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "ec57dcb8-127f-4922-a9f9-5227db1751a9",
+  "id": "6f11deb8-aca1-4cdf-b443-2aecb054fb10",
+  "lang": "en",
+  "name": "Sai of the Shinobi",
+  "collector_number": "113",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nWhenever a creature you control enters, you may attach this Equipment to it.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "fe55f366-2996-4a4f-9b30-fc494cc80f87",
+  "id": "c97cd0cf-0322-443f-993c-f230167faaa8",
+  "lang": "en",
+  "name": "Thran Golem",
+  "collector_number": "114",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "9ad4f730-a18e-4a7c-a468-a926c718c741",
+  "id": "8d08b6b7-50dc-432d-afcc-03bbab4a03f4",
+  "lang": "en",
+  "name": "Whispersilk Cloak",
+  "collector_number": "115",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "378a1d57-e2f1-4b84-9692-1564602e9e99",
+  "id": "0685f0aa-625a-4847-af35-8250d803f22b",
+  "lang": "en",
+  "name": "Dimir Aqueduct",
+  "collector_number": "116",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {U}{B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+  "id": "73885326-b2e4-430d-ae21-3e9d95c73ac6",
+  "lang": "en",
+  "name": "Exotic Orchard",
+  "collector_number": "117",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "60b36821-0fad-423c-98c4-f64d991719f3",
+  "id": "5ae1e949-02f2-4431-b9f3-dc0ed19fedb2",
+  "lang": "en",
+  "name": "Graypelt Refuge",
+  "collector_number": "118",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "657243dd-e479-4f4b-99d2-09b55d833a35",
+  "id": "b4a08ceb-7127-4e1a-98df-1b85e473287e",
+  "lang": "en",
+  "name": "Gruul Turf",
+  "collector_number": "119",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {R}{G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "8b96f837-7c32-473a-b5ae-1d66527eaf7b",
+  "id": "bbf7bc29-75b0-462b-901b-7c4a7a577780",
+  "lang": "en",
+  "name": "Jwar Isle Refuge",
+  "collector_number": "120",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "03332772-18b0-446a-a7e2-a4bdf38c4f0c",
+  "id": "fcde6747-334c-4d4d-802a-4c17d5f8dd6f",
+  "lang": "en",
+  "name": "Kazandu Refuge",
+  "collector_number": "121",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b2d5ba45-8674-4428-89db-c2bbbf0bf5c5",
+  "id": "3829a229-0594-4f0b-b441-226a038e3323",
+  "lang": "en",
+  "name": "Khalni Garden",
+  "collector_number": "122",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, create a 0/1 green Plant creature token.\n{T}: Add {G}.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "d9a10971-f32b-4978-952d-fed0a5bc9e36",
+  "id": "fae1abd8-09e7-40b6-8525-81719b424546",
+  "lang": "en",
+  "name": "Krosan Verge",
+  "collector_number": "123",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "7eadffcb-1e15-44c1-b1db-78c71b8ec1ce",
+  "id": "31214508-c661-403b-9075-c8030c4a4b8e",
+  "lang": "en",
+  "name": "Rupture Spire",
+  "collector_number": "124",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, sacrifice it unless you pay {1}.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "00ef1c55-dea1-4564-bd57-66de86cba4df",
+  "id": "6f2dc0ff-d4a5-4f77-8ea5-bbe35faa99a4",
+  "lang": "en",
+  "name": "Selesnya Sanctuary",
+  "collector_number": "125",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {G}{W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "bae49475-fe01-400b-8959-f0dde959577c",
+  "id": "1cac062d-7a22-452c-b682-d4b928bd5892",
+  "lang": "en",
+  "name": "Shimmering Grotto",
+  "collector_number": "126",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "92bac34e-2045-4331-842f-185711c1ac56",
+  "id": "715228ea-009e-4426-ab15-3394f95fa8c9",
+  "lang": "en",
+  "name": "Skarrg, the Rage Pits",
+  "collector_number": "127",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{R}{G}, {T}: Target creature gets +1/+1 and gains trample until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "0222414f-98b5-458a-a0fd-831a66cd8b07",
+  "id": "595acbd2-d876-4ec5-8c0b-272e9ae73d0d",
+  "lang": "en",
+  "name": "Tainted Isle",
+  "collector_number": "128",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {B}. Activate only if you control a Swamp.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "U"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a",
+  "id": "f12aa1be-75b9-4144-a6a1-178aa3a10847",
+  "lang": "en",
+  "name": "Terramorphic Expanse",
+  "collector_number": "129",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "88fb9e82-28b9-4275-a1e2-cb3a9bfda127",
+  "id": "83893bb9-40be-461b-8a98-fa07f374468d",
+  "lang": "en",
+  "name": "Vitu-Ghazi, the City-Tree",
+  "collector_number": "130",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}{G}{W}, {T}: Create a 1/1 green Saproling creature token.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "2da7c49f-cc1e-45d9-9cbf-067e92b0daef",
+  "id": "4904340d-27f8-4ba1-b4aa-2471e0788b22",
+  "lang": "en",
+  "name": "Vivid Creek",
+  "collector_number": "131",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped with two charge counters on it.\n{T}: Add {U}.\n{T}, Remove a charge counter from this land: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "add06510-2c8f-43c9-96af-25644aa665c3",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "132",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "95d6fbe1-ec26-4765-a3a9-0d1a0d06ce35",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "137",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "dc1e540d-6833-4e74-806f-a3894f73c347",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "142",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "61d491c3-cc81-4aeb-bd60-4cf441cb6036",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "147",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "b2e7696e-7514-4c50-839d-cb5f61c52978",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "151",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "pc2",
+  "set_name": "Planechase 2012"
+ }
+]

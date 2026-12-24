@@ -1,0 +1,53 @@
+[
+ {
+  "oracle_id": "240300bd-5088-43c5-a873-290507515843",
+  "id": "20f22bef-e00f-461b-a75b-c5ad49865044",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "trex",
+  "set_name": "Jurassic World Collection Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "2e28240d-3306-42d7-aa7a-0af0a07f345d",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "trex",
+  "set_name": "Jurassic World Collection Tokens"
+ }
+]

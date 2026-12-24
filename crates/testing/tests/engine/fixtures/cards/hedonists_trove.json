@@ -1,0 +1,152 @@
+{
+  "oracle_id": "9d5f712a-d46c-4d7e-8fea-45fdadb458df",
+  "name": "Hedonist's Trove",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ExileWithSource": {
+            "Matching": {
+              "zone": "Graveyard",
+              "all": [
+                {
+                  "Controller": {
+                    "TargetPlayer": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this enchantment enters, exile target opponent's graveyard.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Exile",
+            "all": [
+              {
+                "Source": "ExiledWithIt"
+              },
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          },
+          "cast_only": false,
+          "free": false,
+          "once_per_type": false,
+          "condition": null
+        }
+      }
+    },
+    {
+      "Static": {
+        "MayPlay": {
+          "filter": {
+            "zone": "Exile",
+            "all": [
+              {
+                "Source": "ExiledWithIt"
+              }
+            ]
+          },
+          "cast_only": true,
+          "free": false,
+          "once_per_type": false,
+          "condition": {
+            "Not": {
+              "Happened": {
+                "event": {
+                  "kind": "SpellCast",
+                  "when": [
+                    {
+                      "Player": "You"
+                    },
+                    {
+                      "Object": {
+                        "zone": "Stack",
+                        "all": []
+                      }
+                    },
+                    "PlayedExiledWithSource"
+                  ]
+                },
+                "window": "ThisTurn"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

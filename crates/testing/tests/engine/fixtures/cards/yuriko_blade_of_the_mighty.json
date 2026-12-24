@@ -1,0 +1,117 @@
+{
+  "oracle_id": "f89b0143-4b19-4ab1-a96b-356b21e435ef",
+  "name": "Yuriko, Blade of the Mighty",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Samurai"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "DuringCombat": {
+              "before_blockers": false
+            }
+          },
+          "ability": {
+            "CantCast": {
+              "spells": {
+                "zone": "Stack",
+                "all": []
+              },
+              "casters": "Any"
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "DuringCombat": {
+              "before_blockers": false
+            }
+          },
+          "ability": {
+            "Restriction": {
+              "filter": {
+                "zone": "Any",
+                "all": []
+              },
+              "restriction": {
+                "AbilitiesCantBeActivated": {
+                  "abilities": "Excluded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "AttacksPlayerAlone": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": "Triggering",
+            "kind": {
+              "GainAbility": {
+                "Keyword": "DoubleStrike"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control attacks a player alone, it gains double strike until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

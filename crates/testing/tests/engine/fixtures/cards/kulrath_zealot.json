@@ -1,0 +1,110 @@
+{
+  "oracle_id": "d18ca75c-3572-4851-9580-27bafe10edd6",
+  "name": "Kulrath Zealot",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental",
+    "Warrior"
+  ],
+  "power": 6,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Exile": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                "until_source_leaves": false
+              }
+            },
+            {
+              "MayPlay": {
+                "what": "LastMoved",
+                "choose": null,
+                "until": "EndOfYourNextTurn",
+                "free": false,
+                "cast_only": false,
+                "terms": {
+                  "player": null,
+                  "any_mana": false,
+                  "extra_generic": 0,
+                  "lands_enter_tapped": false,
+                  "exiled_instead_of_graveyard": false
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Cycling": {
+        "cost": {
+          "symbols": [
+            {
+              "Generic": 1
+            },
+            {
+              "Colored": "Red"
+            }
+          ]
+        },
+        "typecycling": "Basic land"
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

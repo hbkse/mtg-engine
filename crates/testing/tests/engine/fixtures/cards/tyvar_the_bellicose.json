@@ -1,0 +1,181 @@
+{
+  "oracle_id": "a21d321b-2172-4577-a05b-399a019e3448",
+  "name": "Tyvar the Bellicose",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Black",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Warrior"
+  ],
+  "power": 5,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "AmountAtLeast": 1
+              }
+            ]
+          }
+        },
+        "condition": {
+          "AmountAtLeast": {
+            "amount": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      },
+                      {
+                        "Subtype": [
+                          "Elf"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      },
+                      "Attacking"
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "n": 1
+          }
+        },
+        "targets": [],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Subtype": [
+                      "Elf"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  },
+                  "Attacking"
+                ]
+              }
+            },
+            "kind": {
+              "GainAbility": {
+                "Keyword": "Deathtouch"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever one or more Elves you control attack, they gain deathtouch until end of turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "ability": {
+            "Triggered": {
+              "trigger": {
+                "On": {
+                  "kind": "ManaAbilityResolved",
+                  "when": [
+                    {
+                      "Source": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Source": "Itself"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": null,
+              "targets": [],
+              "effect": {
+                "PutCounters": {
+                  "on": "This",
+                  "counter": "PlusOnePlusOne",
+                  "count": "EventAmount"
+                }
+              },
+              "modes": [],
+              "once_per_turn": true,
+              "modes_once": false,
+              "choose": 0,
+              "text": "Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn.",
+              "do_only_once_each_turn": false,
+              "choose_up_to": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

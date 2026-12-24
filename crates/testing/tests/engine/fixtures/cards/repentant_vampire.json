@@ -1,0 +1,192 @@
+{
+  "oracle_id": "a5dabc98-0db9-4b4f-b2d2-f74dbd022d22",
+  "name": "Repentant Vampire",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Source": "DamagedByIt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Graveyard",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 7
+            }
+          },
+          "ability": {
+            "SetCharacteristics": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "changes": {
+                "set_types": null,
+                "add_types": [],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [],
+                "set_colors": [
+                  "White"
+                ],
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [
+                  {
+                    "Activated": {
+                      "costs": [
+                        "Tap"
+                      ],
+                      "targets": [
+                        {
+                          "filter": {
+                            "Object": {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Creature"
+                                  ]
+                                },
+                                {
+                                  "Color": [
+                                    "Black"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "optional": false,
+                          "different_controller_from": null,
+                          "any_number": false,
+                          "separate_word": false,
+                          "same_zone_as": null,
+                          "attached_to_target": null,
+                          "distinct_controllers": false,
+                          "one_per_card_type": false
+                        }
+                      ],
+                      "effect": {
+                        "Destroy": {
+                          "Target": 0
+                        }
+                      },
+                      "mana_ability": false,
+                      "sorcery_speed": false,
+                      "once_per_turn": false,
+                      "from_graveyard": false,
+                      "condition": null,
+                      "text": "{T}: Destroy target black creature.",
+                      "once_ever": false
+                    }
+                  }
+                ],
+                "set_base_pt": null,
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

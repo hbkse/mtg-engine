@@ -1,0 +1,70 @@
+{
+  "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+  "name": "Incubator Token",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Incubator"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Transform": "This"
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}: Transform this artifact.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": true,
+  "unknown": false,
+  "double_faced": {
+    "kind": "Transforming",
+    "back": false,
+    "other_face": {
+      "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+      "name": "Phyrexian Token",
+      "mana_cost": null,
+      "colors": [],
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Phyrexian"
+      ],
+      "power": 0,
+      "toughness": 0,
+      "loyalty": null,
+      "abilities": [],
+      "is_token": true,
+      "unknown": false
+    }
+  }
+}

@@ -1,0 +1,330 @@
+[
+ {
+  "oracle_id": "9ac81d75-2bec-46ab-84e1-2fc893d45219",
+  "id": "dec96e95-5580-4110-86ec-561007ab0f1e",
+  "lang": "en",
+  "name": "Sliver",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Sliver",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "faf83070-573c-4a06-9a2d-1263d7600b66",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "41dbf439-793a-4fe6-9d4e-0333f482e364",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "dd85fcd6-9bfd-4deb-a56a-77c6bca8eb97",
+  "id": "8c366546-6da9-4daa-b0c3-1401ace5568c",
+  "lang": "en",
+  "name": "Squid",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squid",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "3c27a325-4490-44e6-aa9a-b591697486c8",
+  "id": "fc48bf5f-5fe1-41ef-a63d-85daacd941f7",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "Deathtouch",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "eb0a1ebd-a0ac-4a03-8ac2-4678d6fb03fa",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+  "id": "9661e23a-8914-493b-a08a-e9cd29b4666e",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "98993a45-4aff-4f9b-a030-7d72fbb4ec6c",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "dd81e49b-bd38-4c0c-b9fe-ce33c15621d6",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "b4f3e7ab-68fd-4613-ae6d-79ca43343d37",
+  "id": "e101a5b1-614e-43a0-9e7e-de5a248e2e43",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying, deathtouch",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "36436e2f-3998-4c12-9c48-b34c389bcbd2",
+  "id": "2569593a-d2f2-414c-9e61-2c34e8a5832d",
+  "lang": "en",
+  "name": "Treefolk Warrior",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Treefolk Warrior",
+  "oracle_text": "This creature's power and toughness are each equal to the number of Forests you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "b143de5d-1be5-4f12-a367-9e1d33ac5e05",
+  "id": "30093c6e-505e-4902-b535-707e364059b4",
+  "lang": "en",
+  "name": "Land Mine",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact",
+  "oracle_text": "{R}, Sacrifice this artifact: This artifact deals 2 damage to target attacking creature without flying.",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "28ca9176-6d8a-41fa-8be5-4b12fc73f1a2",
+  "id": "e8ec39dd-8ba5-4a92-bfc8-4028a2c4691d",
+  "lang": "en",
+  "name": "Ajani Steadfast Emblem",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Ajani",
+  "oracle_text": "If a source would deal damage to you or a planeswalker you control, prevent all but 1 of that damage.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ },
+ {
+  "oracle_id": "f1df1017-8d03-46c8-a47c-4a301f326550",
+  "id": "5a6fa6ba-045a-43f8-8b04-579ffe24f927",
+  "lang": "en",
+  "name": "Garruk, Apex Predator Emblem",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Garruk",
+  "oracle_text": "Whenever a creature attacks you, it gets +5/+5 and gains trample until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tm15",
+  "set_name": "Magic 2015 Tokens"
+ }
+]

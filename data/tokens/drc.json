@@ -1,0 +1,399 @@
+[
+ {
+  "oracle_id": "19b90e71-c37a-4b61-bb46-9a4a19b6ea8d",
+  "id": "eee11a08-6cdc-4c47-9ad4-26b766e4a839",
+  "lang": "en",
+  "name": "Angel of Sanctions",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Angel",
+  "oracle_text": "Flying\nWhen Angel of Sanctions enters the battlefield, you may exile target nonland permanent an opponent controls until Angel of Sanctions leaves the battlefield.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "c97e158a-a1be-446c-b9aa-cae931735b9d",
+  "id": "208b09fc-985b-49f5-8af8-27cb590946ae",
+  "lang": "en",
+  "name": "Vizier of Many Faces",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Shapeshifter Cleric",
+  "oracle_text": "You may have Vizier of Many Faces enter the battlefield as a copy of any creature on the battlefield, except has no mana cost, it's white, and it's a Zombie in addition to its other types.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "3b8708c4-9dfb-4567-8a50-cde4e4666047",
+  "id": "4d6a4ed0-50ce-4556-a2c3-cbd7501635ec",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "2bb2f9ed-6378-40c9-9170-976711919014",
+  "id": "5ac36b5d-07d5-4d5c-8de0-0300e6b874d9",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "4b4359f0-b2bd-4775-b556-57da10046932",
+  "id": "d945177b-a94f-4d05-8d4c-d03afb04acf5",
+  "lang": "en",
+  "name": "Champion of Wits",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Snake Wizard",
+  "oracle_text": "When this token enters, you may draw cards equal to its power. If you do, discard two cards.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "849cba98-136f-43d6-a8f7-c71219821ef3",
+  "id": "c111aa4c-f0ae-4fe6-bb52-8feadb0f2680",
+  "lang": "en",
+  "name": "Timeless Dragon",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Dragon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "888fef82-b8be-434a-9be2-609e1ded9a5e",
+  "id": "64525159-3df4-4a35-a4ee-bd69f62517f2",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Decayed"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+  "id": "177beb03-072c-462c-b816-d706d4d40b5f",
+  "lang": "en",
+  "name": "Zombie Army",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Army",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "77eeeb35-2f73-4956-8f5c-e50554758a72",
+  "id": "feddb610-e327-4592-8a81-66f8613c1daf",
+  "lang": "en",
+  "name": "Zombie Warrior",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Warrior",
+  "oracle_text": "Vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "b6c4b4a7-d9f0-4bd8-bb45-fecf48256dca",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "347a9b41-8545-405d-9b4b-3691890201d7",
+  "id": "36f13ff0-fa4d-42c0-9dd9-7448879f1b1b",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Beast",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "e63e34da-db53-4444-89f5-d4144b6deffc",
+  "id": "0bf43942-6814-4b31-9705-fd16336ed5ef",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "2644c303-7e1e-460d-a16e-d01504ed17b6",
+  "id": "ddd97e96-5757-4226-b3d0-b460406cd58f",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "2f6cd89f-2500-4e77-bd93-d880234edcd5",
+  "id": "a73d4a82-b93f-49df-b1a7-cf4cc71d168a",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "09abac92-2bc9-4fac-84db-96f53d706a69",
+  "id": "f3cf61ad-c9fb-405e-a0a9-0ab147a984b4",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "Vigilance",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "b51ade1b-be73-4318-b513-c99bcf9b2b71",
+  "id": "8f712a61-12c3-4d8e-93be-2b00dce4acbc",
+  "lang": "en",
+  "name": "Nalaar Aetherjet",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Vehicle",
+  "oracle_text": "Flying\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This token becomes an artifact creature until end of turn.)",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ },
+ {
+  "oracle_id": "a91a6a32-3a82-4da0-8c80-1fe1ddebe915",
+  "id": "6a2c1fa5-deed-48ba-afe4-6c8ea8d9135e",
+  "lang": "en",
+  "name": "Energy Reserve",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(Place your energy counters in this area.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdrc",
+  "set_name": "Aetherdrift Commander Tokens"
+ }
+]

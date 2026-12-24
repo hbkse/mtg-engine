@@ -1,0 +1,1228 @@
+//! Client queries about casting (`queries::can_cast`, `cast_info`,
+//! `pending_cast`): what they tell the client agrees with what `apply`
+//! accepts (rules 601.2, 118.8-118.9, 608.2g).
+
+use crate::common::*;
+use crate::queries_common::*;
+use mtg_engine::queries::{self, CostChoiceKind};
+use mtg_engine::*;
+
+/// Rules 305.1-305.3: "you may play lands and cast spells from among them"
+/// (Gix's third ability): `pending_cast` lists the offered lands and which
+/// of them can be played now — none once the turn's land play is used.
+#[test]
+fn pending_cast_says_which_offered_lands_can_be_played_now() {
+    use crate::cards::ids::*;
+    let gix_exiles = |land_played: bool| {
+        let s = Scenario::new()
+            .battlefield(P0, &[GIX_YAWGMOTH_PRAETOR])
+            .hand(P0, &[SWAMP, ISLAND])
+            .library(P1, &[FOREST, GRIZZLY_BEARS])
+            .mana(P0, ManaType::Black, 14)
+            .build();
+        let gix = s.find_on_battlefield(P0, &GIX_YAWGMOTH_PRAETOR).unwrap();
+        let index = ability_index(&s, gix, "Discard X cards");
+        let swamp = s.find_in_hand(P0, &SWAMP).unwrap();
+        let s = if land_played {
+            play_land(&s, P0, &ISLAND)
+        } else {
+            s
+        };
+        let pay = Payment {
+            additional: vec![AdditionalCost::Discard(swamp)],
+            ..Payment::from_pool()
+        };
+        resolve_top(&activate_x(&s, P0, gix, index, vec![Target::Player(P1)], pay, 1).unwrap())
+    };
+    let s = gix_exiles(false);
+    let forest = exiled(&s, &FOREST);
+    let pending = queries::pending_cast(&s).expect("a pending cast");
+    assert_eq!(pending.lands, vec![forest]);
+    assert_eq!(pending.playable_lands, vec![forest]);
+    let s = gix_exiles(true);
+    let forest = exiled(&s, &FOREST);
+    let pending = queries::pending_cast(&s).expect("a pending cast");
+    assert_eq!(pending.lands, vec![forest]);
+    assert!(pending.playable_lands.is_empty(), "the land play is used");
+}
+
+#[test]
+fn divided_damage_among_one_or_two_targets_is_castable() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Mountain", "Mountain"]))
+        .battlefield(P1, &named_all(&["Grizzly Bears"]))
+        .hand(P0, &named_all(&["Twin Bolt"]))
+        .build();
+    assert_castable(&s, "Twin Bolt");
+}
+
+#[test]
+fn distributed_counters_on_one_creature_is_castable() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Forest", "Forest", "Grizzly Bears"]))
+        .hand(P0, &named_all(&["Synchronized Charge"]))
+        .build();
+    assert_castable(&s, "Synchronized Charge");
+}
+
+#[test]
+fn gift_spells_are_castable_with_or_without_the_gift() {
+    let names = [
+        "Valley Rally",
+        "Into the Flood Maw",
+        "Mind Spiral",
+        "Consumed by Greed",
+        "Sazacap's Brew",
+        "Wildfire Howl",
+    ];
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "Mountain",
+                "Mountain",
+                "Mountain",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Swamp",
+                "Swamp",
+                "Swamp",
+                "Grizzly Bears",
+            ]),
+        )
+        .battlefield(P1, &named_all(&["Bear Cub"]))
+        .graveyard(P0, &named_all(&["Llanowar Elves"]))
+        .hand(P0, &named_all(&names))
+        .build();
+    for name in names {
+        assert_castable(&s, name);
+    }
+}
+
+#[test]
+fn gift_spells_whose_targets_exist_only_with_the_gift_are_castable() {
+    // No opponent's creature: Into the Flood Maw's unpromised target is
+    // missing, but promised it returns a nonland permanent.
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island"]))
+        .battlefield(P1, &named_all(&["Mind Stone"]))
+        .hand(P0, &named_all(&["Into the Flood Maw"]))
+        .build();
+    assert_castable(&s, "Into the Flood Maw");
+}
+
+#[test]
+fn a_gift_counterspell_for_a_noncreature_spell_is_castable() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island", "Island", "Mountain"]))
+        .hand(P0, &named_all(&["Long River's Pull", "Shock"]))
+        .build();
+    let shock = in_hand(&s, "Shock");
+    let mountain = on_battlefield(&s, "Mountain");
+    let s = act(
+        &s,
+        GameAction::cast(P0, shock)
+            .targets(vec![Target::Player(P1)])
+            .payment(Payment::tap(&[mountain]))
+            .build(),
+    );
+    assert_eq!(s.priority, Some(P0));
+    assert_castable(&s, "Long River's Pull");
+}
+
+#[test]
+fn a_spell_whose_additional_cost_returns_a_permanent_is_castable() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island", "Island"]))
+        .hand(P0, &named_all(&["Fear of Isolation"]))
+        .build();
+    assert_castable(&s, "Fear of Isolation");
+}
+
+#[test]
+fn a_spree_spell_with_one_mode_is_castable() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Plains"; 5]))
+        .graveyard(P0, &named_all(&["Grizzly Bears"]))
+        .hand(P0, &named_all(&["One Last Job"]))
+        .build();
+    assert_castable(&s, "One Last Job");
+}
+
+#[test]
+fn spells_with_targets_bound_to_each_other_are_castable() {
+    let names = ["Trial of Agony", "Run Away Together", "Shifting Grift"];
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "Mountain",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                // Two of the caster's own creatures listed first: the first
+                // legal choice for each target isn't a legal pair.
+                "Grizzly Bears",
+                "Grizzly Bears",
+            ]),
+        )
+        .battlefield(P1, &named_all(&["Bear Cub", "Llanowar Elves"]))
+        .hand(P0, &named_all(&names))
+        .build();
+    for name in names {
+        assert_castable(&s, name);
+    }
+}
+
+#[test]
+fn every_alternative_cost_has_a_route() {
+    // `ALTERNATIVE_COSTS` must list every variant (`alternative_route`'s
+    // match is exhaustive, the list can't be): read them off the schema.
+    let schema: serde_json::Value = serde_json::from_str(include_str!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../schema/engine.schema.json"
+    )))
+    .expect("schema");
+    let variants = schema["$defs"]["AlternativeCost"]["oneOf"]
+        .as_array()
+        .expect("AlternativeCost's variants");
+    assert_eq!(variants.len(), queries::ALTERNATIVE_COSTS.len());
+    for v in variants {
+        let a: AlternativeCost = serde_json::from_value(v["const"].clone()).expect("a variant");
+        assert!(queries::ALTERNATIVE_COSTS.contains(&a), "{a:?} missing");
+    }
+}
+
+#[test]
+fn a_morph_creature_is_offered_and_castable_face_down() {
+    // Battering Craghorn costs {2}{R}{R}; three lands pay only the {3} of
+    // casting it face down (rule 702.37c).
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Mountain", "Mountain", "Mountain"]))
+        .hand(P0, &named_all(&["Battering Craghorn"]))
+        .build();
+    let craghorn = in_hand(&s, "Battering Craghorn");
+    let info = queries::cast_info(&s, craghorn, false).expect("cast info");
+    let morph = info
+        .keyword_costs
+        .iter()
+        .find(|k| k.alternative == AlternativeCost::Morph)
+        .unwrap_or_else(|| panic!("morph offered: {:?}", info.keyword_costs));
+    assert!(morph.costs.is_empty());
+    assert!(can(&s, craghorn), "castable face down");
+    let action = GameAction::cast(P0, craghorn)
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Morph),
+            ..Payment::default()
+        })
+        .build();
+    let next = auto_paid(&s, action);
+    assert!(next.is_ok(), "{next:?}");
+}
+
+/// Rules 300.2a / 708.4 / 702.168b: a land card can't be cast, but a land
+/// with disguise (Branch of Vitu-Ghazi) can be cast face down, as a 2/2
+/// creature spell: `can_cast` agrees with `apply`.
+#[test]
+fn a_land_with_disguise_is_castable_face_down() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Plains", "Plains", "Plains"]))
+        .hand(P0, &named_all(&["Branch of Vitu-Ghazi"]))
+        .build();
+    let branch = in_hand(&s, "Branch of Vitu-Ghazi");
+    assert!(can(&s, branch), "castable face down");
+    let info = queries::cast_info(&s, branch, false).expect("cast info");
+    assert!(
+        info.keyword_costs
+            .iter()
+            .any(|k| k.alternative == AlternativeCost::Disguise),
+        "disguise offered: {:?}",
+        info.keyword_costs
+    );
+    let action = GameAction::cast(P0, branch)
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Disguise),
+            ..Payment::default()
+        })
+        .build();
+    let next = auto_paid(&s, action);
+    assert!(next.is_ok(), "{next:?}");
+}
+
+/// The Treasure token's definition.
+fn treasure() -> CardDefinition {
+    crate::cards::tokens::token(&crate::cards::token_ids::TREASURE).expect("a Treasure token")
+}
+
+#[test]
+fn spells_paid_with_several_treasures_are_castable() {
+    // Craw Wurm ({4}{G}{G}): the {G}{G} from two of five Treasures (each
+    // "any color"), the rest from the lands and the other Treasures.
+    let mut scenario = Scenario::new()
+        .battlefield(P0, &named_all(&["Mountain", "Island"]))
+        .hand(P0, &named_all(&["Craw Wurm"]));
+    for _ in 0..5 {
+        scenario = scenario.permanent(P0, treasure());
+    }
+    let s = scenario.build();
+    assert_castable(&s, "Craw Wurm");
+}
+
+#[test]
+fn spells_with_exactly_n_targets_teamwork_or_two_cost_cards_are_castable() {
+    let names = [
+        // "Exile two target artifacts" / "two target lands" / "two target
+        // cards from your graveyard" (rule 601.2c: exactly two).
+        "Dust to Dust",
+        "Plow Under",
+        "Restock",
+        // Teamwork (rules 702.194b-c): one target without it.
+        "Cruel Alliance",
+        "Too Evil to Stay Dead",
+        // Two "exile a creature card from your graveyard" costs: two cards.
+        "Skaab Goliath",
+    ];
+    let s = Scenario::new()
+        .battlefield(P0, &every_color_of_mana())
+        .battlefield(P1, &named_all(&["Mind Stone", "Sol Ring", "Grizzly Bears"]))
+        .hand(P0, &named_all(&names))
+        .graveyard(P0, &named_all(&["Grizzly Bears", "Hill Giant"]))
+        .build();
+    for name in names {
+        assert_castable(&s, name);
+    }
+}
+
+#[test]
+fn an_adventure_on_a_land_card_is_castable() {
+    // Rule 716.3d: the Adventure of a Town is a sorcery, cast from hand.
+    let names = [
+        "Ishgard, the Holy See // Faith & Grief",
+        "Jidoor, Aristocratic Capital // Overture",
+        "Lindblum, Industrial Regency // Mage Siege",
+        "Midgar, City of Mako // Reactor Raid",
+        "Zanarkand, Ancient Metropolis // Lasting Fayth",
+    ];
+    let s = Scenario::new()
+        .battlefield(P0, &every_color_of_mana())
+        .hand(P0, &named_all(&names))
+        .library(P1, &named_all(&["Forest", "Forest"]))
+        .build();
+    for name in names {
+        let id = in_hand(&s, name);
+        assert!(can(&s, id), "{name}'s Adventure should be castable");
+        assert!(queries::can_cast_as_adventure(&s, id));
+    }
+}
+
+#[test]
+fn a_spell_whose_target_names_x_is_castable() {
+    // Spell Blast: "Counter target spell with mana value X." Llanowar
+    // Elves on the stack: X = 1.
+    let s = Scenario::new()
+        .battlefield(P0, &every_color_of_mana())
+        .hand(P0, &named_all(&["Spell Blast", "Llanowar Elves"]))
+        .build();
+    let elves = in_hand(&s, "Llanowar Elves");
+    let s = auto_paid(&s, GameAction::cast(P0, elves).build()).expect("cast");
+    assert_castable(&s, "Spell Blast");
+}
+
+#[test]
+fn x_damage_divided_among_attackers_is_castable() {
+    // Hail of Arrows: "deals X damage divided as you choose among any
+    // number of target attacking creatures."
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &every_color_of_mana())
+        .battlefield(P0, &named_all(&["Grizzly Bears"]))
+        .hand(P0, &named_all(&["Hail of Arrows"]))
+        .build();
+    let bears = on_battlefield(&s, "Grizzly Bears");
+    let s = act(
+        &s,
+        GameAction::declare_attackers(
+            P0,
+            vec![AttackDeclaration {
+                attacker: bears,
+                target: AttackTarget::Player(P1),
+            }],
+        )
+        .build(),
+    );
+    assert_castable(&s, "Hail of Arrows");
+}
+
+#[test]
+fn a_spell_that_cant_target_untapped_creatures_offers_only_tapped_ones() {
+    // Enthralling Hold: "You can't choose an untapped creature as this
+    // spell's target as you cast it."
+    let s = Scenario::new()
+        .battlefield(P0, &every_color_of_mana())
+        .battlefield(P1, &named_all(&["Grizzly Bears"]))
+        .battlefield_tapped(P1, &named_all(&["Hill Giant"]))
+        .hand(P0, &named_all(&["Enthralling Hold"]))
+        .build();
+    let hold = in_hand(&s, "Enthralling Hold");
+    let giant = s.find_on_battlefield(P1, &named("Hill Giant")).unwrap();
+    let targets =
+        queries::target_options(&s, P0, &queries::TargetQuery::spell(hold)).expect("targets");
+    assert_eq!(targets[0].legal, vec![Target::Object(giant)]);
+    assert_castable(&s, "Enthralling Hold");
+}
+
+#[test]
+fn a_spell_whose_mode_an_opponent_chooses_is_castable_without_a_mode() {
+    // Library of Lat-Nam: "An opponent chooses one —" (rule 700.2e).
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island"; 5]))
+        .hand(P0, &named_all(&["Library of Lat-Nam"]))
+        .build();
+    let library = in_hand(&s, "Library of Lat-Nam");
+    assert!(can(&s, library));
+    let info = queries::cast_info(&s, library, false).unwrap();
+    assert!(info.modes_chosen_by_opponent);
+    assert_eq!(info.modes, 2);
+    let cast = auto_paid(&s, GameAction::cast(P0, library).build()).expect("cast");
+    assert!(matches!(
+        cast.pending,
+        Some(Decision::ChooseSpellMode { player: P1, .. })
+    ));
+    // Not castable without the mana.
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island"; 4]))
+        .hand(P0, &named_all(&["Library of Lat-Nam"]))
+        .build();
+    assert!(!can(&s, in_hand(&s, "Library of Lat-Nam")));
+}
+
+#[test]
+fn every_optional_additional_cost_is_listed_with_its_candidates_for_each_type() {
+    // Celestial Reunion: "you may choose a creature type and behold two
+    // creatures of that type" (rule 118.8b, two optional costs).
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &named_all(&[
+                "Forest",
+                "Forest",
+                "Grizzly Bears",
+                "Bear Cub",
+                "Llanowar Elves",
+            ]),
+        )
+        .hand(P0, &named_all(&["Celestial Reunion"]))
+        .library(P0, &named_all(&["Grizzly Bears"]))
+        .build();
+    let reunion = in_hand(&s, "Celestial Reunion");
+    let bears = on_battlefield(&s, "Grizzly Bears");
+    let cub = on_battlefield(&s, "Bear Cub");
+    let elves = on_battlefield(&s, "Llanowar Elves");
+    let info = queries::cast_info(&s, reunion, false).unwrap();
+    let costs = info.optional_cost.expect("an optional cost").costs;
+    let kinds: Vec<CostChoiceKind> = costs.iter().map(|c| c.kind).collect();
+    assert_eq!(
+        kinds,
+        vec![CostChoiceKind::CreatureType, CostChoiceKind::Behold]
+    );
+    let by_type = &costs[1].by_creature_type;
+    let mut bear_ids = by_type["Bear"].clone();
+    bear_ids.sort();
+    let mut expected = vec![bears, cub];
+    expected.sort();
+    assert_eq!(bear_ids, expected);
+    assert_eq!(by_type["Elf"], vec![elves]);
+    // Paid with the type and two of its creatures.
+    let pay = |t: &str, beheld: Vec<ObjectId>| {
+        let mut additional = vec![
+            AdditionalCost::OptionalCost,
+            AdditionalCost::CreatureType(t.into()),
+        ];
+        additional.extend(beheld.into_iter().map(AdditionalCost::Behold));
+        let action = GameAction::cast(P0, reunion)
+            .x(1)
+            .payment(Payment {
+                additional,
+                ..Payment::default()
+            })
+            .build();
+        auto_paid(&s, action)
+    };
+    assert!(pay("Bear", vec![bears, cub]).is_ok());
+    assert!(pay("Elf", vec![bears, cub]).is_err());
+}
+
+/// "Exile cards from the top until a nonland card. You may cast that card
+/// by discarding a card rather than paying its mana cost" (The Infamous
+/// Cruelclaw's trigger, as a sorcery).
+fn cruel_exile() -> CardDefinition {
+    use mtg_engine::effect::{ExileUntil, OfferedCost};
+    let that_card = ObjectFilter::card_in_exile()
+        .among(Objects::named("exiled"))
+        .not_type(CardType::Land);
+    CardDefinition::sorcery(OracleId::new("test-cruel-exile"), "Test Cruel Exile", "{0}").spell(
+        vec![],
+        Effect::seq(vec![
+            Effect::ExileFromTopUntil {
+                player: PlayerRef::Controller,
+                until: ExileUntil::Matching(
+                    ObjectFilter::in_zone(FilterZone::Any).not_type(CardType::Land),
+                ),
+                with_source: false,
+            }
+            .named("exiled"),
+            Effect::CastIfAble {
+                less: 0,
+                what: Objects::Matching(that_card),
+                player: PlayerRef::Controller,
+                free: false,
+                optional: true,
+                exiled_instead_of_graveyard: false,
+                cost: Some(OfferedCost::rather_than_mana_cost(vec![Cost::DiscardCard])),
+                any_mana: false,
+                transformed: false,
+                face_down: false,
+                spell_max_mana_value: None,
+                spells: None,
+            },
+        ]),
+    )
+}
+
+fn exiled_bolt(s: &GameState) -> ObjectId {
+    let bolt = named("Lightning Bolt");
+    *s.exile
+        .iter()
+        .find(|id| {
+            s.object(**id)
+                .is_some_and(|o| o.card.oracle_id.as_ref() == Some(&bolt))
+        })
+        .expect("the exiled Bolt")
+}
+
+#[test]
+fn a_card_an_effect_offers_for_a_cost_is_castable_paying_it() {
+    let position = |hand: &[&str]| {
+        let s = Scenario::new()
+            .card_in_hand(P0, cruel_exile())
+            .hand(P0, &named_all(hand))
+            .library(P0, &named_all(&["Forest", "Lightning Bolt", "Island"]))
+            .build();
+        let exile = s.find_in_hand_named(P0, "Test Cruel Exile").unwrap();
+        resolve_top(&act(&s, GameAction::cast(P0, exile).build()))
+    };
+    let s = position(&["Savannah Lions"]);
+    let lions = in_hand(&s, "Savannah Lions");
+    let bolt = exiled_bolt(&s);
+    assert!(can(&s, bolt), "castable by discarding the Lions");
+    let pending = queries::pending_cast(&s).expect("a pending cast");
+    assert_eq!(pending.cards, vec![bolt]);
+    assert_eq!(pending.castable, vec![bolt]);
+    assert!(!pending.required);
+    assert_eq!(pending.alternative, Some(AlternativeCost::Offered));
+    assert_eq!(pending.mana, None);
+    assert_eq!(pending.costs[0].kind, CostChoiceKind::Discard);
+    assert_eq!(pending.costs[0].candidates, vec![lions]);
+    let action = GameAction::cast(P0, bolt)
+        .targets(vec![Target::Player(P1)])
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Offered),
+            additional: vec![AdditionalCost::Discard(lions)],
+            ..Payment::default()
+        })
+        .build();
+    assert!(auto_paid(&s, action).is_ok());
+    // Nothing to discard: it can't be cast.
+    let s = position(&[]);
+    let bolt = exiled_bolt(&s);
+    assert!(!can(&s, bolt));
+    assert!(queries::pending_cast(&s).unwrap().castable.is_empty());
+}
+
+#[test]
+fn copies_cast_if_able_are_castable_and_must_be_cast() {
+    // Spelltwine: "Copy those cards. Cast the copies if able without
+    // paying their mana costs" (rules 707.12, 608.2g).
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Island"; 6]))
+        .hand(P0, &named_all(&["Spelltwine"]))
+        .graveyard(P0, &named_all(&["Lightning Bolt"]))
+        .graveyard(P1, &named_all(&["Lightning Bolt"]))
+        .build();
+    let twine = in_hand(&s, "Spelltwine");
+    let targets = vec![
+        Target::Object(s.player(P0).graveyard[0]),
+        Target::Object(s.player(P1).graveyard[0]),
+    ];
+    let s = resolve_top(
+        &auto_paid(&s, GameAction::cast(P0, twine).targets(targets).build()).expect("cast"),
+    );
+    let Some(Decision::EffectChoice {
+        choice: EffectChoice::ChooseObjects { candidates, .. },
+        ..
+    }) = &s.pending
+    else {
+        panic!("expected the choice of copy, got {:?}", s.pending);
+    };
+    let first = candidates[0];
+    let s = choose(&s, P0, vec![first]);
+    assert!(can(&s, first));
+    let pending = queries::pending_cast(&s).expect("a pending cast");
+    assert_eq!(pending.cards, vec![first]);
+    assert_eq!(pending.castable, vec![first]);
+    assert!(pending.required);
+    assert_eq!(
+        pending.alternative,
+        Some(AlternativeCost::WithoutPayingManaCost)
+    );
+    let action = GameAction::cast(P0, first)
+        .targets(vec![Target::Player(P1)])
+        .payment(Payment {
+            alternative: Some(AlternativeCost::WithoutPayingManaCost),
+            ..Payment::default()
+        })
+        .build();
+    assert!(auto_paid(&s, action).is_ok());
+    // No pending cast: none.
+    let s = Scenario::new().build();
+    assert_eq!(queries::pending_cast(&s), None);
+}
+
+#[test]
+fn a_spell_castable_only_on_an_opponents_turn_after_upkeep_is_castable_then() {
+    // Reset: "only during an opponent's turn after their upkeep step".
+    let s = Scenario::new()
+        .active_player(P1)
+        .battlefield(P0, &named_all(&["Island", "Island"]))
+        .hand(P0, &named_all(&["Reset"]))
+        .build();
+    let reset = in_hand(&s, "Reset");
+    assert!(!can(&s, reset), "P1 has priority");
+    let s = act(&s, GameAction::pass(P1));
+    assert_eq!(s.priority, Some(P0));
+    let cast = auto_paid(&s, GameAction::cast(P0, reset).build());
+    assert!(cast.is_ok(), "{cast:?} at {:?}", s.turn.step);
+    assert!(can(&s, reset));
+}
+
+#[test]
+fn ninjutsu_is_a_hand_ability_returning_an_unblocked_attacker() {
+    let s = Scenario::new()
+        .hand(P0, &named_all(&["Kaito, Bane of Nightmares"]))
+        .build();
+    let kaito = in_hand(&s, "Kaito, Bane of Nightmares");
+    let index = queries::abilities(&s, kaito, None)
+        .iter()
+        .find(|a| a.from_hand)
+        .map(|a| a.index)
+        .expect("ninjutsu listed");
+    let info = queries::cast_info(&s, kaito, false).unwrap();
+    let hand = &info.hand_abilities[0];
+    assert_eq!(hand.index, index);
+    assert_eq!(hand.costs[0].kind, CostChoiceKind::Return);
+    assert_eq!(
+        hand.costs[0].description,
+        "return an unblocked attacking creature you control to its owner's hand"
+    );
+    let targets =
+        queries::target_options(&s, P0, &queries::TargetQuery::ability(kaito, index)).unwrap();
+    assert!(targets.is_empty(), "no targets, not an error");
+}
+
+/// Rule 107.4f: a hybrid Phyrexian symbol is offered like a Phyrexian one
+/// (`CastInfo.phyrexian`), and a card castable only by paying it with life
+/// is castable, with `phyrexian_life` in the cast found.
+#[test]
+fn a_hybrid_phyrexian_symbol_may_be_paid_with_life() {
+    let card = CardDefinition::sorcery(OracleId::new("test-rwp"), "Torn Gift", "{1}{R/W/P}")
+        .spell(vec![], Effect::Sequence(vec![]));
+    let s = Scenario::new()
+        .card_in_hand(P0, card)
+        .battlefield(P0, &named_all(&["Forest"]))
+        .build();
+    let id = s.find_in_hand(P0, &OracleId::new("test-rwp")).unwrap();
+    assert_eq!(queries::cast_info(&s, id, false).unwrap().phyrexian, 1);
+    let action = queries::cast_action(&s, id, false, None).expect("castable with 2 life");
+    let GameAction::CastSpell { payment, .. } = &action else {
+        panic!("{action:?}");
+    };
+    assert_eq!(payment.phyrexian_life, 1);
+    let next = apply(&s, action, &ApplyFlags::NONE).unwrap();
+    assert_eq!(next.player(P0).life, 18);
+}
+
+/// Rules 601.2c / 601.2f: "if that spell doesn't target a creature you
+/// control, it costs {8} more to cast this way" (Mavinda): with only the
+/// mana for the cheap way, `can_cast` and `playable_cards` still offer the
+/// card, with an action that targets the caster's creature, which `apply`
+/// accepts.
+#[test]
+fn a_cast_cheaper_with_some_targets_is_offered_with_those_targets() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        // The opponent's creature first: the first legal target.
+        .battlefield(P1, &[BEAR_CUB])
+        .battlefield(P0, &[MAVINDA_STUDENTS_ADVOCATE])
+        .graveyard(P0, &[GIANT_GROWTH])
+        .mana(P0, ManaType::Green, 1)
+        .build();
+    let mavinda = s
+        .find_on_battlefield(P0, &MAVINDA_STUDENTS_ADVOCATE)
+        .unwrap();
+    let index = ability_index(&s, mavinda, "You may cast target instant");
+    let growth = s.player(P0).graveyard[0];
+    let s = resolve_top(
+        &activate(
+            &s,
+            P0,
+            mavinda,
+            index,
+            vec![Target::Object(growth)],
+            Payment::from_pool(),
+        )
+        .unwrap(),
+    );
+    let action = queries::cast_action(&s, growth, false, None).expect("castable the cheap way");
+    let GameAction::CastSpell { targets, .. } = &action else {
+        panic!("a cast")
+    };
+    assert_eq!(targets, &vec![Target::Object(mavinda)]);
+    assert!(queries::can_cast(&s, growth, false, None));
+    assert!(
+        queries::playable_cards(&s, P0)
+            .cards
+            .iter()
+            .any(|c| c.object == growth)
+    );
+    assert!(apply(&s, action, &ApplyFlags::NONE).is_ok());
+}
+
+/// Rules 107.3 / 601.2b: "X can't be 0" on a spell with X only in its mana
+/// cost (Mind Grind): X is announced as it's cast, so `can_cast` tries an X
+/// the condition allows, as `apply` accepts X = 1 and refuses X = 0.
+#[test]
+fn can_cast_tries_an_x_a_cast_only_condition_on_x_allows() {
+    let grind = CardDefinition::sorcery(OracleId::new("test-x-not-zero"), "Test Grind", "{X}{U}")
+        .with_ability(Ability::CastOnly(Condition::AmountAtLeast {
+            amount: Amount::X,
+            n: 1,
+        }))
+        .spell(vec![], Effect::draw(1));
+    let s = Scenario::new()
+        .card_in_hand(P0, grind)
+        .mana(P0, ManaType::Blue, 2)
+        .build();
+    let id = s
+        .find_in_hand(P0, &OracleId::new("test-x-not-zero"))
+        .unwrap();
+    // `apply` agrees: X = 0 is refused, X = 1 accepted.
+    let cast = |x| {
+        apply(
+            &s,
+            GameAction::cast(P0, id)
+                .x(x)
+                .payment(Payment::from_pool())
+                .build(),
+            &ApplyFlags::NONE,
+        )
+    };
+    assert!(cast(0).is_err());
+    assert!(cast(1).is_ok());
+    assert!(queries::can_cast(&s, id, false, None));
+}
+
+/// Rules 118.9 / 601.3 / 702.119a / 702.109a: `cast_info`'s
+/// `keyword_costs` lists only the alternative costs a card may be cast for
+/// from where it is now: an emerge or dash card in a graveyard or in exile,
+/// with nothing letting it be cast from there, lists none, as `can_cast`
+/// and `apply` agree; in hand, both are offered.
+#[test]
+fn keyword_costs_are_offered_only_where_the_card_may_be_cast() {
+    let emerger = CardDefinition::creature(
+        OracleId::new("test-emerger"),
+        "Emerger",
+        "{7}",
+        &["Eldrazi"],
+        4,
+        4,
+    )
+    .with_ability(Ability::emerge("{6}{B}"));
+    let dasher = CardDefinition::creature(
+        OracleId::new("test-dasher"),
+        "Dasher",
+        "{1}{R}",
+        &["Goblin"],
+        2,
+        1,
+    )
+    .dash("{R}");
+    for (card, alternative) in [
+        (emerger, AlternativeCost::Emerge),
+        (dasher, AlternativeCost::Dash),
+    ] {
+        let name = card.name.clone();
+        let s = Scenario::new()
+            .battlefield(P0, &named_all(&["Grizzly Bears", "Swamp", "Mountain"]))
+            .card_in_hand(P0, card.clone())
+            .card_in_graveyard(P0, card.clone())
+            .card_in_exile(P0, card)
+            .build();
+        let bears = on_battlefield(&s, "Grizzly Bears");
+        let in_hand = s.find_in_hand_named(P0, &name).unwrap();
+        let info = queries::cast_info(&s, in_hand, false).expect("cast info");
+        assert!(
+            info.keyword_costs
+                .iter()
+                .any(|k| k.alternative == alternative),
+            "{name} in hand: {:?}",
+            info.keyword_costs
+        );
+        let elsewhere = s
+            .player(P0)
+            .graveyard
+            .iter()
+            .chain(&s.exile)
+            .copied()
+            .filter(|id| s.object(*id).is_some_and(|o| o.card.name == name))
+            .collect::<Vec<_>>();
+        assert_eq!(elsewhere.len(), 2);
+        for id in elsewhere {
+            let zone = s.object(id).unwrap().zone;
+            if let Ok(info) = queries::cast_info(&s, id, false) {
+                assert!(
+                    info.keyword_costs.is_empty(),
+                    "{name} in {zone:?}: {:?}",
+                    info.keyword_costs
+                );
+            }
+            assert!(
+                !queries::can_cast(&s, id, false, None),
+                "{name} in {zone:?}"
+            );
+            let mut payment = Payment {
+                alternative: Some(alternative),
+                ..Payment::default()
+            };
+            if alternative == AlternativeCost::Emerge {
+                payment.additional.push(AdditionalCost::Emerge(bears));
+            }
+            let refused = apply(
+                &s,
+                GameAction::cast(P0, id).payment(payment).build(),
+                &ApplyFlags::NONE,
+            );
+            assert!(
+                matches!(refused, Err(InvalidAction::WrongZone { .. })),
+                "{name} in {zone:?}: {refused:?}"
+            );
+        }
+    }
+}
+
+/// Rules 702.103a-b / 118.9: a card with bestow lists its bestow cost among
+/// `cast_info`'s `keyword_costs` (in hand, where it may be cast), and the
+/// cast a client builds from it (the alternative, a creature to enchant
+/// from `target_options` with `bestowed`) is accepted.
+#[test]
+fn bestow_is_offered_as_a_keyword_cost() {
+    let eidolon = CardDefinition::creature(
+        OracleId::new("test-eidolon"),
+        "Test Eidolon",
+        "{W}",
+        &["Spirit"],
+        1,
+        1,
+    )
+    .also_type(CardType::Enchantment)
+    .bestow("{2}{W}")
+    .with_ability(Ability::anthem(ObjectFilter::attached(), 1, 1));
+    let s = Scenario::new()
+        .card_in_hand(P0, eidolon)
+        .battlefield(P0, &named_all(&["Grizzly Bears"]))
+        .mana(P0, ManaType::White, 3)
+        .build();
+    let card = s.find_in_hand_named(P0, "Test Eidolon").unwrap();
+    let bears = on_battlefield(&s, "Grizzly Bears");
+    let info = queries::cast_info(&s, card, false).expect("cast info");
+    let bestow = info
+        .keyword_costs
+        .iter()
+        .find(|k| k.alternative == AlternativeCost::Bestow)
+        .unwrap_or_else(|| panic!("bestow offered: {:?}", info.keyword_costs));
+    assert_eq!(bestow.cost, "{2}{W}");
+    let query = queries::TargetQuery {
+        source: Some(card),
+        bestowed: true,
+        ..Default::default()
+    };
+    let options = queries::target_options(&s, P0, &query).expect("targets");
+    assert!(
+        options[0].legal.contains(&Target::Object(bears)),
+        "{options:?}"
+    );
+    let cast = GameAction::cast(P0, card)
+        .targets(vec![Target::Object(bears)])
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Bestow),
+            ..Payment::from_pool()
+        })
+        .build();
+    assert!(apply(&s, cast, &ApplyFlags::NONE).is_ok());
+}
+
+/// Rule 702.96b: overload replaces "target" with "each", so an overloaded
+/// spell has no targets: `target_options` with `overloaded` says so, and the
+/// cast built from its answer is accepted.
+#[test]
+fn rule_702_96b_target_options_of_an_overloaded_spell() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .hand(P0, &[MIZZIUM_MORTARS])
+        .battlefield(P1, &[HILL_GIANT])
+        .mana(P0, ManaType::Red, 6)
+        .build();
+    let mortars = s.find_in_hand(P0, &MIZZIUM_MORTARS).unwrap();
+    let plain = queries::target_options(&s, P0, &queries::TargetQuery::spell(mortars)).unwrap();
+    assert_eq!(plain.len(), 1, "{plain:?}");
+    let overloaded = queries::TargetQuery::spell(mortars).overloaded(true);
+    let options = queries::target_options(&s, P0, &overloaded).unwrap();
+    assert!(options.is_empty(), "{options:?}");
+    let pay = Payment {
+        alternative: Some(AlternativeCost::Overload),
+        ..Payment::from_pool()
+    };
+    let action = GameAction::cast(P0, mortars).payment(pay).build();
+    apply(&s, action, &ApplyFlags::NONE).expect("overloaded cast accepted");
+}
+
+// ----- Queries agree with `apply` on granted keywords, permissions and
+// ----- cost-paying keywords -----------------------------------------------
+
+/// Rules 702.143a / 702.143d / 613.1f: a card granted foretell (Dream
+/// Devourer: "each nonland card in your hand without foretell has
+/// foretell") may be foretold, and `cast_info` offers it the way `apply`
+/// accepts it: `foretell` and its label.
+#[test]
+fn rule_702_143a_cast_info_offers_a_granted_foretell() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .battlefield(P0, &[DREAM_DEVOURER, ISLAND, ISLAND])
+        .hand(P0, &[FROST_BITE])
+        .build();
+    let bite = s.find_in_hand(P0, &FROST_BITE).unwrap();
+    let foretell = GameAction::Foretell {
+        player: P0,
+        card: bite,
+        payment: Payment::default(),
+    };
+    auto_paid(&s, foretell).expect("apply foretells it");
+    let info = queries::cast_info(&s, bite, false).unwrap();
+    assert!(info.foretell.is_some(), "cast_info offers foretelling it");
+    assert!(info.labels.foretell.is_some(), "with a label");
+}
+
+/// Rules 702.143a / 118.6: a card with no mana cost granted foretell by
+/// Dream Devourer ("its foretell cost is equal to its mana cost reduced by
+/// {2}") has an unpayable foretell cost, but foretelling it is allowed:
+/// `cast_info` offers it, its foretell cost empty, its words saying so.
+#[test]
+fn rule_118_6_cast_info_offers_foretelling_a_card_with_no_mana_cost() {
+    use crate::cards::ids::*;
+    let wheel = CardDefinition::sorcery(OracleId::new("test-no-cost"), "Test Wheel", "");
+    let s = Scenario::new()
+        .battlefield(P0, &[DREAM_DEVOURER, ISLAND, ISLAND])
+        .card_in_hand(P0, wheel)
+        .build();
+    let card = s.find_in_hand_named(P0, "Test Wheel").unwrap();
+    let foretell = GameAction::Foretell {
+        player: P0,
+        card,
+        payment: Payment::default(),
+    };
+    auto_paid(&s, foretell).expect("apply foretells it");
+    let info = queries::cast_info(&s, card, false).unwrap();
+    assert_eq!(
+        info.foretell.as_deref(),
+        Some(""),
+        "offered, unpayable cost"
+    );
+    assert!(info.labels.foretell.is_some(), "with a label");
+    assert_eq!(
+        info.labels.foretell_detail.as_deref(),
+        Some("Pay {2} and exile it face down now; it has no foretell cost to cast it for later")
+    );
+}
+
+/// Rules 601.3 / 118.9 / 702.176a: a card an effect lets its owner cast
+/// from exile (Norin's "you may play that card from exile this turn") may
+/// be cast there for its impending cost, and `cast_info` lists it among
+/// `keyword_costs` (not only from the hand); `can_cast` finds it.
+#[test]
+fn rule_118_9_keyword_alternative_costs_are_offered_from_exile_with_a_permission() {
+    use crate::cards::ids::*;
+    let mut s = Scenario::new()
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
+        .exile(P0, &[OVERLORD_OF_THE_BOILERBILGES])
+        .build();
+    let overlord = exiled(&s, &OVERLORD_OF_THE_BOILERBILGES);
+    s.play_permissions.push(mtg_engine::state::PlayPermission {
+        player: P0,
+        card: overlord,
+        until: mtg_engine::effect::PlayUntil::EndOfTurn,
+        granted_on_turn: s.turn.number,
+        granted_by: None,
+        free: false,
+        cast_only: false,
+        any_mana: false,
+        any_color: false,
+        colorless_as_any_color: false,
+        extra_generic: 0,
+        extra_mana: None,
+        extra_generic_unless_targets: None,
+        lands_enter_tapped: false,
+        permanents_enter_tapped: false,
+        exiled_instead_of_graveyard: false,
+        life_for_mana_value: false,
+        waterbend_for_mana_value: false,
+        condition: None,
+        group: None,
+        group_plays: 1,
+        spell_max_mana_value: None,
+        library_bottom_instead_of_graveyard: false,
+        spells: None,
+        source: None,
+        generic_reduction: 0,
+        one_of_each_type: vec![],
+    });
+    let impending = GameAction::cast(P0, overlord)
+        .payment(Payment {
+            alternative: Some(AlternativeCost::Impending),
+            ..Payment::default()
+        })
+        .build();
+    auto_paid(&s, impending).expect("apply casts it for its impending cost");
+    let info = queries::cast_info(&s, overlord, false).unwrap();
+    let offered = info
+        .keyword_costs
+        .iter()
+        .find(|k| k.alternative == AlternativeCost::Impending)
+        .expect("cast_info offers impending from exile");
+    assert!(!offered.required, "its mana cost may be paid there too");
+    assert!(can(&s, overlord), "can_cast finds the impending cast");
+}
+
+/// Rules 702.51a / 601.2h: a spell with convoke that the lands alone can't
+/// pay for is castable with creatures tapped for convoke: `can_cast` and
+/// `playable_cards` say so, and the cast they give is accepted.
+#[test]
+fn rule_702_51a_convoke_counts_as_payment_for_can_cast() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .battlefield(P0, &[PLAINS, GRIZZLY_BEARS, GRIZZLY_BEARS, SAVANNAH_LIONS])
+        .hand(P0, &[APPEAL_TO_EIRDU])
+        .build();
+    let appeal = s.find_in_hand(P0, &APPEAL_TO_EIRDU).unwrap();
+    let bears = s.find_all_on_battlefield(P0, &GRIZZLY_BEARS);
+    let lions = s.find_on_battlefield(P0, &SAVANNAH_LIONS).unwrap();
+    let convoked = GameAction::cast(P0, appeal)
+        .targets(vec![Target::Object(lions)])
+        .payment(Payment {
+            additional: vec![AdditionalCost::Convoke(vec![bears[0], bears[1], lions])],
+            ..Payment::default()
+        })
+        .build();
+    auto_paid(&s, convoked).expect("apply casts it with convoke");
+    let found = queries::cast_action(&s, appeal, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+    assert!(
+        queries::playable_cards(&s, P0)
+            .cards
+            .iter()
+            .any(|c| c.object == appeal),
+        "playable_cards lists it"
+    );
+}
+
+/// Rules 702.66a / 601.2h: delve: cards exiled from the graveyard pay for
+/// the generic mana the lands can't.
+#[test]
+fn rule_702_66a_delve_counts_as_payment_for_can_cast() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .battlefield(P0, &[ISLAND])
+        .graveyard(P0, &[FOREST; 7])
+        .hand(P0, &[TREASURE_CRUISE])
+        .library(P0, &[FOREST; 4])
+        .build();
+    let cruise = s.find_in_hand(P0, &TREASURE_CRUISE).unwrap();
+    let found = queries::cast_action(&s, cruise, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}
+
+/// Rules 702.126a / 601.2h: improvise: untapped artifacts tapped pay for
+/// the generic mana the lands can't.
+#[test]
+fn rule_702_126a_improvise_counts_as_payment_for_can_cast() {
+    use crate::cards::ids::*;
+    let s = Scenario::new()
+        .battlefield(P0, &[ISLAND, ORNITHOPTER, ORNITHOPTER])
+        .hand(P0, &[REFEREE_SQUAD])
+        .build();
+    let squad = s.find_in_hand(P0, &REFEREE_SQUAD).unwrap();
+    let found = queries::cast_action(&s, squad, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}
+
+/// Rules 702.51a / 702.126a / 702.66a / 601.2h: a spell with convoke,
+/// improvise and delve may pay with all three in one cast. When the lands
+/// with any one of them can't pay its cost but all of them together can,
+/// `can_cast` says it's castable, and a client naming the first candidates
+/// `cast_info` offers for each of the three (as many as the found cast
+/// pays with), auto-paid, casts it.
+#[test]
+fn convoke_improvise_and_delve_pay_together() {
+    use crate::cards::ids::*;
+    let colossus = CardDefinition::creature(
+        OracleId::new("test-every-payer"),
+        "Every Payer Colossus",
+        "{7}",
+        &["Golem"],
+        11,
+        11,
+    )
+    .with_keywords(&[Keyword::Convoke, Keyword::Improvise, Keyword::Delve]);
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &[
+                FOREST,
+                ISLAND,
+                GRIZZLY_BEARS,
+                GRIZZLY_BEARS,
+                CRUCIBLE_OF_WORLDS,
+            ],
+        )
+        .graveyard(P0, &[FOREST, FOREST])
+        .card_in_hand(P0, colossus)
+        .build();
+    let card = s.player(P0).hand[0];
+    let found = queries::cast_action(&s, card, false, None).expect("can_cast finds a cast");
+    apply(&s, found.clone(), &ApplyFlags::NONE).expect("which apply accepts");
+    let GameAction::CastSpell { payment, .. } = &found else {
+        panic!("a cast: {found:?}");
+    };
+    let info = queries::cast_info(&s, card, false).unwrap();
+    let named: Vec<AdditionalCost> = payment
+        .additional
+        .iter()
+        .filter_map(|a| {
+            let (kind, n, pay): (_, _, fn(Vec<ObjectId>) -> AdditionalCost) = match a {
+                AdditionalCost::Convoke(os) => {
+                    (CostChoiceKind::Convoke, os.len(), AdditionalCost::Convoke)
+                }
+                AdditionalCost::Improvise(os) => (
+                    CostChoiceKind::Improvise,
+                    os.len(),
+                    AdditionalCost::Improvise,
+                ),
+                AdditionalCost::Delve(os) => {
+                    (CostChoiceKind::Delve, os.len(), AdditionalCost::Delve)
+                }
+                _ => return None,
+            };
+            let choice = info.costs.iter().find(|c| c.kind == kind)?;
+            Some(pay(choice.candidates.iter().copied().take(n).collect()))
+        })
+        .collect();
+    assert_eq!(named.len(), 3, "it pays with all three: {found:?}");
+    let client = GameAction::cast(P0, card)
+        .payment(Payment {
+            additional: named,
+            ..Payment::default()
+        })
+        .build();
+    auto_paid(&s, client).expect("the client's cast is accepted");
+}
+
+/// Rule 602.2b: a permanent taps once, so of two lands alike with a mana
+/// ability for each of two colors, one pays each color: `can_cast` finds
+/// the cast that taps one for {W} and the other for {U}.
+#[test]
+fn rule_602_2b_two_lands_alike_pay_two_colors() {
+    let land = || {
+        CardDefinition::land(OracleId::new("test-two-ability-land"), "Two-Way Land")
+            .with_ability(Ability::tap_for_mana(ManaType::White))
+            .with_ability(Ability::tap_for_mana(ManaType::Blue))
+    };
+    let spell = CardDefinition::creature(
+        OracleId::new("test-azorius-bear"),
+        "Azorius Bear",
+        "{W}{U}",
+        &["Bear"],
+        2,
+        2,
+    );
+    let s = Scenario::new()
+        .permanent(P0, land())
+        .permanent(P0, land())
+        .card_in_hand(P0, spell)
+        .build();
+    let card = s.player(P0).hand[0];
+    let found = queries::cast_action(&s, card, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}
+
+/// Rules 702.51a / 602.2b: two creatures alike, green and tapping for
+/// {B}: one taps for {B}, the other for convoke pays {G}. Neither both for
+/// mana ({B}{B}) nor both for convoke ({G}{G}) pays {G}{B}; `can_cast` finds
+/// the cast that mixes them.
+#[test]
+fn rule_702_51a_creatures_alike_pay_with_mana_and_convoke() {
+    let dork = || {
+        CardDefinition::creature(
+            OracleId::new("test-green-black-dork"),
+            "Shadow Elf",
+            "{G}",
+            &["Elf"],
+            1,
+            1,
+        )
+        .with_ability(Ability::tap_for_mana(ManaType::Black))
+    };
+    let spell = CardDefinition::sorcery(OracleId::new("test-convoke-gb"), "Shadow Rite", "{G}{B}")
+        .with_keywords(&[Keyword::Convoke]);
+    let s = Scenario::new()
+        .permanent(P0, dork())
+        .permanent(P0, dork())
+        .card_in_hand(P0, spell)
+        .build();
+    let card = s.player(P0).hand[0];
+    let found = queries::cast_action(&s, card, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}
+
+/// Rules 702.146a / 118.9: a card with disturb in its owner's graveyard can
+/// be cast there (transformed, for its disturb cost): `can_cast` says so,
+/// and the cast it gives is accepted.
+#[test]
+fn rule_702_146a_can_cast_counts_disturb() {
+    let id = OracleId::new("test-disturb-squire");
+    let squire = CardDefinition::creature(id.clone(), "Test Squire", "{1}{W}", &["Human"], 1, 1)
+        .with_ability(Ability::disturb("{2}{W}"))
+        .with_back_face(
+            CardDefinition::creature(id.clone(), "Test Shade", "", &["Spirit"], 2, 2)
+                .with_color_indicator(&[Color::White])
+                .with_keywords(&[Keyword::Flying]),
+        );
+    let s = Scenario::new()
+        .card_in_graveyard(P0, squire)
+        .mana(P0, ManaType::White, 3)
+        .build();
+    let card = s.find_in_graveyard(P0, &id).unwrap();
+    let found = queries::cast_action(&s, card, false, None).expect("can_cast finds a cast");
+    apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
+}

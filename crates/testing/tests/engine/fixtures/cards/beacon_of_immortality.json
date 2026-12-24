@@ -1,0 +1,106 @@
+{
+  "oracle_id": "bfcdf563-c6e5-4a54-bb63-4aba219b94e2",
+  "name": "Beacon of Immortality",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "LifeOf": {
+                        "Target": 0
+                      }
+                    },
+                    "n": 0
+                  }
+                },
+                "then": {
+                  "GainLife": {
+                    "player": {
+                      "Target": 0
+                    },
+                    "amount": {
+                      "LifeOf": {
+                        "Target": 0
+                      }
+                    }
+                  }
+                },
+                "otherwise": {
+                  "LoseLife": {
+                    "player": {
+                      "Target": 0
+                    },
+                    "amount": {
+                      "Minus": [
+                        {
+                          "Fixed": 0
+                        },
+                        {
+                          "LifeOf": {
+                            "Target": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "PutIntoLibrary": {
+                "what": "This",
+                "position": "Shuffled"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

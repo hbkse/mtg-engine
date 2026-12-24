@@ -1,0 +1,48 @@
+{
+  "oracle_id": "51b114cd-c174-4d74-a854-07c68b41fc9d",
+  "name": "Tainted Remedy",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "LifeGained": {
+              "who": "Opponent"
+            }
+          },
+          "instead": {
+            "Effect": {
+              "LoseLife": {
+                "player": "ThatPlayer",
+                "amount": "EventAmount"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

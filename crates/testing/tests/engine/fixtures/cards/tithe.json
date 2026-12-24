@@ -1,0 +1,124 @@
+{
+  "oracle_id": "318304f5-0929-4cd3-97e6-08ac1ac48aa6",
+  "name": "Tithe",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Search": {
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Subtype": [
+                    "Plains"
+                  ]
+                }
+              ]
+            },
+            "max": {
+              "IfElse": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Minus": [
+                        {
+                          "Aggregate": {
+                            "over": {
+                              "Matching": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Land"
+                                    ]
+                                  },
+                                  {
+                                    "Controller": {
+                                      "TargetPlayer": 0
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "what": "Count"
+                          }
+                        },
+                        {
+                          "Aggregate": {
+                            "over": {
+                              "Matching": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Type": [
+                                      "Land"
+                                    ]
+                                  },
+                                  {
+                                    "Controller": "You"
+                                  }
+                                ]
+                              }
+                            },
+                            "what": "Count"
+                          }
+                        }
+                      ]
+                    },
+                    "n": 1
+                  }
+                },
+                "then": {
+                  "Fixed": 2
+                },
+                "otherwise": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "destination": "Hand"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

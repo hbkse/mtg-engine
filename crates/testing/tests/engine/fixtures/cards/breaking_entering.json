@@ -1,0 +1,273 @@
+{
+  "oracle_id": "043370fd-9cfe-47ce-8019-e915cee1ae95",
+  "name": "Breaking // Entering",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black",
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Mill": {
+            "player": {
+              "Target": 0
+            },
+            "count": {
+              "Fixed": 8
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "PutOntoBattlefield": {
+                "what": "LastChosen",
+                "owner_controls": false,
+                "tapped": false
+              }
+            },
+            {
+              "Continuous": {
+                "what": "LastMoved",
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Haste"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Fuse"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "043370fd-9cfe-47ce-8019-e915cee1ae95",
+      "name": "Breaking",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      },
+      "colors": [
+        "Blue",
+        "Black"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [
+              {
+                "filter": {
+                  "Player": "Any"
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "Mill": {
+                "player": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 8
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "043370fd-9cfe-47ce-8019-e915cee1ae95",
+      "name": "Entering",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 4
+          },
+          {
+            "Colored": "Black"
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Graveyard",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        }
+                      ]
+                    },
+                    "count": {
+                      "Fixed": 1
+                    },
+                    "per_type": false
+                  }
+                },
+                {
+                  "PutOntoBattlefield": {
+                    "what": "LastChosen",
+                    "owner_controls": false,
+                    "tapped": false
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": "LastMoved",
+                    "kind": {
+                      "GainAbility": {
+                        "Keyword": "Haste"
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        },
+        {
+          "Keyword": "Fuse"
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

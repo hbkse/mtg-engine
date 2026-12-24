@@ -1,0 +1,103 @@
+{
+  "oracle_id": "1e8ff8b3-5b7f-47f2-9321-7a3b6f6e88aa",
+  "name": "Induce Despair",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "RevealFromHand": {
+          "zone": "Hand",
+          "all": [
+            {
+              "Type": [
+                "Creature"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Pump": {
+            "what": {
+              "Target": 0
+            },
+            "power": {
+              "Scaled": [
+                {
+                  "Aggregate": {
+                    "over": "LastSacrificed",
+                    "what": "TotalManaValue"
+                  }
+                },
+                -1
+              ]
+            },
+            "toughness": {
+              "Scaled": [
+                {
+                  "Aggregate": {
+                    "over": "LastSacrificed",
+                    "what": "TotalManaValue"
+                  }
+                },
+                -1
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

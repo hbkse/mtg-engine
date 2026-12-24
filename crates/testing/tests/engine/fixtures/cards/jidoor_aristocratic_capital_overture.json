@@ -1,0 +1,147 @@
+{
+  "oracle_id": "bd513d9d-5aa2-4860-bd86-8b5d9430f133",
+  "name": "Jidoor, Aristocratic Capital",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Town"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Blue"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "bd513d9d-5aa2-4860-bd86-8b5d9430f133",
+    "name": "Overture",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 4
+        },
+        {
+          "Colored": "Blue"
+        },
+        {
+          "Colored": "Blue"
+        }
+      ]
+    },
+    "colors": [
+      "Blue"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Player": "Opponent"
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Mill": {
+              "player": {
+                "Target": 0
+              },
+              "count": {
+                "Half": {
+                  "of": {
+                    "Aggregate": {
+                      "over": {
+                        "Matching": {
+                          "zone": "Library",
+                          "all": [
+                            {
+                              "Owner": {
+                                "TargetPlayer": 0
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "what": "Count"
+                    }
+                  },
+                  "round_up": false
+                }
+              }
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

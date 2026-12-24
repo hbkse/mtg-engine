@@ -1,0 +1,56 @@
+{
+  "oracle_id": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+  "name": "Thalia, Guardian of Thraben",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 2,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Static": {
+        "CostIncrease": {
+          "spells": {
+            "zone": "Stack",
+            "all": [
+              {
+                "Not": {
+                  "Type": [
+                    "Creature"
+                  ]
+                }
+              }
+            ]
+          },
+          "amount": 1
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,6808 @@
+[
+ {
+  "oracle_id": "c7a6a165-b709-46e0-ae42-6f69a17c0621",
+  "id": "640da13c-4f7d-45c1-9e3f-029e034a51a2",
+  "lang": "fr",
+  "name": "Animate Wall",
+  "collector_number": "1",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant Wall\nEnchanted Wall can attack as though it didn't have defender.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+  "id": "55b7ef5a-4875-4c5a-9f96-0ce7825fe930",
+  "lang": "fr",
+  "name": "Armageddon",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all lands.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "17fa98cd-ed8f-483f-9525-7e989a82ebb2",
+  "id": "b17530a1-7be3-4af3-aa98-9476c69fa766",
+  "lang": "fr",
+  "name": "Balance",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4c81cfb7-8765-4e28-ae33-4287fa9a86cc",
+  "id": "eb0b59f8-8f35-49ba-af5a-5cc1b4ab9cee",
+  "lang": "fr",
+  "name": "Benalish Hero",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7861ac9b-3024-4935-804c-2ca4c5a46bf4",
+  "id": "26d1848c-2eaa-4e1b-acbd-86a99250f7a8",
+  "lang": "fr",
+  "name": "Black Ward",
+  "collector_number": "5",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from black. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5c84d8da-2bfb-4618-89a0-7d9ed604e854",
+  "id": "fadc253a-be0e-4c22-b0eb-de4bbd8a4cbe",
+  "lang": "fr",
+  "name": "Blessing",
+  "collector_number": "6",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{W}: Enchanted creature gets +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "fc0bf1d0-46a2-4305-ab2e-466d79d60ab2",
+  "id": "616d0787-f93b-4b65-be92-a2358b00e743",
+  "lang": "fr",
+  "name": "Blue Ward",
+  "collector_number": "7",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from blue. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f3179c3c-7e53-44d2-b579-b9e677efe9d9",
+  "id": "6d7052c1-5039-44f7-9d2a-0ee75e894dcf",
+  "lang": "fr",
+  "name": "Castle",
+  "collector_number": "8",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Untapped creatures you control get +0/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7a5a8414-4da4-4dd0-93ae-210d50f4d6f6",
+  "id": "2182443b-82f2-49d7-9fff-3218e33e6fc6",
+  "lang": "fr",
+  "name": "Circle of Protection: Black",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a black source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d7572f17-f85d-45c0-ac64-43aac760eafe",
+  "id": "cf33437f-2192-4f09-8b15-36ae80abdb7b",
+  "lang": "fr",
+  "name": "Circle of Protection: Blue",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a blue source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "41b0f347-1398-4778-bf3f-4007d8a77162",
+  "id": "4d1483ee-25f0-4b0e-9970-40db81168f8d",
+  "lang": "fr",
+  "name": "Circle of Protection: Green",
+  "collector_number": "11",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a green source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "df2738fe-9cd1-4347-8808-105fcfde1190",
+  "id": "944d2bf9-a478-4f0f-a47a-cfbd3a1d973d",
+  "lang": "fr",
+  "name": "Circle of Protection: Red",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5f46f86a-9779-4ed3-99cb-76a03d380598",
+  "id": "ae412827-ae4c-4228-8d7e-ef80f239b6b5",
+  "lang": "fr",
+  "name": "Circle of Protection: White",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}: The next time a white source of your choice would deal damage to you this turn, prevent that damage.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a24e05fb-dffb-4400-b4ca-22fdde45e7a7",
+  "id": "17a53137-e244-41bc-bb0a-66e932848225",
+  "lang": "fr",
+  "name": "Conversion",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.\nAll Mountains are Plains.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4692740f-be90-459f-8d90-c4ae71771595",
+  "id": "3dbc51a4-3098-434d-ba7a-d04d9edebc1c",
+  "lang": "fr",
+  "name": "Crusade",
+  "collector_number": "15",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "White creatures get +1/+1.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0544b707-ec67-43e3-a25d-fd7005ab673d",
+  "id": "7c0348da-17a9-4ac0-9a78-6545ba8a5ddf",
+  "lang": "fr",
+  "name": "Death Ward",
+  "collector_number": "16",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Regenerate target creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+  "id": "6d056183-db06-4f41-b5fe-c211ee7d46a6",
+  "lang": "fr",
+  "name": "Disenchant",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "22647b1a-5a7c-41b5-b820-b2e9f49c7aad",
+  "id": "f3ca4441-da50-4c16-bc53-735ba2585a83",
+  "lang": "fr",
+  "name": "Eye for an Eye",
+  "collector_number": "18",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and Eye for an Eye deals that much damage to that source's controller.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0d71b157-09a0-4fd4-beb9-103117a784ad",
+  "id": "f92d03e3-fb35-487b-ac99-f8a7350443c4",
+  "lang": "fr",
+  "name": "Farmstead",
+  "collector_number": "19",
+  "mana_cost": "{W}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land has \"At the beginning of your upkeep, you may pay {W}{W}. If you do, you gain 1 life.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "727ab7f2-741e-4442-b5cb-e3032549fa87",
+  "id": "c57fab0d-57ce-41fe-9d1a-d19530c8519b",
+  "lang": "fr",
+  "name": "Green Ward",
+  "collector_number": "20",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from green. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1a91ca69-e890-41dc-866b-3aabf10c9a9c",
+  "id": "a2070987-a2d7-40a9-8fa3-6bec35fe8c63",
+  "lang": "fr",
+  "name": "Guardian Angel",
+  "collector_number": "21",
+  "mana_cost": "{X}{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next X damage that would be dealt to any target this turn. Until end of turn, you may pay {1} any time you could cast an instant. If you do, prevent the next 1 damage that would be dealt to that permanent or player this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+  "id": "90be708c-7ee4-4c21-87e8-80be6109a929",
+  "lang": "fr",
+  "name": "Healing Salve",
+  "collector_number": "22",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "912164c2-b4d4-42e3-a10e-903b8c7b2e6d",
+  "id": "2a7d8555-d8f6-4b94-b4df-8bf41707716b",
+  "lang": "fr",
+  "name": "Holy Armor",
+  "collector_number": "23",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +0/+2.\n{W}: Enchanted creature gets +0/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+  "id": "c58670a6-0132-4649-9a3b-bccc7c41be9c",
+  "lang": "fr",
+  "name": "Holy Strength",
+  "collector_number": "24",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7d1769d0-d942-45b3-a31c-2bbe45e68661",
+  "id": "42699363-f51e-461f-8516-359da68cdf73",
+  "lang": "fr",
+  "name": "Island Sanctuary",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "fac4da47-f0b2-4b57-9703-e0ed100d3499",
+  "id": "d0479b98-a289-4f94-b5c4-e7ad7ba6cc58",
+  "lang": "fr",
+  "name": "Karma",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, this enchantment deals damage to that player equal to the number of Swamps they control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5960dd01-6797-4c73-b48a-f637b9c288cc",
+  "id": "4441fcc4-9c44-41ae-9288-82642f8cd901",
+  "lang": "fr",
+  "name": "Lance",
+  "collector_number": "27",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has first strike.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8161f5b8-6aab-4133-ba2c-2e7b5774153e",
+  "id": "56cbd1b6-dc3c-48f1-a9e3-3dcf775c7513",
+  "lang": "fr",
+  "name": "Mesa Pegasus",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Banding"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f5975294-508a-453e-893a-2fbea2487d17",
+  "id": "3219cc53-74cd-4b32-aeb4-f49b518b5b5d",
+  "lang": "fr",
+  "name": "Northern Paladin",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{W}{W}, {T}: Destroy target black permanent.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c071be90-0531-40cc-af46-0cbe80c4ddd4",
+  "id": "deeebfaa-3fa9-4c66-84d1-2fc2306dcf5d",
+  "lang": "fr",
+  "name": "Pearled Unicorn",
+  "collector_number": "30",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6e49a5b8-6bc4-4c7b-82c1-957f1fb0ca5f",
+  "id": "56508659-8ebe-458b-b2bc-21ec51d54191",
+  "lang": "fr",
+  "name": "Personal Incarnation",
+  "collector_number": "31",
+  "mana_cost": "{3}{W}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar Incarnation",
+  "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to its owner instead. Only this creature's owner may activate this ability.\nWhen this creature dies, its owner loses half their life, rounded up.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3773001a-8868-49ec-a406-298cf72359c2",
+  "id": "e0678e6b-898a-45eb-86c3-82a1b8d2ec5f",
+  "lang": "fr",
+  "name": "Purelace",
+  "collector_number": "32",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes white. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "73f84440-425f-4cf5-b01a-3ae89f1f6e37",
+  "id": "66cd4d84-4659-4990-8a2a-ac6decdbdddb",
+  "lang": "fr",
+  "name": "Red Ward",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from red. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "837417d8-8260-486d-a3ed-3b5711eaf34a",
+  "id": "46282a59-49f3-45b4-9ca1-3efa57117590",
+  "lang": "fr",
+  "name": "Resurrection",
+  "collector_number": "34",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eaaf7c30-f463-4115-a40e-7dc717063413",
+  "id": "f77166e9-c893-43cf-800b-8bda6bb93345",
+  "lang": "fr",
+  "name": "Reverse Damage",
+  "collector_number": "35",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c7076e2c-81f1-44ad-a4dd-45a01802d364",
+  "id": "40bc8b95-1bb7-4d47-b89a-45052212b102",
+  "lang": "fr",
+  "name": "Reverse Polarity",
+  "collector_number": "36",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain X life, where X is twice the damage dealt to you so far this turn by artifacts.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3f6b2f76-0364-415e-a6a2-e9e5bf31b745",
+  "id": "680a8d26-1f59-4d95-8d03-88b9072994b2",
+  "lang": "fr",
+  "name": "Righteousness",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target blocking creature gets +7/+7 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "95a0ca48-d924-47f4-86ed-42c673ee778c",
+  "id": "a6040c72-9737-479f-a6a3-37743b5b98e3",
+  "lang": "fr",
+  "name": "Samite Healer",
+  "collector_number": "38",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+  "id": "75798ac5-9843-4a8b-a5f3-dbd38b4e4bad",
+  "lang": "fr",
+  "name": "Savannah Lions",
+  "collector_number": "39",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+  "id": "249a7560-7899-4531-a4cc-499a7aeb3372",
+  "lang": "fr",
+  "name": "Serra Angel",
+  "collector_number": "40",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+  "id": "c8777821-c142-4793-9942-c3a081316e76",
+  "lang": "fr",
+  "name": "Swords to Plowshares",
+  "collector_number": "41",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+  "id": "0bfa8b17-f40d-4748-9763-d1ff658b9084",
+  "lang": "fr",
+  "name": "Veteran Bodyguard",
+  "collector_number": "42",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human",
+  "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eb098958-50d3-4476-ba74-382033703ff9",
+  "id": "d1d42baa-5e8a-461a-b302-c12f4b5bd115",
+  "lang": "fr",
+  "name": "Wall of Swords",
+  "collector_number": "43",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ddb021df-ae4a-4ac1-8353-d0b375761714",
+  "id": "aa901f02-16da-4ca3-af67-ef5e55572c3c",
+  "lang": "fr",
+  "name": "White Knight",
+  "collector_number": "44",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "860468b3-625a-4663-a5ae-336ae10fc7d0",
+  "id": "e01099f0-a863-4314-a1fb-e4cf48fc931e",
+  "lang": "fr",
+  "name": "White Ward",
+  "collector_number": "45",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from white. This effect doesn't remove this Aura.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407",
+  "id": "adb92f38-c4e1-42ed-b726-d66716b3e92a",
+  "lang": "fr",
+  "name": "Wrath of God",
+  "collector_number": "46",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+  "id": "dbdd0db1-198d-4ad9-aa07-d62748af9d76",
+  "lang": "fr",
+  "name": "Air Elemental",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "2dd7a4dc-902a-4e85-8a3b-c96a898fba86",
+  "id": "35e06ff0-0fb2-4f2a-8c79-1aebdb3bf2f7",
+  "lang": "fr",
+  "name": "Animate Artifact",
+  "collector_number": "48",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nAs long as enchanted artifact isn't a creature, it's an artifact creature with power and toughness each equal to its mana value.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+  "id": "87bc68ed-98dc-4c62-a6ca-3e8e9a499901",
+  "lang": "fr",
+  "name": "Blue Elemental Blast",
+  "collector_number": "49",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target red spell.\n• Destroy target red permanent.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9908e597-9470-4c13-8387-39431b380138",
+  "id": "dc24fcdd-0f46-45cb-b76b-7d8445a6a5d3",
+  "lang": "fr",
+  "name": "Braingeyser",
+  "collector_number": "50",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws X cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+  "id": "0eda6f15-7e14-49f0-9352-bbc4a2cd4732",
+  "lang": "fr",
+  "name": "Clone",
+  "collector_number": "51",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+  "id": "7734e8fe-22ed-488a-b416-e1dc57259973",
+  "lang": "fr",
+  "name": "Control Magic",
+  "collector_number": "52",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou control enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3",
+  "id": "b112cb69-3b6f-42dc-b6ea-6537492adb95",
+  "lang": "fr",
+  "name": "Copy Artifact",
+  "collector_number": "53",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "id": "a7b5b4b1-1df0-46c4-97ff-f0ca2d1c91fb",
+  "lang": "fr",
+  "name": "Counterspell",
+  "collector_number": "54",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "70492e32-ba4d-4314-b016-892fb15f7a23",
+  "id": "fb601439-7610-4bf7-a2f3-5fb6e9a0d82c",
+  "lang": "fr",
+  "name": "Creature Bond",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature dies, this Aura deals damage equal to that creature's toughness to the creature's controller.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0669172d-396b-4f5a-9703-129c5c849b55",
+  "id": "f5a38982-e9c7-4fc1-9766-3757462e8d89",
+  "lang": "fr",
+  "name": "Drain Power",
+  "collector_number": "56",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player activates a mana ability of each land they control. Then that player loses all unspent mana and you add the mana lost this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7a756cd1-29a8-4edf-bb74-fbb5b4020022",
+  "id": "42b39e32-133b-414a-a47f-dca43ce44ef2",
+  "lang": "fr",
+  "name": "Energy Flux",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All artifacts have \"At the beginning of your upkeep, sacrifice this artifact unless you pay {2}.\"",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "2ff92886-5c17-47a4-a02b-a97432d9203e",
+  "id": "fc753873-508c-413d-9f7e-c5f688be7771",
+  "lang": "fr",
+  "name": "Feedback",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant enchantment\nAt the beginning of the upkeep of enchanted enchantment's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6a4068b0-fb4f-429c-a94e-47849f3eb7ef",
+  "id": "e50996a7-68b1-4547-9d61-a8aa2ef10362",
+  "lang": "fr",
+  "name": "Flight",
+  "collector_number": "59",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477",
+  "id": "5115baa1-9392-4067-b438-b79dfe32a5b4",
+  "lang": "fr",
+  "name": "Hurkyl's Recall",
+  "collector_number": "60",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return all artifacts target player owns to their hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "bb217f12-532f-4833-a27a-99e290aa47d0",
+  "id": "c800e5c1-4a75-4c5f-855a-5a7098557420",
+  "lang": "fr",
+  "name": "Island Fish Jasconius",
+  "collector_number": "61",
+  "mana_cost": "{4}{U}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Fish",
+  "oracle_text": "This creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {U}{U}{U}. If you do, untap this creature.\nThis creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "6",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f7518456-45ed-41d4-bd3c-5aacea28eb35",
+  "id": "11db1794-569d-4db2-b667-607a8b3e1251",
+  "lang": "fr",
+  "name": "Jump",
+  "collector_number": "62",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains flying until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "52ac09af-2aa7-4d80-be26-3e6a6efd5c23",
+  "id": "4a6ad417-6288-4966-b991-02da257b26a8",
+  "lang": "fr",
+  "name": "Lifetap",
+  "collector_number": "63",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a Forest an opponent controls becomes tapped, you gain 1 life.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cc7f290f-ca00-4285-9bdb-4b4402444f30",
+  "id": "dad57c08-c221-4a9d-966a-313a11ba9276",
+  "lang": "fr",
+  "name": "Lord of Atlantis",
+  "collector_number": "64",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cba229fa-9035-405b-b091-3798898a37ee",
+  "id": "847980c8-fba2-41a5-a1d6-c0a4e2aa8d3b",
+  "lang": "fr",
+  "name": "Magical Hack",
+  "collector_number": "65",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one basic land type with another. (For example, you may change \"swampwalk\" to \"plainswalk.\" This effect lasts indefinitely.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c39ea5f9-6ec0-4697-897b-779e326754a7",
+  "id": "f8ecba9c-f147-4c9a-9b5a-56d2786884c3",
+  "lang": "fr",
+  "name": "Mahamoti Djinn",
+  "collector_number": "66",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "48207d1c-448a-4e1b-974a-642dfea75933",
+  "id": "b3e13709-6e6e-499e-b861-699d4d98a8a7",
+  "lang": "fr",
+  "name": "Mana Short",
+  "collector_number": "67",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap all lands target player controls and that player loses all unspent mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+  "id": "679d4de9-ecd7-4664-b382-ee8a5ebd623d",
+  "lang": "fr",
+  "name": "Merfolk of the Pearl Trident",
+  "collector_number": "68",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "06a158c6-7e36-49f8-a8e0-a7b7df5fd7ed",
+  "id": "50af06cf-87e3-4b43-917a-9df98a632d6d",
+  "lang": "fr",
+  "name": "Phantasmal Forces",
+  "collector_number": "69",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you pay {U}.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7dcbce46-2973-4a9f-93df-95ac41ce668a",
+  "id": "2b74d8fd-9f6c-4b25-9100-d36c18a6fd92",
+  "lang": "fr",
+  "name": "Phantasmal Terrain",
+  "collector_number": "70",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nAs this Aura enters, choose a basic land type.\nEnchanted land is the chosen type.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "bbd30183-524c-4b93-b953-90853ec3f39f",
+  "id": "7f29c786-2cd4-4952-b1fc-cbd2c89b68e3",
+  "lang": "fr",
+  "name": "Phantom Monster",
+  "collector_number": "71",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c6b3f924-806d-47d3-b044-72b48470196c",
+  "id": "d0c90492-57ea-4856-91a7-966be39d2cd3",
+  "lang": "fr",
+  "name": "Pirate Ship",
+  "collector_number": "72",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\n{T}: This creature deals 1 damage to any target.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "dc2f0000-870b-487f-9623-618fc8eb9765",
+  "id": "cfa035b9-a3c4-40ac-974e-b5e9a648bbea",
+  "lang": "fr",
+  "name": "Power Leak",
+  "collector_number": "73",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant enchantment\nAt the beginning of the upkeep of enchanted enchantment's controller, that player may pay any amount of mana. This Aura deals 2 damage to that player. Prevent X of that damage, where X is the amount of mana that player paid this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "39412e6d-2837-4729-abf9-e64a5ba87e40",
+  "id": "4d3389c3-2ca0-409d-ba6b-ded85d223661",
+  "lang": "fr",
+  "name": "Power Sink",
+  "collector_number": "74",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+  "id": "b6c37332-061d-406e-9fed-b764e049f0f3",
+  "lang": "fr",
+  "name": "Prodigal Sorcerer",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a60422e8-f2f4-4c37-a0f4-eedad27eb08c",
+  "id": "4b64403c-e75d-482d-b142-bd4bcc53d6a6",
+  "lang": "fr",
+  "name": "Psychic Venom",
+  "collector_number": "76",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land becomes tapped, this Aura deals 2 damage to that land's controller.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ad8fb78b-5ca5-4ef1-8c68-ee57d1e32fec",
+  "id": "8fbed8f9-d3e6-4282-9d83-fb9203209fb3",
+  "lang": "fr",
+  "name": "Reconstruction",
+  "collector_number": "77",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target artifact card from your graveyard to your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c16495fc-784d-4bac-9a68-ed437008df73",
+  "id": "db599555-4305-40ab-bde5-ff28d4813381",
+  "lang": "fr",
+  "name": "Sea Serpent",
+  "collector_number": "78",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "dd520d83-297a-487f-b8f3-4997bbc056e0",
+  "id": "7b0ca1f4-391d-40fc-b53e-ffb6e4d4c061",
+  "lang": "fr",
+  "name": "Serendib Efreet",
+  "collector_number": "79",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Efreet",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, this creature deals 1 damage to you.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "269fc857-a052-4f0a-9759-467ccf42bebb",
+  "id": "8c6d13e1-d3ae-418e-a6bc-cc05f0a31804",
+  "lang": "fr",
+  "name": "Siren's Call",
+  "collector_number": "80",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "99dba614-40d3-41c1-a3b2-edc8777b010f",
+  "id": "0fd166ae-305b-4ed1-9a80-fc0fd93183c7",
+  "lang": "fr",
+  "name": "Sleight of Mind",
+  "collector_number": "81",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one color word with another. (For example, you may change \"target black spell\" to \"target blue spell.\" This effect lasts indefinitely.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "04477339-7ed5-4770-9e5c-6e481ffcc858",
+  "id": "20979506-0faa-4943-a0b6-86487b917a63",
+  "lang": "fr",
+  "name": "Spell Blast",
+  "collector_number": "82",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a8cf1379-0195-4e11-b994-481ef1284245",
+  "id": "73d95016-fe42-4ff8-924a-f568f6de8d88",
+  "lang": "fr",
+  "name": "Stasis",
+  "collector_number": "83",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players skip their untap steps.\nAt the beginning of your upkeep, sacrifice this enchantment unless you pay {U}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cd8ae9f2-edac-473a-8846-c08219e617c3",
+  "id": "1e563f5f-918e-47af-aaf4-7031b9f38fd9",
+  "lang": "fr",
+  "name": "Steal Artifact",
+  "collector_number": "84",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nYou control enchanted artifact.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6452b6a6-6235-46a3-a712-a26592450438",
+  "id": "7d4c2d36-657d-4337-8de8-bc7083916484",
+  "lang": "fr",
+  "name": "Thoughtlace",
+  "collector_number": "85",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes blue. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "278b237e-9699-43eb-a03e-0b68eccc08b3",
+  "id": "f56c463c-b147-49c7-8ac9-00ef5160305e",
+  "lang": "fr",
+  "name": "Unstable Mutation",
+  "collector_number": "86",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nAt the beginning of the upkeep of enchanted creature's controller, put a -1/-1 counter on that creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+  "id": "f327df97-5e5d-4e7d-a305-0fea2b96bed3",
+  "lang": "fr",
+  "name": "Unsummon",
+  "collector_number": "87",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "aeaccab9-3e2c-4a40-a483-52c4972b2014",
+  "id": "c4b133a8-a877-4901-95eb-457249a7194b",
+  "lang": "fr",
+  "name": "Vesuvan Doppelganger",
+  "collector_number": "88",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it doesn't copy that creature's color and it has \"At the beginning of your upkeep, you may have this creature become a copy of target creature, except it doesn't copy that creature's color and it has this ability.\"",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4c15889e-3172-413b-b805-a2b7ad05f636",
+  "id": "81dc6d66-b475-4c14-a48a-f99ff4fcbcc3",
+  "lang": "fr",
+  "name": "Volcanic Eruption",
+  "collector_number": "89",
+  "mana_cost": "{X}{U}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy X target Mountains. Volcanic Eruption deals damage to each creature and each player equal to the number of Mountains put into a graveyard this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b2d3da40-e2f7-4480-9da9-33019d6f4071",
+  "id": "88f6d40f-b81a-4dee-ab65-a7dffffc9e29",
+  "lang": "fr",
+  "name": "Wall of Air",
+  "collector_number": "90",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "608cc65c-f99a-4ca3-be24-190d2556b411",
+  "id": "66b2284d-b508-45e5-abab-0371ad812d00",
+  "lang": "fr",
+  "name": "Wall of Water",
+  "collector_number": "91",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{U}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c470fbe1-0538-46ec-8741-3143f5e78af8",
+  "id": "32d9a74a-3f2f-4c3d-81d5-f7bd0cbc6a6e",
+  "lang": "fr",
+  "name": "Water Elemental",
+  "collector_number": "92",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+  "id": "fcd068bf-2b7d-4290-a86a-12355382ced5",
+  "lang": "fr",
+  "name": "Animate Dead",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature card in a graveyard\nWhen this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.\nEnchanted creature gets -1/-0.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "fc5d3341-cbce-49e5-93cc-8add92479dca",
+  "id": "d9632653-6345-4f0a-ba62-15a9e2e5cb79",
+  "lang": "fr",
+  "name": "Bad Moon",
+  "collector_number": "94",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Black creatures get +1/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9456c5b6-946d-403a-8ed0-dff9f921d98c",
+  "id": "05c5f46f-0922-4c99-8c81-a76a0c9bb851",
+  "lang": "fr",
+  "name": "Black Knight",
+  "collector_number": "95",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "508248d1-09a4-4e41-a4c9-286618e5061e",
+  "id": "84ad8a86-8f87-49a5-a09e-d40bfa357719",
+  "lang": "fr",
+  "name": "Bog Wraith",
+  "collector_number": "96",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wraith",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9e0ed4b0-28b5-44be-ab83-f1e8eb07138d",
+  "id": "115afb20-dc8c-47e7-9704-4ebf33a676cc",
+  "lang": "fr",
+  "name": "Contract from Below",
+  "collector_number": "97",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nDiscard your hand, ante the top card of your library, then draw seven cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0d61239f-28e4-4adb-8f6e-b56e9c8699af",
+  "id": "aa6d0a01-3bab-42cc-9f24-0a296bd19df8",
+  "lang": "fr",
+  "name": "Cursed Land",
+  "collector_number": "98",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nAt the beginning of the upkeep of enchanted land's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+  "id": "5475b9b2-fafc-4387-8760-d906b3f6ab31",
+  "lang": "fr",
+  "name": "Dark Ritual",
+  "collector_number": "99",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Add {B}{B}{B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "74f10b9a-a286-49b2-bfa1-a427ff041bd4",
+  "id": "bc3576f3-ebc3-43cb-b2bc-42a212a5cec4",
+  "lang": "fr",
+  "name": "Darkpact",
+  "collector_number": "100",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nYou own target card in the ante. Exchange that card with the top card of your library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "20ae75a7-14ca-4366-af0a-3f3f02159f3f",
+  "id": "188a6644-0025-4420-a09e-6bf437e8a72b",
+  "lang": "fr",
+  "name": "Deathgrip",
+  "collector_number": "101",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{B}{B}: Counter target green spell.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "fb80aaba-352a-4b58-8db2-1e02d542819c",
+  "id": "687ef373-e59f-4273-942c-01f3f44385ff",
+  "lang": "fr",
+  "name": "Deathlace",
+  "collector_number": "102",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes black. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "65a9f643-063f-406a-8d5a-5ebbe0f04c3d",
+  "id": "0d4814f4-8142-45b2-aa7d-379bd41aee44",
+  "lang": "fr",
+  "name": "Demonic Attorney",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Remove this card from your deck before playing if you're not playing for ante.\nEach player antes the top card of their library.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "2847c8a0-f6aa-4e4a-a7b8-fc116436a264",
+  "id": "db29d7e3-b436-4b8c-bcc4-c35a14790e63",
+  "lang": "fr",
+  "name": "Demonic Hordes",
+  "collector_number": "104",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "{T}: Destroy target land.\nAt the beginning of your upkeep, unless you pay {B}{B}{B}, tap this creature and sacrifice a land of an opponent's choice.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "82004860-e589-4e38-8d61-8c0210e4ea39",
+  "id": "9ee20fb3-fc63-42aa-8b52-2adf7c8b2463",
+  "lang": "fr",
+  "name": "Demonic Tutor",
+  "collector_number": "105",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e75ba79f-4cc2-4ede-8641-559ab94e7e36",
+  "id": "ef404b05-7f10-41f8-ab01-511c40579e56",
+  "lang": "fr",
+  "name": "Drain Life",
+  "collector_number": "106",
+  "mana_cost": "{X}{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Spend only black mana on X.\nDrain Life deals X damage to any target. You gain life equal to the damage dealt, but not more life than the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+  "id": "3965bea1-1cca-4bd0-aad8-8e568c83a63d",
+  "lang": "fr",
+  "name": "Drudge Skeletons",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f92c9a5d-853f-4157-89ba-8d8c8033c533",
+  "id": "8548225a-0f7b-4308-aeb1-900f128f867d",
+  "lang": "fr",
+  "name": "El-Hajjâj",
+  "collector_number": "108",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever this creature deals damage, you gain that much life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7feba745-7d27-4225-bc9d-9b7a8692872d",
+  "id": "53b33147-8b4d-4c31-aab4-5d66ec132c8c",
+  "lang": "fr",
+  "name": "Erg Raiders",
+  "collector_number": "109",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "At the beginning of your end step, if this creature didn't attack this turn, it deals 2 damage to you unless it came under your control this turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3d8ac41c-0566-48b2-a744-39db2f72272c",
+  "id": "4d036609-3b34-435b-a220-1448a6a43e4d",
+  "lang": "fr",
+  "name": "Evil Presence",
+  "collector_number": "110",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nEnchanted land is a Swamp.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "355bbe9b-59bf-470f-8600-410af4c7fe18",
+  "id": "ee9a9a20-10e5-49ea-9c98-c1fabe123c2f",
+  "lang": "fr",
+  "name": "Fear",
+  "collector_number": "111",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f75f9006-217d-4ec8-9c35-ceefe1c5ae4e",
+  "id": "eb7aeb2a-ea9a-4693-95f5-c7d13c0e0cfc",
+  "lang": "fr",
+  "name": "Frozen Shade",
+  "collector_number": "112",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "{B}: This creature gets +1/+1 until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4d022f53-b1fb-4071-afcc-0af3214fe604",
+  "id": "42c7f02e-6dc8-4fcc-9699-e58ec4ed6fb2",
+  "lang": "fr",
+  "name": "Gloom",
+  "collector_number": "113",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "White spells cost {3} more to cast.\nActivated abilities of white enchantments cost {3} more to activate.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "403cf6ae-48a9-4ea9-894e-7135cfca4e1b",
+  "id": "4a3ce252-4182-4110-8750-b79f757ddbc1",
+  "lang": "fr",
+  "name": "Howl from Beyond",
+  "collector_number": "114",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +X/+0 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "759af941-f6a3-4726-91f2-9b1e4e55ea71",
+  "id": "b190b954-bc4f-4e11-9fd1-db57c271cc45",
+  "lang": "fr",
+  "name": "Hypnotic Specter",
+  "collector_number": "115",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nWhenever this creature deals damage to an opponent, that player discards a card at random.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ea152809-85a2-4fde-8251-3b1f267e4443",
+  "id": "4d5aa056-2ff3-4ae4-8d2c-7abb8f1b8db3",
+  "lang": "fr",
+  "name": "Lord of the Pit",
+  "collector_number": "116",
+  "mana_cost": "{4}{B}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a creature other than this creature. If you can't, this creature deals 7 damage to you.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "78f9c223-9982-4282-a496-a6f892f0a5bf",
+  "id": "4eebf042-61e1-4b2a-a90e-fd8de18bfa3a",
+  "lang": "fr",
+  "name": "Mind Twist",
+  "collector_number": "117",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards X cards at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c358b9e2-524c-434b-b3fa-74d2aa6d1df7",
+  "id": "26db4087-885f-4cec-9f2c-9b49407840c4",
+  "lang": "fr",
+  "name": "Nether Shadow",
+  "collector_number": "118",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Haste\nAt the beginning of your upkeep, if this card is in your graveyard with three or more creature cards above it, you may put this card onto the battlefield.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c58dfcbf-49e6-4ef0-bd31-ebd81b0cfa41",
+  "id": "1ccfa572-5dfd-46e2-8e37-3ebda32aed56",
+  "lang": "fr",
+  "name": "Nettling Imp",
+  "collector_number": "119",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "{T}: Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That creature attacks this turn if able. Destroy it at the beginning of the next end step if it didn't attack this turn. Activate only during an opponent's turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "375932e6-1b3e-48dc-8154-9b664c3add34",
+  "id": "f2838473-8e2a-48c9-bd6a-25c79c66d43b",
+  "lang": "fr",
+  "name": "Nightmare",
+  "collector_number": "120",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Nightmare Horse",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNightmare's power and toughness are each equal to the number of Swamps you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e9b4e857-39e5-4a06-89ad-3dd94b3f252a",
+  "id": "9a5bac82-8de1-41ce-afd0-a0d832666abb",
+  "lang": "fr",
+  "name": "Paralyze",
+  "collector_number": "121",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay {4}. If the player does, untap the creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "dafe63ef-f3d6-45e7-877a-573da92ba85e",
+  "id": "bb93aead-8fba-4775-b1ae-86285c6d2ef9",
+  "lang": "fr",
+  "name": "Pestilence",
+  "collector_number": "122",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "16cf1cf9-6900-406c-a5b4-0e5750f530e0",
+  "id": "b5f25e35-d07a-4e46-8ff9-53aff9059a2f",
+  "lang": "fr",
+  "name": "Plague Rats",
+  "collector_number": "123",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "Plague Rats's power and toughness are each equal to the number of creatures named Plague Rats on the battlefield.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cbc9c731-181a-4f00-a7b0-eb7e56eac2ea",
+  "id": "68d1f096-926b-489a-b0b2-2dfe1642304d",
+  "lang": "fr",
+  "name": "Raise Dead",
+  "collector_number": "124",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9ed6f28f-a3db-48c5-9ab0-b90a7fba5f57",
+  "id": "b5fe8b37-de6b-4ca9-a827-6b18198f3174",
+  "lang": "fr",
+  "name": "Royal Assassin",
+  "collector_number": "125",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "{T}: Destroy target tapped creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "068b3692-411b-44d4-a7e9-005262760cfc",
+  "id": "43334dee-ec2c-44fe-b526-8a38b9f62cc4",
+  "lang": "fr",
+  "name": "Sacrifice",
+  "collector_number": "126",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd an amount of {B} equal to the sacrificed creature's mana value.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+  "id": "97575fa9-d435-4f82-8a8f-d2cfe7a11773",
+  "lang": "fr",
+  "name": "Scathe Zombies",
+  "collector_number": "127",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "68c0c04e-b0d5-4721-83bf-bf18e8b7e680",
+  "id": "2451a493-9f08-4c80-b57d-551cbe436af7",
+  "lang": "fr",
+  "name": "Scavenging Ghoul",
+  "collector_number": "128",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "At the beginning of each end step, put a corpse counter on this creature for each creature that died this turn.\nRemove a corpse counter from this creature: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "749141aa-f6c4-4ad8-b146-406e68ae9b0b",
+  "id": "22e688b8-ea29-4c6a-a649-9b2930f297e6",
+  "lang": "fr",
+  "name": "Sengir Vampire",
+  "collector_number": "129",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "20d69989-7250-40c7-a064-8ed78ccbe556",
+  "id": "74abe943-6ea2-4db8-96bf-0970005dbe62",
+  "lang": "fr",
+  "name": "Simulacrum",
+  "collector_number": "130",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain life equal to the damage dealt to you this turn. Simulacrum deals damage to target creature you control equal to the damage dealt to you this turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3e4cb1b2-e2cc-4925-a226-6c6f1501d9c1",
+  "id": "cacc2407-29df-405f-aa34-14c0ff7b8933",
+  "lang": "fr",
+  "name": "Sorceress Queen",
+  "collector_number": "131",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "{T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b81f041d-98db-4408-9472-c483e4a502bc",
+  "id": "e94ad4cc-c155-46a7-b40e-2895f8d2d889",
+  "lang": "fr",
+  "name": "Terror",
+  "collector_number": "132",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+  "id": "caf00aa0-bcb9-4624-a224-bc79863cf4ed",
+  "lang": "fr",
+  "name": "Unholy Strength",
+  "collector_number": "133",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8ffe4986-9e09-4421-ad26-296a4c0df9e4",
+  "id": "f2109e0a-ffcd-4e66-b55e-74423a24b830",
+  "lang": "fr",
+  "name": "Wall of Bone",
+  "collector_number": "134",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Skeleton Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f4b18451-1f40-48bd-8ca9-eec784ad5dd7",
+  "id": "090d57c8-68b5-47c0-8fe3-c040822df900",
+  "lang": "fr",
+  "name": "Warp Artifact",
+  "collector_number": "135",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nAt the beginning of the upkeep of enchanted artifact's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f07a24c0-bf3c-4733-9473-c6be3b16950e",
+  "id": "74da87a2-8b16-4c64-b224-21bab10f24a4",
+  "lang": "fr",
+  "name": "Weakness",
+  "collector_number": "136",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -2/-1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8b60fcfe-fb90-4a00-a708-25b59bfc9b5a",
+  "id": "ccb949ea-a99c-4367-8b2e-0f98d0898e40",
+  "lang": "fr",
+  "name": "Will-o'-the-Wisp",
+  "collector_number": "137",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5446c92f-ff22-4e9b-a2f6-e64c8560c1e0",
+  "id": "5c8dec2e-2d1a-48b1-820e-ef19de143c52",
+  "lang": "fr",
+  "name": "Zombie Master",
+  "collector_number": "138",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Other Zombie creatures have swampwalk. (They can't be blocked as long as defending player controls a Swamp.)\nOther Zombies have \"{B}: Regenerate this permanent.\"",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3095f2cf-05c3-4381-929f-c526b6fc30a7",
+  "id": "7f12256d-cb50-45fa-a1d5-a7593daae23c",
+  "lang": "fr",
+  "name": "Atog",
+  "collector_number": "139",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Atog",
+  "oracle_text": "Sacrifice an artifact: This creature gets +2/+2 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d6b9b88b-e31b-4b88-9d53-3df5687804ba",
+  "id": "e48a129c-24bc-420a-9eac-61f6d0fc9f6d",
+  "lang": "fr",
+  "name": "Burrowing",
+  "collector_number": "140",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has mountainwalk. (It can't be blocked as long as defending player controls a Mountain.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "08842aa3-f923-46e9-a106-f542331e9cc1",
+  "id": "93dcb66d-a0dc-47cd-8c13-f308df27da6d",
+  "lang": "fr",
+  "name": "Chaoslace",
+  "collector_number": "141",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes red. (Its mana symbols remain unchanged.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "92d6af2f-728e-4e41-87cb-5c90878a2f2f",
+  "id": "8be88204-c0d1-450f-9d08-a30c0dc21054",
+  "lang": "fr",
+  "name": "Disintegrate",
+  "collector_number": "142",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "705a1985-ed39-4a4b-812e-a677170b596e",
+  "id": "f3a24afb-a316-4546-8606-32910763d57f",
+  "lang": "fr",
+  "name": "Dragon Whelp",
+  "collector_number": "143",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cfc553cd-3b4c-47a9-bffb-e5790befb32c",
+  "id": "4ebff2f7-dc58-49e2-8099-835f7f77eff6",
+  "lang": "fr",
+  "name": "Dwarven Warriors",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dwarf Warrior",
+  "oracle_text": "{T}: Target creature with power 2 or less can't be blocked this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a3541870-3dc9-4571-be98-c0a2b6c468fb",
+  "id": "6670d997-e6c1-4aa7-9728-c7a431816655",
+  "lang": "fr",
+  "name": "Dwarven Weaponsmith",
+  "collector_number": "145",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dwarf Artificer",
+  "oracle_text": "{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature. Activate only during your upkeep.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3c97c311-7ad5-47ec-b421-f6c3bfbda9fb",
+  "id": "26858c71-f500-4d5c-98ff-bb8770c4f9ab",
+  "lang": "fr",
+  "name": "Earth Elemental",
+  "collector_number": "146",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e8e35b49-8cfb-4fb5-89aa-8050f15b11bf",
+  "id": "cb45cfc9-0415-4689-af11-9f2cc462ac13",
+  "lang": "fr",
+  "name": "Earthbind",
+  "collector_number": "147",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, if enchanted creature has flying, this Aura deals 2 damage to that creature and this Aura gains \"Enchanted creature loses flying.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9a40614b-50a3-422c-849e-53c8b7d3d204",
+  "id": "29ac1abc-7a13-48e4-b939-fbfb7466cd21",
+  "lang": "fr",
+  "name": "Earthquake",
+  "collector_number": "148",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Earthquake deals X damage to each creature without flying and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3912d21e-1ebc-4a81-9dc9-f404248d564a",
+  "id": "17cf9eb6-2564-42d9-84d4-c7cf4c167d2f",
+  "lang": "fr",
+  "name": "Fire Elemental",
+  "collector_number": "149",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+  "id": "fed10840-6b11-458f-a554-ea865a76b3d8",
+  "lang": "fr",
+  "name": "Fireball",
+  "collector_number": "150",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8603bf74-faab-4910-8e45-0f2e3b318efb",
+  "id": "02f32589-aff5-4abf-9045-86c9dd174026",
+  "lang": "fr",
+  "name": "Firebreathing",
+  "collector_number": "151",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{R}: Enchanted creature gets +1/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c281f436-8c77-48f7-b31c-d40cd7f9ed6a",
+  "id": "7efd67c2-f280-4bed-9473-2993cbe1550e",
+  "lang": "fr",
+  "name": "Flashfires",
+  "collector_number": "152",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Plains.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "50c53ae0-51ba-4046-ac74-87c65e688032",
+  "id": "188b275f-a17a-4ee5-93eb-e7ed6e6346bc",
+  "lang": "fr",
+  "name": "Fork",
+  "collector_number": "153",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "10bc98b0-3fdc-46d1-8d3b-6d160e9dd62f",
+  "id": "d130681e-be18-4656-9cf7-0cb3dfeb7bf4",
+  "lang": "fr",
+  "name": "Goblin Balloon Brigade",
+  "collector_number": "154",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{R}: This creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d236b3fc-0d3f-4d99-875d-e32a33fe5767",
+  "id": "1df7007b-9e17-4957-8f52-fa78ba7721b4",
+  "lang": "fr",
+  "name": "Goblin King",
+  "collector_number": "155",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Other Goblins get +1/+1 and have mountainwalk.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ef5248d4-4cd1-447c-bdcc-78a09a67d923",
+  "id": "d72487eb-5029-4390-8a54-80ae2ecd690c",
+  "lang": "fr",
+  "name": "Granite Gargoyle",
+  "collector_number": "156",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Gargoyle",
+  "oracle_text": "Flying\n{R}: This creature gets +0/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "83c8a3a6-2e1a-4e26-8847-6d066f42d906",
+  "id": "65e4f0ee-4bbc-4786-bd0e-72e5101d016e",
+  "lang": "fr",
+  "name": "Gray Ogre",
+  "collector_number": "157",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+  "id": "59dda501-27e0-49e9-95cf-e36d8cdd0ec3",
+  "lang": "fr",
+  "name": "Hill Giant",
+  "collector_number": "158",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8f1dae40-b307-446e-bbd2-86aa35813871",
+  "id": "1b64ea4d-cbfc-4ae3-92ce-5ca39f06046c",
+  "lang": "fr",
+  "name": "Hurloon Minotaur",
+  "collector_number": "159",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "acc869f8-dcbe-4d57-baa0-3eef4aceb251",
+  "id": "e8c7ec99-f47e-44c6-8594-46821b94c140",
+  "lang": "fr",
+  "name": "Keldon Warlord",
+  "collector_number": "160",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "Keldon Warlord's power and toughness are each equal to the number of non-Wall creatures you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "fbbc3acb-c917-44ff-ac6f-9dd6ebe3f4ad",
+  "id": "3387a44c-91de-423c-b0a6-2ff84eb2b017",
+  "lang": "fr",
+  "name": "Kird Ape",
+  "collector_number": "161",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Ape",
+  "oracle_text": "This creature gets +1/+2 as long as you control a Forest.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+  "id": "fcf2ea50-44af-46d7-80c9-36fc18606748",
+  "lang": "fr",
+  "name": "Lightning Bolt",
+  "collector_number": "162",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5c28fc22-7da6-4f15-b02b-6ff10981466c",
+  "id": "8306561a-3e56-4743-92cb-3fc102977e6a",
+  "lang": "fr",
+  "name": "Magnetic Mountain",
+  "collector_number": "163",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Blue creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped blue creatures they control and pay {4} for each creature chosen this way. If the player does, untap those creatures.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "97159138-c34b-416e-b079-5c952383a243",
+  "id": "b94a1deb-d6ce-4447-a4c8-b17e7212bdf0",
+  "lang": "fr",
+  "name": "Mana Flare",
+  "collector_number": "164",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0f1afedd-c60f-454f-b84a-c8117aec0128",
+  "id": "5cc31e3d-c9c0-458b-a971-e5bc9b9d6d51",
+  "lang": "fr",
+  "name": "Manabarbs",
+  "collector_number": "165",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "61bebdfa-5df0-4952-abf9-dc5e0e4f57ea",
+  "id": "31d12142-59aa-4afb-8883-58ba67cf3564",
+  "lang": "fr",
+  "name": "Mijae Djinn",
+  "collector_number": "166",
+  "mana_cost": "{R}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Whenever this creature attacks, flip a coin. If you lose the flip, remove this creature from combat and tap it.",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a37159df-f6d7-4db6-85de-0ea77f425993",
+  "id": "bdbe033a-1771-4269-9381-4b460d574a38",
+  "lang": "fr",
+  "name": "Mons's Goblin Raiders",
+  "collector_number": "167",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c000811e-bde7-4840-a3bb-9714d5c977eb",
+  "id": "f0c47fa9-2dde-420e-b4d2-fed8dede8ea5",
+  "lang": "fr",
+  "name": "Orcish Artillery",
+  "collector_number": "168",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc Warrior",
+  "oracle_text": "{T}: This creature deals 2 damage to any target and 3 damage to you.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0b16a650-68b0-44dc-a9e1-15b7966e0b18",
+  "id": "06c0f9d3-38a3-42d9-b960-6a8176555266",
+  "lang": "fr",
+  "name": "Orcish Oriflamme",
+  "collector_number": "169",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Attacking creatures you control get +1/+0.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "156b2228-f7b2-4816-b894-c4953a32c05f",
+  "id": "e84f7666-1681-4464-960e-c3774d6b73e3",
+  "lang": "fr",
+  "name": "Power Surge",
+  "collector_number": "170",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's upkeep, this enchantment deals X damage to that player, where X is the number of untapped lands they controlled at the beginning of this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "bb329a5c-b9f9-4973-a53f-090024146325",
+  "id": "aa9f235a-ad13-4d6c-8fae-5d2610764cfb",
+  "lang": "fr",
+  "name": "Red Elemental Blast",
+  "collector_number": "171",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Counter target blue spell.\n• Destroy target blue permanent.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "01f07ab9-3c3e-4fea-9cd6-543a5b7056b8",
+  "id": "824e0637-4320-4d60-9f34-9d0474f57065",
+  "lang": "fr",
+  "name": "Roc of Kher Ridges",
+  "collector_number": "172",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "aff84707-f5f8-4f53-869e-feec78da8d8d",
+  "id": "0ee6c6ab-ab47-40bf-90d5-3072dd22ae8e",
+  "lang": "fr",
+  "name": "Rock Hydra",
+  "collector_number": "173",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nFor each 1 damage that would be dealt to this creature, if it has a +1/+1 counter on it, remove a +1/+1 counter from it and prevent that 1 damage.\n{R}: Prevent the next 1 damage that would be dealt to this creature this turn.\n{R}{R}{R}: Put a +1/+1 counter on this creature. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a6a43190-cca2-4f07-afe9-8af681d777da",
+  "id": "8e432f7c-885e-4fdb-9a08-bb2f4e2042ae",
+  "lang": "fr",
+  "name": "Sedge Troll",
+  "collector_number": "174",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "This creature gets +1/+1 as long as you control a Swamp.\n{B}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "84d32e68-72b9-432d-a023-7bc6a26b8ad0",
+  "id": "c02103a0-5837-4c08-bfb0-2bfb022384a1",
+  "lang": "fr",
+  "name": "Shatter",
+  "collector_number": "175",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "96ce2403-4607-440a-92ae-80aceb458c5d",
+  "id": "bb7fb658-a220-4d1a-8345-04eff10abd60",
+  "lang": "fr",
+  "name": "Shatterstorm",
+  "collector_number": "176",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all artifacts. They can't be regenerated.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+  "id": "3f22dd2f-41c1-403b-a3bc-617d15922602",
+  "lang": "fr",
+  "name": "Shivan Dragon",
+  "collector_number": "177",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8aa97d25-cd51-4ceb-b7eb-af64f0914a8c",
+  "id": "cbd66031-e182-4e6e-bc7a-53a01d504b3b",
+  "lang": "fr",
+  "name": "Smoke",
+  "collector_number": "178",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Players can't untap more than one creature during their untap steps.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0b8e3f9b-a4da-49a3-8545-ce7a265e5856",
+  "id": "698f98a3-3f9c-41f3-ae5d-3de08cccfc2d",
+  "lang": "fr",
+  "name": "Stone Giant",
+  "collector_number": "179",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "{T}: Target creature you control with toughness less than this creature's power gains flying until end of turn. Destroy that creature at the beginning of the next end step.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+  "id": "de545867-ac95-4b16-95f2-6e66c2578e77",
+  "lang": "fr",
+  "name": "Stone Rain",
+  "collector_number": "180",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "80559618-9dd9-4987-b3bc-1a1b5537bbc5",
+  "id": "96d9729a-3b49-4570-8ca0-b0272c169958",
+  "lang": "fr",
+  "name": "Tunnel",
+  "collector_number": "181",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target Wall. It can't be regenerated.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d6329dcc-b450-482a-8ee3-45449f7a4b3d",
+  "id": "7fb2936d-12c8-499b-a40d-e8f16df50262",
+  "lang": "fr",
+  "name": "Uthden Troll",
+  "collector_number": "182",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Troll",
+  "oracle_text": "{R}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f38c8b47-e8e0-4d2f-b1da-d8d986805a48",
+  "id": "1ece000d-799b-49df-90de-559a9ffd3c2e",
+  "lang": "fr",
+  "name": "Wall of Fire",
+  "collector_number": "183",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+  "id": "1946e983-221c-4da4-a11e-8451ee72a2c3",
+  "lang": "fr",
+  "name": "Wall of Stone",
+  "collector_number": "184",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "8",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a8abd966-de7b-46a3-8ac7-8747ab35653a",
+  "id": "eecdd5a0-f4cf-42da-9570-84ab943e7025",
+  "lang": "fr",
+  "name": "Wheel of Fortune",
+  "collector_number": "185",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player discards their hand, then draws seven cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "77b7277d-90a1-4774-a998-8c35c3f94e4a",
+  "id": "d4f4d954-a3c5-4c51-9da9-715808e28bfb",
+  "lang": "fr",
+  "name": "Aspect of Wolf",
+  "collector_number": "186",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+  "id": "8a3ea83c-2978-4a2a-a109-915b9a738a13",
+  "lang": "fr",
+  "name": "Birds of Paradise",
+  "collector_number": "187",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{T}: Add one mana of any color.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d1b815d1-2848-40d4-a555-66822d1becbc",
+  "id": "bfb0312a-e7a3-47de-a093-f036267039dc",
+  "lang": "fr",
+  "name": "Channel",
+  "collector_number": "188",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "af354337-424c-4c7e-8ca5-6149261368d2",
+  "id": "961a718d-c4bf-4b2e-b53b-4c9d02429de4",
+  "lang": "fr",
+  "name": "Cockatrice",
+  "collector_number": "189",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cockatrice",
+  "oracle_text": "Flying\nWhenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+  "id": "c424143a-2e71-4ab1-80af-3117979e4cab",
+  "lang": "fr",
+  "name": "Craw Wurm",
+  "collector_number": "190",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8d6e39b0-a190-40a0-a8e1-ee82f477376f",
+  "id": "a5db8a5b-c5be-4d94-abbb-ad01b4dfd13f",
+  "lang": "fr",
+  "name": "Crumble",
+  "collector_number": "191",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact. It can't be regenerated. That artifact's controller gains life equal to its mana value.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6f880348-6dc8-4cf8-9313-9893c41a70a3",
+  "id": "28b9749f-8627-469d-ad8e-8e8cc779d7de",
+  "lang": "fr",
+  "name": "Desert Twister",
+  "collector_number": "192",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target permanent.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "534ce8e2-53a1-407c-9881-d3b5347d43c3",
+  "id": "64146429-6073-47ee-97c7-334dc5573d83",
+  "lang": "fr",
+  "name": "Elvish Archers",
+  "collector_number": "193",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "First strike",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e27193b7-1a47-4555-865d-b1fd4c6d597f",
+  "id": "79c291b1-bbe1-42f9-8b8d-14afec9c218a",
+  "lang": "fr",
+  "name": "Fastbond",
+  "collector_number": "194",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may play any number of lands on each of your turns.\nWhenever you play a land, if it wasn't the first land you played this turn, this enchantment deals 1 damage to you.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "27e9db49-7af7-4bef-ad4c-bf5dfb92030d",
+  "id": "e72d74d6-8625-4dc3-a6a8-7e3a33a14173",
+  "lang": "fr",
+  "name": "Fog",
+  "collector_number": "195",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e3c4c27d-f263-4c69-a4fe-2928136ff68b",
+  "id": "75dbdb79-570e-40f4-99a6-d9ac17c30082",
+  "lang": "fr",
+  "name": "Force of Nature",
+  "collector_number": "196",
+  "mana_cost": "{2}{G}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of your upkeep, this creature deals 8 damage to you unless you pay {G}{G}{G}{G}.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3e771f5b-2de3-4a1b-8281-ab1f7491e5a1",
+  "id": "f415bb53-1228-4bba-b2b6-c1293f0d678c",
+  "lang": "fr",
+  "name": "Fungusaur",
+  "collector_number": "197",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Fungus Dinosaur",
+  "oracle_text": "Whenever this creature is dealt damage, put a +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8d134a60-e1e5-4163-8bdc-36af91567185",
+  "id": "ac600faf-ac84-40b8-99be-8e49291e290c",
+  "lang": "fr",
+  "name": "Gaea's Liege",
+  "collector_number": "198",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "As long as Gaea's Liege isn't attacking, its power and toughness are each equal to the number of Forests you control. As long as Gaea's Liege is attacking, its power and toughness are each equal to the number of Forests defending player controls.\n{T}: Target land becomes a Forest until this creature leaves the battlefield.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+  "id": "f9d1ce5a-0a36-4740-8959-74d25a458484",
+  "lang": "fr",
+  "name": "Giant Growth",
+  "collector_number": "199",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "id": "5190eb55-ea6e-4b03-a29e-3c8c90e7f4c6",
+  "lang": "fr",
+  "name": "Giant Spider",
+  "collector_number": "200",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+  "id": "1f7ae6c7-3c87-43c3-beee-894b289ad03f",
+  "lang": "fr",
+  "name": "Grizzly Bears",
+  "collector_number": "201",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9c021685-4017-49c7-9f58-2ae0243361a0",
+  "id": "f7b17213-54d1-4432-91e9-b3b6e878a798",
+  "lang": "fr",
+  "name": "Hurricane",
+  "collector_number": "202",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Hurricane deals X damage to each creature with flying and each player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8695c3c1-fb4b-4429-ae33-ec186f68796b",
+  "id": "85304d7b-d62b-41b5-95a3-93d6a54a9fc4",
+  "lang": "fr",
+  "name": "Instill Energy",
+  "collector_number": "203",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can attack as though it had haste.\n{0}: Untap enchanted creature. Activate only during your turn and only once each turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b7c0bb85-fb87-4c73-bc1b-7b4dc763c7e8",
+  "id": "f946a360-3661-4f18-a3f9-78546f34f636",
+  "lang": "fr",
+  "name": "Ironroot Treefolk",
+  "collector_number": "204",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "51ca5965-ae39-4e51-8948-9a230a03f906",
+  "id": "f7baea7e-e23b-462f-b291-2c8d06c81237",
+  "lang": "fr",
+  "name": "Kudzu",
+  "collector_number": "205",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen enchanted land becomes tapped, destroy it. That land's controller may attach this Aura to a land of their choice.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a4ae41c7-9631-407d-8fd3-04f403d940a8",
+  "id": "c1aa161d-9cce-4e0a-a2f9-bd40ee5878ce",
+  "lang": "fr",
+  "name": "Ley Druid",
+  "collector_number": "206",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "{T}: Untap target land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "07ae1fe5-5c3e-4d94-b809-8defd2ef44e3",
+  "id": "9ee48fd7-9746-4c7a-9baa-9c96a950fe5d",
+  "lang": "fr",
+  "name": "Lifeforce",
+  "collector_number": "207",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{G}{G}: Counter target black spell.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eec1de80-4b3d-481d-a235-c299e0381830",
+  "id": "b1fa9091-e9f5-4642-92c7-447bda78c93c",
+  "lang": "fr",
+  "name": "Lifelace",
+  "collector_number": "208",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target spell or permanent becomes green. (Mana symbols on that permanent remain unchanged.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4ff9af56-ac18-4966-9e48-183e1ca1c2d0",
+  "id": "7f588af0-e2b8-426e-b4d4-939799c2a0d4",
+  "lang": "fr",
+  "name": "Living Artifact",
+  "collector_number": "209",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant artifact\nWhenever you're dealt damage, put that many vitality counters on this Aura.\nAt the beginning of your upkeep, you may remove a vitality counter from this Aura. If you do, you gain 1 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8f0179fe-6d7d-49cc-ab06-d3b402c6fc8d",
+  "id": "7e19c862-5c00-4cb8-b825-97533a056790",
+  "lang": "fr",
+  "name": "Living Lands",
+  "collector_number": "210",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "All Forests are 1/1 creatures that are still lands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+  "id": "26435a65-56a6-4e65-b504-a15d5bbc8696",
+  "lang": "fr",
+  "name": "Llanowar Elves",
+  "collector_number": "211",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+  "id": "a4b38e88-4d25-4e8b-b296-3fd228791c35",
+  "lang": "fr",
+  "name": "Lure",
+  "collector_number": "212",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAll creatures able to block enchanted creature do so.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "89390a33-b289-4edd-a114-6616e49a49c2",
+  "id": "ec4cb623-85f7-401b-8e46-92fb35923648",
+  "lang": "fr",
+  "name": "Regeneration",
+  "collector_number": "213",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\n{G}: Regenerate enchanted creature. (The next time that creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e6e4a8bd-5c40-4654-8de1-0da9afed90fd",
+  "id": "cb3c3155-6db3-4f40-bdb0-ab212f8047cf",
+  "lang": "fr",
+  "name": "Regrowth",
+  "collector_number": "214",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e",
+  "id": "35fd0955-999c-4591-b726-aa5213abc81d",
+  "lang": "fr",
+  "name": "Scryb Sprites",
+  "collector_number": "215",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "998484cc-fefc-4da5-9987-5d6e89599c34",
+  "id": "638de6cf-3530-456f-9d15-a186f23538d7",
+  "lang": "fr",
+  "name": "Shanodin Dryads",
+  "collector_number": "216",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Nymph Dryad",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "9eb2912d-2130-49f2-9529-b58fa5a97a15",
+  "id": "90e9271b-3c56-4ece-96bb-74d8204721cf",
+  "lang": "fr",
+  "name": "Stream of Life",
+  "collector_number": "217",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains X life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c4822813-cd81-465d-9fe8-3a4c2dcd31ef",
+  "id": "f4907b02-3a69-480a-b9fe-de12c030f696",
+  "lang": "fr",
+  "name": "Thicket Basilisk",
+  "collector_number": "218",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Basilisk",
+  "oracle_text": "Whenever this creature blocks or becomes blocked by a non-Wall creature, destroy that creature at end of combat.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "35d07ac9-b184-4b5f-8192-34b1db042f69",
+  "id": "8f435889-bde0-4d5d-b8b6-97262cd52400",
+  "lang": "fr",
+  "name": "Timber Wolves",
+  "collector_number": "219",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "30ac0f06-3dd3-4827-8136-4cf8adbf9b12",
+  "id": "a4410cba-3106-4742-a299-bc266eba18b3",
+  "lang": "fr",
+  "name": "Titania's Song",
+  "collector_number": "220",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f671e3c3-cd59-4d06-a1af-5d04892cf74d",
+  "id": "750ad94c-58ad-4e68-b97b-47e98d241c36",
+  "lang": "fr",
+  "name": "Tranquility",
+  "collector_number": "221",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all enchantments.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ef2b1565-7b02-4cab-9031-beb1701ee929",
+  "id": "ce2844f7-c495-4e12-b85d-bc6569c49a86",
+  "lang": "fr",
+  "name": "Tsunami",
+  "collector_number": "222",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Islands.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cd98a31b-cc7e-43f9-982e-109ad9850908",
+  "id": "6b2627d3-b317-4e7b-a268-393bb90ba516",
+  "lang": "fr",
+  "name": "Verduran Enchantress",
+  "collector_number": "223",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Whenever you cast an enchantment spell, you may draw a card.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f8d82a00-c10e-4b9e-9642-d05706900a97",
+  "id": "bf6b9f4f-5b7e-4221-a3da-db31c280cf13",
+  "lang": "fr",
+  "name": "Wall of Brambles",
+  "collector_number": "224",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{G}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1945e165-7636-4727-89ba-3811251ef175",
+  "id": "9b28908c-8b7e-48c2-95d9-8addbcfc7824",
+  "lang": "fr",
+  "name": "Wall of Ice",
+  "collector_number": "225",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+  "id": "89e6b4c6-2d35-4bd4-a75b-bc9ff77b4af0",
+  "lang": "fr",
+  "name": "Wall of Wood",
+  "collector_number": "226",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "73bddfdb-d1fb-4038-b676-201f6b82beb0",
+  "id": "3d0ae4aa-7681-4663-ad08-da23f85ab08a",
+  "lang": "fr",
+  "name": "Wanderlust",
+  "collector_number": "227",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, this Aura deals 1 damage to that player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b2a8fcf9-2ec2-40a9-9955-90f8605b11a3",
+  "id": "b36bc860-6f8a-4bf4-bd06-658a5bd4927e",
+  "lang": "fr",
+  "name": "War Mammoth",
+  "collector_number": "228",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5aa12aff-db3c-4be5-822b-3afdf536b33e",
+  "id": "a9d17bcd-7f08-49d9-be5f-c7ae988fb972",
+  "lang": "fr",
+  "name": "Web",
+  "collector_number": "229",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature gets +0/+2 and has reach. (It can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a",
+  "id": "d7eda9b3-75f7-4661-8b62-d2a8ed3ab631",
+  "lang": "fr",
+  "name": "Wild Growth",
+  "collector_number": "230",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "2aa2f96b-5784-4767-b9ea-b8d9222cb1de",
+  "id": "3f8d05a6-b84b-4c88-ab41-6f44b65b2451",
+  "lang": "fr",
+  "name": "Aladdin's Lamp",
+  "collector_number": "231",
+  "mana_cost": "{10}",
+  "cmc": 10.0,
+  "type_line": "Artifact",
+  "oracle_text": "{X}, {T}: The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "7810915f-df4d-445a-8ba8-fe6ed3abf1ae",
+  "id": "151eb20e-a40b-447d-bc84-6a06d4685bbf",
+  "lang": "fr",
+  "name": "Aladdin's Ring",
+  "collector_number": "232",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Artifact",
+  "oracle_text": "{8}, {T}: This artifact deals 4 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "63c1eda1-3e6f-4e9c-adf3-a43164df98bb",
+  "id": "214ec172-bd8a-42ec-9fb0-282e8f7b1cc2",
+  "lang": "fr",
+  "name": "Ankh of Mishra",
+  "collector_number": "233",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a land enters, this artifact deals 2 damage to that land's controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "70d90ef4-0cda-405f-abf1-734fa909efa6",
+  "id": "6de9251d-a831-49c9-a6e1-9bcf7ca77e23",
+  "lang": "fr",
+  "name": "Armageddon Clock",
+  "collector_number": "234",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, put a doom counter on this artifact.\nAt the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.\n{4}: Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6b8cf2a0-b045-4d91-9d91-c602d40c6237",
+  "id": "c595b4d2-2bee-4fdd-a34e-46355732e2b1",
+  "lang": "fr",
+  "name": "Basalt Monolith",
+  "collector_number": "235",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "de7839fb-7040-48ab-a6d4-d1952972943d",
+  "id": "86a5ef3f-9a62-48e9-b330-946401f19c03",
+  "lang": "fr",
+  "name": "Black Vise",
+  "collector_number": "236",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f32d19d6-8ac1-4744-b2c2-5c9d4cd0da70",
+  "id": "5306918a-3364-4a58-9d53-2da4e2b526e7",
+  "lang": "fr",
+  "name": "Bottle of Suleiman",
+  "collector_number": "237",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, Sacrifice this artifact: Flip a coin. If you win the flip, create a 5/5 colorless Djinn artifact creature token with flying. If you lose the flip, this artifact deals 5 damage to you.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "64f56228-7874-4465-ba58-1049083ea02f",
+  "id": "536fd9ef-5145-423f-bc2b-7d9220c14845",
+  "lang": "fr",
+  "name": "Brass Man",
+  "collector_number": "238",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {1}. If you do, untap this creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eb228a6c-bceb-45c3-a258-3f209682e1c6",
+  "id": "e445f735-1e14-41bd-80f0-3419f8cb7dc5",
+  "lang": "fr",
+  "name": "Celestial Prism",
+  "collector_number": "239",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eb97c8db-ac6c-476c-b14d-87785e9c82f0",
+  "id": "7284dccf-6a92-4d29-98db-246ef5cad12e",
+  "lang": "fr",
+  "name": "Clockwork Beast",
+  "collector_number": "240",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Beast",
+  "oracle_text": "This creature enters with seven +1/+0 counters on it.\nAt end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.\n{X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than seven. Activate only during your upkeep.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1940e56d-0972-4ca4-946c-bbd42dde1dcb",
+  "id": "64692a57-da55-412f-bae6-fbb11883de1d",
+  "lang": "fr",
+  "name": "Conservator",
+  "collector_number": "241",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Prevent the next 2 damage that would be dealt to you this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e68bc048-1009-46a5-97d6-ec77a18067da",
+  "id": "222f940f-f1ea-4f2d-8a69-95427c490ae1",
+  "lang": "fr",
+  "name": "Crystal Rod",
+  "collector_number": "242",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a blue spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "82b13601-d460-45c5-94a1-07e146d463a9",
+  "id": "7694e629-f481-49c9-a17e-c15c5f739523",
+  "lang": "fr",
+  "name": "Dancing Scimitar",
+  "collector_number": "243",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Spirit",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "1",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1973f1e9-aa14-49dc-bafe-be17b30ba288",
+  "id": "bc130ae4-3990-449e-a47a-8d3ce66fa1e1",
+  "lang": "fr",
+  "name": "Dingus Egg",
+  "collector_number": "244",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a land is put into a graveyard from the battlefield, this artifact deals 2 damage to that land's controller.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "cd30a128-4b23-476e-8066-2272fdc395d9",
+  "id": "48dd494c-7be0-46fc-9a84-be7d9c3b4db1",
+  "lang": "fr",
+  "name": "Disrupting Scepter",
+  "collector_number": "245",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Target player discards a card. Activate only during your turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "727a6474-d5b5-42ab-ace3-352d28f499eb",
+  "id": "546ad94b-37e3-4e93-9315-c4015e71b674",
+  "lang": "fr",
+  "name": "Dragon Engine",
+  "collector_number": "246",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Dragon Construct",
+  "oracle_text": "{2}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4eb67ba3-35e3-47c3-820f-62814cf202a7",
+  "id": "0610cfbc-b97d-4b7f-b2ac-b574b131cbe4",
+  "lang": "fr",
+  "name": "Ebony Horse",
+  "collector_number": "247",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Untap target attacking creature you control. Prevent all combat damage that would be dealt to and dealt by that creature this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "453524fb-2ffa-421f-883c-b77ae2850c52",
+  "id": "02954505-38d6-4d66-8509-8958b723bcf1",
+  "lang": "fr",
+  "name": "Flying Carpet",
+  "collector_number": "248",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Target creature gains flying until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "af7fabf4-8d55-4b06-9c21-472f4a5775b4",
+  "id": "65f5eed1-c230-431a-991d-b8d9358c9e74",
+  "lang": "fr",
+  "name": "Glasses of Urza",
+  "collector_number": "249",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Look at target player's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "948e3bb7-8265-4e95-acd1-a0c4f22441df",
+  "id": "5ce26c4d-f4b3-4cdf-99ee-ca4ab30917f6",
+  "lang": "fr",
+  "name": "Helm of Chatzuk",
+  "collector_number": "250",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Target creature gains banding until end of turn. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding a player controls are blocking or being blocked by a creature, that player divides that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d26b27db-a567-4631-b4b6-7294222fbdd1",
+  "id": "81dfe0d1-d8b0-4d66-9039-d827f4d23455",
+  "lang": "fr",
+  "name": "Howling Mine",
+  "collector_number": "251",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "e9ec67e1-7064-44d4-a1ed-04b7893ffb15",
+  "id": "de361acc-a4a1-4da2-ae7b-94b2db39d112",
+  "lang": "fr",
+  "name": "Iron Star",
+  "collector_number": "252",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a red spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "8e2017c3-057d-4e30-bd60-f486fddbc6ca",
+  "id": "1a499bce-c02f-44fd-8803-5518b41c74f7",
+  "lang": "fr",
+  "name": "Ivory Cup",
+  "collector_number": "253",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d416a4ed-9f16-4a8b-8aee-03c630e1eb6c",
+  "id": "3cf6a559-38d9-474f-8add-9155eb764bc8",
+  "lang": "fr",
+  "name": "Ivory Tower",
+  "collector_number": "254",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1e105ab7-fb10-4cfd-ac2f-5e11488cf1b0",
+  "id": "ff5d5e2c-46ce-4119-935a-5a0a4dd56add",
+  "lang": "fr",
+  "name": "Jade Monolith",
+  "collector_number": "255",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}: The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "737db899-dcdb-48f9-8d30-cbbce3ae3434",
+  "id": "1ba89ebb-ada5-4940-a38b-96c877355b8b",
+  "lang": "fr",
+  "name": "Jandor's Ring",
+  "collector_number": "256",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Discard the last card you drew this turn: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3aa0e73f-ac88-47a5-9cc5-0c941a939eae",
+  "id": "71180ace-14e8-4aee-b616-a6b3444d000d",
+  "lang": "fr",
+  "name": "Jandor's Saddlebags",
+  "collector_number": "257",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Untap target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+  "id": "8a221bb9-95cd-4552-8ed7-b40a2fe70a3f",
+  "lang": "fr",
+  "name": "Jayemdae Tome",
+  "collector_number": "258",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{4}, {T}: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4ac9116f-36bc-4d71-b696-d6ee064e1d58",
+  "id": "d95e7017-779d-4714-a326-f069eddecee1",
+  "lang": "fr",
+  "name": "Juggernaut",
+  "collector_number": "259",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "This creature attacks each combat if able.\nThis creature can't be blocked by Walls.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "d2d477a5-f055-4d47-a852-26e8239f2a01",
+  "id": "59fbace3-a975-470f-b41c-94361f0f5b42",
+  "lang": "fr",
+  "name": "Kormus Bell",
+  "collector_number": "260",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "All Swamps are 1/1 black creatures that are still lands.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "867def48-4be8-4056-bcf1-d6b00450b9a3",
+  "id": "8ad8555d-fd00-4b5b-925c-98230f4fdff4",
+  "lang": "fr",
+  "name": "Library of Leng",
+  "collector_number": "261",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "You have no maximum hand size.\nIf an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4844312c-3c9d-4ca1-986d-4ad35e68454e",
+  "id": "10fcbf64-9c5a-4dbd-93ea-9e3105a7aeef",
+  "lang": "fr",
+  "name": "Living Wall",
+  "collector_number": "262",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{1}: Regenerate this creature.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "736892cb-a34b-4bb9-b56c-e26e3db207a2",
+  "id": "a748366b-654a-488b-8431-8f44c7e2e0ec",
+  "lang": "fr",
+  "name": "Mana Vault",
+  "collector_number": "263",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "5ba73182-30a7-4bad-9cb6-c0feecc2db33",
+  "id": "8817c1c1-cd7c-4168-9ed3-cc33a32182a0",
+  "lang": "fr",
+  "name": "Meekstone",
+  "collector_number": "264",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creatures with power 3 or greater don't untap during their controllers' untap steps.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+  "id": "e613a828-ae75-4f9f-9cb2-f349c6880eb7",
+  "lang": "fr",
+  "name": "Millstone",
+  "collector_number": "265",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}: Target player mills two cards.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "18b1f96f-de35-4f0a-8b0e-81576471fd15",
+  "id": "fbf238c6-552e-41b5-aade-325f3ea1afe7",
+  "lang": "fr",
+  "name": "Mishra's War Machine",
+  "collector_number": "266",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)\nAt the beginning of your upkeep, this creature deals 3 damage to you unless you discard a card. If it deals damage to you this way, tap it.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Banding"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "96230edf-568a-47dd-b877-9d92aa58fac8",
+  "id": "21152782-15ac-47c1-affe-1bf093ecb79e",
+  "lang": "fr",
+  "name": "Nevinyrral's Disk",
+  "collector_number": "267",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "ac41171e-c454-49e9-9004-c082ae099630",
+  "id": "9804a456-c1ae-44a1-b123-d97e0ff8578b",
+  "lang": "fr",
+  "name": "Obsianus Golem",
+  "collector_number": "268",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "598f948b-bdd3-490f-b3e9-f0f9dc470522",
+  "id": "a539967f-2cb3-4fff-a489-d861d51ed0de",
+  "lang": "fr",
+  "name": "Onulet",
+  "collector_number": "269",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+  "id": "ee42fd67-118d-4dba-8dc6-803ceaee35e8",
+  "lang": "fr",
+  "name": "Ornithopter",
+  "collector_number": "270",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "0",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "dccf2ca8-8c87-41c9-8373-351859396d05",
+  "id": "bfe0dee5-af52-469f-9415-59caacf85637",
+  "lang": "fr",
+  "name": "Primal Clay",
+  "collector_number": "271",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Shapeshifter",
+  "oracle_text": "As this creature enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Wall artifact creature with defender in addition to its other types. (A creature with defender can't attack.)",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "11720db4-5b6b-49ba-bf31-4d944921d6f1",
+  "id": "4d23f086-0812-4910-b10f-93f67734ac21",
+  "lang": "fr",
+  "name": "Rocket Launcher",
+  "collector_number": "272",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}: This artifact deals 1 damage to any target. Destroy this artifact at the beginning of the next end step. Activate only if you've controlled this artifact continuously since the beginning of your most recent turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c29a04ab-4e14-45d8-a993-3fffd0e2f6eb",
+  "id": "3dac78df-3ef6-46b6-9acb-cbbf8e75fc04",
+  "lang": "fr",
+  "name": "Rod of Ruin",
+  "collector_number": "273",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: This artifact deals 1 damage to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+  "id": "2f18e125-ac4a-45d0-8055-98f59c77324e",
+  "lang": "fr",
+  "name": "Sol Ring",
+  "collector_number": "274",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "6021c2d6-d098-4de2-9c7e-4c571f9238f6",
+  "id": "482eaca7-dd1c-4d96-8ded-69aa2184fd24",
+  "lang": "fr",
+  "name": "Soul Net",
+  "collector_number": "275",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature dies, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "eea64b1f-d6a9-4f72-8612-efab4b124b63",
+  "id": "a98374bd-f476-46f6-a3a0-fadbf84dbe72",
+  "lang": "fr",
+  "name": "Sunglasses of Urza",
+  "collector_number": "276",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "You may spend white mana as though it were red mana.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "87a77482-f286-4fb1-b179-85b2095bb768",
+  "id": "c9db4516-3293-4c15-8bfc-ecf1766230da",
+  "lang": "fr",
+  "name": "The Hive",
+  "collector_number": "277",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "{5}, {T}: Create a 1/1 colorless Insect artifact creature token with flying named Wasp. (It can't be blocked except by creatures with flying or reach.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "3d873e1d-4fac-42c4-bb31-77e76099e1ef",
+  "id": "f6b5fd8f-adb0-4cd5-b67a-7999efa25c2d",
+  "lang": "fr",
+  "name": "The Rack",
+  "collector_number": "278",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is 3 minus the number of cards in their hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "f73c7edf-ed2c-41e8-ac83-c83ddd543f14",
+  "id": "f0190271-546c-4c4f-a688-8cacd030630a",
+  "lang": "fr",
+  "name": "Throne of Bone",
+  "collector_number": "279",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a black spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "1dcbd583-3388-4b34-a7cd-131648aa6abd",
+  "id": "1e10013c-0dbc-4153-8937-f612ffd93d2f",
+  "lang": "fr",
+  "name": "Winter Orb",
+  "collector_number": "280",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "0bd8917c-bec4-4603-bc3f-8e0c2afae56a",
+  "id": "cde6118c-98e4-4898-809f-47d911abab13",
+  "lang": "fr",
+  "name": "Wooden Sphere",
+  "collector_number": "281",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player casts a green spell, you may pay {1}. If you do, you gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "13ff3222-91cb-4796-a34e-899ed817694c",
+  "id": "2fb67912-3d3d-40d4-8aa0-141a8025b037",
+  "lang": "fr",
+  "name": "Badlands",
+  "collector_number": "282",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "oracle_text": "({T}: Add {B} or {R}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b",
+  "id": "937fa336-0539-425e-9de6-7029dc91f105",
+  "lang": "fr",
+  "name": "Bayou",
+  "collector_number": "283",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c7a15ca4-085f-4d92-8387-c3711c04c8fa",
+  "id": "f747a422-2706-4b0c-b45c-bf599e2f8eed",
+  "lang": "fr",
+  "name": "Plateau",
+  "collector_number": "284",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293",
+  "id": "ce9c9221-582e-496d-845c-164f2502ffeb",
+  "lang": "fr",
+  "name": "Savannah",
+  "collector_number": "285",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Plains",
+  "oracle_text": "({T}: Add {G} or {W}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c8d95ca8-7d12-4072-aeaf-e20f248c7e39",
+  "id": "e82fad14-3d4b-44dc-ab1c-35f535ea958b",
+  "lang": "fr",
+  "name": "Scrubland",
+  "collector_number": "286",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Swamp",
+  "oracle_text": "({T}: Add {W} or {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "22e3cf1d-3559-4ce1-954c-8dc815342979",
+  "id": "1ddfceae-b9d0-4de8-aaf1-c12f780536c6",
+  "lang": "fr",
+  "name": "Taiga",
+  "collector_number": "287",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "74b7fe23-5d3a-4092-8d78-7c0eba8f6f73",
+  "id": "c409f51e-eea5-478b-8679-27309bd73936",
+  "lang": "fr",
+  "name": "Tropical Island",
+  "collector_number": "288",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "02418479-9455-417f-a6a1-004356faff37",
+  "id": "16cbac60-fd88-4369-942e-e8a1d16f7300",
+  "lang": "fr",
+  "name": "Tundra",
+  "collector_number": "289",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Plains Island",
+  "oracle_text": "({T}: Add {W} or {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b",
+  "id": "8d4a47d3-75f4-4770-8fbf-735b97811d82",
+  "lang": "fr",
+  "name": "Underground Sea",
+  "collector_number": "290",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Swamp",
+  "oracle_text": "({T}: Add {U} or {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+  "id": "6f609594-ed25-4c7f-8829-ea9f735ddcab",
+  "lang": "fr",
+  "name": "Volcanic Island",
+  "collector_number": "291",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Mountain",
+  "oracle_text": "({T}: Add {U} or {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "ce48b0a0-40b7-4f32-b841-7deae02045c6",
+  "lang": "fr",
+  "name": "Plains",
+  "collector_number": "292",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "c3130653-6ca2-4d7c-ac58-7cfb9257278c",
+  "lang": "fr",
+  "name": "Island",
+  "collector_number": "295",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "b16f11b9-8ac5-4e02-84b7-40b64a664ccd",
+  "lang": "fr",
+  "name": "Swamp",
+  "collector_number": "298",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "faab0dc4-a9e6-453d-a2b1-12369084f7d6",
+  "lang": "fr",
+  "name": "Mountain",
+  "collector_number": "301",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "072ba526-01bf-4488-a936-cf42ffc842c5",
+  "lang": "fr",
+  "name": "Forest",
+  "collector_number": "304",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "fbb",
+  "set_name": "Foreign Black Border"
+ }
+]

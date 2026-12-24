@@ -1,0 +1,125 @@
+{
+  "oracle_id": "30e4849e-c58c-4b65-9fb3-7aa40c944904",
+  "name": "Evolving Door",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                }
+              ]
+            }
+          },
+          "Tap",
+          {
+            "SacrificeMatching": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Controller": "You"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "ColorCountAmount": {
+                        "min": {
+                          "Plus": [
+                            {
+                              "Quantity": {
+                                "of": "LastSacrificed",
+                                "what": "ColorCount"
+                              }
+                            },
+                            1
+                          ]
+                        },
+                        "max": {
+                          "Plus": [
+                            {
+                              "Quantity": {
+                                "of": "LastSacrificed",
+                                "what": "ColorCount"
+                              }
+                            },
+                            1
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "Exile"
+              }
+            },
+            {
+              "CastIfAble": {
+                "what": "LastMoved",
+                "player": "Controller",
+                "free": false,
+                "optional": true,
+                "exiled_instead_of_graveyard": false
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}, {T}, Sacrifice a creature: Count the colors of the sacrificed creature, then search your library for a creature card that's exactly that many colors plus one. Exile that card, then shuffle. You may cast the exiled card. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

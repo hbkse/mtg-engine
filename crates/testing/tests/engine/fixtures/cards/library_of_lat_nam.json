@@ -1,0 +1,73 @@
+{
+  "oracle_id": "67f68a0f-bd3d-47ba-ad99-95c1a2acd170",
+  "name": "Library of Lat-Nam",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "Delayed": {
+                "at": "NextUpkeep",
+                "effect": {
+                  "DrawCards": {
+                    "player": "Controller",
+                    "count": {
+                      "Fixed": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Search": {
+                "filter": {
+                  "zone": "Library",
+                  "all": []
+                },
+                "max": {
+                  "Fixed": 1
+                },
+                "destination": "Hand"
+              }
+            }
+          }
+        ],
+        "choose": 0,
+        "same_mode_repeatable": false,
+        "modes_chosen_by_opponent": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

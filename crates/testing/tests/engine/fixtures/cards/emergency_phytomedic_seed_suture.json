@@ -1,0 +1,132 @@
+{
+  "oracle_id": "7737ccdc-49f2-463e-8ffd-43ab98d11f45",
+  "name": "Emergency Phytomedic",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Hybrid": [
+          "Green",
+          "White"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Dryad",
+    "Cleric"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersPrepared": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "prepare_spell": {
+    "oracle_id": "7737ccdc-49f2-463e-8ffd-43ab98d11f45",
+    "name": "Seed Suture",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Hybrid": [
+            "Green",
+            "White"
+          ]
+        }
+      ]
+    },
+    "colors": [
+      "White",
+      "Green"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Sequence": [
+              {
+                "PutCounters": {
+                  "on": {
+                    "Target": 0
+                  },
+                  "counter": "PlusOnePlusOne",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              {
+                "GainLife": {
+                  "player": "Controller",
+                  "amount": {
+                    "Fixed": 1
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_prepare_spell": true
+  }
+}

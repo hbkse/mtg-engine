@@ -1,0 +1,56 @@
+{
+  "oracle_id": "82e36ba9-9652-4594-8660-86c766b47709",
+  "name": "Morality Shift",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ExchangeZones": {
+                "player": "Controller",
+                "a": "Graveyard",
+                "b": "Library"
+              }
+            },
+            {
+              "Shuffle": {
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,93 @@
+{
+  "oracle_id": "8b492764-10b6-4506-be11-22daa9220a91",
+  "name": "Young Wolf",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Wolf"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Not": {
+            "Matches": {
+              "what": "Triggering",
+              "filter": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Counter": "PlusOnePlusOne"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "targets": [],
+        "effect": {
+          "PutOntoBattlefield": {
+            "what": "Triggering",
+            "owner_controls": true,
+            "tapped": false,
+            "counters": [
+              [
+                "PlusOnePlusOne",
+                {
+                  "Fixed": 1
+                }
+              ]
+            ]
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Undying",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

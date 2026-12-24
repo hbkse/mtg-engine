@@ -1,0 +1,127 @@
+{
+  "oracle_id": "bfd8d447-7253-40d0-a153-78e9700045d7",
+  "name": "The Fall of Kroog",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  },
+                  {
+                    "Controller": {
+                      "TargetPlayer": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Destroy": {
+                "Target": 1
+              }
+            },
+            {
+              "DealDamageAtOnce": {
+                "from": "This",
+                "parts": [
+                  [
+                    {
+                      "Target": 0
+                    },
+                    {
+                      "Fixed": 3
+                    }
+                  ],
+                  [
+                    {
+                      "Each": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": {
+                              "TargetPlayer": 0
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Fixed": 1
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

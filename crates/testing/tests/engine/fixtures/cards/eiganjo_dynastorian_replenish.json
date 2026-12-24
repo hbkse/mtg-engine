@@ -1,0 +1,123 @@
+{
+  "oracle_id": "09b7ea91-2620-4c45-af3c-60bbeab89966",
+  "name": "Eiganjo Dynastorian",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Fox",
+    "Advisor"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "AmountAtLeast": 2
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "BecomePrepared": "This"
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you attack with two or more creatures, this creature becomes prepared.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "prepare_spell": {
+    "oracle_id": "09b7ea91-2620-4c45-af3c-60bbeab89966",
+    "name": "Replenish",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 3
+        },
+        {
+          "Colored": "White"
+        }
+      ]
+    },
+    "colors": [
+      "White"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "PutOntoBattlefield": {
+              "what": {
+                "Matching": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Enchantment"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "owner_controls": false,
+              "tapped": false
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_prepare_spell": true
+  }
+}

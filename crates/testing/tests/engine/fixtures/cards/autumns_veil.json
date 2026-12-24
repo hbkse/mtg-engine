@@ -1,0 +1,100 @@
+{
+  "oracle_id": "03f5946b-e000-4b39-a49f-1c31668b51bd",
+  "name": "Autumn's Veil",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": {
+                  "Cant": [
+                    {
+                      "SpellCountered": {
+                        "by": "Any",
+                        "what": {
+                          "zone": "Stack",
+                          "all": [
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        },
+                        "by_spell": {
+                          "zone": "Stack",
+                          "all": [
+                            {
+                              "Color": [
+                                "Blue",
+                                "Black"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Static": {
+                  "CantBeTargeted": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "spells": {
+                      "zone": "Stack",
+                      "all": [
+                        {
+                          "Color": [
+                            "Blue",
+                            "Black"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

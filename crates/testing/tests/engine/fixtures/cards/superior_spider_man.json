@@ -1,0 +1,78 @@
+{
+  "oracle_id": "636cc915-9d1b-4ffe-9e74-795b78663911",
+  "name": "Superior Spider-Man",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Spider",
+    "Human",
+    "Hero"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Graveyard",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "except": {
+            "name": "Superior Spider-Man",
+            "power_toughness": [
+              4,
+              4
+            ],
+            "add_types": [],
+            "add_subtypes": [
+              "Spider",
+              "Human",
+              "Hero"
+            ],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": []
+          },
+          "then": {
+            "Exile": {
+              "what": "Triggering",
+              "until_source_leaves": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

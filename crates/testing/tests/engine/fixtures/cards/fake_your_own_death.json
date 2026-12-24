@@ -1,0 +1,202 @@
+{
+  "oracle_id": "ad01df89-29fe-44c7-a133-91425f8ff09c",
+  "name": "Fake Your Own Death",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Pump": {
+                "what": {
+                  "Target": 0
+                },
+                "power": {
+                  "Fixed": 2
+                },
+                "toughness": {
+                  "Fixed": 0
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Triggered": {
+                      "trigger": {
+                        "On": {
+                          "kind": "ZoneChange",
+                          "when": [
+                            {
+                              "From": "Battlefield"
+                            },
+                            {
+                              "To": "Graveyard"
+                            },
+                            {
+                              "Object": {
+                                "zone": "Battlefield",
+                                "all": [
+                                  {
+                                    "Source": "Itself"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "condition": null,
+                      "targets": [],
+                      "effect": {
+                        "Sequence": [
+                          {
+                            "PutOntoBattlefield": {
+                              "what": "This",
+                              "owner_controls": true,
+                              "tapped": true
+                            }
+                          },
+                          {
+                            "CreateTokens": {
+                              "player": "Controller",
+                              "token": {
+                                "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+                                "name": "Treasure Token",
+                                "mana_cost": null,
+                                "colors": [],
+                                "supertypes": [],
+                                "types": [
+                                  "Artifact"
+                                ],
+                                "subtypes": [
+                                  "Treasure"
+                                ],
+                                "power": null,
+                                "toughness": null,
+                                "loyalty": null,
+                                "abilities": [
+                                  {
+                                    "Activated": {
+                                      "costs": [
+                                        "Tap",
+                                        "SacrificeThis"
+                                      ],
+                                      "targets": [],
+                                      "effect": {
+                                        "ProduceMana": {
+                                          "mana": {
+                                            "Choice": {
+                                              "options": [
+                                                "White",
+                                                "Blue",
+                                                "Black",
+                                                "Red",
+                                                "Green"
+                                              ],
+                                              "count": 1
+                                            }
+                                          },
+                                          "restriction": null,
+                                          "rider": null,
+                                          "persistent": false
+                                        }
+                                      },
+                                      "mana_ability": true,
+                                      "sorcery_speed": false,
+                                      "once_per_turn": false,
+                                      "from_graveyard": false,
+                                      "condition": null,
+                                      "text": null,
+                                      "once_ever": false
+                                    }
+                                  }
+                                ],
+                                "is_token": true,
+                                "unknown": false,
+                                "printing": {
+                                  "set": "tfdn",
+                                  "collector_number": "23"
+                                }
+                              },
+                              "count": {
+                                "Fixed": 1
+                              },
+                              "tapped": false
+                            }
+                          }
+                        ]
+                      },
+                      "modes": [],
+                      "once_per_turn": false,
+                      "modes_once": false,
+                      "choose": 0,
+                      "text": null,
+                      "do_only_once_each_turn": false,
+                      "choose_up_to": false
+                    }
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

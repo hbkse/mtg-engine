@@ -1,0 +1,37 @@
+{
+  "oracle_id": "34a8a658-a5f6-406f-99d8-c32ea2e26202",
+  "name": "Severed Legion",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Zombie"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Fear"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

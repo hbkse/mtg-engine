@@ -1,0 +1,43 @@
+{
+  "oracle_id": "eed742c3-006f-475c-aa62-41f971d328cb",
+  "name": "Swirl the Mists",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "Color",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Static": "ColorWordsBecomeChosen"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

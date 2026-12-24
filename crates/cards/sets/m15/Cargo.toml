@@ -1,0 +1,19 @@
+[package]
+name = "mtg-engine-cards-m15"
+description = "The card store's cards whose home set is Magic 2015 (m15)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+# Tested through the workspace's `tests/` (the card suite).
+test = false
+doctest = false
+
+[dependencies]
+mtg-engine-core.workspace = true
+mtg-engine-card-helpers.workspace = true
+
+[build-dependencies]
+mtg-engine-card-build.workspace = true

@@ -1,0 +1,374 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "09d6521e-438a-4d16-992f-f2ab27b26ce4",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "2f505ce2-5d43-4938-8cfd-2cde32f7611a",
+  "id": "30f46500-172a-40ce-9f8e-3738e764e3fa",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)\nDeathtouch",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling",
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48",
+  "id": "2a3d4bf9-2107-4686-8df5-cd7c934d0691",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "b9f1e3ec-dffa-442b-a38a-1e76e59ee146",
+  "id": "2172a126-2ea6-4b5c-84c2-7879c1982a3a",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "3b584d93-5681-4ecd-953c-5ef58307caab",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "eb243b20-85e6-4eba-9403-42272975e8a5",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "12b8b246-e66a-42cd-9439-582b39fd5f2c",
+  "id": "0b0229d7-8635-4509-b141-12787af32855",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "a9ea980e-4734-45e5-b5b7-4ec092db3299",
+  "id": "5e3552f9-1c22-46f7-b606-c8a59950bf75",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "37c4adc8-7455-4725-95fb-169a8b0254e5",
+  "id": "cf9587a6-7497-4f49-a5d0-a19fdfd969aa",
+  "lang": "en",
+  "name": "Pest",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pest",
+  "oracle_text": "When this creature dies, you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "15866ed4-1ca3-427f-99ba-ee26ede9ae18",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "142c04da-7739-4e43-954b-3cd9b462f6bb",
+  "id": "e32673cc-bec9-49b3-bc34-e2b3982ca245",
+  "lang": "en",
+  "name": "Gnome",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Gnome",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "9859c54d-695b-4bb1-940e-cfd1c3301e89",
+  "id": "bc1c56b2-69f3-42d9-81f4-3dbd40dd8f5d",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "d1683ad9-cad0-4e22-8313-701276e7dbaf",
+  "id": "51cfd1dc-b7f8-418b-9a7a-76d887f83929",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "80fe0a7b-a310-41a1-8417-c734402e9c4f",
+  "id": "f2f589ac-991f-4f26-8fd4-0d903683f15a",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "9",
+  "toughness": "9",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "dd3bf75e-9ef0-4ded-9b65-1a60a78a6253",
+  "id": "c5229eb0-9356-43a6-9b1b-6366f3c1e405",
+  "lang": "en",
+  "name": "Incubator // Phyrexian",
+  "collector_number": "15",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Incubator // Token Artifact Creature — Phyrexian",
+  "color_identity": [],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Incubator",
+    "mana_cost": "",
+    "type_line": "Token Artifact — Incubator",
+    "oracle_text": "{2}: Transform this artifact.",
+    "colors": []
+   },
+   {
+    "name": "Phyrexian",
+    "mana_cost": "",
+    "type_line": "Token Artifact Creature — Phyrexian",
+    "oracle_text": "",
+    "power": "0",
+    "toughness": "0",
+    "colors": []
+   }
+  ],
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "8a508e59-92e1-47e4-948a-5237df162dbb",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "teoc",
+  "set_name": "Edge of Eternities Commander Tokens"
+ }
+]

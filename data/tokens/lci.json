@@ -1,0 +1,469 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "01c3b739-89b3-4ad8-aab9-76e8f87cf123",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "29ff8699-53d8-413b-8a3c-0e3ea1e13ff0",
+  "id": "1a0d80ce-9397-4c6d-9a07-31172d46f42a",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "7e6ee843-8d22-40b4-a11d-6e5a467b046d",
+  "id": "cbe7c36a-77b7-4418-9e2d-b6aeea61502e",
+  "lang": "en",
+  "name": "Gnome Soldier",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Gnome Soldier",
+  "oracle_text": "This creature's power and toughness are each equal to the number of artifacts and/or creatures you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "97af46cb-6209-4ae7-81cc-792894999937",
+  "id": "0484390e-1167-4407-84de-7ddc726e8926",
+  "lang": "en",
+  "name": "Vampire",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "fd6663bc-49ae-4e31-b0aa-60f142dfd18c",
+  "id": "f5d353ad-7160-41fa-809c-d76b36478a2a",
+  "lang": "en",
+  "name": "Merfolk",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Merfolk",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "ff86d8fc-5242-405e-b5e3-f9ff73296794",
+  "id": "00841e4b-0995-4fb5-93d6-e177beba4934",
+  "lang": "en",
+  "name": "Bat",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bat",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "2f4a08eb-6b4b-449f-83d7-cfda59eba45a",
+  "id": "73ff66e3-ea24-4542-887f-c41abb1759e6",
+  "lang": "en",
+  "name": "Fungus",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fungus",
+  "oracle_text": "This creature can't block.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "bcd4416c-d881-4088-a6cf-a8ef495900b9",
+  "id": "2ec83fe2-173b-4aa6-bfa1-892b092bd1f6",
+  "lang": "en",
+  "name": "Skeleton Pirate",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Skeleton Pirate",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "d6111fe3-07aa-4042-8936-60fc4b2210a3",
+  "id": "ee0702f9-769b-40c0-96a7-508dc8f2652c",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "0af93df2-3306-4a69-b101-ea5414bc2455",
+  "id": "2bbb7151-cf71-49bc-8d99-b0230d5465e5",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "1ca2335f-832e-4c33-af29-6ef948d2684c",
+  "id": "a7e24a8f-3663-47c6-94b1-4525ae9da3b5",
+  "lang": "en",
+  "name": "Dinosaur Egg",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur Egg",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "678ab7a0-a54c-479c-a78f-ec8ad61bd807",
+  "id": "f92f2858-e524-4d23-b947-d4dff20e7f59",
+  "lang": "en",
+  "name": "Fungus Dinosaur",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fungus Dinosaur",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "04868651-a29f-4d40-8c2a-38ced446573a",
+  "id": "33a88096-dcfd-4acb-a092-b51507edd13e",
+  "lang": "en",
+  "name": "Golem",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "994879c3-48a7-4da5-9a42-46561fafdd69",
+  "id": "072cd10b-98d3-452e-bf8d-13a75cc3d72e",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "2bcf9e7c-e869-42e9-9e00-8e8cec94cb2f",
+  "id": "3005eb0a-5c96-4a07-a6b9-a907d1095cdf",
+  "lang": "en",
+  "name": "Vampire Demon",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire Demon",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "142c04da-7739-4e43-954b-3cd9b462f6bb",
+  "id": "6def709a-53b3-4520-9544-74ab6472d256",
+  "lang": "en",
+  "name": "Gnome",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Gnome",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "c050f054-1ccf-4819-bc30-a928aed60c56",
+  "id": "64839118-09d2-4645-9d3c-f80755ac781f",
+  "lang": "en",
+  "name": "Map",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Map",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Explore"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "3dfaedeb-f8ec-4f0e-b243-c850770a86f2",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ },
+ {
+  "oracle_id": "96247b92-0c7a-4410-85a4-598916541b1d",
+  "id": "a004f309-5833-4058-ac71-d203c648897f",
+  "lang": "en",
+  "name": "Punchcard // Punchcard",
+  "collector_number": "19",
+  "cmc": 0.0,
+  "type_line": "Card // Card",
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   },
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   }
+  ],
+  "set": "tlci",
+  "set_name": "The Lost Caverns of Ixalan Tokens"
+ }
+]

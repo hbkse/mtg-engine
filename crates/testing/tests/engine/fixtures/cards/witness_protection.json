@@ -1,0 +1,80 @@
+{
+  "oracle_id": "a5f5e71e-83a7-468d-829a-6392b764c76e",
+  "name": "Witness Protection",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "SetCharacteristics": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "changes": {
+            "set_types": [
+              "Creature"
+            ],
+            "add_types": [],
+            "add_chosen_type": false,
+            "set_subtypes": [
+              "Citizen"
+            ],
+            "add_subtypes": [],
+            "set_colors": [
+              "Green",
+              "White"
+            ],
+            "add_colors": [],
+            "lose_all_abilities": true,
+            "add_abilities": [],
+            "set_base_pt": [
+              1,
+              1
+            ],
+            "set_base_power": null,
+            "set_base_toughness": null,
+            "base_pt_from_counters": null,
+            "set_name": "Legitimate Businessperson"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

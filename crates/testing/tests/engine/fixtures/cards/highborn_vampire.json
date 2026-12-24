@@ -1,0 +1,31 @@
+{
+  "oracle_id": "1adcf587-9035-4299-a2bd-62f805fdd897",
+  "name": "Highborn Vampire",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Vampire",
+    "Warrior"
+  ],
+  "power": 4,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,72 @@
+{
+  "oracle_id": "99dba614-40d3-41c1-a3b2-edc8777b010f",
+  "name": "Sleight of Mind",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": []
+                      },
+                      {
+                        "zone": "Stack",
+                        "all": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChangeTextWords": {
+            "what": {
+              "Target": 0
+            },
+            "words": "Color"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

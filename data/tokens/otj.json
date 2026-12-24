@@ -1,0 +1,455 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "e85f57c5-923a-4824-969e-53feddd78c3b",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "263fd9ed-d3dc-4a96-b731-dd8f4bb0f95a",
+  "id": "d3d8c502-e053-425f-ba40-27a627ca12a0",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "d8235699-4c2c-4cf1-815a-d2a1c01b0cae",
+  "id": "cee3ecef-4566-4164-af39-89cb0bbbffeb",
+  "lang": "en",
+  "name": "Ox",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ox",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "03ad66cd-51e9-4365-8951-1a913365686b",
+  "id": "dccb30d0-b491-43be-8aa0-2ee7da86343e",
+  "lang": "en",
+  "name": "Sheep",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Sheep",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "61e0bc1b-7b2e-41b0-bce8-c97d24089fb5",
+  "id": "8c15b18b-1ab1-44e9-b96f-c36d52f11ea0",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "f051ca18-23ff-4f43-b890-77ad3837720c",
+  "id": "f1751016-9461-4250-ac07-afe4f5b41095",
+  "lang": "en",
+  "name": "Beau",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Ox",
+  "oracle_text": "This creature's power and toughness are each equal to the number of lands you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "39593ebf-49ee-4a74-8498-952b43fa5127",
+  "id": "000d9280-a79a-4f9f-822c-7aaecbff3337",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "ff1d9260-4486-4780-8bce-91b958f5d883",
+  "id": "55a35e07-9d80-4f2b-a000-5638b72a9808",
+  "lang": "en",
+  "name": "Vampire Rogue",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Vampire Rogue",
+  "oracle_text": "Lifelink",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "d6111fe3-07aa-4042-8936-60fc4b2210a3",
+  "id": "c75c01ea-427d-4401-b5b0-166e87c4585e",
+  "lang": "en",
+  "name": "Dinosaur",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dinosaur",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "e989b4b7-2230-4a6f-bc4f-7c2b54b6d45a",
+  "id": "5f04607f-eed2-462e-897f-82e41e5f7049",
+  "lang": "en",
+  "name": "Mercenary",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Mercenary",
+  "oracle_text": "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "eb3f6b64-79f9-4287-b60d-b7ba5d3af4ba",
+  "id": "334178bb-970b-4f5a-af9b-1729eab65808",
+  "lang": "en",
+  "name": "Scorpion Dragon",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Scorpion Dragon",
+  "oracle_text": "Flying, haste",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "761b9ff0-1ba3-418c-a99f-2cf855bde9f8",
+  "id": "008695e6-6d6f-4c16-bf05-377e8cc5f5ff",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "7bdd50bf-55fb-4fe7-9510-b0d8adf2bae9",
+  "id": "1632f3fa-4615-46ee-9768-22bbd9d142d6",
+  "lang": "en",
+  "name": "Elk",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elk",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "9d598c75-d1ce-447e-a498-a6ad93108aed",
+  "id": "dcefb329-b93d-41a1-88d3-8058afebeca8",
+  "lang": "en",
+  "name": "Varmint",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Varmint",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "b5720338-083d-484c-bf45-cdc64b09be4e",
+  "id": "74c7a0bd-6011-495a-b56c-8fa707dd7f12",
+  "lang": "en",
+  "name": "Zombie Rogue",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Rogue",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "764a906c-8b27-4ffa-bdc3-7825c6919d3e",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "a6e807d4-102a-4408-91e4-0cde7a51e845",
+  "id": "00b41ca9-0bf0-41fc-af65-854e602ee007",
+  "lang": "en",
+  "name": "Meteorite",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact",
+  "oracle_text": "When Meteorite enters the battlefield, it deals 2 damage to any target.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "7ec6f053-96f7-4e57-b2eb-4e7699a40a4f",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ },
+ {
+  "oracle_id": "d431678e-003d-4c5d-a605-28600995bbda",
+  "id": "f07677af-88a4-4ff5-b591-e1e3ac05235d",
+  "lang": "en",
+  "name": "Plot",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "After you plot a card, you may place the exiled card here. You may cast it as a sorcery on a later turn without paying its mana cost.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "totj",
+  "set_name": "Outlaws of Thunder Junction Tokens"
+ }
+]

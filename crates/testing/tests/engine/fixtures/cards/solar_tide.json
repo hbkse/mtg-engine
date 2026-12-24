@@ -1,0 +1,118 @@
+{
+  "oracle_id": "0f7a7348-3081-4fbb-9386-719a4ae7fa57",
+  "name": "Solar Tide",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [],
+            "effect": {
+              "Destroy": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Power": {
+                        "min": null,
+                        "max": 2
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "Destroy": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Power": {
+                        "min": 3,
+                        "max": null
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Entwine": [
+        {
+          "SacrificeMatching": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "SacrificeMatching": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Land"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

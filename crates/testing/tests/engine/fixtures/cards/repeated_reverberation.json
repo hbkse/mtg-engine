@@ -1,0 +1,138 @@
+{
+  "oracle_id": "9a664735-6e38-407f-9d2f-a6d279cd6309",
+  "name": "Repeated Reverberation",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": {
+              "NextTime": {
+                "AnyOf": [
+                  {
+                    "On": {
+                      "kind": "SpellCast",
+                      "when": [
+                        {
+                          "Player": "You"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Stack",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Instant"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "On": {
+                      "kind": "SpellCast",
+                      "when": [
+                        {
+                          "Player": "You"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Stack",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Sorcery"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "On": {
+                      "kind": "AbilityActivated",
+                      "when": [
+                        {
+                          "Player": "You"
+                        },
+                        "LoyaltyAbility"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "effect": {
+              "Sequence": [
+                {
+                  "CopySpell": {
+                    "spells": "Triggering",
+                    "count": {
+                      "Fixed": 2
+                    },
+                    "except": {
+                      "name": null,
+                      "power_toughness": null,
+                      "add_types": [],
+                      "add_subtypes": [],
+                      "not_legendary": false,
+                      "counters_if": [],
+                      "keep_color": false,
+                      "add_abilities": []
+                    }
+                  }
+                },
+                {
+                  "CopyAbility": {
+                    "target": "TriggeringOther"
+                  }
+                },
+                {
+                  "CopyAbility": {
+                    "target": "TriggeringOther"
+                  }
+                }
+              ]
+            },
+            "this_turn": true
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

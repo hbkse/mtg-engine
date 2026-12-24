@@ -1,0 +1,7155 @@
+[
+ {
+  "oracle_id": "3c7ffc6c-88be-4127-a673-fba8c1aa5fa1",
+  "id": "942d6414-11e1-4822-9c5d-e4f96846a85f",
+  "lang": "en",
+  "name": "Auratouched Mage",
+  "collector_number": "1",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, search your library for an Aura card that could enchant it. If this creature is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8e862a8e-7954-43ad-9bc0-09ce7b9859f0",
+  "id": "a7bd976e-56c7-482e-8d2f-073b0b589274",
+  "lang": "en",
+  "name": "Bathe in Light",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Choose a color. Target creature and each other creature that shares a color with it gain protection from the chosen color until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ee414d20-b18e-4bed-97fc-3c7535089ec1",
+  "id": "f23110b5-0dd4-49a2-8991-bc673aed53c9",
+  "lang": "en",
+  "name": "Benevolent Ancestor",
+  "collector_number": "3",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Defender (This creature can't attack.)\n{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "82a70e4c-01ed-4280-80e4-86cb2bf6e63d",
+  "id": "cd0bc05b-ec48-41fd-a97a-ffb0d5a2dee0",
+  "lang": "en",
+  "name": "Blazing Archon",
+  "collector_number": "4",
+  "mana_cost": "{6}{W}{W}{W}",
+  "cmc": 9.0,
+  "type_line": "Creature — Archon",
+  "oracle_text": "Flying\nCreatures can't attack you.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "20eff2ce-f26d-48a2-8a1f-435a7e2968c8",
+  "id": "c46b2f5c-3c7a-4421-9d6f-81197e93d8d0",
+  "lang": "en",
+  "name": "Boros Fury-Shield",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {R} was spent to cast this spell, Boros Fury-Shield deals damage to that creature's controller equal to the creature's power.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7661484b-1faa-4ed7-b77b-fc1e625d23e3",
+  "id": "0c33d3fe-cdd3-4829-8f10-6611f063983b",
+  "lang": "en",
+  "name": "Caregiver",
+  "collector_number": "6",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{W}, Sacrifice a creature: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e245a736-5f65-4159-8e39-e279e1f8794f",
+  "id": "23c22d01-1d14-4f73-a2db-a77f96a9a0e3",
+  "lang": "en",
+  "name": "Chant of Vitu-Ghazi",
+  "collector_number": "7",
+  "mana_cost": "{6}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nPrevent all damage that would be dealt by creatures this turn. You gain life equal to the damage prevented this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fd4236e5-6a2c-45ec-afb3-cd4fc516fbf1",
+  "id": "4afa3367-eb7e-4c92-96a1-2b6865b24f52",
+  "lang": "en",
+  "name": "Concerted Effort",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each upkeep, creatures you control gain flying until end of turn if a creature you control has flying. The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4127794b-84d1-4efb-b0e9-543a02b07fa8",
+  "id": "cd663560-915a-4762-a3a6-0b9f6d7a9c64",
+  "lang": "en",
+  "name": "Conclave Equenaut",
+  "collector_number": "9",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFlying",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5a1bebe9-c940-4fac-8572-0833808eaa55",
+  "id": "83854443-736b-4650-8a7e-e123ee6e0b8b",
+  "lang": "en",
+  "name": "Conclave Phalanx",
+  "collector_number": "10",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nWhen this creature enters, you gain 1 life for each creature you control.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "938e738f-c982-4bbf-b15f-0c3dd3a9901e",
+  "id": "86235d9f-ba69-417d-9203-812ab428b374",
+  "lang": "en",
+  "name": "Conclave's Blessing",
+  "collector_number": "11",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nEnchant creature\nEnchanted creature gets +0/+2 for each other creature you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant",
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7fc904aa-377b-4671-8308-275205f56d81",
+  "id": "d06a2fb5-248d-4d2d-aa06-f325d786e949",
+  "lang": "en",
+  "name": "Courier Hawk",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying, vigilance",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5334dc24-040e-4094-80f4-8d1b9de01230",
+  "id": "53fcc46c-682c-4482-8422-811b951d96cf",
+  "lang": "en",
+  "name": "Devouring Light",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nExile target attacking or blocking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "11e84e48-0f18-41b6-9f2a-30c64aecf9a7",
+  "id": "8aa5a010-6253-4dfb-952e-df05ff08eb9e",
+  "lang": "en",
+  "name": "Divebomber Griffin",
+  "collector_number": "14",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying\n{T}, Sacrifice this creature: It deals 3 damage to target attacking or blocking creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c7adac8f-8187-49a0-80b2-3281d42f1b92",
+  "id": "0106caf1-2201-4661-96a5-56af02963fa6",
+  "lang": "en",
+  "name": "Dromad Purebred",
+  "collector_number": "15",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Camel Beast",
+  "oracle_text": "Whenever this creature is dealt damage, you gain 1 life.",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "2b2d76f5-4c9b-49dc-b202-68095e2d9b29",
+  "id": "5b8ffba3-44a9-41ce-a5a1-37413346db2f",
+  "lang": "en",
+  "name": "Faith's Fetters",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f8d1fbec-6ec1-47fa-ba02-fcee906db0d7",
+  "id": "d15fc49c-07a9-4e55-a977-24f7b7c2df1a",
+  "lang": "en",
+  "name": "Festival of the Guildpact",
+  "collector_number": "17",
+  "mana_cost": "{X}{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent the next X damage that would be dealt to you this turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e5345c28-7046-4ff3-a5d6-eeb7a0fb230b",
+  "id": "6165de5d-57f0-419b-95a1-02bd53e5a0c5",
+  "lang": "en",
+  "name": "Flickerform",
+  "collector_number": "18",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "762e01d8-c16a-44b8-8ba0-052d1a2f312f",
+  "id": "06732c6f-c3b5-4c68-82a0-655cffff79db",
+  "lang": "en",
+  "name": "Gate Hound",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Creatures you control have vigilance as long as this creature is enchanted.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9243bd95-5467-490d-9bd2-4d5ce1ebc589",
+  "id": "c5b10c5f-261f-4301-b675-d1f52b859360",
+  "lang": "en",
+  "name": "Ghosts of the Innocent",
+  "collector_number": "20",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "If a source would deal damage to a permanent or player, it deals half that damage, rounded down, to that permanent or player instead.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "3bc13640-03f8-4b19-b0a4-7e7cb5271c0c",
+  "id": "bec7a987-1ef2-40aa-a744-92d90b246df4",
+  "lang": "en",
+  "name": "Hour of Reckoning",
+  "collector_number": "21",
+  "mana_cost": "{4}{W}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy all nontoken creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a76667b5-2144-4395-a5c1-57cb3c29a99e",
+  "id": "b84de052-65e5-4723-a746-5c554fa1612d",
+  "lang": "en",
+  "name": "Hunted Lammasu",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lammasu",
+  "oracle_text": "Flying\nWhen this creature enters, target opponent creates a 4/4 black Horror creature token.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a9367efe-82f2-43e4-9692-205567be6a0c",
+  "id": "58466d46-7225-42ff-8471-6d489be32cf3",
+  "lang": "en",
+  "name": "Leave No Trace",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Destroy target enchantment and each other enchantment that shares a color with it.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c34cf404-729d-46ef-8661-1095e5581766",
+  "id": "daff382a-980e-4f0c-b26c-70c8a43c66f1",
+  "lang": "en",
+  "name": "Light of Sanction",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Prevent all damage that would be dealt to creatures you control by sources you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "861f0b1c-3b37-4d38-9232-e42565247076",
+  "id": "781476a1-73a9-4f43-9f71-d29c97ecc69a",
+  "lang": "en",
+  "name": "Loxodon Gatekeeper",
+  "collector_number": "25",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant Soldier",
+  "oracle_text": "Artifacts, creatures, and lands your opponents control enter tapped.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "bb482f90-5624-4e2c-9916-85fb09a3639a",
+  "id": "20377fbf-70c0-441b-b2e3-62ed26aaab4a",
+  "lang": "en",
+  "name": "Nightguard Patrol",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike, vigilance",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d3828907-1321-40ca-9531-30401e82a6b8",
+  "id": "2c342b0f-a8a5-4991-a0a2-fd75b54e1de2",
+  "lang": "en",
+  "name": "Oathsworn Giant",
+  "collector_number": "27",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "Vigilance\nOther creatures you control get +0/+2 and have vigilance.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1dce1f39-eacb-4d29-899b-55569284c7ed",
+  "id": "43472fbe-d4f6-41b5-9928-965336d44a8f",
+  "lang": "en",
+  "name": "Sandsower",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Tap three untapped creatures you control: Tap target creature.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "beae83d2-20b8-47ef-83d9-25a7f90d1da2",
+  "id": "5e2fa710-4615-42de-8716-41b009b56d32",
+  "lang": "en",
+  "name": "Screeching Griffin",
+  "collector_number": "29",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying\n{R}: Target creature can't block this creature this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fc2e441c-bc0b-439f-af71-daba3b033381",
+  "id": "33af31cf-d730-4f54-a0be-3229cdccf60c",
+  "lang": "en",
+  "name": "Seed Spark",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment. If {G} was spent to cast this spell, create two 1/1 green Saproling creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "63439f19-01e5-4ae1-9841-90493d62d0c8",
+  "id": "0df7883b-f744-4410-a682-7391bd697afb",
+  "lang": "en",
+  "name": "Suppression Field",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Activated abilities cost {2} more to activate unless they're mana abilities.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b3f9da94-c822-49b8-a1fc-be82189206af",
+  "id": "1fb144b8-f2ee-4d35-814d-ceb728b2ab75",
+  "lang": "en",
+  "name": "Three Dreams",
+  "collector_number": "32",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b0d60856-80f9-4c64-9768-28a0a690ecb1",
+  "id": "bbc33bb6-d71c-45f9-9030-bdef3d40a08a",
+  "lang": "en",
+  "name": "Twilight Drover",
+  "collector_number": "33",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever a creature token leaves the battlefield, put a +1/+1 counter on this creature.\n{2}{W}, Remove a +1/+1 counter from this creature: Create two 1/1 white Spirit creature tokens with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1b1214e9-1581-4008-b3d4-8b7af6b092fd",
+  "id": "151a455f-c364-4600-a5f8-98da86aabc48",
+  "lang": "en",
+  "name": "Veteran Armorer",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Other creatures you control get +0/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "83837ceb-7aae-4257-8545-a6cf34656e3b",
+  "id": "9bb6f929-5a19-421b-ae88-9bbb7e64756c",
+  "lang": "en",
+  "name": "Votary of the Conclave",
+  "collector_number": "35",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{2}{G}: Regenerate this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "23ea480c-99e3-4cbf-8d24-9ea92230f57b",
+  "id": "ef74fea5-2345-4ffd-8951-f420e17259e6",
+  "lang": "en",
+  "name": "Wojek Apothecary",
+  "collector_number": "36",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Radiance — {T}: Prevent the next 1 damage that would be dealt to target creature and each other creature that shares a color with it this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "164b21ce-834b-4ec2-9094-33e51a46f9ef",
+  "id": "a55c0d7d-2325-4d7e-b449-c8fdcf988ec0",
+  "lang": "en",
+  "name": "Wojek Siren",
+  "collector_number": "37",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Target creature and each other creature that shares a color with it get +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b9ed0081-7eda-4ff9-ac2d-bcdc29a22d9f",
+  "id": "452a23a0-62de-4561-b361-9c0de9151129",
+  "lang": "en",
+  "name": "Belltower Sphinx",
+  "collector_number": "38",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\nWhenever a source deals damage to this creature, that source's controller mills that many cards.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "296de325-cc1a-4cfa-a72d-80a2a5e18d10",
+  "id": "dc95d4a6-ad4b-46c5-8a75-e70102363844",
+  "lang": "en",
+  "name": "Cerulean Sphinx",
+  "collector_number": "39",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\n{U}: This creature's owner shuffles it into their library.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f947808c-a1cc-41ea-9d06-e1279a0da527",
+  "id": "20b9c057-b80a-4e4e-a0d7-34b7ff3a69f4",
+  "lang": "en",
+  "name": "Compulsive Research",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws three cards. Then that player discards two cards unless they discard a land card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "cd201ded-cfaf-4a51-9fcc-6a61b3c910b0",
+  "id": "fac88052-96a3-4a4d-95a2-c5a652fcb275",
+  "lang": "en",
+  "name": "Convolute",
+  "collector_number": "41",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {4}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "87bc0b1f-49ef-4c06-9049-2c148b467882",
+  "id": "ac22117d-bd58-439f-b199-da72bc7160b2",
+  "lang": "en",
+  "name": "Copy Enchantment",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "You may have this enchantment enter as a copy of any enchantment on the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7de04284-dcaa-4b63-a734-fcfe2698f83c",
+  "id": "6e0db10d-fb6d-44df-9ff2-6f1e0e8f8209",
+  "lang": "en",
+  "name": "Dizzy Spell",
+  "collector_number": "43",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-0 until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5d144825-594a-454b-9276-fe92e87c19c0",
+  "id": "b4583623-e367-48cc-8e86-e6c5e35f1a9c",
+  "lang": "en",
+  "name": "Drake Familiar",
+  "collector_number": "44",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature enters, sacrifice it unless you return an enchantment to its owner's hand.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b7fde102-7b89-48c7-818c-bdf0eb33c2ee",
+  "id": "0de4fa3d-a144-4918-b032-7495ab2e1c8c",
+  "lang": "en",
+  "name": "Dream Leash",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nYou can't choose an untapped permanent as this spell's target as you cast it.\nYou control enchanted permanent.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6ee51134-c4ad-4101-8ce2-23dde9359cd4",
+  "id": "c1096ce5-f776-4028-b231-e6eaee35014b",
+  "lang": "en",
+  "name": "Drift of Phantasms",
+  "collector_number": "46",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender",
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "3ad6e495-d0e6-4b07-8f91-fe057e173975",
+  "id": "908901b7-fb40-4358-bca5-5e71bdafcbe7",
+  "lang": "en",
+  "name": "Ethereal Usher",
+  "collector_number": "47",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "{U}, {T}: Target creature can't be blocked this turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "01f8db27-1191-488e-b0d5-172821613c15",
+  "id": "49967eb9-5020-4f0a-8775-5114f6d96d75",
+  "lang": "en",
+  "name": "Eye of the Storm",
+  "collector_number": "48",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player casts an instant or sorcery card, exile it. Then that player copies each instant or sorcery card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "cd20a2a4-5e5e-420d-9420-651bce511f76",
+  "id": "7c8ad201-ce70-45bf-9ac3-51f5ccfa8df9",
+  "lang": "en",
+  "name": "Flight of Fancy",
+  "collector_number": "49",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw two cards.\nEnchanted creature has flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "dd397a32-06b0-4530-b075-412e2881aa53",
+  "id": "27203b79-b383-4698-8b81-b6198c51c2f6",
+  "lang": "en",
+  "name": "Flow of Ideas",
+  "collector_number": "50",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card for each Island you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "732b1314-68bb-4d3d-9f3f-7e66e763caf5",
+  "id": "d00e2fcc-0fa2-451e-8c69-7a24ba533e0b",
+  "lang": "en",
+  "name": "Followed Footsteps",
+  "collector_number": "51",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "59483597-4d8c-4cdc-8bb5-226b1eef10f5",
+  "id": "89c2c94a-31df-4789-a309-4cdfe7f6a719",
+  "lang": "en",
+  "name": "Grayscaled Gharial",
+  "collector_number": "52",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Crocodile",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5",
+  "id": "96d81c13-93de-4cf6-bb15-d387ed259c50",
+  "lang": "en",
+  "name": "Grozoth",
+  "collector_number": "53",
+  "mana_cost": "{6}{U}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.\n{4}: This creature loses defender until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "9",
+  "toughness": "9",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender",
+   "Transmute"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "36a247d6-0d40-4f61-935c-60f42aa98562",
+  "id": "fafd3018-1cfe-4c41-a08c-5c2ba3528c7e",
+  "lang": "en",
+  "name": "Halcyon Glaze",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a creature spell, this enchantment becomes a 4/4 Illusion creature with flying in addition to its other types until end of turn.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ef4b334b-8407-4147-b434-602e59806906",
+  "id": "faec8ab3-80c6-4b8f-a60d-50cc683e66b4",
+  "lang": "en",
+  "name": "Hunted Phantasm",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked.\nWhen this creature enters, target opponent creates five 1/1 red Goblin creature tokens.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ec9475f8-235a-4c85-9b96-9c2085a9b732",
+  "id": "bc462b75-8b08-47a3-be22-d7b5c062ec5b",
+  "lang": "en",
+  "name": "Induce Paranoia",
+  "collector_number": "56",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e60a9e8d-0be4-4d08-a03a-af9f9e2be65b",
+  "id": "c7935b2b-aebe-44b3-b91b-52978bb4ded5",
+  "lang": "en",
+  "name": "Lore Broker",
+  "collector_number": "57",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{T}: Each player draws a card, then discards a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d9193641-a7f4-40d3-ac62-15015acece4e",
+  "id": "ae826236-e591-4afb-817b-0017a11010ad",
+  "lang": "en",
+  "name": "Mark of Eviction",
+  "collector_number": "58",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, return enchanted creature and all Auras attached to that creature to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6fe302f2-5594-478c-a66b-89b4b96e3611",
+  "id": "200edda9-7ad9-47fc-837e-37ec9e5b4b51",
+  "lang": "en",
+  "name": "Mnemonic Nexus",
+  "collector_number": "59",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Each player shuffles their graveyard into their library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "0826cf7d-7ccc-459b-a92f-29dc169628f8",
+  "id": "4cc785b0-0a77-4b02-b0b4-2bda2fc621cc",
+  "lang": "en",
+  "name": "Muddle the Mixture",
+  "collector_number": "60",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or sorcery spell.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "65dc05d0-f885-4fe5-9a23-d6b75185c179",
+  "id": "e4e6ca71-ba17-4a16-a331-b787363874e2",
+  "lang": "en",
+  "name": "Peel from Reality",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature you control and target creature you don't control to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "77f34281-6f93-4043-a13d-8d83014e7620",
+  "id": "3f90c1a1-679d-45c5-a1d4-53dad05e45fa",
+  "lang": "en",
+  "name": "Quickchange",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature becomes the color or colors of your choice until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d71cd08e-3e84-41ff-b9db-9e343c0af6b4",
+  "id": "581f3780-c480-48c6-b15c-1618f2feccb9",
+  "lang": "en",
+  "name": "Remand",
+  "collector_number": "63",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. If that spell is countered this way, put it into its owner's hand instead of into that player's graveyard.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e15060c3-3773-4548-8747-ff59dcf2b519",
+  "id": "cd1e21fa-4d85-464b-9e64-3ba284769df9",
+  "lang": "en",
+  "name": "Snapping Drake",
+  "collector_number": "64",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ae050bc8-f289-4484-a07f-dfe0f0a962dc",
+  "id": "ce1e4aa6-b06d-4b87-9912-a4c403e8d7c6",
+  "lang": "en",
+  "name": "Spawnbroker",
+  "collector_number": "65",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, you may exchange control of target creature you control and target creature with power less than or equal to that creature's power an opponent controls.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8b2ba6f8-1060-4167-9941-3ab7bd4e0ca8",
+  "id": "e75611d2-6e87-4032-a71c-b46806798a29",
+  "lang": "en",
+  "name": "Stasis Cell",
+  "collector_number": "66",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\n{3}{U}: Attach this Aura to target creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "449142ff-7190-471b-99a5-f77095a827dd",
+  "id": "aec114de-bee9-4a4a-826c-82a836b4bda1",
+  "lang": "en",
+  "name": "Surveilling Sprite",
+  "collector_number": "67",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Faerie Rogue",
+  "oracle_text": "Flying\nWhen this creature dies, you may draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1199a252-3c7c-4ae4-b063-dc132bfbea2f",
+  "id": "7d28cbc8-4dbb-465b-813d-52b2b2f73b14",
+  "lang": "en",
+  "name": "Tattered Drake",
+  "collector_number": "68",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Drake",
+  "oracle_text": "Flying\n{B}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "192f3c8a-1120-4f7f-ae0f-fe9bde59cd08",
+  "id": "563e6cf4-e86f-4538-85a1-3abbc83b303d",
+  "lang": "en",
+  "name": "Telling Time",
+  "collector_number": "69",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "683089a8-d5a9-438a-a463-77cc6148125e",
+  "id": "a0b9d4f3-4570-4fe0-857f-97f5bd6ead44",
+  "lang": "en",
+  "name": "Terraformer",
+  "collector_number": "70",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}: Choose a basic land type. Each land you control becomes that type until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "80b4a9f7-008d-4979-a3df-7637fae68167",
+  "id": "67ffa68f-cc21-41c8-ad3d-d6b60a4ccd36",
+  "lang": "en",
+  "name": "Tidewater Minion",
+  "collector_number": "71",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental Minion",
+  "oracle_text": "Defender (This creature can't attack.)\n{4}: This creature loses defender until end of turn.\n{T}: Untap target permanent.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "0e134040-1fe3-410c-aac5-94ae1bd17637",
+  "id": "ae3eba31-02eb-449a-8a36-899ada5664bc",
+  "lang": "en",
+  "name": "Tunnel Vision",
+  "collector_number": "72",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e6ed8820-4276-4ead-ba82-4654a92c415d",
+  "id": "0656f4eb-40c5-4a21-b994-4ab07bc63981",
+  "lang": "en",
+  "name": "Vedalken Dismisser",
+  "collector_number": "73",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Vedalken Wizard",
+  "oracle_text": "When this creature enters, put target creature on top of its owner's library.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "04cc5292-a485-4bb8-a143-9364229d480f",
+  "id": "faf5e4b8-3bb9-4a4c-b8fa-2cae5372ba24",
+  "lang": "en",
+  "name": "Vedalken Entrancer",
+  "collector_number": "74",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Wizard",
+  "oracle_text": "{U}, {T}: Target player mills two cards.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "2ac4aca3-d5d6-4027-9f09-8b5f20e2438b",
+  "id": "bf35807a-a003-4a99-a883-03b8e097f1b2",
+  "lang": "en",
+  "name": "Wizened Snitches",
+  "collector_number": "75",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Faerie Rogue",
+  "oracle_text": "Flying\nPlayers play with the top card of their libraries revealed.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ff640343-6980-4668-a41f-0f01b0bbc0f2",
+  "id": "e6cbe78f-4325-416b-bf23-282efed5b407",
+  "lang": "en",
+  "name": "Zephyr Spirit",
+  "collector_number": "76",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "When this creature blocks, return it to its owner's hand.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "81dd22f7-f6c6-4cf2-9744-b1d918dbcf9a",
+  "id": "5f4e8084-4b9e-48e0-bf59-d45543e176f8",
+  "lang": "en",
+  "name": "Blood Funnel",
+  "collector_number": "77",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Noncreature spells you cast cost {2} less to cast.\nWhenever you cast a noncreature spell, counter that spell unless you sacrifice a creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "dd464a76-5f96-4e21-b7c6-4a476e7f9ce6",
+  "id": "c34fa44f-274e-4914-bbd5-71193f8d2f96",
+  "lang": "en",
+  "name": "Brainspoil",
+  "collector_number": "78",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature that isn't enchanted. It can't be regenerated.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e139176f-483f-4f05-af3d-0176d0048b62",
+  "id": "0ff031f4-df27-40de-8615-f3ea225f9830",
+  "lang": "en",
+  "name": "Carrion Howler",
+  "collector_number": "79",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Wolf",
+  "oracle_text": "Pay 1 life: This creature gets +2/-1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5ad3abf3-1ae5-4c4c-9950-ba7bff0d75ad",
+  "id": "2a939a4e-5a9e-454f-8716-cee7470f05e2",
+  "lang": "en",
+  "name": "Clinging Darkness",
+  "collector_number": "80",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets -4/-1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "2068185c-1b50-47d0-aa3f-bf505d199428",
+  "id": "94f7a441-bf2d-46fb-a7b6-9bd6137f86d9",
+  "lang": "en",
+  "name": "Dark Confidant",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "64446130-46d0-4129-a718-ed6a04218100",
+  "id": "0dcaba91-06d3-4492-9e07-36a1b858ca47",
+  "lang": "en",
+  "name": "Darkblast",
+  "collector_number": "82",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-1 until end of turn.\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "35c027cd-f754-4e41-9242-8a9d0481171c",
+  "id": "9a021caf-d9e7-470b-85be-3af42a3adfd3",
+  "lang": "en",
+  "name": "Dimir House Guard",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nSacrifice a creature: Regenerate this creature.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Fear",
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "cab67380-4e1a-4210-a98b-d2a21022b4b7",
+  "id": "14bfd72a-78c1-4167-89bf-ea1fccccd5b1",
+  "lang": "en",
+  "name": "Dimir Machinations",
+  "collector_number": "84",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of target player's library. Exile any number of those cards, then put the rest back in any order.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6fa90258-3c9f-4723-880f-31871c0772e0",
+  "id": "c1edb79d-0031-4dc6-8881-f6d1fe4acba2",
+  "lang": "en",
+  "name": "Disembowel",
+  "collector_number": "85",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with mana value X.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "49e0af9d-eb76-4ad6-b60a-430ae353728c",
+  "id": "e41cbd0b-9f54-4e8f-9a4b-fed8e435a2e0",
+  "lang": "en",
+  "name": "Empty the Catacombs",
+  "collector_number": "86",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player returns all creature cards from their graveyard to their hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a426a258-fd8b-489c-8642-9868ee47de85",
+  "id": "87c39e21-3e2f-4cbf-9f99-69e977924a73",
+  "lang": "en",
+  "name": "Golgari Thug",
+  "collector_number": "87",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature dies, put target creature card from your graveyard on top of your library.\nDredge 4 (If you would draw a card, you may mill four cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d0b17b41-bf8e-4ffd-9301-8db745b01112",
+  "id": "2ff5be07-166c-4b51-9ca5-655e21c32370",
+  "lang": "en",
+  "name": "Helldozer",
+  "collector_number": "88",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie Giant",
+  "oracle_text": "{B}{B}{B}, {T}: Destroy target land. If that land was nonbasic, untap this creature.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "89457fa8-b0e2-4277-b6a9-c6601c59b46d",
+  "id": "f6af730f-a86d-4b0f-a120-fb56f065351b",
+  "lang": "en",
+  "name": "Hex",
+  "collector_number": "89",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy six target creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "3469463e-ed4d-44bb-81f3-42bbe09d34ad",
+  "id": "0ca680e3-2d10-4a32-8b0c-8b0c6be96540",
+  "lang": "en",
+  "name": "Hunted Horror",
+  "collector_number": "90",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Trample\nWhen this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "beb9c5c9-d4ab-423f-8937-91d308e09770",
+  "id": "11858b4f-3a90-4990-9984-d888c000ec73",
+  "lang": "en",
+  "name": "Infectious Host",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature dies, target player loses 2 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "56b69e46-a1e4-4545-99e2-ee4385b7e429",
+  "id": "0866b383-dced-459e-9510-38248a29dd14",
+  "lang": "en",
+  "name": "Keening Banshee",
+  "collector_number": "92",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, target creature gets -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a82c3860-4dd6-4ffd-aa8f-ab8df687db6c",
+  "id": "34e035b3-bd83-43a4-8f31-d2393d29cd94",
+  "lang": "en",
+  "name": "Last Gasp",
+  "collector_number": "93",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -3/-3 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d4a61685-7149-4d14-bc17-85b060945687",
+  "id": "51b6dc7d-fc8a-4842-bf30-3dc9fec708c4",
+  "lang": "en",
+  "name": "Mausoleum Turnkey",
+  "collector_number": "94",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Rogue",
+  "oracle_text": "When this creature enters, return target creature card of an opponent's choice from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "444dea65-9be7-4b64-afd1-eebe44b285be",
+  "id": "7957c37f-96da-4b7e-9581-afdf73a85edd",
+  "lang": "en",
+  "name": "Moonlight Bargain",
+  "collector_number": "95",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a5122d52-cebc-435b-a077-cc64376d7a86",
+  "id": "94a8ae6e-51b1-4985-9d09-f9c3818df911",
+  "lang": "en",
+  "name": "Mortipede",
+  "collector_number": "96",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "{2}{G}: All creatures able to block this creature this turn do so.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "494895db-3da1-4a19-b7a5-ea47817f4e4f",
+  "id": "0a46880c-a9f4-452d-8b91-51d8aa97cbd2",
+  "lang": "en",
+  "name": "Necromantic Thirst",
+  "collector_number": "97",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature deals combat damage to a player, you may return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "aa1c40fb-c230-4e7f-99b1-4e2e8c39a168",
+  "id": "372424cf-85b3-4a78-bcf2-0543b0b88c0b",
+  "lang": "en",
+  "name": "Necroplasm",
+  "collector_number": "98",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "At the beginning of your upkeep, put a +1/+1 counter on this creature.\nAt the beginning of your end step, destroy each creature with mana value equal to the number of +1/+1 counters on this creature.\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1a6ed882-ea6c-4dc2-8614-541e4a56b43c",
+  "id": "b665e905-cb06-48b7-9f50-5916277e237d",
+  "lang": "en",
+  "name": "Netherborn Phalanx",
+  "collector_number": "99",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, each opponent loses 1 life for each creature they control.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9a53ef0d-8e29-4128-9cc4-fbdd3e4fdb84",
+  "id": "892299e9-8ee9-4a81-b4aa-b03ad2565eb4",
+  "lang": "en",
+  "name": "Nightmare Void",
+  "collector_number": "100",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose a card from it. That player discards that card.\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f074c0d0-8455-484d-ae75-820fdfbc4740",
+  "id": "c7a2e910-5a61-4ca0-8d69-0a6d4ea12ed7",
+  "lang": "en",
+  "name": "Ribbons of Night",
+  "collector_number": "101",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Ribbons of Night deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c2f2fd39-4a21-489b-893e-4258f8d2aa63",
+  "id": "8f43fb78-497b-4a05-84cd-d2aca4b2db1b",
+  "lang": "en",
+  "name": "Roofstalker Wight",
+  "collector_number": "102",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "{1}{U}: This creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7f08c592-8ddd-4f52-95c3-5649cbb24d3a",
+  "id": "40283989-c2cc-4f17-a817-2c548d2ce71f",
+  "lang": "en",
+  "name": "Sadistic Augermage",
+  "collector_number": "103",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature dies, each player puts a card from their hand on top of their library.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f05e3fb4-a7e0-4dfa-9f3e-5109be79ef16",
+  "id": "b216ad4e-29b4-4e03-8c16-5796277bd05f",
+  "lang": "en",
+  "name": "Sewerdreg",
+  "collector_number": "104",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nSacrifice this creature: Exile target card from a graveyard.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "16cae855-d93a-445d-9cac-dbc5a7c18cb1",
+  "id": "e38192e5-814f-4269-bae8-13867a73e7fa",
+  "lang": "en",
+  "name": "Shred Memory",
+  "collector_number": "105",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile up to four target cards from a single graveyard.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9059a940-ac28-4322-a11b-af1d107b2edd",
+  "id": "5c518792-a50f-40b1-b6fb-674432093b6a",
+  "lang": "en",
+  "name": "Sins of the Past",
+  "collector_number": "106",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, you may cast target instant or sorcery card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Exile Sins of the Past.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e005bc76-4985-4ec6-b9f6-cf6d0d9f5df4",
+  "id": "628903a0-6695-4643-80f3-9a6efc4d6a27",
+  "lang": "en",
+  "name": "Stinkweed Imp",
+  "collector_number": "107",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a creature, destroy that creature.\nDredge 5 (If you would draw a card, you may mill five cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "897c2c66-fedc-4201-b187-db79414583fb",
+  "id": "93ced365-f445-4a4a-b33f-986279404fde",
+  "lang": "en",
+  "name": "Strands of Undeath",
+  "collector_number": "108",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, target player discards two cards.\n{B}: Regenerate enchanted creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6f78d21b-1959-4edc-9f28-d7ada539abef",
+  "id": "b6f8df33-a955-403c-aafc-85e5589c5041",
+  "lang": "en",
+  "name": "Thoughtpicker Witch",
+  "collector_number": "109",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of them.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "28f3d535-9503-4d35-aeed-d3e59259f760",
+  "id": "6609aa2e-6832-4c20-beda-e5f2506bf9b2",
+  "lang": "en",
+  "name": "Undercity Shade",
+  "collector_number": "110",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Shade",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{B}: This creature gets +1/+1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6de27cba-5500-4448-abef-68e69fe519dc",
+  "id": "8fe06560-bb3f-4f0b-ad3c-7257419eb8ef",
+  "lang": "en",
+  "name": "Vigor Mortis",
+  "collector_number": "111",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield. If {G} was spent to cast this spell, that creature enters with an additional +1/+1 counter on it.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "af55096c-af6b-479f-8257-144e596e89d8",
+  "id": "23c5c72c-982c-4cfd-b576-089200b4cc04",
+  "lang": "en",
+  "name": "Vindictive Mob",
+  "collector_number": "112",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Berserker",
+  "oracle_text": "When this creature enters, sacrifice a creature.\nThis creature can't be blocked by Saprolings.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "21ea9501-9a0f-43a3-a2cc-e9648325c45e",
+  "id": "f0c758c9-3138-49b2-bebf-cdab5dc68a3d",
+  "lang": "en",
+  "name": "Woebringer Demon",
+  "collector_number": "113",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nAt the beginning of each player's upkeep, that player sacrifices a creature of their choice. If the player can't, sacrifice this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e9612e4c-1527-4255-9f2f-b8d8cee65cc6",
+  "id": "152f4cfa-4f03-404d-a6f7-24c27505906f",
+  "lang": "en",
+  "name": "Barbarian Riftcutter",
+  "collector_number": "114",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "{R}, Sacrifice this creature: Destroy target land.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "11e50e35-bf4b-4089-b0c9-360d9c014584",
+  "id": "00a28b9d-1bd2-4ca4-a1e1-4138891d6739",
+  "lang": "en",
+  "name": "Blockbuster",
+  "collector_number": "115",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{R}, Sacrifice this enchantment: It deals 3 damage to each tapped creature and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fdaa0faf-e7ee-48b3-9330-de0fc3792ad3",
+  "id": "dbef6f4a-f9a0-4a4c-b8a2-6c3a8fb7e14a",
+  "lang": "en",
+  "name": "Breath of Fury",
+  "collector_number": "116",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhen enchanted creature deals combat damage to a player, sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase, there is an additional combat phase.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e57d90ad-2f54-46ca-8237-aa383353a0de",
+  "id": "ff3a24af-e995-4d05-ac2c-e9676048675d",
+  "lang": "en",
+  "name": "Char",
+  "collector_number": "117",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Char deals 4 damage to any target and 2 damage to you.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5c208258-f987-4d41-8eee-62e188d47ffb",
+  "id": "63cbaab6-db0d-40bb-bdf4-aee6543d9f27",
+  "lang": "en",
+  "name": "Cleansing Beam",
+  "collector_number": "118",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Cleansing Beam deals 2 damage to target creature and each other creature that shares a color with it.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c00f082b-787f-4f96-8356-c10d35713bc4",
+  "id": "bc001cef-3afd-4128-989f-ac99dc76b243",
+  "lang": "en",
+  "name": "Coalhauler Swine",
+  "collector_number": "119",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Boar Beast",
+  "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to each player.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a4364218-f746-42ff-8495-bf8ca69c3b62",
+  "id": "26316b00-22db-4546-8366-8a624f10c1ba",
+  "lang": "en",
+  "name": "Dogpile",
+  "collector_number": "120",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Dogpile deals damage to any target equal to the number of attacking creatures you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9911c2f8-fafb-4979-898e-e86b726e3538",
+  "id": "a3c98460-e8b8-45d6-9bf0-7600b234964b",
+  "lang": "en",
+  "name": "Excruciator",
+  "collector_number": "121",
+  "mana_cost": "{6}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "Damage that would be dealt by this creature can't be prevented.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "91af3c81-615a-4b89-acf2-34c72001ebbd",
+  "id": "aaa9a92c-9fde-4313-ac4c-9791604d7f4f",
+  "lang": "en",
+  "name": "Fiery Conclusion",
+  "collector_number": "122",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFiery Conclusion deals 5 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b45cb1b8-091a-40d2-a53a-2fa95845f4fa",
+  "id": "7fcad5f0-53c4-4b72-ac05-ef9ca5b55611",
+  "lang": "en",
+  "name": "Flame Fusillade",
+  "collector_number": "123",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, permanents you control gain \"{T}: This permanent deals 1 damage to any target.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a2019c23-09b8-4b0f-8b91-d8137804cb95",
+  "id": "52361237-a653-4470-9ed5-c531c040c686",
+  "lang": "en",
+  "name": "Flash Conscription",
+  "collector_number": "124",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W} was spent to cast this spell, the creature gains \"Whenever this creature deals combat damage, you gain that much life\" until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6ac470a1-c2be-4971-a5ca-10bb189ebe4d",
+  "id": "d307d8c7-b9b5-4f8f-933d-f1c64cbbf92f",
+  "lang": "en",
+  "name": "Frenzied Goblin",
+  "collector_number": "125",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Berserker",
+  "oracle_text": "Whenever this creature attacks, you may pay {R}. If you do, target creature can't block this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "72a8620e-1ba2-40a8-9b22-11cc57864adf",
+  "id": "64d816df-51e5-46f8-ad9a-68f3f656dbcd",
+  "lang": "en",
+  "name": "Galvanic Arc",
+  "collector_number": "126",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, it deals 3 damage to any target.\nEnchanted creature has first strike.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "61f84dbb-e9bb-45b1-a30e-c631be6ad25c",
+  "id": "64d3b2d2-4ec2-495d-833d-7476cbfc80f6",
+  "lang": "en",
+  "name": "Goblin Fire Fiend",
+  "collector_number": "127",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Berserker",
+  "oracle_text": "Haste\nThis creature must be blocked if able.\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "0534a514-2847-4dbc-8178-6a2886c75bf6",
+  "id": "6c3889c5-3321-486c-b03c-8607f2393a75",
+  "lang": "en",
+  "name": "Goblin Spelunkers",
+  "collector_number": "128",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c0d51f49-383b-40f1-9192-5925db1cdd1b",
+  "id": "eef8ad11-4ffa-4878-9354-737be6f9e90c",
+  "lang": "en",
+  "name": "Greater Forgeling",
+  "collector_number": "129",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "{1}{R}: This creature gets +3/-3 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ce916c92-350c-4546-882b-555dc450413d",
+  "id": "446f946d-9715-466e-b322-905995d28107",
+  "lang": "en",
+  "name": "Hammerfist Giant",
+  "collector_number": "130",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Warrior",
+  "oracle_text": "{T}: This creature deals 4 damage to each creature without flying and each player.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "39a4416f-9b40-432e-aeb6-cc7bf519b37a",
+  "id": "d2b9cc6e-47db-47d5-84c9-975e4b618261",
+  "lang": "en",
+  "name": "Hunted Dragon",
+  "collector_number": "131",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste\nWhen this creature enters, target opponent creates three 2/2 white Knight creature tokens with first strike.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "0a992ad5-136f-482d-8390-fdfe745fe764",
+  "id": "a31f5060-df9e-4665-bf60-a8e33da55c84",
+  "lang": "en",
+  "name": "Incite Hysteria",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Radiance — Until end of turn, target creature and each other creature that shares a color with it gain \"This creature can't block.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d82bde29-1576-4736-a755-df9c37765202",
+  "id": "af6e976c-3c0b-4ba5-b614-e1b576b57e86",
+  "lang": "en",
+  "name": "Indentured Oaf",
+  "collector_number": "133",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Prevent all damage that this creature would deal to red creatures.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5726c4b1-0613-4724-b1fc-2e7f398bf1af",
+  "id": "f6164762-c02d-4553-9064-2b99ff6352c9",
+  "lang": "en",
+  "name": "Instill Furor",
+  "collector_number": "134",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"At the beginning of your end step, sacrifice this creature unless it attacked this turn.\"",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "41e4ba67-d038-4d0a-b740-709cb2350192",
+  "id": "0ccc79f7-2f35-4daf-a0c2-775f5fa6c249",
+  "lang": "en",
+  "name": "Mindmoil",
+  "collector_number": "135",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a spell, put the cards in your hand on the bottom of your library in any order, then draw that many cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "66742e88-88cd-4c89-b04b-806577fe5f67",
+  "id": "a9eb6c92-b385-4ef4-83ac-65a1a23e3d22",
+  "lang": "en",
+  "name": "Molten Sentry",
+  "collector_number": "136",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "As this creature enters, flip a coin. If the coin comes up heads, this creature enters as a 5/2 creature with haste. If it comes up tails, this creature enters as a 2/5 creature with defender.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f44a8a72-2c51-429e-8447-7bd8155b6f72",
+  "id": "aa726c0e-3a7e-4299-8842-4ce1f9f26567",
+  "lang": "en",
+  "name": "Ordruun Commando",
+  "collector_number": "137",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Soldier",
+  "oracle_text": "{W}: Prevent the next 1 damage that would be dealt to this creature this turn.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "041e2a01-3652-46c1-a9d1-d38ae7ee0551",
+  "id": "2d5391a9-6c30-4f9b-b746-a4427a3e63fc",
+  "lang": "en",
+  "name": "Rain of Embers",
+  "collector_number": "138",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Rain of Embers deals 1 damage to each creature and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "997f5a5a-9ee1-4b66-9ffc-d1a2e996e615",
+  "id": "42794e10-ddcd-4d2d-ab0c-a6b99b6d4662",
+  "lang": "en",
+  "name": "Reroute",
+  "collector_number": "139",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Change the target of target activated ability with a single target. (Mana abilities can't be targeted.)\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "13d301d1-c1e1-4656-8700-3f1c1c7c4485",
+  "id": "b9ec817c-c414-4a56-b455-748c6e5cac0d",
+  "lang": "en",
+  "name": "Sabertooth Alley Cat",
+  "collector_number": "140",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature attacks each combat if able.\n{1}{R}: Creatures without defender can't block this creature this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "25ec6309-0ccb-4f27-80f1-ec6dcc6461fa",
+  "id": "b9caddbe-1329-4ac2-9071-6fc5059d4dec",
+  "lang": "en",
+  "name": "Seismic Spike",
+  "collector_number": "141",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. Add {R}{R}.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7549656b-359f-467e-90ab-6b21d93c26b9",
+  "id": "db513835-af5a-4ff3-8cf8-31936732a4db",
+  "lang": "en",
+  "name": "Sell-Sword Brute",
+  "collector_number": "142",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Mercenary",
+  "oracle_text": "When this creature dies, it deals 2 damage to you.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1602f8c7-fe00-4bc9-b4fc-b26b7223ac75",
+  "id": "692b1487-7752-4c40-ba91-09ef67016032",
+  "lang": "en",
+  "name": "Smash",
+  "collector_number": "143",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact.\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "69003cbc-8e5a-41dc-ac53-18f6e776217b",
+  "id": "6ca91f7f-4b17-469e-8650-4c18e1521ea9",
+  "lang": "en",
+  "name": "Sparkmage Apprentice",
+  "collector_number": "144",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5458689c-48e0-48b6-bda8-048fa4718734",
+  "id": "17a0edb0-697a-4e0b-872b-f3c15c19cbda",
+  "lang": "en",
+  "name": "Stoneshaker Shaman",
+  "collector_number": "145",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "At the beginning of each player's end step, that player sacrifices an untapped land of their choice.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "24dca209-9781-4bde-ad61-18c20e8ccbd8",
+  "id": "b6c07fa6-b575-46f9-ab39-fb777d4b8acd",
+  "lang": "en",
+  "name": "Surge of Zeal",
+  "collector_number": "146",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Target creature and each other creature that shares a color with it gain haste until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "48f78611-13a7-4b5b-a52a-317ecf658ea3",
+  "id": "7900ff91-0e47-4903-a680-9031f4a23cb4",
+  "lang": "en",
+  "name": "Torpid Moloch",
+  "collector_number": "147",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Defender (This creature can't attack.)\nSacrifice three lands: This creature loses defender until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5140cd2f-af30-4405-b5e4-996ef6349f59",
+  "id": "2616dac9-bbcf-453a-9205-8e433a1c62aa",
+  "lang": "en",
+  "name": "Viashino Fangtail",
+  "collector_number": "148",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "63908256-a8a4-494f-b5b1-4b92c064af1d",
+  "id": "5fa18f23-c995-4fcc-8e95-bbf76426e703",
+  "lang": "en",
+  "name": "Viashino Slasher",
+  "collector_number": "149",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "{R}: This creature gets +1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "50a228a2-c8b6-4416-b0ab-417926a9b9b6",
+  "id": "fdbf743a-6e28-47c4-acfe-1c5d42f80eee",
+  "lang": "en",
+  "name": "Warp World",
+  "collector_number": "150",
+  "mana_cost": "{5}{R}{R}{R}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, and land cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "58d39991-420b-4eca-967d-49ad3f9a4702",
+  "id": "259469b3-1212-4030-97ae-a84f132798d4",
+  "lang": "en",
+  "name": "War-Torch Goblin",
+  "collector_number": "151",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{R}, Sacrifice this creature: It deals 2 damage to target blocking creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ac8630ac-defb-4774-ac71-d35fe02a7324",
+  "id": "e1614866-fb0b-47bd-ab26-5c20ff175d10",
+  "lang": "en",
+  "name": "Wojek Embermage",
+  "collector_number": "152",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Radiance — {T}: This creature deals 1 damage to target creature and each other creature that shares a color with it.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+  "id": "90a4396a-0f22-482b-ad1d-4d9b68a1ed96",
+  "lang": "en",
+  "name": "Birds of Paradise",
+  "collector_number": "153",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{T}: Add one mana of any color.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ac5c0078-e2f1-4ac1-8748-575d69e09cf8",
+  "id": "470665e5-fa48-4772-ba71-5d4008d042f3",
+  "lang": "en",
+  "name": "Bramble Elemental",
+  "collector_number": "154",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Whenever an Aura becomes attached to this creature, create two 1/1 green Saproling creature tokens.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "bddf5e9a-7c41-45a8-8fa1-18093c408e15",
+  "id": "ba52a417-0950-4ddf-9bd5-3557f659fdf5",
+  "lang": "en",
+  "name": "Carven Caryatid",
+  "collector_number": "155",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, draw a card.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6789a170-f2c5-4fc0-8a45-2b2361e67410",
+  "id": "e064174b-8f07-4fea-9eef-c3b5d0220b1a",
+  "lang": "en",
+  "name": "Chord of Calling",
+  "collector_number": "156",
+  "mana_cost": "{X}{G}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nSearch your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b9e53414-c21f-4479-b8c1-8b36c3e6e006",
+  "id": "654eacc9-5f80-44ea-8d7b-71cd8227fa38",
+  "lang": "en",
+  "name": "Civic Wayfinder",
+  "collector_number": "157",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid Warrior",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "01546b7d-a233-4176-8843-d732074dc5b6",
+  "id": "c7e71299-98f6-494e-b187-8d22ce5f50af",
+  "lang": "en",
+  "name": "Doubling Season",
+  "collector_number": "158",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c9cb34df-75b1-4dda-8f22-daadf59c5332",
+  "id": "b34ac5bd-2d2f-4c44-8f2d-aaa8fa18e81a",
+  "lang": "en",
+  "name": "Dowsing Shaman",
+  "collector_number": "159",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Centaur Shaman",
+  "oracle_text": "{2}{G}, {T}: Return target enchantment card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7df07d16-e5cf-4c58-980a-632909aa1357",
+  "id": "8cf707f2-1a62-458e-bcc8-8b1cd081f225",
+  "lang": "en",
+  "name": "Dryad's Caress",
+  "collector_number": "160",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 1 life for each creature on the battlefield. If {W} was spent to cast this spell, untap all creatures you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "20347559-95a9-4689-bb79-c5bb3809b719",
+  "id": "7bea6dea-d767-4092-a285-305d9997357a",
+  "lang": "en",
+  "name": "Elves of Deep Shadow",
+  "collector_number": "161",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {B}. This creature deals 1 damage to you.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f557697a-4c1b-44f6-a989-4879bbe26eb5",
+  "id": "e80b91e8-c498-4178-8310-3cd3b039a3dc",
+  "lang": "en",
+  "name": "Elvish Skysweeper",
+  "collector_number": "162",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "{4}{G}, Sacrifice a creature: Destroy target creature with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+  "id": "8180abec-9459-4b81-987e-b1794e45d543",
+  "lang": "en",
+  "name": "Farseek",
+  "collector_number": "163",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "2f6a5278-23bf-47b2-a2b9-dfff7d96f3dd",
+  "id": "7193c00f-0398-485c-974d-346ee59cd4c7",
+  "lang": "en",
+  "name": "Fists of Ironwood",
+  "collector_number": "164",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, create two 1/1 green Saproling creature tokens.\nEnchanted creature has trample.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ae033eb6-47ec-4b9e-9cdb-6d023aca07d1",
+  "id": "93311f80-0d0e-4005-ba43-5dbfe438d127",
+  "lang": "en",
+  "name": "Gather Courage",
+  "collector_number": "165",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTarget creature gets +2/+2 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "34242c44-a987-412c-9652-5242b9b5200c",
+  "id": "690cfc79-da41-4ac0-b0cc-719aa650b207",
+  "lang": "en",
+  "name": "Golgari Brownscale",
+  "collector_number": "166",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Lizard",
+  "oracle_text": "When this card is put into your hand from your graveyard, you gain 2 life.\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "686f4a37-b5e4-46d4-9e0e-11794b2d12cd",
+  "id": "f61b50e6-2166-435d-bf48-c4a0cff9999c",
+  "lang": "en",
+  "name": "Golgari Grave-Troll",
+  "collector_number": "167",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Troll Skeleton",
+  "oracle_text": "This creature enters with a +1/+1 counter on it for each creature card in your graveyard.\n{1}, Remove a +1/+1 counter from this creature: Regenerate this creature.\nDredge 6 (If you would draw a card, you may mill six cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Regenerate",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "17415789-159e-43cf-93f8-9926405ee8f1",
+  "id": "cecc53b1-942e-4b44-bf93-dd2d8cc92d6d",
+  "lang": "en",
+  "name": "Goliath Spider",
+  "collector_number": "168",
+  "mana_cost": "{6}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "7",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "aedc3e69-3163-4b8d-97b2-0ad92f28a6dc",
+  "id": "e1f75b44-01a3-47f6-96c9-9ce327111e64",
+  "lang": "en",
+  "name": "Greater Mossdog",
+  "collector_number": "169",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Plant Dog",
+  "oracle_text": "Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1f789fcf-3df6-45a6-a732-9f43e33718d6",
+  "id": "fd9d891e-ae8c-485a-b999-d1e08fffd164",
+  "lang": "en",
+  "name": "Hunted Troll",
+  "collector_number": "170",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Troll Warrior",
+  "oracle_text": "When this creature enters, target opponent creates four 1/1 blue Faerie creature tokens with flying.\n{G}: Regenerate this creature.",
+  "power": "8",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f2e081be-87ef-457a-a5cb-2c2ff10cbcf5",
+  "id": "73597c90-a527-4338-9668-126c6cf15927",
+  "lang": "en",
+  "name": "Ivy Dancer",
+  "collector_number": "171",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dryad Shaman",
+  "oracle_text": "{T}: Target creature gains forestwalk until end of turn. (It can't be blocked as long as defending player controls a Forest.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ac8fba34-512c-4f24-999a-ab72f1ce4acb",
+  "id": "7ac16d09-8bc7-407c-a757-666f4707bc90",
+  "lang": "en",
+  "name": "Life from the Loam",
+  "collector_number": "172",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to three target land cards from your graveyard to your hand.\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "dd106f2d-5ede-43f0-928a-1ab392b90854",
+  "id": "871c3f80-aaa7-485f-b519-57363f5905dd",
+  "lang": "en",
+  "name": "Moldervine Cloak",
+  "collector_number": "173",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Enchant",
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4dcfd397-9d29-420c-8fd8-c7c2a99de122",
+  "id": "11f2a6de-1598-4dd9-81a0-9a4f3dd4de0b",
+  "lang": "en",
+  "name": "Nullmage Shepherd",
+  "collector_number": "174",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "Tap four untapped creatures you control: Destroy target artifact or enchantment.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "caeaad5e-2d68-481c-9a35-c2c3b345963d",
+  "id": "672f6cc6-52ed-417f-b816-5733a71566e8",
+  "lang": "en",
+  "name": "Overwhelm",
+  "collector_number": "175",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nCreatures you control get +3/+3 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d552f5cb-19b6-4def-90d5-6d2d9570f93d",
+  "id": "4210a148-d16c-42de-b0d6-83c05c553dd4",
+  "lang": "en",
+  "name": "Perilous Forays",
+  "collector_number": "176",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}, Sacrifice a creature: Search your library for a land card with a basic land type, put it onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "499f1e1e-d96e-481f-a5d9-eb38da927cd7",
+  "id": "5e11e6d8-d375-4278-8cb0-94deeecaeeca",
+  "lang": "en",
+  "name": "Primordial Sage",
+  "collector_number": "177",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever you cast a creature spell, you may draw a card.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5b38fafb-3999-46dc-928b-1677625c1943",
+  "id": "52aa7f09-a2cc-4bef-857a-32bcccb7366a",
+  "lang": "en",
+  "name": "Recollect",
+  "collector_number": "178",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9abe09fb-17ab-41e8-9d89-1467ed62f87b",
+  "id": "e6c5546f-2429-4099-a9bd-eda3f52779b7",
+  "lang": "en",
+  "name": "Rolling Spoil",
+  "collector_number": "179",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land. If {B} was spent to cast this spell, all creatures get -1/-1 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "99d0876f-174b-4cfe-aa52-f3d5434f6cba",
+  "id": "e469162b-c8c9-4746-80f3-d2c2acd89e0f",
+  "lang": "en",
+  "name": "Root-Kin Ally",
+  "collector_number": "180",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental Warrior",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTap two untapped creatures you control: This creature gets +2/+2 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c17d5153-cc74-4fbb-9d75-f7ee7b557b0a",
+  "id": "c4415070-4304-482b-b8e5-2bf689af0843",
+  "lang": "en",
+  "name": "Scatter the Seeds",
+  "collector_number": "181",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nCreate three 1/1 green Saproling creature tokens.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8aaa2217-012e-4e34-ba44-4986d7ee9ece",
+  "id": "feb05072-c619-4024-8ed8-440b01f73113",
+  "lang": "en",
+  "name": "Scion of the Wild",
+  "collector_number": "182",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "Scion of the Wild's power and toughness are each equal to the number of creatures you control.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8a802eae-abfb-47fd-8458-1689055531ef",
+  "id": "ae199825-563e-4837-a6d2-7b009b93cd4d",
+  "lang": "en",
+  "name": "Siege Wurm",
+  "collector_number": "183",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTrample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ccaea194-4b21-4485-ba08-d8d030c9418d",
+  "id": "f4e1b9f9-e58c-4474-9a31-8e5d9f96492e",
+  "lang": "en",
+  "name": "Stone-Seeder Hierophant",
+  "collector_number": "184",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, untap this creature.\n{T}: Untap target land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "132c8a62-00bc-4b89-b775-099d8909f200",
+  "id": "1ab15b40-c5c8-4d77-a4c0-982b6bf94267",
+  "lang": "en",
+  "name": "Sundering Vitae",
+  "collector_number": "185",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target artifact or enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f4d54a89-8409-4fbc-b01f-3b03f352820f",
+  "id": "318ce4ef-38bd-4360-895f-457587164197",
+  "lang": "en",
+  "name": "Transluminant",
+  "collector_number": "186",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dryad Shaman",
+  "oracle_text": "{W}, Sacrifice this creature: Create a 1/1 white Spirit creature token with flying at the beginning of the next end step.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d2c68c15-761e-4aea-89d8-f7fe8f44905c",
+  "id": "f18d1047-9010-437c-94ab-7a8ad3a0250f",
+  "lang": "en",
+  "name": "Trophy Hunter",
+  "collector_number": "187",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Archer",
+  "oracle_text": "{1}{G}: This creature deals 1 damage to target creature with flying.\nWhenever a creature with flying dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fcf92abb-6c06-42d2-a3d1-f44ec997d56d",
+  "id": "ba547810-c82a-498b-81eb-e81a8dcbbd42",
+  "lang": "en",
+  "name": "Ursapine",
+  "collector_number": "188",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{G}: Target creature gets +1/+1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "62204fac-a367-475c-bfb9-80a87af2d2f1",
+  "id": "34955f52-521f-466c-9025-c117f6162e97",
+  "lang": "en",
+  "name": "Vinelasher Kudzu",
+  "collector_number": "189",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant",
+  "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landfall"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e758aecd-6ce1-42f6-9716-32871e3bfa41",
+  "id": "c2521942-0ecd-45a9-bac6-04267a2c29ed",
+  "lang": "en",
+  "name": "Agrus Kos, Wojek Veteran",
+  "collector_number": "190",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "Whenever Agrus Kos attacks, attacking red creatures get +2/+0 and attacking white creatures get +0/+2 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "18379907-ddba-479e-8953-3adc1ed40458",
+  "id": "7002a87b-a55f-42ec-b247-119a3229129f",
+  "lang": "en",
+  "name": "Autochthon Wurm",
+  "collector_number": "191",
+  "mana_cost": "{10}{G}{G}{G}{W}{W}",
+  "cmc": 15.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTrample",
+  "power": "9",
+  "toughness": "14",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Trample",
+   "Convoke"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fc17d8dd-887f-405e-a195-777aa3da36f5",
+  "id": "fb977f5b-2202-43c1-a8c0-7fba8c093fa2",
+  "lang": "en",
+  "name": "Bloodbond March",
+  "collector_number": "192",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a player casts a creature spell, each player returns all cards with the same name as that spell from their graveyard to the battlefield.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "377e4dad-866b-4e02-8c10-072bf7f000be",
+  "id": "bf25cd63-3304-4eea-841b-1f058010c627",
+  "lang": "en",
+  "name": "Boros Swiftblade",
+  "collector_number": "193",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Double strike",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6473eac1-6786-47dd-8124-9f1c4b790ddf",
+  "id": "9a3acf27-5d07-48e6-8e19-a2e6d4cd49d1",
+  "lang": "en",
+  "name": "Brightflame",
+  "collector_number": "194",
+  "mana_cost": "{X}{R}{R}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Radiance — Brightflame deals X damage to target creature and each other creature that shares a color with it. You gain life equal to the damage dealt this way.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "e4e6ffab-3f0c-43f8-b1c3-b59c7fcb095d",
+  "id": "d2792033-19e1-4629-8155-85c6c2d89106",
+  "lang": "en",
+  "name": "Chorus of the Conclave",
+  "collector_number": "195",
+  "mana_cost": "{4}{G}{G}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Dryad",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)\nAs an additional cost to cast creature spells, you may pay any amount of mana. If you do, that creature enters with that many additional +1/+1 counters on it.",
+  "power": "3",
+  "toughness": "8",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c87d547b-00a4-4fdd-ade4-f3f032e5ea3b",
+  "id": "0b19c0f3-68a5-4544-985a-677aa2c2b50b",
+  "lang": "en",
+  "name": "Circu, Dimir Lobotomist",
+  "collector_number": "196",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Whenever you cast a blue spell, exile the top card of target player's library.\nWhenever you cast a black spell, exile the top card of target player's library.\nYour opponents can't cast spells with the same name as a card exiled with Circu.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "316cae8b-31b0-4b76-8b72-8122005e1b4e",
+  "id": "24437641-85a1-4fcd-93dc-bd19a7abf969",
+  "lang": "en",
+  "name": "Clutch of the Undercity",
+  "collector_number": "197",
+  "mana_cost": "{1}{U}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent to its owner's hand. Its controller loses 3 life.\nTransmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b63dad39-4dd5-4340-953e-b05df1a3c776",
+  "id": "2f1b950a-b2fe-4afc-bb79-c9f4c272ea36",
+  "lang": "en",
+  "name": "Congregation at Dawn",
+  "collector_number": "198",
+  "mana_cost": "{G}{G}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Search your library for up to three creature cards, reveal them, then shuffle and put those cards on top in any order.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c9edddb4-0d60-4d21-8887-51d943c6a31f",
+  "id": "6f51484b-3bad-4332-87f8-61924e153799",
+  "lang": "en",
+  "name": "Consult the Necrosages",
+  "collector_number": "199",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Target player draws two cards.\n• Target player discards two cards.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c44f40da-867e-4237-b4b1-ed6feb1f37b7",
+  "id": "baa3ae99-a770-4487-8de6-68a347ee64bb",
+  "lang": "en",
+  "name": "Dark Heart of the Wood",
+  "collector_number": "200",
+  "mana_cost": "{B}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Sacrifice a Forest: You gain 3 life.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "56c1a548-c80c-432b-bf92-d4ef6117b298",
+  "id": "0f2b0b24-83bf-479b-baa4-3244a114852d",
+  "lang": "en",
+  "name": "Dimir Cutpurse",
+  "collector_number": "201",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Whenever this creature deals combat damage to a player, that player discards a card and you draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1916f120-4418-404a-aed5-b95ebf60d3a3",
+  "id": "a48be841-d35c-4d99-aebc-3684b36760ac",
+  "lang": "en",
+  "name": "Dimir Doppelganger",
+  "collector_number": "202",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "{1}{U}{B}: Exile target creature card from a graveyard. This creature becomes a copy of that card, except it has this ability.",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d215127b-5f1d-4d3c-935b-c228c9c7f874",
+  "id": "3db9204c-dde8-4241-aac2-1f090566f604",
+  "lang": "en",
+  "name": "Dimir Infiltrator",
+  "collector_number": "203",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked.\nTransmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b027a80b-30cf-4e7b-8902-efd584e0edf7",
+  "id": "de33c222-0d74-4eb5-8794-39f3601eb8f4",
+  "lang": "en",
+  "name": "Drooling Groodion",
+  "collector_number": "204",
+  "mana_cost": "{3}{B}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{2}{B}{G}, Sacrifice a creature: Target creature gets +2/+2 until end of turn. Another target creature gets -2/-2 until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "837e4452-3002-41e3-890b-3d54b469e7b9",
+  "id": "493730ab-c30d-4830-a188-0462426fc5bf",
+  "lang": "en",
+  "name": "Firemane Angel",
+  "collector_number": "205",
+  "mana_cost": "{3}{R}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, first strike\nAt the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.\n{6}{R}{R}{W}{W}: Return this card from your graveyard to the battlefield. Activate only during your upkeep.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "First strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4af23012-16eb-47be-b666-3e536d8f6c1b",
+  "id": "aec53f16-5bf7-4ef5-b83e-9e36463d1640",
+  "lang": "en",
+  "name": "Flame-Kin Zealot",
+  "collector_number": "206",
+  "mana_cost": "{1}{R}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental Berserker",
+  "oracle_text": "When this creature enters, creatures you control get +1/+1 and gain haste until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "bcfc112e-0482-4616-8ca9-32338a37fa82",
+  "id": "ed6166c1-3c2e-47af-873e-d3b39f42bd27",
+  "lang": "en",
+  "name": "Glare of Subdual",
+  "collector_number": "207",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Tap an untapped creature you control: Tap target artifact or creature.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "552f0163-a19d-4671-888f-044fc0354875",
+  "id": "48058253-54b8-403b-8d95-94d8da986e69",
+  "lang": "en",
+  "name": "Glimpse the Unthinkable",
+  "collector_number": "208",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills ten cards.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "3f9cf871-7df6-49d5-aab3-ad945571b707",
+  "id": "24a1db16-d936-4f92-9611-327a988ce04c",
+  "lang": "en",
+  "name": "Golgari Germination",
+  "collector_number": "209",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a nontoken creature you control dies, create a 1/1 green Saproling creature token.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "75df9e6a-a17c-4311-a4e7-ff0d75728337",
+  "id": "2cc97674-f60a-4854-a807-60dbcf90637e",
+  "lang": "en",
+  "name": "Golgari Rotwurm",
+  "collector_number": "210",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Wurm",
+  "oracle_text": "{B}, Sacrifice a creature: Target player loses 1 life.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9d954def-0045-4860-b154-cb64b6835fe0",
+  "id": "23f7c7d0-a48b-4153-8386-a9ab71e01dbe",
+  "lang": "en",
+  "name": "Grave-Shell Scarab",
+  "collector_number": "211",
+  "mana_cost": "{2}{B}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "{1}, Sacrifice this creature: Draw a card.\nDredge 1 (If you would draw a card, you may mill a card instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a7d5a9ca-27ec-4843-a9fd-0de0d67def39",
+  "id": "1c293144-df82-481d-8d24-2bdc164a355f",
+  "lang": "en",
+  "name": "Guardian of Vitu-Ghazi",
+  "collector_number": "212",
+  "mana_cost": "{6}{G}{W}",
+  "cmc": 8.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nVigilance",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Convoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "800c258a-cfc4-4a54-a667-065ea8dea69e",
+  "id": "1b2ecf55-c1cc-4b28-b7ce-e1b25305155e",
+  "lang": "en",
+  "name": "Lightning Helix",
+  "collector_number": "213",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Lightning Helix deals 3 damage to any target and you gain 3 life.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "2df404eb-fbfb-4902-b52b-71225b898dd4",
+  "id": "a1d3ccca-8040-4a5f-9f2b-6fdb1a033234",
+  "lang": "en",
+  "name": "Loxodon Hierarch",
+  "collector_number": "214",
+  "mana_cost": "{2}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elephant Cleric",
+  "oracle_text": "When this creature enters, you gain 4 life.\n{G}{W}, Sacrifice this creature: Regenerate each creature you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "facc2d6f-3f28-4b87-b643-44fdf939a2b5",
+  "id": "7cd1ace7-d4fe-4f96-9434-7ab1442bf36f",
+  "lang": "en",
+  "name": "Mindleech Mass",
+  "collector_number": "215",
+  "mana_cost": "{5}{U}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, you may look at that player's hand. If you do, you may cast a spell from among those cards without paying its mana cost.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "418be12f-b40a-4018-86c1-98c9000a999a",
+  "id": "3de9ce70-67d1-4007-94ed-4545867e90c8",
+  "lang": "en",
+  "name": "Moroii",
+  "collector_number": "216",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, you lose 1 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "904f9e0c-cb7f-4611-8bf7-2e408e8ab237",
+  "id": "0db57459-29f0-4ef6-b256-56955036c0ef",
+  "lang": "en",
+  "name": "Perplex",
+  "collector_number": "217",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller discards their hand.\nTransmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Transmute"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4f5a7b65-b7f4-4bad-acfd-35edfb8f86a7",
+  "id": "86c336d2-cc14-4b74-a6f9-aab7a084d0de",
+  "lang": "en",
+  "name": "Phytohydra",
+  "collector_number": "218",
+  "mana_cost": "{2}{G}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Plant Hydra",
+  "oracle_text": "If damage would be dealt to this creature, put that many +1/+1 counters on it instead.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "582c8030-1d41-4c63-8ed6-06aad398a96c",
+  "id": "3ca4f3b9-c952-4fd3-a586-3e063b62b23d",
+  "lang": "en",
+  "name": "Pollenbright Wings",
+  "collector_number": "219",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.\nWhenever enchanted creature deals combat damage to a player, create that many 1/1 green Saproling creature tokens.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ac5427d7-9af9-4f94-a8c3-da019ec0b5c5",
+  "id": "d00fd2d8-76ce-4334-b772-a5dc64fc2989",
+  "lang": "en",
+  "name": "Psychic Drain",
+  "collector_number": "220",
+  "mana_cost": "{X}{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player mills X cards and you gain X life.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9b271430-f53d-42d6-a547-2f286dd9bcb6",
+  "id": "0a16086c-5a74-45d0-8b38-e832cfbc80f7",
+  "lang": "en",
+  "name": "Putrefy",
+  "collector_number": "221",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or creature. It can't be regenerated.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5d4d064e-c4f4-4eca-955c-4539e66d230b",
+  "id": "9da51b6c-2e27-4b41-8fb0-bd9f6ad47b19",
+  "lang": "en",
+  "name": "Rally the Righteous",
+  "collector_number": "222",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Radiance — Untap target creature and each other creature that shares a color with it. Those creatures get +2/+0 until end of turn.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Radiance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d830a136-6fb9-42e7-81f1-97e1d713ee82",
+  "id": "c4580cc4-ee26-41d9-a81c-91505c9e2a99",
+  "lang": "en",
+  "name": "Razia, Boros Archangel",
+  "collector_number": "223",
+  "mana_cost": "{4}{R}{R}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying, vigilance, haste\n{T}: The next 3 damage that would be dealt to target creature you control this turn is dealt to another target creature instead.",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "60e95faf-1496-4298-9588-52b50b05fc6b",
+  "id": "73bfefd3-bddd-47bb-92f3-9356a7bca637",
+  "lang": "en",
+  "name": "Razia's Purification",
+  "collector_number": "224",
+  "mana_cost": "{4}{R}{W}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player chooses three permanents they control, then sacrifices the rest.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "641db975-cf94-44c6-a391-f540a952e0d8",
+  "id": "15accf35-a174-4ba5-a633-cc46da848dbe",
+  "lang": "en",
+  "name": "Savra, Queen of the Golgari",
+  "collector_number": "225",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Elf Shaman",
+  "oracle_text": "Whenever you sacrifice a black creature, you may pay 2 life. If you do, each other player sacrifices a creature of their choice.\nWhenever you sacrifice a green creature, you may gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a6342d2c-06e3-4443-9276-b49f4a06a4da",
+  "id": "33c1fbdd-884d-467a-956e-7c28881002ab",
+  "lang": "en",
+  "name": "Searing Meditation",
+  "collector_number": "226",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you gain life, you may pay {2}. If you do, this enchantment deals 2 damage to any target.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "dd3d4d96-1e88-49e1-8276-7f62c22ad91a",
+  "id": "bfa1ac13-adbd-439a-90b2-9c506aec0836",
+  "lang": "en",
+  "name": "Seeds of Strength",
+  "collector_number": "227",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 until end of turn.\nTarget creature gets +1/+1 until end of turn.\nTarget creature gets +1/+1 until end of turn.",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4a2fea39-99d6-4766-9f2c-0a63925349cb",
+  "id": "18bc93c1-f236-4d1b-bb54-5041b3cae5a6",
+  "lang": "en",
+  "name": "Selesnya Evangel",
+  "collector_number": "228",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{1}, {T}, Tap an untapped creature you control: Create a 1/1 green Saproling creature token.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "027484b8-0df5-48b6-b69b-bb4e39c5ba81",
+  "id": "9a72e933-d977-4be9-985f-8b8cf1267f8c",
+  "lang": "en",
+  "name": "Selesnya Sagittars",
+  "collector_number": "229",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nThis creature can block an additional creature each combat.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9c50f6b1-8850-4b08-a994-3ccc17f25b83",
+  "id": "4c93baa2-a23e-4e18-b4cd-779c992d2042",
+  "lang": "en",
+  "name": "Shambling Shell",
+  "collector_number": "230",
+  "mana_cost": "{1}{B}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Plant Zombie",
+  "oracle_text": "Sacrifice this creature: Put a +1/+1 counter on target creature.\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Dredge",
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "38e64b15-47c0-4453-a51e-a53c1aebc8d0",
+  "id": "d214d25b-96c3-4479-88f0-3996805d6e6f",
+  "lang": "en",
+  "name": "Sisters of Stone Death",
+  "collector_number": "231",
+  "mana_cost": "{4}{B}{B}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Gorgon",
+  "oracle_text": "{G}: Target creature blocks Sisters of Stone Death this turn if able.\n{B}{G}: Exile target creature blocking or blocked by Sisters of Stone Death.\n{2}{B}: Put a creature card exiled with Sisters of Stone Death onto the battlefield under your control.",
+  "power": "7",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "61178a6c-70b7-447d-87ee-a8d9369c3d15",
+  "id": "d697ef7f-0e51-4bf1-b0f5-742325706d2a",
+  "lang": "en",
+  "name": "Skyknight Legionnaire",
+  "collector_number": "232",
+  "mana_cost": "{1}{R}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Flying, haste",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a4c6f546-ad58-41ba-aadd-724958cd4611",
+  "id": "c4d5a88e-fc8f-4dd6-a1db-8e44b74ee0a1",
+  "lang": "en",
+  "name": "Sunhome Enforcer",
+  "collector_number": "233",
+  "mana_cost": "{2}{R}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "Whenever this creature deals combat damage, you gain that much life.\n{1}{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c40c823c-5954-457a-81a6-02683da57f7f",
+  "id": "2882793e-5d7d-47f0-9308-652a5e036c2c",
+  "lang": "en",
+  "name": "Szadek, Lord of Secrets",
+  "collector_number": "234",
+  "mana_cost": "{3}{U}{U}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Vampire",
+  "oracle_text": "Flying\nIf Szadek would deal combat damage to a player, instead put that many +1/+1 counters on Szadek and that player mills that many cards.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6ad87598-5b57-496c-96ec-c04fe0616b6b",
+  "id": "7410c546-745c-469f-b3b8-eafb69391600",
+  "lang": "en",
+  "name": "Thundersong Trumpeter",
+  "collector_number": "235",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}: Target creature can't attack or block this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "30ee2790-1f5d-4073-aae7-5e7ae30421d2",
+  "id": "069ac859-e0ef-4685-bad3-5c741102b5b9",
+  "lang": "en",
+  "name": "Tolsimir Wolfblood",
+  "collector_number": "236",
+  "mana_cost": "{4}{G}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "Other green creatures you control get +1/+1.\nOther white creatures you control get +1/+1.\n{T}: Create Voja, a legendary 2/2 green and white Wolf creature token.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "89c5dec1-cefe-4ce3-a9df-b5cb9fa73b35",
+  "id": "d8efa02d-c301-47e1-8cdf-26ff9e97a243",
+  "lang": "en",
+  "name": "Twisted Justice",
+  "collector_number": "237",
+  "mana_cost": "{4}{U}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player sacrifices a creature of their choice. You draw cards equal to that creature's power.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "11a28f60-2456-4ed5-b1cc-03c395f55e59",
+  "id": "7b0fb8e7-14aa-4f2d-aa05-c98b2c9c463c",
+  "lang": "en",
+  "name": "Vulturous Zombie",
+  "collector_number": "238",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Plant Zombie",
+  "oracle_text": "Flying\nWhenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a35c2e20-eb90-4132-b65f-be1fcb569819",
+  "id": "95e5828a-3e54-4b9c-9e84-21880930f2d5",
+  "lang": "en",
+  "name": "Watchwolf",
+  "collector_number": "239",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "faddaa9d-3f70-49a2-81e6-22b16cf8e9fe",
+  "id": "d1ee1ceb-61dd-4c98-bc48-a0763315a14f",
+  "lang": "en",
+  "name": "Woodwraith Corrupter",
+  "collector_number": "240",
+  "mana_cost": "{3}{B}{B}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental Horror",
+  "oracle_text": "{1}{B}{G}, {T}: Target Forest becomes a 4/4 black and green Elemental Horror creature. It's still a land.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "c72ab66b-2011-449c-93a6-1808669653f0",
+  "id": "be72ff91-f810-46c3-884f-6e65827824bc",
+  "lang": "en",
+  "name": "Woodwraith Strangler",
+  "collector_number": "241",
+  "mana_cost": "{2}{B}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Plant Zombie",
+  "oracle_text": "Exile a creature card from your graveyard: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "266c2f49-82eb-48e9-a7ea-e0da787fa40e",
+  "id": "072a1ff1-9c50-426a-a83c-817bde5beab7",
+  "lang": "en",
+  "name": "Boros Guildmage",
+  "collector_number": "242",
+  "mana_cost": "{R/W}{R/W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}{R}: Target creature gains haste until end of turn.\n{1}{W}: Target creature gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "00abb43b-550f-42d2-9049-61ac56ff5d8d",
+  "id": "5af01330-05c2-4c5b-9830-2886711b2b5d",
+  "lang": "en",
+  "name": "Boros Recruit",
+  "collector_number": "243",
+  "mana_cost": "{R/W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Soldier",
+  "oracle_text": "({R/W} can be paid with either {R} or {W}.)\nFirst strike",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "468604f2-52e6-4bb1-8a4f-ad0851288cba",
+  "id": "647d3e06-93e6-4948-a3ec-6a00bdfc0f99",
+  "lang": "en",
+  "name": "Centaur Safeguard",
+  "collector_number": "244",
+  "mana_cost": "{2}{G/W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur Warrior",
+  "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nWhen this creature dies, you may gain 3 life.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1b6c67e5-5913-4db9-85d9-8dae57da02ee",
+  "id": "69b822aa-4144-400a-b993-f146cbeed54f",
+  "lang": "en",
+  "name": "Dimir Guildmage",
+  "collector_number": "245",
+  "mana_cost": "{U/B}{U/B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "({U/B} can be paid with either {U} or {B}.)\n{3}{U}: Target player draws a card. Activate only as a sorcery.\n{3}{B}: Target player discards a card. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "ec62aed5-b59b-4ba0-b265-a9c2a798ffb3",
+  "id": "16c9e772-5213-4c28-9b6c-1cfa6675ee8f",
+  "lang": "en",
+  "name": "Gaze of the Gorgon",
+  "collector_number": "246",
+  "mana_cost": "{3}{B/G}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "({B/G} can be paid with either {B} or {G}.)\nRegenerate target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "bb7389fa-ab01-4ca2-bd18-03cf5b4cedf6",
+  "id": "69ebb44b-bf3e-4b9e-b568-c20970bb969d",
+  "lang": "en",
+  "name": "Gleancrawler",
+  "collector_number": "247",
+  "mana_cost": "{3}{B/G}{B/G}{B/G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Insect Horror",
+  "oracle_text": "({B/G} can be paid with either {B} or {G}.)\nTrample\nAt the beginning of your end step, return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "46dad873-11f5-4269-8ec2-f126419fbd7d",
+  "id": "d91b994b-3cf2-43f7-8af6-7925e882208f",
+  "lang": "en",
+  "name": "Golgari Guildmage",
+  "collector_number": "248",
+  "mana_cost": "{B/G}{B/G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{4}{B}, Sacrifice a creature: Return target creature card from your graveyard to your hand.\n{4}{G}: Put a +1/+1 counter on target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4ad09b75-6d7a-46c7-95a2-d7f90995fdd1",
+  "id": "012a7f5d-f798-4030-86e3-05956487a383",
+  "lang": "en",
+  "name": "Lurking Informant",
+  "collector_number": "249",
+  "mana_cost": "{1}{U/B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "({U/B} can be paid with either {U} or {B}.)\n{2}, {T}: Look at the top card of target player's library. You may put that card into that player's graveyard.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f9bca7af-29b6-46ba-b847-56715d09d1da",
+  "id": "9d111510-ca7f-4127-b540-48265aa36311",
+  "lang": "en",
+  "name": "Master Warcraft",
+  "collector_number": "250",
+  "mana_cost": "{2}{R/W}{R/W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only before attackers are declared.\nYou choose which creatures attack this turn.\nYou choose which creatures block this turn and how those creatures block.",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "abd62af0-c17d-4f62-af15-9ea83037b990",
+  "id": "f8fa7566-6f7d-4c01-a442-ff7b38684de5",
+  "lang": "en",
+  "name": "Privileged Position",
+  "collector_number": "251",
+  "mana_cost": "{2}{G/W}{G/W}{G/W}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nOther permanents you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8fbdca3a-7aa3-4b5a-98d7-9168856045ac",
+  "id": "21061ce3-d098-4057-b341-c5db6ee1b6d4",
+  "lang": "en",
+  "name": "Selesnya Guildmage",
+  "collector_number": "252",
+  "mana_cost": "{G/W}{G/W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "{3}{G}: Create a 1/1 green Saproling creature token.\n{3}{W}: Creatures you control get +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b4b724bb-4c1c-4002-8eb8-bc8dd3f88e62",
+  "id": "7dbd0e3c-b26d-4080-b7cf-1c64fce09668",
+  "lang": "en",
+  "name": "Shadow of Doubt",
+  "collector_number": "253",
+  "mana_cost": "{U/B}{U/B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "({U/B} can be paid with either {U} or {B}.)\nPlayers can't search libraries this turn.\nDraw a card.",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "79cf9c52-56e0-4237-a595-ec07824e5eed",
+  "id": "b8fbdf87-2424-4fc2-904e-b1e5fef2a335",
+  "lang": "en",
+  "name": "Bloodletter Quill",
+  "collector_number": "254",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Put a blood counter on this artifact: Draw a card, then you lose 1 life for each blood counter on this artifact.\n{U}{B}: Remove a blood counter from this artifact.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "41c84665-1f99-40ab-aaca-1188649eb263",
+  "id": "1bae1f86-4639-4424-b47b-fdc826bf6e97",
+  "lang": "en",
+  "name": "Boros Signet",
+  "collector_number": "255",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Add {R}{W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1fd5e5e7-f23d-4891-86c4-268195ea09fc",
+  "id": "5bf42acc-d2d3-4165-b257-6885df2d1ba4",
+  "lang": "en",
+  "name": "Bottled Cloister",
+  "collector_number": "256",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of each opponent's upkeep, exile all cards from your hand face down.\nAt the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "5cd2fd32-4da2-40eb-b003-c0b9a9ec91c1",
+  "id": "47cbda17-d368-4dc3-b41c-95b146468b44",
+  "lang": "en",
+  "name": "Cloudstone Curio",
+  "collector_number": "257",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a nonartifact permanent you control enters, you may return another permanent you control that shares a permanent type with it to its owner's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "316c265b-67e2-48b3-aac8-07a898dbb20f",
+  "id": "c1b9f8c8-2927-4746-a540-dd3853b9a00e",
+  "lang": "en",
+  "name": "Crown of Convergence",
+  "collector_number": "258",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Play with the top card of your library revealed.\nAs long as the top card of your library is a creature card, creatures you control that share a color with that card get +1/+1.\n{G}{W}: Put the top card of your library on the bottom of your library.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6f5a86bf-caa7-48c9-a59f-b13fb483a9d4",
+  "id": "22ba776a-c959-4d15-aa36-9fba1fcb512d",
+  "lang": "en",
+  "name": "Cyclopean Snare",
+  "collector_number": "259",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Tap target creature, then return this artifact to its owner's hand.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7d881c57-0bd9-4c57-aa4a-b10808b86143",
+  "id": "9a9a1df5-a4e8-49a4-aebe-ca93894ccfcf",
+  "lang": "en",
+  "name": "Dimir Signet",
+  "collector_number": "260",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Add {U}{B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "24e48968-bfeb-4965-9e06-8b04397fcb53",
+  "id": "1b87dc27-3cea-4101-aec5-ca0b96978476",
+  "lang": "en",
+  "name": "Glass Golem",
+  "collector_number": "261",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1cf51f50-24e4-48d0-95b3-1dad3ffa4bf5",
+  "id": "be03b002-1a3e-4b21-bc23-7f5a9cedb74f",
+  "lang": "en",
+  "name": "Golgari Signet",
+  "collector_number": "262",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Add {B}{G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fe8b7835-a9b2-4a8d-964a-471430f1d143",
+  "id": "7c411784-fe96-42c0-baaa-36616d2be0b3",
+  "lang": "en",
+  "name": "Grifter's Blade",
+  "collector_number": "263",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Flash\nAs this Equipment enters, choose a creature you control it could be attached to. If you do, it enters attached to that creature.\nEquipped creature gets +1/+1.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "6ef46fd7-82db-45d3-b02e-7312384577f3",
+  "id": "5e2c5f0a-755f-4d4f-b5f8-a938562797f9",
+  "lang": "en",
+  "name": "Junktroller",
+  "collector_number": "264",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "Defender\n{T}: Put target card from a graveyard on the bottom of its owner's library.",
+  "power": "0",
+  "toughness": "6",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8460abd9-ab5d-4a7e-8132-185b4a310190",
+  "id": "132551d3-ef8e-4ed0-a363-53db4f0621f0",
+  "lang": "en",
+  "name": "Leashling",
+  "collector_number": "265",
+  "mana_cost": "{6}",
+  "cmc": 6.0,
+  "type_line": "Artifact Creature — Dog",
+  "oracle_text": "Put a card from your hand on top of your library: Return this creature to its owner's hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "7b175a33-a05c-49fa-802a-36f7013c892a",
+  "id": "1dc3aa88-2555-4862-a771-e9d5b9eab3ad",
+  "lang": "en",
+  "name": "Nullstone Gargoyle",
+  "collector_number": "266",
+  "mana_cost": "{9}",
+  "cmc": 9.0,
+  "type_line": "Artifact Creature — Gargoyle",
+  "oracle_text": "Flying\nWhenever the first noncreature spell of a turn is cast, counter that spell.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f2103ab8-a183-4db8-98dd-4146217b5125",
+  "id": "cc316f1e-84ce-4013-a150-d537f964a604",
+  "lang": "en",
+  "name": "Pariah's Shield",
+  "collector_number": "267",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "All damage that would be dealt to you is dealt to equipped creature instead.\nEquip {3}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a742308c-4047-487f-b95b-0fa5bec2f09a",
+  "id": "9196f43e-f905-4e83-8e47-9d8fd53a4c9f",
+  "lang": "en",
+  "name": "Peregrine Mask",
+  "collector_number": "268",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has defender, flying, and first strike.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fef502af-6e79-4c55-a86a-b45adb3fc64a",
+  "id": "889bab2c-d383-4a04-9f93-d507ba1973d9",
+  "lang": "en",
+  "name": "Plague Boiler",
+  "collector_number": "269",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, put a plague counter on this artifact.\n{1}{B}{G}: Put a plague counter on this artifact or remove a plague counter from it.\nWhen this artifact has three or more plague counters on it, sacrifice it. If you do, destroy all nonland permanents.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1436dd81-496e-42a5-b210-fb5b9cdf073f",
+  "id": "8296d86a-2c79-43c8-8a1c-1d4bb600bc6b",
+  "lang": "en",
+  "name": "Selesnya Signet",
+  "collector_number": "270",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Add {G}{W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "511b1174-8ef7-4d17-93de-01b9b81bda6a",
+  "id": "1b7209e2-8e62-40aa-ad84-16c6ad52fd69",
+  "lang": "en",
+  "name": "Spectral Searchlight",
+  "collector_number": "271",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Choose a player. That player adds one mana of any color they choose.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "d1421070-a3cc-4af3-bf91-0f97372f4161",
+  "id": "c8d5e027-aa74-444b-a945-1bafa9bdec4c",
+  "lang": "en",
+  "name": "Sunforger",
+  "collector_number": "272",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +4/+0.\n{R}{W}, Unattach this Equipment: Search your library for a red or white instant card with mana value 4 or less and cast that card without paying its mana cost. Then shuffle.\nEquip {3}",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "9e7ade56-ab68-42ab-8a6f-bc38957f1563",
+  "id": "05c4b07f-c6ed-4a92-aab3-54ee6adfb793",
+  "lang": "en",
+  "name": "Terrarion",
+  "collector_number": "273",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{2}, {T}, Sacrifice this artifact: Add two mana in any combination of colors.\nWhen this artifact is put into a graveyard from the battlefield, draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "4573f044-7011-412e-81bd-ae8d0c21283b",
+  "id": "76554c65-edea-48b0-b3a5-483dfe80eaac",
+  "lang": "en",
+  "name": "Voyager Staff",
+  "collector_number": "274",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, Sacrifice this artifact: Exile target creature. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "8fa3ac81-3dfe-4565-be99-5554f7597b4b",
+  "id": "7dfe3f03-078f-44fb-89cd-efa3ebfaf637",
+  "lang": "en",
+  "name": "Boros Garrison",
+  "collector_number": "275",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {R}{W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "378a1d57-e2f1-4b84-9692-1564602e9e99",
+  "id": "df3c3d56-8291-407e-87a1-94b7d12811fd",
+  "lang": "en",
+  "name": "Dimir Aqueduct",
+  "collector_number": "276",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {U}{B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "67b2cd0c-ecc8-4129-b1ac-820c9924190c",
+  "id": "2d3c85e2-58a5-4469-85ea-7e89268f310c",
+  "lang": "en",
+  "name": "Duskmantle, House of Shadow",
+  "collector_number": "277",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{U}{B}, {T}: Target player mills a card.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "1b301478-b14f-4ef8-94e6-9647d582eabe",
+  "id": "104364d5-ede8-4ac5-900f-19947f51bbc1",
+  "lang": "en",
+  "name": "Golgari Rot Farm",
+  "collector_number": "278",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {B}{G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "975ec9a3-6f20-4177-8211-82526e092538",
+  "id": "fce07335-cc78-4683-b2f0-9c98a06ea1d8",
+  "lang": "en",
+  "name": "Overgrown Tomb",
+  "collector_number": "279",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Forest",
+  "oracle_text": "({T}: Add {B} or {G}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "45181cb8-2090-4471-ba90-e5a8f04d525f",
+  "id": "168ef687-5797-4b45-b75b-393d8117cebd",
+  "lang": "en",
+  "name": "Sacred Foundry",
+  "collector_number": "280",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Mountain Plains",
+  "oracle_text": "({T}: Add {R} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "00ef1c55-dea1-4564-bd57-66de86cba4df",
+  "id": "c5e51787-f9c9-4926-9df1-a384a3092676",
+  "lang": "en",
+  "name": "Selesnya Sanctuary",
+  "collector_number": "281",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {G}{W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a9f8344c-1705-4254-81d6-aa05e0c69c29",
+  "id": "a8a69f7b-be68-43f7-b1ed-df528bde74e5",
+  "lang": "en",
+  "name": "Sunhome, Fortress of the Legion",
+  "collector_number": "282",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}{R}{W}, {T}: Target creature gains double strike until end of turn.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf",
+  "id": "5cf3ba87-93a0-44db-83d9-92e23a677a62",
+  "lang": "en",
+  "name": "Svogthos, the Restless Tomb",
+  "collector_number": "283",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "f413a83d-a40d-434c-b20a-4c707c0527fa",
+  "id": "794a2b79-8c55-4423-8843-7e6e96f84071",
+  "lang": "en",
+  "name": "Temple Garden",
+  "collector_number": "284",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Plains",
+  "oracle_text": "({T}: Add {G} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "88fb9e82-28b9-4275-a1e2-cb3a9bfda127",
+  "id": "afc35026-a29e-4fb0-931f-5e90faf41802",
+  "lang": "en",
+  "name": "Vitu-Ghazi, the City-Tree",
+  "collector_number": "285",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}{G}{W}, {T}: Create a 1/1 green Saproling creature token.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "fc9ec820-4245-4a96-b009-5308a818ca58",
+  "id": "139b90cd-8272-457a-be32-1298145345be",
+  "lang": "en",
+  "name": "Watery Grave",
+  "collector_number": "286",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Island Swamp",
+  "oracle_text": "({T}: Add {U} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "3d8d3cd4-0f5f-4424-82ee-d8ba81da47fd",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "287",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "db6c8056-f155-434c-a4cb-a532a4707245",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "291",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "2755f9f7-95f9-4907-8ec9-21853eb376f4",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "295",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "dad3662a-f7b4-45d5-a35e-fc6c38474692",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "299",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "706be1bd-720d-4e74-b71f-568081afcab1",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "303",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "rav",
+  "set_name": "Ravnica: City of Guilds"
+ }
+]

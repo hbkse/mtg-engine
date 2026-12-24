@@ -1,0 +1,110 @@
+{
+  "oracle_id": "64418e1f-4fb1-4029-a31e-135b2d2c0ab9",
+  "name": "Slay",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Color": [
+                      "Green"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "Restriction": {
+                            "filter": {
+                              "zone": "Any",
+                              "all": [
+                                {
+                                  "Source": "WhatItsAbout"
+                                }
+                              ]
+                            },
+                            "restriction": "CantBeRegenerated"
+                          }
+                        }
+                      }
+                    ],
+                    "about": {
+                      "Target": 0
+                    }
+                  }
+                },
+                {
+                  "Destroy": {
+                    "Target": 0
+                  }
+                }
+              ]
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

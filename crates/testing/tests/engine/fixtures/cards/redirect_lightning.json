@@ -1,0 +1,85 @@
+{
+  "oracle_id": "c62b5c22-e058-436f-9575-a01cb2112829",
+  "name": "Redirect Lightning",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [
+    "Lesson"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "LifeOrPay": {
+          "life": 5,
+          "mana": {
+            "symbols": [
+              {
+                "Generic": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "AnyOf": [
+                {
+                  "Object": {
+                    "zone": "Stack",
+                    "all": [
+                      "WithSingleTarget"
+                    ]
+                  }
+                },
+                {
+                  "StackAbility": {
+                    "controller": "Any",
+                    "triggered_only": false,
+                    "single_target": true
+                  }
+                }
+              ]
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "ChangeTargetOfTarget": {
+            "target": 0
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

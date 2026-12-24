@@ -1,0 +1,62 @@
+{
+  "oracle_id": "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+  "name": "Burning Wish",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "FromOutsideGame": {
+                "filter": {
+                  "zone": "Any",
+                  "all": [
+                    {
+                      "Type": [
+                        "Sorcery"
+                      ]
+                    }
+                  ]
+                },
+                "to": "Hand"
+              }
+            },
+            {
+              "Exile": {
+                "what": "This",
+                "until_source_leaves": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

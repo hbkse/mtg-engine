@@ -1,0 +1,6865 @@
+[
+ {
+  "oracle_id": "eecb3047-a563-441a-9175-200421981ac3",
+  "id": "9c017fa9-7021-417a-9c2e-3df409644fcf",
+  "lang": "en",
+  "name": "Ugin, the Spirit Dragon",
+  "collector_number": "1",
+  "mana_cost": "{8}",
+  "cmc": 8.0,
+  "type_line": "Legendary Planeswalker — Ugin",
+  "oracle_text": "+2: Ugin deals 3 damage to any target.\n−X: Exile each permanent with mana value X or less that's one or more colors.\n−10: You gain 7 life, draw seven cards, then put up to seven permanent cards from your hand onto the battlefield.",
+  "loyalty": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6a0419c3-4bfa-46c1-932b-fe10f2fa2ad7",
+  "id": "c392a7e5-6ff5-4c2f-9590-f8811a724f44",
+  "lang": "en",
+  "name": "Alpine Watchdog",
+  "collector_number": "2",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5a898412-5b1e-4217-ac78-5b4099ed8e16",
+  "id": "e8cca776-b0e4-4cd2-815f-36c1f86cf497",
+  "lang": "en",
+  "name": "Angelic Ascension",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature or planeswalker. Its controller creates a 4/4 white Angel creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "61859443-e298-41c7-a179-6e6554de91c9",
+  "id": "9c977c67-b0c0-40b0-b129-28de094aaf40",
+  "lang": "en",
+  "name": "Anointed Chorister",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\n{4}{W}: This creature gets +3/+3 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8c601628-b1ed-467b-ba92-8572343147f8",
+  "id": "c5b57247-81cc-44ec-b5a9-0702111a98a8",
+  "lang": "en",
+  "name": "Aven Gagglemaster",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Warrior",
+  "oracle_text": "Flying\nWhen this creature enters, you gain 2 life for each creature you control with flying.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0e11792b-7fe5-4208-aa0b-e5d09b2b65fe",
+  "id": "4bd3014b-94bb-4a9f-92cf-239a2dcc7e97",
+  "lang": "en",
+  "name": "Baneslayer Angel",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, first strike, lifelink, protection from Demons and from Dragons",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "497d7ab8-07f1-4c8a-a45a-52b9a4d9400f",
+  "id": "98c85699-2daf-4e87-a3be-465d02bd64bb",
+  "lang": "en",
+  "name": "Basri Ket",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Basri",
+  "oracle_text": "+1: Put a +1/+1 counter on up to one target creature. It gains indestructible until end of turn.\n−2: Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are tapped and attacking.\n−6: You get an emblem with \"At the beginning of combat on your turn, create a 1/1 white Soldier creature token, then put a +1/+1 counter on each creature you control.\"",
+  "loyalty": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "92c824da-2351-43bd-9fa0-d09709ad8205",
+  "id": "08d1dd97-2675-4953-ab95-d47d23abfe05",
+  "lang": "en",
+  "name": "Basri's Acolyte",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Cleric",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhen this creature enters, put a +1/+1 counter on each of up to two other target creatures you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
+  "id": "74b1eae0-1bf8-4922-a9e3-45c01ece9005",
+  "lang": "en",
+  "name": "Basri's Lieutenant",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Vigilance, protection from multicolored\nWhen this creature enters, put a +1/+1 counter on target creature you control.\nWhenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "68281e06-64e3-490b-8691-8f4169614ec0",
+  "id": "c2e6fdc0-bdd4-4bba-b8f1-bbc8dfad038e",
+  "lang": "en",
+  "name": "Basri's Solidarity",
+  "collector_number": "10",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on each creature you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "81f5c70f-fbb1-4b3a-a048-1f4602adfa0e",
+  "id": "46666fba-d4a7-4687-8747-a42e4c6d853e",
+  "lang": "en",
+  "name": "Celestial Enforcer",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{1}{W}, {T}: Tap target creature. Activate only if you control a creature with flying.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "93c35f9e-3346-4269-b1af-df9f216bfd7a",
+  "id": "600d3517-e370-47ae-ac4f-c7ef8995a89c",
+  "lang": "en",
+  "name": "Concordia Pegasus",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+  "id": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+  "lang": "en",
+  "name": "Containment Priest",
+  "collector_number": "13",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d3de6b36-c631-4b52-b16b-0749a347d73d",
+  "id": "ff87a671-054f-4357-8a62-450d36559a1b",
+  "lang": "en",
+  "name": "Daybreak Charger",
+  "collector_number": "14",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "When this creature enters, target creature gets +2/+0 until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f8c2d9c5-6fe6-4698-9972-83cdd625d94b",
+  "id": "5c23869b-c99a-49dd-9e29-fcc0eb63fad1",
+  "lang": "en",
+  "name": "Defiant Strike",
+  "collector_number": "15",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+0 until end of turn.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e3ca6b70-01d2-44e9-937a-a2d50bbf9d10",
+  "id": "c3de35fd-425d-46b8-bc7d-c2f05d86858d",
+  "lang": "en",
+  "name": "Dub",
+  "collector_number": "16",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and is a Knight in addition to its other types. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2b2d76f5-4c9b-49dc-b202-68095e2d9b29",
+  "id": "8e742d49-e6f0-4016-ba4c-11878fad89cb",
+  "lang": "en",
+  "name": "Faith's Fetters",
+  "collector_number": "17",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e2106eba-15f5-42b5-b797-6582ae94f3de",
+  "id": "fb4733e6-6fe2-4460-ac9f-82feb583d790",
+  "lang": "en",
+  "name": "Falconer Adept",
+  "collector_number": "18",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, create a 1/1 white Bird creature token with flying that's tapped and attacking.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2038f505-7b03-4c63-bc44-c5139729dd05",
+  "id": "73148b3b-73d3-4f57-8b67-1e91fbe112b9",
+  "lang": "en",
+  "name": "Feat of Resistance",
+  "collector_number": "19",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1758e102-22da-4cb3-98d5-76f7501d026d",
+  "id": "d2e3b99c-e48e-4f4d-ba7a-e9218137b432",
+  "lang": "en",
+  "name": "Gale Swooper",
+  "collector_number": "20",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying\nWhen this creature enters, target creature gains flying until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+  "id": "17d154d3-7ae5-43ff-9978-d974285e2c89",
+  "lang": "en",
+  "name": "Glorious Anthem",
+  "collector_number": "21",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control get +1/+1.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7cab62dc-a256-4da8-a3ea-b3903ec37077",
+  "id": "6ea1ee60-5644-4f78-913d-32c36065957f",
+  "lang": "en",
+  "name": "Griffin Aerie",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, if you gained 3 or more life this turn, create a 2/2 white Griffin creature token with flying.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6b946317-8a66-41b7-b902-308784d69b90",
+  "id": "4d60e84e-be05-49da-9720-4225abe9d003",
+  "lang": "en",
+  "name": "Idol of Endurance",
+  "collector_number": "23",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.\n{1}{W}, {T}: Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "dce4d65f-cb91-48a2-a2a7-013e73dfb667",
+  "id": "032f6c5a-8d88-4a55-a54b-28df42d801e1",
+  "lang": "en",
+  "name": "Legion's Judgment",
+  "collector_number": "24",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature with power 4 or greater.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "64c54c9f-0550-41e2-a44a-5892a199f670",
+  "id": "d5f80411-0a95-4e0a-b7a8-af23ddf385cc",
+  "lang": "en",
+  "name": "Light of Promise",
+  "collector_number": "25",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8b6e2feb-9e8f-4912-ada0-1614502d9813",
+  "id": "31a500e6-01f5-4a3a-8839-68b9b515e919",
+  "lang": "en",
+  "name": "Makeshift Battalion",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Battalion — Whenever this creature and at least two other creatures attack, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Battalion"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cbcb6d9a-6ae5-4bcd-8013-2b657553764a",
+  "id": "9b4e628f-5fc5-4c17-a07d-448d361d7e7c",
+  "lang": "en",
+  "name": "Mangara, the Diplomat",
+  "collector_number": "27",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "Lifelink\nWhenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planeswalkers you control, draw a card.\nWhenever an opponent casts their second spell each turn, draw a card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "236e1f57-7ef5-455a-82a6-8ff6b85d8849",
+  "id": "e70b7a73-484e-48f1-944c-3d38866cdc20",
+  "lang": "en",
+  "name": "Nine Lives",
+  "collector_number": "28",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Hexproof\nIf a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment.\nWhen there are nine or more incarnation counters on this enchantment, exile it.\nWhen this enchantment leaves the battlefield, you lose the game.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3701ed34-a97c-4d7b-a15a-4faec02ef24b",
+  "id": "a8b94bc1-68d1-41dc-914c-a33ecb9aeb49",
+  "lang": "en",
+  "name": "Pack Leader",
+  "collector_number": "29",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Other Dogs you control get +1/+1.\nWhenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "48a53d6e-0320-4b9c-b692-6d0fc00e46cc",
+  "id": "3f602ecc-c264-4f3e-adeb-d0186668653e",
+  "lang": "en",
+  "name": "Rambunctious Mutt",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "When this creature enters, destroy target artifact or enchantment an opponent controls.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b1385b03-cb4b-4812-857f-7421f1df39af",
+  "id": "a3bd4bce-8ab0-40b9-aad7-7d57a011bb0b",
+  "lang": "en",
+  "name": "Revitalize",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 3 life.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "14cefb15-d833-4c70-80c9-f2d34b6c846b",
+  "id": "61296b2d-4e5c-419a-8775-4e6af902c7b1",
+  "lang": "en",
+  "name": "Runed Halo",
+  "collector_number": "32",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "As this enchantment enters, choose a card name.\nYou have protection from the chosen card name. (You can't be targeted, dealt damage, or enchanted by anything with that name.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1818b0b1-0104-4673-9be8-acfc773ef87d",
+  "id": "34a5478a-1a2c-4117-b543-da083ed2b562",
+  "lang": "en",
+  "name": "Sanctum of Tranquil Light",
+  "collector_number": "33",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "{5}{W}: Tap target creature. This ability costs {1} less to activate for each Shrine you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d03dbb60-e32b-4b74-ae8a-73d428d344cd",
+  "id": "feb59931-8941-46fb-8e1c-f80ff3730dd9",
+  "lang": "en",
+  "name": "Seasoned Hallowblade",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Discard a card: Tap this creature. It gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d6a9746c-eba5-4735-aec1-e70edba2c686",
+  "id": "d6467d96-e43a-4b1e-b6ce-578d991077b5",
+  "lang": "en",
+  "name": "Secure the Scene",
+  "collector_number": "35",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target nonland permanent. Its controller creates a 1/1 white Soldier creature token.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "49dc3434-2501-4788-84f2-93e55730f67c",
+  "id": "6911759c-7177-402c-a95a-f9f46efaf521",
+  "lang": "en",
+  "name": "Selfless Savior",
+  "collector_number": "36",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Sacrifice this creature: Another target creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "12dd664c-a279-4adc-b6cb-bec22eedca5c",
+  "id": "7a0ffa89-e6ee-466c-8edc-dd24c8b52e80",
+  "lang": "en",
+  "name": "Siege Striker",
+  "collector_number": "37",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)\nWhenever this creature attacks, you may tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e4bacf1b-0a45-4c73-857d-dffadb7e6fa5",
+  "id": "1f44b96a-8498-414a-a4ac-54c80dfa9f23",
+  "lang": "en",
+  "name": "Speaker of the Heavens",
+  "collector_number": "38",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Vigilance, lifelink (Attacking doesn't cause this creature to tap. Damage dealt by this creature also causes you to gain that much life.)\n{T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life more than your starting life total and only as a sorcery.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0a1a0911-dcd5-4a2f-8deb-abb5b273b0fb",
+  "id": "db17f25a-32d1-469b-bb5f-f1761e227990",
+  "lang": "en",
+  "name": "Staunch Shieldmate",
+  "collector_number": "39",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dwarf Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5820d760-8ed7-4abf-a959-c06ed86a3730",
+  "id": "a90c1ad0-83bd-471c-8d4c-e65bc2abaa18",
+  "lang": "en",
+  "name": "Swift Response",
+  "collector_number": "40",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c19f3f00-2c7b-4e85-a034-e65760d9cc13",
+  "id": "3b43d7bc-173c-41eb-bba9-a9d94dcfc5fa",
+  "lang": "en",
+  "name": "Tempered Veteran",
+  "collector_number": "41",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{W}, {T}: Put a +1/+1 counter on target creature with a +1/+1 counter on it.\n{4}{W}{W}, {T}: Put a +1/+1 counter on target creature.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4b5f30a6-b0fb-4dcb-85d5-1db1bba73737",
+  "id": "aa01cb8c-f080-456b-a91a-f1d7943a70b2",
+  "lang": "en",
+  "name": "Valorous Steed",
+  "collector_number": "42",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, create a 2/2 white Knight creature token with vigilance.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c7c241f2-d3cc-4032-a9da-149de73c2539",
+  "id": "17b59819-4746-4c67-b6e5-4157d498a065",
+  "lang": "en",
+  "name": "Vryn Wingmare",
+  "collector_number": "43",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying\nNoncreature spells cost {1} more to cast.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7616dacf-44e2-4b03-b120-875cc2e50ea5",
+  "id": "f234999b-54e9-40f5-a537-7d6ce169c710",
+  "lang": "en",
+  "name": "Warded Battlements",
+  "collector_number": "44",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nAttacking creatures you control get +1/+0.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f98f7cb7-90ca-41e7-9f1d-8054931ecf0e",
+  "id": "cb078fbb-beb9-4c0b-be93-ed1e73e6f8d8",
+  "lang": "en",
+  "name": "Barrin, Tolarian Archmage",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "When Barrin enters, return up to one other target creature or planeswalker to its owner's hand.\nAt the beginning of your end step, if a permanent was put into your hand from the battlefield this turn, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7",
+  "id": "59e14910-ee2e-49ae-855e-46a8ab6cad82",
+  "lang": "en",
+  "name": "Cancel",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2dc59566-10cb-468a-b6a2-17d6c0186e6d",
+  "id": "f5ed9f08-56e8-4e24-aae2-05270d7c1ba8",
+  "lang": "en",
+  "name": "Capture Sphere",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5cfd73ab-8509-4e4b-9704-68d8dad3b301",
+  "id": "b33ba0a8-04e9-4df6-af20-a3ca4470cdcc",
+  "lang": "en",
+  "name": "Discontinuity",
+  "collector_number": "48",
+  "mana_cost": "{3}{U}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "During your turn, this spell costs {2}{U}{U} less to cast.\nEnd the turn. (Exile all spells and abilities from the stack, including this card. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2f94cb83-1f48-4293-b219-67830c074aeb",
+  "id": "d3bc7176-abe0-47cf-a242-cf22a1f590be",
+  "lang": "en",
+  "name": "Enthralling Hold",
+  "collector_number": "49",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nYou can't choose an untapped creature as this spell's target as you cast it.\nYou control enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a7865331-4c53-46db-b2d7-7e5cb21b6b9d",
+  "id": "8f14abb0-0e9f-448e-85d7-6cb71f756c56",
+  "lang": "en",
+  "name": "Frantic Inventory",
+  "collector_number": "50",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw a card, then draw cards equal to the number of cards named Frantic Inventory in your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "382097b3-f753-493c-bde4-101c0538feb4",
+  "id": "393fc485-d3c1-4826-933d-89f66df769d4",
+  "lang": "en",
+  "name": "Frost Breath",
+  "collector_number": "51",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fe168bf1-f626-460c-890b-1ce758af01fc",
+  "id": "2810631f-c55c-4947-a26f-4d3ce76024b3",
+  "lang": "en",
+  "name": "Ghostly Pilferer",
+  "collector_number": "52",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit Rogue",
+  "oracle_text": "Whenever this creature becomes untapped, you may pay {2}. If you do, draw a card.\nWhenever an opponent casts a spell from anywhere other than their hand, draw a card.\nDiscard a card: This creature can't be blocked this turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "dfbd5ad1-0f68-4219-95c4-98f674f321be",
+  "id": "a188164c-01fe-4980-83a5-91d14e218cf5",
+  "lang": "en",
+  "name": "Jeskai Elder",
+  "collector_number": "53",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "98deac9e-28ea-4d11-8d75-833bf6d66e6e",
+  "id": "cce6289e-f665-4faa-8285-c843447f3e52",
+  "lang": "en",
+  "name": "Keen Glidemaster",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{2}{U}: Target creature gains flying until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "eb0e6f63-2861-4392-ac0e-64380fbbd8ae",
+  "id": "cb33529b-80bd-4f52-94cc-d8371c53ad75",
+  "lang": "en",
+  "name": "Library Larcenist",
+  "collector_number": "55",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "Whenever this creature attacks, draw a card.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d799a2c4-628a-45da-b9ca-0337c46e3e14",
+  "id": "64832674-beb1-446e-b2f7-8a5e271139a5",
+  "lang": "en",
+  "name": "Lofty Denial",
+  "collector_number": "56",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {1}. If you control a creature with flying, counter that spell unless its controller pays {4} instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e08c71aa-d35c-4c20-b4db-ae9d36ee3169",
+  "id": "033afbd5-9937-4957-98ba-48e469a490bb",
+  "lang": "en",
+  "name": "Miscast",
+  "collector_number": "57",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or sorcery spell unless its controller pays {3}.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "863a5ddb-2d66-4a07-bafc-38290776d5c0",
+  "id": "d961c441-b76b-4bd8-b510-a3e073207a1b",
+  "lang": "en",
+  "name": "Mistral Singer",
+  "collector_number": "58",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Siren",
+  "oracle_text": "Flying\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+  "id": "323db259-d35e-467d-9a46-4adcb2fc107c",
+  "lang": "en",
+  "name": "Opt",
+  "collector_number": "59",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6de2d53c-06e3-4c56-a5cf-c9cb2db42527",
+  "id": "b1501118-5837-49b5-9446-0bc3032035ca",
+  "lang": "en",
+  "name": "Pursued Whale",
+  "collector_number": "60",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Whale",
+  "oracle_text": "When this creature enters, each opponent creates a 1/1 red Pirate creature token with \"This token can't block\" and \"Creatures you control attack each combat if able.\"\nSpells your opponents cast that target this creature cost {3} more to cast.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7d5dfa6b-f685-4925-b93a-ae5815a3c0a7",
+  "id": "da367981-9d6f-419f-9f58-f969b6183336",
+  "lang": "en",
+  "name": "Rain of Revelation",
+  "collector_number": "61",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards, then discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e5c4ed40-5069-4606-81f2-59dcfa1345bd",
+  "id": "5360fe8c-41b0-4409-b03e-072f129fb352",
+  "lang": "en",
+  "name": "Read the Tides",
+  "collector_number": "62",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Draw three cards.\n• Return up to two target creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "bb27bfdf-fe8d-45bd-ad62-8118dce06eda",
+  "id": "b832abcc-9ffd-47bf-827a-01b303c610ee",
+  "lang": "en",
+  "name": "Rewind",
+  "collector_number": "63",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Untap up to four lands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cc261487-060f-47e6-ac5e-a204254058b3",
+  "id": "d5acb8ef-5a57-4d10-b59c-2dbf84635084",
+  "lang": "en",
+  "name": "Riddleform",
+  "collector_number": "64",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast a noncreature spell, you may have this enchantment become a 3/3 Sphinx creature with flying in addition to its other types until end of turn.\n{2}{U}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0d5eb0b9-9b08-4d26-b141-a9d612a680a6",
+  "id": "8cbac0e4-f79f-476d-b410-d19ab3696606",
+  "lang": "en",
+  "name": "Roaming Ghostlight",
+  "collector_number": "65",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nWhen this creature enters, return up to one target non-Spirit creature to its owner's hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e51680d1-3e6c-4d1b-9705-36f73d7328cf",
+  "id": "b19de7a5-c291-405b-a2e6-8d3ac56e6570",
+  "lang": "en",
+  "name": "Rookie Mistake",
+  "collector_number": "66",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gets +0/+2 and another target creature gets -2/-0.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "306549ad-84c7-4983-840b-9663799e9f40",
+  "id": "c82be2ca-8350-4cf5-83b6-e8b60a9e21c6",
+  "lang": "en",
+  "name": "Rousing Read",
+  "collector_number": "67",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw two cards, then discard a card.\nEnchanted creature gets +1/+1 and has flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1cd1e3a8-e09d-4b61-8244-92b317132d6a",
+  "id": "80b2fb65-5868-4cab-b45d-e103558ce7dc",
+  "lang": "en",
+  "name": "Sanctum of Calm Waters",
+  "collector_number": "68",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "At the beginning of your first main phase, you may draw X cards, where X is the number of Shrines you control. If you do, discard a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b23c1f40-291d-43b3-971d-97ded8b367cb",
+  "id": "91af15cc-fdd5-4d72-a53a-314fa5353527",
+  "lang": "en",
+  "name": "See the Truth",
+  "collector_number": "69",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. If this spell was cast from anywhere other than your hand, put each of those cards into your hand instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7a1e4880-9abb-4018-84bd-91b5ec702c51",
+  "id": "7a5a88e3-e73c-4b34-a645-06fe27e68cee",
+  "lang": "en",
+  "name": "Shacklegeist",
+  "collector_number": "70",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.\nTap two untapped Spirits you control: Tap target creature you don't control.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "dc3073fc-dc23-426e-b867-fee5dd99fe25",
+  "id": "59d38ef7-5017-4ea3-b97f-a8fe12d03e98",
+  "lang": "en",
+  "name": "Shipwreck Dowser",
+  "collector_number": "71",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, return target instant or sorcery card from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3a124fe5-f525-43e5-9746-501c68a98330",
+  "id": "6d42d3dd-29df-44a1-89b8-994761eda77d",
+  "lang": "en",
+  "name": "Spined Megalodon",
+  "collector_number": "72",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Shark",
+  "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever this creature attacks, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hexproof",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ea43fd04-e9fa-42fb-ba20-22dcc21c6c43",
+  "id": "0540ee72-6370-4f70-9526-6f441b3cac1e",
+  "lang": "en",
+  "name": "Stormwing Entity",
+  "collector_number": "73",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This spell costs {2}{U} less to cast if you've cast an instant or sorcery spell this turn.\nFlying\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, scry 2.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying",
+   "Prowess"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "56148ae7-a9df-4771-8d53-d9ffb815c884",
+  "id": "ad1bcb44-a562-4f66-b862-6d0ef3546ab4",
+  "lang": "en",
+  "name": "Sublime Epiphany",
+  "collector_number": "74",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one or more —\n• Counter target spell.\n• Counter target activated or triggered ability.\n• Return target nonland permanent to its owner's hand.\n• Create a token that's a copy of target creature you control.\n• Target player draws a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e802fb53-7cf5-46bc-8a0b-f99cf5c20f74",
+  "id": "9c0c61e3-9f3d-4e7f-9046-0ea336dd8a2d",
+  "lang": "en",
+  "name": "Teferi, Master of Time",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Teferi",
+  "oracle_text": "You may activate loyalty abilities of Teferi on any player's turn any time you could cast an instant.\n+1: Draw a card, then discard a card.\n−3: Target creature you don't control phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)\n−10: Take two extra turns after this one.",
+  "loyalty": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1c9e1f75-73f0-4846-b53f-458a0984b1bb",
+  "id": "c38d1722-96b0-4756-9da9-fe18b1c80649",
+  "lang": "en",
+  "name": "Teferi's Ageless Insight",
+  "collector_number": "76",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e84f1727-ce01-44be-aebf-8a0c4e032c9a",
+  "id": "5449d71c-5c1b-44c6-9407-0212aa3c3e3a",
+  "lang": "en",
+  "name": "Teferi's Protege",
+  "collector_number": "77",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{1}{U}, {T}: Draw a card, then discard a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c6b94e03-61c0-4077-b3da-a70795e97278",
+  "id": "c26450d4-125f-423d-b074-3c959460c242",
+  "lang": "en",
+  "name": "Teferi's Tutelage",
+  "collector_number": "78",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, draw a card, then discard a card.\nWhenever you draw a card, target opponent mills two cards. (They put the top two cards of their library into their graveyard.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8d83dfb3-5662-4109-b465-bf5f257e58a5",
+  "id": "dee1d595-a998-4652-931f-a1a72446f3a6",
+  "lang": "en",
+  "name": "Tide Skimmer",
+  "collector_number": "79",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhenever you attack with two or more creatures with flying, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "846887e4-744f-44ce-9110-d09680b11e95",
+  "id": "c2776694-6183-498d-9a38-e4c5c9e78179",
+  "lang": "en",
+  "name": "Tolarian Kraken",
+  "collector_number": "80",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Kraken",
+  "oracle_text": "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature.",
+  "power": "4",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e4a68bb3-5a79-4764-8223-acddd16fb660",
+  "id": "0360d27b-37e1-4e00-9cfc-b574efc38ea0",
+  "lang": "en",
+  "name": "Tome Anima",
+  "collector_number": "81",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This creature can't be blocked as long as you've drawn two or more cards this turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c387f46f-ad91-4964-8dc6-acefe537fe3c",
+  "id": "2dc0bafd-debc-4b62-9fe0-56b4aad02484",
+  "lang": "en",
+  "name": "Unsubstantiate",
+  "collector_number": "82",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target spell or creature to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1d07856b-d9ef-418c-bd06-3888dbcaddf4",
+  "id": "a52e90c0-b012-4ce5-8462-1e33c7143de5",
+  "lang": "en",
+  "name": "Vodalian Arcanist",
+  "collector_number": "83",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "{T}: Add {C}. Spend this mana only to cast an instant or sorcery spell.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3a19a959-ea83-404b-89f7-e5dbf4cb7995",
+  "id": "abb47990-a5a9-4a22-a8bb-d229b17132c6",
+  "lang": "en",
+  "name": "Waker of Waves",
+  "collector_number": "84",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Whale",
+  "oracle_text": "Creatures your opponents control get -1/-0.\n{1}{U}, Discard this card: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "35dfe1c7-48ab-436f-9a6e-44835ea01cf9",
+  "id": "6ac0f66a-213f-463e-8ebb-35ff5940ea06",
+  "lang": "en",
+  "name": "Wall of Runes",
+  "collector_number": "85",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender",
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "abc519b8-82de-4559-be03-ddb1ddaab993",
+  "id": "348955a0-e988-48d7-a6a0-a8045fcffd25",
+  "lang": "en",
+  "name": "Wishcoin Crab",
+  "collector_number": "86",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4e698713-6203-44f2-b438-1b26b951536d",
+  "id": "6e4c9574-1ee3-461e-848f-8f02c6a8b7ee",
+  "lang": "en",
+  "name": "Alchemist's Gift",
+  "collector_number": "87",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +1/+1 and gains your choice of deathtouch or lifelink until end of turn. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it. Damage dealt by a creature with lifelink also causes its controller to gain that much life.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "62c240ac-f2dd-4e39-9e82-50307efa833e",
+  "id": "83437022-ba00-4370-83c2-ce1260336fcc",
+  "lang": "en",
+  "name": "Archfiend's Vessel",
+  "collector_number": "88",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhen this creature enters, if it entered from your graveyard or you cast it from your graveyard, exile it. If you do, create a 5/5 black Demon creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "47258c3e-b4a7-466d-9464-3924f75d9293",
+  "id": "7a3f8bc2-ef66-474f-92a3-9c4df1670cec",
+  "lang": "en",
+  "name": "Bad Deal",
+  "collector_number": "89",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You draw two cards and each opponent discards two cards. Each player loses 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "065b8e5e-874e-4de3-9f12-41e4b1604561",
+  "id": "28ff52a2-4223-4551-b388-b4dd21cc1437",
+  "lang": "en",
+  "name": "Blood Glutton",
+  "collector_number": "90",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "430b3e61-09a5-4390-b377-89830cacf66e",
+  "id": "f8067745-35b6-4abd-9ae9-712159a26c89",
+  "lang": "en",
+  "name": "Caged Zombie",
+  "collector_number": "91",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "{1}{B}, {T}: Each opponent loses 2 life. Activate only if a creature died this turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c54b375d-a456-4886-96f2-8dc7a0024a5b",
+  "id": "31df3d95-bbdb-449d-9601-4fa844c3c640",
+  "lang": "en",
+  "name": "Carrion Grub",
+  "collector_number": "92",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.\nWhen this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f0cbf361-d7dc-4556-a654-71c08785095a",
+  "id": "c0bba170-5176-4fab-a10d-e23d70128875",
+  "lang": "en",
+  "name": "Crypt Lurker",
+  "collector_number": "93",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "When this creature enters, you may sacrifice a creature or discard a creature card. If you do, draw a card.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ce873790-de4d-4ba3-8023-c44306ba3ff8",
+  "id": "dc4513e1-9978-44ce-b7a5-4e2b5b63ad9e",
+  "lang": "en",
+  "name": "Deathbloom Thallid",
+  "collector_number": "94",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fungus",
+  "oracle_text": "When this creature dies, create a 1/1 green Saproling creature token.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d185c829-ef12-403a-a071-7520a0293d4a",
+  "id": "56149192-ddc1-45a4-b7aa-be311da5fe8e",
+  "lang": "en",
+  "name": "Demonic Embrace",
+  "collector_number": "95",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/+1, has flying, and is a Demon in addition to its other types.\nYou may cast this card from your graveyard by paying 3 life and discarding a card in addition to paying its other costs.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+  "id": "49c07ea0-27ff-46fb-a41f-3e378c977b5d",
+  "lang": "en",
+  "name": "Duress",
+  "collector_number": "96",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cf307f81-488c-4df5-8b08-ba46e3e7f3d9",
+  "id": "f8eb4087-3a4c-4de8-8e29-f4cd71acb180",
+  "lang": "en",
+  "name": "Eliminate",
+  "collector_number": "97",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature or planeswalker with mana value 3 or less.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cdb68656-633d-436e-ad56-0fdb4814bd19",
+  "id": "56a95546-c45a-4da5-b1e8-d5658b5b7d53",
+  "lang": "en",
+  "name": "Fetid Imp",
+  "collector_number": "98",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying\n{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3c8a6c58-f4af-4809-af86-a931313fa71e",
+  "id": "2b85a552-2119-4d9c-b7c1-c09c2d9f2f38",
+  "lang": "en",
+  "name": "Finishing Blow",
+  "collector_number": "99",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature or planeswalker.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e5cc1492-c9cc-48f0-8c11-02ead883675c",
+  "id": "a1b4f7ec-ea2e-4d90-98cd-0c92bd9f64c1",
+  "lang": "en",
+  "name": "Gloom Sower",
+  "collector_number": "100",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Whenever this creature becomes blocked by a creature, that creature's controller loses 2 life and you gain 2 life.",
+  "power": "8",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0f80f061-6304-4c7b-ab53-f406385e39df",
+  "id": "c9cd537c-e40e-438f-a751-e0ad8f6e6283",
+  "lang": "en",
+  "name": "Goremand",
+  "collector_number": "101",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFlying\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, each opponent sacrifices a creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "494c819d-7d73-432b-8c96-4cb9dcd31094",
+  "id": "7737b578-8ae3-4846-b508-93ef40f25244",
+  "lang": "en",
+  "name": "Grasp of Darkness",
+  "collector_number": "102",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -4/-4 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e62f8d69-a559-4f13-a5c9-5fb750b4af2c",
+  "id": "928558ab-e29a-44cb-ac2f-88443571f41a",
+  "lang": "en",
+  "name": "Grim Tutor",
+  "collector_number": "103",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "342eb666-838c-43d0-bf52-2f704f2a80e3",
+  "id": "ac38a51f-9a3b-451c-b72d-6d4e0b296fbd",
+  "lang": "en",
+  "name": "Hooded Blightfang",
+  "collector_number": "104",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Deathtouch\nWhenever a creature you control with deathtouch attacks, each opponent loses 1 life and you gain 1 life.\nWhenever a creature you control with deathtouch deals damage to a planeswalker, destroy that planeswalker.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3fc640dd-6292-4d36-82fb-bd366bc00bd3",
+  "id": "975e4b8e-add9-439c-9463-e2facee96c10",
+  "lang": "en",
+  "name": "Infernal Scarring",
+  "collector_number": "105",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has \"When this creature dies, draw a card.\"",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b338d879-189d-4b74-9d63-42920fdb9855",
+  "id": "b0fd1009-cd3d-4b53-b9f1-dbc47e8708ab",
+  "lang": "en",
+  "name": "Kaervek, the Spiteful",
+  "collector_number": "106",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Warlock",
+  "oracle_text": "Other creatures get -1/-1.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8aa1bbc9-b047-4d68-93f4-728e40dafc5e",
+  "id": "88496096-fd9a-451a-85d9-31ccc3580623",
+  "lang": "en",
+  "name": "Kitesail Freebooter",
+  "collector_number": "107",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "Flying\nWhen this creature enters, target opponent reveals their hand. You choose a noncreature, nonland card from it. Exile that card until this creature leaves the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e0df8e2a-96d2-4e4d-b065-aa2e162abbfe",
+  "id": "e329a3e2-6702-4758-8aac-c3017e77b619",
+  "lang": "en",
+  "name": "Liliana, Waker of the Dead",
+  "collector_number": "108",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Liliana",
+  "oracle_text": "+1: Each player discards a card. Each opponent who can't loses 3 life.\n−3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.\n−7: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\"",
+  "loyalty": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b3b8c7d0-46b9-4519-808a-154e503a58b6",
+  "id": "ae5d7f15-a86f-4eaa-8280-2e7f73c8ce3a",
+  "lang": "en",
+  "name": "Liliana's Devotee",
+  "collector_number": "109",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warlock",
+  "oracle_text": "Zombies you control get +1/+0.\nAt the beginning of your end step, if a creature died this turn, you may pay {1}{B}. If you do, create a 2/2 black Zombie creature token.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7b600c0e-5ad2-48a2-a147-346ca78c8629",
+  "id": "3dc48b87-62cb-48f6-8979-e6fb98717b52",
+  "lang": "en",
+  "name": "Liliana's Standard Bearer",
+  "collector_number": "110",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Knight",
+  "oracle_text": "Flash\nWhen this creature enters, draw X cards, where X is the number of creatures that died under your control this turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cc1203cb-6758-4454-b78b-341930ff4da1",
+  "id": "1945fc78-8aa4-46fb-9571-eaa1c4729e3d",
+  "lang": "en",
+  "name": "Liliana's Steward",
+  "collector_number": "111",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "{T}, Sacrifice this creature: Target opponent discards a card. Activate only as a sorcery.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0b4925d7-e2bb-4b74-a538-80fe759799ad",
+  "id": "89e2bc57-8f18-4ba1-a11b-9d69d029f56a",
+  "lang": "en",
+  "name": "Malefic Scythe",
+  "collector_number": "112",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "This Equipment enters with a soul counter on it.\nEquipped creature gets +1/+1 for each soul counter on this Equipment.\nWhenever equipped creature dies, put a soul counter on this Equipment.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8ccd20c7-b7fc-4ab1-a98b-3bbcc2079339",
+  "id": "d61b4b71-3cbb-4422-8ce7-657ca3bb6a82",
+  "lang": "en",
+  "name": "Masked Blackguard",
+  "collector_number": "113",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\n{2}{B}: This creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "93cf50cf-0ecc-4d3e-abea-778c1ebacec4",
+  "id": "e3185b01-0d91-4927-98e9-bc9df6c20917",
+  "lang": "en",
+  "name": "Massacre Wurm",
+  "collector_number": "114",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Phyrexian Wurm",
+  "oracle_text": "When this creature enters, creatures your opponents control get -2/-2 until end of turn.\nWhenever a creature an opponent controls dies, that player loses 2 life.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+  "id": "833a8604-92d5-443b-9bc0-bd91c973ef07",
+  "lang": "en",
+  "name": "Mind Rot",
+  "collector_number": "115",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "92acbbeb-f82b-413b-b243-f7a012f5400c",
+  "id": "32c5252e-ff15-4f86-ad63-d8286427e70f",
+  "lang": "en",
+  "name": "Necromentia",
+  "collector_number": "116",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose a card name other than a basic land card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then creates a 2/2 black Zombie creature token for each card exiled from their hand this way.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "21fa2442-6eac-4dce-a9cc-76f0053fdb8f",
+  "id": "aac00055-640e-4749-8d23-d242e6d0b23a",
+  "lang": "en",
+  "name": "Peer into the Abyss",
+  "collector_number": "117",
+  "mana_cost": "{4}{B}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b24d1540-ed8b-4df3-abfe-1b8492a58388",
+  "id": "08b78aa8-a63a-4aa2-bb82-3fbf2595ed7c",
+  "lang": "en",
+  "name": "Pestilent Haze",
+  "collector_number": "118",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• All creatures get -2/-2 until end of turn.\n• Remove two loyalty counters from each planeswalker.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4600e968-fe3a-446a-a306-bd10e6763e0d",
+  "id": "660ec88f-2063-404a-853e-c985e21d17b0",
+  "lang": "en",
+  "name": "Rise Again",
+  "collector_number": "119",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a1d8fcb9-26b2-4d09-9db7-e644294749f8",
+  "id": "d1439412-618c-483d-89b9-5ea37f0f1edc",
+  "lang": "en",
+  "name": "Sanctum of Stone Fangs",
+  "collector_number": "120",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "At the beginning of your first main phase, each opponent loses X life and you gain X life, where X is the number of Shrines you control.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "010ec11a-0484-486d-b7c0-de65593bf457",
+  "id": "abfcd08a-cfb5-4d34-b950-f57a88c5cb8e",
+  "lang": "en",
+  "name": "Sanguine Indulgence",
+  "collector_number": "121",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {3} less to cast if you've gained 3 or more life this turn.\nReturn up to two target creature cards from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "67d55b4f-944e-4376-93ed-1a240bca1eae",
+  "id": "ff5444cb-0ecd-4482-a8d8-09332f382dbd",
+  "lang": "en",
+  "name": "Silversmote Ghoul",
+  "collector_number": "122",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Vampire",
+  "oracle_text": "At the beginning of your end step, if you gained 3 or more life this turn, return this card from your graveyard to the battlefield tapped.\n{1}{B}, Sacrifice this creature: Draw a card.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3792763c-7aa0-4055-b8a1-3257e0443ef1",
+  "id": "fcb8d414-7f80-4a61-a0f2-0f16bf53e1b9",
+  "lang": "en",
+  "name": "Skeleton Archer",
+  "collector_number": "123",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Skeleton Archer",
+  "oracle_text": "When this creature enters, it deals 1 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "81674138-08d0-4126-9e6d-27f6e7dd2403",
+  "id": "d00850e4-6be3-4246-ae45-c0e990e6d6e1",
+  "lang": "en",
+  "name": "Tavern Swindler",
+  "collector_number": "124",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "84c0db59-255d-41af-a3d4-3f3548f1195f",
+  "id": "df99f770-2c39-4025-a8a2-a5890f61eb53",
+  "lang": "en",
+  "name": "Thieves' Guild Enforcer",
+  "collector_number": "125",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Flash\nWhenever this creature or another Rogue you control enters, each opponent mills two cards.\nAs long as an opponent has eight or more cards in their graveyard, this creature gets +2/+1 and has deathtouch.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flash",
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "365548fb-5acc-4a8a-b20b-26d28b7d029f",
+  "id": "9c0f60a6-b5c8-4704-8b61-94e8fc463e5d",
+  "lang": "en",
+  "name": "Village Rites",
+  "collector_number": "126",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7336a541-3ae9-4ab2-acb8-f574c0a5b3a9",
+  "id": "0fe79ee4-c3f3-4a6b-a967-203ca3b70ee5",
+  "lang": "en",
+  "name": "Vito, Thorn of the Dusk Rose",
+  "collector_number": "127",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Vampire Cleric",
+  "oracle_text": "Whenever you gain life, target opponent loses that much life.\n{3}{B}{B}: Creatures you control gain lifelink until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+  "id": "053b59b4-a22c-4228-aadc-ae9da6bb465e",
+  "lang": "en",
+  "name": "Walking Corpse",
+  "collector_number": "128",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "cb65ee08-bfdb-4c18-8967-8bcf31fcabfa",
+  "id": "d43a3eb7-3daf-4667-b824-1f5d801c9341",
+  "lang": "en",
+  "name": "Witch's Cauldron",
+  "collector_number": "129",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}{B}, {T}, Sacrifice a creature: You gain 1 life and draw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "72dc807b-35fb-4d69-ae4c-04eed0646170",
+  "id": "faca827d-0b35-48d7-acd6-13ecacc32b82",
+  "lang": "en",
+  "name": "Battle-Rattle Shaman",
+  "collector_number": "130",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "At the beginning of combat on your turn, you may have target creature get +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "60555f06-dc85-4a34-ae3c-fc1cdb923be7",
+  "id": "9f8cf3f9-4e3b-4af2-b5ef-a97eb1d2b674",
+  "lang": "en",
+  "name": "Bolt Hound",
+  "collector_number": "131",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhenever this creature attacks, other creatures you control get +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6de38910-8d0d-4fac-b9db-c80ffd1850ea",
+  "id": "6075e0a3-a0ab-4a11-8ad2-7dabb071d309",
+  "lang": "en",
+  "name": "Bone Pit Brute",
+  "collector_number": "132",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, target creature gets +4/+0 until end of turn.",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3e41648f-c5a9-4b26-b97e-8176fe5e9c85",
+  "id": "ebb5e613-a803-42f3-840a-7089ac6b7e3d",
+  "lang": "en",
+  "name": "Brash Taunter",
+  "collector_number": "133",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Indestructible\nWhenever this creature is dealt damage, it deals that much damage to target opponent.\n{2}{R}, {T}: This creature fights another target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Indestructible",
+   "Fight"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ed14c7fa-632c-47ee-9db0-8c492771121a",
+  "id": "f19b4a80-41e1-4c5f-869a-682f08543f12",
+  "lang": "en",
+  "name": "Burn Bright",
+  "collector_number": "134",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "58ad45fc-b625-4484-8d49-ebc42db9040a",
+  "id": "a4c3ca8c-c77c-43b8-84ad-796313ecc813",
+  "lang": "en",
+  "name": "Chandra, Heart of Fire",
+  "collector_number": "135",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "+1: Discard your hand, then exile the top three cards of your library. Until end of turn, you may play cards exiled this way.\n+1: Chandra deals 2 damage to any target.\n−9: Search your graveyard and library for any number of red instant and/or sorcery cards, exile them, then shuffle. You may cast them this turn. Add six {R}.",
+  "loyalty": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "515cee6a-a2e1-4eeb-8e1d-293724313b14",
+  "id": "ed875705-b7b6-4464-b16f-61629ffed04f",
+  "lang": "en",
+  "name": "Chandra's Incinerator",
+  "collector_number": "136",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.\nTrample\nWhenever a source you control deals noncombat damage to an opponent, this creature deals that much damage to target creature or planeswalker that player controls.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a2c4537e-70a6-416d-9e8b-f549ad535147",
+  "id": "91d3e366-4da5-42c8-bbd5-a0c178c0da28",
+  "lang": "en",
+  "name": "Chandra's Magmutt",
+  "collector_number": "137",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "{T}: This creature deals 1 damage to target player or planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5291deb9-0b89-42c2-bde6-26f88931c3f4",
+  "id": "e7744fcf-2336-489d-bc05-f3fce78713a9",
+  "lang": "en",
+  "name": "Chandra's Pyreling",
+  "collector_number": "138",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental Lizard",
+  "oracle_text": "Whenever a source you control deals noncombat damage to an opponent, this creature gets +1/+0 and gains double strike until end of turn. (It deals both first-strike and regular combat damage.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f5d1bd3c-0e65-4999-a810-881b2389b40e",
+  "id": "5d878dab-5ed2-4ef3-b2c7-472290892854",
+  "lang": "en",
+  "name": "Conspicuous Snoop",
+  "collector_number": "139",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Rogue",
+  "oracle_text": "Play with the top card of your library revealed.\nYou may cast Goblin spells from the top of your library.\nAs long as the top card of your library is a Goblin card, this creature has all activated abilities of that card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "41c15160-ee8c-42e3-bc6c-593b8c8ae335",
+  "id": "8257c205-00cd-4d41-bd58-098575ea2343",
+  "lang": "en",
+  "name": "Crash Through",
+  "collector_number": "140",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nDraw a card.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e6ae536a-95c0-495d-98b8-200b3564dd79",
+  "id": "bfe6a3a9-8d62-47c4-a78b-9baa9133a540",
+  "lang": "en",
+  "name": "Destructive Tampering",
+  "collector_number": "141",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Destroy target artifact.\n• Creatures without flying can't block this turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6629a48b-be9a-4636-8add-69d096a1ca7e",
+  "id": "754b77b4-4cc4-4e49-a7a4-667401e7e063",
+  "lang": "en",
+  "name": "Double Vision",
+  "collector_number": "142",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "52159875-354c-47f9-bb1c-cd65395fcc68",
+  "id": "0b12e4b7-2c45-4795-94d3-901f89b8f290",
+  "lang": "en",
+  "name": "Fiery Emancipation",
+  "collector_number": "143",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Triple"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "52b3a979-3b93-4441-9237-0c8a754e5523",
+  "id": "2ae12125-73a3-488b-98b8-9f982addac56",
+  "lang": "en",
+  "name": "Furious Rise",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, if you control a creature with power 4 or greater, exile the top card of your library. You may play that card until you exile another card with this enchantment.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "40be0923-5d57-46fd-84ef-7f1a1fd5da42",
+  "id": "cb0e6279-8a66-4124-9def-fa0c83c26db9",
+  "lang": "en",
+  "name": "Furor of the Bitten",
+  "collector_number": "145",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and attacks each combat if able.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "42d7ec93-0943-43e2-9b65-b7edc3349410",
+  "id": "44b83bb7-00c8-4078-b27f-42a830a544b5",
+  "lang": "en",
+  "name": "Gadrak, the Crown-Scourge",
+  "collector_number": "146",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Dragon",
+  "oracle_text": "Flying\nGadrak can't attack unless you control four or more artifacts.\nAt the beginning of your end step, create a Treasure token for each nontoken creature that died this turn. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Treasure"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c1177f22-a1cf-4da3-a68d-ff954e878403",
+  "id": "fa4bf664-3b92-4598-b905-2bc090958c8b",
+  "lang": "en",
+  "name": "Goblin Arsonist",
+  "collector_number": "147",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "When this creature dies, you may have it deal 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f621dcaa-c500-4a17-a65a-60d9b5516a3b",
+  "id": "d7ac8bdd-851f-449d-a108-70578eabf254",
+  "lang": "en",
+  "name": "Goblin Wizardry",
+  "collector_number": "148",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Create two 1/1 red Goblin Wizard creature tokens with prowess. (Whenever you cast a noncreature spell, they get +1/+1 until end of turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "58f5bbd2-b876-4eb9-aa79-f4d3511961e0",
+  "id": "386e5cb2-39c8-453d-a642-c5d9f8495601",
+  "lang": "en",
+  "name": "Havoc Jester",
+  "collector_number": "149",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Whenever you sacrifice a permanent, this creature deals 1 damage to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1e414a4f-6e76-4cbe-9c69-d52852cd5bc0",
+  "id": "869fb9f1-0d59-4874-aa52-ac665c3cc0e8",
+  "lang": "en",
+  "name": "Heartfire Immolator",
+  "collector_number": "150",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\n{R}, Sacrifice this creature: It deals damage equal to its power to target creature or planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Prowess"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c3ea33f4-17ac-41a4-8320-361b6f8aba0d",
+  "id": "7bf663d3-850b-4a24-8e4b-08311adf4ed0",
+  "lang": "en",
+  "name": "Hellkite Punisher",
+  "collector_number": "151",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f2b284cd-fa12-4ba1-b297-80105bb48fde",
+  "id": "4bfffc18-b36a-4dd5-909e-60ea9f8eb60b",
+  "lang": "en",
+  "name": "Hobblefiend",
+  "collector_number": "152",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\n{1}, Sacrifice another creature: Put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0d899095-cef7-43d2-aaf7-eb73b62f5ec8",
+  "id": "d2bfec5d-3182-415a-afe8-0b5511cfd656",
+  "lang": "en",
+  "name": "Igneous Cur",
+  "collector_number": "153",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental Dog",
+  "oracle_text": "{1}{R}: This creature gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "98e0b1a8-902d-4285-b13c-e63f2e1692f1",
+  "id": "dc5e8221-fc2d-4d90-80f3-729606648c54",
+  "lang": "en",
+  "name": "Kinetic Augur",
+  "collector_number": "154",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nKinetic Augur's power is equal to the number of instant and sorcery cards in your graveyard.\nWhen this creature enters, discard up to two cards, then draw that many cards.",
+  "power": "*",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fa10cacb-ab14-447a-b411-9d74bc3772fb",
+  "id": "76e42d07-57d9-4de4-8d41-eb42dd1573ed",
+  "lang": "en",
+  "name": "Onakke Ogre",
+  "collector_number": "155",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "86e2bbdd-a788-4f76-9ebb-ef48d9bc9dcf",
+  "id": "fbd306cf-6625-4414-b9e5-4b909bb1bb13",
+  "lang": "en",
+  "name": "Pitchburn Devils",
+  "collector_number": "156",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 3 damage to any target.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5e39d311-efb5-4f51-82cd-e8079e32907a",
+  "id": "482ae7f4-3950-4766-8392-eea753e29426",
+  "lang": "en",
+  "name": "Sanctum of Shattered Heights",
+  "collector_number": "157",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "{1}, Discard a land card or Shrine card: Sanctum of Shattered Heights deals X damage to target creature or planeswalker, where X is the number of Shrines you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d14f313c-fea6-49c4-8197-5b74ee584a6b",
+  "id": "a9a1cce7-1472-42fc-bfd3-c9ed9e563f03",
+  "lang": "en",
+  "name": "Scorching Dragonfire",
+  "collector_number": "158",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Scorching Dragonfire deals 3 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+  "id": "59fa8e8d-bcb8-47bf-b71a-df11c8d0f2c9",
+  "lang": "en",
+  "name": "Shock",
+  "collector_number": "159",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1ef73b3b-ab4a-494b-b969-dcde995cee34",
+  "id": "62584e4f-dac1-4d99-ac0a-6a2451603889",
+  "lang": "en",
+  "name": "Soul Sear",
+  "collector_number": "160",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Soul Sear deals 5 damage to target creature or planeswalker. That permanent loses indestructible until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "550811ca-0995-4886-aa8c-5cee118aa54f",
+  "id": "baefa06e-28ba-41b9-866e-1ed0c4969852",
+  "lang": "en",
+  "name": "Spellgorger Weird",
+  "collector_number": "161",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Weird",
+  "oracle_text": "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "9e2e3272-d4e1-4329-b1d2-f393b3511b82",
+  "id": "034b8d6d-95ea-434a-967a-e6675a7ce88a",
+  "lang": "en",
+  "name": "Subira, Tulzidi Caravanner",
+  "collector_number": "162",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Shaman",
+  "oracle_text": "Haste\n{1}: Another target creature with power 2 or less can't be blocked this turn.\n{1}{R}, {T}, Discard your hand: Until end of turn, whenever a creature you control with power 2 or less deals combat damage to a player, draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fb694e7e-f66e-4958-b6ed-aa74bc9ac43e",
+  "id": "064a6f1c-a058-4cc8-b467-5dbecb5eeb99",
+  "lang": "en",
+  "name": "Sure Strike",
+  "collector_number": "163",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +3/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f8e17f4f-080d-4bba-bd05-ca27e94ccecc",
+  "id": "432ecd5f-966f-4403-a973-51e175a524a0",
+  "lang": "en",
+  "name": "Terror of the Peaks",
+  "collector_number": "164",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nSpells your opponents cast that target this creature cost an additional 3 life to cast.\nWhenever another creature you control enters, this creature deals damage equal to that creature's power to any target.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1cb0610b-a731-42c2-b93f-0a29f63cebf4",
+  "id": "f4af156d-0fbf-4a4e-b0c1-db7e95be4903",
+  "lang": "en",
+  "name": "Thrill of Possibility",
+  "collector_number": "165",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "344cdec9-60b3-42ec-a3d5-41ee1d4f7c6c",
+  "id": "ab7052f1-9736-47b6-9da3-8c5ca925ab54",
+  "lang": "en",
+  "name": "Traitorous Greed",
+  "collector_number": "166",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Add two mana of any one color. (The creature can attack and {T} this turn.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4c1c3a0a-5782-4b7d-8b9c-61eea913166d",
+  "id": "f2fa5133-c238-47e8-befd-3729a3e4303a",
+  "lang": "en",
+  "name": "Transmogrify",
+  "collector_number": "167",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target creature. That creature's controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then shuffles the rest into their library.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4339f621-8502-4433-a37a-654591ca1b43",
+  "id": "38c18541-e95e-4ae0-be18-3bfcafa24ca2",
+  "lang": "en",
+  "name": "Turn to Slag",
+  "collector_number": "168",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Turn to Slag deals 5 damage to target creature. Destroy all Equipment attached to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fb4a044b-f25d-47ff-b272-754e577ce50a",
+  "id": "d47e9653-2a3a-4d37-8f3d-3dab4f468338",
+  "lang": "en",
+  "name": "Turret Ogre",
+  "collector_number": "169",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nWhen this creature enters, if you control another creature with power 4 or greater, this creature deals 2 damage to each opponent.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4eaa100c-f1ef-4a2b-9370-5dad7f3a95f2",
+  "id": "e854e6a3-8684-43fa-9560-ef4c3b62c935",
+  "lang": "en",
+  "name": "Unleash Fury",
+  "collector_number": "170",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Double the power of target creature until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "846a4f9c-d955-403f-8a08-5c7c3d32e180",
+  "id": "7e22c791-6ef9-4f13-a14d-4f795f48bb1c",
+  "lang": "en",
+  "name": "Volcanic Geyser",
+  "collector_number": "171",
+  "mana_cost": "{X}{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Volcanic Geyser deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "9c2fd3a3-96f2-4e84-85a9-77698c2f83aa",
+  "id": "a31b6817-9b63-4d6f-a945-459b44ad184c",
+  "lang": "en",
+  "name": "Volcanic Salvo",
+  "collector_number": "172",
+  "mana_cost": "{10}{R}{R}",
+  "cmc": 12.0,
+  "type_line": "Sorcery",
+  "oracle_text": "This spell costs {X} less to cast, where X is the total power of creatures you control.\nVolcanic Salvo deals 6 damage to each of up to two target creatures and/or planeswalkers.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51",
+  "id": "0b8aff2c-1f7b-4507-b914-53f8c4706b3d",
+  "lang": "en",
+  "name": "Azusa, Lost but Seeking",
+  "collector_number": "173",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Monk",
+  "oracle_text": "You may play two additional lands on each of your turns.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "95a08f25-8d44-4704-a4d1-a098bf010932",
+  "id": "3d0ec3bd-d894-4861-abcb-7b2e4f4de05c",
+  "lang": "en",
+  "name": "Burlfist Oak",
+  "collector_number": "174",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Whenever you draw a card, this creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b1062763-1fcf-4605-9253-daa1687e8173",
+  "id": "a3f6a13a-ab38-49d1-8712-f9c9135a23c8",
+  "lang": "en",
+  "name": "Canopy Stalker",
+  "collector_number": "175",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature must be blocked if able.\nWhen this creature dies, you gain 1 life for each creature that died this turn.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+  "id": "8059c52b-5d25-4052-b48a-e9e219a7a546",
+  "lang": "en",
+  "name": "Colossal Dreadmaw",
+  "collector_number": "176",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+  "id": "4a433310-3fe2-4156-864d-7a6b2638340b",
+  "lang": "en",
+  "name": "Cultivate",
+  "collector_number": "177",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ee811356-ef6a-4972-b827-32c2d329b3c3",
+  "id": "288b056a-ea80-4fdc-990d-0ee1e9a7bf64",
+  "lang": "en",
+  "name": "Drowsing Tyrannodon",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Defender (This creature can't attack.)\nAs long as you control a creature with power 4 or greater, this creature can attack as though it didn't have defender.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "397b9dcf-690a-4a58-8637-bb9baab7cc2f",
+  "id": "d51269cf-a333-4a64-94cd-245798d840d2",
+  "lang": "en",
+  "name": "Elder Gargaroth",
+  "collector_number": "179",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Reach, vigilance, trample\nWhenever this creature attacks or blocks, choose one —\n• Create a 3/3 green Beast creature token.\n• You gain 3 life.\n• Draw a card.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Vigilance",
+   "Trample"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "05f0feb6-6783-49fd-acf6-68b44aaff846",
+  "id": "84a9485a-d356-4cbe-b257-b62008a21328",
+  "lang": "en",
+  "name": "Feline Sovereign",
+  "collector_number": "180",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Other Cats you control get +1/+1 and have protection from Dogs.\nWhenever one or more Cats you control deal combat damage to a player, destroy up to one target artifact or enchantment that player controls.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5104053a-d394-4b00-82a4-60fd9f051a6e",
+  "id": "17bc2af0-5a1d-4319-a285-6a15cf86be83",
+  "lang": "en",
+  "name": "Fierce Empath",
+  "collector_number": "181",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b917f39a-3176-47ad-afda-08d09b873c02",
+  "id": "4037e3b2-cb62-4f88-943d-3edcd6827c23",
+  "lang": "en",
+  "name": "Fungal Rebirth",
+  "collector_number": "182",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent card from your graveyard to your hand. If a creature died this turn, create two 1/1 green Saproling creature tokens.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "32ea6b1c-d48e-4663-ad5c-d7f4a85450af",
+  "id": "af2fdbec-bca2-4af5-9c2a-28b0b35b18a3",
+  "lang": "en",
+  "name": "Garruk, Unleashed",
+  "collector_number": "183",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "+1: Up to one target creature gets +3/+3 and gains trample until end of turn.\n−2: Create a 3/3 green Beast creature token. Then if an opponent controls more creatures than you, put a loyalty counter on Garruk.\n−7: You get an emblem with \"At the beginning of your end step, you may search your library for a creature card, put it onto the battlefield, then shuffle.\"",
+  "loyalty": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c8384392-1914-4423-9f49-92f5643d15dc",
+  "id": "3928bbce-87b7-4b28-9af4-20362935c909",
+  "lang": "en",
+  "name": "Garruk's Gorehorn",
+  "collector_number": "184",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "7",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2dbe384b-71c4-43f9-be35-ba2894021b85",
+  "id": "9e0fa0b6-5f3f-4669-84e8-2c38c9593d88",
+  "lang": "en",
+  "name": "Garruk's Harbinger",
+  "collector_number": "185",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Hexproof from black\nWhenever this creature deals combat damage to a player or planeswalker, look at that many cards from the top of your library. You may reveal a creature card or Garruk planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hexproof from",
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+  "id": "71a4860a-8bb6-45c0-b00a-b4a42da33ab9",
+  "lang": "en",
+  "name": "Garruk's Uprising",
+  "collector_number": "186",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c36d7c2b-204f-432e-b8e2-ffb3ffb49231",
+  "id": "5f22116a-8b6a-4bbe-999f-7329e1e2b2d9",
+  "lang": "en",
+  "name": "Gnarled Sage",
+  "collector_number": "187",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Treefolk Druid",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nAs long as you've drawn two or more cards this turn, this creature gets +0/+2 and has vigilance. (Attacking doesn't cause it to tap.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+  "id": "43c037e3-7d1a-48ca-8ecc-276696592f62",
+  "lang": "en",
+  "name": "Heroic Intervention",
+  "collector_number": "188",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7b428e94-8428-455f-b555-f648fcdd2127",
+  "id": "7c08c80f-f27c-4e3a-b048-143aea740096",
+  "lang": "en",
+  "name": "Hunter's Edge",
+  "collector_number": "189",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on target creature you control. Then that creature deals damage equal to its power to target creature you don't control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5daac63a-1534-4194-8cb7-506508e364f4",
+  "id": "531e1fc0-a3aa-4b57-87b2-79a31af5c922",
+  "lang": "en",
+  "name": "Invigorating Surge",
+  "collector_number": "190",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on that creature.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f8640899-2458-40f2-98a3-35c402ee9a7a",
+  "id": "7dcdcfce-3f32-48f9-83f8-87b9ccbf92e3",
+  "lang": "en",
+  "name": "Jolrael, Mwonvuli Recluse",
+  "collector_number": "191",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Druid",
+  "oracle_text": "Whenever you draw your second card each turn, create a 2/2 green Cat creature token.\n{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards in your hand.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "15d2176b-ab3d-4738-bcbc-bcebf891d16e",
+  "id": "3888197f-5da4-4413-9cad-b37a12ba1e60",
+  "lang": "en",
+  "name": "Life Goes On",
+  "collector_number": "192",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 4 life. If a creature died this turn, you gain 8 life instead.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f75ed312-3a23-4624-80c5-03980aa22d0b",
+  "id": "d6e23afa-7e08-4049-baf0-d4d0134ba2c8",
+  "lang": "en",
+  "name": "Llanowar Visionary",
+  "collector_number": "193",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "When this creature enters, draw a card.\n{T}: Add {G}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8291bc2e-ef58-4bd4-b261-b587142bbb1c",
+  "id": "c2c4a0e7-9ca4-4291-94de-165cc2ded822",
+  "lang": "en",
+  "name": "Ornery Dilophosaur",
+  "collector_number": "194",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a217f386-11b5-48f0-b173-3b0700ba295f",
+  "id": "d1abd95a-4ecc-479c-b200-5aaf7c993ef8",
+  "lang": "en",
+  "name": "Portcullis Vine",
+  "collector_number": "195",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Plant Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{2}, {T}, Sacrifice a creature with defender: Draw a card.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f9672b63-415a-448b-a3da-140df63a0f0c",
+  "id": "df520254-0c72-496b-9222-263ca9d3c5d5",
+  "lang": "en",
+  "name": "Pridemalkin",
+  "collector_number": "196",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on target creature you control.\nEach creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3",
+  "id": "1cd8cee8-7ea0-4037-8a3b-39334dc064fb",
+  "lang": "en",
+  "name": "Primal Might",
+  "collector_number": "197",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f42b6510-7322-4733-85ea-7ae6bd6ca8fc",
+  "id": "a20d20f7-bc4d-42fa-9f5b-5bb330eb7f38",
+  "lang": "en",
+  "name": "Quirion Dryad",
+  "collector_number": "198",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Whenever you cast a spell that's white, blue, black, or red, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f",
+  "id": "02392840-f0c4-462e-84ce-9a7cdd9f5efb",
+  "lang": "en",
+  "name": "Ranger's Guile",
+  "collector_number": "199",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "777b8ec4-a783-4297-96b7-4f200d0eb734",
+  "id": "3f1b4490-d96d-4448-835b-6cc453c1f344",
+  "lang": "en",
+  "name": "Return to Nature",
+  "collector_number": "200",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Exile target card from a graveyard.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5462cb38-7cd7-46e8-a273-35d0d1af45b4",
+  "id": "bd328139-0dc1-403b-ad79-b1cf3479ac33",
+  "lang": "en",
+  "name": "Run Afoul",
+  "collector_number": "201",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target opponent sacrifices a creature of their choice with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "da4f4094-b0ce-4b5b-8ac3-8c0a5159220f",
+  "id": "fe39e38e-76e5-4883-b530-d3e30e88ccad",
+  "lang": "en",
+  "name": "Sabertooth Mauler",
+  "collector_number": "202",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "At the beginning of your end step, if a creature died this turn, put a +1/+1 counter on this creature and untap it.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "132859dd-de66-45c6-8af4-ab5e202a17b0",
+  "id": "5ca28cfd-1a1b-4176-8b07-993d3d7b7ae4",
+  "lang": "en",
+  "name": "Sanctum of Fruitful Harvest",
+  "collector_number": "203",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "At the beginning of your first main phase, add X mana of any one color, where X is the number of Shrines you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1ff25f67-36a7-4cfa-a2b1-2135b5b6fb67",
+  "id": "487116ab-b885-406b-aa54-56cb67eb3ca5",
+  "lang": "en",
+  "name": "Scavenging Ooze",
+  "collector_number": "204",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "{G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on this creature and you gain 1 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "3ff3b9c4-80ec-44d9-99ec-6fea3a86468b",
+  "id": "1947f64a-5ca0-4dda-8bbd-8472e72ecf18",
+  "lang": "en",
+  "name": "Setessan Training",
+  "collector_number": "205",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature you control\nWhen this Aura enters, draw a card.\nEnchanted creature gets +1/+0 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8d907825-25f9-4b25-9fac-e0a207ed1797",
+  "id": "1776f5b4-1292-460f-9719-e1b603cee46c",
+  "lang": "en",
+  "name": "Skyway Sniper",
+  "collector_number": "206",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\n{2}{G}: This creature deals 1 damage to target creature with flying.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0f63de7b-03f2-49ad-b217-88fe9c50d68a",
+  "id": "46700ccc-0975-49d1-b3fc-edb1eda3b624",
+  "lang": "en",
+  "name": "Snarespinner",
+  "collector_number": "207",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\nWhenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2e7c3881-6fa6-4fd2-ae86-9e3a0fcecdbd",
+  "id": "e6ab63c8-0adc-4d74-aee5-a58ce5c0dad8",
+  "lang": "en",
+  "name": "Sporeweb Weaver",
+  "collector_number": "208",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach, hexproof from blue\nWhenever this creature is dealt damage, you gain 1 life and create a 1/1 green Saproling creature token.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Hexproof from",
+   "Hexproof"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "60bc63dc-ac9f-4a2f-aef5-c90d0aa31553",
+  "id": "c6cf27a3-9bcf-475c-a324-7c3af50496dd",
+  "lang": "en",
+  "name": "Thrashing Brontodon",
+  "collector_number": "209",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "61e09dd9-7870-48c2-9177-d6abc3162692",
+  "id": "6da62557-9783-4e6c-9b5f-2b77dbf96909",
+  "lang": "en",
+  "name": "Titanic Growth",
+  "collector_number": "210",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8f28b65b-4b73-4080-9cdc-d236ad99f39c",
+  "id": "b41b6c8a-bd76-4b69-ae72-4c8acac379b4",
+  "lang": "en",
+  "name": "Track Down",
+  "collector_number": "211",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 3, then reveal the top card of your library. If it's a creature or land card, draw a card. (To scry 3, look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "8a15841a-dcb6-454a-b865-43a067f42b4e",
+  "id": "8bba47c1-a874-456e-bea3-e99e2d61cfba",
+  "lang": "en",
+  "name": "Trufflesnout",
+  "collector_number": "212",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Boar",
+  "oracle_text": "When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• You gain 4 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c8c6924e-9af8-4212-be28-b0b4eaa4c7d8",
+  "id": "f1d81cfc-cff8-4478-92b6-efbfc5084165",
+  "lang": "en",
+  "name": "Warden of the Woods",
+  "collector_number": "213",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhenever this creature becomes the target of a spell or ability an opponent controls, you may draw two cards.",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b9dec104-c636-4770-a7fc-7a3331face15",
+  "id": "46ff0b33-d153-4b0e-ac48-7e5ed70dea09",
+  "lang": "en",
+  "name": "Wildwood Scourge",
+  "collector_number": "214",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\nWhenever one or more +1/+1 counters are put on another non-Hydra creature you control, put a +1/+1 counter on this creature.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "88939cb3-5f61-4857-95cb-9446c6c1f1aa",
+  "id": "43224e74-2c51-40bd-bc34-f66e990a3e33",
+  "lang": "en",
+  "name": "Alpine Houndmaster",
+  "collector_number": "215",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "When this creature enters, you may search your library for a card named Alpine Watchdog and/or a card named Igneous Cur, reveal them, put them into your hand, then shuffle.\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of other attacking creatures.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
+  "id": "a328a93a-e720-46d5-a190-cc65d1c90cea",
+  "lang": "en",
+  "name": "Conclave Mentor",
+  "collector_number": "216",
+  "mana_cost": "{G}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Centaur Cleric",
+  "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on that creature instead.\nWhen this creature dies, you gain life equal to its power.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ee08435b-a2c1-491a-87cb-e60789b09c25",
+  "id": "1fa781df-859f-4346-9424-b3713b17e1f6",
+  "lang": "en",
+  "name": "Dire Fleet Warmonger",
+  "collector_number": "217",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Orc Pirate",
+  "oracle_text": "At the beginning of combat on your turn, you may sacrifice another creature. If you do, this creature gets +2/+2 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7851e4c8-020c-4a3d-88ed-0c97609cdfed",
+  "id": "6f1bace4-a327-4eb6-a6ef-8394e76c06b7",
+  "lang": "en",
+  "name": "Experimental Overload",
+  "collector_number": "218",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create an X/X blue and red Weird creature token, where X is the number of instant and sorcery cards in your graveyard. Then you may return an instant or sorcery card from your graveyard to your hand. Exile Experimental Overload.",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "189131b7-ed59-4750-a4ed-453e4497a5c8",
+  "id": "642e0c48-1f77-41e0-abbe-f570b757cd66",
+  "lang": "en",
+  "name": "Indulging Patrician",
+  "collector_number": "219",
+  "mana_cost": "{1}{W}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Vampire Noble",
+  "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nAt the beginning of your end step, if you gained 3 or more life this turn, each opponent loses 3 life.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "adff8c13-8909-47d0-acad-ba63597f2e96",
+  "id": "7bd3a903-23e0-4b5a-9c7e-390d5ced8371",
+  "lang": "en",
+  "name": "Leafkin Avenger",
+  "collector_number": "220",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental Druid",
+  "oracle_text": "{T}: Add {G} for each creature with power 4 or greater you control.\n{7}{R}: This creature deals damage equal to its power to target player or planeswalker.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "c87440aa-4616-49ff-a211-ebdc37767f62",
+  "id": "3be31fb0-115e-4e62-babd-16870f249f06",
+  "lang": "en",
+  "name": "Lorescale Coatl",
+  "collector_number": "221",
+  "mana_cost": "{1}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Whenever you draw a card, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "91c9dbd8-a8d8-4a4e-8408-3ad92e974d11",
+  "id": "e21827eb-fa49-4784-a86b-aef164a5018e",
+  "lang": "en",
+  "name": "Niambi, Esteemed Speaker",
+  "collector_number": "222",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Cleric",
+  "oracle_text": "Flash\nWhen Niambi enters, you may return another target creature you control to its owner's hand. If you do, you gain life equal to that creature's mana value.\n{1}{W}{U}, {T}, Discard a legendary card: Draw two cards.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e8210145-a6ac-4f84-a74c-a5799c5e9434",
+  "id": "e449f985-d149-49eb-87d9-7a325215f82d",
+  "lang": "en",
+  "name": "Obsessive Stitcher",
+  "collector_number": "223",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{T}: Draw a card, then discard a card.\n{2}{U}{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "927fb139-0493-48be-8cc4-2c7d854d6a55",
+  "id": "2bbd37b1-49cb-4295-9a1f-fb85368a8f12",
+  "lang": "en",
+  "name": "Radha, Heart of Keld",
+  "collector_number": "224",
+  "mana_cost": "{1}{R}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Warrior",
+  "oracle_text": "During your turn, Radha has first strike.\nYou may look at the top card of your library any time, and you may play lands from the top of your library.\n{4}{R}{G}: Radha gets +X/+X until end of turn, where X is the number of lands you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "63f60dfc-2bc4-411f-ae53-504156fe0102",
+  "id": "ba91338c-1f6c-4b83-851f-98c3e9dea17b",
+  "lang": "en",
+  "name": "Sanctum of All",
+  "collector_number": "225",
+  "mana_cost": "{W}{U}{B}{R}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Enchantment — Shrine",
+  "oracle_text": "At the beginning of your upkeep, you may search your library and/or graveyard for a Shrine card and put it onto the battlefield. If you search your library this way, shuffle.\nIf a triggered ability of another Shrine you control triggers while you control six or more Shrines, that ability triggers an additional time.",
+  "colors": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "66093486-c9c3-42c5-97d1-ec0fe54f65b0",
+  "id": "5d387b19-a0a7-45c0-b1e9-71ca55fb4adc",
+  "lang": "en",
+  "name": "Twinblade Assassins",
+  "collector_number": "226",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Assassin",
+  "oracle_text": "At the beginning of your end step, if a creature died this turn, draw a card.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d43463d2-4395-4616-acc3-c4f80ebe3242",
+  "id": "354b9ea4-3d55-48cc-b426-c46b1d1bb397",
+  "lang": "en",
+  "name": "Watcher of the Spheres",
+  "collector_number": "227",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\nCreature spells with flying you cast cost {1} less to cast.\nWhenever another creature you control with flying enters, this creature gets +1/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "95c3976c-33f3-490b-bfd3-7f1af2fe0416",
+  "id": "3af78d76-ad5c-44ba-880d-b834bcde5398",
+  "lang": "en",
+  "name": "Chromatic Orrery",
+  "collector_number": "228",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Legendary Artifact",
+  "oracle_text": "You may spend mana as though it were mana of any color.\n{T}: Add {C}{C}{C}{C}{C}.\n{5}, {T}: Draw a card for each color among permanents you control.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f379fa0b-e9fc-4307-a574-a0c95e5e7f72",
+  "id": "1e01bcb4-e823-4da5-b433-e75be3356367",
+  "lang": "en",
+  "name": "Chrome Replicator",
+  "collector_number": "229",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature enters, if you control two or more nonland, nontoken permanents with the same name as one another, create a 4/4 colorless Construct artifact creature token.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e3483dd4-0118-4143-9b55-51078a6f274a",
+  "id": "7988fd09-32a4-406b-8e7f-e77393d680a7",
+  "lang": "en",
+  "name": "Epitaph Golem",
+  "collector_number": "230",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "{2}: Put target card from your graveyard on the bottom of your library.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "9bd4a0bd-d10c-434a-8254-89f38740aafd",
+  "id": "3bd39a06-c53a-42c2-b2df-028358f03406",
+  "lang": "en",
+  "name": "Forgotten Sentinel",
+  "collector_number": "231",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "This creature enters tapped.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "800fb917-8898-4eba-9f94-aec6e9d75236",
+  "id": "9fd761f3-6b43-4150-8595-dc3abd85b06c",
+  "lang": "en",
+  "name": "Mazemind Tome",
+  "collector_number": "232",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Book",
+  "oracle_text": "{T}, Put a page counter on this artifact: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{2}, {T}, Put a page counter on this artifact: Draw a card.\nWhen there are four or more page counters on this artifact, exile it. If you do, you gain 4 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0c3c3bcc-d485-4a01-92fe-8bf29c0fc926",
+  "id": "ec3a2c95-4e7a-43c5-90bd-6f1de7c82a5c",
+  "lang": "en",
+  "name": "Meteorite",
+  "collector_number": "233",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, it deals 2 damage to any target.\n{T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7b0767b8-b504-456e-93bd-218502f73b3d",
+  "id": "27305aad-f1bd-4895-8611-143bc0250bee",
+  "lang": "en",
+  "name": "Palladium Myr",
+  "collector_number": "234",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "feb4fcec-6f3a-4643-9ffb-69d3f5953322",
+  "id": "eedce8ab-771a-4247-9504-72ae0629df83",
+  "lang": "en",
+  "name": "Prismite",
+  "collector_number": "235",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "{2}: Add one mana of any color.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a",
+  "id": "973c166e-3e93-4ed5-b4c5-84dc158a8e4f",
+  "lang": "en",
+  "name": "Short Sword",
+  "collector_number": "236",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "912bc348-9ba3-4001-90a8-104d2bb17527",
+  "id": "4e12530d-5509-46f1-8273-dce2c1f60965",
+  "lang": "en",
+  "name": "Silent Dart",
+  "collector_number": "237",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, {T}, Sacrifice this artifact: It deals 3 damage to target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "974f788a-039f-4310-a2fe-16b14a1e2d35",
+  "id": "cab69fbd-0179-4b02-adba-71d2a0eeea5c",
+  "lang": "en",
+  "name": "Skyscanner",
+  "collector_number": "238",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying\nWhen this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "00c0543c-2a1f-4425-8283-4062d74a1637",
+  "id": "7bbd2cab-538e-4932-a828-150e3e9d52ad",
+  "lang": "en",
+  "name": "Solemn Simulacrum",
+  "collector_number": "239",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\nWhen this creature dies, you may draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1306c72f-fc6b-470b-a95e-0364e0e30ac7",
+  "id": "ad357ed4-b4f2-45b5-b7c4-3c6013a4ea3d",
+  "lang": "en",
+  "name": "Sparkhunter Masticore",
+  "collector_number": "240",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Masticore",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nProtection from planeswalkers\n{1}: This creature deals 1 damage to target planeswalker.\n{3}: This creature gains indestructible until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Protection"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+  "id": "9c224bf0-5641-4160-9d5c-46141ea8372a",
+  "lang": "en",
+  "name": "Tormod's Crypt",
+  "collector_number": "241",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Exile target player's graveyard.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "f3c40943-1d7c-4ea2-b34f-8df8b6775701",
+  "id": "f8d7a2c7-666d-4fc6-bac8-ef8eb66e355d",
+  "lang": "en",
+  "name": "Animal Sanctuary",
+  "collector_number": "242",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: Put a +1/+1 counter on target Bird, Cat, Dog, Goat, Ox, or Snake.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "64e29bfc-9313-4e8c-808c-bc27f6b018a6",
+  "id": "5d89a0e2-1163-4a11-b0df-deef2e6c8108",
+  "lang": "en",
+  "name": "Bloodfell Caves",
+  "collector_number": "243",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "45429b2c-be3b-4b2e-9bab-a059ccbda8cd",
+  "id": "c8483586-9a07-4f54-a390-7dd97fcea5cb",
+  "lang": "en",
+  "name": "Blossoming Sands",
+  "collector_number": "244",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "865a2194-fca0-446e-aae3-ca475cd66e00",
+  "id": "b3b1afa0-9bb5-4566-a85e-86a5c03e0187",
+  "lang": "en",
+  "name": "Dismal Backwater",
+  "collector_number": "245",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54",
+  "id": "d313d051-7295-4884-8cbf-f2f835fd45f4",
+  "lang": "en",
+  "name": "Fabled Passage",
+  "collector_number": "246",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6de714e1-446d-4fb9-9e3d-bcd3ec6af9ca",
+  "id": "69f28d7a-6480-4725-9719-2354921e6410",
+  "lang": "en",
+  "name": "Jungle Hollow",
+  "collector_number": "247",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6db442e5-fbcc-4456-a4c5-bea1aee3fc8e",
+  "id": "0296c34b-120b-483e-8b49-6d432c04f9a4",
+  "lang": "en",
+  "name": "Radiant Fountain",
+  "collector_number": "248",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "When this land enters, you gain 2 life.\n{T}: Add {C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6c922206-6e68-4dcd-9559-88da1074f2c4",
+  "id": "9daef8db-56a5-4b1e-b4bf-734d0516557c",
+  "lang": "en",
+  "name": "Rugged Highlands",
+  "collector_number": "249",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d37f858e-03c8-4594-9b92-cd03699a1591",
+  "id": "feb3d45c-a28c-49d2-ab79-53ab42c7fdfd",
+  "lang": "en",
+  "name": "Scoured Barrens",
+  "collector_number": "250",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2f4ad084-2062-44c0-9975-15f100204531",
+  "id": "e649fc68-fca5-4234-aff4-0ec2382a66d4",
+  "lang": "en",
+  "name": "Swiftwater Cliffs",
+  "collector_number": "251",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "79f94050-d850-41ca-b1db-5ae0cf743f0a",
+  "id": "1652bb3c-c365-4046-b07e-3d861fa324c6",
+  "lang": "en",
+  "name": "Temple of Epiphany",
+  "collector_number": "252",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {U} or {R}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "dc55421f-dee8-4263-9df0-2365df5f14bb",
+  "id": "c97929f8-ae80-4b4a-9d9b-2f3c7605edc8",
+  "lang": "en",
+  "name": "Temple of Malady",
+  "collector_number": "253",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {B} or {G}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7e26f0b7-20e6-46d5-8130-d98c14d6aa29",
+  "id": "81634185-eb67-4d13-8b82-a662b8c9a7f0",
+  "lang": "en",
+  "name": "Temple of Mystery",
+  "collector_number": "254",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {G} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "e6e6fce8-0f6a-4b84-865e-d4e4a4182f9f",
+  "id": "0f5b0f0a-dc16-45e2-91ab-28e0b9f66d00",
+  "lang": "en",
+  "name": "Temple of Silence",
+  "collector_number": "255",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "6f0d94d9-64bb-4175-83bc-301e8f79f54f",
+  "id": "2366499c-9d07-46bb-8488-6cd60056fa16",
+  "lang": "en",
+  "name": "Temple of Triumph",
+  "collector_number": "256",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "ec96cde2-f1e6-495c-94e2-3e8ae79e556c",
+  "id": "f82851a5-5f70-488a-b21c-bdd65d2fca7c",
+  "lang": "en",
+  "name": "Thornwood Falls",
+  "collector_number": "257",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {G} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5d641bf6-0f93-4189-8dc1-ec7ea446dade",
+  "id": "0fee9b4b-1510-4b78-bdde-2e0bb319ee33",
+  "lang": "en",
+  "name": "Tranquil Cove",
+  "collector_number": "258",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {U}.",
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b0af0c54-2a59-4075-8543-d41ff20c4c87",
+  "id": "56d7428b-25a7-4185-8c3e-69017bd1ba6d",
+  "lang": "en",
+  "name": "Wind-Scarred Crag",
+  "collector_number": "259",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.",
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R",
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "4be96696-aff8-4ef9-97dc-8221ef745de9",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "260",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "fc9a66a1-367c-4035-a22e-00fab55be5a0",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "263",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "30b3d647-3546-4ade-b395-f2370750a7a6",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "266",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "b92c8925-ecfc-4ece-b83a-f12e98a938ab",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "269",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "3279314f-d639-4489-b2ab-3621bb3ca64b",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "272",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "28c46eb7-bdfc-44b9-b7e9-b073260851f0",
+  "id": "d605c780-a42a-4816-8fb9-63e3114a8246",
+  "lang": "en",
+  "name": "Rin and Seri, Inseparable",
+  "collector_number": "278",
+  "mana_cost": "{1}{R}{G}{W}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Dog Cat",
+  "oracle_text": "Whenever you cast a Dog spell, create a 1/1 green Cat creature token.\nWhenever you cast a Cat spell, create a 1/1 white Dog creature token.\n{R}{G}{W}, {T}: Rin and Seri deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "1601e553-31c2-4e04-9f0c-bc17e49eeff7",
+  "id": "2688b45d-9d74-4d9f-9a63-29c82b48d64f",
+  "lang": "en",
+  "name": "Basri, Devoted Paladin",
+  "collector_number": "320",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Basri",
+  "oracle_text": "+1: Put a +1/+1 counter on up to one target creature. It gains vigilance until end of turn.\n−1: Whenever a creature attacks this turn, put a +1/+1 counter on it.\n−6: Creatures you control get +2/+2 and gain flying until end of turn.",
+  "loyalty": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b5f5400e-f341-40e3-b935-36d9cf983a20",
+  "id": "ce2bc7ad-458d-445e-a0a9-7897b596fdd0",
+  "lang": "en",
+  "name": "Adherent of Hope",
+  "collector_number": "321",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "At the beginning of combat on your turn, if you control a Basri planeswalker, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "9825dab8-ca1a-44ea-b1d7-77c66f00351f",
+  "id": "577657ed-162f-4104-b0af-ee9733e90f20",
+  "lang": "en",
+  "name": "Basri's Aegis",
+  "collector_number": "322",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put a +1/+1 counter on each of up to two target creatures. You may search your library and/or graveyard for a card named Basri, Devoted Paladin, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "84ec7820-6608-459c-b172-80e8e3750cf4",
+  "id": "5ba81e67-8fa5-441c-bf14-2d75c168a617",
+  "lang": "en",
+  "name": "Sigiled Contender",
+  "collector_number": "323",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "This creature has lifelink as long as it has a +1/+1 counter on it. (Damage dealt by this creature also causes you to gain that much life.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7240037f-ddea-425e-9824-866e2bb0dc84",
+  "id": "62d05287-ad7f-4de8-9f68-8f36c62fae72",
+  "lang": "en",
+  "name": "Teferi, Timeless Voyager",
+  "collector_number": "324",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Teferi",
+  "oracle_text": "+1: Draw a card.\n−3: Put target creature on top of its owner's library.\n−8: Each creature target opponent controls phases out. Until the end of your next turn, they can't phase in. (Treat them and anything attached to them as though they don't exist.)",
+  "loyalty": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "87e9065d-814a-47fa-9e92-19fb6fd6d78c",
+  "id": "ae981da0-f32c-49d5-bcb0-2b9255a4e1fe",
+  "lang": "en",
+  "name": "Historian of Zhalfir",
+  "collector_number": "325",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "645b5784-a6f7-4cf3-966a-e1a51420b96b",
+  "id": "0002ab72-834b-4c81-82b1-0d2760ea96b0",
+  "lang": "en",
+  "name": "Mystic Skyfish",
+  "collector_number": "326",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Fish",
+  "oracle_text": "Whenever you draw your second card each turn, this creature gains flying until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "b3f6e68e-9490-4719-8d2e-d1ec22a96132",
+  "id": "d67e4c42-a44f-456b-87e7-21ca56dc4630",
+  "lang": "en",
+  "name": "Teferi's Wavecaster",
+  "collector_number": "327",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Flash\nWhen this creature enters, you may search your library and/or graveyard for a card named Teferi, Timeless Voyager, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d654dd73-763d-4dfb-a30f-a058fd7f27a6",
+  "id": "921e3dc3-f8eb-4498-a6a8-b424952230cd",
+  "lang": "en",
+  "name": "Liliana, Death Mage",
+  "collector_number": "328",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Liliana",
+  "oracle_text": "+1: Return up to one target creature card from your graveyard to your hand.\n−3: Destroy target creature. Its controller loses 2 life.\n−7: Target opponent loses 2 life for each creature card in their graveyard.",
+  "loyalty": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "2359db1c-6029-4748-9f09-d57bb0ae92e9",
+  "id": "b231f941-4acb-46f2-81ae-16e5a28e65af",
+  "lang": "en",
+  "name": "Liliana's Scorn",
+  "collector_number": "329",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. You may search your library and/or graveyard for a card named Liliana, Death Mage, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "595f1dee-8c3b-44a6-9e71-a4bb4334b309",
+  "id": "5a64625f-937a-449e-b1fc-cd0f25b033f6",
+  "lang": "en",
+  "name": "Liliana's Scrounger",
+  "collector_number": "330",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "At the beginning of each end step, if a creature died this turn, you may put a loyalty counter on a Liliana planeswalker you control.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "15323e45-8260-43dc-b72b-efd661a58d75",
+  "id": "cf3765b7-11e2-4837-b5e5-ca24adc0e33c",
+  "lang": "en",
+  "name": "Spirit of Malevolence",
+  "collector_number": "331",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "When this creature dies, each opponent loses 1 life and you gain 1 life.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "7721e800-fba6-4ae7-855e-631b2ecc8d6b",
+  "id": "1e49ce44-5286-4310-88c2-f8a1402b113b",
+  "lang": "en",
+  "name": "Chandra, Flame's Catalyst",
+  "collector_number": "332",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Chandra",
+  "oracle_text": "+1: Chandra deals 3 damage to each opponent.\n−2: You may cast target red instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead.\n−8: Discard your hand, then draw seven cards. Until end of turn, you may cast spells from your hand without paying their mana costs.",
+  "loyalty": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "53b17c51-a216-484f-80df-3904284df0ea",
+  "id": "76cf0b50-155f-4e65-9e48-88b378ad93a1",
+  "lang": "en",
+  "name": "Chandra's Firemaw",
+  "collector_number": "333",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Hellion",
+  "oracle_text": "Haste\nWhen this creature enters, you may search your library and/or graveyard for a card named Chandra, Flame's Catalyst, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "0a865453-ddc8-4403-8f1e-5752e3582458",
+  "id": "7b862e46-f5a2-4fce-98b5-2c5aa49ec648",
+  "lang": "en",
+  "name": "Keral Keep Disciples",
+  "collector_number": "334",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Whenever you activate a loyalty ability of a Chandra planeswalker, this creature deals 1 damage to each opponent.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "5c946cc0-5d90-4970-acf8-b14eff177cbc",
+  "id": "1b6d123c-c16d-43fa-b183-8a59c7e1a11e",
+  "lang": "en",
+  "name": "Storm Caller",
+  "collector_number": "335",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre Shaman",
+  "oracle_text": "When this creature enters, it deals 2 damage to each opponent.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "fc762e40-84c1-4762-82f7-a0fc4f6fd522",
+  "id": "48133629-4a5b-4c91-b496-2ee94f6cbc4c",
+  "lang": "en",
+  "name": "Garruk, Savage Herald",
+  "collector_number": "336",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "+1: Reveal the top card of your library. If it's a creature card, put it into your hand. Otherwise, put it on the bottom of your library.\n−2: Target creature you control deals damage equal to its power to another target creature.\n−7: Until end of turn, creatures you control gain \"You may have this creature assign its combat damage as though it weren't blocked.\"",
+  "loyalty": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "d4911e00-eed1-4c8c-8779-8a3f9406ead7",
+  "id": "d6099863-8d3d-44bf-8d3b-dc3602119617",
+  "lang": "en",
+  "name": "Garruk's Warsteed",
+  "collector_number": "337",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rhino",
+  "oracle_text": "Vigilance\nWhen this creature enters, you may search your library and/or graveyard for a card named Garruk, Savage Herald, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "99ed6e18-7f14-4ea8-baee-ad6c081388ff",
+  "id": "4073cbc6-11de-4d4a-bcd7-792f9b7c5219",
+  "lang": "en",
+  "name": "Predatory Wurm",
+  "collector_number": "338",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nThis creature gets +2/+2 as long as you control a Garruk planeswalker.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ },
+ {
+  "oracle_id": "4fb9c040-c684-4ba8-970e-58313af5584a",
+  "id": "cceaf927-261e-4d61-9fac-eb8abbe87593",
+  "lang": "en",
+  "name": "Wildwood Patrol",
+  "collector_number": "339",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Centaur Scout",
+  "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "m21",
+  "set_name": "Core Set 2021"
+ }
+]

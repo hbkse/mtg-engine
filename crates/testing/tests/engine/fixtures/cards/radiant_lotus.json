@@ -1,0 +1,102 @@
+{
+  "oracle_id": "307be184-176a-40a8-944c-48aa00cfdd29",
+  "name": "Radiant Lotus",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap",
+          {
+            "SacrificeAnyNumber": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact"
+                    ]
+                  }
+                ]
+              },
+              "min": 1
+            }
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Player": "Any"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            "ChooseColor",
+            {
+              "ForEachPlayer": {
+                "players": {
+                  "Target": 0
+                },
+                "effect": {
+                  "ProduceMana": {
+                    "mana": {
+                      "ChosenColor": {
+                        "count": {
+                          "Scaled": [
+                            {
+                              "Aggregate": {
+                                "over": "PaidForCost",
+                                "what": "Count"
+                              }
+                            },
+                            3
+                          ]
+                        }
+                      }
+                    },
+                    "restriction": null,
+                    "rider": null,
+                    "persistent": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

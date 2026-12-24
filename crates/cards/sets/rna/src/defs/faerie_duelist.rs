@@ -1,0 +1,29 @@
+use crate::helpers::*;
+use crate::ids::FAERIE_DUELIST;
+use mtg_engine_core::ability::{Ability, Keyword, Trigger};
+use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::effect::Effect;
+use mtg_engine_core::target::TargetSpec;
+
+// Faerie Duelist: Flash
+// Flying
+// When this creature enters, target creature an opponent controls gets -2/-0 until end of turn.
+pub fn card() -> CardDefinition {
+    CardDefinition::creature(
+        FAERIE_DUELIST,
+        "Faerie Duelist",
+        "{1}{U}",
+        &["Faerie", "Rogue"],
+        1,
+        2,
+    )
+    .with_keywords(&[Keyword::Flash, Keyword::Flying])
+    .with_ability(
+        Ability::triggered(
+            Trigger::this_enters(),
+            vec![TargetSpec::object(opponents_creature())],
+            Effect::pump(0, -2, 0),
+        )
+        .with_text("When this creature enters, target creature an opponent controls gets -2/-0 until end of turn."),
+    )
+}

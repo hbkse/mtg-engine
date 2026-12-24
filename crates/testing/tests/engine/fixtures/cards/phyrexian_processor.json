@@ -1,0 +1,87 @@
+{
+  "oracle_id": "36c800cb-b1ca-4432-ad3c-4d8b90337f4c",
+  "name": "Phyrexian Processor",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "PayAnyLife",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 4
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "CreateSizedTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": null,
+              "name": "Phyrexian Minion Token",
+              "mana_cost": null,
+              "colors": [
+                "Black"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Phyrexian",
+                "Minion"
+              ],
+              "power": 0,
+              "toughness": 0,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "size": "LifePaidAsEntered"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{4}, {T}: Create an X/X black Phyrexian Minion creature token, where X is the life paid as this artifact entered.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

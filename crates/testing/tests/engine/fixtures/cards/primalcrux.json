@@ -1,0 +1,86 @@
+{
+  "oracle_id": "8fa6e2fb-3b92-466a-a2cd-b1e5e9a4bf23",
+  "name": "Primalcrux",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Static": {
+        "CharacteristicPowerToughness": {
+          "power": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": {
+                "ManaSymbols": "Green"
+              }
+            }
+          },
+          "toughness": {
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              "what": {
+                "ManaSymbols": "Green"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

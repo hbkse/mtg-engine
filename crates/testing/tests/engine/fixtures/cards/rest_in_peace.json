@@ -1,0 +1,85 @@
+{
+  "oracle_id": "087f9ad7-e74f-40e2-8102-1ed2925d0418",
+  "name": "Rest in Peace",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Exile": {
+            "what": {
+              "Matching": {
+                "zone": "Graveyard",
+                "all": []
+              }
+            },
+            "until_source_leaves": false
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this enchantment enters, exile all graveyards.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "PutIntoGraveyard": {
+              "what": {
+                "zone": "Any",
+                "all": []
+              }
+            }
+          },
+          "instead": "Exile"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

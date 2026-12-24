@@ -1,0 +1,184 @@
+{
+  "oracle_id": "6cb8b8c4-0674-4f14-9d89-010969fbb80e",
+  "name": "Grave Researcher",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Troll",
+    "Warlock"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Surveil": {
+                "Fixed": 1
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Graveyard",
+                            "all": [
+                              {
+                                "Controller": "You"
+                              },
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 3
+                  }
+                },
+                "then": {
+                  "BecomePrepared": "This"
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "prepare_spell": {
+    "oracle_id": "6cb8b8c4-0674-4f14-9d89-010969fbb80e",
+    "name": "Reanimate",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Colored": "Black"
+        }
+      ]
+    },
+    "colors": [
+      "Black"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [
+            {
+              "filter": {
+                "Object": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": false,
+              "different_controller_from": null,
+              "any_number": false,
+              "separate_word": false,
+              "same_zone_as": null,
+              "attached_to_target": null,
+              "distinct_controllers": false,
+              "one_per_card_type": false
+            }
+          ],
+          "effect": {
+            "Sequence": [
+              {
+                "PutOntoBattlefield": {
+                  "what": {
+                    "Target": 0
+                  },
+                  "owner_controls": false,
+                  "tapped": false
+                }
+              },
+              {
+                "LoseLife": {
+                  "player": "Controller",
+                  "amount": {
+                    "Quantity": {
+                      "of": {
+                        "Target": 0
+                      },
+                      "what": "CardManaValue"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_prepare_spell": true
+  }
+}

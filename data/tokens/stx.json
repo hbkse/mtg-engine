@@ -1,0 +1,223 @@
+[
+ {
+  "oracle_id": "1bbf9c3a-3791-4523-b832-b163263ffc67",
+  "id": "94a50acd-ac2d-47bf-b331-0bcf5edd9c75",
+  "lang": "en",
+  "name": "Avatar",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Avatar",
+  "oracle_text": "Haste\nWhenever this creature attacks, it deals 3 damage to each opponent.",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "f81c047d-de36-4aed-806b-f14a290771a4",
+  "id": "3d0b9b88-705e-4df0-8a93-3e240b81355b",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "23c6a041-b8ff-449c-8a2c-e3939668c017",
+  "id": "910f48ab-b04e-4874-b31d-a86a7bc5af14",
+  "lang": "en",
+  "name": "Fractal",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Fractal",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "fbdbff76-c1ea-47ea-bfcc-7c64c23dad70",
+  "id": "c9deae5c-80d4-4701-b425-91853b7ee03b",
+  "lang": "en",
+  "name": "Inkling",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Inkling",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "37c4adc8-7455-4725-95fb-169a8b0254e5",
+  "id": "d0ddbe3e-4a66-494d-9304-7471232549bf",
+  "lang": "en",
+  "name": "Pest",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Pest",
+  "oracle_text": "When this creature dies, you gain 1 life.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "994879c3-48a7-4da5-9a42-46561fafdd69",
+  "id": "f98c0167-7434-4607-87c4-315fa8b6972e",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "1a2d027f-8996-4761-a776-47cd428f6779",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "bd39cc2e-6b82-4aa5-80f3-1e7a9ce04205",
+  "id": "1e090a47-3187-44f2-9dea-c2bc1407b053",
+  "lang": "en",
+  "name": "Lukka, Wayward Bonder Emblem",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever a creature enters the battlefield under your control, it deals damage equal to its power to any target.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ },
+ {
+  "oracle_id": "dd774872-cd6e-46d2-b0ac-df2f0ae58333",
+  "id": "cc18b93e-b590-4fbb-be47-d63a25cde811",
+  "lang": "en",
+  "name": "Rowan, Scholar of Sparks Emblem",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, you may pay {2}. If you do, copy that spell. You may choose new targets for the copy.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tstx",
+  "set_name": "Strixhaven: School of Mages Tokens"
+ }
+]

@@ -1,0 +1,50 @@
+{
+  "oracle_id": "ea66ffa3-d084-434f-91a6-fdff49806285",
+  "name": "Lavabrink Venturer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "OddOrEven",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "ProtectionFrom": {
+        "zone": "Any",
+        "all": [
+          {
+            "Source": "ChosenParity"
+          }
+        ]
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

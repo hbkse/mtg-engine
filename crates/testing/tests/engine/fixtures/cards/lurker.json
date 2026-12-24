@@ -1,0 +1,99 @@
+{
+  "oracle_id": "4aedbbaf-b6ae-4bf0-84eb-31b0b28cfdfa",
+  "name": "Lurker",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Beast"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "Not": {
+              "Any": [
+                {
+                  "Happened": {
+                    "event": {
+                      "kind": "Attacked",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "window": "ThisTurn"
+                  }
+                },
+                {
+                  "Happened": {
+                    "event": {
+                      "kind": "Blocks",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "window": "ThisTurn"
+                  }
+                }
+              ]
+            }
+          },
+          "ability": {
+            "CantBeTargeted": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "spells": {
+                "zone": "Stack",
+                "all": []
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

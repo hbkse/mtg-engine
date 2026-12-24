@@ -1,0 +1,73 @@
+{
+  "oracle_id": "ff942899-a70d-4fca-b125-9712aa635fff",
+  "name": "Reclamation",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "CostToAttack": {
+          "attackers": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Color": [
+                  "Black"
+                ]
+              }
+            ]
+          },
+          "defending": "Any",
+          "cost": {
+            "symbols": []
+          },
+          "planeswalkers": true,
+          "other": [
+            {
+              "SacrificeMatching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

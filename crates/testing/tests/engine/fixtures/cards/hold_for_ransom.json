@@ -1,0 +1,122 @@
+{
+  "oracle_id": "0c9336c0-c0ec-4fb4-af7c-a7766265e927",
+  "name": "Hold for Ransom",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "restriction": "CantAttackOrBlock"
+        }
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "EnchantedOrEquipped"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                {
+                  "Mana": {
+                    "symbols": [
+                      {
+                        "Generic": 7
+                      }
+                    ]
+                  }
+                }
+              ],
+              "targets": [],
+              "effect": {
+                "Sequence": [
+                  {
+                    "Sacrifice": {
+                      "what": {
+                        "Matching": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Source": "Granter"
+                            }
+                          ]
+                        }
+                      },
+                      "player": "ControllerOfGranter"
+                    }
+                  },
+                  {
+                    "DrawCards": {
+                      "player": "ControllerOfGranter",
+                      "count": {
+                        "Fixed": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "mana_ability": false,
+              "sorcery_speed": true,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": "{7}: Hold for Ransom's controller sacrifices it and draws a card. Activate only as a sorcery.",
+              "once_ever": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

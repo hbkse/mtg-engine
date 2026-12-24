@@ -1,0 +1,658 @@
+[
+ {
+  "oracle_id": "41014a6a-0f5b-48ae-8cb8-9a89f0f0180f",
+  "id": "209a3cfb-2c5a-4a9f-87f8-f9f6e290a88b",
+  "lang": "en",
+  "name": "Eldrazi",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi",
+  "oracle_text": "",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "ffd89e02-bb0e-462e-bafa-f23204ca0843",
+  "id": "c1ce831f-3e80-4205-884f-a912b5d53742",
+  "lang": "en",
+  "name": "Eldrazi Angel",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "0eb3cd4b-c34e-448c-a9ab-e7b0b4524833",
+  "id": "c6ee5e2c-d98b-434e-9175-d20f7f713b88",
+  "lang": "en",
+  "name": "Eldrazi Scion",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Scion",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "fe8478ec-2af9-472b-b104-a71521a3559f",
+  "id": "1f83e08c-b3c6-4a8f-8764-dc225141c1c2",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "399bc553-11f7-413c-83c5-4b022fc6b3de",
+  "id": "3df8b9f6-f500-4bd5-b53e-c457c6cf0052",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "ec406831-a1d0-4e41-bd09-f76d0ba206ae",
+  "id": "b6b43dc2-eaa4-4369-8c8c-b17c64326c5b",
+  "lang": "en",
+  "name": "Illusion",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "d23c9257-f0fc-40fb-ab35-4be57979568a",
+  "id": "51649b34-3e27-4005-85e3-9393ca7e663d",
+  "lang": "en",
+  "name": "Phyrexian Myr",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Phyrexian Myr",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "2bb2f9ed-6378-40c9-9170-976711919014",
+  "id": "ad46aa41-47e6-498d-8004-9127c21229a9",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "ffc43cdd-8ffe-4a89-b16d-3d9ed4e0ebce",
+  "id": "f1101ead-ac4c-4975-afd1-e0f6f956251d",
+  "lang": "en",
+  "name": "Aetherborn",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Aetherborn",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "3c27a325-4490-44e6-aa9a-b591697486c8",
+  "id": "b56fd392-17c2-43d5-a92d-3f91beb8adfb",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "Deathtouch",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "48e9147e-59f7-4693-83d7-7f514be871bc",
+  "id": "25fca5a7-3b61-4e1e-83a3-a312c06fd922",
+  "lang": "en",
+  "name": "Marit Lage",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Avatar",
+  "oracle_text": "Flying, indestructible",
+  "power": "20",
+  "toughness": "20",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "60fe4897-6760-4c5a-8074-c92bd64df52b",
+  "id": "57b8e825-eef6-4d37-892a-6e28597679ee",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "daab2f6a-ea1d-49ec-9457-4c5db6cc6538",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "6736e171-ed7d-4259-8a42-f5936ebad532",
+  "id": "4b2ee605-3c7a-4769-978d-3199bdc7c504",
+  "lang": "en",
+  "name": "Ape",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ape",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "0688142d-7706-4e6a-86bf-e0810e9da9f0",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "690641ed-abc6-499f-b650-d6e79d412631",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "11734409-b03b-4905-af83-261f29a96bc2",
+  "id": "e56623ff-2f7e-470d-bdb3-ddd25e002dcb",
+  "lang": "en",
+  "name": "Boar",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Boar",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "9f2f4fec-ad7b-4407-b288-615ec40c4980",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "5da15fc5-9cc0-4432-b8d7-cd88b74d4ea5",
+  "id": "107be8ee-ee22-4d37-94f1-2a5b438fbe05",
+  "lang": "en",
+  "name": "Forest Dryad",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Land Creature — Forest Dryad",
+  "oracle_text": "(This creature is affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "e2a15d48-9fbe-43b4-bd32-eea56391d99f",
+  "id": "9bbc253b-6557-47bd-b3f3-9bc9ef6275f7",
+  "lang": "en",
+  "name": "Hydra",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Hydra",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "3ef1b559-ec63-4775-824f-bef0b3094807",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "3d7d609a-e447-4757-9a0c-28f9787eab38",
+  "id": "f26e1f55-284c-4540-bf5c-ebc7ab9687ab",
+  "lang": "en",
+  "name": "Tarmogoyf",
+  "collector_number": "22",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Token Creature — Lhurgoyf",
+  "oracle_text": "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.\n(This token's mana cost is {1}{G}.)",
+  "power": "*",
+  "toughness": "1+*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "7705873e-6fe6-4b25-965d-5f3df1680f66",
+  "id": "17812f4e-a10c-472b-970f-35a8f392235a",
+  "lang": "en",
+  "name": "Sand Warrior",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Sand Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "780b9ad2-e96c-468e-9721-dde3e1afe618",
+  "id": "8c87f559-55e4-4cce-bff4-6a07565d7e5f",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Trample",
+  "power": "6",
+  "toughness": "12",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "159ba2ca-1972-4bf8-9dbd-8bed5f33bfb7",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "7a98b0a3-519d-4d20-8559-ee5ab38e8c14",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "f1df1017-8d03-46c8-a47c-4a301f326550",
+  "id": "31745fa9-5f11-490f-8dba-a5033a604bc0",
+  "lang": "en",
+  "name": "Garruk, Apex Predator Emblem",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Garruk",
+  "oracle_text": "Whenever a creature attacks you, it gets +5/+5 and gains trample until end of turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ },
+ {
+  "oracle_id": "de4fe6a3-0ea4-4745-9028-59e078331633",
+  "id": "6177ad63-0150-45c8-86f8-4a39e296cc2a",
+  "lang": "en",
+  "name": "Vivien Reid Emblem",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Vivien",
+  "oracle_text": "Creatures you control get +2/+2 and have vigilance, trample, and indestructible.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tm3c",
+  "set_name": "Modern Horizons 3 Commander Tokens"
+ }
+]

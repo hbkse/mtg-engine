@@ -1,0 +1,487 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "78c43047-87f6-4382-874e-02e9628647bd",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "21f78330-6b0a-4c76-974e-c2a1ef0c098d",
+  "id": "546bda77-e3a8-4f2a-ba9c-94fb0b9ff183",
+  "lang": "en",
+  "name": "Human Knight",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Knight",
+  "oracle_text": "This creature gets +2/+2 as long as an artifact entered the battlefield under your control this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "737741e7-b2b2-4c41-ab7c-4eeaf9f37b71",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "af191656-5e62-440f-b63a-705cfed314e7",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "6a880a0f-0a98-4505-9c27-9821be3e4818",
+  "id": "a263a442-8ca6-4c69-a841-4a590ff2e729",
+  "lang": "en",
+  "name": "Warrior",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a7f1f254-9cae-4662-aeb0-baae43f61953",
+  "id": "cd66f10d-6fc4-4510-818c-96d29b425052",
+  "lang": "en",
+  "name": "Alien",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Alien",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "dd903bff-d96f-431a-8ff9-88d0ad92f937",
+  "id": "ba45bc9c-8257-43f8-9ba1-116b9fea90f4",
+  "lang": "en",
+  "name": "Zombie Mutant",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Mutant",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "bf4696bc-59dc-4a47-8475-f9677681de63",
+  "id": "02789d01-f939-4515-a6e4-db6aff36f893",
+  "lang": "en",
+  "name": "Settlement",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura",
+  "oracle_text": "Enchant Land\nEnchanted land has \"{T}: Add one mana of any color.\"",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "67f21c0c-2083-4eda-9dc3-cc8aee42289f",
+  "id": "f90bb066-79fd-48cd-ab5a-eaed71139b4e",
+  "lang": "en",
+  "name": "Squirrel",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squirrel",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "4f9f5491-26d3-4223-b7f7-3e38048e4f09",
+  "id": "aae7bdfe-fe14-4a18-b2b0-16e9175a0441",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "Haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "65ff5544-bdf8-43a3-a74d-4a2b7d79245a",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "7bc2a0ab-7f64-4f82-b6db-d84194b5d417",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "b8a004f0-b216-41cc-904f-91eea562d485",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "e5d0801a-9565-419f-bb0b-23547c9dd59d",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "7034bca4-8ba0-47a6-886e-ecbd829ddaec",
+  "id": "62c4a6f6-6425-4c0c-b35a-880fcab42aad",
+  "lang": "en",
+  "name": "Junk",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Junk",
+  "oracle_text": "{T}, Sacrifice this artifact: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "ddd9212e-6f94-4a79-a810-418b87072543",
+  "id": "76cde21f-2f01-4560-972b-7ecd6740d6de",
+  "lang": "en",
+  "name": "Robot",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "efaadec8-5bf7-4b53-b83e-33d17dc0ed74",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "cf0d0741-028f-481b-8982-55f36304c343",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "1d74d012-66ca-4a0c-9e90-e31e96730d4d",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "3627b118-4a81-437d-804a-bbe2da7578c0",
+  "id": "ad073c87-42f2-45f0-9613-2cdbd0abf719",
+  "lang": "en",
+  "name": "Wasteland Survival Guide",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 for each quest counter among permanents you control.\nEquip {1}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "a91a6a32-3a82-4da0-8c80-1fe1ddebe915",
+  "id": "2a794202-875f-4397-a8de-9722c8d78448",
+  "lang": "en",
+  "name": "Energy Reserve",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "(Place your energy counters in this area.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ },
+ {
+  "oracle_id": "7926aa44-a2f1-416a-a4b7-1a6991c15879",
+  "id": "0886657d-afb0-4f1f-9af7-960724793077",
+  "lang": "en",
+  "name": "Radiation",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "At the beginning of your precombat main phase, if you have any rad counters, mill that many cards. For each nonland card milled this way, you lose 1 life and a rad counter.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tpip",
+  "set_name": "Fallout Tokens"
+ }
+]

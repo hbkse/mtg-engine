@@ -1,0 +1,39 @@
+{
+  "oracle_id": "028bc726-0e86-4c53-9648-625153ae4b01",
+  "name": "Ivory Mask",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "YouHave": {
+          "Keyword": "Shroud"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,121 @@
+{
+  "oracle_id": "f835a8d3-e117-4669-9952-6e9ce13b35fa",
+  "name": "Okk",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Goblin"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "CantAttackUnlessOthersAttack": {
+              "at_least": 1,
+              "others": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "PowerAmount": {
+                      "min": {
+                        "Plus": [
+                          {
+                            "Quantity": {
+                              "of": "This",
+                              "what": "Power"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      "max": null
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "restriction": {
+            "CantBlockUnlessOthersBlock": {
+              "at_least": 1,
+              "others": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "PowerAmount": {
+                      "min": {
+                        "Plus": [
+                          {
+                            "Quantity": {
+                              "of": "This",
+                              "what": "Power"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      "max": null
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

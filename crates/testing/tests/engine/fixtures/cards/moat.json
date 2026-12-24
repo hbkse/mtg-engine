@@ -1,0 +1,54 @@
+{
+  "oracle_id": "42208fea-8c24-451f-861d-6d70c0a7a502",
+  "name": "Moat",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Not": {
+                  "Keyword": "Flying"
+                }
+              }
+            ]
+          },
+          "restriction": "CantAttack"
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

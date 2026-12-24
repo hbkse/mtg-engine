@@ -1,0 +1,335 @@
+[
+ {
+  "oracle_id": "28f3c157-e004-4fd3-9302-f18ab0bf18ed",
+  "id": "71dc8556-a658-40e1-8a93-6a62af208a28",
+  "lang": "en",
+  "name": "Adorned Pouncer",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Cat",
+  "oracle_text": "Double strike",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "0ea13867-97bd-4b0b-87dd-02003244f027",
+  "id": "65eebe6c-5bc9-463c-b74c-eae79fc3c1b6",
+  "lang": "en",
+  "name": "Champion of Wits",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Naga Wizard",
+  "oracle_text": "When Champion of Wits enters the battlefield, you may draw cards equal to its power. If you do, discard two cards.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "fb13e45e-138f-4507-b6bd-e1c9027d2a7c",
+  "id": "8c362d05-f2f7-4415-8937-f9f368986e61",
+  "lang": "en",
+  "name": "Dreamstealer",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Human Wizard",
+  "oracle_text": "Menace\nWhenever Dreamstealer deals combat damage to a player, that player discards that many cards.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "7c60d7b2-fdc9-4e4f-92e7-9790905cfcb4",
+  "id": "c4bb3bd7-5aef-495e-81ba-f5d287981dbd",
+  "lang": "en",
+  "name": "Earthshaker Khenra",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Jackal Warrior",
+  "oracle_text": "Haste\nWhen Earthshaker Khenra enters the battlefield, target creature with power less than or equal to Earthshaker Khenra's power can't block this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "1dea6957-aa6b-42b4-be21-8dc5e01d68e2",
+  "id": "7c9d8aac-c032-4e0d-a8ef-99a7c53c7a19",
+  "lang": "en",
+  "name": "Proven Combatant",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Human Warrior",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "5bbd780b-cc80-4000-a357-7c341a9d45f1",
+  "id": "c1326c5d-b5a5-4942-b15d-37830ac62c7d",
+  "lang": "en",
+  "name": "Resilient Khenra",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Jackal Wizard",
+  "oracle_text": "When Resilient Khenra enters the battlefield, you may have target creature get +X/+X until end of turn, where X is Resilient Khenra's power.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "e1aad66e-6db6-4032-9c93-0f1db1f14cf2",
+  "id": "513f2ce9-0127-4479-b37a-a835fbada8f8",
+  "lang": "en",
+  "name": "Sinuous Striker",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Naga Warrior",
+  "oracle_text": "{U}: Sinuous Striker gets +1/-1 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "bf666b41-603d-4b0f-850d-81d7a4de06e4",
+  "id": "872694ba-0666-43c1-8884-47a2e92a127c",
+  "lang": "en",
+  "name": "Steadfast Sentinel",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Human Cleric",
+  "oracle_text": "Vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "caf97aba-584f-436d-9f3e-7aecefc96b89",
+  "id": "289a9593-151e-47d0-b0de-5eb9f061515a",
+  "lang": "en",
+  "name": "Sunscourge Champion",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Human Wizard",
+  "oracle_text": "When Sunscourge Champion enters the battlefield, you gain life equal to its power.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "e8ca1b87-27c4-41a7-ba45-ee1873712019",
+  "id": "f3dd4d92-6471-4f4b-9c70-cbd2196e8c7b",
+  "lang": "en",
+  "name": "Horse",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Horse",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "db9b6c56-b4bd-4d6c-abfe-4771e53ce072",
+  "id": "57708b3d-ddfb-4924-b5c9-123aa9e967ad",
+  "lang": "en",
+  "name": "Snake",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Snake",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "6f80811b-fdc7-4fb9-ac61-d8b51c28fe7f",
+  "id": "ae56d9e8-de05-456b-af32-b5992992ee15",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying, haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ },
+ {
+  "oracle_id": "96247b92-0c7a-4410-85a4-598916541b1d",
+  "id": "37022fc1-6a13-4873-9eaf-b827da73328e",
+  "lang": "en",
+  "name": "Punchcard // Punchcard",
+  "collector_number": "13",
+  "cmc": 0.0,
+  "type_line": "Card // Card",
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   },
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   }
+  ],
+  "set": "thou",
+  "set_name": "Hour of Devastation Tokens"
+ }
+]

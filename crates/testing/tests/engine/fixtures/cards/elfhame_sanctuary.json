@@ -1,0 +1,100 @@
+{
+  "oracle_id": "6f98f270-f6ff-4029-bcdd-3e7f6483eb5d",
+  "name": "Elfhame Sanctuary",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Optional": {
+            "effect": {
+              "Sequence": [
+                {
+                  "Search": {
+                    "filter": {
+                      "zone": "Library",
+                      "all": [
+                        {
+                          "Type": [
+                            "Land"
+                          ]
+                        },
+                        {
+                          "Supertype": [
+                            "Basic"
+                          ]
+                        }
+                      ]
+                    },
+                    "max": {
+                      "Fixed": 1
+                    },
+                    "destination": "Hand"
+                  }
+                },
+                {
+                  "GrantPlayerAbilities": {
+                    "abilities": [
+                      {
+                        "Static": {
+                          "SkipStep": {
+                            "who": "You",
+                            "step": "Draw"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. If you do, you skip your draw step this turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

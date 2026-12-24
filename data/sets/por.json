@@ -1,0 +1,4695 @@
+[
+ {
+  "oracle_id": "2392a41a-59d3-4749-be94-4d9df0af9c4c",
+  "id": "1edc6ec1-3b34-45e0-8573-39eba1d10efa",
+  "lang": "en",
+  "name": "Alabaster Dragon",
+  "collector_number": "1",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature dies, shuffle it into its owner's library.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d3758fca-0522-4b5a-a1cc-3b2b3ab299ba",
+  "id": "31dda640-2a00-437e-855f-173c487e7395",
+  "lang": "en",
+  "name": "Angelic Blessing",
+  "collector_number": "2",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +3/+3 and gains flying until end of turn. (It can't be blocked except by creatures with flying or reach.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9971697b-2acc-4bc2-a44e-074d03a51df7",
+  "id": "387b9236-1241-44b7-9436-1fbc9970b692",
+  "lang": "en",
+  "name": "Archangel",
+  "collector_number": "3",
+  "mana_cost": "{5}{W}{W}",
+  "cmc": 7.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "23625877-b6db-480c-8885-a62b7d0457df",
+  "id": "543f8c6a-bcf1-4400-82e5-83d36cb60464",
+  "lang": "en",
+  "name": "Ardent Militia",
+  "collector_number": "4",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c9ed8b01-959a-47d6-891e-0abbdccf6e4f",
+  "id": "2073ca8b-2bca-4539-94d7-989da157e4b8",
+  "lang": "en",
+  "name": "Armageddon",
+  "collector_number": "5",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all lands.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f097a059-5505-4c3c-b879-7853ab6972ed",
+  "id": "a81b61af-cdb7-468f-9ff0-db82aa084023",
+  "lang": "en",
+  "name": "Armored Pegasus",
+  "collector_number": "6",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Pegasus",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "70e0b676-61a2-4dcf-8f61-d9281467ed43",
+  "id": "899ecc19-8106-4e5a-bb25-aaea9684ba0e",
+  "lang": "en",
+  "name": "Blessed Reversal",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 3 life for each creature attacking you.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6b315dc3-c330-4b30-b6ad-4da12ccf6ca3",
+  "id": "4ea283d2-8f00-4836-81b4-c041b0469dcb",
+  "lang": "en",
+  "name": "Blinding Light",
+  "collector_number": "8",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap all nonwhite creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1ef5003c-f540-4cdc-913f-7d5280ad9f62",
+  "id": "985af775-2036-459d-83c6-31ac84a0ffb1",
+  "lang": "en",
+  "name": "Border Guard",
+  "collector_number": "9",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "30d9e200-b944-43ff-89b8-a550a788ae03",
+  "id": "bcea5e09-6385-41df-970b-ac26c9b46127",
+  "lang": "en",
+  "name": "Breath of Life",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6cccf44e-c05e-4239-b643-54b559c98552",
+  "id": "29db1bbf-a6cf-460c-bec8-dbd682157af4",
+  "lang": "en",
+  "name": "Charging Paladin",
+  "collector_number": "11",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Whenever this creature attacks, it gets +0/+3 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "05e61628-cdae-4664-b866-be438fb3a6ba",
+  "id": "9cc37fd2-5c34-4522-8113-e6dd2181550b",
+  "lang": "en",
+  "name": "Defiant Stand",
+  "collector_number": "12",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nTarget creature gets +1/+3 until end of turn. Untap that creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fff6f2d0-22b5-41d0-99dc-bc817c3bd166",
+  "id": "89fb4bf8-51b6-44a8-92ac-e5aec4e4f2bc",
+  "lang": "en",
+  "name": "Devoted Hero",
+  "collector_number": "13",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7962db58-dbd9-4b94-8a21-a1625da4c384",
+  "id": "d4234262-56c6-4bd1-b425-12db931829d5",
+  "lang": "en",
+  "name": "False Peace",
+  "collector_number": "14",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player skips all combat phases of their next turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "a6a26261-1915-4699-a2e9-cca43b39a3eb",
+  "id": "03cd972d-1cc1-4fb1-9b4e-a88ea115cf7f",
+  "lang": "en",
+  "name": "Fleet-Footed Monk",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "This creature can't be blocked by creatures with power 2 or greater.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "a768ba13-4d1c-4dce-a4a6-86a39c069c3f",
+  "id": "458ddb33-66c4-4753-b1eb-8937ab812a81",
+  "lang": "en",
+  "name": "Foot Soldiers",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1bd70be6-752c-4ecb-a3e8-2bacec4b94fc",
+  "id": "342b5afe-544f-4fa1-a833-4e0590b41eed",
+  "lang": "en",
+  "name": "Gift of Estates",
+  "collector_number": "17",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "If an opponent controls more lands than you, search your library for up to three Plains cards, reveal them, put them into your hand, then shuffle.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fe4bee2c-f03f-44a4-94a4-55a06bcd0ad8",
+  "id": "3657001a-7f79-4d3f-9d35-462ecf684fa8",
+  "lang": "en",
+  "name": "Harsh Justice",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nThis turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0ace32d6-7261-447c-9ee2-e03febaab91b",
+  "id": "594de429-58ed-4a0c-9631-464cde7a48c3",
+  "lang": "en",
+  "name": "Keen-Eyed Archers",
+  "collector_number": "19",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Archer",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "920cc1a7-ac6b-44c0-ade7-347f05bba0f2",
+  "id": "9c31b4b4-18fc-4a6e-8d74-fd5340964320",
+  "lang": "en",
+  "name": "Knight Errant",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b7593cf8-4dcb-473b-a2ef-180fffe66738",
+  "id": "a1f3e1c9-bfad-49a1-b171-6fa344ef2eef",
+  "lang": "en",
+  "name": "Path of Peace",
+  "collector_number": "21",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. Its owner gains 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "2b856a43-ca6b-4f08-b610-9794ee6d7fcf",
+  "id": "daa1fb8c-12fa-4e9c-979f-55e89356acaf",
+  "lang": "en",
+  "name": "Regal Unicorn",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Unicorn",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "54ea46ea-7c83-44a9-85b0-eff9745c6ffa",
+  "id": "e56300cb-6b44-47fe-9508-c33ad5670b4b",
+  "lang": "en",
+  "name": "Renewing Dawn",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 2 life for each Mountain target opponent controls.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fe8f5cc0-5849-437f-8d1f-cb191f2fc638",
+  "id": "57b19990-c4a2-433d-a9ce-005216e9e4ac",
+  "lang": "en",
+  "name": "Sacred Knight",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "This creature can't be blocked by black and/or red creatures.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "30870ee5-6ad7-48a9-983e-d3b018f2344f",
+  "id": "484d1b31-5363-49ef-9b13-2005568636c1",
+  "lang": "en",
+  "name": "Sacred Nectar",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 4 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0c7239bf-dc8a-4d79-867e-7a4225568c49",
+  "id": "17db0060-3667-4c8c-ae9b-d62dceac64e3",
+  "lang": "en",
+  "name": "Seasoned Marshal",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, you may tap target creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d03860b4-c663-4230-9200-6b89fa849ae7",
+  "id": "0dbea02f-9124-4e1a-8693-d988a0a3adae",
+  "lang": "en",
+  "name": "Spiritual Guardian",
+  "collector_number": "27",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "When this creature enters, you gain 4 life.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4916773d-5ccb-48ff-8aa3-09771ae88e81",
+  "id": "4f5b708b-368f-48d2-8eca-40f2ae6d5178",
+  "lang": "en",
+  "name": "Spotted Griffin",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6237896e-f033-41b2-9943-670f1becb582",
+  "id": "f6992524-6921-473b-8301-cb63fe502600",
+  "lang": "en",
+  "name": "Starlight",
+  "collector_number": "29",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 3 life for each black creature target opponent controls.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e66e3450-bddb-46ac-bc7e-c7732e258374",
+  "id": "36691cd0-c709-4452-a61a-d6e2049fdfcf",
+  "lang": "en",
+  "name": "Starlit Angel",
+  "collector_number": "30",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "8f8dfc24-f466-4607-8991-acbcbb415db3",
+  "id": "cb4693b3-d5d7-4401-aee3-119d3eb276a2",
+  "lang": "en",
+  "name": "Steadfastness",
+  "collector_number": "31",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +0/+3 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "00602959-e9a1-4706-a1cb-70156a6fc713",
+  "id": "18fbfbc0-c55b-4e56-a3d2-5d09571c36c8",
+  "lang": "en",
+  "name": "Stern Marshal",
+  "collector_number": "32",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{T}: Target creature gets +2/+2 until end of turn. Activate only during your turn, before attackers are declared.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ffe6371c-d137-4062-8c6e-6e9794ab25bc",
+  "id": "5f6ee294-7dbb-4872-81d1-c69c7337cf9f",
+  "lang": "en",
+  "name": "Temporary Truce",
+  "collector_number": "33",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1f51fea2-ce19-44ef-a330-65cc0fafcd64",
+  "id": "67f61bdf-cbcd-4a63-8866-eb13ec9b351c",
+  "lang": "en",
+  "name": "Valorous Charge",
+  "collector_number": "34",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "White creatures get +2/+0 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5c5cfa6d-857f-44a9-80f7-46f016ef71e4",
+  "id": "72322032-c287-4a9e-9d61-a452f6c45bfb",
+  "lang": "en",
+  "name": "Venerable Monk",
+  "collector_number": "35",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk Cleric",
+  "oracle_text": "When this creature enters, you gain 2 life.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1d001145-5d14-43a9-bf3b-3ce5c20b2a46",
+  "id": "c91c249b-157c-4f1d-8171-29d1e75b1c9f",
+  "lang": "en",
+  "name": "Vengeance",
+  "collector_number": "36",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target tapped creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "eb098958-50d3-4476-ba74-382033703ff9",
+  "id": "3e8d55a3-0d7f-4fba-9879-9a8264110e78",
+  "lang": "en",
+  "name": "Wall of Swords",
+  "collector_number": "37",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nFlying",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5cf28c04-76af-4eb8-9969-366dc8e04690",
+  "id": "8668e4af-ae89-4fab-8015-8dc643c6cd36",
+  "lang": "en",
+  "name": "Warrior's Charge",
+  "collector_number": "38",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +1/+1 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407",
+  "id": "d75d8204-6f9d-4a7a-bb8b-d51ac65a30fa",
+  "lang": "en",
+  "name": "Wrath of God",
+  "collector_number": "39",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "95a2802a-2621-40c3-84f8-51e8aad7b6f0",
+  "id": "cf9b613c-61bf-4c2d-9c90-2949e442aea5",
+  "lang": "en",
+  "name": "Ancestral Memories",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top seven cards of your library. Put two of them into your hand and the rest into your graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c57ee68e-6832-4d4c-b710-fc03a2c10a9c",
+  "id": "3875e753-117a-40b6-9cd2-dd5dfd11a38d",
+  "lang": "en",
+  "name": "Balance of Power",
+  "collector_number": "41",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "If target opponent has more cards in hand than you, draw cards equal to the difference.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4135131d-4653-4767-ad1d-68c9bf393c3a",
+  "id": "49fb46c8-30ae-4457-a726-6fe1ddd183d5",
+  "lang": "en",
+  "name": "Baleful Stare",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You draw a card for each Mountain and red card in it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "09fe624f-c66a-46e4-a9af-7e3c3ca1a4e3",
+  "id": "b8d5eec0-0afe-4af9-ba1b-70282df8cd0a",
+  "lang": "en",
+  "name": "Capricious Sorcerer",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "{T}: This creature deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "cb4baf53-51ed-468b-a468-5d7d45a6dc26",
+  "id": "9746790c-a426-4135-8c9d-afb82a0c26b8",
+  "lang": "en",
+  "name": "Cloak of Feathers",
+  "collector_number": "44",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gains flying until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "3c46f309-69ae-43b1-adf6-bdb26599c1f4",
+  "id": "4bb7fb59-65c0-4af6-9d3a-79cd6602d004",
+  "lang": "en",
+  "name": "Cloud Dragon",
+  "collector_number": "45",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Illusion Dragon",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d334aa85-3470-4f5d-9cbc-b88bf991a5af",
+  "id": "9f7386c6-d17a-4c7d-884d-2471b87d8b8e",
+  "lang": "en",
+  "name": "Cloud Pirates",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9e1a6481-f460-4551-96e8-30b289f2cb92",
+  "id": "cc7547aa-fcf7-4b6e-955d-cc5ebc40cd7d",
+  "lang": "en",
+  "name": "Cloud Spirit",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fd57dfa5-f29d-4b79-8748-c34a73efb7f0",
+  "id": "e61b97fc-fa42-40a6-918e-e06383bfcae3",
+  "lang": "en",
+  "name": "Command of Unsummoning",
+  "collector_number": "48",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn one or two target attacking creatures to their owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "10706fd1-7847-4316-be8d-59b56143ce45",
+  "id": "35bbb10f-c118-4905-8329-3963af415178",
+  "lang": "en",
+  "name": "Coral Eel",
+  "collector_number": "49",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Fish",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e199e183-e857-4dc7-87f4-36b32c4dac96",
+  "id": "44bea0d4-946e-4cb8-b6f1-50231d52bfbe",
+  "lang": "en",
+  "name": "Cruel Fate",
+  "collector_number": "50",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of target opponent's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7fbb98cc-585c-4184-97f5-9b3d3ebdb1e5",
+  "id": "f2d7f8d8-30fb-47c7-8927-646c41f0b9bc",
+  "lang": "en",
+  "name": "Deep-Sea Serpent",
+  "collector_number": "51",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Serpent",
+  "oracle_text": "This creature can't attack unless defending player controls an Island.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "72b42c63-fe4d-4823-9692-30fb5bab384a",
+  "id": "3a5e7b52-2663-4140-9758-f24b8b947876",
+  "lang": "en",
+  "name": "Djinn of the Lamp",
+  "collector_number": "52",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7408b9c5-7266-4627-be4e-b691cf5c622c",
+  "id": "7c93d4e9-7fd6-4814-b86b-89b92d1dad3b",
+  "lang": "en",
+  "name": "Déjà Vu",
+  "collector_number": "53",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target sorcery card from your graveyard to your hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0e7b9caf-8285-4386-98bc-9a809827f447",
+  "id": "9d6a5c33-cf74-4cec-a4f4-1aac9e7b8f79",
+  "lang": "en",
+  "name": "Exhaustion",
+  "collector_number": "54",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures and lands target opponent controls don't untap during their next untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b8cff5f1-6871-49d2-89a7-24870308aadb",
+  "id": "3c26bf66-8fa8-4f69-9556-c9fcc56a7f33",
+  "lang": "en",
+  "name": "Flux",
+  "collector_number": "55",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player discards any number of cards, then draws that many cards.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c181d2a4-5959-4409-9bd3-ecedf8ec9516",
+  "id": "4528edca-cc36-4f63-9615-24ca315d672c",
+  "lang": "en",
+  "name": "Giant Octopus",
+  "collector_number": "56",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Octopus",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7a4ae76b-6241-4fa8-b239-5ec941a0e7df",
+  "id": "a7d25497-36b4-48b9-ba01-f24f6222d6be",
+  "lang": "en",
+  "name": "Horned Turtle",
+  "collector_number": "57",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Turtle",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "73ea2949-5812-478d-8f09-00743ce4d40f",
+  "id": "be341805-b4de-456e-8b46-4ee5fdbca7e0",
+  "lang": "en",
+  "name": "Ingenious Thief",
+  "collector_number": "58",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Flying\nWhen this creature enters, look at target player's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "67a3541c-8408-40c8-b44f-90035b860f57",
+  "id": "e835b618-83c1-46e2-b8bd-aec56f58ccfc",
+  "lang": "en",
+  "name": "Man-o'-War",
+  "collector_number": "59",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Jellyfish",
+  "oracle_text": "When this creature enters, return target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+  "id": "126fec7a-4f36-49e5-a2d7-96deb7af856f",
+  "lang": "en",
+  "name": "Merfolk of the Pearl Trident",
+  "collector_number": "60",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d2bd23a6-4f77-4d6e-bf8f-339cb7a4184d",
+  "id": "52d60f29-6da0-4ce6-9c92-96f313007271",
+  "lang": "en",
+  "name": "Mystic Denial",
+  "collector_number": "61",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature or sorcery spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9b8c44a0-82ef-4beb-a762-c2a2a21380f3",
+  "id": "6be1956e-c43e-4a6c-950a-5be6e6ca013f",
+  "lang": "en",
+  "name": "Omen",
+  "collector_number": "62",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "099a5835-da6c-4e03-ad3e-aeb448897fed",
+  "id": "d9587bcb-0ece-4b36-85dc-76899e403b08",
+  "lang": "en",
+  "name": "Owl Familiar",
+  "collector_number": "63",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature enters, draw a card, then discard a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+  "id": "1edc3917-fded-4773-8f8d-62bd861c1131",
+  "lang": "en",
+  "name": "Personal Tutor",
+  "collector_number": "64",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a sorcery card, reveal it, then shuffle and put that card on top.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "23745133-e5e2-4ce3-b94a-73d0d3d8a013",
+  "id": "6dbcb0df-d1cc-4718-ba1e-b590852cce20",
+  "lang": "en",
+  "name": "Phantom Warrior",
+  "collector_number": "65",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Illusion Warrior",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c586312d-d04a-4bfb-bbb2-b41186ca178e",
+  "id": "269bb4fc-9d8f-42cc-8f71-6a658e41533c",
+  "lang": "en",
+  "name": "Prosperity",
+  "collector_number": "66",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player draws X cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e15060c3-3773-4548-8747-ff59dcf2b519",
+  "id": "7b49dd4c-ead6-4d94-9acb-0518d1f6426e",
+  "lang": "en",
+  "name": "Snapping Drake",
+  "collector_number": "67",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "20370c3b-231f-4d9d-8b6e-f1eb25fa4b5d",
+  "id": "ecfd43dc-e5fd-43bc-babb-fe7ecb6ccd00",
+  "lang": "en",
+  "name": "Sorcerous Sight",
+  "collector_number": "68",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at target opponent's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "000d5588-5a4c-434e-988d-396632ade42c",
+  "id": "dfe87b59-b456-4532-a695-0dea3110d878",
+  "lang": "en",
+  "name": "Storm Crow",
+  "collector_number": "69",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c44f1a81-269b-4f05-8ff2-e7ce19a93937",
+  "id": "55811106-9f30-4e34-924e-2c9401b49574",
+  "lang": "en",
+  "name": "Symbol of Unsummoning",
+  "collector_number": "70",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature to its owner's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "24cf7fad-233b-49fd-b2a1-a29e3e30041c",
+  "id": "f4d87322-aba4-4187-9655-1da1f18615f8",
+  "lang": "en",
+  "name": "Taunt",
+  "collector_number": "71",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "During target player's next turn, creatures that player controls attack you if able.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "008011e2-7b82-4962-af6e-be627112f37f",
+  "id": "29019e28-4ef8-4732-9972-0a47305fe303",
+  "lang": "en",
+  "name": "Theft of Dreams",
+  "collector_number": "72",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card for each tapped creature target opponent controls.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9542bd7f-bb99-4b59-a4e3-b88ed9f798bf",
+  "id": "cb3b9682-7f3a-4857-9ecf-01f3530659fc",
+  "lang": "en",
+  "name": "Thing from the Deep",
+  "collector_number": "73",
+  "mana_cost": "{6}{U}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Creature — Leviathan",
+  "oracle_text": "Whenever this creature attacks, sacrifice it unless you sacrifice an Island.",
+  "power": "9",
+  "toughness": "9",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "be738992-77fe-498d-b219-e5da4ce5bf07",
+  "id": "a027c31d-c662-4ce1-a0d1-a32e62f6a724",
+  "lang": "en",
+  "name": "Tidal Surge",
+  "collector_number": "74",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Tap up to three target creatures without flying.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "30cc8f7b-3c28-40f5-8f8f-157e8212280b",
+  "id": "e5fd26ca-dc7d-453d-8653-7f967e8f6dc7",
+  "lang": "en",
+  "name": "Time Ebb",
+  "collector_number": "75",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature on top of its owner's library.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6365aba1-78d3-416c-89cd-9449578eedbf",
+  "id": "196474ce-e28e-48f0-b407-dc5535adf1b6",
+  "lang": "en",
+  "name": "Touch of Brilliance",
+  "collector_number": "76",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+  "id": "5486d2dc-9a5d-4f58-a5ec-d94de54b852f",
+  "lang": "en",
+  "name": "Wind Drake",
+  "collector_number": "77",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9225016d-adfd-43c6-99cd-d41a7e0d35d6",
+  "id": "0e952a48-9e60-4fce-8423-7f0bafd29bb1",
+  "lang": "en",
+  "name": "Withering Gaze",
+  "collector_number": "78",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You draw a card for each Forest and green card in it.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5edfe083-391b-41ae-ac4d-d648042cfa5e",
+  "id": "e7342875-d49b-4fa7-a2fb-8dfc5e3d6e4f",
+  "lang": "en",
+  "name": "Arrogant Vampire",
+  "collector_number": "79",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "76da2150-34b9-4483-99df-131e1c5468d5",
+  "id": "b80e8fe0-eccb-4268-a6ce-1365c68e6b13",
+  "lang": "en",
+  "name": "Assassin's Blade",
+  "collector_number": "80",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nDestroy target nonblack attacking creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "45b94e3c-a905-435b-aee5-bec9239fd24c",
+  "id": "8681b3fd-33e5-4a45-8650-a4a142405096",
+  "lang": "en",
+  "name": "Bog Imp",
+  "collector_number": "81",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "60824fae-20ed-4122-82c9-e99a1b679c54",
+  "id": "eb7bbb7a-b59a-4a01-b1cb-66eef881ffcd",
+  "lang": "en",
+  "name": "Bog Raiders",
+  "collector_number": "82",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "508248d1-09a4-4e41-a4c9-286618e5061e",
+  "id": "4487d7d0-d5a5-4b0c-bf30-e0ec511e9aa4",
+  "lang": "en",
+  "name": "Bog Wraith",
+  "collector_number": "83",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Wraith",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0c67133b-be15-47d7-8cf6-79987a42044d",
+  "id": "1721ee11-c7ee-4878-b2ab-4f090e0c5def",
+  "lang": "en",
+  "name": "Charging Bandits",
+  "collector_number": "84",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Whenever this creature attacks, it gets +2/+0 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "27d138af-7c5d-4c7e-a310-63d5b03f039d",
+  "id": "d4cbae27-4a1a-4e16-8876-9a2925c45302",
+  "lang": "en",
+  "name": "Craven Knight",
+  "collector_number": "85",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "This creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "dcf105c1-d37b-4e92-a420-9872a2187764",
+  "id": "96837a9e-dd68-4ce8-b760-0e1c22837164",
+  "lang": "en",
+  "name": "Cruel Bargain",
+  "collector_number": "86",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw four cards. You lose half your life, rounded up.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d9353eb6-c7e7-4d85-a0c2-32b1d091881a",
+  "id": "6c05bfb5-dd36-44c5-a60d-43f7f8c68a6b",
+  "lang": "en",
+  "name": "Cruel Tutor",
+  "collector_number": "87",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6b7933b3-821a-4d64-9a10-af8a69fa008e",
+  "id": "ed0ca934-6989-415b-8816-7c66d22b4707",
+  "lang": "en",
+  "name": "Dread Charge",
+  "collector_number": "88",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Black creatures you control can't be blocked this turn except by black creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "bd73ab86-0ac9-4ce0-be41-f4ad257e74f6",
+  "id": "eb25d674-11f3-42d2-ba2f-e9a5d55a7852",
+  "lang": "en",
+  "name": "Dread Reaper",
+  "collector_number": "89",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Flying\nWhen this creature enters, you lose 5 life.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "980a9957-6b52-45c6-b847-f84974d5a653",
+  "id": "a142f369-8fdd-4dc8-b5d9-3493455cc588",
+  "lang": "en",
+  "name": "Dry Spell",
+  "collector_number": "90",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Dry Spell deals 1 damage to each creature and each player.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "12e4d2bd-83e9-4120-a2e8-0645c0ed2387",
+  "id": "4f10cf69-d3dc-43a4-9595-0f7d245c5efa",
+  "lang": "en",
+  "name": "Ebon Dragon",
+  "collector_number": "91",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, you may have target opponent discard a card.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9f31dbb1-c350-46f8-bd1d-9f23a073d2f1",
+  "id": "0d3d18b9-ad59-435b-934b-703e10287e32",
+  "lang": "en",
+  "name": "Endless Cockroaches",
+  "collector_number": "92",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "When this creature dies, return it to its owner's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "cf26dcb4-e181-4ba5-bc03-b56f57032b85",
+  "id": "c46f4c00-6bf8-440b-9761-b17a0e36c27e",
+  "lang": "en",
+  "name": "Feral Shadow",
+  "collector_number": "93",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Nightstalker",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4d98aea2-b4ff-4903-ba28-a53fbfaad6b1",
+  "id": "ecdfcb03-2f77-4f54-af62-3012cd3efd4f",
+  "lang": "en",
+  "name": "Final Strike",
+  "collector_number": "94",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nFinal Strike deals damage to target opponent or planeswalker equal to the sacrificed creature's power.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1a2030cc-d7ee-4059-b2d7-fb95ea8e267b",
+  "id": "b979d70e-d514-420f-886c-f60e2bb1861f",
+  "lang": "en",
+  "name": "Gravedigger",
+  "collector_number": "95",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, you may return target creature card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "dc45b2e3-272b-479b-8e3b-36eead606a3a",
+  "id": "27f136b8-52be-49b9-919b-2b9785254350",
+  "lang": "en",
+  "name": "Hand of Death",
+  "collector_number": "96",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "eda60752-d225-4fd0-9f0f-9b99e321b8fa",
+  "id": "a49a7c61-8696-4bab-9c96-05028db3a9f9",
+  "lang": "en",
+  "name": "Howling Fury",
+  "collector_number": "97",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +4/+0 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4e3f89e2-2be6-4b96-b81c-007b6840af82",
+  "id": "670a3149-54fb-4fd2-bc66-3ee9bcc3519d",
+  "lang": "en",
+  "name": "King's Assassin",
+  "collector_number": "98",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ed5429bb-233a-4528-bf7d-df5f6b192b1c",
+  "id": "ec9f97a2-b04e-418b-89c7-1c019288f27a",
+  "lang": "en",
+  "name": "Mercenary Knight",
+  "collector_number": "99",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Mercenary Knight",
+  "oracle_text": "When this creature enters, sacrifice it unless you discard a creature card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f9be5566-c3df-44cc-9de4-29510c8c245f",
+  "id": "d17e23a6-6313-416d-b826-5df5833371dc",
+  "lang": "en",
+  "name": "Mind Knives",
+  "collector_number": "100",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent discards a card at random.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+  "id": "b91d355d-8409-4f0b-87ce-7590a8b9ebc0",
+  "lang": "en",
+  "name": "Mind Rot",
+  "collector_number": "101",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "bca13a12-6723-4a5e-8f1b-21646a8b3e7e",
+  "id": "d4041226-7ce2-46d1-8844-20fa50b6568a",
+  "lang": "en",
+  "name": "Muck Rats",
+  "collector_number": "102",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d119ca9a-ee82-42c2-81e6-684205ca5183",
+  "id": "5950f52a-493e-432e-9175-0272c0edb232",
+  "lang": "en",
+  "name": "Nature's Ruin",
+  "collector_number": "103",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all green creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "2fdc484e-b3c3-4f4e-99a1-26a1134aa1cd",
+  "id": "b5ec75ba-bae2-4ccc-b18b-ad4639cfb548",
+  "lang": "en",
+  "name": "Noxious Toad",
+  "collector_number": "104",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Frog",
+  "oracle_text": "When this creature dies, each opponent discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "d8a0c3ff-7042-4b52-a216-15e170c8094f",
+  "id": "82c552a1-6245-4caf-8249-765ce7ea80d2",
+  "lang": "en",
+  "name": "Python",
+  "collector_number": "105",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "72cecab3-519e-4a23-9623-b423a5c5a251",
+  "id": "803ba4ef-24ed-4f45-aed8-f9442322e31e",
+  "lang": "en",
+  "name": "Rain of Tears",
+  "collector_number": "106",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "cbc9c731-181a-4f00-a7b0-eb7e56eac2ea",
+  "id": "e0584553-a25e-4030-ab39-53550cba3f0b",
+  "lang": "en",
+  "name": "Raise Dead",
+  "collector_number": "107",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "3bc7d3a7-ddb4-4eaa-882e-404d8f2926fb",
+  "id": "1018f6ff-5eaa-4fe1-ba20-544df799f5b2",
+  "lang": "en",
+  "name": "Serpent Assassin",
+  "collector_number": "108",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Snake Assassin",
+  "oracle_text": "When this creature enters, you may destroy target nonblack creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fe249f27-db6c-4826-836e-a04efb1a3eaa",
+  "id": "c364fd06-64c5-45f6-8ed5-64f44a1e8bda",
+  "lang": "en",
+  "name": "Serpent Warrior",
+  "collector_number": "109",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Snake Warrior",
+  "oracle_text": "When this creature enters, you lose 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "90f9440a-0bf8-46eb-9cfa-16fb88a217d8",
+  "id": "ebcbbd6f-2915-4b4c-85d3-1d9b55d36c11",
+  "lang": "en",
+  "name": "Skeletal Crocodile",
+  "collector_number": "110",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Crocodile Skeleton",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7af786a0-0851-4f87-ad0d-36b40527700c",
+  "id": "42bd4896-4191-4479-be57-070753f8725c",
+  "lang": "en",
+  "name": "Skeletal Snake",
+  "collector_number": "111",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Skeleton",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "2894ef5e-738b-4ece-b143-6662d9453295",
+  "id": "990902d2-9594-4963-807c-48a90324d487",
+  "lang": "en",
+  "name": "Soul Shred",
+  "collector_number": "112",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Soul Shred deals 3 damage to target nonblack creature. You gain 3 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5ae03181-a436-4bad-be3a-6c9f6c0ed4d6",
+  "id": "9c95c752-3add-4830-8159-036b8689f40a",
+  "lang": "en",
+  "name": "Undying Beast",
+  "collector_number": "113",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "When this creature dies, put it on top of its owner's library.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1980ca2e-a415-4de1-ac30-7055507e82a2",
+  "id": "19500ffb-bfad-46d6-8a6e-d134405959c0",
+  "lang": "en",
+  "name": "Vampiric Feast",
+  "collector_number": "114",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Vampiric Feast deals 4 damage to any target and you gain 4 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b701378f-681b-4840-bd11-1a97c2a675f2",
+  "id": "231f7598-8c47-4828-8240-e2a545a7ac5b",
+  "lang": "en",
+  "name": "Vampiric Touch",
+  "collector_number": "115",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Vampiric Touch deals 2 damage to target opponent or planeswalker and you gain 2 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "fc070e97-73ac-4028-9432-ff2012f2e778",
+  "id": "7854928a-d467-4616-b96b-de7e5fe7303e",
+  "lang": "en",
+  "name": "Virtue's Ruin",
+  "collector_number": "116",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all white creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "39e21a5a-b278-478a-854c-17695c0f6246",
+  "id": "e4d7c251-cb65-4ffc-8bf0-5e9692004a87",
+  "lang": "en",
+  "name": "Wicked Pact",
+  "collector_number": "117",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy two target nonblack creatures. You lose 5 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0596920f-9946-42f4-a03b-24aab67f9f1b",
+  "id": "f175c959-3b5d-46a3-9194-fad2359bbff9",
+  "lang": "en",
+  "name": "Blaze",
+  "collector_number": "118",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Blaze deals X damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7421b711-81a4-4042-b024-f55bf9ff203f",
+  "id": "d1523c1b-2ba1-4581-8502-47544d450d8e",
+  "lang": "en",
+  "name": "Boiling Seas",
+  "collector_number": "119",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Islands.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4527c622-cebe-41eb-9178-4895cccffe99",
+  "id": "e2b8f443-dba5-45a5-bb2e-f57b4fdd1d01",
+  "lang": "en",
+  "name": "Burning Cloak",
+  "collector_number": "120",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +2/+0 until end of turn. Burning Cloak deals 2 damage to that creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "3ebd9c8d-c840-4c2e-ace6-352a68d1c20f",
+  "id": "4a2e1c12-f848-43b4-9505-851c66a509f1",
+  "lang": "en",
+  "name": "Craven Giant",
+  "collector_number": "121",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "This creature can't block.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ce8f4eb4-08b8-404b-9147-1e28c1b14a65",
+  "id": "24673b35-aed2-40c0-a4ae-93bc4d392562",
+  "lang": "en",
+  "name": "Desert Drake",
+  "collector_number": "122",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "052838cb-dcf0-46f5-82b1-c3ed863b42b7",
+  "id": "71cce019-162c-4969-89ac-1cf94148a032",
+  "lang": "en",
+  "name": "Devastation",
+  "collector_number": "123",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures and lands.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9a40614b-50a3-422c-849e-53c8b7d3d204",
+  "id": "272f65a3-3c0c-417d-b5b6-276a643d643e",
+  "lang": "en",
+  "name": "Earthquake",
+  "collector_number": "124",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Earthquake deals X damage to each creature without flying and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "349d8ef9-e07a-416f-a5b1-2c2be6bb322d",
+  "id": "bf1f26d1-4381-470a-bfbf-ef226f980597",
+  "lang": "en",
+  "name": "Fire Dragon",
+  "collector_number": "125",
+  "mana_cost": "{6}{R}{R}{R}",
+  "cmc": 9.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, it deals damage to target creature equal to the number of Mountains you control.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5bd806e7-3f9b-4bb4-9708-f87a578f531e",
+  "id": "ea7edaf3-7941-4085-bdbc-e5c9832b6444",
+  "lang": "en",
+  "name": "Fire Imp",
+  "collector_number": "126",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "oracle_text": "When this creature enters, it deals 2 damage to target creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e96542ed-1931-4da1-9d9e-d10878c4ae6b",
+  "id": "d4c36e32-59e8-4e3d-903e-a264211f2a82",
+  "lang": "en",
+  "name": "Fire Snake",
+  "collector_number": "127",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "When this creature dies, destroy target land.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ede6a352-52de-4ae0-816f-50140033dedf",
+  "id": "92334ebe-3d7a-46de-8b91-931e5d56a5a5",
+  "lang": "en",
+  "name": "Fire Tempest",
+  "collector_number": "128",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Fire Tempest deals 6 damage to each creature and each player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c281f436-8c77-48f7-b31c-d40cd7f9ed6a",
+  "id": "a9e88867-6acb-43f8-806b-21480aaa1afc",
+  "lang": "en",
+  "name": "Flashfires",
+  "collector_number": "129",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all Plains.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "66107cfd-4bdb-4266-a650-940743555ea4",
+  "id": "85883197-fd55-4e82-862f-87be4f789493",
+  "lang": "en",
+  "name": "Forked Lightning",
+  "collector_number": "130",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Forked Lightning deals 4 damage divided as you choose among one, two, or three target creatures.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "56c5afdc-6777-45c7-8e2c-3cadecb95c5a",
+  "id": "2094f2f6-8b38-47d6-973d-271986b5d982",
+  "lang": "en",
+  "name": "Goblin Bully",
+  "collector_number": "131",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "2f3878b8-61af-4276-b7ab-11b70e44eb62",
+  "id": "32f49716-1522-4f36-92c9-63ef2059c4ef",
+  "lang": "en",
+  "name": "Highland Giant",
+  "collector_number": "132",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+  "id": "7cd36579-c108-40c0-bce4-38ab837a8c65",
+  "lang": "en",
+  "name": "Hill Giant",
+  "collector_number": "133",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "04936918-7ef3-42fa-b0cd-87d18cb69d2c",
+  "id": "f20ae982-8a70-4dd3-8254-0d447954f580",
+  "lang": "en",
+  "name": "Hulking Cyclops",
+  "collector_number": "134",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "This creature can't block.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1451b623-8214-4d81-9436-62dbe8b79539",
+  "id": "8e3eead8-7e07-4463-9e67-c396d2d7931e",
+  "lang": "en",
+  "name": "Hulking Goblin",
+  "collector_number": "135",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "This creature can't block.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "360039a5-1cbd-4ee3-8f94-21b5348e106a",
+  "id": "86f2c423-1694-466e-9a7d-4ec99e53578d",
+  "lang": "en",
+  "name": "Last Chance",
+  "collector_number": "136",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "387b6b07-a283-412d-94c3-f7f1dc76e858",
+  "id": "f2bebbad-76aa-4388-891a-583e8af9509d",
+  "lang": "en",
+  "name": "Lava Axe",
+  "collector_number": "137",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Lava Axe deals 5 damage to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "91c0a76e-3992-437f-b85a-97b0b4adbb84",
+  "id": "89e825e4-98be-49f0-bc5e-c8988118dcef",
+  "lang": "en",
+  "name": "Lava Flow",
+  "collector_number": "138",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature or land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "123337af-f976-4956-949f-c650da812113",
+  "id": "053cd970-5b79-410b-8420-82d9a490b897",
+  "lang": "en",
+  "name": "Lizard Warrior",
+  "collector_number": "139",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Lizard Warrior",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "53fb9a9b-1f5d-48c9-88c0-0864c187f15e",
+  "id": "c694f5db-a4ad-4abd-acff-d6b340d2387c",
+  "lang": "en",
+  "name": "Minotaur Warrior",
+  "collector_number": "140",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Minotaur Warrior",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "031cd561-d9b1-4a0e-bc38-bc09e80563c3",
+  "id": "325100f1-d424-4db0-bfa9-24877156c0ba",
+  "lang": "en",
+  "name": "Mountain Goat",
+  "collector_number": "141",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goat",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ad07cb55-cc4f-40be-b16a-bd3d3ca94249",
+  "id": "1daad744-e6b2-4bd8-83df-2e97e9e60d16",
+  "lang": "en",
+  "name": "Pillaging Horde",
+  "collector_number": "142",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "When this creature enters, sacrifice it unless you discard a card at random.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+  "id": "de214247-e5e3-4d8f-935a-797218416be1",
+  "lang": "en",
+  "name": "Pyroclasm",
+  "collector_number": "143",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Pyroclasm deals 2 damage to each creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "695ebb35-55fd-4ed1-8cbe-e3fc1223115b",
+  "id": "fd9d126a-9db9-4adc-9cf6-11408c63201d",
+  "lang": "en",
+  "name": "Raging Cougar",
+  "collector_number": "144",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "Haste",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "30997b43-fc13-41d3-8064-1ccc2cb6fd2b",
+  "id": "fed57a17-7847-4e60-bc40-4452880f12a3",
+  "lang": "en",
+  "name": "Raging Goblin",
+  "collector_number": "145",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Berserker",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4cfd04b3-57bd-4860-8b47-57a0fd0a23fa",
+  "id": "2ea4be95-8147-431c-8bb8-8fe7e5a2ad53",
+  "lang": "en",
+  "name": "Raging Minotaur",
+  "collector_number": "146",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Minotaur Berserker",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1219e330-01ac-405a-b75a-dd4298598167",
+  "id": "661ffab2-9cf5-492d-874f-de73d7a13e2b",
+  "lang": "en",
+  "name": "Rain of Salt",
+  "collector_number": "147",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy two target lands.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9342fbb8-ab35-4895-946d-951ba6a2b067",
+  "id": "9e4817bd-68e8-4a85-983a-ee6dda2bbf33",
+  "lang": "en",
+  "name": "Scorching Spear",
+  "collector_number": "148",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scorching Spear deals 1 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "db025c94-1182-412e-9665-b5ae89d26616",
+  "id": "5fec371e-d4ba-439f-b1b8-2aac3f5b36bf",
+  "lang": "en",
+  "name": "Scorching Winds",
+  "collector_number": "149",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nScorching Winds deals 1 damage to each attacking creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "0c3bf4e1-d91e-4dd3-a800-e40971222c71",
+  "id": "eb16998c-cfa4-49cc-8e37-2dfc33fa2f1e",
+  "lang": "en",
+  "name": "Spitting Earth",
+  "collector_number": "150",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Spitting Earth deals damage to target creature equal to the number of Mountains you control.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+  "id": "57f84a13-d7dc-491b-a77c-1b99b6797d7e",
+  "lang": "en",
+  "name": "Stone Rain",
+  "collector_number": "151",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "58fa33fd-02a4-4ec9-9226-82594cfec363",
+  "id": "59a9f3f5-c80f-47a4-bf84-b7262437017f",
+  "lang": "en",
+  "name": "Thundermare",
+  "collector_number": "152",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental Horse",
+  "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, tap all other creatures.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "994db177-03f5-43dd-bf7b-2994e8d430d3",
+  "id": "d99c5c70-7568-42d3-939c-b6ee1ed94b9f",
+  "lang": "en",
+  "name": "Volcanic Dragon",
+  "collector_number": "153",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, haste",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "98fa5a06-0553-40fd-999c-bc31c9b3f4db",
+  "id": "9563d7c1-4ed1-4919-b0b8-ea1ec9d4bbf6",
+  "lang": "en",
+  "name": "Volcanic Hammer",
+  "collector_number": "154",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Volcanic Hammer deals 3 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "8445094f-008b-491a-977c-e8582d5ab72c",
+  "id": "70c5ac71-bf45-4b99-8184-36ce88dd728a",
+  "lang": "en",
+  "name": "Wall of Granite",
+  "collector_number": "155",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)",
+  "power": "0",
+  "toughness": "7",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f525cf10-e24c-4c46-9a13-6f8579d09d50",
+  "id": "735b8aec-62d4-46db-9a68-a6c69cb6fd98",
+  "lang": "en",
+  "name": "Winds of Change",
+  "collector_number": "156",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles the cards from their hand into their library, then draws that many cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ad218276-a44b-4a61-8e42-26a27929bbbb",
+  "id": "8726242e-bfd8-4ed5-a016-ac0c82e4762b",
+  "lang": "en",
+  "name": "Alluring Scent",
+  "collector_number": "157",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures able to block target creature this turn do so.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "3eff03f1-2c5f-4c59-b465-a8c4cd05e1ba",
+  "id": "0a2012ad-6425-4935-83af-fc7309ec2ece",
+  "lang": "en",
+  "name": "Anaconda",
+  "collector_number": "158",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Swampwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f637d525-2f29-488a-9269-8e5aa377fbb7",
+  "id": "23bcf64a-ae3d-4abb-acc7-81bba237f37b",
+  "lang": "en",
+  "name": "Bee Sting",
+  "collector_number": "159",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Bee Sting deals 2 damage to any target.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "4d62a448-b6a5-43b1-a281-9e9361a5524a",
+  "id": "30dd236b-94fc-4c56-aeae-215c71a009ea",
+  "lang": "en",
+  "name": "Bull Hippo",
+  "collector_number": "160",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Hippo",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "26966ecb-15d3-47e5-ab63-e38510c87ecc",
+  "id": "49e47248-051c-4ee6-aad2-352ebd1f38ca",
+  "lang": "en",
+  "name": "Charging Rhino",
+  "collector_number": "161",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Rhino",
+  "oracle_text": "This creature can't be blocked by more than one creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "3f01f627-9fbd-470b-8001-974784ccf421",
+  "id": "4216c5aa-9df0-4e7c-b3e9-a3f712b17ce7",
+  "lang": "en",
+  "name": "Deep Wood",
+  "collector_number": "162",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nPrevent all damage that would be dealt to you this turn by attacking creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9297e50f-f8a5-4793-b64d-a119404f94ce",
+  "id": "7396c4e9-b0d8-4b8f-8c17-6f913a967b17",
+  "lang": "en",
+  "name": "Elite Cat Warrior",
+  "collector_number": "163",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "8a922366-ee2a-4ddb-a904-683dcf4f191a",
+  "id": "68939020-eb6a-4d77-a850-4df96cf01918",
+  "lang": "en",
+  "name": "Elven Cache",
+  "collector_number": "164",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "092f2c34-1f75-4998-b219-2cf1ca73656d",
+  "id": "26caff65-3a96-46f2-8f0b-e5091b632a2e",
+  "lang": "en",
+  "name": "Elvish Ranger",
+  "collector_number": "165",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Ranger",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "5f3ef680-90f4-487f-b44b-db25e29e57ce",
+  "id": "147082a3-1408-44f9-ab39-f069cee5c710",
+  "lang": "en",
+  "name": "Fruition",
+  "collector_number": "166",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You gain 1 life for each Forest on the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+  "id": "2995530c-16bd-4dcb-99c2-008bba00052c",
+  "lang": "en",
+  "name": "Giant Spider",
+  "collector_number": "167",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "c0e6ae0f-6cf7-48ca-acb8-73d4c38b9005",
+  "id": "38f9c3f3-0d4d-4eec-bd14-9be3233178dc",
+  "lang": "en",
+  "name": "Gorilla Warrior",
+  "collector_number": "168",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ape Warrior",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+  "id": "48e1b99c-97d0-48f2-bfdf-faa65bc0b608",
+  "lang": "en",
+  "name": "Grizzly Bears",
+  "collector_number": "169",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "9c021685-4017-49c7-9f58-2ae0243361a0",
+  "id": "7b97904e-80ba-4d65-808a-a528200430f8",
+  "lang": "en",
+  "name": "Hurricane",
+  "collector_number": "170",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Hurricane deals X damage to each creature with flying and each player.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "45b42694-9ee8-44f3-9de3-aa2c0f1b6a13",
+  "id": "613ceee3-92c7-46f1-8267-d6229ab15df5",
+  "lang": "en",
+  "name": "Jungle Lion",
+  "collector_number": "171",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature can't block.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "7416c8db-ec33-4d92-866c-b7fdc69c8b41",
+  "id": "9712ecaa-4059-44ba-98b7-07bfe7411b5b",
+  "lang": "en",
+  "name": "Mobilize",
+  "collector_number": "172",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Untap all creatures you control.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "35a05836-38d7-45c7-ac9a-996a682c2129",
+  "id": "1fd2edb9-0b53-432e-bb3b-171d2a85439d",
+  "lang": "en",
+  "name": "Monstrous Growth",
+  "collector_number": "173",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature gets +4/+4 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1e41136b-afa7-45ee-8d04-d0c7514b5387",
+  "id": "f0944759-ee9f-4ae0-9d1b-2533ff6791a2",
+  "lang": "en",
+  "name": "Moon Sprite",
+  "collector_number": "174",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "8c1fe337-375a-4add-93b6-0ac39ed72b4f",
+  "id": "cecb34f8-6961-4c27-9368-26d156714d7b",
+  "lang": "en",
+  "name": "Natural Order",
+  "collector_number": "175",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a green creature.\nSearch your library for a green creature card, put it onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f7571a2e-aaf3-4148-ab76-2a2e35273c70",
+  "id": "8ddfc1cc-5c13-443c-a0ae-0bcc931923e7",
+  "lang": "en",
+  "name": "Natural Spring",
+  "collector_number": "176",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains 8 life.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "bb493c95-5f6d-405b-aac6-c56fe6b6f42f",
+  "id": "1dfaba58-d0ab-4d1d-91dd-48543c862165",
+  "lang": "en",
+  "name": "Nature's Cloak",
+  "collector_number": "177",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Green creatures you control gain forestwalk until end of turn. (They can't be blocked as long as defending player controls a Forest.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+  "id": "d5242227-d033-4e03-b1e6-b334b17bb158",
+  "lang": "en",
+  "name": "Nature's Lore",
+  "collector_number": "178",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "1f513d1e-03ca-4e0f-af48-6490d71d5c41",
+  "id": "29a44e44-94b1-4bd2-8e00-6bd2ec07ee4c",
+  "lang": "en",
+  "name": "Needle Storm",
+  "collector_number": "179",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Needle Storm deals 4 damage to each creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ef7788af-8edc-46df-a5b6-895c734ea423",
+  "id": "8be610ce-5b84-416e-b427-98887642ff01",
+  "lang": "en",
+  "name": "Panther Warriors",
+  "collector_number": "180",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Cat Warrior",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e822bf3d-3a29-4a02-9ae8-e2830ce70f15",
+  "id": "892594db-1d66-4c45-bd54-608a9972ca77",
+  "lang": "en",
+  "name": "Plant Elemental",
+  "collector_number": "181",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant Elemental",
+  "oracle_text": "When this creature enters, sacrifice it unless you sacrifice a Forest.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f4170db0-3adf-4744-b0ec-e889c713bb93",
+  "id": "1ce7fc51-0ed8-49d9-bdba-ba5a89e1e852",
+  "lang": "en",
+  "name": "Primeval Force",
+  "collector_number": "182",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "When this creature enters, sacrifice it unless you sacrifice three Forests.",
+  "power": "8",
+  "toughness": "8",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "2cdebbc2-2e0b-4d26-bb7f-4736f0318ca7",
+  "id": "e9399667-ae2a-4b64-84dd-8f97f3e5fe79",
+  "lang": "en",
+  "name": "Redwood Treefolk",
+  "collector_number": "183",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "ae37dd07-2926-4801-b89d-3ffad9f0f575",
+  "id": "852a0956-8558-4754-ab57-6f1cc4de740e",
+  "lang": "en",
+  "name": "Rowan Treefolk",
+  "collector_number": "184",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "05425f2f-7228-4bf5-8fe1-6fe99107e8e0",
+  "id": "0053bd00-90fd-48c2-8f79-952d5d1e3e74",
+  "lang": "en",
+  "name": "Spined Wurm",
+  "collector_number": "185",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e6af1429-276f-41a8-88d0-062661dc0cd4",
+  "id": "cbc78337-2d1a-4a1d-8630-fcf7a7f6abce",
+  "lang": "en",
+  "name": "Stalking Tiger",
+  "collector_number": "186",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat",
+  "oracle_text": "This creature can't be blocked by more than one creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e5df4597-1647-4ac2-bdb3-a517598d1431",
+  "id": "5e86abcc-272e-4959-90ee-343b9f546ea7",
+  "lang": "en",
+  "name": "Summer Bloom",
+  "collector_number": "187",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may play up to three additional lands this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "935e0cac-51ee-4cb7-a209-f085e0f099ed",
+  "id": "287ba07e-6434-4850-940f-454fcab3f535",
+  "lang": "en",
+  "name": "Sylvan Tutor",
+  "collector_number": "188",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a creature card, reveal it, then shuffle and put that card on top.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "cdab50a8-1e02-4ba5-8c09-e2837e7652f7",
+  "id": "8b0ba623-d17f-4f0e-b914-da139a3971df",
+  "lang": "en",
+  "name": "Thundering Wurm",
+  "collector_number": "189",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "When this creature enters, sacrifice it unless you discard a land card.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "f215d0f9-a53e-431a-a70d-9dc4e3caa41e",
+  "id": "f5e134b3-e8af-41e9-928d-c217ea7b2b13",
+  "lang": "en",
+  "name": "Treetop Defense",
+  "collector_number": "190",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nCreatures you control gain reach until end of turn. (They can block creatures with flying.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b3b4c21d-f8d7-455f-be46-d5eb909d54df",
+  "id": "1f4fd77e-ee43-4de7-9ee8-1075ff70b5e7",
+  "lang": "en",
+  "name": "Untamed Wilds",
+  "collector_number": "191",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a basic land card, put that card onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "50fa6a63-e031-47cb-8fd5-a6c235203722",
+  "id": "a1e76072-e76d-485e-b94c-c29849bc8a6f",
+  "lang": "en",
+  "name": "Whiptail Wurm",
+  "collector_number": "192",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "power": "8",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "19d5eb29-2d35-44e7-afa1-3ba8d812ed41",
+  "id": "1def835b-aabb-4a9d-8fb9-460452de0d79",
+  "lang": "en",
+  "name": "Willow Dryad",
+  "collector_number": "193",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "e9b8679d-52a9-4f0f-9365-f3e4b7a69805",
+  "id": "b2215de4-da49-4270-aec7-5e16a938bae4",
+  "lang": "en",
+  "name": "Winter's Grasp",
+  "collector_number": "194",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "8973bd99-20f8-4867-90ef-50392147ee1b",
+  "id": "b7f1fb90-5c85-46a5-802d-248cc0250921",
+  "lang": "en",
+  "name": "Wood Elves",
+  "collector_number": "195",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "When this creature enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "90d35453-7fe3-4053-aad9-a124ecc7dcf0",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "196",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "e98d1e6f-5902-4e67-91a6-30eb5c3ce4a1",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "200",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "ec0da69e-4ab6-4ef1-a7ae-4d6c47172c81",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "204",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "17cf7ce4-d5d7-49f2-a7e4-021d1a2d58c5",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "208",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "por",
+  "set_name": "Portal"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "40146f61-d3f0-45e7-82b5-788ff7b0e520",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "212",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "por",
+  "set_name": "Portal"
+ }
+]

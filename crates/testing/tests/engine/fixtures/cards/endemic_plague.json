@@ -1,0 +1,118 @@
+{
+  "oracle_id": "db982577-1c75-4bc9-ab15-1888ea0be16d",
+  "name": "Endemic Plague",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AdditionalCost": {
+        "SacrificeMatching": {
+          "zone": "Battlefield",
+          "all": [
+            {
+              "Type": [
+                "Creature"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Shares": {
+                                "quality": "CreatureType",
+                                "with": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Is": "PaidForCost"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "restriction": "CantBeRegenerated"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Destroy": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Shares": {
+                        "quality": "CreatureType",
+                        "with": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Is": "PaidForCost"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

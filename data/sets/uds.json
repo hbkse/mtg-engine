@@ -1,0 +1,3353 @@
+[
+ {
+  "oracle_id": "e3c85068-b4b6-40b9-a16c-5c3b2d059ec4",
+  "id": "4367bc78-0912-4abd-8edd-bc792558d01a",
+  "lang": "en",
+  "name": "Academy Rector",
+  "collector_number": "1",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "acab4fa9-d9ab-4a89-a50f-0cee9d7ca0c3",
+  "id": "151232e6-68cc-4cac-a532-9ade8e925961",
+  "lang": "en",
+  "name": "Archery Training",
+  "collector_number": "2",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may put an arrow counter on this Aura.\nEnchanted creature has \"{T}: This creature deals X damage to target attacking or blocking creature, where X is the number of arrow counters on Archery Training.\"",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "e295d207-128f-419a-866a-c9ac6248c199",
+  "id": "34d7f78e-d310-4305-942e-7839583bd893",
+  "lang": "en",
+  "name": "Capashen Knight",
+  "collector_number": "3",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\n{1}{W}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "75510429-41bb-409e-b6fe-04a8bb174c6b",
+  "id": "16665386-405e-48c9-8c69-c21b03931c2f",
+  "lang": "en",
+  "name": "Capashen Standard",
+  "collector_number": "4",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\n{2}, Sacrifice this Aura: Draw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "ab9ad5e2-2bf3-450d-9d5c-c7280d368e10",
+  "id": "0976a193-463a-4bcb-a951-ca73347a5572",
+  "lang": "en",
+  "name": "Capashen Templar",
+  "collector_number": "5",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "{W}: This creature gets +0/+1 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "87c44c23-f209-494a-ab66-c9f5cf7bb4ea",
+  "id": "5fcb46d3-1ddf-4e3b-9ac7-a3fee49f04c6",
+  "lang": "en",
+  "name": "False Prophet",
+  "collector_number": "6",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "When this creature dies, exile all creatures.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "fa8f3827-8cd9-4896-ab0c-26fecacceb40",
+  "id": "a64d7a33-986d-45ad-8662-7bca80d3628d",
+  "lang": "en",
+  "name": "Fend Off",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Prevent all combat damage that would be dealt by target creature this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "730809d7-cb8c-495c-8972-7e85b967358e",
+  "id": "bb830403-0832-47f7-b4b4-4f241f1b9112",
+  "lang": "en",
+  "name": "Field Surgeon",
+  "collector_number": "8",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Tap an untapped creature you control: Prevent the next 1 damage that would be dealt to target creature this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "19ea326f-45ff-4bc0-a957-7d3f22dd8c6f",
+  "id": "f55e7ec5-6488-483f-8020-b48e1a951f09",
+  "lang": "en",
+  "name": "Flicker",
+  "collector_number": "9",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target nontoken permanent, then return it to the battlefield under its owner's control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "d934a7f0-eb46-4a2c-b0fd-e3071e23da4a",
+  "id": "a6641dd2-5b9c-4089-8a71-a3a1a9c29f8b",
+  "lang": "en",
+  "name": "Jasmine Seer",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{W}, {T}: Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "21474195-5d91-466d-8874-4818c900dea7",
+  "id": "6bd97150-b405-4bb5-b5a8-fceda4a45ebb",
+  "lang": "en",
+  "name": "Mask of Law and Grace",
+  "collector_number": "11",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has protection from black and from red.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "7695b61a-8d44-44b1-9783-ea3114111c3e",
+  "id": "e21a342c-ad80-43e4-8b2d-1c48241c52b1",
+  "lang": "en",
+  "name": "Master Healer",
+  "collector_number": "12",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Prevent the next 4 damage that would be dealt to any target this turn.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "59489b46-9d02-4f3c-bcd0-884e7605e9a5",
+  "id": "3c0071fb-afa5-47b5-b266-2b10a4f5a98a",
+  "lang": "en",
+  "name": "Opalescence",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Each other non-Aura enchantment is a creature in addition to its other types and has base power and base toughness each equal to its mana value.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a149ac31-b792-4fbe-903a-788bbdfd5e97",
+  "id": "243e9386-2a7f-406a-9ed3-77d4bf1b50fd",
+  "lang": "en",
+  "name": "Reliquary Monk",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Monk Cleric",
+  "oracle_text": "When this creature dies, destroy target artifact or enchantment.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "523ae937-5535-490d-96ea-07f331b5e5ad",
+  "id": "7fd2fe13-bbc0-42b7-bc42-3b51910ce118",
+  "lang": "en",
+  "name": "Replenish",
+  "collector_number": "15",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2fc7740a-dfa4-4279-8822-3f7c93e6b685",
+  "id": "cfc6b744-92c7-4839-9b27-833bedb92bba",
+  "lang": "en",
+  "name": "Sanctimony",
+  "collector_number": "16",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent taps a Mountain for mana, you may gain 1 life.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "3a532c2b-a08c-46ab-86f7-c6dee0d6985f",
+  "id": "c0dae0cf-9696-498c-8d28-dc8c239faec7",
+  "lang": "en",
+  "name": "Scent of Jasmine",
+  "collector_number": "17",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f18622da-81f3-4854-a1bb-8d658751d8db",
+  "id": "cac5162e-39ea-4f01-92eb-182fe23c1608",
+  "lang": "en",
+  "name": "Scour",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile target enchantment. Search its controller's graveyard, hand, and library for all cards with the same name as that enchantment and exile them. Then that player shuffles.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4c67292a-7fcc-4646-8a06-99a7b4b3e005",
+  "id": "cac540c7-8b3a-4e28-96a2-d414ff613640",
+  "lang": "en",
+  "name": "Serra Advocate",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\n{T}: Target attacking or blocking creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "7b094a2b-2b69-4a9b-9829-c1aabc53f75e",
+  "id": "c5e1589a-ec4f-47a4-b758-ada7f49ffb8f",
+  "lang": "en",
+  "name": "Solidarity",
+  "collector_number": "20",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +0/+5 until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "909e1bff-237a-4259-9c0f-419185681782",
+  "id": "2bed19fa-e497-48de-8459-030e60fdc9a8",
+  "lang": "en",
+  "name": "Tethered Griffin",
+  "collector_number": "21",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying\nWhen you control no enchantments, sacrifice this creature.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "176eeafd-0482-4fa4-9174-10f8b9494d9b",
+  "id": "00d4d751-50df-4d8f-a6d9-4e76797c429a",
+  "lang": "en",
+  "name": "Tormented Angel",
+  "collector_number": "22",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b5d5b9c9-accc-4dbe-aaf4-c806f3e1c61c",
+  "id": "1c648e59-c872-4e04-b45f-2729b42410af",
+  "lang": "en",
+  "name": "Voice of Duty",
+  "collector_number": "23",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, protection from green",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "372e2d6e-427c-4152-b936-27dcf536ca84",
+  "id": "ed3d5a10-6d4b-4383-b400-7323f2b4670e",
+  "lang": "en",
+  "name": "Voice of Reason",
+  "collector_number": "24",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying, protection from blue",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a59897cb-7ead-494a-a1d0-c9baf79bf18b",
+  "id": "5f159193-fcf8-437c-b14a-06718a446a5c",
+  "lang": "en",
+  "name": "Wall of Glare",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nThis creature can block any number of creatures.",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "cf0936ea-2741-43a4-ad6a-a1258b54945b",
+  "id": "8ae591d2-b9d3-4bc5-bcec-5d3d79a13b41",
+  "lang": "en",
+  "name": "Aura Thief",
+  "collector_number": "26",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying\nWhen this creature dies, you gain control of all enchantments. (You don't get to move Auras.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "dd489f30-d1cf-4236-8390-9c21cd8659e0",
+  "id": "5949c5a7-9656-466a-add8-1800973fefee",
+  "lang": "en",
+  "name": "Blizzard Elemental",
+  "collector_number": "27",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\n{3}{U}: Untap this creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "64c88c94-3a9d-4fd4-b58c-4d2167c2b8d5",
+  "id": "2f6e5575-b004-417f-9366-6ba7840a79e7",
+  "lang": "en",
+  "name": "Brine Seer",
+  "collector_number": "28",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{U}, {T}: Reveal any number of blue cards in your hand. Counter target spell unless its controller pays {1} for each card revealed this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "75903c3b-2dbe-4662-b6a8-39599e49adde",
+  "id": "002cf7d8-3fc2-48eb-a727-a1ce5a049665",
+  "lang": "en",
+  "name": "Bubbling Beebles",
+  "collector_number": "29",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beeble",
+  "oracle_text": "This creature can't be blocked as long as defending player controls an enchantment.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "039e2e39-8f7f-43f2-8448-de35ef7b8dc1",
+  "id": "bdf280f4-74a1-4e6f-aec6-1852f04204e4",
+  "lang": "en",
+  "name": "Disappear",
+  "collector_number": "30",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\n{U}: Return enchanted creature and this Aura to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "049d1fb2-cce7-40e7-a633-e84cf9782d89",
+  "id": "7f6d8ce9-f8c8-45ad-b74c-97fba0e2982e",
+  "lang": "en",
+  "name": "Donate",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player gains control of target permanent you control.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "0a88dcb6-a391-408f-8bfc-7b5b2cc34267",
+  "id": "660fb109-dd65-4410-99b9-a2a14f8ea202",
+  "lang": "en",
+  "name": "Fatigue",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player skips their next draw step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "d5482ccf-7c3f-45b8-aaa8-8f6686fe584d",
+  "id": "8cd46bfa-ca09-422f-9891-db9399fa2d3a",
+  "lang": "en",
+  "name": "Fledgling Osprey",
+  "collector_number": "33",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "This creature has flying as long as it's enchanted.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "7a22389a-34e7-4726-a551-f6fbc225cefe",
+  "id": "7f98e703-a0d3-497f-840a-aa026b02d47f",
+  "lang": "en",
+  "name": "Illuminated Wings",
+  "collector_number": "34",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.\n{2}, Sacrifice this Aura: Draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f8cf31db-6c33-4bfb-a24c-f22644ccd377",
+  "id": "70cbc36d-3391-4086-9b81-fb1ef0b83046",
+  "lang": "en",
+  "name": "Iridescent Drake",
+  "collector_number": "35",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Drake",
+  "oracle_text": "Flying\nWhen this creature enters, put target Aura card from a graveyard onto the battlefield under your control attached to this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2a70f3d7-9b5c-455e-8c4b-55870d77bd7d",
+  "id": "442bc3ba-00b3-4616-a5b2-55524ff8a736",
+  "lang": "en",
+  "name": "Kingfisher",
+  "collector_number": "36",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature dies, draw a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b22080d6-a9ed-4bdd-a604-058e0e3e9463",
+  "id": "5e9ffd83-b5c9-46b4-bc5a-172ca34ddc79",
+  "lang": "en",
+  "name": "Mental Discipline",
+  "collector_number": "37",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{1}{U}, Discard a card: Draw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "c8a1b3dd-bc36-4d97-8f93-1151446f04e2",
+  "id": "aa941f17-1b81-4017-90ae-4466eba8da2f",
+  "lang": "en",
+  "name": "Metathran Elite",
+  "collector_number": "38",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Metathran Soldier",
+  "oracle_text": "This creature can't be blocked as long as it's enchanted.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b723fcec-f208-4397-a178-e1e47b729cf1",
+  "id": "650d40d0-78ec-4b6e-8ea0-28d43ce175d5",
+  "lang": "en",
+  "name": "Metathran Soldier",
+  "collector_number": "39",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Metathran Soldier",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "bf0b252d-1295-44e4-bac3-113b5732a2a9",
+  "id": "95be2701-af7c-483e-8165-e8bd4b2774ed",
+  "lang": "en",
+  "name": "Opposition",
+  "collector_number": "40",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Tap an untapped creature you control: Tap target artifact, creature, or land.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "e8578152-ee97-4471-bf32-77abe5ab80f1",
+  "id": "6f7f9849-a4bd-4501-9473-79345c751701",
+  "lang": "en",
+  "name": "Private Research",
+  "collector_number": "41",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may put a page counter on this Aura.\nWhen enchanted creature dies, draw a card for each page counter on this Aura.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "255131a2-616c-4c8d-a36a-14e5b5ab345e",
+  "id": "62019ac4-a5a1-4a8c-bfb4-96e818949bbe",
+  "lang": "en",
+  "name": "Quash",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target instant or sorcery spell. Search its controller's graveyard, hand, and library for all cards with the same name as that spell and exile them. Then that player shuffles.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "6933a7bf-10ed-46c8-a49c-ce200bce3eea",
+  "id": "8ee6480c-7697-47e2-893b-ca88c0ab3376",
+  "lang": "en",
+  "name": "Rayne, Academy Chancellor",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f0ae687a-7222-4521-a514-ba10373fed7e",
+  "id": "63fc979e-7758-4310-9259-659e9ced2c7f",
+  "lang": "en",
+  "name": "Rescue",
+  "collector_number": "44",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target permanent you control to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "c22b5968-adea-4f74-877d-8ac2ee452769",
+  "id": "d117bf8d-23ec-4f9d-99d0-3a990c5f7075",
+  "lang": "en",
+  "name": "Scent of Brine",
+  "collector_number": "45",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal any number of blue cards in your hand. Counter target spell unless its controller pays {1} for each card revealed this way.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "51b47053-d169-4627-982f-f29b8630d75f",
+  "id": "a31f3c70-e2c3-479e-8d22-2fd1429e9857",
+  "lang": "en",
+  "name": "Sigil of Sleep",
+  "collector_number": "46",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "8162730e-2573-4bc0-827f-5b7b3dbf3bff",
+  "id": "769e7f64-e32c-4242-aae9-45d50b89ff1f",
+  "lang": "en",
+  "name": "Telepathic Spies",
+  "collector_number": "47",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, look at target opponent's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "fd9b5462-6578-4bf6-8026-23eaf5af3eee",
+  "id": "07bb9695-a8b0-47b4-9a03-11d559412f33",
+  "lang": "en",
+  "name": "Temporal Adept",
+  "collector_number": "48",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{U}{U}{U}, {T}: Return target permanent to its owner's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2f074636-6a36-46a3-b872-add79e19aa8b",
+  "id": "2b6b23b9-4569-40ff-988f-ad1d5d3fe573",
+  "lang": "en",
+  "name": "Thieving Magpie",
+  "collector_number": "49",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature deals damage to an opponent, draw a card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "8ed57194-7508-4aef-9373-64f7e80612d8",
+  "id": "613694aa-b169-400d-8063-2b83d8303611",
+  "lang": "en",
+  "name": "Treachery",
+  "collector_number": "50",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, untap up to five lands.\nYou control enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "d1a6aa5f-2ad6-4bc7-82f0-4262f66af730",
+  "id": "6d7cc1f6-9897-4de4-8e94-40cbe2d962a2",
+  "lang": "en",
+  "name": "Apprentice Necromancer",
+  "collector_number": "51",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a85ee0cf-39ce-49f2-874a-f6f54ca1775f",
+  "id": "e3eb615b-249d-433f-a521-8310e8784b5d",
+  "lang": "en",
+  "name": "Attrition",
+  "collector_number": "52",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{B}, Sacrifice a creature: Destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "e04688e0-672b-407f-a2c9-fd7292926483",
+  "id": "c7d4c858-5a11-485d-a514-12a6d80459f0",
+  "lang": "en",
+  "name": "Body Snatcher",
+  "collector_number": "53",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Minion",
+  "oracle_text": "When this creature enters, exile it unless you discard a creature card.\nWhen this creature dies, exile it and return target creature card from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "3c7f2b29-9f42-41ab-a2d4-7a450fb0242d",
+  "id": "6ca76614-78a1-4535-9162-70469d1e8a13",
+  "lang": "en",
+  "name": "Bubbling Muck",
+  "collector_number": "54",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, whenever a player taps a Swamp for mana, that player adds an additional {B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "95b10ca7-7360-4da5-bd93-686ae3051833",
+  "id": "847340fb-9251-4439-b33b-f86bff507dcd",
+  "lang": "en",
+  "name": "Carnival of Souls",
+  "collector_number": "55",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature enters, you lose 1 life and add {B}.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "09b41783-0583-4486-99e8-3f8a11ae37fd",
+  "id": "1ec7c917-b254-4643-afc2-b6387f267469",
+  "lang": "en",
+  "name": "Chime of Night",
+  "collector_number": "56",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura is put into a graveyard from the battlefield, destroy target nonblack creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "ccdd6376-9b74-4d13-9f80-87d0bd3d4a2a",
+  "id": "49125cfc-dbae-4543-9d2d-4cc78f45ce9a",
+  "lang": "en",
+  "name": "Disease Carriers",
+  "collector_number": "57",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "When this creature dies, target creature gets -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "78a9cb8d-52bb-4182-ad7d-e4f8f0bb9797",
+  "id": "2a25a472-495e-4062-b66f-c37f148b494f",
+  "lang": "en",
+  "name": "Dying Wail",
+  "collector_number": "58",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature dies, target player discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b9959d63-5489-4ed1-a04e-9d6ba4a5f68e",
+  "id": "fbd48dac-0a1a-49c4-8daf-11972b990454",
+  "lang": "en",
+  "name": "Encroach",
+  "collector_number": "59",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose a nonbasic land card from it. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "782ff740-ff43-4c07-af0b-433cb9770661",
+  "id": "0fad4607-c11d-4407-b5fa-bd34f74e41b3",
+  "lang": "en",
+  "name": "Eradicate",
+  "collector_number": "60",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target nonblack creature. Search its controller's graveyard, hand, and library for all cards with the same name as that creature and exile them. Then that player shuffles.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "32638d03-c101-42f0-8a4b-8c6290257a28",
+  "id": "927eed13-510b-4b06-811d-91a6a069cb8c",
+  "lang": "en",
+  "name": "Festering Wound",
+  "collector_number": "61",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may put an infection counter on this Aura.\nAt the beginning of the upkeep of enchanted creature's controller, this Aura deals X damage to that player, where X is the number of infection counters on this Aura.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "e9e5e17a-95fc-41b7-af4f-aec4802960a0",
+  "id": "97d082d8-f401-47ad-845c-77776ee647ba",
+  "lang": "en",
+  "name": "Lurking Jackals",
+  "collector_number": "62",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When an opponent has 10 or less life, if this permanent is an enchantment, it becomes a 3/2 Jackal creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "9bcf66d0-8a4d-4c57-b4de-4cc35399465e",
+  "id": "e2262467-1354-4aec-84a2-21916c44b9ef",
+  "lang": "en",
+  "name": "Nightshade Seer",
+  "collector_number": "63",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{B}, {T}: Reveal any number of black cards in your hand. Target creature gets -X/-X until end of turn, where X is the number of cards revealed this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "1eb6c28d-ebac-4016-ad07-c90081ee4983",
+  "id": "571058b0-7e10-4259-8db9-5c8b78c1e13d",
+  "lang": "en",
+  "name": "Phyrexian Monitor",
+  "collector_number": "64",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Skeleton",
+  "oracle_text": "{B}: Regenerate this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f22fcd17-bc24-41df-81ce-6d11208861b9",
+  "id": "45a02d67-5931-49ae-a28e-57aa6f9c7f83",
+  "lang": "en",
+  "name": "Phyrexian Negator",
+  "collector_number": "65",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "Trample\nWhenever this creature is dealt damage, sacrifice that many permanents.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a7cc69fd-0c67-44fc-be9d-d8f5b1bd54f5",
+  "id": "6b9cebd8-aa3f-4e22-8d15-d4b7bad355e4",
+  "lang": "en",
+  "name": "Plague Dogs",
+  "collector_number": "66",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Phyrexian Zombie Dog",
+  "oracle_text": "When this creature dies, all creatures get -1/-1 until end of turn.\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2c769dfc-79be-4fcb-840c-b72cafdd0a23",
+  "id": "1678d911-1456-4631-a2f4-d7de4906644b",
+  "lang": "en",
+  "name": "Rapid Decay",
+  "collector_number": "67",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Exile up to three target cards from a single graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2fa1bbfd-92b5-482c-b32d-4cdc286474c4",
+  "id": "a9185188-9a32-4ccd-8f33-b0c299901d81",
+  "lang": "en",
+  "name": "Ravenous Rats",
+  "collector_number": "68",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat",
+  "oracle_text": "When this creature enters, target opponent discards a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2e88f39d-6177-42d9-b756-144219dc0961",
+  "id": "582468a6-0ea9-411e-a694-13977d47c877",
+  "lang": "en",
+  "name": "Scent of Nightshade",
+  "collector_number": "69",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal any number of black cards in your hand. Target creature gets -X/-X until end of turn, where X is the number of cards revealed this way.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4344abeb-47ab-4638-b50f-dd502f14c1af",
+  "id": "80cd2771-9681-4b4a-8c2c-a2ffd7361c35",
+  "lang": "en",
+  "name": "Skittering Horror",
+  "collector_number": "70",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Horror",
+  "oracle_text": "When you cast a creature spell, sacrifice this creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "82875793-b264-4ceb-8525-ef3b6d086072",
+  "id": "00522c4b-4e64-4403-96b1-df41afbe255f",
+  "lang": "en",
+  "name": "Slinking Skirge",
+  "collector_number": "71",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Phyrexian Imp",
+  "oracle_text": "Flying\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "8186fd80-015f-470c-9e1c-cbf45764a057",
+  "id": "9417a9db-5101-4fe1-84b7-283ca1fd42e5",
+  "lang": "en",
+  "name": "Soul Feast",
+  "collector_number": "72",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player loses 4 life and you gain 4 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "2c526c61-6cdb-440c-b4c8-b6d1503cef73",
+  "id": "e47793a3-9a98-4733-8d6a-2fb1a67b15c9",
+  "lang": "en",
+  "name": "Squirming Mass",
+  "collector_number": "73",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4066d4df-d98f-44cd-bf25-ebb5e9d9ddeb",
+  "id": "64e37889-7dc0-476b-8b99-8f06881d352c",
+  "lang": "en",
+  "name": "Twisted Experiment",
+  "collector_number": "74",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature gets +3/-1.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f7f76f39-a0de-4bda-86b6-0f291892fcec",
+  "id": "86901bf2-7722-43f8-b879-7a30630371fa",
+  "lang": "en",
+  "name": "Yawgmoth's Bargain",
+  "collector_number": "75",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Skip your draw step.\nPay 1 life: Draw a card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "61105cb5-d7a1-4021-a006-dd1b947dfa68",
+  "id": "66a09917-50ce-4b51-a5cf-e28e88a45762",
+  "lang": "en",
+  "name": "Aether Sting",
+  "collector_number": "76",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent casts a creature spell, this enchantment deals 1 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "84d47913-53ac-4d4d-bac3-bc0306d43e12",
+  "id": "9320f3d8-0e51-43d0-aedb-bfed771101e9",
+  "lang": "en",
+  "name": "Bloodshot Cyclops",
+  "collector_number": "77",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cyclops Giant",
+  "oracle_text": "{T}, Sacrifice a creature: This creature deals damage equal to the sacrificed creature's power to any target.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "64b63797-9db0-41fa-b2eb-fbf51de0e337",
+  "id": "d96e7522-e0bc-4e23-8e4b-40a0c28ea986",
+  "lang": "en",
+  "name": "Cinder Seer",
+  "collector_number": "78",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{R}, {T}: Reveal any number of red cards in your hand. This creature deals X damage to any target, where X is the number of cards revealed this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "50cf702b-5647-415e-b9a8-56fa0e50da6d",
+  "id": "1d68eb62-9f86-4c85-8696-46a248c744ff",
+  "lang": "en",
+  "name": "Colos Yearling",
+  "collector_number": "79",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goat Beast",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Mountainwalk"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "bf7710cb-70cb-42fb-b840-cc4f385daa7a",
+  "id": "c5f37e36-c004-4b89-a668-5cd984c59019",
+  "lang": "en",
+  "name": "Covetous Dragon",
+  "collector_number": "80",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen you control no artifacts, sacrifice this creature.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "8a9d6a30-e2c2-4da5-ad3b-d64fb2b5543c",
+  "id": "a511f9df-b53b-4fea-87cd-9f18f6833f92",
+  "lang": "en",
+  "name": "Flame Jet",
+  "collector_number": "81",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Flame Jet deals 3 damage to target player or planeswalker.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "5f71f205-9551-416a-bba6-55bc65d11c85",
+  "id": "a3c7635d-98b2-4505-9153-d7e9e53ea16d",
+  "lang": "en",
+  "name": "Goblin Berserker",
+  "collector_number": "82",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Berserker",
+  "oracle_text": "First strike, haste",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Haste"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "de21b90f-a268-46d6-b977-d5b0856176f3",
+  "id": "ac067eb8-427f-4bfa-b392-0bb41ac8370e",
+  "lang": "en",
+  "name": "Goblin Festival",
+  "collector_number": "83",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}: This enchantment deals 1 damage to any target. Flip a coin. If you lose the flip, choose one of your opponents. That player gains control of this enchantment.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "29781b19-0917-4d8f-abe3-df0b7e96d8a6",
+  "id": "7eab0544-9c0b-4365-86bb-bc0c3e9d87ce",
+  "lang": "en",
+  "name": "Goblin Gardener",
+  "collector_number": "84",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature dies, destroy target land.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4bc91d7d-37aa-475c-8fe9-763975d51add",
+  "id": "6a85b2f9-c12c-46dd-ae04-470ebf5ec6d9",
+  "lang": "en",
+  "name": "Goblin Marshal",
+  "collector_number": "85",
+  "mana_cost": "{4}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, create two 1/1 red Goblin creature tokens.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "cfec9d17-2d11-4b89-8b30-84bd25a38466",
+  "id": "124070d9-c362-4053-a405-9438b1cfac02",
+  "lang": "en",
+  "name": "Goblin Masons",
+  "collector_number": "86",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature dies, destroy target Wall.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a95aa9ba-fa61-4a3d-a493-1ea790bd20ad",
+  "id": "0676d39e-229f-480b-874e-ff0cb8e335d8",
+  "lang": "en",
+  "name": "Hulking Ogre",
+  "collector_number": "87",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ogre",
+  "oracle_text": "This creature can't block.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "97c8f5e1-9fc1-4a62-a757-1c0454754cd3",
+  "id": "d39c8166-9e63-4b02-af7b-4caf14ca73ac",
+  "lang": "en",
+  "name": "Impatience",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of each player's end step, if that player didn't cast a spell this turn, this enchantment deals 2 damage to that player.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a893bee3-ea5c-4619-a875-e4af6d4396fe",
+  "id": "854f4775-29b1-4ed1-94d9-db5930a35157",
+  "lang": "en",
+  "name": "Incendiary",
+  "collector_number": "89",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may put a fuse counter on this Aura.\nWhen enchanted creature dies, this Aura deals X damage to any target, where X is the number of fuse counters on this Aura.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "1600b361-9298-49f0-8925-4c1aad363e1b",
+  "id": "b1eee4d2-fe28-418e-a81f-73a66e831b05",
+  "lang": "en",
+  "name": "Keldon Champion",
+  "collector_number": "90",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Barbarian",
+  "oracle_text": "Haste\nEcho {2}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, it deals 3 damage to target player or planeswalker.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Echo"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "0aa7bd6a-0a8d-4413-a9e8-b7a459300841",
+  "id": "f18cdf4d-42ce-4f2d-8b8f-8cf52a1b8db4",
+  "lang": "en",
+  "name": "Keldon Vandals",
+  "collector_number": "91",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, destroy target artifact.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f15761cf-2ac5-4458-957c-15badb1dda50",
+  "id": "c0ddc0dc-8783-4659-bbbd-db6698843b47",
+  "lang": "en",
+  "name": "Landslide",
+  "collector_number": "92",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Sacrifice any number of Mountains. Landslide deals that much damage to target player or planeswalker.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "1c350891-8810-4c14-b8ea-84486864637b",
+  "id": "5b21b2f4-a05d-477b-8a39-632f7ff7f5f5",
+  "lang": "en",
+  "name": "Mark of Fury",
+  "collector_number": "93",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has haste.\nAt the beginning of the end step, return this Aura to its owner's hand.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f24d5187-0f80-4528-bf44-03ae146f3551",
+  "id": "8f335d43-cacb-40ad-93c1-9a861e9f66c7",
+  "lang": "en",
+  "name": "Reckless Abandon",
+  "collector_number": "94",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nReckless Abandon deals 4 damage to any target.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f6069a4f-744e-43e8-9f8b-7c13b8b0187f",
+  "id": "d0f3c78e-16c0-4fbc-8ef4-fbf610f9d464",
+  "lang": "en",
+  "name": "Repercussion",
+  "collector_number": "95",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature is dealt damage, this enchantment deals that much damage to that creature's controller.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "ff50d002-834e-4b5e-8db0-b0c8b4efb21f",
+  "id": "c030eca0-bc5f-403b-8600-1f295fc85fee",
+  "lang": "en",
+  "name": "Scent of Cinder",
+  "collector_number": "96",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal any number of red cards in your hand. Scent of Cinder deals X damage to any target, where X is the number of cards revealed this way.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "131d2b70-959d-4814-b0c8-38031f141718",
+  "id": "de2f7251-f71a-47d2-a779-c898d94e807c",
+  "lang": "en",
+  "name": "Sowing Salt",
+  "collector_number": "97",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target nonbasic land. Search its controller's graveyard, hand, and library for all cards with the same name as that land and exile them. Then that player shuffles.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "d3b408e7-4d39-47a3-b00c-846903f8ae77",
+  "id": "9fcce5fd-9efb-42fa-9cd6-ed45d8ee46d7",
+  "lang": "en",
+  "name": "Trumpet Blast",
+  "collector_number": "98",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "562f7f99-ee67-4a14-b5e2-1a4ae710726d",
+  "id": "0c070f12-0342-48d5-ab0e-4fc4701c3669",
+  "lang": "en",
+  "name": "Wake of Destruction",
+  "collector_number": "99",
+  "mana_cost": "{3}{R}{R}{R}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target land and all other lands with the same name as that land.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "cb6b8ce3-9f9d-418c-94b0-c4469a254938",
+  "id": "2d39f746-7b82-476a-9774-3375debb47bd",
+  "lang": "en",
+  "name": "Wild Colos",
+  "collector_number": "100",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goat Beast",
+  "oracle_text": "Haste",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "5f12134c-d626-4a5e-8653-700681a491fc",
+  "id": "49651dd4-a489-42d3-b4eb-51f5353b334e",
+  "lang": "en",
+  "name": "Ancient Silverback",
+  "collector_number": "101",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Ape",
+  "oracle_text": "{G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Heal",
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4681bcc2-8a46-44cd-8b04-6ab140904dea",
+  "id": "2523c403-0025-48c7-8ff1-e66ca27ee585",
+  "lang": "en",
+  "name": "Compost",
+  "collector_number": "102",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a black card is put into an opponent's graveyard from anywhere, you may draw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "9e9aea99-1eee-4bb6-9043-a1ac2884d071",
+  "id": "d9a8a0e2-311a-4627-8a48-43df045c3112",
+  "lang": "en",
+  "name": "Elvish Lookout",
+  "collector_number": "103",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Shroud"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "872ef617-7cdb-4a7a-85f5-efc9e12bece5",
+  "id": "55e76333-0959-4572-a1ca-d77f76da1279",
+  "lang": "en",
+  "name": "Elvish Piper",
+  "collector_number": "104",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{G}, {T}: You may put a creature card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "26eb7ee3-c0b6-4be0-bc80-92952f55a6f9",
+  "id": "9ccba208-1e24-45bb-a556-a3eb936efb10",
+  "lang": "en",
+  "name": "Emperor Crocodile",
+  "collector_number": "105",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Crocodile",
+  "oracle_text": "When you control no other creatures, sacrifice this creature.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "c6921cfe-48f9-4378-b145-d9b430c2aaf6",
+  "id": "b6006c21-28b5-4550-8b4e-ac631f39cdf7",
+  "lang": "en",
+  "name": "Gamekeeper",
+  "collector_number": "106",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "When this creature dies, you may exile it. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and put all other cards revealed this way into your graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "86ab4400-fbdd-4c18-a893-441286a9d7d0",
+  "id": "f83d8765-f654-4837-9b06-739610188415",
+  "lang": "en",
+  "name": "Goliath Beetle",
+  "collector_number": "107",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Trample",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "babcc551-39bb-4b1c-92a0-e60b236a59b2",
+  "id": "96e42dbe-3eeb-4367-bb6d-0f5c71f5da80",
+  "lang": "en",
+  "name": "Heart Warden",
+  "collector_number": "108",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "102d73bc-94ed-4a57-9872-6f7b9bf282f9",
+  "id": "926cefa1-3c5c-4bd6-859b-de620a3ee777",
+  "lang": "en",
+  "name": "Hunting Moa",
+  "collector_number": "109",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Beast",
+  "oracle_text": "Echo {2}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, put a +1/+1 counter on target creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "f61591d5-0f2a-48cd-a091-863d2e93e019",
+  "id": "018ad11c-1351-4eff-94ac-3926037d7247",
+  "lang": "en",
+  "name": "Ivy Seer",
+  "collector_number": "110",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "{2}{G}, {T}: Reveal any number of green cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards revealed this way.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "421c661a-24d9-4797-b538-2a4243825628",
+  "id": "7b9bb2c6-f1a6-42c3-a7cb-3a1a46854c9b",
+  "lang": "en",
+  "name": "Magnify",
+  "collector_number": "111",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "All creatures get +1/+1 until end of turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4b1614fd-2810-4d4d-a0d6-934f27adbe65",
+  "id": "5cbd3c78-197a-40b9-94d1-bbb1ec1e64b1",
+  "lang": "en",
+  "name": "Marker Beetles",
+  "collector_number": "112",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "When this creature dies, target creature gets +1/+1 until end of turn.\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "80875914-df4c-4b05-8c4d-658ff477c956",
+  "id": "10bd11a2-7cab-4d3f-b52b-f5bb66fbbec6",
+  "lang": "en",
+  "name": "Momentum",
+  "collector_number": "113",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, you may put a growth counter on this Aura.\nEnchanted creature gets +1/+1 for each growth counter on this Aura.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b233473d-d22b-45e4-9fe7-55d1170a788b",
+  "id": "58b4d5c8-23fc-4fb8-99d6-bb64e66cc4db",
+  "lang": "en",
+  "name": "Multani's Decree",
+  "collector_number": "114",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all enchantments. You gain 2 life for each enchantment destroyed this way.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "4b8856f8-3cd1-450c-a71b-eb0026e8e179",
+  "id": "9f23c4f4-a191-4225-a3b7-dab5b1462922",
+  "lang": "en",
+  "name": "Pattern of Rebirth",
+  "collector_number": "115",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen enchanted creature dies, that creature's controller may search their library for a creature card, put that card onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "15163c99-9388-4225-b707-4e057b2adfbc",
+  "id": "3529f49b-7e5e-4fa8-a03d-a94877761525",
+  "lang": "en",
+  "name": "Plated Spider",
+  "collector_number": "116",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "23b36aef-961f-4a78-9652-8594ad73102e",
+  "id": "a30735c4-7f12-4db9-972b-9b7568a8ada8",
+  "lang": "en",
+  "name": "Plow Under",
+  "collector_number": "117",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put two target lands on top of their owners' libraries.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "3015882b-4897-4d2c-8e33-6731c85a0d03",
+  "id": "6aa5cc65-f8f1-4f6f-8b4e-2fedccbda684",
+  "lang": "en",
+  "name": "Rofellos, Llanowar Emissary",
+  "collector_number": "118",
+  "mana_cost": "{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G} for each Forest you control.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "7c309759-e607-4bad-b615-f7c673e508ac",
+  "id": "a41347ba-b2e3-4d7e-8018-e6fd30243559",
+  "lang": "en",
+  "name": "Rofellos's Gift",
+  "collector_number": "119",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal any number of green cards in your hand. Return an enchantment card from your graveyard to your hand for each card revealed this way.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b6db81e5-b7ca-45dc-a72d-1ff12935a3e4",
+  "id": "a56b4894-b959-4d00-b631-95d26eb85a4e",
+  "lang": "en",
+  "name": "Scent of Ivy",
+  "collector_number": "120",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal any number of green cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards revealed this way.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "90f01e9f-68f1-4e41-97dc-8de990a91504",
+  "id": "eb32175c-f2e6-460b-b4bf-dd85cac3eb4f",
+  "lang": "en",
+  "name": "Splinter",
+  "collector_number": "121",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target artifact. Search its controller's graveyard, hand, and library for all cards with the same name as that artifact and exile them. Then that player shuffles.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "aef07e62-ac7f-4a5b-9732-136052d88a06",
+  "id": "85bfa6b9-c898-4bb6-a444-6cf336bfb260",
+  "lang": "en",
+  "name": "Taunting Elf",
+  "collector_number": "122",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "All creatures able to block this creature do so.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "9cdf840d-314e-46ef-9c04-74f145d9e65b",
+  "id": "971d4b0d-fe3e-46f5-86df-3fbac6b900b0",
+  "lang": "en",
+  "name": "Thorn Elemental",
+  "collector_number": "123",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "You may have this creature assign its combat damage as though it weren't blocked.",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "7fd4c452-07f2-492c-9c78-d1c6362d9eec",
+  "id": "325d9372-01c9-4e99-a966-13c8f8566e2e",
+  "lang": "en",
+  "name": "Yavimaya Elder",
+  "collector_number": "124",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "When this creature dies, you may search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n{2}, Sacrifice this creature: Draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "495fc654-7986-4d76-9d5c-bc1484e98de2",
+  "id": "c9e3934e-6169-416e-92bb-359e41900c3b",
+  "lang": "en",
+  "name": "Yavimaya Enchantress",
+  "collector_number": "125",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "This creature gets +1/+1 for each enchantment on the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "d52b72ff-a82d-430e-94c7-675c83b43e50",
+  "id": "c2e783b7-9bd1-4f82-bf20-5d201413f5e8",
+  "lang": "en",
+  "name": "Braidwood Cup",
+  "collector_number": "126",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: You gain 1 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b44816b4-44ef-446d-a254-b4b7bc015a42",
+  "id": "16dc7634-8ef5-4a03-8276-7e1dae4244c2",
+  "lang": "en",
+  "name": "Braidwood Sextant",
+  "collector_number": "127",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{2}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal that card, put it into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "0d8c2d7b-7cce-4115-a3f8-18c23731544e",
+  "id": "c5685cff-b607-4a81-aa47-6676ab1a5782",
+  "lang": "en",
+  "name": "Brass Secretary",
+  "collector_number": "128",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{2}, Sacrifice this creature: Draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b13f97b3-56ae-4131-a93b-b162c8ff7cca",
+  "id": "a9cf74e4-31d2-4cd2-8f3a-b2141301f686",
+  "lang": "en",
+  "name": "Caltrops",
+  "collector_number": "129",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a creature attacks, this artifact deals 1 damage to it.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b",
+  "id": "2fc2f0d0-273d-428f-9a8a-c582f4d16394",
+  "lang": "en",
+  "name": "Extruder",
+  "collector_number": "130",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Juggernaut",
+  "oracle_text": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice an artifact: Put a +1/+1 counter on target creature.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Echo"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "aaf171bd-a4bb-4ce4-836a-da193c94f42e",
+  "id": "229ba320-69c9-4400-a0d7-f0f79e8d9856",
+  "lang": "en",
+  "name": "Fodder Cannon",
+  "collector_number": "131",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{4}, {T}, Sacrifice a creature: This artifact deals 4 damage to target creature.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "08c595da-9305-42a9-b72f-5ccc546edc01",
+  "id": "c4f5a9d8-80b9-4765-adb2-10d53baaacb0",
+  "lang": "en",
+  "name": "Junk Diver",
+  "collector_number": "132",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying\nWhen this creature dies, return another target artifact card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "57bea272-5b38-444e-acc2-6104af2ece22",
+  "id": "97f7ebfb-f955-4849-a0f5-6806ff6ae891",
+  "lang": "en",
+  "name": "Mantis Engine",
+  "collector_number": "133",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Insect",
+  "oracle_text": "{2}: This creature gains flying until end of turn. (It can't be blocked except by creatures with flying or reach.)\n{2}: This creature gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "621476a4-44bf-4f55-adb1-880cdd213f38",
+  "id": "908a2215-7231-43a4-8fec-5d1e4233c028",
+  "lang": "en",
+  "name": "Masticore",
+  "collector_number": "134",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Masticore",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you discard a card.\n{2}: This creature deals 1 damage to target creature.\n{2}: Regenerate this creature.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1",
+  "id": "2050d414-71c7-4c42-a1ff-4c04068ba7f2",
+  "lang": "en",
+  "name": "Metalworker",
+  "collector_number": "135",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "ca1144c2-49a3-49b4-9085-3094141769ea",
+  "id": "4d9715c2-9036-4ae2-a5b4-1b190d50c963",
+  "lang": "en",
+  "name": "Powder Keg",
+  "collector_number": "136",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, you may put a fuse counter on this artifact.\n{T}, Sacrifice this artifact: Destroy each artifact and creature with mana value equal to the number of fuse counters on this artifact.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "ca16b32c-3f1e-4f8d-821a-064f922c45d8",
+  "id": "7286819f-6c57-4503-898c-528786ad86e9",
+  "lang": "en",
+  "name": "Scrying Glass",
+  "collector_number": "137",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{3}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "03136fe1-17e2-4b1c-860a-dc6373c8fdb5",
+  "id": "77378279-024c-4c36-b5bf-6294fe5c32f5",
+  "lang": "en",
+  "name": "Storage Matrix",
+  "collector_number": "138",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As long as this artifact is untapped, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "a699c663-8131-4045-9265-a83e86609374",
+  "id": "3f0c9dee-fab5-4522-9821-343f84b0c8ab",
+  "lang": "en",
+  "name": "Thran Dynamo",
+  "collector_number": "139",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}{C}.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "88079144-8d8e-4f98-9bee-3762540c94ca",
+  "id": "9cdc0d42-d96f-490f-87cb-3577dfdce807",
+  "lang": "en",
+  "name": "Thran Foundry",
+  "collector_number": "140",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Exile this artifact: Target player shuffles their graveyard into their library.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "fe55f366-2996-4a4f-9b30-fc494cc80f87",
+  "id": "5778c52b-248b-4131-b5c0-12ea1986786e",
+  "lang": "en",
+  "name": "Thran Golem",
+  "collector_number": "141",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "b380c04b-0bce-4328-8f0a-1425e48bee72",
+  "id": "bdf96c2c-b3d6-4d84-9572-fb115a795bed",
+  "lang": "en",
+  "name": "Urza's Incubator",
+  "collector_number": "142",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "As this artifact enters, choose a creature type.\nCreature spells of the chosen type cost {2} less to cast.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ },
+ {
+  "oracle_id": "53d6113d-acdb-4754-9641-f7991a96c7b9",
+  "id": "47dd5c4b-5972-43e1-ae2a-ebf275006458",
+  "lang": "en",
+  "name": "Yavimaya Hollow",
+  "collector_number": "143",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {C}.\n{G}, {T}: Regenerate target creature.",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "uds",
+  "set_name": "Urza's Destiny"
+ }
+]

@@ -1,0 +1,51 @@
+{
+  "oracle_id": "b2187f45-80ae-4ac4-9f83-5eb7a00978e2",
+  "name": "Sorcerous Spyglass",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "CardName",
+          "look_at_opponents_hand": true
+        }
+      }
+    },
+    {
+      "Static": {
+        "Restriction": {
+          "filter": {
+            "zone": "Any",
+            "all": [
+              {
+                "Source": "ChosenName"
+              }
+            ]
+          },
+          "restriction": {
+            "AbilitiesCantBeActivated": {
+              "abilities": "Excluded"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

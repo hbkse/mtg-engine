@@ -1,0 +1,56 @@
+{
+  "oracle_id": "1372dd15-cdb9-470c-b3e8-3423697e46e8",
+  "name": "Tree of Redemption",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Plant"
+  ],
+  "power": 0,
+  "toughness": 13,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Defender"
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ExchangeLifeWithPowerToughness": {
+            "player": "Controller",
+            "what": "This",
+            "toughness": true
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}: Exchange your life total with this creature's toughness.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,123 @@
+{
+  "oracle_id": "04fd8c1f-80e5-4b3d-b63e-7af6ccafbbaa",
+  "name": "Wildfire Howl",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Gift": {
+        "gift": "Card",
+        "effect": {
+          "DrawCards": {
+            "player": "GiftRecipient",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "If": {
+            "condition": "GiftPromised",
+            "then": {
+              "DealDamageAtOnce": {
+                "from": "This",
+                "parts": [
+                  [
+                    {
+                      "Target": 0
+                    },
+                    {
+                      "Fixed": 1
+                    }
+                  ],
+                  [
+                    {
+                      "Each": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Fixed": 2
+                    }
+                  ]
+                ]
+              }
+            },
+            "otherwise": {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Each": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "amount": {
+                  "Fixed": 2
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

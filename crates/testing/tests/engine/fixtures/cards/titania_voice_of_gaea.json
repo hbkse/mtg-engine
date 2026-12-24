@@ -1,0 +1,249 @@
+{
+  "oracle_id": "42bccda5-1754-4619-b94f-7a72f934a718",
+  "name": "Titania, Voice of Gaea",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elemental"
+  ],
+  "power": 3,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "OneOrMore": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Any"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Graveyard",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Owner": "You"
+                    },
+                    {
+                      "Not": "Token"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "GainLife": {
+            "player": "Controller",
+            "amount": {
+              "Fixed": 2
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever one or more land cards are put into your graveyard from anywhere, you gain 2 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "All": [
+            {
+              "AmountAtLeast": {
+                "amount": {
+                  "Aggregate": {
+                    "over": {
+                      "Matching": {
+                        "zone": "Graveyard",
+                        "all": [
+                          {
+                            "Type": [
+                              "Land"
+                            ]
+                          },
+                          {
+                            "Owner": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "what": "Count"
+                  }
+                },
+                "n": 4
+              }
+            },
+            {
+              "All": [
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              },
+                              {
+                                "Owner": "You"
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 1
+                  }
+                },
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Land"
+                                ]
+                              },
+                              {
+                                "Name": "Argoth, Sanctum of Nature"
+                              },
+                              {
+                                "Owner": "You"
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ChooseObjects": {
+                "chooser": "Controller",
+                "filter": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Land"
+                      ]
+                    },
+                    {
+                      "Name": "Argoth, Sanctum of Nature"
+                    },
+                    {
+                      "Owner": "You"
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "per_type": false
+              }
+            },
+            {
+              "Meld": {
+                "partner": "LastChosen"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, if there are four or more land cards in your graveyard and you both own and control Titania, Voice of Gaea and a land named Argoth, Sanctum of Nature, exile them, then meld them into Titania, Gaea Incarnate.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "62648946-1708-48f4-ba40-c057563ab11b",
+      "melds_into": "43230d70-4d60-4ceb-bb45-fbc043280652"
+    }
+  }
+}

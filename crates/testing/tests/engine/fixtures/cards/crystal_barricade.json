@@ -1,0 +1,68 @@
+{
+  "oracle_id": "291c7abf-9d64-4ba0-ae21-e3459edc9a95",
+  "name": "Crystal Barricade",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Wall"
+  ],
+  "power": 0,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Defender"
+    },
+    {
+      "Static": {
+        "YouHave": {
+          "Keyword": "Hexproof"
+        }
+      }
+    },
+    {
+      "Static": {
+        "Prevent": {
+          "combat": false,
+          "to": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Source": "Itself"
+                }
+              }
+            ]
+          },
+          "from": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

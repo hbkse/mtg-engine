@@ -1,0 +1,68 @@
+{
+  "oracle_id": "02090581-61aa-4348-ad57-451be8ee91c2",
+  "name": "Ponder",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutIntoLibrary": {
+                "what": {
+                  "TopOfLibrary": {
+                    "of": "Controller",
+                    "count": {
+                      "Fixed": 3
+                    }
+                  }
+                },
+                "position": "TopInAnyOrder"
+              }
+            },
+            {
+              "Optional": {
+                "effect": {
+                  "Shuffle": {
+                    "player": "Controller"
+                  }
+                }
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

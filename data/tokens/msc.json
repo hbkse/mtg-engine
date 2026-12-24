@@ -1,0 +1,758 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "b2a03ba1-2182-4074-99f5-f3952c1d37ec",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "b9ad70d0-7e71-4ec1-a39e-7d9363501322",
+  "id": "049048af-9945-4b73-9aa3-7f09bf4c22b3",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "8eb69f09-652f-44c7-b357-16fd79cc31d1",
+  "id": "424d7099-8842-4700-8366-093e7b176d1a",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender, reach",
+  "power": "0",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Reach",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "29ff8699-53d8-413b-8a3c-0e3ea1e13ff0",
+  "id": "75378703-7c80-4a4b-87ef-203eb74edc21",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "95181e08-33c2-4df9-97bd-34fb5f78b820",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "72387c9a-e50b-4606-a3e1-b640b9eaaf6c",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "d8235699-4c2c-4cf1-815a-d2a1c01b0cae",
+  "id": "4db2ad28-a2d9-41ba-811b-bde40a870675",
+  "lang": "en",
+  "name": "Ox",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ox",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "8b6c301f-ccbc-47e3-a03c-dc9f397555c3",
+  "id": "b1776802-c1d7-4d4d-926f-ab3748942b62",
+  "lang": "en",
+  "name": "Council of Reeds",
+  "collector_number": "8",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Token Legendary Creature — Human Scientist Hero",
+  "oracle_text": "The \"legend rule\" doesn't apply to creatures you control.\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of Council of Reeds.\n(This token's mana cost is {2}{U}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "9acbc363-827c-4146-a004-81be179a8c28",
+  "id": "064dec90-75ae-4afe-a5d5-a878e9fd9f34",
+  "lang": "en",
+  "name": "Rogue",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rogue",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "4b09946a-4d41-4768-bcb4-684898e3ce7e",
+  "id": "c3679a02-b514-44ef-9950-c350069ac389",
+  "lang": "en",
+  "name": "Ape Villain",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ape Villain",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "4296d26c-3ba6-49e8-986c-76f875a0498c",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "e2030e94-c186-4b7d-9924-6d53440244fe",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "a685171a-616f-42e1-9161-4a64fb51a977",
+  "id": "62ba25b3-fbf5-40b8-9dbd-66215a31a258",
+  "lang": "en",
+  "name": "Rhino",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rhino",
+  "oracle_text": "Trample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "f3dd381f-eafa-488e-bdb1-6de85923300d",
+  "id": "530c7ad1-1127-40ad-86b4-cb959eb297cb",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Flying, haste",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "32edf0e6-a495-4de8-b85f-42a2d4ef71b1",
+  "id": "7f9e9b3a-c515-449a-95da-ee3f5175b74f",
+  "lang": "en",
+  "name": "Vibranium",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Vibranium",
+  "oracle_text": "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "7c934091-1bc7-4458-acef-fdac62ec3df1",
+  "id": "fca6ceed-a7d3-47a2-bb0d-7582e596c1f6",
+  "lang": "en",
+  "name": "The Monarch",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "At the beginning of your end step, draw a card.\nWhenever a creature deals combat damage to you, its controller becomes the monarch.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "f4e87a11-b3b1-47b2-bd73-f4c78d6fbe6c",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "b9ad70d0-7e71-4ec1-a39e-7d9363501322",
+  "id": "b66aadb2-cbbb-4150-b4b4-bb0dc5327394",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling (This token is every creature type.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "8eb69f09-652f-44c7-b357-16fd79cc31d1",
+  "id": "a503235b-1213-4da5-967a-e8159dc313d9",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender, reach",
+  "power": "0",
+  "toughness": "3",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Reach",
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "29ff8699-53d8-413b-8a3c-0e3ea1e13ff0",
+  "id": "9864812a-b3b1-4e12-8737-0795cdff994c",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying, vigilance",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "id": "456832f6-60b5-46d7-b37e-4fb44e60e792",
+  "lang": "en",
+  "name": "Bird",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "fa815976-a443-4d8b-acd5-cd3b5202654e",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "d8235699-4c2c-4cf1-815a-d2a1c01b0cae",
+  "id": "67be7a72-b7dc-47db-9b30-ebf70e4aaf81",
+  "lang": "en",
+  "name": "Ox",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ox",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "8b6c301f-ccbc-47e3-a03c-dc9f397555c3",
+  "id": "7f625f8c-e842-4090-8e9a-3d0367d44635",
+  "lang": "en",
+  "name": "Council of Reeds",
+  "collector_number": "24",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Token Legendary Creature — Human Scientist Hero",
+  "oracle_text": "The \"legend rule\" doesn't apply to creatures you control.\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of Council of Reeds.\n(This token's mana cost is {2}{U}.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "9acbc363-827c-4146-a004-81be179a8c28",
+  "id": "8f37ef2b-e390-4c0e-abf2-482623581d47",
+  "lang": "en",
+  "name": "Rogue",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rogue",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "4b09946a-4d41-4768-bcb4-684898e3ce7e",
+  "id": "b0212004-3d0b-4dcd-b166-e5f80cb150a1",
+  "lang": "en",
+  "name": "Ape Villain",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ape Villain",
+  "oracle_text": "Haste",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "62facbb8-1a83-4731-b515-0f7759ee8c3b",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "e96f22c0-b9c8-418a-8224-e7d0b2841bd2",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "a685171a-616f-42e1-9161-4a64fb51a977",
+  "id": "d3f65365-03a7-48a4-9e9e-018330966124",
+  "lang": "en",
+  "name": "Rhino",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Rhino",
+  "oracle_text": "Trample",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "f3dd381f-eafa-488e-bdb1-6de85923300d",
+  "id": "0910f9ee-755f-4a94-a2ab-20df2d7f7f27",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Flying, haste",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "32edf0e6-a495-4de8-b85f-42a2d4ef71b1",
+  "id": "252ff4c7-758e-4ceb-aed1-ef15a94e245e",
+  "lang": "en",
+  "name": "Vibranium",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Vibranium",
+  "oracle_text": "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Indestructible"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ },
+ {
+  "oracle_id": "499b67c2-9bcd-485d-9ae7-e3a421fe15f9",
+  "id": "952d0fa0-86fe-4ddc-84e8-48dc96f9dcda",
+  "lang": "en",
+  "name": "Robot Hero",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot Hero",
+  "oracle_text": "Flying (This token can't be blocked except by creatures with flying or reach.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tmsc",
+  "set_name": "Marvel Super Heroes Commander Tokens"
+ }
+]

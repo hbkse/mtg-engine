@@ -1,0 +1,103 @@
+{
+  "oracle_id": "c48cf135-b280-4e9f-a9d9-225104870741",
+  "name": "Gwenom, Remorseless",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Symbiote",
+    "Spider",
+    "Hero"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Deathtouch"
+    },
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "GrantPlayerAbilities": {
+            "abilities": [
+              {
+                "Static": "MayLookAtTopOfLibrary"
+              },
+              {
+                "Static": {
+                  "MayPlay": {
+                    "filter": {
+                      "zone": "Library",
+                      "all": [
+                        {
+                          "Controller": "You"
+                        },
+                        "TopOfLibrary"
+                      ]
+                    },
+                    "cast_only": false,
+                    "free": false,
+                    "once_per_type": false,
+                    "condition": null,
+                    "life_for_mana_value": true
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Gwenom attacks, until end of turn, you may look at the top card of your library any time and you may play cards from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

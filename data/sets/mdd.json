@@ -1,0 +1,315 @@
+[
+ {
+  "oracle_id": "e21a1ad5-bf31-425f-92c2-7818bdb1cef8",
+  "id": "7082199e-318e-4e4e-9102-61e79af8a10c",
+  "lang": "en",
+  "name": "Penance Stare",
+  "collector_number": "28",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking creature with mana value 3 or less.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "3981970f-b332-49b7-9698-3296830ac399",
+  "id": "fca11cb7-0896-4927-8f11-0e9dec2de416",
+  "lang": "en",
+  "name": "The Darkhold",
+  "collector_number": "92",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Book",
+  "oracle_text": "{T}: Put a sin counter on The Darkhold. Draw a card for each sin counter on it, then you lose 1 life for each card in your hand.\n{6}{B}{B}, {T}: Each player's life total becomes the lowest life total among all players. Activate only as a sorcery.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "203f6f4a-1cf5-4ddc-b60f-676832eeff6b",
+  "id": "7750d4bb-0463-43fd-bdf3-a14271cace20",
+  "lang": "en",
+  "name": "Hela, Mistress of Darkness // Dark Tutor",
+  "collector_number": "106",
+  "mana_cost": "{4}{B}{B} // {1}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Legendary Creature — God Sorcerer Villain // Sorcery — Vengeance",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "adventure",
+  "card_faces": [
+   {
+    "name": "Hela, Mistress of Darkness",
+    "mana_cost": "{4}{B}{B}",
+    "type_line": "Legendary Creature — God Sorcerer Villain",
+    "oracle_text": "Whenever a player loses life during your turn, you may create that many tapped 2/2 black Zombie creature tokens. Do this only once each turn.",
+    "power": "6",
+    "toughness": "6"
+   },
+   {
+    "name": "Dark Tutor",
+    "mana_cost": "{1}{B}{B}",
+    "type_line": "Sorcery — Vengeance",
+    "oracle_text": "(Cast only from your graveyard. Then exile it.)\nSearch your library for a card, put it into your hand or graveyard, then shuffle. You lose 3 life."
+   }
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "4332a59b-f4b5-45c9-8a59-5baa59b46153",
+  "id": "738f0bc9-075c-45de-a1c3-7509b8bdb55b",
+  "lang": "en",
+  "name": "Hela's Arcanum",
+  "collector_number": "107",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Instant — Arcane",
+  "oracle_text": "Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Target creature gets +1/+0 and gains deathtouch until end of turn.\n{P}{P} — Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"\n{P}{P}{P} — Destroy each non-Zombie creature with power 3 or less.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "cc8c0234-a355-435d-b3de-8a6fc024c628",
+  "id": "bccc5d74-f9bf-4a75-9a45-e2a32f5651f1",
+  "lang": "en",
+  "name": "Rise from the Nether",
+  "collector_number": "161",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Sorcery — Arcane",
+  "oracle_text": "Create a 3/1 black Mindless-One creature token for each noncreature, nonland card in your graveyard.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "72d85d61-6bc3-4028-97c0-d5c34204a1df",
+  "id": "60e252e3-88ea-49f2-a14f-ae9d0712bafe",
+  "lang": "en",
+  "name": "Magik, Illyana Rasputin // Darkchild, Demon Uncaged",
+  "collector_number": "242",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Mutant Sorcerer Hero // Legendary Creature — Mutant Demon Sorcerer",
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Transform"
+  ],
+  "rarity": "mythic",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Magik, Illyana Rasputin",
+    "mana_cost": "{1}{B}{R}",
+    "type_line": "Legendary Creature — Mutant Sorcerer Hero",
+    "oracle_text": "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.\nAt the beginning of your end step, if you've sacrificed two or more permanents this turn, you may transform Magik.",
+    "power": "3",
+    "toughness": "3",
+    "colors": [
+     "B",
+     "R"
+    ]
+   },
+   {
+    "name": "Darkchild, Demon Uncaged",
+    "mana_cost": "{3}{B}{R}",
+    "type_line": "Legendary Creature — Mutant Demon Sorcerer",
+    "oracle_text": "At the beginning of your upkeep, exile cards from the top of your library until you exile a nonland card. You may play those cards this turn.\nPay 4 life: Darkchild gains indestructible until end of turn. Tap her.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "B",
+     "R"
+    ]
+   }
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "34916c4b-fc1b-4864-bb3f-968977fd533d",
+  "id": "2369ddb5-fa0b-46a0-a393-f213ec86818d",
+  "lang": "en",
+  "name": "Temple of Khonshu",
+  "collector_number": "288",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Dimension.\n{T}: Add {W} or {B}.",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "W"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+  "id": "09ac862f-0a51-44dd-b86f-9412b8218b13",
+  "lang": "en",
+  "name": "Plains",
+  "collector_number": "292",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "W"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "id": "1335d293-3dd2-4f13-bd2c-22181f4528ee",
+  "lang": "en",
+  "name": "Island",
+  "collector_number": "294",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "U"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+  "id": "b233b117-9369-45c1-80c5-cc857386b6be",
+  "lang": "en",
+  "name": "Swamp",
+  "collector_number": "296",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+  "id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+  "lang": "en",
+  "name": "Mountain",
+  "collector_number": "298",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Mountain",
+  "oracle_text": "({T}: Add {R}.)",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "R"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ },
+ {
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+  "lang": "en",
+  "name": "Forest",
+  "collector_number": "301",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "G"
+  ],
+  "set": "mdd",
+  "set_name": "Marvel: Darkhold Destiny"
+ }
+]

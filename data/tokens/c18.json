@@ -1,0 +1,608 @@
+[
+ {
+  "oracle_id": "f4f184ef-f456-47d8-9012-095629a5ea4d",
+  "id": "d6fb189b-20a3-4ba4-86ec-f84513e0281a",
+  "lang": "en",
+  "name": "Manifest",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down manifested creature with this reminder card.\nA manifested creature card can be turned face up any time for its mana cost. A face-down card can also be turned face up for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "fe8478ec-2af9-472b-b104-a71521a3559f",
+  "id": "d01a5225-4a61-4fa3-b38b-452606140781",
+  "lang": "en",
+  "name": "Shapeshifter",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Shapeshifter",
+  "oracle_text": "Changeling",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Changeling"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "40c64f08-ab2f-4933-8e0e-d1a1c729008f",
+  "id": "6ac609aa-49d1-4330-b718-a90b0560da52",
+  "lang": "en",
+  "name": "Angel",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Angel",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "5f634a21-82ea-4f84-951f-e7a9f5ef1379",
+  "id": "b21b5504-c5ef-4dfc-8219-8db90aca7694",
+  "lang": "en",
+  "name": "Mask",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Aura",
+  "oracle_text": "Enchant permanent\nTotem armor (If enchanted permanent would be destroyed, instead remove all damage from it and destroy this Aura.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Umbra armor",
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "6788478d-e157-4483-be09-9edb3f841431",
+  "id": "58a18a05-4fa1-467e-9310-e5c6dc797fcf",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "a3ef007f-d90f-4835-a5c0-35fb33c63719",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "21711b3c-2f1e-47b6-9d9b-979be78df2eb",
+  "id": "656af066-f9b3-4c23-b6c4-3ff55776858f",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "e3c8482e-ce21-43f8-ac07-c26c01941a4d",
+  "id": "a3506ee6-a168-49a4-9814-2858194be60e",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "faa2e829-fa71-426b-b71f-dfa021786531",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "015b712b-3778-449d-9280-f848eef0fd8a",
+  "id": "0e80f154-9409-40fa-a564-6fc296498d80",
+  "lang": "en",
+  "name": "Dragon Egg",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon Egg",
+  "oracle_text": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This creature gets +1/+0 until end of turn.\"",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+  "id": "5afb55d9-0852-4fe5-8e3b-330714d4c245",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "a4c1272a-ca44-4150-84c7-7eea48a89604",
+  "id": "f4478979-19b6-4524-bbbd-519594c38f5a",
+  "lang": "en",
+  "name": "Survivor",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Survivor",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "695b14a0-920a-47bd-bd4a-7989862cdd0a",
+  "id": "381854e2-7369-473e-a604-4dd7c010fc89",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "7ea2b82a-0ceb-4e9a-aaaa-eb1dde95ca35",
+  "id": "44675b6a-ea5a-44f1-9f2c-3725cdfcc814",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "Trample",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "e2b387e7-8b4c-41cd-95ca-df5dd1680425",
+  "id": "0742ca95-9455-4f56-b26c-2994d12af602",
+  "lang": "en",
+  "name": "Cat Warrior",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Warrior",
+  "oracle_text": "Forestwalk",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Forestwalk"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "761b9ff0-1ba3-418c-a99f-2cf855bde9f8",
+  "id": "c5ad13b4-bbf5-4c98-868f-4d105eaf8833",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "bcd346a7-4d96-4a0c-9725-fb740e32b730",
+  "id": "84fcc620-a467-47ce-bbbe-387bad7619ab",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "318d6000-b6e0-4ef0-ad58-d470f4a271e6",
+  "id": "74b0276f-004e-458a-b941-e217216141f6",
+  "lang": "en",
+  "name": "Worm",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Worm",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "93acc8a5-c694-4ad8-b4c0-2e156424319d",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "e63e34da-db53-4444-89f5-d4144b6deffc",
+  "id": "7fee6034-f0bb-49b9-ad75-67d3d6be1159",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "780b9ad2-e96c-468e-9721-dde3e1afe618",
+  "id": "8936efa7-c4d0-426d-977b-38c957a9f025",
+  "lang": "en",
+  "name": "Construct",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Construct",
+  "oracle_text": "Trample",
+  "power": "6",
+  "toughness": "12",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "7f03946b-e602-4624-bf1e-ed240b883fca",
+  "id": "ae98a532-2e83-46bc-b391-cc0ab20ea0da",
+  "lang": "en",
+  "name": "Horror",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Horror",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+  "id": "e9c49fa9-6f8b-4d3a-9b11-edbf4c8b8baa",
+  "lang": "en",
+  "name": "Myr",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Myr",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "b6ca7bd1-d72e-4260-8b52-997ee1377279",
+  "id": "6ec42fab-86b8-4479-90f2-a1690318d6d4",
+  "lang": "en",
+  "name": "Servo",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Servo",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "62cafc0a-cd02-4265-aa1f-b8a6cb7cc8db",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "8d502061-ca95-4067-a61f-bc5294c274dd",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tc18",
+  "set_name": "Commander 2018 Tokens"
+ }
+]

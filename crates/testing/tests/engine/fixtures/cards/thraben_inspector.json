@@ -1,0 +1,129 @@
+{
+  "oracle_id": "caa02547-66e3-4e27-a2d3-5e94f3e7a069",
+  "name": "Thraben Inspector",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 1,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+                  "name": "Clue Token",
+                  "mana_cost": null,
+                  "colors": [],
+                  "supertypes": [],
+                  "types": [
+                    "Artifact"
+                  ],
+                  "subtypes": [
+                    "Clue"
+                  ],
+                  "power": null,
+                  "toughness": null,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Activated": {
+                        "costs": [
+                          {
+                            "Mana": {
+                              "symbols": [
+                                {
+                                  "Generic": 2
+                                }
+                              ]
+                            }
+                          },
+                          "SacrificeThis"
+                        ],
+                        "targets": [],
+                        "effect": {
+                          "DrawCards": {
+                            "player": "Controller",
+                            "count": {
+                              "Fixed": 1
+                            }
+                          }
+                        },
+                        "mana_ability": false,
+                        "sorcery_speed": false,
+                        "once_per_turn": false,
+                        "from_graveyard": false,
+                        "condition": null,
+                        "text": "{2}, Sacrifice this token: Draw a card.",
+                        "once_ever": false
+                      }
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "tapped": false
+              }
+            },
+            {
+              "Investigated": {
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature enters, investigate.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

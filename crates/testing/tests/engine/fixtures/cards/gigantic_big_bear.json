@@ -1,0 +1,59 @@
+{
+  "oracle_id": "88d7bd11-7b1d-426c-8552-01448531c6ad",
+  "name": "Gigantic Big Bear",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bear"
+  ],
+  "power": 10,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "SpellCountered": {
+              "by": "Any",
+              "what": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Keyword": "Hexproof"
+    },
+    {
+      "Keyword": "Haste"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

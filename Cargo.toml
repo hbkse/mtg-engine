@@ -1,0 +1,374 @@
+[package]
+name = "mtg-engine"
+version = "0.1.0"
+edition = "2024"
+description = "A Magic: The Gathering rules engine: game_state + game_action -> new_game_state | invalid_action"
+license = "MIT"
+
+# A card edit recompiles only the cards it touches: `crates/core`
+# (`mtg_engine_core`: the rules, the state, the card vocabulary and the card
+# registry), the card store under `crates/cards` (the aggregator
+# `mtg_engine_cards` over one crate per home set, `crates/cards/sets/<code>`,
+# plus the data tables, the helpers, the tokens and what their build scripts
+# share: `crates/cards/README.md`), `crates/testing` (the harness and the
+# engine suite) and this package, the facade (`mtg_engine`) over core and
+# the cards, which holds the tests and the examples.
+[workspace]
+members = [
+    "crates/core",
+    "crates/derive",
+    "crates/cards",
+    "crates/cards/build",
+    "crates/cards/data",
+    "crates/cards/helpers",
+    "crates/cards/tokens",
+    "crates/cards/sets/*",
+    "crates/testing",
+    "crates/solver",
+]
+default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/solver"]
+# Built on its own, for wasm (see wasm/Cargo.toml).
+exclude = ["wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+# The card store's crates have core with `linked-cards` (the aggregator
+# supplies the registry's compiled cards): one build of core whichever of
+# them a command builds (`-p mtg-engine-cards-<code>` alone too).
+mtg-engine-core = { path = "crates/core", features = ["linked-cards"] }
+mtg-engine-card-build = { path = "crates/cards/build" }
+mtg-engine-card-data = { path = "crates/cards/data" }
+mtg-engine-card-helpers = { path = "crates/cards/helpers" }
+mtg-engine-card-tokens = { path = "crates/cards/tokens" }
+schemars = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+
+[lib]
+name = "mtg_engine"
+path = "src/lib.rs"
+# Nothing to test in the facade itself: `tests/` are the tests.
+test = false
+doctest = false
+
+# The card suite: several test binaries, each compiling in well under 5 GB
+# (`scripts/card_test_groups.py` lists them; a test file's binary is the one
+# whose range of set codes holds its set's).
+[[test]]
+name = "cards_checks"
+path = "tests/cards/main_checks.rs"
+
+[[test]]
+name = "cards_0_b"
+path = "tests/cards/main_0_b.rs"
+
+[[test]]
+name = "cards_c_d"
+path = "tests/cards/main_c_d.rs"
+
+[[test]]
+name = "cards_e_h"
+path = "tests/cards/main_e_h.rs"
+
+[[test]]
+name = "cards_i_m"
+path = "tests/cards/main_i_m.rs"
+
+[[test]]
+name = "cards_n_r"
+path = "tests/cards/main_n_r.rs"
+
+[[test]]
+name = "cards_s"
+path = "tests/cards/main_s.rs"
+
+[[test]]
+name = "cards_t_z"
+path = "tests/cards/main_t_z.rs"
+# card suite: end
+
+[features]
+# Language packs: `lang-<tag>` includes that language's pack
+# (`cards::language`). English is always there.
+lang-ja = ["mtg-engine-cards/lang-ja"]
+
+[dependencies]
+mtg-engine-core = { path = "crates/core" }
+mtg-engine-cards = { path = "crates/cards" }
+
+[dev-dependencies]
+# The test harness both suites use.
+mtg-engine-testing = { path = "crates/testing" }
+# The tests check every language pack.
+mtg-engine-cards = { path = "crates/cards", features = ["lang-ja"] }
+schemars.workspace = true
+serde.workspace = true
+# Keeps the generated schema's fields in declaration order (the schema test).
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.dev]
+# Line tables are enough for panics and backtraces, and link much faster.
+debug = "line-tables-only"
+
+# Parsing JSON is most of what the card store's build scripts do when they
+# read the data (the data crate's, a shard's for a card new to it), and what
+# the tools (`examples/`) and the card suite's data checks do: optimized even
+# in dev builds, they take a fraction of a second instead of seconds.
+[profile.dev.package.mtg-engine-card-build]
+opt-level = 3
+[profile.dev.package.serde_json]
+opt-level = 3
+[profile.dev.package.serde_core]
+opt-level = 3
+[profile.dev.package.memchr]
+opt-level = 3
+[profile.dev.package.itoa]
+opt-level = 3
+[profile.dev.package.zmij]
+opt-level = 3
+[profile.release.package]
+# Build scripts build without optimizations in release builds too, unless
+# told otherwise.
+mtg-engine-card-build = { opt-level = 3 }
+serde_json = { opt-level = 3 }
+serde_core = { opt-level = 3 }
+# The card store's shards build without optimizations in release builds
+# too: a shard is card definitions, each built once, so optimizing them
+# gains nothing, and it is costly: with optimizations each shard compiles
+# and optimizes its own copy of the generic code it uses (rustc shares it
+# between crates only below opt-level 2), many times the build time. The
+# lines between `# shards:` are kept by `cargo run -q -p
+# mtg-engine-card-build -- sync`.
+# shards: begin
+mtg-engine-cards-10e = { opt-level = 0 }
+mtg-engine-cards-2x2 = { opt-level = 0 }
+mtg-engine-cards-2xm = { opt-level = 0 }
+mtg-engine-cards-40k = { opt-level = 0 }
+mtg-engine-cards-5dn = { opt-level = 0 }
+mtg-engine-cards-6ed = { opt-level = 0 }
+mtg-engine-cards-7ed = { opt-level = 0 }
+mtg-engine-cards-8ed = { opt-level = 0 }
+mtg-engine-cards-9ed = { opt-level = 0 }
+mtg-engine-cards-a25 = { opt-level = 0 }
+mtg-engine-cards-acr = { opt-level = 0 }
+mtg-engine-cards-aer = { opt-level = 0 }
+mtg-engine-cards-afc = { opt-level = 0 }
+mtg-engine-cards-afr = { opt-level = 0 }
+mtg-engine-cards-akh = { opt-level = 0 }
+mtg-engine-cards-ala = { opt-level = 0 }
+mtg-engine-cards-all = { opt-level = 0 }
+mtg-engine-cards-apc = { opt-level = 0 }
+mtg-engine-cards-arb = { opt-level = 0 }
+mtg-engine-cards-arn = { opt-level = 0 }
+mtg-engine-cards-atq = { opt-level = 0 }
+mtg-engine-cards-avr = { opt-level = 0 }
+mtg-engine-cards-bbd = { opt-level = 0 }
+mtg-engine-cards-bfz = { opt-level = 0 }
+mtg-engine-cards-big = { opt-level = 0 }
+mtg-engine-cards-blb = { opt-level = 0 }
+mtg-engine-cards-blc = { opt-level = 0 }
+mtg-engine-cards-bng = { opt-level = 0 }
+mtg-engine-cards-bok = { opt-level = 0 }
+mtg-engine-cards-bot = { opt-level = 0 }
+mtg-engine-cards-brc = { opt-level = 0 }
+mtg-engine-cards-bro = { opt-level = 0 }
+mtg-engine-cards-c13 = { opt-level = 0 }
+mtg-engine-cards-c14 = { opt-level = 0 }
+mtg-engine-cards-c15 = { opt-level = 0 }
+mtg-engine-cards-c16 = { opt-level = 0 }
+mtg-engine-cards-c17 = { opt-level = 0 }
+mtg-engine-cards-c18 = { opt-level = 0 }
+mtg-engine-cards-c19 = { opt-level = 0 }
+mtg-engine-cards-c20 = { opt-level = 0 }
+mtg-engine-cards-c21 = { opt-level = 0 }
+mtg-engine-cards-chk = { opt-level = 0 }
+mtg-engine-cards-clb = { opt-level = 0 }
+mtg-engine-cards-clu = { opt-level = 0 }
+mtg-engine-cards-cmd = { opt-level = 0 }
+mtg-engine-cards-cmm = { opt-level = 0 }
+mtg-engine-cards-cmr = { opt-level = 0 }
+mtg-engine-cards-cn2 = { opt-level = 0 }
+mtg-engine-cards-cns = { opt-level = 0 }
+mtg-engine-cards-con = { opt-level = 0 }
+mtg-engine-cards-csp = { opt-level = 0 }
+mtg-engine-cards-dft = { opt-level = 0 }
+mtg-engine-cards-dgm = { opt-level = 0 }
+mtg-engine-cards-dis = { opt-level = 0 }
+mtg-engine-cards-dka = { opt-level = 0 }
+mtg-engine-cards-dmc = { opt-level = 0 }
+mtg-engine-cards-dmr = { opt-level = 0 }
+mtg-engine-cards-dmu = { opt-level = 0 }
+mtg-engine-cards-dom = { opt-level = 0 }
+mtg-engine-cards-drc = { opt-level = 0 }
+mtg-engine-cards-drk = { opt-level = 0 }
+mtg-engine-cards-dsc = { opt-level = 0 }
+mtg-engine-cards-dsk = { opt-level = 0 }
+mtg-engine-cards-dst = { opt-level = 0 }
+mtg-engine-cards-dtk = { opt-level = 0 }
+mtg-engine-cards-ecc = { opt-level = 0 }
+mtg-engine-cards-ecl = { opt-level = 0 }
+mtg-engine-cards-eld = { opt-level = 0 }
+mtg-engine-cards-ema = { opt-level = 0 }
+mtg-engine-cards-emn = { opt-level = 0 }
+mtg-engine-cards-eoc = { opt-level = 0 }
+mtg-engine-cards-eoe = { opt-level = 0 }
+mtg-engine-cards-eve = { opt-level = 0 }
+mtg-engine-cards-exo = { opt-level = 0 }
+mtg-engine-cards-fdn = { opt-level = 0 }
+mtg-engine-cards-fem = { opt-level = 0 }
+mtg-engine-cards-fic = { opt-level = 0 }
+mtg-engine-cards-fin = { opt-level = 0 }
+mtg-engine-cards-fra = { opt-level = 0 }
+mtg-engine-cards-frc = { opt-level = 0 }
+mtg-engine-cards-frf = { opt-level = 0 }
+mtg-engine-cards-fut = { opt-level = 0 }
+mtg-engine-cards-g18 = { opt-level = 0 }
+mtg-engine-cards-gn3 = { opt-level = 0 }
+mtg-engine-cards-gnt = { opt-level = 0 }
+mtg-engine-cards-gpt = { opt-level = 0 }
+mtg-engine-cards-grn = { opt-level = 0 }
+mtg-engine-cards-gs1 = { opt-level = 0 }
+mtg-engine-cards-gtc = { opt-level = 0 }
+mtg-engine-cards-hml = { opt-level = 0 }
+mtg-engine-cards-hob = { opt-level = 0 }
+mtg-engine-cards-hoc = { opt-level = 0 }
+mtg-engine-cards-hou = { opt-level = 0 }
+mtg-engine-cards-ice = { opt-level = 0 }
+mtg-engine-cards-iko = { opt-level = 0 }
+mtg-engine-cards-ima = { opt-level = 0 }
+mtg-engine-cards-inr = { opt-level = 0 }
+mtg-engine-cards-inv = { opt-level = 0 }
+mtg-engine-cards-isd = { opt-level = 0 }
+mtg-engine-cards-j22 = { opt-level = 0 }
+mtg-engine-cards-j25 = { opt-level = 0 }
+mtg-engine-cards-jmp = { opt-level = 0 }
+mtg-engine-cards-jou = { opt-level = 0 }
+mtg-engine-cards-jud = { opt-level = 0 }
+mtg-engine-cards-khc = { opt-level = 0 }
+mtg-engine-cards-khm = { opt-level = 0 }
+mtg-engine-cards-kld = { opt-level = 0 }
+mtg-engine-cards-ktk = { opt-level = 0 }
+mtg-engine-cards-lcc = { opt-level = 0 }
+mtg-engine-cards-lci = { opt-level = 0 }
+mtg-engine-cards-lea = { opt-level = 0 }
+mtg-engine-cards-leb = { opt-level = 0 }
+mtg-engine-cards-leg = { opt-level = 0 }
+mtg-engine-cards-lgn = { opt-level = 0 }
+mtg-engine-cards-lrw = { opt-level = 0 }
+mtg-engine-cards-ltc = { opt-level = 0 }
+mtg-engine-cards-ltr = { opt-level = 0 }
+mtg-engine-cards-m10 = { opt-level = 0 }
+mtg-engine-cards-m11 = { opt-level = 0 }
+mtg-engine-cards-m12 = { opt-level = 0 }
+mtg-engine-cards-m13 = { opt-level = 0 }
+mtg-engine-cards-m14 = { opt-level = 0 }
+mtg-engine-cards-m15 = { opt-level = 0 }
+mtg-engine-cards-m19 = { opt-level = 0 }
+mtg-engine-cards-m20 = { opt-level = 0 }
+mtg-engine-cards-m21 = { opt-level = 0 }
+mtg-engine-cards-m3c = { opt-level = 0 }
+mtg-engine-cards-mat = { opt-level = 0 }
+mtg-engine-cards-mb2 = { opt-level = 0 }
+mtg-engine-cards-mbc = { opt-level = 0 }
+mtg-engine-cards-mbs = { opt-level = 0 }
+mtg-engine-cards-mdc = { opt-level = 0 }
+mtg-engine-cards-mdd = { opt-level = 0 }
+mtg-engine-cards-mh1 = { opt-level = 0 }
+mtg-engine-cards-mh2 = { opt-level = 0 }
+mtg-engine-cards-mh3 = { opt-level = 0 }
+mtg-engine-cards-mic = { opt-level = 0 }
+mtg-engine-cards-mid = { opt-level = 0 }
+mtg-engine-cards-mir = { opt-level = 0 }
+mtg-engine-cards-mkc = { opt-level = 0 }
+mtg-engine-cards-mkm = { opt-level = 0 }
+mtg-engine-cards-mmq = { opt-level = 0 }
+mtg-engine-cards-moc = { opt-level = 0 }
+mtg-engine-cards-mom = { opt-level = 0 }
+mtg-engine-cards-mor = { opt-level = 0 }
+mtg-engine-cards-mrd = { opt-level = 0 }
+mtg-engine-cards-msc = { opt-level = 0 }
+mtg-engine-cards-msh = { opt-level = 0 }
+mtg-engine-cards-nac = { opt-level = 0 }
+mtg-engine-cards-nau = { opt-level = 0 }
+mtg-engine-cards-ncc = { opt-level = 0 }
+mtg-engine-cards-nec = { opt-level = 0 }
+mtg-engine-cards-nem = { opt-level = 0 }
+mtg-engine-cards-neo = { opt-level = 0 }
+mtg-engine-cards-nph = { opt-level = 0 }
+mtg-engine-cards-ody = { opt-level = 0 }
+mtg-engine-cards-ogw = { opt-level = 0 }
+mtg-engine-cards-onc = { opt-level = 0 }
+mtg-engine-cards-one = { opt-level = 0 }
+mtg-engine-cards-ons = { opt-level = 0 }
+mtg-engine-cards-ori = { opt-level = 0 }
+mtg-engine-cards-otc = { opt-level = 0 }
+mtg-engine-cards-otj = { opt-level = 0 }
+mtg-engine-cards-p02 = { opt-level = 0 }
+mtg-engine-cards-pc2 = { opt-level = 0 }
+mtg-engine-cards-pcy = { opt-level = 0 }
+mtg-engine-cards-phpr = { opt-level = 0 }
+mtg-engine-cards-pip = { opt-level = 0 }
+mtg-engine-cards-plc = { opt-level = 0 }
+mtg-engine-cards-pls = { opt-level = 0 }
+mtg-engine-cards-plst = { opt-level = 0 }
+mtg-engine-cards-por = { opt-level = 0 }
+mtg-engine-cards-ptk = { opt-level = 0 }
+mtg-engine-cards-rav = { opt-level = 0 }
+mtg-engine-cards-rex = { opt-level = 0 }
+mtg-engine-cards-rix = { opt-level = 0 }
+mtg-engine-cards-rna = { opt-level = 0 }
+mtg-engine-cards-roe = { opt-level = 0 }
+mtg-engine-cards-rtr = { opt-level = 0 }
+mtg-engine-cards-rvr = { opt-level = 0 }
+mtg-engine-cards-s99 = { opt-level = 0 }
+mtg-engine-cards-scg = { opt-level = 0 }
+mtg-engine-cards-shm = { opt-level = 0 }
+mtg-engine-cards-sld = { opt-level = 0 }
+mtg-engine-cards-slx = { opt-level = 0 }
+mtg-engine-cards-snc = { opt-level = 0 }
+mtg-engine-cards-soc = { opt-level = 0 }
+mtg-engine-cards-soi = { opt-level = 0 }
+mtg-engine-cards-sok = { opt-level = 0 }
+mtg-engine-cards-som = { opt-level = 0 }
+mtg-engine-cards-sos = { opt-level = 0 }
+mtg-engine-cards-spe = { opt-level = 0 }
+mtg-engine-cards-spm = { opt-level = 0 }
+mtg-engine-cards-sth = { opt-level = 0 }
+mtg-engine-cards-stx = { opt-level = 0 }
+mtg-engine-cards-tdc = { opt-level = 0 }
+mtg-engine-cards-tdm = { opt-level = 0 }
+mtg-engine-cards-thb = { opt-level = 0 }
+mtg-engine-cards-ths = { opt-level = 0 }
+mtg-engine-cards-tla = { opt-level = 0 }
+mtg-engine-cards-tle = { opt-level = 0 }
+mtg-engine-cards-tmc = { opt-level = 0 }
+mtg-engine-cards-tmp = { opt-level = 0 }
+mtg-engine-cards-tmt = { opt-level = 0 }
+mtg-engine-cards-tor = { opt-level = 0 }
+mtg-engine-cards-trc = { opt-level = 0 }
+mtg-engine-cards-trk = { opt-level = 0 }
+mtg-engine-cards-tsb = { opt-level = 0 }
+mtg-engine-cards-tsp = { opt-level = 0 }
+mtg-engine-cards-uds = { opt-level = 0 }
+mtg-engine-cards-ulg = { opt-level = 0 }
+mtg-engine-cards-uma = { opt-level = 0 }
+mtg-engine-cards-usg = { opt-level = 0 }
+mtg-engine-cards-vis = { opt-level = 0 }
+mtg-engine-cards-voc = { opt-level = 0 }
+mtg-engine-cards-vow = { opt-level = 0 }
+mtg-engine-cards-war = { opt-level = 0 }
+mtg-engine-cards-who = { opt-level = 0 }
+mtg-engine-cards-woc = { opt-level = 0 }
+mtg-engine-cards-woe = { opt-level = 0 }
+mtg-engine-cards-wth = { opt-level = 0 }
+mtg-engine-cards-wwk = { opt-level = 0 }
+mtg-engine-cards-xln = { opt-level = 0 }
+mtg-engine-cards-zen = { opt-level = 0 }
+mtg-engine-cards-znc = { opt-level = 0 }
+mtg-engine-cards-znr = { opt-level = 0 }
+# shards: end

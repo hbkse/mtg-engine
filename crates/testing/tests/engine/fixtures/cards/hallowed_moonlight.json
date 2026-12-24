@@ -1,0 +1,79 @@
+{
+  "oracle_id": "e9541db2-2874-4307-b896-c403f6d82e68",
+  "name": "Hallowed Moonlight",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Replace": {
+                        "event": {
+                          "Enters": {
+                            "what": {
+                              "zone": "Battlefield",
+                              "all": [
+                                {
+                                  "Type": [
+                                    "Creature"
+                                  ]
+                                },
+                                {
+                                  "Not": "WasCast"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "instead": "Exile"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

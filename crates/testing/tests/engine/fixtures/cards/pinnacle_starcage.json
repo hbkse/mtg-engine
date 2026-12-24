@@ -1,0 +1,159 @@
+{
+  "oracle_id": "10e0b563-4dfc-4530-a010-0ba40bdf02ac",
+  "name": "Pinnacle Starcage",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Entered",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Exile": {
+            "what": {
+              "Matching": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Artifact",
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "ManaValue": {
+                      "min": null,
+                      "max": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "until_source_leaves": true
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this artifact enters, exile all artifacts and creatures with mana value 2 or less until this artifact leaves the battlefield.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 6
+                },
+                {
+                  "Colored": "White"
+                },
+                {
+                  "Colored": "White"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "PutIntoGraveyard": "ExiledWithThis"
+            },
+            {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "0e3afe6f-c2a1-4a06-b7f7-5bcbf57c3d2c",
+                  "name": "Robot Token",
+                  "mana_cost": null,
+                  "colors": [],
+                  "supertypes": [],
+                  "types": [
+                    "Artifact",
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Robot"
+                  ],
+                  "power": 2,
+                  "toughness": 2,
+                  "loyalty": null,
+                  "abilities": [],
+                  "is_token": true,
+                  "unknown": false,
+                  "printing": {
+                    "set": "teoe",
+                    "collector_number": "10"
+                  }
+                },
+                "count": "LastCount",
+                "tapped": false
+              }
+            },
+            {
+              "Sacrifice": {
+                "what": "This",
+                "player": "Controller"
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{6}{W}{W}: Put each card exiled with this artifact into its owner's graveyard, then create a 2/2 colorless Robot artifact creature token for each card put into a graveyard this way. Sacrifice this artifact.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

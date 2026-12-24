@@ -1,0 +1,311 @@
+{
+  "oracle_id": "f6d3f145-00e0-47cd-91d8-0381c19a000d",
+  "name": "Kaito, Cunning Infiltrator",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Kaito"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 3,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "DamageDealt",
+            "when": [
+              {
+                "Source": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Type": [
+                        "Creature"
+                      ]
+                    },
+                    {
+                      "Controller": "You"
+                    }
+                  ]
+                }
+              },
+              {
+                "Combat": true
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": "Loyalty",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Restriction": {
+                        "filter": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Source": "WhatItsAbout"
+                            }
+                          ]
+                        },
+                        "restriction": "CantBeBlocked"
+                      }
+                    }
+                  }
+                ],
+                "about": {
+                  "Target": 0
+                }
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Discard": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -2
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "2589ab29-8c24-4e8e-80a6-b697df27d350",
+              "name": "Ninja Token",
+              "mana_cost": null,
+              "colors": [
+                "Blue"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Ninja"
+              ],
+              "power": 2,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [],
+              "is_token": true,
+              "unknown": false,
+              "printing": {
+                "set": "tfdn",
+                "collector_number": "12"
+              }
+            },
+            "count": {
+              "Fixed": 1
+            },
+            "tapped": false
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−2: Create a 2/1 blue Ninja creature token.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -9
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateEmblem": {
+            "abilities": [
+              {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "SpellCast",
+                      "when": [
+                        {
+                          "Player": "Any"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Stack",
+                            "all": []
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [],
+                  "effect": {
+                    "CreateTokens": {
+                      "player": "Controller",
+                      "token": {
+                        "oracle_id": "2589ab29-8c24-4e8e-80a6-b697df27d350",
+                        "name": "Ninja Token",
+                        "mana_cost": null,
+                        "colors": [
+                          "Blue"
+                        ],
+                        "supertypes": [],
+                        "types": [
+                          "Creature"
+                        ],
+                        "subtypes": [
+                          "Ninja"
+                        ],
+                        "power": 2,
+                        "toughness": 1,
+                        "loyalty": null,
+                        "abilities": [],
+                        "is_token": true,
+                        "unknown": false,
+                        "printing": {
+                          "set": "tfdn",
+                          "collector_number": "12"
+                        }
+                      },
+                      "count": {
+                        "Fixed": 1
+                      },
+                      "tapped": false
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": null,
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            ],
+            "player": "Controller"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−9: You get an emblem with \"Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.\"",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

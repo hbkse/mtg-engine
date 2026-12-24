@@ -1,0 +1,73 @@
+{
+  "oracle_id": "892d318e-34bd-4fca-a2a1-0c3534c68068",
+  "name": "Rosheen Meanderer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Hybrid": [
+          "Red",
+          "Green"
+        ]
+      }
+    ]
+  },
+  "colors": [
+    "Red",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Giant",
+    "Shaman"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless",
+                "Colorless",
+                "Colorless",
+                "Colorless"
+              ]
+            },
+            "restriction": {
+              "spells": null,
+              "abilities_of": null,
+              "other_costs": false,
+              "costs_with_x": true
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

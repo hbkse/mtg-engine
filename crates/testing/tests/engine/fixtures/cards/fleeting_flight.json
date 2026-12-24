@@ -1,0 +1,95 @@
+{
+  "oracle_id": "6336401f-4e2d-4ebe-8c5b-24aa6f516abf",
+  "name": "Fleeting Flight",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "PutCounters": {
+                "on": {
+                  "Target": 0
+                },
+                "counter": "PlusOnePlusOne",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Continuous": {
+                "what": {
+                  "Target": 0
+                },
+                "kind": {
+                  "GainAbility": {
+                    "Keyword": "Flying"
+                  }
+                },
+                "until_end_of_turn": true
+              }
+            },
+            {
+              "DamageShield": {
+                "to": {
+                  "Target": 0
+                },
+                "combat": true,
+                "next_only": false,
+                "action": "Prevent"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

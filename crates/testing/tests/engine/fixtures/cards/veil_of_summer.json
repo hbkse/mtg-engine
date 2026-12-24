@@ -1,0 +1,196 @@
+{
+  "oracle_id": "002965be-a36f-4a09-9ce0-c6535bca1703",
+  "name": "Veil of Summer",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "If": {
+                "condition": {
+                  "Happened": {
+                    "event": {
+                      "kind": "SpellCast",
+                      "when": [
+                        {
+                          "Player": "Opponent"
+                        },
+                        {
+                          "Object": {
+                            "zone": "Stack",
+                            "all": [
+                              {
+                                "Color": [
+                                  "Blue",
+                                  "Black"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "window": "ThisTurn"
+                  }
+                },
+                "then": {
+                  "DrawCards": {
+                    "player": "Controller",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                "otherwise": null
+              }
+            },
+            {
+              "GrantPlayerAbilities": {
+                "abilities": [
+                  {
+                    "Static": {
+                      "Cant": [
+                        {
+                          "SpellCountered": {
+                            "by": "Any",
+                            "what": {
+                              "zone": "Stack",
+                              "all": [
+                                {
+                                  "Controller": "You"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "Static": {
+                      "YouHave": {
+                        "HexproofFrom": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Color": [
+                                "Blue"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Static": {
+                      "YouHave": {
+                        "HexproofFrom": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Color": [
+                                "Black"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Sequence": [
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "HexproofFrom": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Color": [
+                                "Blue"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                },
+                {
+                  "Continuous": {
+                    "what": {
+                      "Matching": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "GainAbility": {
+                        "HexproofFrom": {
+                          "zone": "Any",
+                          "all": [
+                            {
+                              "Color": [
+                                "Black"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "until_end_of_turn": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

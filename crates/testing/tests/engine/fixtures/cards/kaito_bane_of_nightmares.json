@@ -1,0 +1,280 @@
+{
+  "oracle_id": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+  "name": "Kaito, Bane of Nightmares",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Kaito"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 4,
+  "abilities": [
+    {
+      "Ninjutsu": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Blue"
+          },
+          {
+            "Colored": "Black"
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "All": [
+              "YourTurn",
+              {
+                "Matches": {
+                  "what": "This",
+                  "filter": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Counter": "Loyalty"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "ability": {
+            "SetCharacteristics": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "changes": {
+                "set_types": null,
+                "add_types": [
+                  "Creature"
+                ],
+                "add_chosen_type": false,
+                "set_subtypes": null,
+                "add_subtypes": [
+                  "Ninja"
+                ],
+                "set_colors": null,
+                "add_colors": [],
+                "lose_all_abilities": false,
+                "add_abilities": [
+                  {
+                    "Keyword": "Hexproof"
+                  }
+                ],
+                "set_base_pt": [
+                  3,
+                  4
+                ],
+                "set_base_power": null,
+                "set_base_toughness": null,
+                "base_pt_from_counters": null,
+                "set_name": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateEmblem": {
+            "abilities": [
+              {
+                "Static": {
+                  "ModifyPowerToughness": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Subtype": [
+                            "Ninja"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "power": {
+                      "Fixed": 1
+                    },
+                    "toughness": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "player": "Controller"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: You get an emblem with \"Ninjas you control get +1/+1.\"",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 0
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Surveil": {
+                "Fixed": 2
+              }
+            },
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "CountPlayers": {
+                    "players": "EachOpponent",
+                    "condition": {
+                      "Happened": {
+                        "event": {
+                          "kind": "LifeLost",
+                          "when": [
+                            {
+                              "PlayerIs": "ThatPlayer"
+                            }
+                          ]
+                        },
+                        "window": "ThisTurn"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "0: Surveil 2. Then draw a card for each opponent who lost life this turn.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -2
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Tap": {
+                "Target": 0
+              }
+            },
+            {
+              "PutCounters": {
+                "on": {
+                  "Target": 0
+                },
+                "counter": {
+                  "Named": "stun"
+                },
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−2: Tap target creature. Put two stun counters on it.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

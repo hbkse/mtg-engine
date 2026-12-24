@@ -1,0 +1,388 @@
+[
+ {
+  "oracle_id": "6a7a9dff-ff9e-4005-a17f-6ea0c11c1d5a",
+  "id": "082c3bad-3fea-4c3f-8263-4b16139bb32a",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+  "id": "c9c807dc-9c4f-4e87-9263-4dc9864e78ed",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "dc4e2134-f0c2-49aa-9ea3-ebf83af1445c",
+  "id": "f4b36a9a-7456-4c72-a7b2-478461d886a4",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "b1def57c-ba62-415c-87dd-c4085a0a62e7",
+  "id": "7f31debf-0b93-44c7-99b6-be441ba4e167",
+  "lang": "en",
+  "name": "Wall",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wall",
+  "oracle_text": "Defender",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "9c3d0480-8f68-4fbf-863a-8820c1dcfdf7",
+  "id": "c98dbedd-b1f1-4a9c-af37-8ce2ae07a247",
+  "lang": "en",
+  "name": "Serf",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Serf",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "207e9b8c-3e5e-4262-8d78-248780600462",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "09bb0fec-5d71-4843-8aee-4505d9c84c82",
+  "id": "8437b125-6057-4d17-9f2c-28ea56553f84",
+  "lang": "en",
+  "name": "Carnivore",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+  "id": "49d37f45-e5ad-48e2-b6d4-9f39b1643f3a",
+  "lang": "en",
+  "name": "Dragon",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Dragon",
+  "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "1a6c2152-71ca-46be-ab83-c84633442257",
+  "id": "8b4f81e2-916f-4af4-9e63-f4469e953122",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "4465eff4-5851-4721-a248-866c686c2ab8",
+  "id": "d3ad6525-af56-4512-9a6e-3441e686c367",
+  "lang": "en",
+  "name": "Goblin",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "de85f692-4c8b-45b5-af8b-05a4c2a6cebf",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "355eaeb4-582f-4b74-b573-3dd68f376317",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "46a55586-cc9a-443c-b458-e628afc3c587",
+  "id": "a32175ed-d4f8-43b0-8f31-df529167610b",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wurm",
+  "oracle_text": "",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "66b91a2c-d5ac-421e-b210-039a20c71b16",
+  "id": "ae82b600-c406-4c3b-a09b-a18e18fc57b1",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "7b646e97-6c1d-4b37-8e27-82c36f2561e9",
+  "id": "3022b41d-05c1-452e-a1cd-5ec5a7f4d79d",
+  "lang": "en",
+  "name": "Goblin Soldier",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goblin Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ },
+ {
+  "oracle_id": "6c2c20cb-de02-4557-b718-ee3feea4e5b2",
+  "id": "d92a00d8-ddac-45df-8130-87ac32815984",
+  "lang": "en",
+  "name": "Dack Fayden Emblem",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem — Dack",
+  "oracle_text": "Whenever you cast a spell that targets one or more permanents, gain control of those permanents.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tema",
+  "set_name": "Eternal Masters Tokens"
+ }
+]

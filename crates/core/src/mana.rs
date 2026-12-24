@@ -1,0 +1,1639 @@
+//! Colors (rule 105), mana (rule 106) and mana costs (rule 202).
+//!
+//! Rules embodied here:
+//! - 105.1 / 106.1a / 202.2a: the five colors and their symbols {W}{U}{B}{R}{G}
+//!   (`Color`); 106.1b: the six types of mana, the colors plus colorless
+//!   (`ManaType`).
+//! - 106.1: mana is the resource spent to pay costs; 106.2 / 107.4: mana symbols
+//!   represent both mana and costs; 107.4a colored symbols, 107.4b numerals are
+//!   generic mana, 107.4c {C} is colorless, 107.4d {0} is a cost of nothing (an
+//!   empty `ManaCost`), 107.3a {X} is a variable cost, 107.4e hybrid
+//!   (two-color and monocolored {2/W}) and 107.4f Phyrexian symbols. Hybrid Phyrexian and snow symbols are not
+//!   modeled.
+//! - 106.4: mana is added to a pool and spent from it (`ManaPool`); 106.6:
+//!   mana may carry a spending restriction, an additional effect on what it
+//!   is spent on, or a delayed trigger (`ManaUnit`, `ManaRestriction`,
+//!   `ManaRider`); 609.4b: mana spent "as though it were mana of any type".
+//! - 118.3 / 118.3a: a mana cost is paid by removing that mana from the pool,
+//!   fully or not at all (`ManaPool::pay`); 118.5 / 118.5a: a {0} cost is paid
+//!   with nothing but is still a cost.
+//! - 202.1 / 202.1a: the mana cost is what must be spent to cast the card;
+//!   202.1b: some objects (lands) have no mana cost (`None`).
+//! - 105.2 / 202.2 / 202.2b-c: an object's color comes from the colored mana
+//!   symbols in its cost: none makes it colorless (105.2c), one color
+//!   monocolored (105.2a), several multicolored (105.2b) (`ManaCost::colors`);
+//!   202.2d: hybrid and Phyrexian symbols give each of their colors.
+//! - 202.3 / 202.3e / 107.3g: mana value is the total mana in the cost, with X
+//!   counted as 0 (also on the stack: the X chosen for a spell, kept on its
+//!   stack entry and object, isn't added to its mana value yet); 202.3f: a
+//!   two-color hybrid symbol counts its largest component, 1; 202.3g: a
+//!   Phyrexian symbol counts 1. 202.4: additional costs (kicker, ...) aren't
+//!   part of the mana cost, so they never change the mana value.
+//! - 107.1 / 107.1a: the game uses only integers.
+
+use crate::target::ObjectFilter;
+use serde::{Deserialize, Serialize};
+use std::fmt;
+use std::str::FromStr;
+
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum Color {
+    White,
+    Blue,
+    Black,
+    Red,
+    Green,
+}
+
+impl Color {
+    pub const ALL: [Color; 5] = [
+        Color::White,
+        Color::Blue,
+        Color::Black,
+        Color::Red,
+        Color::Green,
+    ];
+
+    /// Whether `names` has this color's (English) name.
+    pub fn is_named_among(self, names: &[String]) -> bool {
+        names
+            .iter()
+            .any(|n| n.eq_ignore_ascii_case(&format!("{self:?}")))
+    }
+
+    pub fn symbol(self) -> char {
+        match self {
+            Color::White => 'W',
+            Color::Blue => 'U',
+            Color::Black => 'B',
+            Color::Red => 'R',
+            Color::Green => 'G',
+        }
+    }
+
+    pub fn from_symbol(c: char) -> Option<Color> {
+        Some(match c {
+            'W' => Color::White,
+            'U' => Color::Blue,
+            'B' => Color::Black,
+            'R' => Color::Red,
+            'G' => Color::Green,
+            _ => return None,
+        })
+    }
+}
+
+/// The six types of mana (rule 106.1b): one per color plus colorless.
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum ManaType {
+    White,
+    Blue,
+    Black,
+    Red,
+    Green,
+    Colorless,
+}
+
+impl ManaType {
+    pub const ALL: [ManaType; 6] = [
+        ManaType::White,
+        ManaType::Blue,
+        ManaType::Black,
+        ManaType::Red,
+        ManaType::Green,
+        ManaType::Colorless,
+    ];
+
+    /// The type's position in `ALL`.
+    pub fn index(self) -> usize {
+        match self {
+            ManaType::White => 0,
+            ManaType::Blue => 1,
+            ManaType::Black => 2,
+            ManaType::Red => 3,
+            ManaType::Green => 4,
+            ManaType::Colorless => 5,
+        }
+    }
+
+    pub fn from_color(c: Color) -> ManaType {
+        match c {
+            Color::White => ManaType::White,
+            Color::Blue => ManaType::Blue,
+            Color::Black => ManaType::Black,
+            Color::Red => ManaType::Red,
+            Color::Green => ManaType::Green,
+        }
+    }
+
+    pub fn color(self) -> Option<Color> {
+        match self {
+            ManaType::White => Some(Color::White),
+            ManaType::Blue => Some(Color::Blue),
+            ManaType::Black => Some(Color::Black),
+            ManaType::Red => Some(Color::Red),
+            ManaType::Green => Some(Color::Green),
+            ManaType::Colorless => None,
+        }
+    }
+
+    pub fn symbol(self) -> char {
+        self.color().map(Color::symbol).unwrap_or('C')
+    }
+}
+
+/// A single symbol in a mana cost (rule 107.4). There is no snow symbol
+/// ({S}; snow mana is listed in rules/SKIPPED.md): parsing one fails
+/// loudly rather than misreading it.
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum ManaSymbol {
+    Generic(u32),
+    X,
+    Colored(Color),
+    Colorless,
+    /// Rule 107.4e: a hybrid symbol, payable with either color.
+    Hybrid(Color, Color),
+    /// Rule 107.4f: a Phyrexian symbol, payable with one mana of its color
+    /// or 2 life (`Payment::phyrexian_life` says which).
+    Phyrexian(Color),
+    /// Rule 107.4e: a monocolored hybrid symbol such as {2/W}, payable with
+    /// one mana of its color or two mana of any type; 202.3f: it counts 2
+    /// toward mana value (its largest component).
+    MonoHybrid(Color),
+    /// Rule 107.4e: a hybrid symbol with a colorless half such as {C/W},
+    /// payable with one colorless mana or one mana of its color; it is its
+    /// color and counts 1 toward mana value (202.3f).
+    ColorlessHybrid(Color),
+    /// Rule 107.4f: a hybrid Phyrexian symbol such as {R/G/P}, payable with
+    /// one mana of either of its colors or 2 life (`Payment::phyrexian_life`
+    /// counts it with the Phyrexian symbols); it is both its colors and
+    /// counts 1 toward mana value (202.3g).
+    HybridPhyrexian(Color, Color),
+    /// Rule 107.4h: the snow mana symbol {S}, payable with one mana of any
+    /// type produced by a snow source (`ManaUnit::snow`); generic-mana
+    /// reductions don't affect it. It counts 1 toward mana value.
+    Snow,
+    /// One mana of the value chosen for an {X} whose payment is restricted
+    /// (rules 107.3, 601.2h: "spend only black and/or red mana on X"). It's
+    /// generic mana (118.7a: a reduction may cut it, after the rest) that
+    /// only that mana pays. Only a cost being paid has it, never a printed
+    /// one.
+    OfX(XMana),
+}
+
+/// Rules 107.3 / 601.2h: which mana may be spent on X: "spend only black
+/// and/or red mana on X".
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub struct XMana {
+    /// The colors allowed, in WUBRG order.
+    colors: [bool; 5],
+    /// "No more than one mana of each color may be spent this way."
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    one_of_each: bool,
+}
+
+impl From<Color> for XMana {
+    /// "Spend only [color] mana on X."
+    fn from(color: Color) -> XMana {
+        XMana::only(&[color])
+    }
+}
+
+/// Also reads the one color it was saved as before it could be several.
+impl<'de> Deserialize<'de> for XMana {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Saved {
+            One(Color),
+            Now {
+                colors: [bool; 5],
+                #[serde(default)]
+                one_of_each: bool,
+            },
+        }
+        Ok(match Saved::deserialize(d)? {
+            Saved::One(color) => color.into(),
+            Saved::Now {
+                colors,
+                one_of_each,
+            } => XMana {
+                colors,
+                one_of_each,
+            },
+        })
+    }
+}
+
+impl XMana {
+    /// "Spend only [colors] mana on X."
+    pub fn only(colors: &[Color]) -> XMana {
+        XMana {
+            colors: Color::ALL.map(|c| colors.contains(&c)),
+            one_of_each: false,
+        }
+    }
+
+    /// "... No more than one mana of each color may be spent this way."
+    pub fn one_of_each(self) -> XMana {
+        XMana {
+            one_of_each: true,
+            ..self
+        }
+    }
+
+    /// The colors allowed, in WUBRG order.
+    pub fn colors(self) -> Vec<Color> {
+        Color::ALL
+            .into_iter()
+            .zip(self.colors)
+            .filter_map(|(c, allowed)| allowed.then_some(c))
+            .collect()
+    }
+
+    /// Whether at most one mana of each color may be spent.
+    pub fn is_one_of_each(self) -> bool {
+        self.one_of_each
+    }
+}
+
+impl fmt::Display for ManaSymbol {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ManaSymbol::Generic(n) => write!(f, "{{{n}}}"),
+            ManaSymbol::X => write!(f, "{{X}}"),
+            ManaSymbol::Colored(c) => write!(f, "{{{}}}", c.symbol()),
+            ManaSymbol::Hybrid(a, b) => write!(f, "{{{}/{}}}", a.symbol(), b.symbol()),
+            ManaSymbol::Phyrexian(c) => write!(f, "{{{}/P}}", c.symbol()),
+            ManaSymbol::MonoHybrid(c) => write!(f, "{{2/{}}}", c.symbol()),
+            ManaSymbol::ColorlessHybrid(c) => write!(f, "{{C/{}}}", c.symbol()),
+            ManaSymbol::HybridPhyrexian(a, b) => {
+                write!(f, "{{{}/{}/P}}", a.symbol(), b.symbol())
+            }
+            ManaSymbol::Colorless => write!(f, "{{C}}"),
+            ManaSymbol::Snow => write!(f, "{{S}}"),
+            ManaSymbol::OfX(mana) => {
+                let colors: Vec<String> = mana
+                    .colors()
+                    .iter()
+                    .map(|c| c.symbol().to_string())
+                    .collect();
+                write!(f, "{{{}}}", colors.join("/"))
+            }
+        }
+    }
+}
+
+impl ManaSymbol {
+    /// Rules 107.4 / 107.4e-f: whether this is a mana symbol of `color` (a
+    /// hybrid symbol is each of its colors, a Phyrexian symbol its color, a
+    /// hybrid Phyrexian symbol both of its colors).
+    pub fn is_of_color(&self, color: Color) -> bool {
+        match *self {
+            ManaSymbol::Colored(c)
+            | ManaSymbol::Phyrexian(c)
+            | ManaSymbol::MonoHybrid(c)
+            | ManaSymbol::ColorlessHybrid(c) => c == color,
+            ManaSymbol::Hybrid(a, b) | ManaSymbol::HybridPhyrexian(a, b) => {
+                a == color || b == color
+            }
+            ManaSymbol::Generic(_)
+            | ManaSymbol::X
+            | ManaSymbol::OfX(_)
+            | ManaSymbol::Colorless
+            | ManaSymbol::Snow => false,
+        }
+    }
+
+    /// Whether it may be paid with 2 life: a Phyrexian symbol (107.4f), or
+    /// for a player who may pay 2 life rather than a mana of any of `colors`,
+    /// a symbol that can be paid with one (118.13: {B/R} and {2/B} for {B}).
+    /// Generic mana never is, whatever mana would pay it.
+    pub fn payable_with_life(&self, colors: &[Color]) -> bool {
+        match self {
+            ManaSymbol::Phyrexian(_) | ManaSymbol::HybridPhyrexian(..) => true,
+            ManaSymbol::Colored(c) | ManaSymbol::MonoHybrid(c) => colors.contains(c),
+            ManaSymbol::Hybrid(a, b) => colors.contains(a) || colors.contains(b),
+            _ => false,
+        }
+    }
+
+    /// Rule 107.4f: a Phyrexian or hybrid Phyrexian symbol, payable with 2
+    /// life.
+    pub fn is_phyrexian(&self) -> bool {
+        matches!(
+            self,
+            ManaSymbol::Phyrexian(_) | ManaSymbol::HybridPhyrexian(..)
+        )
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+#[error("invalid mana cost {0:?}")]
+pub struct ManaParseError(pub String);
+
+/// A mana cost such as `{2}{G}{G}`. An empty cost (`{0}` or no symbols) is
+/// valid and costs nothing; a *missing* cost (lands) is `Option::None` on the
+/// card instead.
+#[derive(
+    Clone,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub struct ManaCost {
+    pub symbols: Vec<ManaSymbol>,
+}
+
+/// The distinct ways to pick some of `payable` (`ManaCost::life_symbols`) to
+/// pay with life, fewest first, and for each number of them the one life
+/// pays by default first.
+pub fn life_choices(payable: &[ManaSymbol]) -> Vec<Vec<ManaSymbol>> {
+    let mut all: Vec<Vec<ManaSymbol>> = vec![vec![]];
+    for (i, symbol) in payable.iter().enumerate() {
+        // As many of the same symbol as come before it, or none: each
+        // multiset once.
+        let same = payable[..i].iter().filter(|s| *s == symbol).count();
+        let more: Vec<Vec<ManaSymbol>> = all
+            .iter()
+            .filter(|c| c.iter().filter(|s| *s == symbol).count() == same)
+            .map(|c| c.iter().chain([symbol]).copied().collect())
+            .collect();
+        all.extend(more);
+    }
+    // Stable: the first `n` of `payable` were the first `n` found.
+    all.sort_by_key(|c| c.len());
+    all
+}
+
+impl ManaCost {
+    /// Rule 609.4b: this total cost with the symbols `mana_cost` put in it
+    /// payable with mana of any type; the rest of it (additional costs)
+    /// stays as it is. Snow symbols ask for more than a type (107.4h).
+    pub(crate) fn any_type_for(&self, mana_cost: &ManaCost) -> ManaCost {
+        let mut symbols = self.symbols.clone();
+        for symbol in &mana_cost.symbols {
+            let (as_paid, anything) = match *symbol {
+                ManaSymbol::Colored(_)
+                | ManaSymbol::Colorless
+                | ManaSymbol::Hybrid(..)
+                | ManaSymbol::MonoHybrid(_)
+                | ManaSymbol::ColorlessHybrid(_) => (*symbol, ManaSymbol::Generic(1)),
+                // Its mana part, once the player chose not to pay life.
+                ManaSymbol::Phyrexian(c) => (ManaSymbol::Colored(c), ManaSymbol::Generic(1)),
+                ManaSymbol::HybridPhyrexian(a, b) => {
+                    (ManaSymbol::Hybrid(a, b), ManaSymbol::Generic(1))
+                }
+                _ => continue,
+            };
+            if let Some(paid) = symbols.iter_mut().find(|s| **s == as_paid) {
+                *paid = anything;
+            }
+        }
+        ManaCost { symbols }
+    }
+    /// Rules 107.3 / 601.2h: the cost with each X replaced by the `x` mana
+    /// chosen for it, which only `mana` pays ("spend only black mana on X").
+    /// An X of 0 stays, so the cost still contains {X} (106.6).
+    pub fn with_x_paid_in(&self, mana: XMana, x: u32) -> ManaCost {
+        let symbols = self
+            .symbols
+            .iter()
+            .flat_map(|sym| match sym {
+                ManaSymbol::X if x > 0 => vec![ManaSymbol::OfX(mana); x as usize],
+                other => vec![*other],
+            })
+            .collect();
+        ManaCost { symbols }
+    }
+
+    /// Rule 601.2h: this cost as only mana of `color` pays it, its {X} the
+    /// `x` chosen ("spend only mana of the chosen color to activate this
+    /// ability"); `None` when that can't be: it costs mana and there's no
+    /// color, or a symbol asks for other mana.
+    pub(crate) fn paid_only_with(&self, color: Option<Color>, x: u32) -> Option<ManaCost> {
+        let mut symbols = vec![];
+        for symbol in &self.symbols {
+            let n = match symbol {
+                ManaSymbol::Generic(n) => *n,
+                ManaSymbol::X => x,
+                ManaSymbol::MonoHybrid(c) if Some(*c) != color => 2,
+                // (Life still pays for it, 107.4f.)
+                ManaSymbol::Phyrexian(c) if Some(*c) == color => {
+                    symbols.push(*symbol);
+                    0
+                }
+                other => {
+                    if !color.is_some_and(|c| other.is_of_color(c)) {
+                        return None;
+                    }
+                    1
+                }
+            };
+            if n > 0 {
+                symbols.extend(vec![ManaSymbol::Colored(color?); n as usize]);
+            }
+        }
+        Some(ManaCost { symbols })
+    }
+
+    /// Rules 107.3 / 601.2h: this cost, the mana of its X (whose payment is
+    /// restricted, `ManaSymbol::OfX`) being of these colors, one for each
+    /// mana of it; `None` when that's another number of them, or a color the
+    /// restriction doesn't allow (or, when it allows one of each, twice).
+    pub fn with_x_colors(&self, colors: &[Color]) -> Option<ManaCost> {
+        let mut cost = self.clone();
+        let mut left = colors.iter().enumerate();
+        for symbol in &mut cost.symbols {
+            if let ManaSymbol::OfX(mana) = symbol {
+                let (i, color) = left.next()?;
+                if !mana.colors().contains(color)
+                    || (mana.one_of_each && colors[..i].contains(color))
+                {
+                    return None;
+                }
+                *mana = XMana::only(&[*color]);
+            }
+        }
+        left.next().is_none().then_some(cost)
+    }
+
+    /// Rules 106.6 / 107.3: whether it contains {X}, also once the value
+    /// chosen has replaced it.
+    pub fn contains_x(&self) -> bool {
+        self.symbols
+            .iter()
+            .any(|s| matches!(s, ManaSymbol::X | ManaSymbol::OfX(_)))
+    }
+
+    pub fn parse(text: &str) -> Result<ManaCost, ManaParseError> {
+        let mut symbols = Vec::new();
+        let mut rest = text.trim();
+        while !rest.is_empty() {
+            let Some(stripped) = rest.strip_prefix('{') else {
+                return Err(ManaParseError(text.to_string()));
+            };
+            let Some(end) = stripped.find('}') else {
+                return Err(ManaParseError(text.to_string()));
+            };
+            let sym = &stripped[..end];
+            rest = &stripped[end + 1..];
+            let symbol = match sym {
+                "X" => ManaSymbol::X,
+                "C" => ManaSymbol::Colorless,
+                // Rule 107.4h.
+                "S" => ManaSymbol::Snow,
+                s if s.chars().all(|c| c.is_ascii_digit()) => {
+                    let n: u32 = s.parse().map_err(|_| ManaParseError(text.to_string()))?;
+                    if n == 0 {
+                        continue;
+                    }
+                    ManaSymbol::Generic(n)
+                }
+                // Rule 107.4f: {W/P}, and the hybrid Phyrexian {R/G/P}.
+                s if s.ends_with("/P") => {
+                    let colors: Vec<Option<Color>> = s[..s.len() - 2]
+                        .split('/')
+                        .map(|part| {
+                            let mut chars = part.chars();
+                            match (chars.next(), chars.next()) {
+                                (Some(c), None) => Color::from_symbol(c),
+                                _ => None,
+                            }
+                        })
+                        .collect();
+                    match colors.as_slice() {
+                        [Some(c)] => ManaSymbol::Phyrexian(*c),
+                        [Some(a), Some(b)] if a != b => ManaSymbol::HybridPhyrexian(*a, *b),
+                        _ => return Err(ManaParseError(text.to_string())),
+                    }
+                }
+                s if s.starts_with("2/") => match s.chars().nth(2).and_then(Color::from_symbol) {
+                    Some(c) if s.len() == 3 => ManaSymbol::MonoHybrid(c),
+                    _ => return Err(ManaParseError(text.to_string())),
+                },
+                s if s.starts_with("C/") => match s.chars().nth(2).and_then(Color::from_symbol) {
+                    Some(c) if s.len() == 3 => ManaSymbol::ColorlessHybrid(c),
+                    _ => return Err(ManaParseError(text.to_string())),
+                },
+                s => {
+                    let mut chars = s.chars();
+                    match (
+                        chars.next().and_then(Color::from_symbol),
+                        chars.next(),
+                        chars.next().and_then(Color::from_symbol),
+                        chars.next(),
+                    ) {
+                        (Some(c), None, _, _) => ManaSymbol::Colored(c),
+                        (Some(a), Some('/'), Some(b), None) => ManaSymbol::Hybrid(a, b),
+                        _ => return Err(ManaParseError(text.to_string())),
+                    }
+                }
+            };
+            symbols.push(symbol);
+        }
+        Ok(ManaCost { symbols })
+    }
+
+    /// Rule 202.3: total amount of mana in the cost, with X counted as 0.
+    pub fn mana_value(&self) -> u32 {
+        self.symbols
+            .iter()
+            .map(|s| match s {
+                ManaSymbol::Generic(n) => *n,
+                ManaSymbol::X => 0,
+                ManaSymbol::MonoHybrid(_) => 2,
+                ManaSymbol::Colored(_)
+                | ManaSymbol::Colorless
+                | ManaSymbol::Snow
+                | ManaSymbol::OfX(_)
+                | ManaSymbol::Hybrid(..)
+                | ManaSymbol::ColorlessHybrid(_)
+                | ManaSymbol::HybridPhyrexian(..)
+                | ManaSymbol::Phyrexian(_) => 1,
+            })
+            .sum()
+    }
+
+    /// Distinct colors in the cost, in WUBRG order (rule 202.2).
+    pub fn colors(&self) -> Vec<Color> {
+        Color::ALL
+            .into_iter()
+            .filter(|c| {
+                self.symbols.iter().any(|s| match s {
+                    ManaSymbol::Colored(x)
+                    | ManaSymbol::Phyrexian(x)
+                    | ManaSymbol::MonoHybrid(x)
+                    | ManaSymbol::ColorlessHybrid(x) => x == c,
+                    ManaSymbol::Hybrid(a, b) | ManaSymbol::HybridPhyrexian(a, b) => {
+                        a == c || b == c
+                    }
+                    _ => false,
+                })
+            })
+            .collect()
+    }
+
+    /// Rule 601.2b: every way of choosing a color for each hybrid symbol,
+    /// and, for an X paid with no more than one mana of each color, which
+    /// colors (601.2h; what more there is of that X stays, unpayable).
+    /// Phyrexian symbols that reach the pool are paid with their color
+    /// (107.4f; the ones paid with life were removed by `without_symbols`),
+    /// hybrid Phyrexian ones with either of their colors, like a hybrid
+    /// symbol.
+    fn hybrid_choices(&self) -> Vec<ManaCost> {
+        let mut paid_with_mana = self.clone();
+        for sym in &mut paid_with_mana.symbols {
+            if let ManaSymbol::HybridPhyrexian(a, b) = *sym {
+                *sym = ManaSymbol::Hybrid(a, b);
+            }
+        }
+        let choices = paid_with_mana.hybrid_choices_of_hybrids();
+        let of_x: Vec<usize> = (0..self.symbols.len())
+            .filter(|i| matches!(self.symbols[*i], ManaSymbol::OfX(m) if m.one_of_each))
+            .collect();
+        let Some(ManaSymbol::OfX(mana)) = of_x.first().map(|i| self.symbols[*i]) else {
+            return choices;
+        };
+        let colors = mana.colors();
+        let n = of_x.len().min(colors.len());
+        choices
+            .iter()
+            .flat_map(|cost| {
+                (0u32..1 << colors.len())
+                    .filter(|set| set.count_ones() as usize == n)
+                    .map(|set| {
+                        let mut cost = cost.clone();
+                        let chosen = (0..colors.len()).filter(|i| set & (1 << i) != 0);
+                        for (at, color) in of_x.iter().zip(chosen) {
+                            cost.symbols[*at] = ManaSymbol::OfX(XMana::only(&[colors[color]]));
+                        }
+                        cost
+                    })
+            })
+            .collect()
+    }
+
+    fn hybrid_choices_of_hybrids(&self) -> Vec<ManaCost> {
+        let positions: Vec<usize> = self
+            .symbols
+            .iter()
+            .enumerate()
+            .filter(|(_, s)| {
+                matches!(
+                    s,
+                    ManaSymbol::Hybrid(..)
+                        | ManaSymbol::MonoHybrid(_)
+                        | ManaSymbol::ColorlessHybrid(_)
+                )
+            })
+            .map(|(i, _)| i)
+            .collect();
+        (0..(1u32 << positions.len()))
+            .map(|mask| {
+                let mut c = self.clone();
+                for (bit, i) in positions.iter().enumerate() {
+                    let first = mask & (1 << bit) == 0;
+                    match c.symbols[*i] {
+                        ManaSymbol::Hybrid(a, b) => {
+                            c.symbols[*i] = ManaSymbol::Colored(if first { a } else { b });
+                        }
+                        // Rule 107.4e: one mana of its color, or two generic.
+                        ManaSymbol::MonoHybrid(color) => {
+                            c.symbols[*i] = if first {
+                                ManaSymbol::Colored(color)
+                            } else {
+                                ManaSymbol::Generic(2)
+                            };
+                        }
+                        ManaSymbol::ColorlessHybrid(color) => {
+                            c.symbols[*i] = if first {
+                                ManaSymbol::Colored(color)
+                            } else {
+                                ManaSymbol::Colorless
+                            };
+                        }
+                        _ => {}
+                    }
+                }
+                for sym in &mut c.symbols {
+                    if let ManaSymbol::Phyrexian(color) = *sym {
+                        *sym = ManaSymbol::Colored(color);
+                    }
+                }
+                c
+            })
+            .collect()
+    }
+
+    /// The number of Phyrexian symbols, hybrid Phyrexian ones included
+    /// (rule 107.4f: each may be paid with 2 life).
+    pub fn phyrexian_count(&self) -> u32 {
+        self.symbols.iter().filter(|s| s.is_phyrexian()).count() as u32
+    }
+
+    /// Rules 107.4f / 118.13: its symbols that may each be paid with 2 life:
+    /// the Phyrexian ones, and those that can be paid with a mana of one of
+    /// `colors` ("for each {B} in a cost, you may pay 2 life rather than pay
+    /// that mana"). In the order life pays them when the payment doesn't say
+    /// (`Payment::life_for`): the plain colored symbols first, which only
+    /// mana of their color would pay, then the others as printed.
+    pub fn life_symbols(&self, colors: &[Color]) -> Vec<ManaSymbol> {
+        let mut payable: Vec<ManaSymbol> = self
+            .symbols
+            .iter()
+            .filter(|s| s.payable_with_life(colors))
+            .copied()
+            .collect();
+        payable.sort_by_key(|s| !matches!(s, ManaSymbol::Colored(_)));
+        payable
+    }
+
+    /// This cost without `symbols` (each once), for paying them with life
+    /// instead of mana (rule 107.4f).
+    pub fn without_symbols(&self, symbols: &[ManaSymbol]) -> ManaCost {
+        let mut rest = self.clone();
+        for paid in symbols {
+            if let Some(i) = rest.symbols.iter().position(|s| s == paid) {
+                rest.symbols.remove(i);
+            }
+        }
+        rest
+    }
+
+    pub fn x_count(&self) -> u32 {
+        self.symbols
+            .iter()
+            .filter(|s| matches!(s, ManaSymbol::X))
+            .count() as u32
+    }
+
+    /// Its generic mana (rule 107.4b), what's chosen for an X included
+    /// (`ManaSymbol::OfX`).
+    pub fn generic(&self) -> u32 {
+        self.symbols
+            .iter()
+            .map(|s| match s {
+                ManaSymbol::Generic(n) => *n,
+                ManaSymbol::OfX(_) => 1,
+                _ => 0,
+            })
+            .sum()
+    }
+
+    fn colored_requirement(&self, color: Color) -> u32 {
+        self.symbols
+            .iter()
+            .filter(|s| **s == ManaSymbol::Colored(color))
+            .count() as u32
+    }
+
+    /// How much of each mana type (indexed by `ManaType::index`) this cost
+    /// needs for its colored and {C} symbols alone: the mana that can't be
+    /// replaced by other types when paying it.
+    pub fn fixed_requirements(&self) -> [u32; 6] {
+        let mut need = [0; 6];
+        for color in Color::ALL {
+            need[ManaType::from_color(color).index()] = self.colored_requirement(color);
+        }
+        need[ManaType::Colorless.index()] = self.colorless_requirement();
+        need
+    }
+
+    /// Rule 107.4h: the number of {S} symbols.
+    pub fn snow_requirement(&self) -> u32 {
+        self.symbols
+            .iter()
+            .filter(|s| matches!(s, ManaSymbol::Snow))
+            .count() as u32
+    }
+
+    /// Rule 107.4c: whether the cost has a colorless mana symbol {C}.
+    pub fn has_colorless_symbol(&self) -> bool {
+        self.colorless_requirement() > 0
+    }
+
+    fn colorless_requirement(&self) -> u32 {
+        self.symbols
+            .iter()
+            .filter(|s| matches!(s, ManaSymbol::Colorless))
+            .count() as u32
+    }
+}
+
+impl FromStr for ManaCost {
+    type Err = ManaParseError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        ManaCost::parse(s)
+    }
+}
+
+impl fmt::Display for ManaCost {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.symbols.is_empty() {
+            return write!(f, "{{0}}");
+        }
+        for s in &self.symbols {
+            write!(f, "{s}")?;
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub enum ManaShortfall {
+    Type {
+        kind: ManaType,
+        needed: u32,
+    },
+    Generic(u32),
+    /// Rule 107.4h: mana from snow sources short for {S}.
+    Snow(u32),
+    /// Rule 601.2h: mana that may be spent on X short for it.
+    X(u32),
+    /// Rule 107.4e: no choice of halves pays these hybrid symbols, though
+    /// the rest of the cost alone can be paid.
+    Hybrid(Vec<ManaSymbol>),
+}
+
+impl ManaShortfall {
+    /// The shortfall as a message (`i18n/en/errors.ftl`).
+    pub fn message(&self) -> crate::i18n::Message {
+        use crate::i18n::msg;
+        match self {
+            ManaShortfall::Type { kind, needed } => msg!(
+                "errors-mana-short-of-type",
+                needed = *needed,
+                kind = match kind {
+                    ManaType::White => msg!("color-white"),
+                    ManaType::Blue => msg!("color-blue"),
+                    ManaType::Black => msg!("color-black"),
+                    ManaType::Red => msg!("color-red"),
+                    ManaType::Green => msg!("color-green"),
+                    ManaType::Colorless => msg!("color-colorless"),
+                }
+            ),
+            ManaShortfall::Generic(n) => msg!("errors-mana-short-generic", needed = *n),
+            ManaShortfall::Snow(n) => msg!("errors-mana-short-snow", needed = *n),
+            ManaShortfall::X(n) => msg!("errors-mana-short-x", needed = *n),
+            ManaShortfall::Hybrid(symbols) => msg!(
+                "errors-mana-short-hybrid",
+                symbols = ManaCost {
+                    symbols: symbols.clone()
+                }
+                .to_string()
+            ),
+        }
+    }
+}
+
+impl fmt::Display for ManaShortfall {
+    /// The shortfall in this thread's language.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.message().render())
+    }
+}
+
+impl std::error::Error for ManaShortfall {}
+
+/// Why an explicit choice of pool mana can't pay a cost.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub enum ManaChoiceError {
+    NoSuchUnit(usize),
+    Unusable(usize),
+    WrongAmount { chosen: u32, needed: u32 },
+    Shortfall(ManaShortfall),
+}
+
+impl ManaChoiceError {
+    /// The error as a message (`i18n/en/errors.ftl`).
+    pub fn message(&self) -> crate::i18n::Message {
+        use crate::i18n::msg;
+        match self {
+            ManaChoiceError::NoSuchUnit(i) => msg!("errors-mana-no-such-unit", position = *i),
+            ManaChoiceError::Unusable(i) => msg!("errors-mana-unusable", position = *i),
+            ManaChoiceError::WrongAmount { chosen, needed } => msg!(
+                "errors-mana-wrong-amount",
+                chosen = *chosen,
+                needed = *needed
+            ),
+            ManaChoiceError::Shortfall(s) => {
+                msg!("errors-mana-chosen-short", shortfall = s.message())
+            }
+        }
+    }
+}
+
+impl fmt::Display for ManaChoiceError {
+    /// The error in this thread's language.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.message().render())
+    }
+}
+
+impl std::error::Error for ManaChoiceError {}
+
+/// Rule 106.6: "Spend this mana only to cast [spells] / to activate an
+/// ability of [sources]". Mana with a restriction can be spent only on a
+/// spell matching `spells`, an ability whose source matches `abilities_of`,
+/// or, when `other_costs`, any other cost (a restriction phrased as "can't
+/// be spent to cast [spells]" leaves the rest allowed).
+#[derive(
+    Clone,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub struct ManaRestriction {
+    pub spells: Option<ObjectFilter>,
+    /// Judged in the filter's own zone (rule 109.2): "abilities of
+    /// creatures" is `ObjectFilter::creature()` (on the battlefield), "of
+    /// creature sources" or "abilities" `ObjectFilter::in_zone(FilterZone::Any)`.
+    pub abilities_of: Option<ObjectFilter>,
+    #[serde(default)]
+    pub other_costs: bool,
+    /// "[...] or activate equip abilities" (rule 702.6a): any equip ability,
+    /// whatever its source (an Equipment's other abilities don't qualify).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub equip_abilities: bool,
+    /// "Spend this mana only to activate power-up abilities" (rules 106.6,
+    /// 702.193a): any power-up ability, whatever its source (its source's
+    /// other abilities don't qualify).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub power_up_abilities: bool,
+    /// "[...] unlock a door" / "turn a permanent face up" (rules 116.2m,
+    /// 116.2b): the special actions whose costs it may pay.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub special_actions: Vec<SpecialActionKind>,
+    /// "This mana can't be spent to pay generic mana costs" (rule 106.6):
+    /// it pays only colored or colorless symbols, never a generic one (an
+    /// {X}, a number, the generic half of a {2/W}).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub not_generic: bool,
+    /// "[...] or to gain a Class level" (rules 106.6, 717.2a): the
+    /// level-up abilities of Classes (`mechanics::class::is_level_up`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub class_levels: bool,
+    /// "[...] or pay a cost that contains {C}" (rules 106.6, 107.4c): any
+    /// cost whose mana has a colorless symbol {C}, all of that mana (its
+    /// generic part too), whatever it's paid for.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub costs_with_colorless_symbol: bool,
+    /// "Spend this mana only on costs that contain {X}" (rules 106.6,
+    /// 107.3): any cost whose mana has an {X} symbol (a spell's total cost,
+    /// an activation cost, a cost paid while resolving), all of that mana,
+    /// whatever X is (0 included), whatever it's paid for.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub costs_with_x: bool,
+    /// "Spend this mana only to pay cumulative upkeep costs" (rules 106.6,
+    /// 702.24a): the mana of a cumulative upkeep cost, paid as that ability
+    /// resolves.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub cumulative_upkeep: bool,
+    /// "Spend this mana only to cast spells", said of mana that may have a
+    /// restriction of its own (rule 106.6): whatever cost the others would
+    /// let it pay, only a spell's (`ManaRestriction::for_spells_only`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spells_only: bool,
+}
+
+impl ManaRestriction {
+    /// "Spend this mana only to cast spells" (rule 106.6), on top of the
+    /// restriction the mana has already, if any.
+    pub fn for_spells_only(own: Option<ManaRestriction>) -> ManaRestriction {
+        ManaRestriction {
+            spells_only: true,
+            ..own.unwrap_or(ManaRestriction {
+                spells: Some(ObjectFilter::in_zone(crate::target::FilterZone::Any)),
+                ..ManaRestriction::default()
+            })
+        }
+    }
+
+    /// "This mana can't be spent to pay generic mana costs" (rule 106.6):
+    /// anything may be paid with it but generic mana.
+    pub fn not_for_generic_costs() -> ManaRestriction {
+        ManaRestriction {
+            spells: Some(ObjectFilter::in_zone(crate::target::FilterZone::Any)),
+            abilities_of: Some(ObjectFilter::in_zone(crate::target::FilterZone::Any)),
+            other_costs: true,
+            equip_abilities: true,
+            power_up_abilities: true,
+            special_actions: vec![
+                SpecialActionKind::UnlockDoor,
+                SpecialActionKind::TurnFaceUp,
+                SpecialActionKind::Foretell,
+                SpecialActionKind::Companion,
+            ],
+            not_generic: true,
+            class_levels: true,
+            costs_with_colorless_symbol: false,
+            costs_with_x: false,
+            cumulative_upkeep: false,
+            spells_only: false,
+        }
+    }
+
+    /// "Spend this mana only on costs that contain {X}" (rules 106.6,
+    /// 107.3).
+    pub fn only_costs_with_x() -> ManaRestriction {
+        ManaRestriction {
+            costs_with_x: true,
+            ..ManaRestriction::default()
+        }
+    }
+
+    /// "Spend this mana only to activate power-up abilities" (rules 106.6,
+    /// 702.193a).
+    pub fn only_power_up_abilities() -> ManaRestriction {
+        ManaRestriction {
+            power_up_abilities: true,
+            ..ManaRestriction::default()
+        }
+    }
+
+    /// "Spend this mana only to pay cumulative upkeep costs" (rules 106.6,
+    /// 702.24a).
+    pub fn only_cumulative_upkeep() -> ManaRestriction {
+        ManaRestriction {
+            cumulative_upkeep: true,
+            ..ManaRestriction::default()
+        }
+    }
+
+    /// "This mana can't be spent to cast a nonartifact spell" / "...
+    /// nonartifact spells" (rule 106.6): artifact spells, the abilities of
+    /// any source, and any other cost (special actions, costs paid while
+    /// resolving) remain allowed.
+    pub fn cant_cast_nonartifact_spells() -> ManaRestriction {
+        ManaRestriction {
+            spells: Some(ObjectFilter::spell().with_type(crate::card::CardType::Artifact)),
+            abilities_of: Some(ObjectFilter::in_zone(crate::target::FilterZone::Any)),
+            other_costs: true,
+            ..ManaRestriction::default()
+        }
+    }
+}
+
+/// Rule 116.2: the special actions a mana restriction may name (rule
+/// 106.6).
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum SpecialActionKind {
+    /// Rule 116.2m: paying a locked door's unlock cost (709.5e).
+    UnlockDoor,
+    /// Rule 116.2b: turning a face-down permanent face up (708.7).
+    TurnFaceUp,
+    /// Rules 116.2h / 702.143a: foretelling a card from your hand (paying
+    /// its {2}).
+    Foretell,
+    /// Rules 116.2g / 702.139a: putting your companion into your hand
+    /// (paying {3}).
+    Companion,
+    /// Rules 116.2b / 702.37e: turning a face-down permanent face up by
+    /// paying its morph cost ("pay a morph cost"; a megamorph cost is a
+    /// morph cost, 702.37b). `TurnFaceUp` covers it.
+    MorphCost,
+    /// Rules 116.2b / 701.40b: turning a manifested creature face up by
+    /// paying its mana cost ("pay a mana cost to turn a manifested creature
+    /// face up"). `TurnFaceUp` covers it.
+    ManifestedManaCost,
+}
+
+impl SpecialActionKind {
+    /// Whether mana spendable on this special action may pay for `paid`
+    /// (rule 106.6): the same kind, or turning a permanent face up
+    /// (`TurnFaceUp`) for either narrower way of doing it.
+    pub fn covers(self, paid: SpecialActionKind) -> bool {
+        self == paid
+            || (self == SpecialActionKind::TurnFaceUp
+                && matches!(
+                    paid,
+                    SpecialActionKind::MorphCost | SpecialActionKind::ManifestedManaCost
+                ))
+    }
+}
+
+/// Rule 106.6: an additional effect that applies to the spell the mana is
+/// spent on (checked against the spell as it's cast).
+#[derive(
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum ManaRider {
+    /// "When that mana is spent to cast [spells], copy that spell and you may
+    /// choose new targets for the copy" (a delayed triggered ability,
+    /// 106.6 / 603.7a).
+    CopySpell { spells: ObjectFilter },
+    /// "When you spend this mana to cast [spells] [or activate an ability],
+    /// [effect]" (rules 106.6, 603.7a: a delayed triggered ability of the
+    /// source of the mana): `effect` with the spell as
+    /// `Objects::Triggering`; `on_ability`, with the ability on the stack
+    /// as `Objects::Triggering`, when it's spent to activate one that isn't
+    /// a mana ability. With `this_turn`, "when you spend this mana ... this
+    /// turn" (rule 514.2): not once the turn has ended, for mana kept
+    /// longer.
+    WhenSpent {
+        spells: ObjectFilter,
+        effect: Box<crate::effect::Effect>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        on_ability: Option<Box<crate::effect::Effect>>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        this_turn: bool,
+    },
+    /// "If that mana is spent on [spells], it gains [keyword] until end of
+    /// turn" (an effect on the spell that carries over to the permanent it
+    /// becomes, rule 400.7a); with `lasts`, "it gains [keyword]" with no
+    /// duration (611.2a: until the game ends).
+    SpellGainsKeyword {
+        spells: ObjectFilter,
+        keyword: crate::ability::Keyword,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        lasts: bool,
+    },
+    /// "[If that mana is spent on / Spend this mana only to cast]
+    /// [spells], and that spell can't be countered" (rules 106.6, 101.2):
+    /// the spell it's spent on, if it matches, gains "this spell can't be
+    /// countered" (spent on any of its costs, an additional cost included).
+    SpellCantBeCountered { spells: ObjectFilter },
+    /// "If that mana is spent on [spells], it gains [ability]" (rules 106.6,
+    /// 400.7a: an effect on the spell that carries over to the permanent it
+    /// becomes, until end of turn): riot ("it gains riot", 702.136, asked
+    /// as it enters), "that creature enters with an additional +1/+1
+    /// counter on it" (`StaticAbility::EntersWithCounters` on itself,
+    /// 614.1c). A keyword alone is `SpellGainsKeyword`.
+    SpellGainsAbility {
+        spells: ObjectFilter,
+        ability: Box<crate::ability::Ability>,
+    },
+}
+
+/// One mana in a pool (rule 106.4), with anything its producer attached to
+/// it (rule 106.6).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct ManaUnit {
+    pub kind: ManaType,
+    pub restriction: Option<ManaRestriction>,
+    pub rider: Option<ManaRider>,
+    /// "Until end of turn, you don't lose this mana as steps and phases end."
+    pub persistent: bool,
+    /// The permanent whose ability produced it (for riders that trigger).
+    pub source: Option<crate::ids::ObjectId>,
+    /// With `persistent`: it's kept only "until end of combat" (firebending,
+    /// rule 702.189a), not until end of turn.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub until_end_of_combat: bool,
+    /// Rules 106.3 / 107.4h: produced by a snow source (judged as the mana
+    /// was produced), so it can pay {S}.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub snow: bool,
+}
+
+impl ManaUnit {
+    pub fn plain(kind: ManaType) -> Self {
+        ManaUnit {
+            kind,
+            restriction: None,
+            rider: None,
+            persistent: false,
+            source: None,
+            until_end_of_combat: false,
+            snow: false,
+        }
+    }
+}
+
+/// The mana that paid a cost (rule 601.2h).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ManaPaid {
+    pub units: Vec<ManaUnit>,
+    /// The mana among it spent on an X whose payment is restricted
+    /// (`ManaSymbol::OfX`): as much as can be of the first color allowed,
+    /// in WUBRG order.
+    pub on_x: Vec<ManaType>,
+}
+
+/// A player's mana pool (rule 106.4): the mana in it, in the order it was
+/// added. Each unit remembers its restrictions (106.6).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct ManaPool {
+    pub units: Vec<ManaUnit>,
+}
+
+impl ManaPool {
+    pub fn add(&mut self, kind: ManaType, n: u32) {
+        for _ in 0..n {
+            self.units.push(ManaUnit::plain(kind));
+        }
+    }
+
+    pub fn add_unit(&mut self, unit: ManaUnit) {
+        self.units.push(unit);
+    }
+
+    pub fn get(&self, kind: ManaType) -> u32 {
+        self.units.iter().filter(|u| u.kind == kind).count() as u32
+    }
+
+    pub fn total(&self) -> u32 {
+        self.units.len() as u32
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.units.is_empty()
+    }
+
+    /// Rule 500.4: the pool empties as a step or phase ends, except for
+    /// mana an effect says isn't lost this way.
+    pub fn clear(&mut self) {
+        self.units.retain(|u| u.persistent);
+    }
+
+    /// Pays `cost` (with `x` as the value of each X) using every unit.
+    pub fn pay(&mut self, cost: &ManaCost, x: u32) -> Result<Vec<ManaUnit>, ManaShortfall> {
+        let all = vec![true; self.units.len()];
+        self.pay_with(cost, x, &all, &[])
+    }
+
+    /// Whether mana of the types `mana`, of which `snow` came from snow
+    /// sources, could pay `cost` using at most `most` of it: with mana, so a
+    /// Phyrexian symbol (107.4f) takes a mana of its color, and with X 0
+    /// (107.3g).
+    pub fn could_pay(cost: &ManaCost, mana: &[ManaType], snow: &[ManaType], most: u32) -> bool {
+        let mut snow = snow.to_vec();
+        let units = mana
+            .iter()
+            .map(|kind| {
+                let from_snow = snow.iter().position(|k| k == kind);
+                ManaUnit {
+                    snow: from_snow.map(|i| snow.remove(i)).is_some(),
+                    ..ManaUnit::plain(*kind)
+                }
+            })
+            .collect();
+        let symbols = cost
+            .symbols
+            .iter()
+            .map(|symbol| match symbol {
+                ManaSymbol::Phyrexian(c) => ManaSymbol::Colored(*c),
+                ManaSymbol::HybridPhyrexian(a, b) => ManaSymbol::Hybrid(*a, *b),
+                other => *other,
+            })
+            .collect();
+        let mut pool = ManaPool { units };
+        pool.pay(&ManaCost { symbols }, 0)
+            .is_ok_and(|spent| spent.len() <= most as usize)
+    }
+
+    /// Pays `cost` from the pool using only the units marked `usable`
+    /// (rule 106.6 restrictions are checked by the caller, which knows what
+    /// the mana is being spent on). `as_though` is, for each unit, the types
+    /// (by `ManaType::index`) it may be spent as (rule 609.4b), its own
+    /// included unless an effect says otherwise; a unit past its end is spent
+    /// as its own type. Returns the units
+    /// spent; on failure the pool is unchanged.
+    ///
+    /// Rule 118.3: colored and colorless requirements are paid first, then
+    /// the generic part; restricted units are spent before unrestricted
+    /// ones and colorless before colored (WUBRG order) so that flexible
+    /// mana stays in the pool. Hybrid symbols (107.4e) try each choice.
+    pub fn pay_with(
+        &mut self,
+        cost: &ManaCost,
+        x: u32,
+        usable: &[bool],
+        as_though: &[[bool; 6]],
+    ) -> Result<Vec<ManaUnit>, ManaShortfall> {
+        self.pay_keeping(cost, x, usable, as_though, &[0; 6])
+            .map(|spent| spent.units)
+    }
+
+    /// Like `pay_with`, but the generic part avoids spending mana of a type
+    /// (by `ManaType::index`) that would leave less of it in the pool than
+    /// `keep` asks for, when other mana can pay it instead. Which mana pays
+    /// the generic part is the player's to decide; keeping the colors they
+    /// still need lets a later cost be paid from what's left.
+    pub fn pay_keeping(
+        &mut self,
+        cost: &ManaCost,
+        x: u32,
+        usable: &[bool],
+        as_though: &[[bool; 6]],
+        keep: &[u32; 6],
+    ) -> Result<ManaPaid, ManaShortfall> {
+        let mut last = None;
+        for fixed in cost.hybrid_choices() {
+            match self.pay_fixed(&fixed, x, usable, as_though, keep) {
+                Ok(spent) => return Ok(self.take(&spent)),
+                Err(e) => last = Some(e),
+            }
+        }
+        let short = last.expect("at least one way to pay");
+        Err(self.shortfall(cost, x, usable, as_though, short))
+    }
+
+    /// Why no way to pay `cost` works, `last` being the last way's
+    /// shortfall. Rule 107.4e: with hybrid symbols that one names a half
+    /// the player needn't choose, so it's what the rest of the cost lacks,
+    /// or else the hybrid symbols.
+    fn shortfall(
+        &self,
+        cost: &ManaCost,
+        x: u32,
+        usable: &[bool],
+        as_though: &[[bool; 6]],
+        last: ManaShortfall,
+    ) -> ManaShortfall {
+        let (hybrid, rest): (Vec<_>, Vec<_>) = cost.symbols.iter().partition(|s| {
+            matches!(
+                s,
+                ManaSymbol::Hybrid(..) | ManaSymbol::MonoHybrid(_) | ManaSymbol::ColorlessHybrid(_)
+            )
+        });
+        if hybrid.is_empty() {
+            return last;
+        }
+        let rest = ManaCost { symbols: rest };
+        let mut short = None;
+        for fixed in rest.hybrid_choices() {
+            match self.pay_fixed(&fixed, x, usable, as_though, &[0; 6]) {
+                Ok(_) => return ManaShortfall::Hybrid(hybrid),
+                Err(e) => short = Some(e),
+            }
+        }
+        short.unwrap_or(last)
+    }
+
+    /// The fewest mana that pay `cost` with this X, whatever their types:
+    /// rule 107.4e: a monocolored hybrid symbol takes one or two.
+    pub(crate) fn fewest_to_pay(cost: &ManaCost, x: u32) -> u32 {
+        cost.hybrid_choices()
+            .iter()
+            .map(|c| c.mana_value() + x * c.x_count())
+            .min()
+            .unwrap_or(0)
+    }
+
+    /// Removes the units at these indices, each with whether it pays for X.
+    fn take(&mut self, spent: &[(usize, bool)]) -> ManaPaid {
+        let mut paid = ManaPaid::default();
+        for (i, unit) in std::mem::take(&mut self.units).into_iter().enumerate() {
+            match spent.iter().find(|(at, _)| *at == i) {
+                Some((_, on_x)) => {
+                    if *on_x {
+                        paid.on_x.push(unit.kind);
+                    }
+                    paid.units.push(unit);
+                }
+                None => self.units.push(unit),
+            }
+        }
+        paid
+    }
+
+    /// Pays `cost` with exactly the units at `chosen` (indices into
+    /// `units`): the player's own choice of which mana in the pool pays
+    /// what (rules 106.4, 601.2g-h). The chosen units must all be `usable`,
+    /// distinct, and together pay the whole cost with nothing left over;
+    /// otherwise the pool is unchanged and the shortfall (or surplus) is
+    /// reported.
+    pub fn pay_chosen(
+        &mut self,
+        cost: &ManaCost,
+        x: u32,
+        usable: &[bool],
+        as_though: &[[bool; 6]],
+        chosen: &[usize],
+    ) -> Result<ManaPaid, ManaChoiceError> {
+        let mut seen = vec![false; self.units.len()];
+        for &i in chosen {
+            if i >= self.units.len() || seen[i] {
+                return Err(ManaChoiceError::NoSuchUnit(i));
+            }
+            if !usable.get(i).copied().unwrap_or(true) {
+                return Err(ManaChoiceError::Unusable(i));
+            }
+            seen[i] = true;
+        }
+        // Rule 107.4e: a monocolored hybrid symbol is paid with one mana or
+        // two, so the amount needed depends on how each is paid.
+        let needed_for = |c: &ManaCost| (c.mana_value() + x * c.x_count()) as usize;
+        let choices: Vec<ManaCost> = cost
+            .hybrid_choices()
+            .into_iter()
+            .filter(|c| needed_for(c) == chosen.len())
+            .collect();
+        if choices.is_empty() {
+            return Err(ManaChoiceError::WrongAmount {
+                chosen: chosen.len() as u32,
+                needed: needed_for(cost) as u32,
+            });
+        }
+        // Only the chosen units are candidates; since they are exactly as
+        // many as the cost needs, a successful payment spends all of them.
+        let mut last = None;
+        for fixed in choices {
+            match self.pay_fixed(&fixed, x, &seen, as_though, &[0; 6]) {
+                Ok(spent) => return Ok(self.take(&spent)),
+                Err(e) => last = Some(e),
+            }
+        }
+        let short = last.expect("at least one way to pay");
+        Err(ManaChoiceError::Shortfall(
+            self.shortfall(cost, x, &seen, as_though, short),
+        ))
+    }
+
+    /// Chooses which units pay a cost without hybrid symbols; returns their
+    /// indices, each with whether it pays for a restricted X.
+    ///
+    /// Each mana of the cost takes the best unit left that can pay it. A
+    /// unit that may be spent as several types (609.4b) can take what a
+    /// later mana needs, so one that finds nothing left has the units
+    /// taken so far rearranged (Kuhn's augmenting paths): the cost is paid
+    /// whenever it can be.
+    fn pay_fixed(
+        &self,
+        cost: &ManaCost,
+        x: u32,
+        usable: &[bool],
+        as_though: &[[bool; 6]],
+        keep: &[u32; 6],
+    ) -> Result<Vec<(usize, bool)>, ManaShortfall> {
+        /// One mana of the cost.
+        #[derive(Clone, Copy)]
+        enum Need {
+            OfX(XMana),
+            Type(ManaType),
+            Snow,
+            Generic,
+        }
+        // Rule 609.4b: whether unit `i` may be spent as mana of `kind`.
+        let spends_as = |i: usize, kind: ManaType| match as_though.get(i) {
+            Some(types) => types[kind.index()],
+            None => self.units[i].kind == kind,
+        };
+        // Rule 106.6: some mana can't pay generic costs.
+        let pays_generic = |i: usize| {
+            !self.units[i]
+                .restriction
+                .as_ref()
+                .is_some_and(|r| r.not_generic)
+        };
+        let pays = |i: usize, need: Need| {
+            usable.get(i).copied().unwrap_or(true)
+                && match need {
+                    // An X beyond one mana of each color can't be paid.
+                    Need::OfX(mana) => {
+                        !mana.one_of_each
+                            && pays_generic(i)
+                            && mana
+                                .colors()
+                                .into_iter()
+                                .any(|c| spends_as(i, ManaType::from_color(c)))
+                    }
+                    Need::Type(kind) => spends_as(i, kind),
+                    // Rule 107.4h: one mana from a snow source, of any type.
+                    Need::Snow => self.units[i].snow,
+                    Need::Generic => pays_generic(i),
+                }
+        };
+        // The specific mana, the X first: mana of its own colors goes to it
+        // before mana spent as though it were.
+        let mut needs: Vec<(Need, ManaShortfall)> = vec![];
+        let of_x: Vec<XMana> = cost
+            .symbols
+            .iter()
+            .filter_map(|s| match s {
+                ManaSymbol::OfX(mana) => Some(*mana),
+                _ => None,
+            })
+            .collect();
+        for (k, mana) in of_x.iter().enumerate() {
+            let needed = (of_x.len() - k) as u32;
+            needs.push((Need::OfX(*mana), ManaShortfall::X(needed)));
+        }
+        for color in Color::ALL {
+            let kind = ManaType::from_color(color);
+            for needed in (1..=cost.colored_requirement(color)).rev() {
+                needs.push((Need::Type(kind), ManaShortfall::Type { kind, needed }));
+            }
+        }
+        let kind = ManaType::Colorless;
+        for needed in (1..=cost.colorless_requirement()).rev() {
+            needs.push((Need::Type(kind), ManaShortfall::Type { kind, needed }));
+        }
+        for needed in (1..=cost.snow_requirement()).rev() {
+            needs.push((Need::Snow, ManaShortfall::Snow(needed)));
+        }
+        let generic = cost.generic() - of_x.len() as u32 + x * cost.x_count();
+        for needed in (1..=generic).rev() {
+            needs.push((Need::Generic, ManaShortfall::Generic(needed)));
+        }
+
+        // Which mana of the cost each unit pays.
+        let mut owner: Vec<Option<usize>> = vec![None; self.units.len()];
+        for at in 0..needs.len() {
+            let need = needs[at].0;
+            // How many units of each type are left unspent (usable or not).
+            let mut left = [0u32; 6];
+            for (u, _) in self.units.iter().zip(&owner).filter(|(_, o)| o.is_none()) {
+                left[u.kind.index()] += 1;
+            }
+            let pick = (0..self.units.len())
+                .filter(|i| owner[*i].is_none() && pays(*i, need))
+                .min_by_key(|i| {
+                    let u = &self.units[*i];
+                    // Restricted mana first, and snow mana last, so it's
+                    // left for {S}.
+                    let flexible = (u.restriction.is_none(), u.rider.is_none(), u.snow);
+                    // What the need itself prefers, before and after that.
+                    let (first, then) = match need {
+                        // Mana of the colors allowed, in WUBRG order.
+                        Need::OfX(mana) => {
+                            let own = u.kind.color().is_some_and(|c| mana.colors().contains(&c));
+                            ((!own, u.kind.index()), (false, false))
+                        }
+                        // Mana of that type before mana spent as though.
+                        Need::Type(kind) => ((false, 0), (u.kind != kind, false)),
+                        Need::Snow => ((false, 0), (false, false)),
+                        // Mana the player still needs (`keep`) last, then
+                        // colorless first.
+                        Need::Generic => (
+                            (false, 0),
+                            (
+                                left[u.kind.index()] <= keep[u.kind.index()],
+                                u.kind != ManaType::Colorless,
+                            ),
+                        ),
+                    };
+                    (first, flexible, then, u.kind.index())
+                });
+            match pick {
+                Some(i) => owner[i] = Some(at),
+                None => {
+                    // `at` takes a unit whose mana of the cost another unit
+                    // can pay instead.
+                    fn rearrange(
+                        at: usize,
+                        pays: &dyn Fn(usize, usize) -> bool,
+                        seen: &mut [bool],
+                        owner: &mut [Option<usize>],
+                    ) -> bool {
+                        for i in 0..owner.len() {
+                            if seen[i] || !pays(i, at) {
+                                continue;
+                            }
+                            seen[i] = true;
+                            if owner[i].is_none_or(|other| rearrange(other, pays, seen, owner)) {
+                                owner[i] = Some(at);
+                                return true;
+                            }
+                        }
+                        false
+                    }
+                    let mut seen = vec![false; self.units.len()];
+                    let can = |i: usize, n: usize| pays(i, needs[n].0);
+                    if !rearrange(at, &can, &mut seen, &mut owner) {
+                        return Err(needs[at].1.clone());
+                    }
+                }
+            }
+        }
+        Ok(owner
+            .into_iter()
+            .enumerate()
+            .filter_map(|(i, o)| o.map(|at| (i, matches!(needs[at].0, Need::OfX(_)))))
+            .collect())
+    }
+}
+
+impl fmt::Display for ManaPool {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.is_empty() {
+            return write!(f, "(empty)");
+        }
+        for kind in ManaType::ALL {
+            for _ in 0..self.get(kind) {
+                write!(f, "{{{}}}", kind.symbol())?;
+            }
+        }
+        Ok(())
+    }
+}

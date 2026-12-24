@@ -1,0 +1,107 @@
+{
+  "oracle_id": "6a84a8a4-c8b0-45ce-af6f-605fcffc395b",
+  "name": "Diligent Zookeeper",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Citizen",
+    "Ally"
+  ],
+  "power": 4,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "ModifyPowerToughness": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              },
+              {
+                "Not": {
+                  "Subtype": [
+                    "Human"
+                  ]
+                }
+              }
+            ]
+          },
+          "power": {
+            "IfElse": {
+              "condition": {
+                "AmountAtLeast": {
+                  "amount": {
+                    "Quantity": {
+                      "of": "Affected",
+                      "what": "CreatureTypes"
+                    }
+                  },
+                  "n": 10
+                }
+              },
+              "then": {
+                "Fixed": 10
+              },
+              "otherwise": {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "CreatureTypes"
+                }
+              }
+            }
+          },
+          "toughness": {
+            "IfElse": {
+              "condition": {
+                "AmountAtLeast": {
+                  "amount": {
+                    "Quantity": {
+                      "of": "Affected",
+                      "what": "CreatureTypes"
+                    }
+                  },
+                  "n": 10
+                }
+              },
+              "then": {
+                "Fixed": 10
+              },
+              "otherwise": {
+                "Quantity": {
+                  "of": "Affected",
+                  "what": "CreatureTypes"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

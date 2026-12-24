@@ -1,0 +1,97 @@
+{
+  "oracle_id": "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f",
+  "name": "Sire of Seven Deaths",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 7
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Eldrazi"
+  ],
+  "power": 7,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Reach"
+    },
+    {
+      "Keyword": "FirstStrike"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Keyword": "Menace"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Targeted",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              },
+              {
+                "Player": "Opponent"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "PayOrElse": {
+            "payer": "Triggering",
+            "cost": {
+              "Mana": {
+                "mana": {
+                  "symbols": []
+                },
+                "life": 7
+              }
+            },
+            "then": null,
+            "otherwise": {
+              "Counter": {
+                "target": "Triggering"
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Ward—Pay 7 life.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false,
+        "ward": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

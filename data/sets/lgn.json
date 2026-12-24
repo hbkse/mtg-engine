@@ -1,0 +1,3690 @@
+[
+ {
+  "oracle_id": "107f204c-9fd3-490d-8887-be63d14fc6a4",
+  "id": "814245de-6105-43ef-acbf-d12d304b6331",
+  "lang": "en",
+  "name": "Akroma, Angel of Wrath",
+  "collector_number": "1",
+  "mana_cost": "{5}{W}{W}{W}",
+  "cmc": 8.0,
+  "type_line": "Legendary Creature — Angel",
+  "oracle_text": "Flying, first strike, vigilance, trample, haste, protection from black and from red",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "First strike",
+   "Protection",
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "d264903b-d23e-48c8-95f1-cb1606a705a2",
+  "id": "798893df-e720-471d-822d-50284de23efd",
+  "lang": "en",
+  "name": "Akroma's Devoted",
+  "collector_number": "2",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Cleric creatures have vigilance.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "faac29f5-10ad-4800-a9d3-2259c4800352",
+  "id": "8a2fa0a3-e40f-49e4-a4fd-427e7e808afd",
+  "lang": "en",
+  "name": "Aven Redeemer",
+  "collector_number": "3",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying\n{T}: Prevent the next 2 damage that would be dealt to any target this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7d3e5d95-2658-4c1a-9ed3-df1f554d87ea",
+  "id": "386a7062-6da8-4663-a218-75d894f7c0e0",
+  "lang": "en",
+  "name": "Aven Warhawk",
+  "collector_number": "4",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Bird and/or Soldier card you reveal in your hand.)\nFlying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Amplify"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a1ed2274-7774-4c65-a95b-28ae5e225994",
+  "id": "30b1cad7-4e96-4ebe-8c99-4ed9217becf3",
+  "lang": "en",
+  "name": "Beacon of Destiny",
+  "collector_number": "5",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to this creature instead.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a7726d8c-7539-43bc-9614-418fa12c0912",
+  "id": "0b4dc1d3-53a1-411b-abf9-f5e4e80edc63",
+  "lang": "en",
+  "name": "Celestial Gatekeeper",
+  "collector_number": "6",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird Cleric",
+  "oracle_text": "Flying\nWhen this creature dies, exile it, then return up to two target Bird and/or Cleric permanent cards from your graveyard to the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "fe4af83a-3554-44cd-94ed-18b773cf6d60",
+  "id": "65680bda-b999-4c2a-99a8-b03287e00807",
+  "lang": "en",
+  "name": "Cloudreach Cavalry",
+  "collector_number": "7",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "As long as you control a Bird, this creature gets +2/+2 and has flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6072c129-9525-4630-b31a-d5d61a944d02",
+  "id": "de13fba8-3fee-4ce2-b84d-b518a99eefe0",
+  "lang": "en",
+  "name": "Daru Mender",
+  "collector_number": "8",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Morph {W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, regenerate target creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph",
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7e81539e-b790-41eb-bd5e-d1de130b46a1",
+  "id": "38b14a24-c74a-4465-9b36-8f5309e0a333",
+  "lang": "en",
+  "name": "Daru Sanctifier",
+  "collector_number": "9",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Morph {1}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, destroy target enchantment.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "696bff10-4e46-48a7-b2af-13387b9d9da0",
+  "id": "ff5866a4-f4c0-45bc-9b33-b77387441d34",
+  "lang": "en",
+  "name": "Daru Stinger",
+  "collector_number": "10",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Soldier",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Soldier card you reveal in your hand.)\n{T}: This creature deals damage equal to the number of +1/+1 counters on it to target attacking or blocking creature.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Amplify"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "f9f4c574-ddbe-4ebc-bfda-29cf3e4b7c44",
+  "id": "236b1c88-20a0-479e-91fb-16bb77f699fe",
+  "lang": "en",
+  "name": "Defender of the Order",
+  "collector_number": "11",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Morph {W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, creatures you control get +0/+2 until end of turn.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "9a3e3a8f-7c19-4b52-a1b4-08eb09f6127a",
+  "id": "76ffbae4-7aad-493c-86a0-c6e6425da8fd",
+  "lang": "en",
+  "name": "Deftblade Elite",
+  "collector_number": "12",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Provoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)\n{1}{W}: Prevent all combat damage that would be dealt to and dealt by this creature this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Provoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "1f35f5e3-ddd1-4293-96f8-1181bbda77eb",
+  "id": "1346fa14-1d9f-4c6a-887d-d3a93de00743",
+  "lang": "en",
+  "name": "Essence Sliver",
+  "collector_number": "13",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver deals damage, its controller gains that much life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "cb9e6860-591f-4758-aaa3-14efa0a775f5",
+  "id": "dbc66291-fdcc-4106-8875-94d2b0a70deb",
+  "lang": "en",
+  "name": "Gempalm Avenger",
+  "collector_number": "14",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Cycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, Soldier creatures get +1/+1 and gain first strike until end of turn.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "aaf825b0-af0f-47a0-8b00-85f0614cef5d",
+  "id": "9ad94e39-0aac-46bb-a7f2-bd88c537cb9c",
+  "lang": "en",
+  "name": "Glowrider",
+  "collector_number": "15",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Noncreature spells cost {1} more to cast.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "d838969a-b219-4964-bc7e-df0348392bbe",
+  "id": "eb518bf0-17ad-4bbf-b922-42ee76ffcbea",
+  "lang": "en",
+  "name": "Liege of the Axe",
+  "collector_number": "16",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Vigilance\nMorph {1}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, untap it.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "de06b33f-0793-419a-bf65-1961634af8e7",
+  "id": "f8eaaded-b18a-4614-b5b5-b4bb49a2e1b1",
+  "lang": "en",
+  "name": "Lowland Tracker",
+  "collector_number": "17",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "First strike\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Provoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "75701981-b9fc-471f-a97f-e897bb3dfb77",
+  "id": "7087cb1e-f2e2-4b75-bacf-bc4153e398e3",
+  "lang": "en",
+  "name": "Planar Guide",
+  "collector_number": "18",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{3}{W}, Exile this creature: Exile all creatures. At the beginning of the next end step, return those cards to the battlefield under their owners' control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "89d9641c-84a4-41df-af1f-5b552305e895",
+  "id": "82846d31-4981-4ef1-85c3-703569146a84",
+  "lang": "en",
+  "name": "Plated Sliver",
+  "collector_number": "19",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Sliver creatures get +0/+1.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "4d27a90b-dae4-48a0-9eb2-e199ff548867",
+  "id": "4c66afc4-3d6d-4ce7-acfc-a4ad34aa3e99",
+  "lang": "en",
+  "name": "Starlight Invoker",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric Mutant",
+  "oracle_text": "{7}{W}: You gain 5 life.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "1203a80f-11ac-46ed-aa2a-5a6782b6303d",
+  "id": "6b69d619-c31b-472b-9ae8-d4503704680d",
+  "lang": "en",
+  "name": "Stoic Champion",
+  "collector_number": "21",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever a player cycles a card, this creature gets +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e554646f-27c0-49b3-a92c-2191e87d87b7",
+  "id": "0f5d519a-9f11-4b10-97ad-edccfda639bb",
+  "lang": "en",
+  "name": "Sunstrike Legionnaire",
+  "collector_number": "22",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "This creature doesn't untap during your untap step.\nWhenever another creature enters, untap this creature.\n{T}: Tap target creature with mana value 3 or less.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c292d5cc-b6f4-4bb5-bc74-ff67e0643293",
+  "id": "34c3d19c-d4c6-4c5c-85eb-11d55959a89c",
+  "lang": "en",
+  "name": "Swooping Talon",
+  "collector_number": "23",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\n{1}: This creature loses flying until end of turn.\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "2",
+  "toughness": "6",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Provoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e43055c7-2245-4544-b0b4-ee30dc1ebf14",
+  "id": "b463b3e1-e314-4a65-a89e-0712f630b016",
+  "lang": "en",
+  "name": "Wall of Hope",
+  "collector_number": "24",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, you gain that much life.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7c259e83-1d85-4267-a2e6-1a0fbacae3fe",
+  "id": "e264369a-ab81-4938-9fa6-7c3e069442f4",
+  "lang": "en",
+  "name": "Ward Sliver",
+  "collector_number": "25",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "As this creature enters, choose a color.\nAll Slivers have protection from the chosen color.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "098bbee7-df65-4167-9c65-ffa14fc0c6cc",
+  "id": "c0b18b09-b1ff-479d-bd1c-cb8620a34fe4",
+  "lang": "en",
+  "name": "Whipgrass Entangler",
+  "collector_number": "26",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{1}{W}: Until end of turn, target creature gains \"This creature can't attack or block unless its controller pays {1} for each Cleric on the battlefield.\"",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ddb021df-ae4a-4ac1-8353-d0b375761714",
+  "id": "cb9cb8ed-7abb-4e71-b42f-5041dd0c0394",
+  "lang": "en",
+  "name": "White Knight",
+  "collector_number": "27",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "First strike",
+   "Protection"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "75e09ac6-d789-4c4d-9aca-845d68f3899f",
+  "id": "6c45fd87-7b44-4e1a-b30f-41220b69d9e6",
+  "lang": "en",
+  "name": "Windborn Muse",
+  "collector_number": "28",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flying\nCreatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "857392fe-1ce6-4d53-b039-98339d292ebb",
+  "id": "cd58d164-861d-4c80-ad2f-6283ed82faa1",
+  "lang": "en",
+  "name": "Wingbeat Warrior",
+  "collector_number": "29",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Soldier Warrior",
+  "oracle_text": "Flying\nMorph {2}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gains first strike until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "73cd8461-7930-4e2d-9a14-4d10db91e93e",
+  "id": "40ead30e-9f96-4fca-b619-fdc8d1b5e2e0",
+  "lang": "en",
+  "name": "Aven Envoy",
+  "collector_number": "30",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying",
+  "power": "0",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c5c5f3f4-42e3-4d60-b6b1-8411ac51ce4e",
+  "id": "88528929-4953-452a-b85e-dac15786e094",
+  "lang": "en",
+  "name": "Cephalid Pathmage",
+  "collector_number": "31",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Octopus Wizard",
+  "oracle_text": "This creature can't be blocked.\n{T}, Sacrifice this creature: Target creature can't be blocked this turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "8cbac2e8-5755-433b-9f42-7fd5c214aab3",
+  "id": "e02a40a4-fa61-4595-810a-3796e0d71507",
+  "lang": "en",
+  "name": "Chromeshell Crab",
+  "collector_number": "32",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Crab Beast",
+  "oracle_text": "Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may exchange control of target creature you control and target creature an opponent controls.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c1f33eac-0f85-4f0f-8562-1737b5f6b23a",
+  "id": "dbda6799-3b55-4714-8305-713e1e198a15",
+  "lang": "en",
+  "name": "Covert Operative",
+  "collector_number": "33",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "This creature can't be blocked.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "9b851461-d258-41c4-bd0a-d24d5f1be6b2",
+  "id": "8ced7275-3935-4bba-877d-81282bd171fd",
+  "lang": "en",
+  "name": "Crookclaw Elder",
+  "collector_number": "34",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\nTap two untapped Birds you control: Draw a card.\nTap two untapped Wizards you control: Target creature gains flying until end of turn.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "963d4712-51b2-4102-9626-d810e4696b70",
+  "id": "cf2f5dca-e01f-41e3-bb6f-a60162118c6d",
+  "lang": "en",
+  "name": "Dermoplasm",
+  "collector_number": "35",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Flying\nMorph {2}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may put a creature card with a morph ability from your hand onto the battlefield face up. If you do, return this creature to its owner's hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "68d7f338-c6e7-4372-b41c-901e39e08bde",
+  "id": "9e36cf11-5dfb-4593-8335-f739b7c7829c",
+  "lang": "en",
+  "name": "Dreamborn Muse",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "At the beginning of each player's upkeep, that player mills X cards, where X is the number of cards in their hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Mill"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "34efa2fe-95ef-4a06-9a84-97f03ec68908",
+  "id": "63390760-35a7-4b4c-8c68-5c84f90d0c58",
+  "lang": "en",
+  "name": "Echo Tracer",
+  "collector_number": "37",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, return target creature to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "381fa2a9-69fc-4558-a0ac-fb99c6f8d77f",
+  "id": "a1020538-89c8-4986-9687-78ab326acb3e",
+  "lang": "en",
+  "name": "Fugitive Wizard",
+  "collector_number": "38",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c3162232-b713-44be-b2af-29d801279ab2",
+  "id": "67bda65b-2e26-4531-9f6a-952df314c8f7",
+  "lang": "en",
+  "name": "Gempalm Sorcerer",
+  "collector_number": "39",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard Sorcerer",
+  "oracle_text": "Cycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, Wizard creatures gain flying until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c8a9bdaa-55ef-4baa-9dfa-9068583360f6",
+  "id": "16184709-f370-40cc-91f2-849a44ac451a",
+  "lang": "en",
+  "name": "Glintwing Invoker",
+  "collector_number": "40",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard Mutant",
+  "oracle_text": "{7}{U}: This creature gets +3/+3 and gains flying until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "86b7ff68-0bd9-4fc9-9803-fde2d4a2f59b",
+  "id": "1a355c58-cd28-4d2d-9df1-91b4196b01ef",
+  "lang": "en",
+  "name": "Keeneye Aven",
+  "collector_number": "41",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Bird Soldier",
+  "oracle_text": "Flying\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "39c4357b-6093-486b-8131-041a3f89af75",
+  "id": "f75eef50-b474-44bb-8222-3e473928304a",
+  "lang": "en",
+  "name": "Keeper of the Nine Gales",
+  "collector_number": "42",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Bird Wizard",
+  "oracle_text": "Flying\n{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ee9104d5-3583-4549-8dd0-5b69274f4b4f",
+  "id": "d7ce1755-9f4a-4741-b6e5-288595ec494d",
+  "lang": "en",
+  "name": "Master of the Veil",
+  "collector_number": "43",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may turn target creature with a morph ability face down.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "f6aebd42-0150-4741-84c2-4c85893640e9",
+  "id": "d1109bdd-a5ce-4e63-adee-54e43a4c4a1e",
+  "lang": "en",
+  "name": "Merchant of Secrets",
+  "collector_number": "44",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "268f423e-b368-4561-ae24-db0f7ca775f4",
+  "id": "b2f6c73c-8162-499f-8d16-92f17c0c2bee",
+  "lang": "en",
+  "name": "Mistform Seaswift",
+  "collector_number": "45",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying\n{1}: This creature becomes the creature type of your choice until end of turn.\nMorph {1}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "d29f59a4-b956-40e0-acd4-c2560e538baf",
+  "id": "79a53c29-6753-4f6b-b4ee-00c1adf7e9c6",
+  "lang": "en",
+  "name": "Mistform Sliver",
+  "collector_number": "46",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Illusion Sliver",
+  "oracle_text": "All Slivers have \"{1}: This permanent becomes the creature type of your choice in addition to its other types until end of turn.\"",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7bf0e628-06b5-4e12-a526-a2bce08844f2",
+  "id": "e3be21c3-9b83-430b-be0a-792de9a680e3",
+  "lang": "en",
+  "name": "Mistform Ultimus",
+  "collector_number": "47",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Illusion",
+  "oracle_text": "Mistform Ultimus is every creature type (even if this card isn't on the battlefield).",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7108f2a2-1541-4bbf-aeb8-2a892a6dc337",
+  "id": "1e5cbfb9-9bd0-4f8b-a444-a480de4b9662",
+  "lang": "en",
+  "name": "Mistform Wakecaster",
+  "collector_number": "48",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Flying\n{1}: This creature becomes the creature type of your choice until end of turn.\n{2}{U}{U}, {T}: Choose a creature type. Each creature you control becomes that type until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "28a1e053-eb14-4fbf-afd1-bfb6117a839a",
+  "id": "e6cb3e72-bb64-4b1e-a54b-1fe4fb4ad4c9",
+  "lang": "en",
+  "name": "Primoc Escapee",
+  "collector_number": "49",
+  "mana_cost": "{6}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Bird Beast",
+  "oracle_text": "Flying\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "f7ae67c7-9005-4806-8130-5895dcd9879a",
+  "id": "28d07de3-b176-4ac7-aaa7-497c06c08b55",
+  "lang": "en",
+  "name": "Riptide Director",
+  "collector_number": "50",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "{2}{U}{U}, {T}: Draw a card for each Wizard you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "d5a4edda-fb04-43fa-8e0e-cc9f19b0776b",
+  "id": "5314a802-85d6-4d7b-ae9a-ca64eec652cf",
+  "lang": "en",
+  "name": "Riptide Mangler",
+  "collector_number": "51",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "{1}{U}: This creature's base power becomes equal to target creature's power. (This effect lasts indefinitely.)",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6a262f53-2eea-45d0-8189-9222d66f1b52",
+  "id": "1f68c4c2-91b5-4ffe-9dff-a6834038aa94",
+  "lang": "en",
+  "name": "Shifting Sliver",
+  "collector_number": "52",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Slivers can't be blocked except by Slivers.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "b76f123d-7b78-42a1-a66e-0dee6f773687",
+  "id": "8bf966ff-0fd0-404d-be91-5b0c21035d73",
+  "lang": "en",
+  "name": "Synapse Sliver",
+  "collector_number": "53",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver deals combat damage to a player, its controller may draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "980939db-d867-4c16-a288-52f6528f2376",
+  "id": "55924a25-e749-48f6-8ef1-1fa8376f96b1",
+  "lang": "en",
+  "name": "Voidmage Apprentice",
+  "collector_number": "54",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {2}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, counter target spell.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "73714a40-5e8d-4aea-87fe-5aa0db53d6ff",
+  "id": "1496d941-88fd-433e-8fae-1218316ef3a9",
+  "lang": "en",
+  "name": "Wall of Deceit",
+  "collector_number": "55",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender (This creature can't attack.)\n{3}: Turn this creature face down.\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "0",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph",
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "069862f9-f051-40cc-84f2-c0208873a34c",
+  "id": "5df94a4e-1371-4b75-a557-eeb83c23cf9d",
+  "lang": "en",
+  "name": "Warped Researcher",
+  "collector_number": "56",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard Mutant",
+  "oracle_text": "Whenever a player cycles a card, this creature gains flying and shroud until end of turn. (It can't be the target of spells or abilities.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "bb2fca84-fc19-4c04-b146-1059aa975535",
+  "id": "12172d0e-0c73-4482-9f83-2c23ace9b7a0",
+  "lang": "en",
+  "name": "Weaver of Lies",
+  "collector_number": "57",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, turn any number of target creatures with morph abilities other than this creature face down.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "0aae277e-e58e-4115-b5fd-0459451e17ec",
+  "id": "fb33b35b-33c9-4d59-9ed6-7ad40ea82cb0",
+  "lang": "en",
+  "name": "Willbender",
+  "collector_number": "58",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {1}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, change the target of target spell or ability with a single target.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a3bf5d18-77d5-4881-916c-cc125e621b6e",
+  "id": "06be8f63-daf2-4dbe-bb07-2b246145cdab",
+  "lang": "en",
+  "name": "Aphetto Exterminator",
+  "collector_number": "59",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Morph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gets -3/-3 until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c99e4768-192c-49bf-8f51-c204a2248326",
+  "id": "f45ebf65-77b8-41bc-b913-d864c4a00549",
+  "lang": "en",
+  "name": "Bane of the Living",
+  "collector_number": "60",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Morph {X}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, all creatures get -X/-X until end of turn.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "695ce90b-a5a2-4d8c-ac05-07f04010603e",
+  "id": "805de325-6f14-4a52-bb85-f9a9545d82a4",
+  "lang": "en",
+  "name": "Blood Celebrant",
+  "collector_number": "61",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{B}, Pay 1 life: Add one mana of any color.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "f02ad6fa-7a82-471a-979e-0bb9ba866ef6",
+  "id": "0d09c2c8-526b-4693-bbaa-109911ce5281",
+  "lang": "en",
+  "name": "Corpse Harvester",
+  "collector_number": "62",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Wizard",
+  "oracle_text": "{1}{B}, {T}, Sacrifice a creature: Search your library for a Zombie card and a Swamp card, reveal them, put them into your hand, then shuffle.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "b0bc2d60-20d0-4ca2-be86-65b297226ac7",
+  "id": "507097eb-6b50-47ae-a545-df76b743b2bd",
+  "lang": "en",
+  "name": "Crypt Sliver",
+  "collector_number": "63",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have \"{T}: Regenerate target Sliver.\"",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "dc7929cb-50a9-4662-a106-c415fc03a1a9",
+  "id": "eb685932-5df5-4f26-9633-b1daa8925359",
+  "lang": "en",
+  "name": "Dark Supplicant",
+  "collector_number": "64",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}, Sacrifice three Clerics: Search your graveyard, hand, and/or library for a card named Scion of Darkness and put it onto the battlefield. If you search your library this way, shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "3162e0b4-1348-4c86-8da7-ae23ff968c57",
+  "id": "b54fb4b2-ecce-4a6c-8d76-4b5879ba836f",
+  "lang": "en",
+  "name": "Deathmark Prelate",
+  "collector_number": "65",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{2}{B}, {T}, Sacrifice a Zombie: Destroy target non-Zombie creature. It can't be regenerated. Activate only as a sorcery.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6208534d-e7c7-43ef-b8b2-fea1d82459e8",
+  "id": "2bc8758b-68cc-45ab-85d0-b870cef7dd85",
+  "lang": "en",
+  "name": "Drinker of Sorrow",
+  "collector_number": "66",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Horror",
+  "oracle_text": "This creature can't block.\nWhenever this creature deals combat damage, sacrifice a permanent.",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "bf0c85d7-16a0-46a5-a3a6-5591849bef60",
+  "id": "cdb3b483-01a8-4f54-9a3a-0d3f5aa3cd8b",
+  "lang": "en",
+  "name": "Dripping Dead",
+  "collector_number": "67",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "This creature can't block.\nWhenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated.",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "86b8fdad-0025-4b6f-8527-23686820a5cd",
+  "id": "830a4048-48ac-4856-9af9-5052ec146518",
+  "lang": "en",
+  "name": "Earthblighter",
+  "collector_number": "68",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{2}{B}, {T}, Sacrifice a Goblin: Destroy target land.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "42e95ad5-c10a-46fe-ab97-c7a734138586",
+  "id": "2e214da0-68c0-4cf6-ba12-e2b2394909c1",
+  "lang": "en",
+  "name": "Embalmed Brawler",
+  "collector_number": "69",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Zombie card you reveal in your hand.)\nWhenever this creature attacks or blocks, you lose 1 life for each +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Amplify"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "bd532f8d-789f-4ee1-a2f3-ae30e8282c76",
+  "id": "8e9943ac-9e3f-4ee0-b5fd-3b0fb17097d8",
+  "lang": "en",
+  "name": "Gempalm Polluter",
+  "collector_number": "70",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Cycling {B}{B} ({B}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, you may have target player lose life equal to the number of Zombies on the battlefield.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "0eafe734-19f2-492d-bfc2-d0c75ece45b2",
+  "id": "63e67323-df54-4043-a6b6-18bb89ef1f62",
+  "lang": "en",
+  "name": "Ghastly Remains",
+  "collector_number": "71",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Zombie card you reveal in your hand.)\nAt the beginning of your upkeep, if this card is in your graveyard, you may pay {B}{B}{B}. If you do, return it to your hand.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Amplify"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "297c2ddf-6d2d-4ed4-ab37-716514d5e3b6",
+  "id": "2ac74e64-8831-4af2-9c6d-22c533389144",
+  "lang": "en",
+  "name": "Goblin Turncoat",
+  "collector_number": "72",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Mercenary",
+  "oracle_text": "Sacrifice a Goblin: Regenerate this creature.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "d2a65ff4-ab82-42f7-9d90-feb29132121e",
+  "id": "aa432e4e-ff23-4ad2-8d0a-403efee86f11",
+  "lang": "en",
+  "name": "Graveborn Muse",
+  "collector_number": "73",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Zombie Spirit",
+  "oracle_text": "At the beginning of your upkeep, you draw X cards and lose X life, where X is the number of Zombies you control.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3",
+  "id": "6477802a-349d-41e1-b050-58da0d806abf",
+  "lang": "en",
+  "name": "Havoc Demon",
+  "collector_number": "74",
+  "mana_cost": "{5}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying\nWhen this creature dies, all creatures get -5/-5 until end of turn.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "797aed94-c409-4441-88c1-baba7e212696",
+  "id": "2db779fd-0e01-417b-aee2-786db2c0b8c8",
+  "lang": "en",
+  "name": "Hollow Specter",
+  "collector_number": "75",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may pay {X}. If you do, that player reveals X cards from their hand and you choose one of them. That player discards that card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "bd310727-1091-4474-8d9e-ce56f7dac7c1",
+  "id": "8a028a30-6242-4d87-9501-d1826ecb69b0",
+  "lang": "en",
+  "name": "Infernal Caretaker",
+  "collector_number": "76",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Morph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, return all Zombie cards from all graveyards to their owners' hands.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "602e421e-afab-4488-8a52-af66b4fdce4b",
+  "id": "f9d3b33d-25b4-42b4-a93e-2a6b69832030",
+  "lang": "en",
+  "name": "Noxious Ghoul",
+  "collector_number": "77",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Whenever this creature or another Zombie enters, all non-Zombie creatures get -1/-1 until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "09d01406-b529-4c3b-900e-d8c889a4c400",
+  "id": "a410b933-99d0-4383-b54b-4839a76eb6fe",
+  "lang": "en",
+  "name": "Phage the Untouchable",
+  "collector_number": "78",
+  "mana_cost": "{3}{B}{B}{B}{B}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Avatar Minion",
+  "oracle_text": "When Phage enters, if you didn't cast it from your hand, you lose the game.\nWhenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.\nWhenever Phage deals combat damage to a player, that player loses the game.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "bd940cab-d23a-44bf-ab96-8aa1dcd3f0ff",
+  "id": "497c2629-1263-48a4-9c31-7f052808b2b8",
+  "lang": "en",
+  "name": "Scion of Darkness",
+  "collector_number": "79",
+  "mana_cost": "{5}{B}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, you may put target creature card from that player's graveyard onto the battlefield under your control.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Trample",
+   "Cycling"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "c4dee5fe-36f0-4155-9437-2c0504feba2c",
+  "id": "89b8c392-da68-4894-b6e8-eb430141a0d7",
+  "lang": "en",
+  "name": "Skinthinner",
+  "collector_number": "80",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Morph {3}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, destroy target nonblack creature. It can't be regenerated.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a6df9679-1e4c-4791-855b-28bc2fa35b49",
+  "id": "fea393a4-58c8-4a42-bd95-a3312504f2e2",
+  "lang": "en",
+  "name": "Smokespew Invoker",
+  "collector_number": "81",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Mutant",
+  "oracle_text": "{7}{B}: Target creature gets -3/-3 until end of turn.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "54a4bde3-c61f-44ea-bd2f-cdbf6a76eefa",
+  "id": "216a2ccc-8847-452b-b030-27d8506675bd",
+  "lang": "en",
+  "name": "Sootfeather Flock",
+  "collector_number": "82",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nMorph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "b08d4381-1a75-4c59-9551-b3133f7495a3",
+  "id": "bec97e3c-7b75-4abb-a50e-86bc8cc3bf06",
+  "lang": "en",
+  "name": "Spectral Sliver",
+  "collector_number": "83",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver Spirit",
+  "oracle_text": "All Sliver creatures have \"{2}: This creature gets +1/+1 until end of turn.\"",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "96ccad44-7912-4fdb-bb2d-9d16cc3cd68a",
+  "id": "c04ab6b6-27ee-4c93-a87c-cbc3743f4faf",
+  "lang": "en",
+  "name": "Toxin Sliver",
+  "collector_number": "84",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver deals combat damage to a creature, destroy that creature. It can't be regenerated.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "123147b4-57d0-44cd-bdd5-a449ac86c1cb",
+  "id": "b2641bd5-c845-47a1-8038-bb28b06f896e",
+  "lang": "en",
+  "name": "Vile Deacon",
+  "collector_number": "85",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Clerics on the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "29e13ec1-a239-4217-a2bd-24ff90745ec0",
+  "id": "b8a82948-503f-4ad4-9e3c-c080c16afd63",
+  "lang": "en",
+  "name": "Withered Wretch",
+  "collector_number": "86",
+  "mana_cost": "{B}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Zombie Cleric",
+  "oracle_text": "{1}: Exile target card from a graveyard.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "377177f3-65e5-4909-bf12-48a473b1861d",
+  "id": "b37db470-3aef-4fc4-98ce-63b5fb2546f6",
+  "lang": "en",
+  "name": "Zombie Brute",
+  "collector_number": "87",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Zombie card you reveal in your hand.)\nTrample",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Amplify",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "110e5695-a9df-4201-9230-99f6abe9978f",
+  "id": "a8d6f7a6-7b6a-44f4-be04-7c02806b9f09",
+  "lang": "en",
+  "name": "Blade Sliver",
+  "collector_number": "88",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Sliver creatures get +1/+0.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "41fa3954-119b-4ff2-ad56-9105482f6b7c",
+  "id": "743779d4-fee8-4b8d-a5ac-27f355e006e5",
+  "lang": "en",
+  "name": "Bloodstoke Howler",
+  "collector_number": "89",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Morph {6}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, Beast creatures you control get +3/+0 until end of turn.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "436f9a5d-ec26-4c88-9851-b88fe742fa67",
+  "id": "bf1c3f62-f275-46e1-8c26-c219683effb1",
+  "lang": "en",
+  "name": "Clickslither",
+  "collector_number": "90",
+  "mana_cost": "{1}{R}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Haste\nSacrifice a Goblin: This creature gets +2/+2 and gains trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "597c390e-deeb-4452-aeda-7cf9312a8b01",
+  "id": "aadb40c8-3d54-4705-82dc-54e8d6e315d5",
+  "lang": "en",
+  "name": "Crested Craghorn",
+  "collector_number": "91",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goat Beast",
+  "oracle_text": "Haste\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Provoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ee17706a-edc0-4301-8330-1da539679c7a",
+  "id": "13a68534-2d9a-47e9-9d2a-cb6df4362aa9",
+  "lang": "en",
+  "name": "Flamewave Invoker",
+  "collector_number": "92",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "{7}{R}: This creature deals 5 damage to target player or planeswalker.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "4b875669-f5c4-4f52-95be-ac52b0e33ce1",
+  "id": "8f6bc3c0-2d6e-4a09-84c4-b26a352186bb",
+  "lang": "en",
+  "name": "Frenetic Raptor",
+  "collector_number": "93",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur Beast",
+  "oracle_text": "Beasts can't block.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "467ea3e3-7767-405a-9d1a-8fa5de696376",
+  "id": "2687c311-fd0c-4fe0-bce8-e3f412216796",
+  "lang": "en",
+  "name": "Gempalm Incinerator",
+  "collector_number": "94",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, you may have it deal X damage to target creature, where X is the number of Goblins on the battlefield.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "faf9bb36-e537-42a8-b9ee-bf2c50b0e5bd",
+  "id": "57ec836f-6dcf-45f9-8e95-487762742a1e",
+  "lang": "en",
+  "name": "Goblin Assassin",
+  "collector_number": "95",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Goblin Assassin",
+  "oracle_text": "Whenever this creature or another Goblin enters, each player flips a coin. Each player whose coin comes up tails sacrifices a creature of their choice.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "08a01139-1b1e-4a32-bb00-3a9660cce1ef",
+  "id": "e07c0cae-852c-444c-8994-68a6d81b4cd4",
+  "lang": "en",
+  "name": "Goblin Clearcutter",
+  "collector_number": "96",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "G",
+   "R"
+  ],
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "381fdb36-2467-421c-8b89-419d14955175",
+  "id": "9462cb4e-a38c-4a41-bad2-4ea3b22b0edb",
+  "lang": "en",
+  "name": "Goblin Dynamo",
+  "collector_number": "97",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "{T}: This creature deals 1 damage to any target.\n{X}{R}, {T}, Sacrifice this creature: It deals X damage to any target.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ee337677-d898-40a5-9453-405d07ec12b1",
+  "id": "2370d319-d1d2-4bca-9275-ff72fb400709",
+  "lang": "en",
+  "name": "Goblin Firebug",
+  "collector_number": "98",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "When this creature leaves the battlefield, sacrifice a land.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e91bcf01-113b-4532-9f78-2a155b17be4f",
+  "id": "6c77cac8-fe95-4925-a815-8c514cc41b22",
+  "lang": "en",
+  "name": "Goblin Goon",
+  "collector_number": "99",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "This creature can't attack unless you control more creatures than defending player.\nThis creature can't block unless you control more creatures than attacking player.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "48c1c84c-f690-42ce-9c5a-dd09b1e4197c",
+  "id": "5c948872-295c-41b9-8094-db7db7578b0d",
+  "lang": "en",
+  "name": "Goblin Grappler",
+  "collector_number": "100",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Provoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Provoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e4ac0c25-cdfa-49a4-9b2c-b848f50c604d",
+  "id": "23bbe84a-8857-467a-a4a1-e57086cc9501",
+  "lang": "en",
+  "name": "Goblin Lookout",
+  "collector_number": "101",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "f28b2ebe-49ef-4585-9bf2-7340abf3f0d3",
+  "id": "ca9aea1a-6f50-4f66-9f36-2e214dce41b4",
+  "lang": "en",
+  "name": "Hunter Sliver",
+  "collector_number": "102",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Sliver creatures have provoke. (Whenever a Sliver attacks, its controller may have target creature defending player controls untap and block it if able.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "99642419-ab24-4770-9f1c-84d2806441b5",
+  "id": "1fc3c5f3-f71b-4a1e-bd90-365d23889925",
+  "lang": "en",
+  "name": "Imperial Hellkite",
+  "collector_number": "103",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nMorph {6}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "5cb73cd3-2cd2-45e2-a593-a498a73b2cf5",
+  "id": "effe13c3-3c8b-4faa-bdd4-491039bfa82b",
+  "lang": "en",
+  "name": "Kilnmouth Dragon",
+  "collector_number": "104",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Amplify 3 (As this creature enters, put three +1/+1 counters on it for each Dragon card you reveal in your hand.)\nFlying\n{T}: This creature deals damage equal to the number of +1/+1 counters on it to any target.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying",
+   "Amplify"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "2825ff5a-5340-4494-bfde-80f6f5bce5a2",
+  "id": "4cbc94fb-9e3f-4075-bb6a-8f04862dc585",
+  "lang": "en",
+  "name": "Lavaborn Muse",
+  "collector_number": "105",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this creature deals 3 damage to that player.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "2f1e2742-d7df-4893-abc8-cb927c500569",
+  "id": "8451ab3f-5d61-4f35-ab70-5a5060caf53d",
+  "lang": "en",
+  "name": "Macetail Hystrodon",
+  "collector_number": "106",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "First strike, haste\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "First strike",
+   "Haste",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "008ac258-763c-4379-bfcd-b9cc4d7296dd",
+  "id": "9091d908-456f-4127-857d-b22fdb4f2fd9",
+  "lang": "en",
+  "name": "Magma Sliver",
+  "collector_number": "107",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "All Slivers have \"{T}: Target Sliver creature gets +X/+0 until end of turn, where X is the number of Slivers on the battlefield.\"",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "600a8c9e-e158-4fff-8c4d-c3a1bfd006e8",
+  "id": "1013cbc4-09f4-484f-b328-9f7403225149",
+  "lang": "en",
+  "name": "Ridgetop Raptor",
+  "collector_number": "108",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Dinosaur Beast",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Double strike"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "82cfba28-283f-44f6-8478-fd39ea5a1a29",
+  "id": "2d6343c0-3fb5-4bac-bea7-cba36498cd69",
+  "lang": "en",
+  "name": "Rockshard Elemental",
+  "collector_number": "109",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)\nMorph {4}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph",
+   "Double strike"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "859502df-127f-4577-88c0-923119d37b9d",
+  "id": "42658b33-9a12-403b-bc7d-807fbe1f1a36",
+  "lang": "en",
+  "name": "Shaleskin Plower",
+  "collector_number": "110",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Morph {4}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, destroy target land.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a7d20fb0-005b-4bcc-9592-cdbd3fbdd43a",
+  "id": "fd1c1d41-8666-4c1d-9498-0e259472958d",
+  "lang": "en",
+  "name": "Skirk Alarmist",
+  "collector_number": "111",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Haste\n{T}: Turn target face-down creature you control face up. At the beginning of the next end step, sacrifice it.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "eb0d97a3-6494-4011-9f60-1b12b165a995",
+  "id": "359b2d1a-4027-46d9-b780-bcac8d60ecdb",
+  "lang": "en",
+  "name": "Skirk Drill Sergeant",
+  "collector_number": "112",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Whenever this creature or another Goblin dies, you may pay {2}{R}. If you do, reveal the top card of your library. If it's a Goblin permanent card, put it onto the battlefield. Otherwise, put it into your graveyard.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "8ba0e831-054a-4e01-92ed-2845bd2fa12f",
+  "id": "bbd2ff12-c6f7-4986-801f-225ad6f59278",
+  "lang": "en",
+  "name": "Skirk Marauder",
+  "collector_number": "113",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Morph {2}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, it deals 2 damage to any target.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "40e52554-74e9-4d15-9a38-fc945f7d7ab8",
+  "id": "416de0f4-1540-4286-a1ac-4f57301c54e9",
+  "lang": "en",
+  "name": "Skirk Outrider",
+  "collector_number": "114",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "As long as you control a Beast, this creature gets +2/+2 and has trample.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "8d01c85c-5f83-4514-b81c-4165051d5722",
+  "id": "889cfde2-42fa-4278-ae4e-7e4dd993cda8",
+  "lang": "en",
+  "name": "Unstable Hulk",
+  "collector_number": "115",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Mutant",
+  "oracle_text": "Morph {3}{R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, it gets +6/+6 and gains trample until end of turn. You skip your next turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "40e5c7fe-4d7a-41c0-8b90-ea0b46a01c9d",
+  "id": "fc942957-1067-428c-8ee1-01f9e260efe1",
+  "lang": "en",
+  "name": "Warbreak Trumpeter",
+  "collector_number": "116",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Morph {X}{X}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, create X 1/1 red Goblin creature tokens.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a762e8cb-9d33-41fc-b2e8-0c5ad4d7268e",
+  "id": "499c4674-dd9f-4848-8447-721f842a0213",
+  "lang": "en",
+  "name": "Berserk Murlodont",
+  "collector_number": "117",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Whenever a Beast becomes blocked, it gets +1/+1 until end of turn for each creature blocking it.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e09b24a0-675b-4c64-ac44-74ddf109598a",
+  "id": "52118ff1-ad76-4b97-9fdc-6adfe80140f8",
+  "lang": "en",
+  "name": "Branchsnap Lorian",
+  "collector_number": "118",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nMorph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "4",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph",
+   "Trample"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6e3301a5-a99b-4b17-aa40-34ccc5904977",
+  "id": "a171f5e2-ed3d-4675-a4fc-953ebb907aa0",
+  "lang": "en",
+  "name": "Brontotherium",
+  "collector_number": "119",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Provoke"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6b1d178f-9713-4dcf-920b-ddf2c94cc427",
+  "id": "33803c12-1d78-49fe-a3a3-7f47c60a96b6",
+  "lang": "en",
+  "name": "Brood Sliver",
+  "collector_number": "120",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ec79255f-4b4d-4a0a-89d8-c59ba640275b",
+  "id": "a073459e-1f00-47e0-a1b3-d30203aa35d1",
+  "lang": "en",
+  "name": "Caller of the Claw",
+  "collector_number": "121",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Flash\nWhen this creature enters, create a 2/2 green Bear creature token for each nontoken creature put into your graveyard from the battlefield this turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7fc60ae2-75fc-49e1-9d56-aa5a43844210",
+  "id": "0ccdc9d7-71b5-4304-8d19-a63952e17a6b",
+  "lang": "en",
+  "name": "Canopy Crawler",
+  "collector_number": "122",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Beast card you reveal in your hand.)\n{T}: Target creature gets +1/+1 until end of turn for each +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Amplify"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6faa29c4-582a-42d5-b80c-4dc0bd738493",
+  "id": "3b7a0b8f-6942-40b0-8efc-234ae77855b4",
+  "lang": "en",
+  "name": "Defiant Elf",
+  "collector_number": "123",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Trample",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "10b0b60f-9976-41f9-855b-1786b6f86f55",
+  "id": "9e2c8de5-bc80-4fad-af09-6d0a639f6e18",
+  "lang": "en",
+  "name": "Elvish Soultiller",
+  "collector_number": "124",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Mutant",
+  "oracle_text": "When this creature dies, choose a creature type. Shuffle all creature cards of that type from your graveyard into your library.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "6189cd17-61aa-420a-ba53-5ddaf2bbc2ba",
+  "id": "cebfb5a6-9052-47be-b931-834b5064df31",
+  "lang": "en",
+  "name": "Enormous Baloth",
+  "collector_number": "125",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "",
+  "power": "7",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "edb2d86f-d2c6-4230-a37d-b01210a99a32",
+  "id": "49e0c5e5-b293-419e-aac5-3b81af4b6498",
+  "lang": "en",
+  "name": "Feral Throwback",
+  "collector_number": "126",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Amplify 2 (As this creature enters, put two +1/+1 counters on it for each Beast card you reveal in your hand.)\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Amplify",
+   "Provoke"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "48792146-e20c-4d93-83af-f746069fc6f1",
+  "id": "f93d89f5-3e77-4dc0-935b-e6f6a3e968d2",
+  "lang": "en",
+  "name": "Gempalm Strider",
+  "collector_number": "127",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Cycling {2}{G}{G} ({2}{G}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, Elf creatures get +2/+2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "e9ed7322-53d4-419a-809f-78824aeaf99e",
+  "id": "974b0881-bd26-4074-93dd-a1e3600347c4",
+  "lang": "en",
+  "name": "Glowering Rogon",
+  "collector_number": "128",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Beast card you reveal in your hand.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Amplify"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ade82acb-80c0-4033-aa02-4fa3d69aad69",
+  "id": "f525c356-88ca-4e2e-8f06-663be101e34f",
+  "lang": "en",
+  "name": "Hundroog",
+  "collector_number": "129",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Cycling {3} ({3}, Discard this card: Draw a card.)",
+  "power": "4",
+  "toughness": "7",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "a0ff742b-f709-43ac-84d2-dc00c723bad6",
+  "id": "51ef4cda-e55b-45a8-9c02-4e77e5b15a9e",
+  "lang": "en",
+  "name": "Krosan Cloudscraper",
+  "collector_number": "130",
+  "mana_cost": "{7}{G}{G}{G}",
+  "cmc": 10.0,
+  "type_line": "Creature — Beast Mutant",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}.\nMorph {7}{G}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "13",
+  "toughness": "13",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "ddb95c3a-b383-4987-ba24-72e95f8e33bf",
+  "id": "b7d1c6c6-16b3-4a52-aeda-683b1aeb0e7f",
+  "lang": "en",
+  "name": "Krosan Vorine",
+  "collector_number": "131",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "Provoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)\nThis creature can't be blocked by more than one creature.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Provoke"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "28ea78dc-7ad6-4006-aaf8-4b25057ec019",
+  "id": "e7474849-a6b4-4f3b-a836-37b88c26047b",
+  "lang": "en",
+  "name": "Nantuko Vigilante",
+  "collector_number": "132",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Insect Druid Mutant",
+  "oracle_text": "Morph {1}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, destroy target artifact or enchantment.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "8a04fd45-6526-4c73-8b38-5e40a2380451",
+  "id": "f9b1628d-aacd-4e19-9ebb-bcd9b2842c91",
+  "lang": "en",
+  "name": "Needleshot Gourna",
+  "collector_number": "133",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Reach (This creature can block creatures with flying.)",
+  "power": "3",
+  "toughness": "6",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "7ba8ae5b-8025-40eb-969d-38a85eefe7d6",
+  "id": "7f7a0810-3970-454f-8381-700d6c6aefdc",
+  "lang": "en",
+  "name": "Patron of the Wild",
+  "collector_number": "134",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Morph {2}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gets +3/+3 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "dfe51046-12db-4be8-a4b4-ffa6359cac15",
+  "id": "c777432f-7965-4ad8-8d53-93919ae767d4",
+  "lang": "en",
+  "name": "Primal Whisperer",
+  "collector_number": "135",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Soldier",
+  "oracle_text": "This creature gets +2/+2 for each face-down creature on the battlefield.\nMorph {3}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "530a5740-041c-42df-8fe0-fcea87258038",
+  "id": "30a60b2d-aeeb-4dbf-bf1a-20a274fe323f",
+  "lang": "en",
+  "name": "Quick Sliver",
+  "collector_number": "136",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "Flash\nAny player may cast Sliver spells as though they had flash.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "cb752313-dc7f-47fc-9077-9e3298e8f5fb",
+  "id": "fdf5a106-5fb7-40e4-82a7-db559302a923",
+  "lang": "en",
+  "name": "Root Sliver",
+  "collector_number": "137",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Sliver",
+  "oracle_text": "This spell can't be countered.\nSliver spells can't be countered.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "463865bc-087e-477b-9e86-84e77f1ad931",
+  "id": "35b13321-e429-4497-aef2-93a9df421d38",
+  "lang": "en",
+  "name": "Seedborn Muse",
+  "collector_number": "138",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Untap all permanents you control during each other player's untap step.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "9d277206-9156-4dc9-bdd2-9d9219787735",
+  "id": "94d0235d-7176-44a2-8e95-eb231f4af441",
+  "lang": "en",
+  "name": "Stonewood Invoker",
+  "collector_number": "139",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Mutant",
+  "oracle_text": "{7}{G}: This creature gets +5/+5 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "50cee3ac-cba0-4abb-babf-de1928b1590e",
+  "id": "045ae4ec-07f2-4098-a2d9-4bfcbd0273b2",
+  "lang": "en",
+  "name": "Timberwatch Elf",
+  "collector_number": "140",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "61aa0e56-e8d9-4223-895f-e54cdc5a3f0f",
+  "id": "ce12115b-2667-47f7-bd24-17c982a4f79a",
+  "lang": "en",
+  "name": "Totem Speaker",
+  "collector_number": "141",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Whenever a Beast enters, you may gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "245934d9-c7b7-4a97-9c56-7760d934ef27",
+  "id": "104735d7-6cea-4d4a-8cc8-e1934883da97",
+  "lang": "en",
+  "name": "Tribal Forcemage",
+  "collector_number": "142",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Wizard",
+  "oracle_text": "Morph {1}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, creatures of the creature type of your choice get +2/+2 and gain trample until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Morph"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "30d3645f-307d-4164-a8f0-336d484b5020",
+  "id": "d599d35f-1b73-498b-9a21-831c908a95d8",
+  "lang": "en",
+  "name": "Vexing Beetle",
+  "collector_number": "143",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "This spell can't be countered.\nThis creature gets +3/+3 as long as no opponent controls a creature.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "8badfd34-9b63-4ada-8012-b8cddaf5b492",
+  "id": "36e5579e-dab7-49db-a141-a5bc5b5aee90",
+  "lang": "en",
+  "name": "Wirewood Channeler",
+  "collector_number": "144",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add X mana of any one color, where X is the number of Elves on the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "lgn",
+  "set_name": "Legions"
+ },
+ {
+  "oracle_id": "20339b68-b617-45a6-b569-cc6231641e88",
+  "id": "ea55b4fc-366f-4906-9eaa-9085f6a22612",
+  "lang": "en",
+  "name": "Wirewood Hivemaster",
+  "collector_number": "145",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf",
+  "oracle_text": "Whenever another nontoken Elf enters, you may create a 1/1 green Insect creature token.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "lgn",
+  "set_name": "Legions"
+ }
+]

@@ -1,0 +1,161 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "e980eddf-92f8-4dc4-8bad-b2f3dcaf03ef",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "91b20774-7925-4e9a-85b4-a89aef9c1a7e",
+  "id": "f67d6b6d-c57e-431f-ae80-a9658d628827",
+  "lang": "en",
+  "name": "Illusion Villain",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Illusion Villain",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "ece36273-935a-4964-8efb-040da758d6d9",
+  "id": "4a40f6e1-3545-4503-af3e-f0acfb735e3a",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "2e7ce95b-007b-479b-8a25-eaf5f7c3c559",
+  "id": "398fbcd8-fac7-4396-9c69-5c72695121a9",
+  "lang": "en",
+  "name": "Human Citizen",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Citizen",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "0fb2c5a4-859e-40ac-8091-7ba44f57b878",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "de6c0dfb-e627-4060-86cf-3c76eb5c065e",
+  "id": "15796c4b-6041-4e0a-bc4f-0518d165549e",
+  "lang": "en",
+  "name": "Robot",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Robot",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "d52efeb3-661d-45e9-97c3-af167f889684",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tspm",
+  "set_name": "Marvel's Spider-Man Tokens"
+ }
+]

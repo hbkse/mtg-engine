@@ -1,0 +1,469 @@
+[
+ {
+  "oracle_id": "88c78601-87f0-45e7-b2e0-e7ffcfb1cb70",
+  "id": "b19112b9-1583-445d-bc48-5ca3325fab48",
+  "lang": "en",
+  "name": "Copy",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token",
+  "oracle_text": "(This token can be used to represent a token that's a copy of a permanent.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "08734dc6-71d9-46c1-a116-187a92ce3867",
+  "id": "6a198942-049c-4537-b5b1-d35df32d45d5",
+  "lang": "en",
+  "name": "Shard",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment — Shard",
+  "oracle_text": "{2}, Sacrifice this enchantment: Scry 1, then draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "d2f35b1a-1eba-4007-8f27-737d26b7a6a2",
+  "id": "f43e18d8-529d-4d63-b627-b9d9fa4f3f38",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "This creature can't attack or block alone.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "c18a5b24-7458-43c9-9a1f-186eb282c82e",
+  "id": "475c7449-2c95-4873-94de-68a5e06cdfb8",
+  "lang": "en",
+  "name": "Glimmer",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment Creature — Glimmer",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "9e8fc105-68f6-4fd6-b760-a77a61793d06",
+  "id": "b802aea8-0ca3-4d2c-a8ef-a80e16729c9b",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "19b91a3f-d886-4df0-9069-27cc3e1e9bf5",
+  "id": "4b7697e3-b3fb-481c-a90f-1ae08d8a9880",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "0c597b2e-4e2b-4240-843f-9ed8fc2bda9d",
+  "id": "5e6d479d-c30d-4048-b250-5233358a174c",
+  "lang": "en",
+  "name": "Toy",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Toy",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "5d1db6b0-0a95-4de8-9d47-ce2e6fc3d6cc",
+  "id": "90f6d606-55ca-4431-ae61-5d4f05259403",
+  "lang": "en",
+  "name": "Spirit",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spirit",
+  "oracle_text": "Flying",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "20f3d81f-e0cc-472c-bbd2-4a2f380a5dee",
+  "id": "bba307eb-814c-4c87-acdf-b54c87d04f82",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "a9085214-f501-4c11-98ba-4846c519558a",
+  "id": "36bb6907-e7d7-4f99-966a-ab09ca130fb8",
+  "lang": "en",
+  "name": "Horror",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Enchantment Creature — Horror",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "071bbab8-e54f-43cd-b839-b7cd6bff9100",
+  "id": "d948b503-890a-49d5-a3cf-cb6e604851b8",
+  "lang": "en",
+  "name": "Gremlin",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Gremlin",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "0c60a894-a724-4653-8f94-ff150466b1de",
+  "id": "4f8852eb-1318-40c2-aa2a-8c0e830cca71",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "ff591c1f-732b-432d-b458-4f19c8f707c5",
+  "id": "377f1a20-b270-4b07-9892-7170cd0bee38",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "19d20151-ecb4-4627-aa80-3086ad77b4a5",
+  "id": "ca9de169-fb85-43cc-8527-9829d7cb5bc5",
+  "lang": "en",
+  "name": "Primo, the Indivisible",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Legendary Creature — Fractal",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "5c0b31c3-5775-41a6-9981-44fc4a6d4aa8",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "77872673-2806-41ee-bc4c-57fbc488a40f",
+  "id": "6b76b7a4-f398-4bb4-833e-97ec0d4e581a",
+  "lang": "en",
+  "name": "Everywhere",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Land",
+  "oracle_text": "This land is a Plains, Island, Swamp, Mountain, and Forest. ({T}: Add {W}, {U}, {B}, {R}, or {G}.)",
+  "colors": [],
+  "color_identity": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "b1d3c5ee-22fe-46e6-86ec-185f296d13a7",
+  "id": "435e707c-2b1d-48a7-ba75-c3c67824b50d",
+  "lang": "en",
+  "name": "Kaito, Bane of Nightmares Emblem",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Emblem",
+  "oracle_text": "Ninjas you control get +1/+1.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "emblem",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "f4f184ef-f456-47d8-9012-095629a5ea4d",
+  "id": "01104ab1-84e1-4c78-853d-637c6554bdf9",
+  "lang": "en",
+  "name": "Manifest",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down manifested creature with this reminder card.\nA manifested creature card can be turned face up any time for its mana cost. A face-down card can also be turned face up for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ },
+ {
+  "oracle_id": "96247b92-0c7a-4410-85a4-598916541b1d",
+  "id": "078f47e1-5418-459a-b99b-892ab993d163",
+  "lang": "en",
+  "name": "Punchcard // Punchcard",
+  "collector_number": "19",
+  "cmc": 0.0,
+  "type_line": "Card // Card",
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   },
+   {
+    "name": "Punchcard",
+    "mana_cost": "",
+    "type_line": "Card",
+    "oracle_text": "",
+    "colors": []
+   }
+  ],
+  "set": "tdsk",
+  "set_name": "Duskmourn: House of Horror Tokens"
+ }
+]

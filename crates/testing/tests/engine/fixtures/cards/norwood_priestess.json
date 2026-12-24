@@ -1,0 +1,82 @@
+{
+  "oracle_id": "902a7588-602c-456f-8250-c94f35e56d3a",
+  "name": "Norwood Priestess",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Elf",
+    "Druid"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "HandOf": "Controller"
+            },
+            "filter": {
+              "zone": "Hand",
+              "all": [
+                {
+                  "Type": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "Color": [
+                    "Green"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "Battlefield",
+            "rest": "Stay"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": {
+          "All": [
+            "YourTurn",
+            "BeforeAttackersDeclared"
+          ]
+        },
+        "text": "{T}: You may put a green creature card from your hand onto the battlefield. Activate only during your turn, before attackers are declared.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

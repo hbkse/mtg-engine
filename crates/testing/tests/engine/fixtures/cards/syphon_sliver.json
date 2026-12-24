@@ -1,0 +1,58 @@
+{
+  "oracle_id": "61f18560-8f26-4d7b-a6f8-ec388766123b",
+  "name": "Syphon Sliver",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Sliver"
+  ],
+  "power": 2,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Subtype": [
+                  "Sliver"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "ability": {
+            "Keyword": "Lifelink"
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

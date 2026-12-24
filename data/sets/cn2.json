@@ -1,0 +1,5317 @@
+[
+ {
+  "oracle_id": "512a9ab9-ddd4-4872-b4f4-dee56f9f5575",
+  "id": "8bfd6889-90e2-49fe-bd30-7d850dc18db2",
+  "lang": "en",
+  "name": "Adriana's Valor",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nWhenever a creature you control with the chosen name attacks, you may pay {W}. If you do, that creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "colors": [],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8c912b1f-4584-4945-9931-f6850e5ebfa4",
+  "id": "7023889e-924f-495f-b189-82592989d659",
+  "lang": "en",
+  "name": "Assemble the Rank and Vile",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nCreatures you control with the chosen name have \"When this creature dies, you may pay {B}. If you do, create a tapped 2/2 black Zombie creature token.\"",
+  "colors": [],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "22e89c6d-2304-4def-8a74-e53a6271e9b9",
+  "id": "165dd3b0-0878-448e-b922-019d0ba372d0",
+  "lang": "en",
+  "name": "Echoing Boon",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nWhenever you cast an instant or sorcery spell, if it targets a creature you control with the chosen name, you may copy that spell and may choose new targets for the copy.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "88e936c3-cab9-430f-baa1-930ff557cbf6",
+  "id": "ce5f3b5c-feb8-4304-852f-01c467d6517c",
+  "lang": "en",
+  "name": "Emissary's Ploy",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nBefore drawing your opening hand, choose 1, 2, or 3.\nYou may spend mana as though it were mana of any color to cast creature spells with mana value equal to the chosen number.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b0d84455-dc35-45d3-901e-8d28363142f4",
+  "id": "d3914468-d769-4fe3-ae18-0caee9eb1502",
+  "lang": "en",
+  "name": "Hired Heist",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nWhenever a creature you control with the chosen name deals combat damage to a player, you may pay {U}. If you do, draw a card.",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "20f7f33d-0c49-49f7-80fa-aed86e33a528",
+  "id": "00717f7c-0778-4a02-b6c0-b3c3f07e75a9",
+  "lang": "en",
+  "name": "Hold the Perimeter",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nAt the beginning of your first upkeep, create a 1/2 white Soldier creature token with defender.\nAt the beginning of each other player's first upkeep, that player creates a 1/1 red Goblin creature token with \"This token can't block.\"",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dfa62414-48c6-4e5c-8609-1ce507b41505",
+  "id": "e7902666-21f2-4590-9dca-e95858dbde70",
+  "lang": "en",
+  "name": "Hymn of the Wilds",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nThe first creature spell you cast each turn costs {1} less to cast.\nYou can't cast instant or sorcery spells.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "70caaa64-9623-4d05-9843-18460fea963b",
+  "id": "cfbe340b-ca40-4604-bdc6-4b00e7444df4",
+  "lang": "en",
+  "name": "Incendiary Dissent",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nCreatures you control with the chosen name have \"{R}: This creature gets +1/+0 until end of turn.\"",
+  "colors": [],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3deb19f6-c1a3-4bca-a6ae-df5d0b42a66e",
+  "id": "5e633e76-ea92-46e5-a0c1-7930109c7712",
+  "lang": "en",
+  "name": "Natural Unity",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nCreatures you control with the chosen name have \"At the beginning of combat on your turn, you may pay {G}. If you do, put a +1/+1 counter on this creature.\"",
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Hidden agenda"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c100a597-8186-4b07-b34a-e1eca2146838",
+  "id": "abefb30c-780d-4496-8fc6-6e1b80686c15",
+  "lang": "en",
+  "name": "Sovereign's Realm",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nYour starting deck can't have basic land cards and your starting hand size is five.\nExile a card from your hand: This turn, you may play basic lands from outside the game.\nBasic lands you control have \"{T}: Add one mana of any color.\"",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "07b6326a-b73d-422b-bcb5-c508aa3fc558",
+  "id": "c4f16145-1ace-48a9-bd98-b0aea3e4bf62",
+  "lang": "en",
+  "name": "Summoner's Bond",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "Double agenda (Start the game with this conspiracy face down in the command zone and secretly choose two different card names. You may turn this conspiracy face up any time and reveal those names.)\nWhenever you cast a creature spell with one of the chosen names, you may search your library for a creature card with the other chosen name, reveal it, put it into your hand, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Hidden agenda",
+   "Double agenda"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "42bede0a-de6d-4de3-90ea-9d92b0fe8c64",
+  "id": "feef03a1-f19a-413b-ad86-0b357cf9c09c",
+  "lang": "en",
+  "name": "Weight Advantage",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Conspiracy",
+  "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nEach creature you control assigns combat damage equal to its toughness rather than its power.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e8df915f-f509-4c6c-9261-a5a16c3f06c5",
+  "id": "591e124d-3317-455e-9189-5d76089c1c03",
+  "lang": "en",
+  "name": "Ballot Broker",
+  "collector_number": "13",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "While voting, you may vote an additional time. (The votes can be for different choices or for the same choice.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "abd78909-72dc-4d36-8990-39995fd071da",
+  "id": "add304ab-7a45-40c4-96eb-e32a285c2a50",
+  "lang": "en",
+  "name": "Custodi Peacekeeper",
+  "collector_number": "14",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.\n{W}, {T}: Tap target creature with power less than or equal to the highest number you noted for cards named Custodi Peacekeeper.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dc25bdde-1c73-4c61-99d8-b772aae278cd",
+  "id": "e29212c9-04e3-4678-be73-f7405a85dadb",
+  "lang": "en",
+  "name": "Custodi Soulcaller",
+  "collector_number": "15",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nWhenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of players you attacked this combat.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Melee"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "80745dea-2335-43fc-9915-f62e0436e73b",
+  "id": "71bf4f19-802d-466a-85f1-2062ae3656a1",
+  "lang": "en",
+  "name": "Lieutenants of the Guard",
+  "collector_number": "16",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Council's dilemma — When this creature enters, starting with you, each player votes for strength or numbers. Put a +1/+1 counter on this creature for each strength vote and create a 1/1 white Soldier creature token for each numbers vote.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Council's dilemma"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "96d88811-d0d8-4c64-b7f2-8304d81c8cfa",
+  "id": "0a7f0d35-b91e-461a-822c-7ae2798ca51a",
+  "lang": "en",
+  "name": "Noble Banneret",
+  "collector_number": "17",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Draft this card face up.\nAs you draft a creature card, you may reveal it, note its name, then turn this card face down.\nAs long as you control one or more creatures with a name you noted for cards named Noble Banneret, this creature and those creatures get +1/+1 and have lifelink.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "180eda7c-fca2-403b-85cd-8ffebaf9f408",
+  "id": "78cef262-c753-4658-b3ec-fec8db47f944",
+  "lang": "en",
+  "name": "Palace Jailer",
+  "collector_number": "18",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhen this creature enters, exile target creature an opponent controls until an opponent becomes the monarch.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d29d3b44-06dd-45dd-bbb2-506a6fce6a8d",
+  "id": "3e002a99-eb2b-4cc3-992e-f3ee42245dba",
+  "lang": "en",
+  "name": "Palace Sentinels",
+  "collector_number": "19",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you become the monarch.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6dd3be81-b6dc-42ee-9e0a-2e39e3f4e793",
+  "id": "2b120f2d-2585-4827-a8c5-d6ecdc8108e5",
+  "lang": "en",
+  "name": "Paliano Vanguard",
+  "collector_number": "20",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Draft this card face up.\nAs you draft a creature card, you may reveal it, note its creature types, then turn this card face down.\nOther creatures you control of a type you noted for cards named Paliano Vanguard get +1/+1.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f1052b21-ba96-499f-b9e6-9dba4ed82e1e",
+  "id": "24447332-4bc5-420d-972c-6d472669cfa3",
+  "lang": "en",
+  "name": "Protector of the Crown",
+  "collector_number": "21",
+  "mana_cost": "{5}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Giant Soldier",
+  "oracle_text": "When this creature enters, you become the monarch.\nAll damage that would be dealt to you is dealt to this creature instead.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d521a329-a53a-4962-810a-2abed80df260",
+  "id": "bb9ad57f-cca2-4717-a951-cbe3c7782efe",
+  "lang": "en",
+  "name": "Recruiter of the Guard",
+  "collector_number": "22",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "7e0cdba8-45e0-4fe5-b440-2d8fcf4d6b2b",
+  "id": "1d95a7dd-2803-4164-8979-d7e8e8085ca2",
+  "lang": "en",
+  "name": "Sanctum Prelate",
+  "collector_number": "23",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "As this creature enters, choose a number.\nNoncreature spells with mana value equal to the chosen number can't be cast.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4d2377fb-ac3b-453b-b632-abe918d72529",
+  "id": "16aebed7-3dd8-4f76-94fc-da3c0e5251ba",
+  "lang": "en",
+  "name": "Spectral Grasp",
+  "collector_number": "24",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature can't attack you or planeswalkers you control.\nEnchanted creature can't block creatures you control.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b50c1dd3-0495-427f-b5a9-9ac44a4554d1",
+  "id": "cd1408a3-ddba-4837-b930-9663c5c83007",
+  "lang": "en",
+  "name": "Throne Warden",
+  "collector_number": "25",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "At the beginning of your end step, if you're the monarch, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "73c0a809-fb0e-4773-a385-a6e32feb03cd",
+  "id": "4084a009-f366-416b-b82d-a762189abf43",
+  "lang": "en",
+  "name": "Wings of the Guard",
+  "collector_number": "26",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Melee"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6b8c69ac-1856-4070-9489-798a6b224268",
+  "id": "0e7466e5-9443-4b38-a7e9-e0d615a35667",
+  "lang": "en",
+  "name": "Arcane Savant",
+  "collector_number": "27",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Before you shuffle your deck to start the game, you may reveal this card from your deck and exile an instant or sorcery card you drafted that isn't in your deck.\nWhen this creature enters, copy a card you exiled with cards named Arcane Savant. You may cast the copy without paying its mana cost.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "efaa1262-b7ac-49ab-831a-d10b59680691",
+  "id": "a3af3351-9457-443c-b31f-a57a2fc9be46",
+  "lang": "en",
+  "name": "Canal Courier",
+  "collector_number": "28",
+  "mana_cost": "{5}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhenever this creature and another creature attack different players, this creature can't be blocked this combat.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e6ad5e92-c1ab-4c91-95ca-1af295e71b23",
+  "id": "c9b27340-eb29-46d1-b7e9-03275df493c2",
+  "lang": "en",
+  "name": "Coveted Peacock",
+  "collector_number": "29",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nWhenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Goad"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a69265b2-0e37-4d86-866e-e4a923233b4d",
+  "id": "9c8a2a5a-cb9b-4582-a453-085da78584f9",
+  "lang": "en",
+  "name": "Expropriate",
+  "collector_number": "30",
+  "mana_cost": "{7}{U}{U}",
+  "cmc": 9.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Council's dilemma — Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile Expropriate.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Council's dilemma"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e3ad9287-ef13-4b66-9df8-b17e15bb4b0f",
+  "id": "ab54f283-92b6-4738-b2cd-fecb43750a4d",
+  "lang": "en",
+  "name": "Illusion of Choice",
+  "collector_number": "31",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "You choose how each player votes this turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5e8c6894-c9ad-4a50-af13-c2d95395c71e",
+  "id": "766150d9-c795-4675-a849-a388e8ae148d",
+  "lang": "en",
+  "name": "Illusionary Informant",
+  "collector_number": "32",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Bird Illusion",
+  "oracle_text": "Draft this card face up.\nDuring the draft, you may turn this card face down. If you do, look at the next card drafted by a player of your choice.\nFlying",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "146de263-fece-4a00-ab67-35dc934165d8",
+  "id": "23eb23e1-388f-4338-a5ed-0646aa602ea6",
+  "lang": "en",
+  "name": "Jeering Homunculus",
+  "collector_number": "33",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Homunculus",
+  "oracle_text": "When this creature enters, you may goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "1fa0f877-e26c-4a26-8c69-4bf8fcdd30b5",
+  "id": "990b343b-70a6-46d0-abae-f5faae75816a",
+  "lang": "en",
+  "name": "Keeper of Keys",
+  "collector_number": "34",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Rogue Mutant",
+  "oracle_text": "When this creature enters, you become the monarch.\nAt the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dfeb1d36-d1d9-43dd-a79f-a98560676bb3",
+  "id": "1fe7a4f0-d677-4ae2-883c-eb46d0999584",
+  "lang": "en",
+  "name": "Messenger Jays",
+  "collector_number": "35",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\nCouncil's dilemma — When this creature enters, starting with you, each player votes for feather or quill. Put a +1/+1 counter on this creature for each feather vote and draw a card for each quill vote. For each card drawn this way, discard a card.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Council's dilemma"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9a6d8d37-fcf9-4974-89f5-3500e9da3518",
+  "id": "7b7cf6ee-55a9-4ce0-8653-b2fd6f820753",
+  "lang": "en",
+  "name": "Skittering Crustacean",
+  "collector_number": "36",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Crab",
+  "oracle_text": "{6}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has hexproof. (It can't be the target of spells or abilities your opponents control.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d5fc017a-7517-4737-ad5b-cc45f1e139ea",
+  "id": "2b6b39d3-b98f-4e52-bf67-a0782b175f55",
+  "lang": "en",
+  "name": "Spire Phantasm",
+  "collector_number": "37",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Gargoyle Illusion",
+  "oracle_text": "Reveal this card as you draft it. The next time a player drafts a card from this booster pack, guess that card's name. Then that player reveals the drafted card.\nFlying\nWhen this creature enters, if you guessed correctly for a card named Spire Phantasm, draw a card.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a7ff1b64-8eab-4309-892c-17a619cd302e",
+  "id": "3344c1ea-e8b2-481e-b9eb-604c87e34925",
+  "lang": "en",
+  "name": "Stunt Double",
+  "collector_number": "38",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "oracle_text": "Flash\nYou may have this creature enter as a copy of any creature on the battlefield.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6ca0078f-d6b5-4643-b801-e7a98706f21c",
+  "id": "632122b0-6525-4b41-840f-4fd5bea2f0ea",
+  "lang": "en",
+  "name": "Archdemon of Paliano",
+  "collector_number": "39",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Draft this card face up.\nAs long as this card is face up during the draft, you can't look at booster packs and must draft cards at random. After you draft three cards this way, turn this card face down. (You may look at cards as you draft them.)\nFlying",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c2902f4f-b40e-49f7-8ab0-5b6a70021482",
+  "id": "051830bb-1baa-4c11-9177-efcd908fbcaf",
+  "lang": "en",
+  "name": "Capital Punishment",
+  "collector_number": "40",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Council's dilemma — Starting with you, each player votes for death or taxes. Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Council's dilemma"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "0d95ee14-9ff0-4d7f-be56-361a500ce36f",
+  "id": "8c4306e0-afdb-4911-9dae-7ea7e6ad9a0a",
+  "lang": "en",
+  "name": "Custodi Lich",
+  "collector_number": "41",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie Cleric",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhenever you become the monarch, target player sacrifices a creature of their choice.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "293c6f8f-9e6b-4267-a15d-1d5ce95fb5b4",
+  "id": "879ed5df-626f-48c7-ba77-7ebbc2ef4721",
+  "lang": "en",
+  "name": "Deadly Designs",
+  "collector_number": "42",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "{2}: Put a plot counter on this enchantment. Any player may activate this ability.\nWhen there are five or more plot counters on this enchantment, sacrifice it. If you do, destroy up to two target creatures.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8301de9f-3082-400f-92d4-553536f79f49",
+  "id": "7e38aafe-d89f-412d-b7b5-1060bff51c6e",
+  "lang": "en",
+  "name": "Garrulous Sycophant",
+  "collector_number": "43",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Advisor",
+  "oracle_text": "At the beginning of your end step, if you're the monarch, each opponent loses 1 life and you gain 1 life.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e4ab5ee4-4683-4219-9e15-31975e69efbb",
+  "id": "413bec4e-e2ce-46f1-b038-6e359cd78b53",
+  "lang": "en",
+  "name": "Marchesa's Decree",
+  "collector_number": "44",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, you become the monarch.\nWhenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "db8e3c05-12d6-41f6-8cc7-e64c863fca58",
+  "id": "07f56287-91e0-418f-8b57-35c6c30cee33",
+  "lang": "en",
+  "name": "Regicide",
+  "collector_number": "45",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal this card as you draft it. The player to your right chooses a color, you choose another color, then the player to your left chooses a third color.\nDestroy target creature that's one or more of the colors chosen as you drafted cards named Regicide.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "658f5cfb-326d-4da9-a39b-2ecd393a1f54",
+  "id": "e50f5505-fcbb-4a84-bcf6-950362d83201",
+  "lang": "en",
+  "name": "Sinuous Vermin",
+  "collector_number": "46",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Rat Horror",
+  "oracle_text": "{3}{B}{B}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has menace. (It can't be blocked except by two or more creatures.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dc90b4aa-ba5e-4188-939d-b3920bd9ab0d",
+  "id": "b10ce284-c994-429c-ad61-ffe1ca88d691",
+  "lang": "en",
+  "name": "Smuggler Captain",
+  "collector_number": "47",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Pirate",
+  "oracle_text": "Draft this card face up.\nAs you draft a card, you may reveal it, note its name, then turn this card face down.\nWhen this creature enters, you may search your library for a card with a name you noted for cards named Smuggler Captain, reveal it, put it into your hand, then shuffle.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
+  "id": "2e4829c6-50d4-4602-af78-59249486a97c",
+  "lang": "en",
+  "name": "Thorn of the Black Rose",
+  "collector_number": "48",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Assassin",
+  "oracle_text": "Deathtouch\nWhen this creature enters, you become the monarch.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "fc80380c-7d75-4556-aaf2-bf7b2c757e75",
+  "id": "534c652a-2345-48d5-bd78-33f91ed914b4",
+  "lang": "en",
+  "name": "Besmirch",
+  "collector_number": "49",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Until end of turn, gain control of target creature and it gains haste. Untap and goad that creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "fece36a3-deb6-4fef-a456-b6514056bfd2",
+  "id": "0babeae3-79fe-4d04-b496-e3dc7fa2ad60",
+  "lang": "en",
+  "name": "Crown-Hunter Hireling",
+  "collector_number": "50",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ogre Mercenary",
+  "oracle_text": "When this creature enters, you become the monarch.\nThis creature can't attack unless defending player is the monarch.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "09947592-1730-4c1c-bfa5-be53a68d6919",
+  "id": "8afe85a2-1947-4dd5-98f8-d7ff8df088a1",
+  "lang": "en",
+  "name": "Deputized Protester",
+  "collector_number": "51",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Melee",
+   "Menace"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8ddbb63c-7f52-431b-bb82-e020b1c3749a",
+  "id": "4d76b91e-e79c-4c7e-ae3c-2b27b7e871ef",
+  "lang": "en",
+  "name": "Garbage Fire",
+  "collector_number": "52",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.\nGarbage Fire deals damage to target creature equal to the highest number you noted for cards named Garbage Fire.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9336a62c-f2f9-45a8-bf69-86060aa0ce59",
+  "id": "eac5c565-1553-4be1-a289-6189e07460a0",
+  "lang": "en",
+  "name": "Goblin Racketeer",
+  "collector_number": "53",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin Rogue",
+  "oracle_text": "Whenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "80788290-1569-4c7f-b263-b4da7b31a9d1",
+  "id": "075cd558-2557-409a-8244-2de65664be53",
+  "lang": "en",
+  "name": "Grenzo, Havoc Raiser",
+  "collector_number": "54",
+  "mana_cost": "{R}{R}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Goblin Rogue",
+  "oracle_text": "Whenever a creature you control deals combat damage to a player, choose one —\n• Goad target creature that player controls.\n• Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Goad"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3ed4ee5c-91da-41a3-894c-6181496ec955",
+  "id": "8b29a4ae-0dcc-4cdd-a5f7-d0f6555c6052",
+  "lang": "en",
+  "name": "Grenzo's Ruffians",
+  "collector_number": "55",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Goblin",
+  "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nWhenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Melee"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6ea507d3-2b8d-4f08-824c-0de0ae214da5",
+  "id": "0f17be2c-f8c7-41b3-b8fa-30b9e4e826c9",
+  "lang": "en",
+  "name": "Pyretic Hunter",
+  "collector_number": "56",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elemental Cat",
+  "oracle_text": "Reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.\nMenace (This creature can't be blocked except by two or more creatures.)\nThis creature enters with X +1/+1 counters on it, where X is the highest number you noted for cards named Pyretic Hunter.",
+  "power": "0",
+  "toughness": "0",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Menace"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c0ce54a1-14a1-45f3-91d0-c57b581afc63",
+  "id": "86f74736-0557-4b73-a8ad-5abaa34ccd94",
+  "lang": "en",
+  "name": "Skyline Despot",
+  "collector_number": "57",
+  "mana_cost": "{5}{R}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying\nWhen this creature enters, you become the monarch.\nAt the beginning of your upkeep, if you're the monarch, create a 5/5 red Dragon creature token with flying.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f0881756-de74-43b1-a9fe-c2fde93faf5a",
+  "id": "1b9510b8-6601-4116-8713-ff7649c000eb",
+  "lang": "en",
+  "name": "Subterranean Tremors",
+  "collector_number": "58",
+  "mana_cost": "{X}{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Subterranean Tremors deals X damage to each creature without flying. If X is 4 or more, destroy all artifacts. If X is 8 or more, create an 8/8 red Lizard creature token.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f343e5c8-7c43-4c97-b922-2002c7ab51ab",
+  "id": "f6d3334c-7cf6-4e50-bece-d1ce462cfce8",
+  "lang": "en",
+  "name": "Volatile Chimera",
+  "collector_number": "59",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elemental Chimera",
+  "oracle_text": "Before you shuffle your deck to start the game, you may reveal this card from your deck and exile three or more creature cards you drafted that aren't in your deck.\n{1}{R}: Choose a card at random you exiled with cards named Volatile Chimera. This creature becomes a copy of that card, except it has this ability.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "70ff487d-96b3-4322-9975-59bf3c6b517f",
+  "id": "e5e8f955-4fa5-4d57-ac77-2a7be95ed4ad",
+  "lang": "en",
+  "name": "Animus of Predation",
+  "collector_number": "60",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "Draft this card face up.\nAs you draft a card, you may remove it from the draft face up. (It isn't in your card pool.)\nIf you removed a creature card with flying from the draft with cards named Animus of Predation, this creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "65bc4f8a-3226-4648-862b-3f62736ff1ae",
+  "id": "dec6181f-c8bc-4858-912a-181b423185cd",
+  "lang": "en",
+  "name": "Borderland Explorer",
+  "collector_number": "61",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "When this creature enters, each player may discard a card. Each player who discarded a card this way may search their library for a basic land card, reveal it, put it into their hand, then shuffle.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "da81d8ad-b2f8-4d7c-bc41-749c95c967b5",
+  "id": "c62f25d9-7eb2-491e-ba7b-b71e49ee87b4",
+  "lang": "en",
+  "name": "Caller of the Untamed",
+  "collector_number": "62",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "Before you shuffle your deck to start the game, you may reveal this card from your deck and exile a creature card you drafted that isn't in your deck.\n{X}, {T}: Create a token that's a copy of a card you exiled with cards named Caller of the Untamed. X is the mana value of that card.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b6d65fa3-26a9-44b2-a93d-a295bd080729",
+  "id": "23be85ac-2d9c-4261-aa55-4421e4a35d8b",
+  "lang": "en",
+  "name": "Domesticated Hydra",
+  "collector_number": "63",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Hydra",
+  "oracle_text": "{X}{G}{G}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has trample.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "27b0bd3f-2c11-474a-8512-fe035a514905",
+  "id": "3d7ee777-6113-43f8-883e-c7569eefb872",
+  "lang": "en",
+  "name": "Entourage of Trest",
+  "collector_number": "64",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Soldier",
+  "oracle_text": "When this creature enters, you become the monarch.\nThis creature can block an additional creature each combat as long as you're the monarch.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ae8dffde-e59f-4f4f-8e7f-e7dc34f62e92",
+  "id": "27bcf935-6e35-41bc-b1eb-6ec92b1647d5",
+  "lang": "en",
+  "name": "Fang of the Pack",
+  "collector_number": "65",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Wolf",
+  "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nAt the beginning of combat on your turn, another target creature you control gains melee until end of turn. (If a creature has multiple instances of melee, each triggers separately.)",
+  "power": "5",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Melee"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8fedb2c2-fb13-4af1-b85e-714832562da7",
+  "id": "d41deffe-766f-4a46-8552-73483adc0cfb",
+  "lang": "en",
+  "name": "Leovold's Operative",
+  "collector_number": "66",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Elf Rogue",
+  "oracle_text": "Draft this card face up.\nAs you draft a card, you may draft an additional card from that booster pack. If you do, turn this card face down, then pass the next booster pack without drafting a card from it. (You may look at that booster pack.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d91dd07a-93e1-4f88-b5f1-faa56df70ed0",
+  "id": "e7b2b659-2689-4de0-aa07-2568b45f86a8",
+  "lang": "en",
+  "name": "Menagerie Liberator",
+  "collector_number": "67",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Trample\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample",
+   "Melee"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "189b7c2b-81df-41c3-94ae-6b32dbd48cec",
+  "id": "a98ce3fa-d607-4975-89b5-6c7ed9bd1185",
+  "lang": "en",
+  "name": "Orchard Elemental",
+  "collector_number": "68",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Council's dilemma — When this creature enters, starting with you, each player votes for sprout or harvest. Put two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Council's dilemma"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "797c2b1c-c373-4735-b397-f561559c7c61",
+  "id": "644e5b24-394a-43f1-8384-186d6108f540",
+  "lang": "en",
+  "name": "Regal Behemoth",
+  "collector_number": "69",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample\nWhen this creature enters, you become the monarch.\nWhenever you tap a land for mana while you're the monarch, add an additional one mana of any color.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Trample"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "1d725121-e50c-42f0-9128-56802f07c89e",
+  "id": "99a3e619-fbdb-406c-9f21-eb582cb878c0",
+  "lang": "en",
+  "name": "Selvala, Heart of the Wilds",
+  "collector_number": "70",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Scout",
+  "oracle_text": "Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.\n{G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9d2aea05-f55c-4355-950f-bfdc4e985e80",
+  "id": "85d6e48e-3d26-4915-9739-25edbd80bdf1",
+  "lang": "en",
+  "name": "Selvala's Stampede",
+  "collector_number": "71",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Council's dilemma"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c2153f2b-4a9f-40b6-8862-0e4143686c8c",
+  "id": "c940f17e-7ddd-4a1a-8d6b-a012ced97cf9",
+  "lang": "en",
+  "name": "Splitting Slime",
+  "collector_number": "72",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "{4}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, create a token that's a copy of this creature. (The token has no counters and isn't monstrous.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "de23275e-e9c1-4151-aed8-f79ead03d5d4",
+  "id": "e7e1443c-2790-40a0-b5fc-c3b1b710f650",
+  "lang": "en",
+  "name": "Adriana, Captain of the Guard",
+  "collector_number": "73",
+  "mana_cost": "{3}{R}{W}",
+  "cmc": 5.0,
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nOther creatures you control have melee. (If a creature has multiple instances of melee, each triggers separately.)",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Melee"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "add0f7e7-8990-4fd1-8ac7-8115f7802912",
+  "id": "ad30aec2-cb67-4c92-9694-d33bef1884ee",
+  "lang": "en",
+  "name": "Daretti, Ingenious Iconoclast",
+  "collector_number": "74",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "type_line": "Legendary Planeswalker — Daretti",
+  "oracle_text": "+1: Create a 1/1 colorless Construct artifact creature token with defender.\n−1: You may sacrifice an artifact. If you do, destroy target artifact or creature.\n−6: Choose target artifact card in a graveyard or artifact on the battlefield. Create three tokens that are copies of it.",
+  "loyalty": "3",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5e4c81b9-a31e-45e6-983f-30f11b8a05c0",
+  "id": "e969921c-251a-4469-9578-e243d37dc9a7",
+  "lang": "en",
+  "name": "Kaya, Ghost Assassin",
+  "collector_number": "75",
+  "mana_cost": "{2}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Kaya",
+  "oracle_text": "0: Exile Kaya or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of your next upkeep. You lose 2 life.\n−1: Each opponent loses 2 life and you gain 2 life.\n−2: Each opponent discards a card and you draw a card.",
+  "loyalty": "5",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9dbfa01b-ce7e-4dd1-9257-0c89b831f477",
+  "id": "bfb6ba17-6bc0-4626-a604-8b32618a54c5",
+  "lang": "en",
+  "name": "Knights of the Black Rose",
+  "collector_number": "76",
+  "mana_cost": "{3}{W}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhenever an opponent becomes the monarch, if you were the monarch as the turn began, that player loses 2 life and you gain 2 life.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d5d91377-fd66-4dbe-a092-07f2ea379ca7",
+  "id": "49bb0ad3-1082-41f1-82a4-52a4006cc9b6",
+  "lang": "en",
+  "name": "Leovold, Emissary of Trest",
+  "collector_number": "77",
+  "mana_cost": "{B}{G}{U}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Elf Advisor",
+  "oracle_text": "Each opponent can't draw more than one card each turn.\nWhenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf",
+  "id": "03f4341c-088b-4f35-b82b-3d98d8a93de4",
+  "lang": "en",
+  "name": "Queen Marchesa",
+  "collector_number": "78",
+  "mana_cost": "{1}{R}{W}{B}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Assassin",
+  "oracle_text": "Deathtouch, haste\nWhen Queen Marchesa enters, you become the monarch.\nAt the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Haste",
+   "Deathtouch"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4d94f5bd-42c6-4d15-a693-8be189ec3746",
+  "id": "c0fd4069-5860-42f5-9f7f-e07f1d4ff0b3",
+  "lang": "en",
+  "name": "Spy Kit",
+  "collector_number": "79",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name.\nEquip {2}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9684447a-5955-4bc7-8ad0-8bb8b316873b",
+  "id": "22766d81-21ca-429a-b2e2-fdb338a33aa4",
+  "lang": "en",
+  "name": "Throne of the High City",
+  "collector_number": "80",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}, Sacrifice this land: You become the monarch.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3819daab-fe35-4f99-9282-47bd05c7fcd6",
+  "id": "8aa75e82-140a-4986-aac6-464c34eb2483",
+  "lang": "en",
+  "name": "Affa Guard Hound",
+  "collector_number": "81",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Dog",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, target creature gets +0/+3 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+  "id": "91d10f3f-1d5b-49bf-8df0-22bb8ba2b279",
+  "lang": "en",
+  "name": "Disenchant",
+  "collector_number": "82",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target artifact or enchantment.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a30907c0-fbde-4fd3-a8c7-f304305fcea7",
+  "id": "1fba63ba-4585-4c2b-9fef-9738852f4efb",
+  "lang": "en",
+  "name": "Doomed Traveler",
+  "collector_number": "83",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2fbb6703-3517-4117-9ca4-45e90a6216ce",
+  "id": "fa19fe94-0302-4d08-9821-fa0db722048a",
+  "lang": "en",
+  "name": "Faith's Reward",
+  "collector_number": "84",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8104a51d-f07b-45d6-aaa7-c6386d6de8bf",
+  "id": "c11eb854-4c03-4abd-aaf1-9718608a34b3",
+  "lang": "en",
+  "name": "Ghostly Possession",
+  "collector_number": "85",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nEnchanted creature has flying.\nPrevent all combat damage that would be dealt to and dealt by enchanted creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e828b189-0e8f-43b8-b909-4c23e742e028",
+  "id": "6ef870ec-5dc4-4d50-8d8f-31839758fa57",
+  "lang": "en",
+  "name": "Ghostly Prison",
+  "collector_number": "86",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c4c0a391-4549-4041-bc6d-09f8b756868e",
+  "id": "4db35e37-3634-4238-aa64-a826f41d8ee6",
+  "lang": "en",
+  "name": "Gleam of Resistance",
+  "collector_number": "87",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Creatures you control get +1/+2 until end of turn. Untap those creatures.\nBasic landcycling {1}{W} ({1}{W}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
+  "id": "8ddc35b7-6ed8-4401-8e97-1a44b89fad81",
+  "lang": "en",
+  "name": "Gods Willing",
+  "collector_number": "88",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e133605f-9227-42c4-afe9-6613ab095433",
+  "id": "df091618-cef7-469b-aff5-27cad917616f",
+  "lang": "en",
+  "name": "Guardian of the Gateless",
+  "collector_number": "89",
+  "mana_cost": "{4}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nThis creature can block any number of creatures.\nWhenever this creature blocks, it gets +1/+1 until end of turn for each creature it's blocking.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "37429f88-e29b-4b1b-90fd-23a04d703c0a",
+  "id": "797b0779-8a2c-4f24-9447-f039ac9d6aa5",
+  "lang": "en",
+  "name": "Hail of Arrows",
+  "collector_number": "90",
+  "mana_cost": "{X}{W}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Hail of Arrows deals X damage divided as you choose among any number of target attacking creatures.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dcaaddee-00b1-495c-9161-40c91c900aac",
+  "id": "94389b94-1514-44d1-b19b-7be104db9bba",
+  "lang": "en",
+  "name": "Hallowed Burial",
+  "collector_number": "91",
+  "mana_cost": "{3}{W}{W}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put all creatures on the bottom of their owners' libraries.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b34449d1-eab2-4be1-8351-568dc5ced7c3",
+  "id": "a870b8ee-8ca9-42d0-96bb-b297aa989d14",
+  "lang": "en",
+  "name": "Hollowhenge Spirit",
+  "collector_number": "92",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhen this creature enters, remove target attacking or blocking creature from combat.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "954aaaa7-c3c1-4696-9ace-bcb5359b1709",
+  "id": "489f192f-0d8a-468b-94f5-67a937e5028e",
+  "lang": "en",
+  "name": "Hundred-Handed One",
+  "collector_number": "93",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "Vigilance\n{3}{W}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has reach and can block an additional ninety-nine creatures each combat.",
+  "power": "3",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Monstrosity"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e1ce32c7-a882-4d3a-9fd6-e5e2943382fb",
+  "id": "1977d0d0-a7cc-48b8-ab61-199de54fb591",
+  "lang": "en",
+  "name": "Kill Shot",
+  "collector_number": "94",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target attacking creature.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2c5c8250-1860-42a1-a335-071f54830d37",
+  "id": "51b2136c-392c-436d-9263-b3236adc4a10",
+  "lang": "en",
+  "name": "Pariah",
+  "collector_number": "95",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAll damage that would be dealt to you is dealt to enchanted creature instead.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+  "id": "8e189b1e-e5d9-44f0-afc7-0b7358fc161b",
+  "lang": "en",
+  "name": "Raise the Alarm",
+  "collector_number": "96",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ad470afc-d1a5-4e64-8192-fb6308ed9bfe",
+  "id": "9a2b2de2-7427-42df-b6ad-b159a0f6a13a",
+  "lang": "en",
+  "name": "Reviving Dose",
+  "collector_number": "97",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "You gain 3 life.\nDraw a card.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "30cd69a8-7893-4075-94ca-04450ff821d3",
+  "id": "6ec99c18-d579-4a17-bce9-38a456fb8c9e",
+  "lang": "en",
+  "name": "Spirit of the Hearth",
+  "collector_number": "98",
+  "mana_cost": "{4}{W}{W}",
+  "cmc": 6.0,
+  "type_line": "Creature — Cat Spirit",
+  "oracle_text": "Flying\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c643cfe1-5844-4eb1-b1f5-028382411773",
+  "id": "e0494fcd-ec49-43fd-b83f-60aba735bd69",
+  "lang": "en",
+  "name": "Wild Griffin",
+  "collector_number": "99",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Creature — Griffin",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b3ef64ad-a57e-44d9-9797-3f479741c497",
+  "id": "6cbfac9f-1935-4526-8dfa-9a535ff14950",
+  "lang": "en",
+  "name": "Windborne Charge",
+  "collector_number": "100",
+  "mana_cost": "{2}{W}{W}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Two target creatures you control each get +2/+2 and gain flying until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d820ddf4-315d-470a-8d66-663a76a240c6",
+  "id": "f0b97681-4483-462b-ae9e-47ccb7900f3c",
+  "lang": "en",
+  "name": "Zealous Strike",
+  "collector_number": "101",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+2 and gains first strike until end of turn.",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "03ce87f1-cdda-4121-8c0a-988642053055",
+  "id": "f01c9fe7-35a4-4f64-b527-5311872b13fd",
+  "lang": "en",
+  "name": "Bonds of Quicksilver",
+  "collector_number": "102",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nEnchanted creature doesn't untap during its controller's untap step.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "86fd8f95-0f1c-42c0-a63e-567c59ce89c4",
+  "id": "41bd76f3-299d-4bc0-a603-2cc7db7dac7b",
+  "lang": "en",
+  "name": "Caller of Gales",
+  "collector_number": "103",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "{1}{U}, {T}: Target creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d38a33ae-59d1-4d08-8e14-5fa5a8c3762d",
+  "id": "5f2f76f9-b883-42e1-bd74-71934e15b973",
+  "lang": "en",
+  "name": "Cloaked Siren",
+  "collector_number": "104",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Siren",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying",
+   "Flash"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3edac7df-2a88-4718-865e-703dff9c972e",
+  "id": "0df0e2eb-753a-4dd1-8b08-f741683e089d",
+  "lang": "en",
+  "name": "Covenant of Minds",
+  "collector_number": "105",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Reveal the top three cards of your library. Target opponent may choose to put those cards into your hand. If they don't, put those cards into your graveyard and draw five cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3c939ea6-68b7-4965-b1d3-af1d3dc79778",
+  "id": "5160ab7d-16c7-4e8f-bbec-38424c4b5a89",
+  "lang": "en",
+  "name": "Deceiver Exarch",
+  "collector_number": "106",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Creature — Phyrexian Cleric",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, choose one —\n• Untap target permanent you control.\n• Tap target permanent an opponent controls.",
+  "power": "1",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flash"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ee3d1f44-e0ca-4ce9-be76-4b675a115156",
+  "id": "b362151e-4ad6-4ae9-91e5-0e4a69d53ca5",
+  "lang": "en",
+  "name": "Desertion",
+  "collector_number": "107",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. If an artifact or creature spell is countered this way, put that card onto the battlefield under your control instead of into its owner's graveyard.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5c828a5e-10ae-4f63-86fd-2f160af43cc3",
+  "id": "95b57eec-ecb3-408c-b938-7d3a34602cc5",
+  "lang": "en",
+  "name": "Dismiss",
+  "collector_number": "108",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+  "id": "ae04d500-5b2d-4661-bbd2-66cf29456b2b",
+  "lang": "en",
+  "name": "Divination",
+  "collector_number": "109",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b36271cb-cda2-434a-a580-6050dc460409",
+  "id": "4309c38b-5e88-4bd2-8b8a-5193e607fecf",
+  "lang": "en",
+  "name": "Fleeting Distraction",
+  "collector_number": "110",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -1/-0 until end of turn.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "732b1314-68bb-4d3d-9f3f-7e66e763caf5",
+  "id": "fe153c49-da2d-42b0-a6d1-77508b0fe8a9",
+  "lang": "en",
+  "name": "Followed Footsteps",
+  "collector_number": "111",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Enchant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4d5a970b-dd36-4871-a2aa-36ba21917cdf",
+  "id": "55e240e7-d7b3-4fce-9acd-48b6a3bf2a80",
+  "lang": "en",
+  "name": "Into the Void",
+  "collector_number": "112",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return up to two target creatures to their owners' hands.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "38cfe4a0-6ead-435b-9f86-928205c0a52c",
+  "id": "958cdaca-60f7-4c26-ae28-bdc41bb59a84",
+  "lang": "en",
+  "name": "Kami of the Crescent Moon",
+  "collector_number": "113",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Spirit",
+  "oracle_text": "At the beginning of each player's draw step, that player draws an additional card.",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "67362406-b1ca-49e2-800d-9050bfe8742a",
+  "id": "30414f22-7f4e-4357-94b8-882b6d37ab02",
+  "lang": "en",
+  "name": "Merfolk Looter",
+  "collector_number": "114",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "{T}: Draw a card, then discard a card.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "381eb146-879e-473c-b628-65f6c0814a29",
+  "id": "92ad1471-96d2-4d61-9695-5f2daf122353",
+  "lang": "en",
+  "name": "Merfolk Skyscout",
+  "collector_number": "115",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Merfolk Scout",
+  "oracle_text": "Flying\nWhenever this creature attacks or blocks, untap target permanent.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f2933616-211b-4d3f-8064-2be61c26079a",
+  "id": "25004cf2-f888-4714-8d26-6bd1b6fd3154",
+  "lang": "en",
+  "name": "Mnemonic Wall",
+  "collector_number": "116",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Wall",
+  "oracle_text": "Defender\nWhen this creature enters, you may return target instant or sorcery card from your graveyard to your hand.",
+  "power": "0",
+  "toughness": "4",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "id": "3d5e6fdf-022a-480d-96fc-bfadbf7ee5f6",
+  "lang": "en",
+  "name": "Negate",
+  "collector_number": "117",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "43d7fcf3-acc2-4e9b-a466-c73b1b6c58af",
+  "id": "43ab3ff8-91b0-437c-9c4b-e9c103074da4",
+  "lang": "en",
+  "name": "Omenspeaker",
+  "collector_number": "118",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": "1",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6f7ef1d1-c441-41ba-b7d6-6b7727ffcf04",
+  "id": "4dc7777b-6e9e-4889-91da-fb5283340fa1",
+  "lang": "en",
+  "name": "Repulse",
+  "collector_number": "119",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.\nDraw a card.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "56956afd-db53-4542-816b-490c8b0bbcf7",
+  "id": "94b4800c-8a10-4883-a83b-9b1752b163d1",
+  "lang": "en",
+  "name": "Serum Visions",
+  "collector_number": "120",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card. Scry 2.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+  "id": "fa7b7897-36e0-415a-8bb7-602886164852",
+  "lang": "en",
+  "name": "Show and Tell",
+  "collector_number": "121",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "1c9cf20c-51e4-4a87-b9f8-231b6baf5d6b",
+  "id": "946afb3c-cc52-4603-b93b-a8f41a4b81cf",
+  "lang": "en",
+  "name": "Sphinx of Magosi",
+  "collector_number": "122",
+  "mana_cost": "{3}{U}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Creature — Sphinx",
+  "oracle_text": "Flying\n{2}{U}: Draw a card, then put a +1/+1 counter on this creature.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a30724f0-d174-408e-8baf-4bba3cbc45b5",
+  "id": "e10a2beb-81d5-49d5-b76c-23c843ae53de",
+  "lang": "en",
+  "name": "Traumatic Visions",
+  "collector_number": "123",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.\nBasic landcycling {1}{U} ({1}{U}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "169e415a-9ff6-43bb-bb68-fc49e69f95a8",
+  "id": "2c074399-36e9-41f7-918e-5fae267e9da2",
+  "lang": "en",
+  "name": "Vaporkin",
+  "collector_number": "124",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c1b8cfe9-e8fc-4321-94ce-86ab1f1ae2d0",
+  "id": "7e50384b-7b06-4e59-8d70-c03a61ff64aa",
+  "lang": "en",
+  "name": "Vertigo Spawn",
+  "collector_number": "125",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Illusion",
+  "oracle_text": "Defender\nWhenever this creature blocks a creature, tap that creature. That creature doesn't untap during its controller's next untap step.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "04ea7e88-7ea5-4b4c-9a7c-2a6ac0bc0682",
+  "id": "e319956e-982b-4bba-829a-67bf4ef79d74",
+  "lang": "en",
+  "name": "Absorb Vis",
+  "collector_number": "126",
+  "mana_cost": "{6}{B}",
+  "cmc": 7.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player loses 4 life and you gain 4 life.\nBasic landcycling {1}{B} ({1}{B}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6a125750-2b8c-4f9d-8173-ac8d14c91ddb",
+  "id": "acffe5ea-2d74-4b77-ac2c-e2ac86719f2d",
+  "lang": "en",
+  "name": "Altar's Reap",
+  "collector_number": "127",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2da5aa33-3794-4f83-936c-9d8640833d86",
+  "id": "bb24d265-5757-4d77-b2c7-47460d24d5e0",
+  "lang": "en",
+  "name": "Avatar of Woe",
+  "collector_number": "128",
+  "mana_cost": "{6}{B}{B}",
+  "cmc": 8.0,
+  "type_line": "Creature — Avatar",
+  "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+  "power": "6",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Fear"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "98f9619e-585f-486f-b143-fb42085eb583",
+  "id": "c081f3e2-e4e6-4ef5-9969-64aca9c11413",
+  "lang": "en",
+  "name": "Blood-Toll Harpy",
+  "collector_number": "129",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Harpy",
+  "oracle_text": "Flying\nWhen this creature enters, each player loses 1 life.",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c650a7bc-e350-44a0-a698-d4a233d66156",
+  "id": "8cdf34d3-0969-4a08-93e7-eb4dcea63e29",
+  "lang": "en",
+  "name": "Child of Night",
+  "collector_number": "130",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Lifelink",
+  "power": "2",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a636b62a-340b-444d-9161-f6d3367b745c",
+  "id": "94f60752-783e-4bec-b18e-ba7f87e36521",
+  "lang": "en",
+  "name": "Death Wind",
+  "collector_number": "131",
+  "mana_cost": "{X}{B}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets -X/-X until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "14589b6b-1814-46f9-a364-83cc15dacac2",
+  "id": "7cff6d24-4aeb-4b6c-b193-0c470fc4badf",
+  "lang": "en",
+  "name": "Diabolic Tutor",
+  "collector_number": "132",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "7c179e54-3beb-4761-bddf-41fa98b082db",
+  "id": "cc7b0442-d7d0-47db-bcfe-09637c3e7523",
+  "lang": "en",
+  "name": "Driver of the Dead",
+  "collector_number": "133",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "When this creature dies, return target creature card with mana value 2 or less from your graveyard to the battlefield.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "46027ca0-9d06-42b3-8012-124861c6b558",
+  "id": "3185eeac-39ae-4e6e-bfdd-4b8edd984af1",
+  "lang": "en",
+  "name": "Farbog Boneflinger",
+  "collector_number": "134",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Zombie",
+  "oracle_text": "When this creature enters, target creature gets -2/-2 until end of turn.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a653ac26-e9c9-4319-88f6-c83cc64d3bdb",
+  "id": "5da1371f-8888-4428-b3f4-d8f07e12f91b",
+  "lang": "en",
+  "name": "Festergloom",
+  "collector_number": "135",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Nonblack creatures get -1/-1 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4b1bf05e-753e-4350-a913-894cf3cecc0c",
+  "id": "73b21f2e-d0f0-45fc-88aa-d501aa84431c",
+  "lang": "en",
+  "name": "Fleshbag Marauder",
+  "collector_number": "136",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "type_line": "Creature — Zombie Warrior",
+  "oracle_text": "When this creature enters, each player sacrifices a creature of their choice.",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "733cfc16-9a16-41e2-b36e-3d7a546c67f0",
+  "id": "edb0546f-f893-460c-8af4-79b24c373ebe",
+  "lang": "en",
+  "name": "Guul Draz Specter",
+  "collector_number": "137",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Specter",
+  "oracle_text": "Flying\nThis creature gets +3/+3 as long as an opponent has no cards in hand.\nWhenever this creature deals combat damage to a player, that player discards a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5987ce77-10ad-4871-900a-5a005fcf4955",
+  "id": "7008d740-e22b-4462-868b-dc3b08d11ff4",
+  "lang": "en",
+  "name": "Harvester of Souls",
+  "collector_number": "138",
+  "mana_cost": "{4}{B}{B}",
+  "cmc": 6.0,
+  "type_line": "Creature — Demon",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever another nontoken creature dies, you may draw a card.",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Deathtouch"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d6850616-7db5-4141-9ab0-ae8d1f08114f",
+  "id": "6f9ad410-0de3-46d7-9c26-34b3f388a6d6",
+  "lang": "en",
+  "name": "Infest",
+  "collector_number": "139",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "All creatures get -2/-2 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "395611fa-aec2-4c9e-92c3-70cf95cc00f4",
+  "id": "56995b84-2307-4955-9c7c-dc4f04acdc07",
+  "lang": "en",
+  "name": "Inquisition of Kozilek",
+  "collector_number": "140",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose a nonland card from it with mana value 3 or less. That player discards that card.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3aa58e5a-1b5e-4fb3-bf2d-9bad8126b6e6",
+  "id": "aa8d2ece-9639-4384-8284-27a1b0475228",
+  "lang": "en",
+  "name": "Keepsake Gorgon",
+  "collector_number": "141",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Gorgon",
+  "oracle_text": "Deathtouch\n{5}{B}{B}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nWhen this creature becomes monstrous, destroy target non-Gorgon creature an opponent controls.",
+  "power": "2",
+  "toughness": "5",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Monstrosity",
+   "Deathtouch"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d4a61685-7149-4d14-bc17-85b060945687",
+  "id": "cfe2e536-cd2e-443a-95e5-357c9158a208",
+  "lang": "en",
+  "name": "Mausoleum Turnkey",
+  "collector_number": "142",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ogre Rogue",
+  "oracle_text": "When this creature enters, return target creature card of an opponent's choice from your graveyard to your hand.",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+  "id": "1cde89d1-b789-4bd6-8dcb-856b525f775f",
+  "lang": "en",
+  "name": "Murder",
+  "collector_number": "143",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ee579a32-a048-4335-b966-231ba731cdea",
+  "id": "c87d2e75-aa91-4657-b8c0-c399ff9331e0",
+  "lang": "en",
+  "name": "Phyrexian Arena",
+  "collector_number": "144",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your upkeep, you draw a card and lose 1 life.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6125f993-970c-469a-b557-23d4dc6684f4",
+  "id": "2503fe09-5b18-4bff-9431-1de4c161cafe",
+  "lang": "en",
+  "name": "Public Execution",
+  "collector_number": "145",
+  "mana_cost": "{5}{B}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "cbc9c731-181a-4f00-a7b0-eb7e56eac2ea",
+  "id": "1aff9185-0207-47cf-a275-ff1713941da8",
+  "lang": "en",
+  "name": "Raise Dead",
+  "collector_number": "146",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card from your graveyard to your hand.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "920445ab-0ac2-4de7-bc1c-f5e58eb4424c",
+  "id": "eac210dc-0814-4c0a-9bf7-12fa26128c3a",
+  "lang": "en",
+  "name": "Sangromancer",
+  "collector_number": "147",
+  "mana_cost": "{2}{B}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Shaman",
+  "oracle_text": "Flying\nWhenever a creature an opponent controls dies, you may gain 3 life.\nWhenever an opponent discards a card, you may gain 3 life.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9d8c39f2-ddb5-4b79-861a-e1e25f447c29",
+  "id": "3c0d2e09-e369-4454-914f-ca23da3d0933",
+  "lang": "en",
+  "name": "Shambling Goblin",
+  "collector_number": "148",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Creature — Zombie Goblin",
+  "oracle_text": "When this creature dies, target creature an opponent controls gets -1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "5c5fbb54-f0e3-4afe-9158-ff9eadaa338d",
+  "id": "c53a55ec-0ada-4fc1-9de4-d4daa1ae4546",
+  "lang": "en",
+  "name": "Stromkirk Patrol",
+  "collector_number": "149",
+  "mana_cost": "{4}{B}",
+  "cmc": 5.0,
+  "type_line": "Creature — Vampire Soldier",
+  "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8386f43f-8106-415c-a9a6-7fd3f5b060f3",
+  "id": "4cba1443-52e7-429b-a208-29e19f55e340",
+  "lang": "en",
+  "name": "Unnerve",
+  "collector_number": "150",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Each opponent discards two cards.",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "65dcad6b-9a87-4313-bc71-682e1de262d0",
+  "id": "b09c774a-0ea0-4bb8-9195-ea2d83461e75",
+  "lang": "en",
+  "name": "Burn Away",
+  "collector_number": "151",
+  "mana_cost": "{4}{R}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Burn Away deals 6 damage to target creature. When that creature dies this turn, exile its controller's graveyard.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+  "id": "3abb0b65-b3de-4193-ae60-9b8ba55636b4",
+  "lang": "en",
+  "name": "Burning Wish",
+  "collector_number": "152",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may reveal a sorcery card you own from outside the game and put it into your hand. Exile Burning Wish.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "1b9df437-6988-4ddc-80c4-893e11076067",
+  "id": "99dffb1c-7f55-486c-b69b-c962ff4723a3",
+  "lang": "en",
+  "name": "Charmbreaker Devils",
+  "collector_number": "153",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.\nWhenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ba14843d-6b7f-4e3d-b5ba-fc573fa8bf50",
+  "id": "9de3eeae-22a5-4d9c-afd6-1cc441eb3a13",
+  "lang": "en",
+  "name": "Coordinated Assault",
+  "collector_number": "154",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Up to two target creatures each get +1/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "58edb282-a124-47bc-b123-1c34b6804f48",
+  "id": "2751c1f3-577e-4308-8311-d6990e956456",
+  "lang": "en",
+  "name": "Ember Beast",
+  "collector_number": "155",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature can't attack or block alone.",
+  "power": "3",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f014b1a1-20ef-475c-bf83-f1a82e68ab97",
+  "id": "bc40854d-48a0-49b0-a0ea-c2b848ae4688",
+  "lang": "en",
+  "name": "Fiery Fall",
+  "collector_number": "156",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Fiery Fall deals 5 damage to target creature.\nBasic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8d98d674-6811-4d45-b22a-63792e272a2b",
+  "id": "15affc1b-2ebb-4934-87a2-10e89eafe894",
+  "lang": "en",
+  "name": "Flame Slash",
+  "collector_number": "157",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Flame Slash deals 4 damage to target creature.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "62110234-690b-4498-8076-26ba910f9f92",
+  "id": "4478151a-5c4e-49dc-9405-2481395ed28f",
+  "lang": "en",
+  "name": "Gang of Devils",
+  "collector_number": "158",
+  "mana_cost": "{5}{R}",
+  "cmc": 6.0,
+  "type_line": "Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 3 damage divided as you choose among one, two, or three targets.",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "10bc98b0-3fdc-46d1-8d3b-6d160e9dd62f",
+  "id": "485e9d38-1536-4af6-9b58-00c08c07e222",
+  "lang": "en",
+  "name": "Goblin Balloon Brigade",
+  "collector_number": "159",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "type_line": "Creature — Goblin Warrior",
+  "oracle_text": "{R}: This creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "1005bc16-8a6a-476a-a647-4ed40d2e96de",
+  "id": "310b4068-6180-434d-8c29-cc5999e4ce45",
+  "lang": "en",
+  "name": "Goblin Tunneler",
+  "collector_number": "160",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Goblin Rogue",
+  "oracle_text": "{T}: Target creature with power 2 or less can't be blocked this turn.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "7c340a39-4ee0-4ba1-bb66-6674f8020fda",
+  "id": "093e3fc5-b2e0-4376-b8ad-4470e02e3f63",
+  "lang": "en",
+  "name": "Gratuitous Violence",
+  "collector_number": "161",
+  "mana_cost": "{2}{R}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If a creature you control would deal damage to a permanent or player, it deals double that damage instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Double"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c6bdaf76-6a03-4695-9c4b-f040e73435af",
+  "id": "5454a9ba-c749-45f1-880a-cdb699f12bdf",
+  "lang": "en",
+  "name": "Guttersnipe",
+  "collector_number": "162",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, this creature deals 2 damage to each opponent.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ae45b04e-c52d-45e1-a752-0b76f64d7c8d",
+  "id": "7ccb284f-682a-4092-8139-182acb865a32",
+  "lang": "en",
+  "name": "Hamletback Goliath",
+  "collector_number": "163",
+  "mana_cost": "{6}{R}",
+  "cmc": 7.0,
+  "type_line": "Creature — Giant Warrior",
+  "oracle_text": "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
+  "power": "6",
+  "toughness": "6",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "616b3ee0-4678-4562-a21a-5f2d31b9964c",
+  "id": "89a4094d-fbcf-42e6-87ef-c722efc4d371",
+  "lang": "en",
+  "name": "Havengul Vampire",
+  "collector_number": "164",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire",
+  "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2149f9f2-adcf-47d3-9564-326b5c0ced32",
+  "id": "0236a0a6-c1ed-4355-82a0-a513cf925382",
+  "lang": "en",
+  "name": "Hurly-Burly",
+  "collector_number": "165",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose one —\n• Hurly-Burly deals 1 damage to each creature without flying.\n• Hurly-Burly deals 1 damage to each creature with flying.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "07f62413-92cc-4f44-a827-a7c3a7318602",
+  "id": "7590def9-1b7d-4dae-845b-d544752360eb",
+  "lang": "en",
+  "name": "Ill-Tempered Cyclops",
+  "collector_number": "166",
+  "mana_cost": "{3}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Cyclops",
+  "oracle_text": "Trample\n{5}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Trample",
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "eac8c196-8477-4b79-9875-21afa1e61708",
+  "id": "3a58631c-9b3c-4b7e-9c6d-610fb37c2a62",
+  "lang": "en",
+  "name": "Kiln Fiend",
+  "collector_number": "167",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental Beast",
+  "oracle_text": "Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "263b3472-b437-4889-af5e-c7537abb6cb6",
+  "id": "bb6e7b24-9430-4ac9-bd62-1770b8749090",
+  "lang": "en",
+  "name": "Ogre Sentry",
+  "collector_number": "168",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Creature — Ogre Warrior",
+  "oracle_text": "Defender",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Defender"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dd2c0046-dc31-44f7-8601-7ec77515b926",
+  "id": "257322dc-44f5-4a08-9550-f71769d3c96c",
+  "lang": "en",
+  "name": "Stoneshock Giant",
+  "collector_number": "169",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5.0,
+  "type_line": "Creature — Giant",
+  "oracle_text": "{6}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, creatures without flying your opponents control can't block this turn.",
+  "power": "5",
+  "toughness": "4",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Monstrosity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f2b4f37b-270b-4746-83b3-51ff88ee3491",
+  "id": "afd3c818-636f-4a94-935b-104d13f7c1ff",
+  "lang": "en",
+  "name": "Sulfurous Blast",
+  "collector_number": "170",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "oracle_text": "Sulfurous Blast deals 2 damage to each creature and each player. If you cast this spell during your main phase, Sulfurous Blast deals 3 damage to each creature and each player instead.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f307b5b4-e949-4f69-8dc7-856e33a45a16",
+  "id": "8550cac1-c02a-42f1-acd6-beb29dc97be8",
+  "lang": "en",
+  "name": "Tormenting Voice",
+  "collector_number": "171",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d3b408e7-4d39-47a3-b00c-846903f8ae77",
+  "id": "736c39b7-2c13-4b23-ae09-4f6edd00b3a0",
+  "lang": "en",
+  "name": "Trumpet Blast",
+  "collector_number": "172",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Attacking creatures get +2/+0 until end of turn.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "970dc070-3668-4584-9904-2897b27bb806",
+  "id": "61048f40-0e8c-44af-81a5-a34b6f1adea2",
+  "lang": "en",
+  "name": "Twin Bolt",
+  "collector_number": "173",
+  "mana_cost": "{1}{R}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Twin Bolt deals 2 damage divided as you choose among one or two targets.",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "id": "a172f74b-fcd5-456c-8a95-505dbd05e899",
+  "lang": "en",
+  "name": "Beast Within",
+  "collector_number": "174",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8b67d192-9a05-4a47-82ae-5fc4b7834d88",
+  "id": "62bc9bff-89bd-4454-a876-53822cf48546",
+  "lang": "en",
+  "name": "Berserk",
+  "collector_number": "175",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Cast this spell only before the combat damage step.\nTarget creature gains trample and gets +X/+0 until end of turn, where X is its power. At the beginning of the next end step, destroy that creature if it attacked this turn.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+  "id": "feefe9f0-24a6-461c-9ef1-86c5a6f33b83",
+  "lang": "en",
+  "name": "Birds of Paradise",
+  "collector_number": "176",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{T}: Add one mana of any color.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "6dfcc4bb-7cd5-4b3e-ad79-3c246a3af2a8",
+  "id": "7f45508b-467d-4504-b13b-650b798396d2",
+  "lang": "en",
+  "name": "Brushstrider",
+  "collector_number": "177",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "88cf4c1a-5863-45fc-b76d-7ad33b175b2b",
+  "id": "0961e7f0-a6c2-46b4-9069-d5e2068171b4",
+  "lang": "en",
+  "name": "Burgeoning",
+  "collector_number": "178",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3d2ea1a3-72af-48bc-a8f1-98facc2eebd0",
+  "id": "fd900b70-0957-4d81-ae25-dfa9343bd174",
+  "lang": "en",
+  "name": "Copperhorn Scout",
+  "collector_number": "179",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Elf Scout",
+  "oracle_text": "Whenever this creature attacks, untap each other creature you control.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a0abd957-01a0-4aa9-8fc8-0e6840d21606",
+  "id": "f574a03a-c561-4eed-a053-564fcd0e8f6d",
+  "lang": "en",
+  "name": "Explosive Vegetation",
+  "collector_number": "180",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "3bd3156f-dbc7-48f7-9e50-1f2b8b227f97",
+  "id": "d74b6f74-9021-467a-974f-8b04ed1bac9a",
+  "lang": "en",
+  "name": "Fade into Antiquity",
+  "collector_number": "181",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Exile target artifact or enchantment.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+  "id": "5ecdea8d-52b6-41e4-a259-e30e8d278a53",
+  "lang": "en",
+  "name": "Forgotten Ancient",
+  "collector_number": "182",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+  "power": "0",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "cb102767-f8d8-4477-9a24-07686870bda7",
+  "id": "7ebc9056-42f8-4804-a474-9ecddd8740ad",
+  "lang": "en",
+  "name": "Irresistible Prey",
+  "collector_number": "183",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature must be blocked this turn if able.\nDraw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "07beecfd-1720-42a1-93f8-f06604c3c228",
+  "id": "753434b3-8a58-4b4b-94f8-1b33c0ce92bf",
+  "lang": "en",
+  "name": "Lace with Moonglove",
+  "collector_number": "184",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Target creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy that creature.)\nDraw a card.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "cedc52eb-66a6-4b43-87f1-9bb9f4d4871e",
+  "id": "42018b2d-b8db-4d37-b42f-15ee0d1a22ee",
+  "lang": "en",
+  "name": "Lay of the Land",
+  "collector_number": "185",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "9061e2ae-7385-494a-a511-0b6531d1fe0e",
+  "id": "439d3e7e-7c4f-4e1e-a95d-7ef44972d515",
+  "lang": "en",
+  "name": "Manaplasm",
+  "collector_number": "186",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Whenever you cast a spell, this creature gets +X/+X until end of turn, where X is that spell's mana value.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8b46e077-f667-432f-ab5b-8256a7378311",
+  "id": "bf6eae62-5a42-42e9-ba65-84500cdff95a",
+  "lang": "en",
+  "name": "Nessian Asp",
+  "collector_number": "187",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Reach\n{6}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)",
+  "power": "4",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach",
+   "Monstrosity"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "0ddb3fa0-447c-40c5-928a-541f3d543014",
+  "id": "68aed422-7373-4305-88e5-025ad86c3513",
+  "lang": "en",
+  "name": "Netcaster Spider",
+  "collector_number": "188",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nWhenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "204f9afe-c20b-4933-b5cd-aa572784762a",
+  "id": "52653dc7-2eed-40ea-93b7-524d47badeb8",
+  "lang": "en",
+  "name": "Overrun",
+  "collector_number": "189",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Creatures you control get +3/+3 and gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "85bde6ac-3dd4-4946-8b57-24f57e3eae2b",
+  "id": "6c1ecc97-802c-4ab3-a3a5-4b81f12bebbf",
+  "lang": "en",
+  "name": "Plummet",
+  "collector_number": "190",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with flying.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b3c12848-528d-4005-878f-4f950a07240a",
+  "id": "d524091e-8b29-4ba1-ae8d-f58c1fae46b8",
+  "lang": "en",
+  "name": "Prey Upon",
+  "collector_number": "191",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Fight"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dcc5ca3f-5309-4833-bee4-f2508382ea06",
+  "id": "dc504eb1-4684-47a1-b241-01c7bb5cc496",
+  "lang": "en",
+  "name": "Ravenous Leucrocota",
+  "collector_number": "192",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Vigilance\n{6}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Vigilance",
+   "Monstrosity"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "23195903-04e1-4461-a4ac-f0ce39f21c20",
+  "id": "9221d1fe-0269-45fc-b2b2-5bc242fa7218",
+  "lang": "en",
+  "name": "Strength in Numbers",
+  "collector_number": "193",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Until end of turn, target creature gains trample and gets +X/+X, where X is the number of attacking creatures.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "c20635d2-20e9-48f7-88f0-6de0f953bb08",
+  "id": "7aa646d5-b48a-4c43-a6a0-1609ca4f4e2e",
+  "lang": "en",
+  "name": "Sylvan Bounty",
+  "collector_number": "194",
+  "mana_cost": "{5}{G}",
+  "cmc": 6.0,
+  "type_line": "Instant",
+  "oracle_text": "Target player gains 8 life.\nBasic landcycling {1}{G} ({1}{G}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "bce18f34-848e-4dd2-9a38-6084c0695f78",
+  "id": "180773da-dadc-414a-92c6-f4e13c753718",
+  "lang": "en",
+  "name": "Voyaging Satyr",
+  "collector_number": "195",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Satyr Druid",
+  "oracle_text": "{T}: Untap target land.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4fdde84f-4103-4209-a296-60d1bf94af65",
+  "id": "f3153d2c-9168-4889-9179-23faa9c48721",
+  "lang": "en",
+  "name": "Wild Pair",
+  "collector_number": "196",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever a creature enters, if you cast it from your hand, you may search your library for a creature card with the same total power and toughness, put it onto the battlefield, then shuffle.",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "e15db59f-4477-4139-8e7e-741ab4584e7f",
+  "id": "04aa9d4f-37cc-4fc8-877a-6190f96eb509",
+  "lang": "en",
+  "name": "Akroan Hoplite",
+  "collector_number": "197",
+  "mana_cost": "{R}{W}",
+  "cmc": 2.0,
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of attacking creatures you control.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4317f4f1-d339-4940-b46e-659641035595",
+  "id": "e90d9cc4-9444-4610-ace5-c2981809b331",
+  "lang": "en",
+  "name": "Ascended Lawmage",
+  "collector_number": "198",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vedalken Wizard",
+  "oracle_text": "Flying\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+  "power": "3",
+  "toughness": "2",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Hexproof"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "7d8e20e5-6456-43f5-9188-263b54c0a923",
+  "id": "c7cedc73-7341-484a-83ed-a4919763b680",
+  "lang": "en",
+  "name": "Carnage Gladiator",
+  "collector_number": "199",
+  "mana_cost": "{2}{B}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Skeleton Warrior",
+  "oracle_text": "Whenever a creature blocks, that creature's controller loses 1 life.\n{1}{B}{R}: Regenerate this creature.",
+  "power": "4",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "keywords": [
+   "Regenerate"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "69fd4ddf-9ed8-4c56-bef3-9944daf05e4f",
+  "id": "487ec3a9-416f-4370-a8e2-996b982dfc96",
+  "lang": "en",
+  "name": "Coiling Oracle",
+  "collector_number": "200",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Elf Druid",
+  "oracle_text": "When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f17d3aa4-6e88-4973-b2a4-942098a1c463",
+  "id": "c5979a04-aea7-4f44-b826-348b9c187918",
+  "lang": "en",
+  "name": "Dragonlair Spider",
+  "collector_number": "201",
+  "mana_cost": "{2}{R}{R}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Spider",
+  "oracle_text": "Reach\nWhenever an opponent casts a spell, create a 1/1 green Insect creature token.",
+  "power": "5",
+  "toughness": "6",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "d8d9c7e2-8ae7-4e1c-9859-bb3b85a48117",
+  "id": "4946e4f9-aab3-4f81-af44-f6b03cd07dc8",
+  "lang": "en",
+  "name": "Duskmantle Seer",
+  "collector_number": "202",
+  "mana_cost": "{2}{U}{B}",
+  "cmc": 4.0,
+  "type_line": "Creature — Vampire Wizard",
+  "oracle_text": "Flying\nAt the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a9edb891-1a38-4b8a-8539-c459e8a52315",
+  "id": "00cbf1b0-5aa5-4420-84ea-7ea777ae34a7",
+  "lang": "en",
+  "name": "Gruul War Chant",
+  "collector_number": "203",
+  "mana_cost": "{2}{R}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Attacking creatures you control get +1/+0 and have menace.",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "18ca77c9-e7d2-4afc-a72b-98772578fad7",
+  "id": "95fcb083-a7fc-46ce-bd21-9f984438cbea",
+  "lang": "en",
+  "name": "Juniper Order Ranger",
+  "collector_number": "204",
+  "mana_cost": "{3}{G}{W}",
+  "cmc": 5.0,
+  "type_line": "Creature — Human Knight Ranger",
+  "oracle_text": "Whenever another creature you control enters, put a +1/+1 counter on that creature and a +1/+1 counter on this creature.",
+  "power": "2",
+  "toughness": "4",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "00771a33-7443-43f9-a61e-1737b62b1f81",
+  "id": "5deaa491-d95b-481f-aa47-8e7219174cc5",
+  "lang": "en",
+  "name": "Pharika's Mender",
+  "collector_number": "205",
+  "mana_cost": "{3}{B}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Gorgon",
+  "oracle_text": "When this creature enters, you may return target creature or enchantment card from your graveyard to your hand.",
+  "power": "4",
+  "toughness": "3",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "8aae6f84-02ac-4f8f-9721-b12138588b6b",
+  "id": "6e38de33-b2f1-40f4-bf3c-2ebc738cf8ad",
+  "lang": "en",
+  "name": "Shipwreck Singer",
+  "collector_number": "206",
+  "mana_cost": "{U}{B}",
+  "cmc": 2.0,
+  "type_line": "Creature — Siren",
+  "oracle_text": "Flying\n{1}{U}: Target creature an opponent controls attacks this turn if able.\n{1}{B}, {T}: Attacking creatures get -1/-1 until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "fccc57f6-2555-4ab3-b85a-83b524abe892",
+  "id": "994f8a79-1df9-42e0-a0b0-c9eea47771e9",
+  "lang": "en",
+  "name": "Stormchaser Chimera",
+  "collector_number": "207",
+  "mana_cost": "{2}{U}{R}",
+  "cmc": 4.0,
+  "type_line": "Creature — Chimera",
+  "oracle_text": "Flying\n{2}{U}{R}: Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f27e5e11-0ad0-448b-8760-75ed1b97e7d8",
+  "id": "a95f8df0-3490-47ad-b452-76fe60179242",
+  "lang": "en",
+  "name": "Bronze Sable",
+  "collector_number": "208",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Sable",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "dc748941-fd91-4a0e-b0c4-04c9092ff158",
+  "id": "54fef322-b214-40b4-bed5-bc867bcf280b",
+  "lang": "en",
+  "name": "Hedron Matrix",
+  "collector_number": "209",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +X/+X, where X is its mana value.\nEquip {4}",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "bacb9d63-5950-4bcd-a056-40c02ecf4ce8",
+  "id": "3eb507b3-162d-4cc6-b4ce-62c6a78a92cc",
+  "lang": "en",
+  "name": "Hexplate Golem",
+  "collector_number": "210",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "7",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b8181d53-1954-4f46-8670-8696440208e8",
+  "id": "14026e22-391c-4a57-a305-665e6066e847",
+  "lang": "en",
+  "name": "Horn of Greed",
+  "collector_number": "211",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "oracle_text": "Whenever a player plays a land, that player draws a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b079f9db-974d-4525-a894-57b754ba9dcc",
+  "id": "dc412232-a9ad-45ce-99a1-1f0efa1fc633",
+  "lang": "en",
+  "name": "Kitesail",
+  "collector_number": "212",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has flying.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Equip"
+  ],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "ca5ca2c9-2ddd-4e70-b738-8de61aa82570",
+  "id": "160d39b0-76c5-4218-97e5-5903f781dafc",
+  "lang": "en",
+  "name": "Opaline Unicorn",
+  "collector_number": "213",
+  "mana_cost": "{3}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Unicorn",
+  "oracle_text": "{T}: Add one mana of any color.",
+  "power": "1",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "b148578c-c0bf-4785-b97c-4b6f83028008",
+  "id": "ca7f4fd6-e268-4d15-bfbf-d9f0f95864fc",
+  "lang": "en",
+  "name": "Platinum Angel",
+  "collector_number": "214",
+  "mana_cost": "{7}",
+  "cmc": 7.0,
+  "type_line": "Artifact Creature — Angel",
+  "oracle_text": "Flying\nYou can't lose the game and your opponents can't win the game.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "mythic",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "2876e74f-a242-4995-9702-0b737a1ab67a",
+  "id": "26719c8b-2783-4f97-a961-725b52091bb7",
+  "lang": "en",
+  "name": "Psychosis Crawler",
+  "collector_number": "215",
+  "mana_cost": "{5}",
+  "cmc": 5.0,
+  "type_line": "Artifact Creature — Phyrexian Horror",
+  "oracle_text": "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.\nWhenever you draw a card, each opponent loses 1 life.",
+  "power": "*",
+  "toughness": "*",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "4e5e81e1-ab47-4f08-9c42-dba0adc5cf9a",
+  "id": "12877ec4-00b6-420e-9996-9bcf3532b8f9",
+  "lang": "en",
+  "name": "Runed Servitor",
+  "collector_number": "216",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "When this creature dies, each player draws a card.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a9789ce4-69cf-435c-b99a-78a21609830c",
+  "id": "6e54bace-7484-484e-987e-8d3a9a430ab9",
+  "lang": "en",
+  "name": "Dread Statuary",
+  "collector_number": "217",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}: This land becomes a 4/2 Golem artifact creature until end of turn. It's still a land.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+  "id": "9f57ce48-6a2a-4033-aac0-dc0043fbd648",
+  "lang": "en",
+  "name": "Evolving Wilds",
+  "collector_number": "218",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+  "id": "f9083583-6fa9-4b8a-86bb-59e51ad06b33",
+  "lang": "en",
+  "name": "Exotic Orchard",
+  "collector_number": "219",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "rare",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+  "id": "70e3d402-ad5f-4263-91c5-183842737a39",
+  "lang": "en",
+  "name": "Rogue's Passage",
+  "collector_number": "220",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{4}, {T}: Target creature can't be blocked this turn.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ },
+ {
+  "oracle_id": "bae49475-fe01-400b-8959-f0dde959577c",
+  "id": "89a6aae2-f892-4f62-8333-970257ec301b",
+  "lang": "en",
+  "name": "Shimmering Grotto",
+  "collector_number": "221",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "uncommon",
+  "layout": "normal",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "cn2",
+  "set_name": "Conspiracy: Take the Crown"
+ }
+]

@@ -1,0 +1,133 @@
+{
+  "oracle_id": "dbf05c40-7274-4aaa-94d7-1f28cbe15e09",
+  "name": "Omen Machine",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 6
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Cant": [
+          {
+            "Draw": {
+              "who": "Any",
+              "condition": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Draw"
+              },
+              {
+                "Player": "Any"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "Exile": {
+                    "what": {
+                      "TopOfLibrary": {
+                        "of": "Triggering",
+                        "count": {
+                          "Fixed": 1
+                        }
+                      }
+                    },
+                    "until_source_leaves": false
+                  }
+                },
+                {
+                  "Name": "exiled"
+                }
+              ]
+            },
+            {
+              "If": {
+                "condition": {
+                  "Matches": {
+                    "what": {
+                      "Called": "exiled"
+                    },
+                    "filter": {
+                      "zone": "Any",
+                      "all": [
+                        {
+                          "Type": [
+                            "Land"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "PerformedBy": {
+                    "player": "ThatPlayer",
+                    "effect": {
+                      "PutOntoBattlefield": {
+                        "what": {
+                          "Called": "exiled"
+                        },
+                        "owner_controls": true,
+                        "tapped": false
+                      }
+                    }
+                  }
+                },
+                "otherwise": {
+                  "CastIfAble": {
+                    "what": {
+                      "Called": "exiled"
+                    },
+                    "player": "Triggering",
+                    "free": true,
+                    "optional": false,
+                    "exiled_instead_of_graveyard": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of each player's draw step, that player exiles the top card of their library. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

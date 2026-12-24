@@ -1,0 +1,869 @@
+[
+ {
+  "oracle_id": "41014a6a-0f5b-48ae-8cb8-9a89f0f0180f",
+  "id": "f62b9613-1b42-497f-838a-62f7af4373b2",
+  "lang": "en",
+  "name": "Eldrazi",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi",
+  "oracle_text": "",
+  "power": "10",
+  "toughness": "10",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "3aaf906a-e749-4e86-ac79-97650b92f271",
+  "id": "57f57c6c-3be3-4fd3-bc09-6571b6e88624",
+  "lang": "en",
+  "name": "Eldrazi Spawn",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this creature: Add {C}.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "C"
+  ],
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "f4f184ef-f456-47d8-9012-095629a5ea4d",
+  "id": "942bf431-20dc-400c-9402-cf59be52f6bb",
+  "lang": "en",
+  "name": "Manifest",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Creature",
+  "oracle_text": "(You can cover a face-down manifested creature with this reminder card.\nA manifested creature card can be turned face up any time for its mana cost. A face-down card can also be turned face up for its morph cost.)",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "8050907b-4007-4478-8ebd-25b8b2bf85c3",
+  "id": "3fcdd88e-7f75-4483-a183-9dfd4d19d94a",
+  "lang": "en",
+  "name": "Cat Beast",
+  "collector_number": "4",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat Beast",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "3b6d8366-9459-43f7-9d3e-371b8398aee2",
+  "id": "fd065ce6-1593-441a-b83a-275414034f90",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+  "id": "031dc414-b956-45af-b4a5-40e695f7370a",
+  "lang": "en",
+  "name": "Goat",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Goat",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "30272edf-097c-4918-84d2-9fa6c42dbe0a",
+  "id": "ffe0f6c9-e099-4c78-9067-ede4187dc890",
+  "lang": "en",
+  "name": "Human",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "a4095286-d51b-4527-b6ce-23aa539fc23a",
+  "id": "48601048-d280-46b9-8463-21bcbe84b1f9",
+  "lang": "en",
+  "name": "Human Soldier",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Human Soldier",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "a5ab7f2d-a434-4342-a178-754bdd0181b6",
+  "id": "36f266dc-d850-45fd-a57a-c266c2a4051b",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "Lifelink",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Lifelink"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "9e266374-80f1-458a-9417-16220d2a013a",
+  "id": "ed167b55-9ec8-4f38-9d3b-012436eeb8dc",
+  "lang": "en",
+  "name": "Drake",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Drake",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "03fc0cae-a6d3-4fae-995d-038eb32c48ac",
+  "id": "276f075e-5fe5-4317-a31e-a19f65a963f4",
+  "lang": "en",
+  "name": "Faerie",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Faerie",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "dd85fcd6-9bfd-4deb-a56a-77c6bca8eb97",
+  "id": "955b0aed-de9b-40e6-a225-3c27a0017518",
+  "lang": "en",
+  "name": "Squid",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squid",
+  "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Landwalk",
+   "Islandwalk"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "82adaeee-e011-49db-af53-fda6c2b192d5",
+  "id": "783acf43-0286-42fa-ad00-e32b21ddb33f",
+  "lang": "en",
+  "name": "Tentacle",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Tentacle",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "0ea13867-97bd-4b0b-87dd-02003244f027",
+  "id": "ccca4d2c-71b1-4757-bfdf-8eccb435fd0a",
+  "lang": "en",
+  "name": "Champion of Wits",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Naga Wizard",
+  "oracle_text": "When Champion of Wits enters the battlefield, you may draw cards equal to its power. If you do, discard two cards.",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "0f6d78a4-f330-47b5-9c30-51324a1e7fb9",
+  "id": "27fcc389-1da9-4ed1-b56b-6f313a3a748e",
+  "lang": "en",
+  "name": "Demon",
+  "collector_number": "15",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Demon",
+  "oracle_text": "Flying",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "ddc8c973-c31e-463f-be45-f3fa7d632362",
+  "id": "2e9e5b71-4849-4fe6-9789-3bad81060007",
+  "lang": "en",
+  "name": "Zombie",
+  "collector_number": "16",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "02d1dc2f-625e-4be3-9daf-e48c44bc9bf7",
+  "id": "e7c76857-f5bc-4624-9916-f109cdd6dea0",
+  "lang": "en",
+  "name": "Devil",
+  "collector_number": "17",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Devil",
+  "oracle_text": "When this creature dies, it deals 1 damage to any target.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "e0cb29c7-8689-4174-a65a-4b21f21dee03",
+  "id": "512fedf8-f50d-4e81-9856-e051850dc05f",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "18",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "At the beginning of your upkeep, sacrifice this creature and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "5bb0c2ce-429c-4188-8d5a-7183dc104590",
+  "id": "32376be8-eb26-4129-9a4f-e37e0f428c6f",
+  "lang": "en",
+  "name": "Lightning Rager",
+  "collector_number": "19",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Trample, haste\nAt the beginning of the end step, sacrifice this creature.",
+  "power": "5",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Haste",
+   "Trample"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "e42753ba-6c59-40d1-9fb5-4282dcc4b14f",
+  "id": "b74d2065-8c08-4775-87ee-a8b27c593ff1",
+  "lang": "en",
+  "name": "Ogre",
+  "collector_number": "20",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ogre",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "6bb61f34-5d57-4eaa-a02c-f5d08c1ee920",
+  "id": "3bc86c34-d129-4ef1-9b28-e5b291d5de3f",
+  "lang": "en",
+  "name": "Beast",
+  "collector_number": "21",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Beast",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "079c46cc-feb0-4998-8593-c8b739afdb82",
+  "id": "5331dc6a-2e19-4628-a8f7-f69c8a890e1e",
+  "lang": "en",
+  "name": "Elephant",
+  "collector_number": "22",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elephant",
+  "oracle_text": "",
+  "power": "3",
+  "toughness": "3",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "dac8a765-6845-4b57-bb79-4ec463436f92",
+  "id": "2dec2e14-9a14-4a33-beb8-f4fbce81d437",
+  "lang": "en",
+  "name": "Elf Warrior",
+  "collector_number": "23",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elf Warrior",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "c39cd31f-c4a2-4ca8-b4f9-b2e6289743bc",
+  "id": "02162b6a-e06b-4928-a405-16a28c78951f",
+  "lang": "en",
+  "name": "Insect",
+  "collector_number": "24",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Insect",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "ee54f59e-a334-4f0d-8bc6-44fb97c948ac",
+  "id": "26e205aa-6d29-4067-8b20-f3da72511b21",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "25",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "8b3e81cb-d756-44e9-854c-715f51949ade",
+  "id": "6c746fd1-0731-4c6d-9eb8-6048238ce6d1",
+  "lang": "en",
+  "name": "Ooze",
+  "collector_number": "26",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Ooze",
+  "oracle_text": "When this creature dies, create two 1/1 green Ooze creature tokens.",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "bcd346a7-4d96-4a0c-9725-fb740e32b730",
+  "id": "f7164476-4a93-4295-9ac4-33e1677b09b8",
+  "lang": "en",
+  "name": "Plant",
+  "collector_number": "27",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Plant",
+  "oracle_text": "",
+  "power": "0",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+  "id": "535d07c3-819f-4922-a732-b3641b43fccf",
+  "lang": "en",
+  "name": "Saproling",
+  "collector_number": "28",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Saproling",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "bd386399-69f0-4653-96a1-fd05b8fd148c",
+  "id": "25f3389a-9465-4e62-9432-6d0f546f2dd4",
+  "lang": "en",
+  "name": "Spider",
+  "collector_number": "29",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Spider",
+  "oracle_text": "Reach",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [
+   "Reach"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "79af2f72-e60a-4722-a794-92da85b994ee",
+  "id": "404162db-c98d-4777-9142-c50c8041d912",
+  "lang": "en",
+  "name": "Treefolk",
+  "collector_number": "30",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Treefolk",
+  "oracle_text": "",
+  "power": "*",
+  "toughness": "*",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "1adf3c28-58c0-4239-ba4a-c53d345709b4",
+  "id": "2ca9dbff-d7c7-4769-adab-e09163a29f9e",
+  "lang": "en",
+  "name": "Wurm",
+  "collector_number": "31",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Wurm",
+  "oracle_text": "",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "66b91a2c-d5ac-421e-b210-039a20c71b16",
+  "id": "160579e7-4563-4576-84d7-56643217096e",
+  "lang": "en",
+  "name": "Elemental",
+  "collector_number": "32",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Elemental",
+  "oracle_text": "Flying",
+  "power": "5",
+  "toughness": "5",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "4f9f5491-26d3-4223-b7f7-3e38048e4f09",
+  "id": "cedd9906-3b52-43a3-bae8-fb6df5843d8a",
+  "lang": "en",
+  "name": "Soldier",
+  "collector_number": "33",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Soldier",
+  "oracle_text": "Haste",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "keywords": [
+   "Haste"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+  "id": "84bb0127-b093-47a0-94ea-30e28e238b67",
+  "lang": "en",
+  "name": "Clue",
+  "collector_number": "34",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "38f07934-a2de-4f38-b583-9385ed9985e2",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "35",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ },
+ {
+  "oracle_id": "7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f",
+  "id": "d14acfdc-0185-498a-aef3-bc9596eef81d",
+  "lang": "en",
+  "name": "Thopter",
+  "collector_number": "36",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tncc",
+  "set_name": "New Capenna Commander Tokens"
+ }
+]

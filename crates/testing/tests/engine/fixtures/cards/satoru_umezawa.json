@@ -1,0 +1,114 @@
+{
+  "oracle_id": "ed1d21ba-ddfe-4f82-9e37-93f9e2c7ba33",
+  "name": "Satoru Umezawa",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Ninja"
+  ],
+  "power": 2,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "AbilityActivated",
+            "when": [
+              {
+                "Player": "You"
+              },
+              {
+                "KeywordAbility": "Ninjutsu"
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 3
+            },
+            "filter": {
+              "zone": "Library",
+              "all": []
+            },
+            "min": 1,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryAnyOrder"
+          }
+        },
+        "modes": [],
+        "once_per_turn": true,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever you activate a ninjutsu ability, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. This ability triggers only once each turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Hand",
+            "all": [
+              {
+                "Owner": "You"
+              },
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "ability": {
+            "Ninjutsu": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "Blue"
+                },
+                {
+                  "Colored": "Black"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

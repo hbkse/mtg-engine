@@ -1,0 +1,83 @@
+{
+  "oracle_id": "dc81069b-b2cf-44b3-98fc-45bb24b815cb",
+  "name": "Sindbad",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "If": {
+                "condition": {
+                  "Matches": {
+                    "what": "LastMoved",
+                    "filter": {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Not": {
+                            "Type": [
+                              "Land"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "DiscardObjects": "LastMoved"
+                },
+                "otherwise": null
+              }
+            }
+          ]
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{T}: Draw a card and reveal it. If it isn't a land card, discard it.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

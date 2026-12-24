@@ -1,0 +1,123 @@
+{
+  "oracle_id": "c0abbed2-d213-47ef-8d6c-4a21efb9a55f",
+  "name": "Fae of Wishes",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Faerie",
+    "Wizard"
+  ],
+  "power": 1,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 1
+                },
+                {
+                  "Colored": "Blue"
+                }
+              ]
+            }
+          },
+          "DiscardCard",
+          "DiscardCard"
+        ],
+        "targets": [],
+        "effect": {
+          "ReturnToHand": "This"
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{1}{U}, Discard two cards: Return this creature to its owner's hand.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "c0abbed2-d213-47ef-8d6c-4a21efb9a55f",
+    "name": "Granted",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 3
+        },
+        {
+          "Colored": "Blue"
+        }
+      ]
+    },
+    "colors": [
+      "Blue"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "FromOutsideGame": {
+              "filter": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Not": {
+                      "Type": [
+                        "Creature"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "to": "Hand"
+            }
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

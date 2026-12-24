@@ -1,0 +1,133 @@
+{
+  "oracle_id": "cd11c27b-9368-4622-bc5a-2e0b993cc42b",
+  "name": "Mystic Confluence",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": []
+        },
+        "modes": [
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Stack",
+                    "all": []
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "PayOrElse": {
+                "payer": {
+                  "ControllerOfTarget": 0
+                },
+                "cost": {
+                  "Mana": {
+                    "mana": {
+                      "symbols": [
+                        {
+                          "Generic": 3
+                        }
+                      ]
+                    },
+                    "life": 0
+                  }
+                },
+                "then": null,
+                "otherwise": {
+                  "Counter": {
+                    "target": {
+                      "Target": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "targets": [
+              {
+                "filter": {
+                  "Object": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Type": [
+                          "Creature"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "optional": false,
+                "different_controller_from": null,
+                "any_number": false,
+                "separate_word": false,
+                "same_zone_as": null,
+                "attached_to_target": null,
+                "distinct_controllers": false,
+                "one_per_card_type": false
+              }
+            ],
+            "effect": {
+              "ReturnToHand": {
+                "Target": 0
+              }
+            }
+          },
+          {
+            "targets": [],
+            "effect": {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            }
+          }
+        ],
+        "choose": 3,
+        "same_mode_repeatable": true
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

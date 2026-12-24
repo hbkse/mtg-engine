@@ -1,0 +1,44 @@
+{
+  "oracle_id": "a4fecf0a-a7b3-49e4-bbb2-9690dff5a8f4",
+  "name": "Mechtitan",
+  "mana_cost": null,
+  "colors": [
+    "White",
+    "Blue",
+    "Black",
+    "Red",
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Construct"
+  ],
+  "power": 10,
+  "toughness": 10,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Vigilance"
+    },
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Lifelink"
+    },
+    {
+      "Keyword": "Haste"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

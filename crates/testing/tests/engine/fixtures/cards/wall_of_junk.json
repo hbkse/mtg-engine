@@ -1,0 +1,73 @@
+{
+  "oracle_id": "22b0de2d-47a8-4269-ba21-4bc2b4b10b40",
+  "name": "Wall of Junk",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact",
+    "Creature"
+  ],
+  "subtypes": [
+    "Wall"
+  ],
+  "power": 0,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Defender"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "Blocks": {
+            "what": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            },
+            "each_creature": false
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": "EndOfCombat",
+            "effect": {
+              "ReturnToHand": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature blocks, return it to its owner's hand at end of combat.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

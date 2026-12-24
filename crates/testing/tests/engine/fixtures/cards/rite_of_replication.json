@@ -1,0 +1,121 @@
+{
+  "oracle_id": "fb60739e-1dc3-481d-a056-ad72e665c680",
+  "name": "Rite of Replication",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Kicker": {
+        "symbols": [
+          {
+            "Generic": 5
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "If": {
+            "condition": "Kicked",
+            "then": {
+              "CreateTokenCopies": {
+                "of": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 5
+                },
+                "extra": [],
+                "extra_subtypes": [],
+                "except": {
+                  "name": null,
+                  "power_toughness": null,
+                  "add_types": [],
+                  "add_subtypes": [],
+                  "not_legendary": false,
+                  "counters_if": [],
+                  "keep_color": false,
+                  "add_abilities": []
+                }
+              }
+            },
+            "otherwise": {
+              "CreateTokenCopies": {
+                "of": {
+                  "Target": 0
+                },
+                "count": {
+                  "Fixed": 1
+                },
+                "extra": [],
+                "extra_subtypes": [],
+                "except": {
+                  "name": null,
+                  "power_toughness": null,
+                  "add_types": [],
+                  "add_subtypes": [],
+                  "not_legendary": false,
+                  "counters_if": [],
+                  "keep_color": false,
+                  "add_abilities": []
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

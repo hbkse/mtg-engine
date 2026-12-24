@@ -1,0 +1,34 @@
+{
+  "oracle_id": "f640a102-7ee8-4605-9e15-09938fb229b2",
+  "name": "Bladetusk Boar",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Boar"
+  ],
+  "power": 3,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Intimidate"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

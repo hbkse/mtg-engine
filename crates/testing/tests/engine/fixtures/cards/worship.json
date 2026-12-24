@@ -1,0 +1,78 @@
+{
+  "oracle_id": "99f9a4c8-b59f-4a41-8577-6c1e4684b240",
+  "name": "Worship",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Aggregate": {
+                  "over": {
+                    "Matching": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    }
+                  },
+                  "what": "Count"
+                }
+              },
+              "n": 1
+            }
+          },
+          "ability": {
+            "Replace": {
+              "event": {
+                "DamageDealt": {
+                  "source": {
+                    "zone": "Any",
+                    "all": []
+                  },
+                  "opponents_only": false,
+                  "combat": null,
+                  "to_player": "You"
+                }
+              },
+              "instead": {
+                "ReducesLifeTotalTo": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

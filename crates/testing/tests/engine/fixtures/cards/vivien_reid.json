@@ -1,0 +1,268 @@
+{
+  "oracle_id": "b5f20a6d-8c3e-452f-9d98-4886f0fa052a",
+  "name": "Vivien Reid",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Planeswalker"
+  ],
+  "subtypes": [
+    "Vivien"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": 5,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": 1
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ChooseCards": {
+            "chooser": "Controller",
+            "from": {
+              "TopOfLibrary": 4
+            },
+            "filter": {
+              "zone": "Library",
+              "all": [
+                {
+                  "Type": [
+                    "Creature",
+                    "Land"
+                  ]
+                }
+              ]
+            },
+            "min": 0,
+            "max": 1,
+            "destination": "Hand",
+            "rest": "BottomOfLibraryRandomOrder"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "+1: Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -3
+          }
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "AnyOf": [
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Artifact"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Enchantment"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Keyword": "Flying"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Destroy": {
+            "Target": 0
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−3: Destroy target artifact, enchantment, or creature with flying.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Loyalty": -8
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "CreateEmblem": {
+            "abilities": [
+              {
+                "Static": {
+                  "ModifyPowerToughness": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "power": {
+                      "Fixed": 2
+                    },
+                    "toughness": {
+                      "Fixed": 2
+                    }
+                  }
+                }
+              },
+              {
+                "Static": {
+                  "GrantAbility": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "ability": {
+                      "Keyword": "Vigilance"
+                    }
+                  }
+                }
+              },
+              {
+                "Static": {
+                  "GrantAbility": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "ability": {
+                      "Keyword": "Trample"
+                    }
+                  }
+                }
+              },
+              {
+                "Static": {
+                  "GrantAbility": {
+                    "filter": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Type": [
+                            "Creature"
+                          ]
+                        },
+                        {
+                          "Controller": "You"
+                        }
+                      ]
+                    },
+                    "ability": {
+                      "Keyword": "Indestructible"
+                    }
+                  }
+                }
+              }
+            ],
+            "player": "Controller"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "−8: You get an emblem with \"Creatures you control get +2/+2 and have vigilance, trample, and indestructible.\"",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

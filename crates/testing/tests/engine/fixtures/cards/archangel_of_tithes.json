@@ -1,0 +1,126 @@
+{
+  "oracle_id": "ff5caed4-0276-476d-8fae-edae2536df7f",
+  "name": "Archangel of Tithes",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 3,
+  "toughness": 5,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "Matches": {
+              "what": "This",
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  },
+                  {
+                    "Not": "Tapped"
+                  }
+                ]
+              }
+            }
+          },
+          "ability": {
+            "CostToAttack": {
+              "attackers": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              },
+              "defending": "You",
+              "cost": {
+                "symbols": [
+                  {
+                    "Generic": 1
+                  }
+                ]
+              },
+              "planeswalkers": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "Matches": {
+              "what": "This",
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  },
+                  "Attacking"
+                ]
+              }
+            }
+          },
+          "ability": {
+            "CostToBlock": {
+              "blockers": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "symbols": [
+                  {
+                    "Generic": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

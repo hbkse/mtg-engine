@@ -1,0 +1,471 @@
+{
+  "oracle_id": "abcb5b99-bf5e-402f-97a2-abb1ab39dd72",
+  "name": "Indulge // Excess",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      },
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": {
+              "WheneverThisTurn": {
+                "On": {
+                  "kind": "Attacked",
+                  "when": [
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          },
+                          {
+                            "Controller": "You"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "effect": {
+              "Sequence": [
+                {
+                  "Sequence": [
+                    "StartNaming",
+                    {
+                      "CreateTokens": {
+                        "player": "Controller",
+                        "token": {
+                          "oracle_id": "ffbc4833-01db-45f8-b8b4-c2e2c8235d0c",
+                          "name": "Citizen Token",
+                          "mana_cost": null,
+                          "colors": [
+                            "Green",
+                            "White"
+                          ],
+                          "supertypes": [],
+                          "types": [
+                            "Creature"
+                          ],
+                          "subtypes": [
+                            "Citizen"
+                          ],
+                          "power": 1,
+                          "toughness": 1,
+                          "loyalty": null,
+                          "abilities": [],
+                          "is_token": true,
+                          "unknown": false
+                        },
+                        "count": {
+                          "Fixed": 1
+                        },
+                        "tapped": true
+                      }
+                    },
+                    {
+                      "Name": "created"
+                    }
+                  ]
+                },
+                {
+                  "PutIntoCombatAttacking": {
+                    "Called": "created"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Aftermath"
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+              "name": "Treasure Token",
+              "mana_cost": null,
+              "colors": [],
+              "supertypes": [],
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Treasure"
+              ],
+              "power": null,
+              "toughness": null,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Activated": {
+                    "costs": [
+                      "Tap",
+                      "SacrificeThis"
+                    ],
+                    "targets": [],
+                    "effect": {
+                      "ProduceMana": {
+                        "mana": {
+                          "Choice": {
+                            "options": [
+                              "White",
+                              "Blue",
+                              "Black",
+                              "Red",
+                              "Green"
+                            ],
+                            "count": 1
+                          }
+                        },
+                        "restriction": null,
+                        "rider": null,
+                        "persistent": false
+                      }
+                    },
+                    "mana_ability": true,
+                    "sorcery_speed": false,
+                    "once_per_turn": false,
+                    "from_graveyard": false,
+                    "condition": null,
+                    "text": null,
+                    "once_ever": false
+                  }
+                }
+              ],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "CountDistinct": {
+                "event": {
+                  "kind": "DamageDealt",
+                  "when": [
+                    {
+                      "Player": "Any"
+                    },
+                    {
+                      "Combat": true
+                    },
+                    {
+                      "Source": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "SourceControlledThen": "You"
+                    }
+                  ]
+                },
+                "window": "ThisTurn",
+                "role": "Source"
+              }
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "abcb5b99-bf5e-402f-97a2-abb1ab39dd72",
+      "name": "Indulge",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Delayed": {
+                "at": {
+                  "WheneverThisTurn": {
+                    "On": {
+                      "kind": "Attacked",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "effect": {
+                  "Sequence": [
+                    {
+                      "Sequence": [
+                        "StartNaming",
+                        {
+                          "CreateTokens": {
+                            "player": "Controller",
+                            "token": {
+                              "oracle_id": "ffbc4833-01db-45f8-b8b4-c2e2c8235d0c",
+                              "name": "Citizen Token",
+                              "mana_cost": null,
+                              "colors": [
+                                "Green",
+                                "White"
+                              ],
+                              "supertypes": [],
+                              "types": [
+                                "Creature"
+                              ],
+                              "subtypes": [
+                                "Citizen"
+                              ],
+                              "power": 1,
+                              "toughness": 1,
+                              "loyalty": null,
+                              "abilities": [],
+                              "is_token": true,
+                              "unknown": false
+                            },
+                            "count": {
+                              "Fixed": 1
+                            },
+                            "tapped": true
+                          }
+                        },
+                        {
+                          "Name": "created"
+                        }
+                      ]
+                    },
+                    {
+                      "PutIntoCombatAttacking": {
+                        "Called": "created"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "abcb5b99-bf5e-402f-97a2-abb1ab39dd72",
+      "name": "Excess",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 1
+          },
+          {
+            "Colored": "Red"
+          }
+        ]
+      },
+      "colors": [
+        "Red"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Keyword": "Aftermath"
+        },
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+                  "name": "Treasure Token",
+                  "mana_cost": null,
+                  "colors": [],
+                  "supertypes": [],
+                  "types": [
+                    "Artifact"
+                  ],
+                  "subtypes": [
+                    "Treasure"
+                  ],
+                  "power": null,
+                  "toughness": null,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Activated": {
+                        "costs": [
+                          "Tap",
+                          "SacrificeThis"
+                        ],
+                        "targets": [],
+                        "effect": {
+                          "ProduceMana": {
+                            "mana": {
+                              "Choice": {
+                                "options": [
+                                  "White",
+                                  "Blue",
+                                  "Black",
+                                  "Red",
+                                  "Green"
+                                ],
+                                "count": 1
+                              }
+                            },
+                            "restriction": null,
+                            "rider": null,
+                            "persistent": false
+                          }
+                        },
+                        "mana_ability": true,
+                        "sorcery_speed": false,
+                        "once_per_turn": false,
+                        "from_graveyard": false,
+                        "condition": null,
+                        "text": null,
+                        "once_ever": false
+                      }
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false
+                },
+                "count": {
+                  "CountDistinct": {
+                    "event": {
+                      "kind": "DamageDealt",
+                      "when": [
+                        {
+                          "Player": "Any"
+                        },
+                        {
+                          "Combat": true
+                        },
+                        {
+                          "Source": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "SourceControlledThen": "You"
+                        }
+                      ]
+                    },
+                    "window": "ThisTurn",
+                    "role": "Source"
+                  }
+                },
+                "tapped": false
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

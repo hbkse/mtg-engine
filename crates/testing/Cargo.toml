@@ -1,0 +1,28 @@
+[package]
+name = "mtg-engine-testing"
+version = "0.1.0"
+edition = "2024"
+description = "The test harness both test suites use (src/), and the engine suite (tests/engine/), which runs on core and fixture cards alone"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mtg_engine_testing"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+# On core alone, so the engine suite builds without the card store. The
+# program supplies the registry's compiled cards: the store in the card
+# suite (`mtg-engine-cards`), the fixtures in the engine suite.
+mtg-engine-core = { path = "../core", features = ["linked-cards"] }
+serde_json.workspace = true
+
+[dev-dependencies]
+# The puzzle solver's own rules (`solver.rs`).
+mtg-engine-solver = { path = "../solver" }
+schemars.workspace = true
+serde.workspace = true
+# Keeps the generated schema's fields in declaration order (the schema test).
+serde_json = { version = "1", features = ["preserve_order"] }

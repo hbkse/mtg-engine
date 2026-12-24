@@ -1,0 +1,89 @@
+{
+  "oracle_id": "c6b26c1f-121f-4b7c-921e-429b623ca934",
+  "name": "Breakthrough",
+  "mana_cost": {
+    "symbols": [
+      "X",
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "DrawCards": {
+                "player": "Controller",
+                "count": {
+                  "Fixed": 4
+                }
+              }
+            },
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ChooseObjects": {
+                    "chooser": "Controller",
+                    "filter": {
+                      "zone": "Hand",
+                      "all": [
+                        {
+                          "Owner": "You"
+                        }
+                      ]
+                    },
+                    "count": "X",
+                    "per_type": false
+                  }
+                },
+                {
+                  "Name": "chosen"
+                }
+              ]
+            },
+            {
+              "DiscardObjects": {
+                "Matching": {
+                  "zone": "Hand",
+                  "all": [
+                    {
+                      "Owner": "You"
+                    },
+                    {
+                      "Not": {
+                        "Is": {
+                          "Called": "chosen"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

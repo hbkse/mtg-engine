@@ -1,0 +1,157 @@
+{
+  "oracle_id": "5783facf-d26e-4aae-a753-b9dc553361c1",
+  "name": "Mosswood Dreadknight",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Knight"
+  ],
+  "power": 3,
+  "toughness": 2,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "MayPlay": {
+            "what": "This",
+            "choose": null,
+            "until": "EndOfYourNextTurn",
+            "free": false,
+            "cast_only": true,
+            "terms": {
+              "player": null,
+              "any_mana": false,
+              "extra_generic": 0,
+              "lands_enter_tapped": false,
+              "exiled_instead_of_graveyard": false,
+              "spells": {
+                "zone": "Stack",
+                "all": [
+                  {
+                    "Subtype": [
+                      "Adventure"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, you may cast it from your graveyard as an Adventure until the end of your next turn.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "inset_spell": {
+    "oracle_id": "5783facf-d26e-4aae-a753-b9dc553361c1",
+    "name": "Dread Whispers",
+    "mana_cost": {
+      "symbols": [
+        {
+          "Generic": 1
+        },
+        {
+          "Colored": "Black"
+        }
+      ]
+    },
+    "colors": [
+      "Black"
+    ],
+    "supertypes": [],
+    "types": [
+      "Sorcery"
+    ],
+    "subtypes": [
+      "Adventure"
+    ],
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "abilities": [
+      {
+        "Spell": {
+          "targets": [],
+          "effect": {
+            "Sequence": [
+              {
+                "DrawCards": {
+                  "player": "Controller",
+                  "count": {
+                    "Fixed": 1
+                  }
+                }
+              },
+              {
+                "LoseLife": {
+                  "player": "Controller",
+                  "amount": {
+                    "Fixed": 1
+                  }
+                }
+              }
+            ]
+          },
+          "modes": [],
+          "choose": 0,
+          "same_mode_repeatable": false
+        }
+      }
+    ],
+    "is_token": false,
+    "unknown": false,
+    "is_inset_spell": true
+  }
+}

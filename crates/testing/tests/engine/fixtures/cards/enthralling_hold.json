@@ -1,0 +1,61 @@
+{
+  "oracle_id": "2f94cb83-1f48-4293-b219-67830c074aeb",
+  "name": "Enthralling Hold",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [
+    "Aura"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Enchant": {
+        "zone": "Battlefield",
+        "all": [
+          {
+            "Type": [
+              "Creature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Static": {
+        "CastTargetRestriction": {
+          "allowed": {
+            "zone": "Battlefield",
+            "all": [
+              "Tapped"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": "GainControlOfAttached"
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

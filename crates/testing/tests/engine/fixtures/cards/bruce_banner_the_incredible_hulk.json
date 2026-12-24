@@ -1,0 +1,228 @@
+{
+  "oracle_id": "b6c0ee14-2028-4e8b-9acd-ff78821bca9b",
+  "name": "Bruce Banner",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Scientist",
+    "Hero"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                "X",
+                "X"
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": "X"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{X}{X}, {T}: Draw X cards. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 2
+                },
+                {
+                  "Colored": "Red"
+                },
+                {
+                  "Colored": "Red"
+                },
+                {
+                  "Colored": "Green"
+                },
+                {
+                  "Colored": "Green"
+                }
+              ]
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "Transform": "This"
+        },
+        "mana_ability": false,
+        "sorcery_speed": true,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{2}{R}{R}{G}{G}: Transform Bruce Banner. Activate only as a sorcery.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "double_faced": {
+    "kind": "Modal",
+    "back": false,
+    "other_face": {
+      "oracle_id": "b6c0ee14-2028-4e8b-9acd-ff78821bca9b",
+      "name": "The Incredible Hulk",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 2
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "Red"
+          },
+          {
+            "Colored": "Green"
+          },
+          {
+            "Colored": "Green"
+          }
+        ]
+      },
+      "colors": [
+        "Red",
+        "Green"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Gamma",
+        "Berserker",
+        "Hero"
+      ],
+      "power": 8,
+      "toughness": 8,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Keyword": "Reach"
+        },
+        {
+          "Keyword": "Trample"
+        },
+        {
+          "Triggered": {
+            "trigger": {
+              "On": {
+                "kind": "RecipientDealtDamage",
+                "when": [
+                  {
+                    "Object": {
+                      "zone": "Battlefield",
+                      "all": [
+                        {
+                          "Source": "Itself"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "condition": null,
+            "targets": [],
+            "effect": {
+              "Sequence": [
+                {
+                  "PutCounters": {
+                    "on": "This",
+                    "counter": "PlusOnePlusOne",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                },
+                {
+                  "If": {
+                    "condition": {
+                      "Matches": {
+                        "what": "This",
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            "Attacking"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "Sequence": [
+                        {
+                          "Untap": "This"
+                        },
+                        {
+                          "AdditionalCombatPhase": {}
+                        }
+                      ]
+                    },
+                    "otherwise": null
+                  }
+                }
+              ]
+            },
+            "modes": [],
+            "once_per_turn": false,
+            "modes_once": false,
+            "choose": 0,
+            "text": "Enrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase.",
+            "do_only_once_each_turn": false,
+            "choose_up_to": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

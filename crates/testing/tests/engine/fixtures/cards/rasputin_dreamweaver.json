@@ -1,0 +1,191 @@
+{
+  "oracle_id": "fef452ee-9018-4175-bb79-476544e48433",
+  "name": "Rasputin Dreamweaver",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Wizard"
+  ],
+  "power": 4,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": {
+            "Named": "dream"
+          },
+          "count": {
+            "Fixed": 7
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "RemoveCounters": {
+              "counter": {
+                "Named": "dream"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "RemoveCounters": {
+              "counter": {
+                "Named": "dream"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "targets": [],
+        "effect": {
+          "DamageShield": {
+            "to": {
+              "Each": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            },
+            "next_only": false,
+            "amount": {
+              "Fixed": 1
+            },
+            "action": "Prevent"
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "Remove a dream counter from Rasputin: Prevent the next 1 damage that would be dealt to Rasputin this turn.",
+        "once_ever": false
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "StepBegan",
+            "when": [
+              {
+                "Step": "Upkeep"
+              },
+              {
+                "Player": "You"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "Matches": {
+            "what": "This",
+            "filter": {
+              "zone": "Battlefield",
+              "all": [
+                "UntappedAtTurnStart"
+              ]
+            }
+          }
+        },
+        "targets": [],
+        "effect": {
+          "PutCounters": {
+            "on": "This",
+            "counter": {
+              "Named": "dream"
+            },
+            "count": {
+              "Fixed": 1
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "At the beginning of your upkeep, if Rasputin started the turn untapped, put a dream counter on it.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    },
+    {
+      "Static": {
+        "MaxCounters": {
+          "counter": {
+            "Named": "dream"
+          },
+          "max": 7
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}
