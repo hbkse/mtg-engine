@@ -232,6 +232,13 @@ pub fn mana_sources(state: &GameState, player: PlayerId) -> Vec<ManaSourceOption
             if obj.tapped && a.costs.iter().any(|c| matches!(c, Cost::Tap)) {
                 continue;
             }
+            // Rule 302.6: nor can a creature its controller hasn't controlled
+            // since the turn began pay {T} or {Q}.
+            if a.costs.iter().any(|c| matches!(c, Cost::Tap | Cost::Untap))
+                && !crate::engine::casting::can_activate_tap_abilities(state, obj.id)
+            {
+                continue;
+            }
             let combination = combination_count(state, player, obj.id, a, None);
             // Every kind of mana listed (no `_` arm), so a new one fails to
             // compile here until someone decides whether the client chooses.

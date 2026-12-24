@@ -7,6 +7,7 @@ use crate::effect::Amount;
 use crate::engine::asker::{Asker, ChosenTargets};
 use crate::error::InvalidAction;
 use crate::ids::{ObjectId, PlayerId};
+use crate::lookups::Kinds;
 use crate::object::GameObject;
 use crate::stack::{StackSource, TargetedBy};
 use crate::state::GameState;
@@ -20,12 +21,12 @@ use crate::zone::Zone;
 
 use super::history;
 use super::resolve::ThisWay;
-use crate::event::{GameEvent, Window};
+use crate::event::{EventKind, GameEvent, Window};
 
 /// Rule 508.1: whether `id` was declared as an attacker this turn.
 pub(crate) fn attacked_this_turn(s: &GameState, id: ObjectId) -> bool {
-    history::any_this_turn(
-        s,
+    s.history.this_turn.any(
+        EventKind::Attacked,
         |e| matches!(e, GameEvent::Attacked { attackers, .. } if attackers.contains(&id)),
     )
 }
@@ -41,8 +42,8 @@ pub(crate) fn attacked_since(
 ) -> bool {
     s.history
         .this_turn
+        .since(since as usize)
         .iter()
-        .skip(since as usize)
         .any(|e| match e {
             GameEvent::Attacked {
                 attackers, targets, ..
@@ -60,7 +61,7 @@ pub(crate) fn attacked_since(
 /// Rules 508.1b / 310.5: whether `id` was declared as an attacker attacking
 /// a battle this turn.
 pub(crate) fn attacked_battle_this_turn(s: &GameState, id: ObjectId) -> bool {
-    history::any_this_turn(s, |e| match e {
+    s.history.this_turn.any(EventKind::Attacked, |e| match e {
         GameEvent::Attacked {
             attackers, targets, ..
         } => attackers
@@ -71,18 +72,40 @@ pub(crate) fn attacked_battle_this_turn(s: &GameState, id: ObjectId) -> bool {
     })
 }
 
+/// Rule 509.1: the events of creatures blocking this turn, or only this
+/// combat phase (506.1).
+fn blocks(s: &GameState, this_combat: bool) -> Vec<&GameEvent> {
+    let kind = EventKind::Blocks;
+    if !this_combat {
+        return s.history.this_turn.of(kind).map(|(_, e)| e).collect();
+    }
+    let kinds = Kinds::of(kind).with(Kinds::of(EventKind::StepBegan));
+    let mut out = vec![];
+    for (_, e) in s.history.this_turn.any_of(kinds) {
+        match e {
+            GameEvent::StepBegan { step, .. } => {
+                if *step == crate::turn::Step::BeginningOfCombat {
+                    out.clear();
+                }
+            }
+            _ => out.push(e),
+        }
+    }
+    out
+}
+
 /// Rule 120.1: whether `source` dealt damage to the permanent `id` this turn.
 pub(crate) fn damaged_by_this_turn(s: &GameState, id: ObjectId, source: ObjectId) -> bool {
-    history::any_this_turn(
-        s,
+    s.history.this_turn.any(
+        EventKind::DamageDealt,
         |e| matches!(e, GameEvent::DamageDealt { source: src, object: Some(o), .. } if *src == source && *o == id),
     )
 }
 
 /// Rule 120.10: whether the permanent `id` was dealt excess damage this turn.
 pub(crate) fn dealt_excess_damage_this_turn(s: &GameState, id: ObjectId) -> bool {
-    history::any_this_turn(
-        s,
+    s.history.this_turn.any(
+        EventKind::DamageDealt,
         |e| matches!(e, GameEvent::DamageDealt { object: Some(o), excess: true, .. } if *o == id),
     )
 }
@@ -140,7 +163,7 @@ pub(crate) fn player_matches(
     let source = by.source;
     match wanted {
         ControllerFilter::DealtCombatDamageBySource => source.is_some_and(|src| {
-            history::any_this_turn(s, |e| {
+            s.history.this_turn.any(EventKind::DamageDealt, |e| {
                 matches!(e, GameEvent::DamageDealt { source, player: Some(p), combat: true, .. }
                     if *source == src && *p == who)
             })
@@ -1018,7 +1041,8 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
             let Subject::Now(o) = x.subject else {
                 return Some(false);
             };
-            s.history.this_turn.iter().rev().find_map(|e| match e {
+            let drew = EventKind::Drew;
+            s.history.this_turn.find_last(drew, |e| match e {
                 crate::event::GameEvent::Drew { player, card } if *player == o.owner => Some(*card),
                 _ => None,
             }) == Some(Some(o.id))
@@ -1031,6 +1055,7 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         } => {
             // Rule 400.7d: a permanent is judged as the spell it was (one
             // that wasn't a spell cast this turn is no such spell).
+            crate::lookups::note_spell_it_was();
             let mut was_spell = false;
             let (controller, ident) = match x.subject {
                 Subject::Card => return None,
@@ -1052,18 +1077,17 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
             {
                 return Some(false);
             }
-            let mut count = 0;
-            let mut at = None;
-            for e in &s.history.this_turn {
-                if let crate::event::GameEvent::SpellCast {
+            // Whether that spell counts.
+            let counts = |e: &GameEvent| {
+                matches!(e, crate::event::GameEvent::SpellCast {
                     spell,
                     caster,
                     cast,
                     from,
                     ..
-                } = e
+                }
                     // Rule 601.2i: its controller's spells, or everyone's.
-                    && (*by_anyone || *caster == controller)
+                    if (*by_anyone || *caster == controller)
                     && among.as_deref().is_none_or(|f| {
                         // Rule 601.2i: each spell as it was cast.
                         *spell == ident
@@ -1077,18 +1101,19 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
                                 by,
                                 *from,
                             )
-                    })
-                {
-                    count += 1;
-                    if *spell == ident {
-                        at = Some(count);
-                    }
-                }
-            }
-            let nth = match at {
-                Some(n) => n,
-                None if was_spell => return Some(false),
-                None => count + 1,
+                    }))
+            };
+            let casts = EventKind::SpellCast;
+            let this_one = |e: &GameEvent| {
+                counts(e) && matches!(e, GameEvent::SpellCast { spell, .. } if *spell == ident)
+            };
+            let nth = if s.history.this_turn.any(casts, this_one) {
+                let mut counted = s.history.this_turn.of(casts).filter(|(_, e)| counts(e));
+                counted.position(|(_, e)| this_one(e)).unwrap_or(0) as u32 + 1
+            } else if was_spell {
+                return Some(false);
+            } else {
+                s.history.this_turn.count(casts, counts) as u32 + 1
             };
             nth >= *min && max.is_none_or(|m| nth <= m)
         }
@@ -1408,6 +1433,7 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // the battlefield.
         P::WasAttachedTo(host) => {
             let id = x.now()?.id;
+            crate::lookups::note_departed();
             s.last_known.iter().any(|(host_id, lk)| {
                 was_attached_as_it_left(s, lk, id)
                     && !s.object(*host_id).is_some_and(|o| o.is_on_battlefield())
@@ -1692,7 +1718,8 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // (400.7: not one it became since).
         P::UntappedAtTurnStart => {
             let id = x.status()?.id;
-            s.history.this_turn.iter().any(
+            s.history.this_turn.any(
+                EventKind::UntappedAsTurnBegan,
                 |e| matches!(e, GameEvent::UntappedAsTurnBegan { object, .. } if *object == id),
             )
         }
@@ -1785,9 +1812,8 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
                 return Some(false);
             }
             let id = o.id;
-            let combat = s.history.window(crate::event::Window::ThisCombat, chooser);
-            let gone = combat
-                .iter()
+            let gone = blocks(s, true)
+                .into_iter()
                 .filter_map(|e| match e {
                     GameEvent::Blocks { blocks, .. } => Some(blocks),
                     _ => None,
@@ -1805,11 +1831,8 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // since; or in any combat this turn.
         P::BlockedBy(blocker) | P::BlockedByThisTurn(blocker) => {
             let id = x.status()?.id;
-            let window = match p {
-                P::BlockedByThisTurn(_) => crate::event::Window::ThisTurn,
-                _ => crate::event::Window::ThisCombat,
-            };
-            s.history.window(window, chooser).iter().any(|e| match e {
+            let this_combat = matches!(p, P::BlockedBy(_));
+            blocks(s, this_combat).into_iter().any(|e| match e {
                 GameEvent::Blocks { blocks, .. } => blocks
                     .iter()
                     .any(|(b, a)| *a == id && matched_as_it_blocked(s, e, blocker, *b, by)),
@@ -1819,29 +1842,23 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // Rule 509.4: one put onto the battlefield blocking never "blocked".
         P::BlockedThisTurn(attacker) => {
             let id = x.status()?.id;
-            s.history
-                .window(crate::event::Window::ThisTurn, chooser)
-                .iter()
-                .any(|e| match e {
-                    GameEvent::Blocks {
-                        blocks,
-                        declared: true,
-                        ..
-                    } => blocks
-                        .iter()
-                        .any(|(b, a)| *b == id && matched_as_it_blocked(s, e, attacker, *a, by)),
-                    _ => false,
-                })
+            blocks(s, false).into_iter().any(|e| match e {
+                GameEvent::Blocks {
+                    blocks,
+                    declared: true,
+                    ..
+                } => blocks
+                    .iter()
+                    .any(|(b, a)| *b == id && matched_as_it_blocked(s, e, attacker, *a, by)),
+                _ => false,
+            })
         }
         // Rules 509.1g / 509.1h: any block this turn, or this combat, with it
         // on either side and a partner matching (as it was then).
         P::BlockedOrBlockedByThisTurn(other) | P::BlockedOrBlockedByThisCombat(other) => {
             let id = x.status()?.id;
-            let window = match p {
-                P::BlockedOrBlockedByThisTurn(_) => crate::event::Window::ThisTurn,
-                _ => crate::event::Window::ThisCombat,
-            };
-            s.history.window(window, chooser).iter().any(|e| match e {
+            let this_combat = matches!(p, P::BlockedOrBlockedByThisCombat(_));
+            blocks(s, this_combat).into_iter().any(|e| match e {
                 GameEvent::Blocks {
                     blocks, declared, ..
                 } => blocks.iter().any(|(b, a)| {

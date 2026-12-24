@@ -243,11 +243,13 @@ fn captain_vargus_wrath_gives_nothing_without_a_commander() {
             .build();
         let mut s = play(&s, P0, &MEMNITE, vec![]);
         for (from, bonus) in [(Zone::Hand(P0), 0), (Zone::Command, 1)] {
-            for e in &mut s.history.this_turn {
+            let mut events = s.history.this_turn.to_vec();
+            for e in &mut events {
                 if let GameEvent::SpellCast { from: cast, .. } = e {
                     *cast = from;
                 }
             }
+            s.history.this_turn = events.into();
             let captain = bf(&s, P0, &CAPTAIN_VARGUS_WRATH);
             let commanders = with_commanders(&CAPTAIN_VARGUS_WRATH);
             let counts = *s.object(captain).unwrap().card == commanders;

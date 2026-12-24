@@ -54,8 +54,15 @@ impl Rng {
         z ^ (z >> 31)
     }
 
-    /// Uniform-ish integer in `0..n` (returns 0 when `n == 0`).
+    /// Uniform-ish integer in `0..n` (returns 0 when `n == 0`), to pick one
+    /// of a list by.
     pub fn below(&mut self, n: u64) -> u64 {
+        crate::lookups::note_pick();
+        self.number(n)
+    }
+
+    /// `below`, when the number itself is what's random (a coin, a die).
+    pub fn number(&mut self, n: u64) -> u64 {
         if let Some(script) = &mut self.script
             && n > 0
         {
@@ -72,10 +79,17 @@ impl Rng {
 
     /// Fisher-Yates shuffle.
     pub fn shuffle<T>(&mut self, items: &mut [T]) {
+        crate::lookups::note_pick();
+        self.shuffle_ordered(items);
+    }
+
+    /// `shuffle`, of what has an order in the game already (a library, rule
+    /// 401.2), not just the one it was listed in.
+    pub fn shuffle_ordered<T>(&mut self, items: &mut [T]) {
         // An order isn't one of a few outcomes to look at: always at random.
         let script = self.script.take();
         for i in (1..items.len()).rev() {
-            let j = self.below(i as u64 + 1) as usize;
+            let j = self.number(i as u64 + 1) as usize;
             items.swap(i, j);
         }
         self.script = script;

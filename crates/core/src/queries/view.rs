@@ -676,8 +676,8 @@ fn steps_begun(state: &GameState) -> Vec<Step> {
     state
         .history
         .this_turn
-        .iter()
-        .filter_map(|e| match e {
+        .of(crate::event::EventKind::StepBegan)
+        .filter_map(|(_, e)| match e {
             crate::event::GameEvent::StepBegan { step, .. } => Some(*step),
             _ => None,
         })

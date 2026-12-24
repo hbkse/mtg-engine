@@ -14,11 +14,12 @@
 //! "Moving objects").
 
 use crate::engine::asker::Asker;
-use crate::event::{EventFilter, EventPredicate, GameEvent, Window};
+use crate::event::{EventFilter, EventKind, EventPredicate, GameEvent, Window};
 use crate::ids::{ObjectId, PlayerId};
+use crate::lookups::Kinds;
 use crate::object::GameObject;
 use crate::state::{GameState, ResolutionContext};
-use crate::target::{FilterZone, ObjectFilter};
+use crate::target::{FilterZone, ObjectFilter, Target};
 use crate::zone::Zone;
 use std::borrow::Cow;
 use std::sync::Arc;
@@ -226,19 +227,15 @@ pub(crate) fn departed_with(
     s: &GameState,
     except: Option<ObjectId>,
 ) -> Vec<(ObjectId, Arc<crate::event::LastKnown>)> {
-    let events = &s.history.this_turn;
-    let start = (s.history.group_start as usize).min(events.len());
-    let end = events.len().saturating_sub(1).max(start);
-    departed_between(s, start, end, except)
+    let group = this_group(s);
+    departed_among(&group[..group.len().saturating_sub(1)], except)
 }
 
 /// Rule 603.10d: who controlled permanent `id` just before the current
 /// group of simultaneous events (603.2c) began, if its control changed in
 /// this group (the event just recorded included).
 pub(crate) fn controller_before_control_changes(s: &GameState, id: ObjectId) -> Option<PlayerId> {
-    let events = &s.history.this_turn;
-    let start = (s.history.group_start as usize).min(events.len());
-    events[start..].iter().find_map(|e| match e {
+    this_group(s).iter().find_map(|e| match e {
         GameEvent::ControlChanged { object, from, .. } if *object == id => Some(*from),
         _ => None,
     })
@@ -249,20 +246,20 @@ pub(crate) fn controller_before_control_changes(s: &GameState, id: ObjectId) -> 
 /// known information: their replacement effects still apply to the rest
 /// of the group ("destroy all creatures" destroys them all at once).
 pub(crate) fn departed_in_group(s: &GameState) -> Vec<(ObjectId, Arc<crate::event::LastKnown>)> {
-    let events = &s.history.this_turn;
-    let start = (s.history.group_start as usize).min(events.len());
-    departed_between(s, start, events.len(), None)
+    departed_among(this_group(s), None)
 }
 
-fn departed_between(
-    s: &GameState,
-    start: usize,
-    end: usize,
+/// Rule 603.2c: the events of the current group so far.
+pub(crate) fn this_group(s: &GameState) -> &[GameEvent] {
+    s.history.this_turn.since(s.history.group_start as usize)
+}
+
+fn departed_among(
+    events: &[GameEvent],
     except: Option<ObjectId>,
 ) -> Vec<(ObjectId, Arc<crate::event::LastKnown>)> {
-    let events = &s.history.this_turn;
     let mut out: Vec<(ObjectId, Arc<crate::event::LastKnown>)> = vec![];
-    for e in &events[start..end] {
+    for e in events {
         let (object, lk) = match e {
             GameEvent::ZoneChange {
                 object,
@@ -282,7 +279,7 @@ fn departed_between(
 /// A new turn began: the turn that ended is now "last turn". Before the
 /// first turn there was no turn (the mulligans are no turn's events).
 pub(crate) fn begin_turn(s: &mut GameState, ended_player: Option<PlayerId>) {
-    let ended = std::mem::take(&mut s.history.this_turn);
+    let ended = s.history.this_turn.end();
     s.history.group_start = 0;
     // `Window::ThisGame`: what is kept all game of the turn that stops
     // being last turn.
@@ -369,18 +366,6 @@ pub(crate) fn turn_began(s: &mut GameState) {
     record(s, event);
 }
 
-/// Whether any event of this turn satisfies `pred` (for the engine's own
-/// questions about this turn: "attacked this turn", "dealt damage by this
-/// creature this turn").
-pub(crate) fn any_this_turn(s: &GameState, pred: impl Fn(&GameEvent) -> bool) -> bool {
-    s.history.this_turn.iter().any(pred)
-}
-
-/// How many of this turn's events satisfy `pred`.
-pub(crate) fn count_this_turn(s: &GameState, pred: impl Fn(&GameEvent) -> bool) -> usize {
-    s.history.this_turn.iter().filter(|e| pred(e)).count()
-}
-
 /// Rule 603.2: how the event just recorded (the last of this turn's)
 /// matches a trigger pattern: empty if it doesn't; otherwise once per
 /// matching object for a pattern about objects (`None` for one that
@@ -400,10 +385,9 @@ pub(crate) fn live_hits(
 /// pattern `filter` (each event matched as when it triggered): "them", for
 /// a "whenever one or more ..." ability's intervening "if".
 pub(crate) fn group_hits(s: &GameState, filter: &EventFilter, asker: Asker) -> Vec<ObjectId> {
-    let events = &s.history.this_turn;
-    let start = (s.history.group_start as usize).min(events.len());
+    let start = s.history.group_start as usize;
     let mut out: Vec<ObjectId> = vec![];
-    for (i, e) in events.iter().enumerate().skip(start) {
+    for (i, e) in (start..).zip(this_group(s)) {
         for o in hits(s, filter, e, Window::ThisTurn, i, asker, true)
             .into_iter()
             .flatten()
@@ -421,11 +405,11 @@ pub(crate) fn group_hits(s: &GameState, filter: &EventFilter, asker: Asker) -> V
 fn events<'a>(s: &'a GameState, window: Window, asker: Asker) -> Cow<'a, [GameEvent]> {
     match window {
         Window::ThisResolution => Cow::Borrowed(match asker.ctx.and_then(|c| c.events_from) {
-            Some(from) => s.history.this_turn.get(from as usize..).unwrap_or_default(),
+            Some(from) => s.history.this_turn.since(from as usize),
             None => &[],
         }),
         Window::ThisProcess => Cow::Borrowed(match asker.ctx.and_then(|c| c.process_from) {
-            Some(from) => s.history.this_turn.get(from as usize..).unwrap_or_default(),
+            Some(from) => s.history.this_turn.since(from as usize),
             None => &[],
         }),
         Window::ThatPlayersLastTurn => s.history.window(
@@ -439,14 +423,99 @@ fn events<'a>(s: &'a GameState, window: Window, asker: Asker) -> Cow<'a, [GameEv
     }
 }
 
+/// The sum of `of` over the window's events of this kind, the first `end`
+/// events only, each with its place in the window (which `hits` takes).
+fn total_before<N: std::iter::Sum>(
+    s: &GameState,
+    end: usize,
+    kind: EventKind,
+    window: Window,
+    asker: Asker,
+    of: impl Fn(usize, &GameEvent) -> N,
+) -> N {
+    if window == Window::ThisTurn {
+        return s.history.this_turn.total_before(end, kind, of);
+    }
+    let events = events(s, window, asker);
+    let first = events[..end.min(events.len())].iter().enumerate();
+    let of_kind = first.filter(|(_, e)| e.kind() == kind);
+    of_kind.map(|(i, e)| of(i, e)).sum()
+}
+
+/// `total_before` over all of them.
+fn total<N: std::iter::Sum>(
+    s: &GameState,
+    kind: EventKind,
+    window: Window,
+    asker: Asker,
+    of: impl Fn(usize, &GameEvent) -> N,
+) -> N {
+    total_before(s, usize::MAX, kind, window, asker, of)
+}
+
+/// Whether `pred` holds of one of the window's events of this kind, the
+/// first `end` events only, each with its place in the window.
+fn any_before(
+    s: &GameState,
+    end: usize,
+    kind: EventKind,
+    window: Window,
+    asker: Asker,
+    pred: impl Fn(usize, &GameEvent) -> bool,
+) -> bool {
+    if window == Window::ThisTurn {
+        return s.history.this_turn.any_before(end, kind, pred);
+    }
+    let events = events(s, window, asker);
+    let first = events[..end.min(events.len())].iter().enumerate();
+    first
+        .filter(|(_, e)| e.kind() == kind)
+        .any(|(i, e)| pred(i, e))
+}
+
+/// Gives `f` the window's events of these kinds, in order, each with its
+/// place in the window.
+fn in_order(
+    s: &GameState,
+    kinds: Kinds,
+    window: Window,
+    asker: Asker,
+    mut f: impl FnMut(usize, &GameEvent),
+) {
+    if window == Window::ThisTurn {
+        let of_kinds = s.history.this_turn.any_of(kinds);
+        return of_kinds.for_each(|(i, e)| f(i, e));
+    }
+    let events = events(s, window, asker);
+    let of_kinds = events
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| kinds.has(e.kind()));
+    of_kinds.for_each(|(i, e)| f(i, e));
+}
+
+/// Gives `f` the window's events of this kind, each with its place in the
+/// window. What `f` makes of them all mustn't depend on their order.
+fn each(
+    s: &GameState,
+    kind: EventKind,
+    window: Window,
+    asker: Asker,
+    mut f: impl FnMut(usize, &GameEvent),
+) {
+    if window == Window::ThisTurn {
+        let of_kind = s.history.this_turn.each(kind);
+        return of_kind.for_each(|(i, e)| f(i, e));
+    }
+    in_order(s, Kinds::of(kind), window, asker, f);
+}
+
 /// The number of matches among the window's events (each matching object
 /// of an event about several counts).
 pub(crate) fn count(s: &GameState, filter: &EventFilter, window: Window, asker: Asker) -> i32 {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .map(|(i, e)| hits(s, filter, e, window, i, asker, false).len() as i32)
-        .sum()
+    total(s, filter.kind, window, asker, |i, e| {
+        hits(s, filter, e, window, i, asker, false).len() as i32
+    })
 }
 
 /// How many of the window's events match `filter` with `object` as what
@@ -460,18 +529,14 @@ pub(crate) fn count_with(
     as_source: bool,
     asker: Asker,
 ) -> usize {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .filter(|(i, e)| {
-            let found = hits(s, filter, e, window, *i, asker, false);
-            if as_source {
-                !found.is_empty() && e.source() == Some(object)
-            } else {
-                found.contains(&Some(object)) || (found == [None] && e.is_about(object))
-            }
+    total(s, filter.kind, window, asker, |i, e| {
+        let found = hits(s, filter, e, window, i, asker, false);
+        usize::from(if as_source {
+            !found.is_empty() && e.source() == Some(object)
+        } else {
+            found.contains(&Some(object)) || (found == [None] && e.is_about(object))
         })
-        .count()
+    })
 }
 
 /// The objects that some of the window's events are about (or, `as_source`,
@@ -508,7 +573,13 @@ pub(crate) fn count_distinct(
     role: crate::target::EventRole,
     asker: Asker,
 ) -> i32 {
-    with_role(s, filter, window, role, asker).len() as i32
+    let mut found = std::collections::BTreeSet::new();
+    each(s, filter.kind, window, asker, |i, e| {
+        for id in in_role(s, filter, window, role, asker, i, e) {
+            found.insert(id);
+        }
+    });
+    found.len() as i32
 }
 
 /// Rules 700.1 / 400.7: the objects playing `role` in the window's events
@@ -520,10 +591,15 @@ pub(crate) fn with_role(
     role: crate::target::EventRole,
     asker: Asker,
 ) -> Vec<ObjectId> {
-    sums_by_role(s, filter, window, role, asker)
-        .into_iter()
-        .map(|(id, _)| id)
-        .collect()
+    let mut found: Vec<ObjectId> = vec![];
+    in_order(s, Kinds::of(filter.kind), window, asker, |i, e| {
+        for id in in_role(s, filter, window, role, asker, i, e) {
+            if !found.contains(&id) {
+                found.push(id);
+            }
+        }
+    });
+    found
 }
 
 /// The greatest total amount of the matching events of one object
@@ -535,42 +611,33 @@ pub(crate) fn greatest_sum_of_one(
     role: crate::target::EventRole,
     asker: Asker,
 ) -> i32 {
-    sums_by_role(s, filter, window, role, asker)
-        .into_iter()
-        .map(|(_, sum)| sum)
-        .max()
-        .unwrap_or(0)
+    let mut sums = std::collections::BTreeMap::new();
+    each(s, filter.kind, window, asker, |i, e| {
+        for id in in_role(s, filter, window, role, asker, i, e) {
+            *sums.entry(id).or_insert(0) += e.amount();
+        }
+    });
+    sums.into_values().max().unwrap_or(0)
 }
 
-/// Rules 700.1 / 400.7: the objects playing `role` in the window's events
-/// matching `filter`, once each, in the order of the events, each with the
-/// total amount of its events.
-fn sums_by_role(
+/// Rules 700.1 / 400.7: the objects playing `role` in the event `e` (the
+/// window's `i`th) if it matches `filter`.
+fn in_role(
     s: &GameState,
     filter: &EventFilter,
     window: Window,
     role: crate::target::EventRole,
     asker: Asker,
-) -> Vec<(ObjectId, i32)> {
-    let mut sums: Vec<(ObjectId, i32)> = vec![];
-    for (i, e) in events(s, window, asker).iter().enumerate() {
-        let found = hits(s, filter, e, window, i, asker, false);
-        if found.is_empty() {
-            continue;
-        }
-        let those: Vec<ObjectId> = match role {
-            crate::target::EventRole::Source => e.sources(),
-            crate::target::EventRole::Object if found == [None] => e.objects(),
-            crate::target::EventRole::Object => found.into_iter().flatten().collect(),
-        };
-        for id in those {
-            match sums.iter_mut().find(|(known, _)| *known == id) {
-                Some((_, sum)) => *sum += e.amount(),
-                None => sums.push((id, e.amount())),
-            }
-        }
+    i: usize,
+    e: &GameEvent,
+) -> Vec<ObjectId> {
+    let found = hits(s, filter, e, window, i, asker, false);
+    match role {
+        _ if found.is_empty() => vec![],
+        crate::target::EventRole::Source => e.sources(),
+        crate::target::EventRole::Object if found == [None] => e.objects(),
+        crate::target::EventRole::Object => found.into_iter().flatten().collect(),
     }
-    sums
 }
 
 /// Rules 120.1 / 700.1: the most damage any one source dealt any one
@@ -582,7 +649,7 @@ pub(crate) fn greatest_damage_by_source_to_recipient(
     asker: Asker,
 ) -> i32 {
     let mut dealt = std::collections::BTreeMap::new();
-    for e in events(s, window, asker).iter() {
+    each(s, EventKind::DamageDealt, window, asker, |_, e| {
         if let GameEvent::DamageDealt {
             source,
             player,
@@ -593,33 +660,32 @@ pub(crate) fn greatest_damage_by_source_to_recipient(
         {
             *dealt.entry((*source, *player, *object)).or_insert(0) += *amount;
         }
-    }
+    });
     dealt.into_values().max().unwrap_or(0)
 }
 
 /// The total amount of the window's matching events ("the amount of life
 /// you gained this turn").
 pub(crate) fn sum(s: &GameState, filter: &EventFilter, window: Window, asker: Asker) -> i32 {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .filter(|(i, e)| !hits(s, filter, e, window, *i, asker, false).is_empty())
-        .map(|(_, e)| e.amount())
-        .sum()
+    total(s, filter.kind, window, asker, |i, e| {
+        if hits(s, filter, e, window, i, asker, false).is_empty() {
+            return 0;
+        }
+        e.amount()
+    })
 }
 
 /// Rules 120.4b / 120.10: the total excess damage of the window's matching
 /// damage events ("that excess damage").
 pub(crate) fn sum_excess(s: &GameState, filter: &EventFilter, window: Window, asker: Asker) -> i32 {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .filter(|(i, e)| !hits(s, filter, e, window, *i, asker, false).is_empty())
-        .map(|(_, e)| match e {
-            GameEvent::DamageDealt { excess_amount, .. } => *excess_amount,
-            _ => 0,
-        })
-        .sum()
+    total(s, filter.kind, window, asker, |i, e| match e {
+        GameEvent::DamageDealt { excess_amount, .. }
+            if !hits(s, filter, e, window, i, asker, false).is_empty() =>
+        {
+            *excess_amount
+        }
+        _ => 0,
+    })
 }
 
 /// Rules 508.1 / 207.2c: the total power, as declared, of the attackers of
@@ -630,18 +696,15 @@ pub(crate) fn attackers_power(
     window: Window,
     asker: Asker,
 ) -> i32 {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .filter(|(i, e)| !hits(s, filter, e, window, *i, asker, false).is_empty())
-        .map(|(_, e)| match e {
-            GameEvent::Attacked { as_declared, .. } => as_declared
-                .iter()
-                .map(|lk| lk.card.power.unwrap_or(0))
-                .sum(),
-            _ => 0,
-        })
-        .sum()
+    total(s, filter.kind, window, asker, |i, e| match e {
+        GameEvent::Attacked { as_declared, .. }
+            if !hits(s, filter, e, window, i, asker, false).is_empty() =>
+        {
+            let powers = as_declared.iter().map(|lk| lk.card.power.unwrap_or(0));
+            powers.sum::<i32>()
+        }
+        _ => 0,
+    })
 }
 
 /// The characteristics of the objects of the window's matching events, as
@@ -655,10 +718,10 @@ pub(crate) fn matched_characteristics(
     asker: Asker,
 ) -> Vec<Arc<crate::card::CardDefinition>> {
     let mut out = vec![];
-    for (i, e) in events(s, window, asker).iter().enumerate() {
+    in_order(s, Kinds::of(filter.kind), window, asker, |i, e| {
         let found = hits(s, filter, e, window, i, asker, false);
         if found.is_empty() {
-            continue;
+            return;
         }
         for id in found {
             if let Some(lk) = as_recorded(e, id, false, filter.is_leaves_the_battlefield()) {
@@ -674,7 +737,7 @@ pub(crate) fn matched_characteristics(
                 .or_else(|| moved_as(s, e, id).map(|was| was.card));
             out.extend(chars);
         }
-    }
+    });
     out
 }
 
@@ -697,10 +760,9 @@ pub(crate) fn card_types_among(
 
 /// Whether any of the window's events matches.
 pub(crate) fn happened(s: &GameState, filter: &EventFilter, window: Window, asker: Asker) -> bool {
-    events(s, window, asker)
-        .iter()
-        .enumerate()
-        .any(|(i, e)| !hits(s, filter, e, window, i, asker, false).is_empty())
+    any_before(s, usize::MAX, filter.kind, window, asker, |i, e| {
+        !hits(s, filter, e, window, i, asker, false).is_empty()
+    })
 }
 
 /// Whether any of this turn's events after the first `from` matches.
@@ -710,8 +772,8 @@ pub(crate) fn happened_from(
     filter: &EventFilter,
     asker: Asker,
 ) -> bool {
-    let events = s.history.this_turn.iter().enumerate().skip(from);
-    events
+    (from..)
+        .zip(s.history.this_turn.since(from))
         .map(|(i, e)| hits(s, filter, e, Window::ThisTurn, i, asker, false))
         .any(|hits| !hits.is_empty())
 }
@@ -1001,9 +1063,9 @@ fn hits(
             ),
             // Rule 115.1: as it was when it became the target.
             P::TargetedCreatureOf(who) => cast_or_activated(event).is_some_and(|by| {
-                became_targets(s, window, asker, index, by).any(|e| {
+                became_target(s, window, asker, index, by, |e| {
                     matches!(e, E::Targeted { creature_of: Some(p), .. }
-                        if GameState::who_ok(*who, p, asker.controller))
+                        if GameState::who_ok(*who, *p, asker.controller))
                 })
             }),
             // Rule 115.9c.
@@ -1094,17 +1156,18 @@ fn hits(
             P::ExtraTurn => matches!(event, E::TurnBegan { extra: true, .. }),
             P::FirstInDrawStep => match event {
                 E::Drew { player, .. } => {
-                    let events = events(s, window, asker);
-                    let before = &events[..index.min(events.len())];
-                    let step = before
-                        .iter()
-                        .rposition(|e| matches!(e, E::StepBegan { .. }));
-                    step.is_some_and(|i| {
-                        matches!(&before[i], E::StepBegan { step: crate::turn::Step::Draw, player: p } if p == player)
-                            && !before[i..]
-                                .iter()
-                                .any(|e| matches!(e, E::Drew { player: p, .. } if p == player))
-                    })
+                    let kinds = Kinds::of(EventKind::StepBegan).with(Kinds::of(EventKind::Drew));
+                    // Whether no card was drawn yet in a draw step of theirs.
+                    let mut first = false;
+                    in_order(s, kinds, window, asker, |i, e| match e {
+                        _ if i >= index => {}
+                        E::StepBegan { step, player: p } => {
+                            first = *step == crate::turn::Step::Draw && p == player;
+                        }
+                        E::Drew { player: p, .. } if p == player => first = false,
+                        _ => {}
+                    });
+                    first
                 }
                 _ => false,
             },
@@ -1144,19 +1207,16 @@ fn hits(
                 E::SpellCast {
                     caster, mana_spent, ..
                 } => {
-                    let before: u32 = events(s, window, asker)
-                        .get(..index)
-                        .unwrap_or_default()
-                        .iter()
-                        .filter_map(|e| match e {
-                            E::SpellCast {
-                                caster: c,
-                                mana_spent,
-                                ..
-                            } if c == caster => Some(*mana_spent),
-                            _ => None,
-                        })
-                        .sum();
+                    let spent = |_, e: &GameEvent| match e {
+                        E::SpellCast {
+                            caster: c,
+                            mana_spent,
+                            ..
+                        } if c == caster => *mana_spent,
+                        _ => 0,
+                    };
+                    let before: u32 =
+                        total_before(s, index, EventKind::SpellCast, window, asker, spent);
                     before < *n && before + mana_spent >= *n
                 }
                 _ => false,
@@ -1322,7 +1382,7 @@ fn hits(
                 _ => false,
             },
             P::Targets { objects, players } => cast_or_activated(event).is_some_and(|by| {
-                targets_chosen(s, window, asker, index, by).any(|t| match t {
+                had_target(s, window, asker, index, by, |t| match t {
                     crate::target::Target::Object(o) => objects
                         .as_ref()
                         .is_some_and(|f| object_ok(s, f, event, o, asker, live, None)),
@@ -1344,9 +1404,7 @@ fn hits(
                     let wanted = crate::target::Target::Object(object);
                     match s.chosen_targets_of(source, false) {
                         Some(targets) => targets.contains(&wanted),
-                        None => {
-                            targets_chosen(s, window, asker, index, source).any(|t| t == wanted)
-                        }
+                        None => had_target(s, window, asker, index, source, |t| t == wanted),
                     }
                 }
                 _ => false,
@@ -1358,10 +1416,14 @@ fn hits(
                     Some(ctx) => crate::engine::resolve::object_ids(s, ctx, it),
                     None => asker.source.into_iter().collect(),
                 };
-                events(s, window, asker)
-                    .iter()
-                    .position(|e| matches!(e, E::SpellCast { spell, .. } if spells.contains(spell)))
-                    .is_some_and(|at| index < at)
+                let mut at = None;
+                in_order(s, Kinds::of(EventKind::SpellCast), window, asker, |i, e| {
+                    let one = matches!(e, E::SpellCast { spell, .. } if spells.contains(spell));
+                    if one && at.is_none() {
+                        at = Some(i);
+                    }
+                });
+                at.is_some_and(|at| index < at)
             }
             P::ManaValueAtMostSources => {
                 let object = event.objects().first().copied();
@@ -1502,17 +1564,13 @@ fn hits(
                 .cloned()
                 .collect(),
         };
-        let events = events(s, window, asker);
-        let upto = (index + 1).min(events.len());
-        let count = events[..upto]
-            .iter()
-            .enumerate()
-            .filter(|(i, other)| {
+        let count: u32 = total_before(s, index + 1, filter.kind, window, asker, |i, other| {
+            u32::from(
                 other.players().first().copied() == player
-                    && !hits(s, &rest, other, window, *i, asker, false).is_empty()
-            })
-            .count();
-        if count != n as usize {
+                    && !hits(s, &rest, other, window, i, asker, false).is_empty(),
+            )
+        });
+        if count != n {
             return vec![];
         }
     }
@@ -1527,11 +1585,11 @@ fn hits(
                 .cloned()
                 .collect(),
         };
-        let later = events(s, window, asker)
-            .iter()
-            .enumerate()
-            .skip(index + 1)
-            .any(|(i, other)| !hits(s, &rest, other, window, i, asker, false).is_empty());
+        let mut later = false;
+        in_order(s, Kinds::of(filter.kind), window, asker, |i, other| {
+            later =
+                later || (i > index && !hits(s, &rest, other, window, i, asker, false).is_empty());
+        });
         if later {
             return vec![];
         }
@@ -1549,15 +1607,12 @@ fn hits(
                 .cloned()
                 .collect(),
         };
-        let events = events(s, window, asker);
         let start = if live {
-            (s.history.group_start as usize)
-                .min(index)
-                .min(events.len())
+            (s.history.group_start as usize).min(index)
         } else {
-            index.min(events.len())
+            index
         };
-        let earlier = events[..start].iter().enumerate().any(|(i, other)| {
+        let earlier = any_before(s, start, filter.kind, window, asker, |i, other| {
             other.players().first().copied() == player
                 && !hits(s, &rest, other, window, i, asker, false).is_empty()
         });
@@ -1577,19 +1632,13 @@ fn hits(
                 .cloned()
                 .collect(),
         };
-        let events = events(s, window, asker);
-        let upto = (index + 1).min(events.len());
         let about = |other: &GameEvent, i: usize, o: ObjectId| {
             let found = hits(s, &rest, other, window, i, asker, false);
             found.contains(&Some(o)) || (found == [None] && other.is_about(o))
         };
         let nth_for = |o: ObjectId| {
-            events[..upto]
-                .iter()
-                .enumerate()
-                .filter(|(i, other)| about(other, *i, o))
-                .count()
-                == n as usize
+            let one = |i, other: &GameEvent| u32::from(about(other, i, o));
+            total_before(s, index + 1, filter.kind, window, asker, one) == n
         };
         return if found == [None] {
             if event.objects().into_iter().any(nth_for) {
@@ -1722,7 +1771,8 @@ fn as_recorded(
 /// last existed: as the zone change that made it was recorded (the card
 /// it was before it moved, rule 400.7), or this event's own record.
 fn moved_as(s: &GameState, event: &GameEvent, id: ObjectId) -> Option<crate::event::LastKnown> {
-    let made = s.history.this_turn.iter().rev().find_map(|e| match e {
+    let moves = EventKind::ZoneChange;
+    let made = s.history.this_turn.find_last(moves, |e| match e {
         GameEvent::ZoneChange {
             object,
             last_known: Some(was),
@@ -1742,43 +1792,41 @@ fn cast_or_activated(event: &GameEvent) -> Option<ObjectId> {
     }
 }
 
-/// Rule 115.1: what became the targets of the spell or ability `by` as it
-/// was cast, activated or put on the stack (`GameEvent::Targeted`): before
-/// the event at `index` (a target changed later isn't one it was cast or
-/// activated with).
-fn became_targets<'a>(
-    s: &'a GameState,
+/// Rule 115.1: whether `pred` holds of one of the events of something
+/// becoming a target of the spell or ability `by` as it was cast, activated
+/// or put on the stack (`GameEvent::Targeted`): before the event at `index`
+/// (a target changed later isn't one it was cast or activated with).
+fn became_target(
+    s: &GameState,
     window: Window,
-    asker: Asker<'a>,
+    asker: Asker,
     index: usize,
     by: ObjectId,
-) -> impl Iterator<Item = GameEvent> + 'a {
-    let chosen: Vec<GameEvent> = events(s, window, asker)
-        .get(..index)
-        .unwrap_or_default()
-        .iter()
-        .filter(|e| {
-            matches!(e, GameEvent::Targeted { by: b, .. } | GameEvent::PlayerTargeted { by: b, .. }
-                if *b == by)
-        })
-        .cloned()
-        .collect();
-    chosen.into_iter()
+    pred: impl Fn(&GameEvent) -> bool,
+) -> bool {
+    let of_it = |e: &GameEvent| {
+        matches!(e, GameEvent::Targeted { by: b, .. } | GameEvent::PlayerTargeted { by: b, .. }
+            if *b == by)
+    };
+    // Both events are of this kind.
+    let kind = EventKind::Targeted;
+    any_before(s, index, kind, window, asker, |_, e| of_it(e) && pred(e))
 }
 
-/// Rule 115.1: the targets the spell or ability `by` had as it was cast,
-/// activated or put on the stack.
-fn targets_chosen<'a>(
-    s: &'a GameState,
+/// Rule 115.1: whether `pred` holds of one of the targets the spell or
+/// ability `by` had as it was cast, activated or put on the stack.
+fn had_target(
+    s: &GameState,
     window: Window,
-    asker: Asker<'a>,
+    asker: Asker,
     index: usize,
     by: ObjectId,
-) -> impl Iterator<Item = crate::target::Target> + 'a {
-    became_targets(s, window, asker, index, by).filter_map(|e| match e {
-        GameEvent::Targeted { object, .. } => Some(crate::target::Target::Object(object)),
-        GameEvent::PlayerTargeted { target, .. } => Some(crate::target::Target::Player(target)),
-        _ => None,
+    pred: impl Fn(Target) -> bool,
+) -> bool {
+    became_target(s, window, asker, index, by, |e| match e {
+        GameEvent::Targeted { object, .. } => pred(Target::Object(*object)),
+        GameEvent::PlayerTargeted { target, .. } => pred(Target::Player(*target)),
+        _ => false,
     })
 }
 

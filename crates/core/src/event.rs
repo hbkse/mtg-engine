@@ -2486,7 +2486,7 @@ pub enum Window {
 /// Rule 700.1: the events of this turn and the previous one, oldest first.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct History {
-    pub this_turn: Vec<GameEvent>,
+    pub this_turn: crate::this_turn::ThisTurn,
     /// Shared, since it doesn't change until the next turn begins.
     pub last_turn: Arc<Vec<GameEvent>>,
     /// Each player's most recent turn that has ended, for `YourLastTurn`

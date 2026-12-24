@@ -2728,8 +2728,8 @@ fn exiled_from_graveyards_since(s: &GameState, since: usize) -> Vec<ObjectId> {
     let moved: Vec<ObjectId> = s
         .history
         .this_turn
+        .since(since)
         .iter()
-        .skip(since)
         .filter_map(|e| match e {
             crate::event::GameEvent::ZoneChange {
                 object,
@@ -5625,7 +5625,10 @@ pub(crate) fn cast_spell(
         .collect();
     check_sacrifice_ban(s, player, since, CostFor::SpellOrAbility)?;
     // Rules 601.2h / 400.7d: the permanents sacrificed for them.
-    let sacrificed: Vec<ObjectId> = s.history.this_turn[since..]
+    let sacrificed: Vec<ObjectId> = s
+        .history
+        .this_turn
+        .since(since)
         .iter()
         .filter_map(|e| match e {
             crate::event::GameEvent::Sacrificed { object, .. }
@@ -6921,7 +6924,7 @@ fn activate_ability_through(
         life: 0,
         mana_sources: vec![],
     };
-    for event in s.history.this_turn.iter().skip(since) {
+    for event in s.history.this_turn.since(since).iter() {
         match event {
             crate::event::GameEvent::ZoneChange {
                 sacrificed: true, ..

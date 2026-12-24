@@ -28,7 +28,7 @@ use crate::action::{AlternativeCost, Payment};
 use crate::effect::{Effect, Objects};
 use crate::engine::asker::Asker;
 use crate::error::InvalidAction;
-use crate::event::GameEvent;
+use crate::event::{EventKind, GameEvent};
 use crate::ids::{ObjectId, PlayerId};
 use crate::mana::ManaCost;
 use crate::state::{GameState, ResolutionContext};
@@ -248,7 +248,7 @@ pub fn alternative_available(
     // also before the permanent with the static ability was there. Cycling a
     // card is activating its cycling ability (702.29a, 702.29e).
     let used_this_turn = |keyword: &KeywordAbility| {
-        s.history.this_turn.iter().any(|e| match e {
+        let used = |e: &GameEvent| match e {
             GameEvent::AbilityActivated {
                 player: p,
                 equip,
@@ -263,7 +263,9 @@ pub fn alternative_available(
                 *keyword == KeywordAbility::Cycling && *p == player
             }
             _ => false,
-        })
+        };
+        let events = &s.history.this_turn;
+        events.any(EventKind::AbilityActivated, used) || events.any(EventKind::Cycled, used)
     };
     s.static_sources()
         .filter(|src| src.controller == player)

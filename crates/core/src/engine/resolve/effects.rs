@@ -210,8 +210,8 @@ pub(crate) fn add_combat_and_main_phase(s: &mut GameState, id: u64) {
 /// main phase. A main phase a test position starts in, whose beginning
 /// wasn't recorded, counts.
 pub(crate) fn main_phase_number(s: &GameState) -> u32 {
-    let begun = crate::engine::history::count_this_turn(
-        s,
+    let begun = s.history.this_turn.count(
+        crate::event::EventKind::StepBegan,
         |e| matches!(e, crate::event::GameEvent::StepBegan { step, .. } if step.is_main()),
     ) as u32;
     if s.turn.step.is_main() {
@@ -1639,7 +1639,7 @@ fn deal_measuring_excess(s: &mut GameState, dealt: Vec<(ObjectId, DamageTarget, 
         return 0;
     };
     let (mut by_source, mut total) = (0, 0);
-    for e in &s.history.this_turn[first..] {
+    for e in s.history.this_turn.since(first) {
         if let crate::event::GameEvent::DamageDealt {
             source: from,
             object: Some(to),
@@ -1663,7 +1663,7 @@ fn deal_measuring_excess(s: &mut GameState, dealt: Vec<(ObjectId, DamageTarget, 
 /// prevented was never dealt (615.6), so it isn't among them.
 fn damaged_since(s: &GameState, first: usize) -> Vec<ObjectId> {
     let mut damaged = vec![];
-    for e in s.history.this_turn.iter().skip(first) {
+    for e in s.history.this_turn.since(first).iter() {
         if let crate::event::GameEvent::DamageDealt {
             object: Some(id), ..
         } = e
@@ -1679,8 +1679,8 @@ fn damaged_since(s: &GameState, first: usize) -> Vec<ObjectId> {
 fn damage_dealt_since(s: &GameState, first: usize, sources: &[ObjectId]) -> i32 {
     s.history
         .this_turn
+        .since(first)
         .iter()
-        .skip(first)
         .map(|e| match e {
             crate::event::GameEvent::DamageDealt { source, amount, .. }
                 if sources.contains(source) =>
@@ -4216,7 +4216,7 @@ pub(super) fn step(
         // Nobody chooses: `state.rng` picks.
         Effect::ChooseNumberAtRandom { min, max } => {
             let max = (*max).max(*min);
-            let n = min + s.rng.below((max - min + 1) as u64) as u32;
+            let n = min + s.rng.number((max - min + 1) as u64) as u32;
             s.log(msg!(
                 "log-number-chosen-at-random",
                 choice = Arg::Text(n.to_string())
@@ -5009,7 +5009,7 @@ pub(super) fn step(
             let progress = discard_named(s, ctx, p, picked);
             // Rule 701.9b: recorded if any card was (one the player may put
             // on top of their library instead is discarded all the same).
-            let discarded = s.history.this_turn.get(before..).unwrap_or_default();
+            let discarded = s.history.this_turn.since(before);
             if matches!(progress, Progress::Pause { .. })
                 || discarded
                     .iter()
@@ -5986,8 +5986,10 @@ pub(super) fn step(
                 .iter()
                 .copied()
                 .find(|id| s.object(*id).is_some_and(|o| o.is_on_battlefield()));
-            let milled: Vec<ObjectId> = s.history.this_turn
-                [(*began).min(s.history.this_turn.len())..]
+            let milled: Vec<ObjectId> = s
+                .history
+                .this_turn
+                .since(*began)
                 .iter()
                 .filter_map(|e| match e {
                     crate::event::GameEvent::ZoneChange {
@@ -7162,7 +7164,8 @@ pub(super) fn step(
         // Rule 702.110b: the creature sacrificed just now (the last
         // sacrifice recorded) was exploited by the source.
         Effect::Exploited => {
-            let found = s.history.this_turn.iter().rev().find_map(|e| match e {
+            let sacrifices = crate::event::EventKind::Sacrificed;
+            let found = s.history.this_turn.find_last(sacrifices, |e| match e {
                 crate::event::GameEvent::Sacrificed {
                     object,
                     player,
@@ -13791,7 +13794,11 @@ fn flip_coins(
         .collect();
     let mut flips: Vec<Vec<bool>> = vec![];
     for (fixed, times) in fixed.iter().zip(&times) {
-        flips.push((0..*times).map(|_| *fixed || s.rng.below(2) == 0).collect());
+        flips.push(
+            (0..*times)
+                .map(|_| *fixed || s.rng.number(2) == 0)
+                .collect(),
+        );
     }
     if times.iter().all(|t| *t == 1) {
         return Some(flips.concat());
@@ -14071,7 +14078,7 @@ pub(crate) fn guessed_or_made_piles(s: &mut GameState, ctx: &ResolutionContext, 
     let recorded = |e: &crate::event::GameEvent| {
         matches!(e, crate::event::GameEvent::GuessedOrMadePiles { .. })
     };
-    let since = s.history.this_turn.get(began..).unwrap_or_default();
+    let since = s.history.this_turn.since(began);
     if !since.iter().any(recorded) {
         let source = ctx.source;
         triggers::fire(

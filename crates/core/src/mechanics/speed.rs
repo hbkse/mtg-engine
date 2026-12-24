@@ -27,7 +27,6 @@
 use crate::ability::{Ability, Keyword, StaticAbility, Trigger};
 use crate::action::Payment;
 use crate::effect::{Amount, Condition, Effect, PlayerRef};
-use crate::engine::history;
 use crate::event::{EventKind, GameEvent};
 use crate::i18n::msg;
 use crate::ids::{ObjectId, PlayerId};
@@ -174,7 +173,7 @@ pub(crate) fn inherent_triggers(
     if *loser == you || !s.player(you).in_game() || speed as i32 >= MAX_SPEED {
         return None;
     }
-    let triggered = history::any_this_turn(s, |e| {
+    let triggered = s.history.this_turn.any(EventKind::AbilityTriggered, |e| {
         // The only sourceless ability that triggers on losing life.
         matches!(e, GameEvent::AbilityTriggered { source, player, cause, .. }
             if *source == ObjectId::NONE

@@ -161,10 +161,10 @@ pub(crate) fn venture(
         .iter()
         .any(|st| matches!(st, StaticAbility::CantVentureMoreThanOnceEachTurn));
     if limited
-        && s.history
-            .this_turn
-            .iter()
-            .any(|e| matches!(e, GameEvent::RoomEntered { player: p, .. } if *p == player))
+        && s.history.this_turn.any(
+            EventKind::RoomEntered,
+            |e| matches!(e, GameEvent::RoomEntered { player: p, .. } if *p == player),
+        )
     {
         s.log(msg!("log-cant-venture", player = s.player_arg(player)));
         return None;

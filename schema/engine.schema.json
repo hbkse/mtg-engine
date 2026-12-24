@@ -34705,10 +34705,7 @@
       "type": "object",
       "properties": {
         "this_turn": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/GameEvent"
-          }
+          "$ref": "#/$defs/ThisTurn"
         },
         "last_turn": {
           "type": "array",
@@ -53821,6 +53818,13 @@
         }
       ],
       "description": "What a triggered ability's words call \"it\" or \"that [object]\" (rule\n608.2k), by its part in the event."
+    },
+    "ThisTurn": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GameEvent"
+      },
+      "description": "The events of this turn, oldest first."
     },
     "Together": {
       "oneOf": [

@@ -338,8 +338,20 @@ pub fn payments(
     let amount = |i: usize| -> Option<usize> { srcs.amounts[i] };
     let payable = life_payable_symbols(s, action);
     let lifes = life_choices(&payable);
-    let mut needs: Vec<Option<usize>> = vec![];
     let mut out: Vec<(GameAction, GameState)> = vec![];
+    // With no mana and nothing to make any, what's payable needs none.
+    if sources.is_empty() && pool_total == 0 {
+        for life in &lifes {
+            let mut a = paying_life_for(action, life, &payable);
+            let p = payment_mut(&mut a).expect("an action with a payment");
+            p.mana_sources.clear();
+            if let Ok(after) = apply(s, a.clone(), &flags()) {
+                out.push((a, after));
+            }
+        }
+        return out;
+    }
+    let mut needs: Vec<Option<usize>> = vec![];
     let mut tried = 0;
     for life in &lifes {
         let a0 = paying_life_for(action, life, &payable);

@@ -886,32 +886,28 @@ fn caused_by(
             GameEvent::SourceDealtDamage { .. }
             | GameEvent::RecipientDealtDamage { .. }
             | GameEvent::PlayersDealtCombatDamage { .. },
-        ) => {
-            let events = &s.history.this_turn;
-            let start = (s.history.group_start as usize).min(events.len());
-            events[start..].iter().any(|e| {
-                let GameEvent::DamageDealt {
-                    source: from,
-                    player,
-                    object,
-                    combat,
+        ) => history::this_group(s).iter().any(|e| {
+            let GameEvent::DamageDealt {
+                source: from,
+                player,
+                object,
+                combat,
+                ..
+            } = e
+            else {
+                return false;
+            };
+            let part_of_it = match event {
+                GameEvent::SourceDealtDamage { source, .. } => source == from,
+                GameEvent::RecipientDealtDamage {
+                    player: p,
+                    object: o,
                     ..
-                } = e
-                else {
-                    return false;
-                };
-                let part_of_it = match event {
-                    GameEvent::SourceDealtDamage { source, .. } => source == from,
-                    GameEvent::RecipientDealtDamage {
-                        player: p,
-                        object: o,
-                        ..
-                    } => p == player && o == object,
-                    _ => *combat && player.is_some(),
-                };
-                part_of_it && !history::live_hits(s, wanted, e, asker).is_empty()
-            })
-        }
+                } => p == player && o == object,
+                _ => *combat && player.is_some(),
+            };
+            part_of_it && !history::live_hits(s, wanted, e, asker).is_empty()
+        }),
         _ => false,
     }
 }

@@ -1576,7 +1576,10 @@ fn record_piles(s: &mut GameState, player: PlayerId) {
             if Some(*by) == source)
     };
     if let Some(source) = source
-        && !s.history.this_turn.iter().any(recorded)
+        && !s
+            .history
+            .this_turn
+            .any(crate::event::EventKind::GuessedOrMadePiles, recorded)
     {
         triggers::fire(
             s,
@@ -2962,7 +2965,7 @@ fn deal_combat_damage(s: &mut GameState, events: Vec<damage::DamageEvent>) {
     // Rule 603.2c: "one or more players are dealt combat damage" triggers
     // once for the step's damage.
     let mut players: Vec<PlayerId> = vec![];
-    for e in &s.history.this_turn[before..] {
+    for e in s.history.this_turn.since(before) {
         if let crate::event::GameEvent::DamageDealt {
             player: Some(p),
             combat: true,

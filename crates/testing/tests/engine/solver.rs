@@ -3,9 +3,11 @@
 
 use crate::cards::ids::*;
 use crate::common::*;
+use mtg_engine::lookups::{Kinds, Lookups};
 use mtg_engine::*;
 use mtg_engine_solver::blocking::sensible_assignment;
 use mtg_engine_solver::play::settle;
+use mtg_engine_solver::position::Position;
 use mtg_engine_solver::{Options, Search, gaps::Gaps, moves};
 
 fn body(name: &str, power: i32, toughness: i32) -> CardDefinition {
@@ -252,4 +254,153 @@ fn a_mode_is_not_taken_for_another() {
         })
         .collect();
     assert_eq!(keys.len(), 4);
+}
+
+fn free_sorcery(name: &str, effect: Effect) -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new(format!("test-{name}")), name, "{0}")
+        .spell(vec![], effect)
+}
+
+fn opponent_loses(amount: impl Into<Amount>) -> Effect {
+    Effect::LoseLife {
+        player: PlayerRef::EachOpponent,
+        amount: amount.into(),
+    }
+}
+
+/// The keys of the two orders of casting two sorceries, each resolving
+/// before the next is cast, where `keep` was looked up.
+fn both_orders(keep: Lookups) -> [u128; 2] {
+    let s = Scenario::new()
+        .card_in_hand(P0, free_sorcery("Gain", Effect::gain_life(1)))
+        .card_in_hand(P0, free_sorcery("Drain", opponent_loses(1)))
+        .build();
+    let position = Position {
+        canon: Default::default(),
+        keep,
+    };
+    let hand = s.player(P0).hand.clone();
+    [[0, 1], [1, 0]].map(|order| {
+        let done = order.iter().fold(s.clone(), |s, i| {
+            let flags = mtg_engine_solver::play::flags();
+            let cast = apply(&s, GameAction::cast(P0, hand[*i]).build(), &flags).unwrap();
+            apply(&cast, GameAction::pass(P0), &flags).unwrap()
+        });
+        position.key(&done)
+    })
+}
+
+/// The same spells cast in another order lead to the same position, until
+/// something asks in which order it was.
+#[test]
+fn an_order_nothing_asks_about_is_no_difference() {
+    let same = |keep| {
+        let [a, b] = both_orders(keep);
+        a == b
+    };
+    let cast = Kinds::of(EventKind::SpellCast);
+    assert!(same(Lookups::NONE));
+    assert!(same(Lookups {
+        kinds: cast,
+        ..Lookups::NONE
+    }));
+    assert!(!same(Lookups {
+        kinds: cast,
+        ordered: cast,
+        ..Lookups::NONE
+    }));
+    assert!(!same(Lookups {
+        graveyard_order: true,
+        ..Lookups::NONE
+    }));
+    assert!(!same(Lookups::ALL));
+}
+
+/// A search notices when a card asks what happened this turn, and tells
+/// apart the positions where the answer differs: the win needs both other
+/// spells cast first, which nothing else in the position shows.
+#[test]
+fn what_a_card_asks_about_is_kept() {
+    let storm = |spells: usize| {
+        let count = Amount::spells_cast_this_turn(ObjectFilter::spell());
+        let mut s = Scenario::new()
+            .card_in_hand(P0, free_sorcery("Count", opponent_loses(count)))
+            .life(P1, 3);
+        for name in ["One", "Two"].iter().take(spells) {
+            // Gone without a trace but in the turn's record.
+            let nothing = free_sorcery(name, Effect::seq(vec![]));
+            s = s.card_in_hand(P0, nothing);
+        }
+        let options = Options {
+            check_merges: 1,
+            ..Options::default()
+        };
+        Search::new(s.build(), options).run()
+    };
+    for (spells, win) in [(1, false), (2, true)] {
+        let report = storm(spells);
+        assert_eq!(report.win, win);
+        assert!(report.exhaustive, "{:?}", report.gaps);
+        assert!(report.kept.kinds.has(EventKind::SpellCast));
+        assert_eq!(report.merges.wrong, 0);
+    }
+}
+
+/// An ability whose cost uses something up is activated as often as that
+/// lasts, however little else it costs.
+#[test]
+fn counters_are_removed_as_often_as_there_are_any() {
+    let cost = Cost::RemoveCounters {
+        counter: CounterKind::PlusOnePlusOne,
+        count: 1,
+    };
+    let drains = body("Drains", 1, 1).with_ability(Ability::activated(
+        vec![cost],
+        vec![],
+        opponent_loses(1),
+    ));
+    let mut s = Scenario::new().permanent(P0, drains).life(P1, 5).build();
+    let id = named(&s, P0, "Drains");
+    let counters = &mut s.object_mut(id).unwrap().counters;
+    counters.insert(CounterKind::PlusOnePlusOne, 5);
+    let report = Search::new(s, Options::default()).run();
+    assert!(report.win && report.exhaustive, "{:?}", report.gaps);
+}
+
+/// Going back to a position already on the line leads nowhere new: a search
+/// over actions that can be taken for ever ends, and is a proof. A win past
+/// such a loop is found from every position on it.
+#[test]
+fn a_loop_ends() {
+    let zero = |effect| {
+        let cost = Cost::Mana(ManaCost::parse("{0}").unwrap());
+        Ability::activated_sorcery(vec![cost], vec![], effect)
+    };
+    let loops = |life: i32| {
+        let toggle = body("Toggle", 0, 1)
+            .with_ability(zero(Effect::Tap(Objects::This)))
+            .with_ability(zero(Effect::Untap(Objects::This)));
+        let s = Scenario::new()
+            .permanent(P0, toggle)
+            .card_in_hand(P0, free_sorcery("Drain", opponent_loses(1)))
+            .life(P1, life)
+            .build();
+        let options = Options {
+            max_nodes: 3000,
+            check_merges: 1,
+            ..Options::default()
+        };
+        Search::new(s, options).run()
+    };
+    for (life, win) in [(2, false), (1, true)] {
+        let report = loops(life);
+        assert_eq!(report.win, win);
+        assert!(report.cycle_cuts > 0);
+        assert!(
+            report.exhaustive,
+            "{:?} {:?}",
+            report.gaps, report.truncated
+        );
+        assert_eq!(report.merges.wrong, 0);
+    }
 }

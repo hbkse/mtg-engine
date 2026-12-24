@@ -97,7 +97,7 @@ pub(crate) fn dealt_at_once(s: &mut GameState, since: usize) {
     // Rules 120.3a / 603.2c: each player's life lost to that damage, in the
     // order they were first dealt it.
     let mut lost: Vec<(PlayerId, i32)> = vec![];
-    for e in s.history.this_turn.get(since..).unwrap_or_default() {
+    for e in s.history.this_turn.since(since) {
         if let GameEvent::DamageDealt {
             source,
             player,

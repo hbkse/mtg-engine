@@ -1,4 +1,5 @@
-//! The canonical key of a state, for the transposition table.
+//! The canonical key of a state: the same for two states only when they're
+//! the same but for numbering.
 //!
 //! A state is keyed by its whole serialized form (every field of
 //! `GameState`, through serde, so a field added to the engine is covered
@@ -73,7 +74,7 @@ impl Canon {
 }
 
 /// The records of mana spent ([`Canon::mana_spent_lengths`]).
-const MANA_SPENT: [&str; 5] = [
+pub(crate) const MANA_SPENT: [&str; 5] = [
     "mana_spent_to_cast",
     "mana_spent_snow",
     "mana_spent_sources",
@@ -201,15 +202,20 @@ impl Writer {
             let rank = stamps.binary_search(v).expect("collected") as u64;
             self.bytes[*pos..*pos + 8].copy_from_slice(&rank.to_le_bytes());
         }
-        let mut a = DefaultHasher::new();
-        a.write_u8(0xA5);
-        a.write(&self.bytes);
-        let mut b = DefaultHasher::new();
-        b.write_u8(0x5A);
-        b.write(&self.bytes);
-        b.write_u64(self.bytes.len() as u64);
-        ((a.finish() as u128) << 64) | b.finish() as u128
+        hash(&self.bytes)
     }
+}
+
+/// The 128-bit hash of `bytes`.
+pub(crate) fn hash(bytes: &[u8]) -> Key {
+    let mut a = DefaultHasher::new();
+    a.write_u8(0xA5);
+    a.write(bytes);
+    let mut b = DefaultHasher::new();
+    b.write_u8(0x5A);
+    b.write(bytes);
+    b.write_u64(bytes.len() as u64);
+    ((a.finish() as u128) << 64) | b.finish() as u128
 }
 
 #[derive(Debug)]

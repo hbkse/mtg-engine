@@ -3659,7 +3659,8 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             ),
             // Rule 702.187b: discarded this turn.
             Ability::Mayhem(Some(cost)) => {
-                let discarded = state.history.this_turn.iter().any(|e| {
+                let discards = crate::event::EventKind::Discarded;
+                let discarded = state.history.this_turn.any(discards, |e| {
                     matches!(e, GameEvent::Discarded { player, card, .. } if *player == owner && *card == id)
                 });
                 if in_graveyard

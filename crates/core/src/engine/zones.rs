@@ -3413,7 +3413,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
         } else {
             crate::engine::resolve::times_flipped(s, player)
         };
-        let heads = (0..times).filter(|_| fixed || s.rng.below(2) == 0).count();
+        let heads = (0..times).filter(|_| fixed || s.rng.number(2) == 0).count();
         s.log(msg!("log-coins-flipped", count = times, heads = heads));
         crate::engine::triggers::fire(
             s,
@@ -6534,7 +6534,8 @@ fn left_battlefield_as(
     s: &GameState,
     new_id: ObjectId,
 ) -> Option<std::sync::Arc<crate::event::LastKnown>> {
-    s.history.this_turn.iter().rev().find_map(|e| match e {
+    let moves = crate::event::EventKind::ZoneChange;
+    s.history.this_turn.find_last(moves, |e| match e {
         GameEvent::ZoneChange {
             object,
             from: Zone::Battlefield,
@@ -6882,7 +6883,13 @@ fn shuffle_library_because(s: &mut GameState, player: PlayerId, cause: Option<Pl
         .then(|| s.player(player).library.first().copied())
         .flatten();
     let mut library = std::mem::take(&mut s.player_mut(player).library);
-    s.rng.shuffle(&mut library);
+    // Cards just put there came in the order they were gone through.
+    let put_there = |e: &GameEvent| matches!(e, GameEvent::ZoneChange { to: Zone::Library(p), .. } if *p == player);
+    if s.history.this_turn.unnoted().iter().any(put_there) {
+        s.rng.shuffle(&mut library);
+    } else {
+        s.rng.shuffle_ordered(&mut library);
+    }
     s.player_mut(player).library = library;
     // Rule 701.20d: shuffled cards stop being revealed.
     crate::visibility::library_shuffled(s, player);
@@ -7722,11 +7729,8 @@ fn attachments_as_it_left(s: &GameState, id: ObjectId) -> Vec<(ObjectId, crate::
         })
         .collect();
     // Rule 603.2c: the permanents moved together with this one so far.
-    let left_together: Vec<ObjectId> = s
-        .history
-        .this_turn
+    let left_together: Vec<ObjectId> = crate::engine::history::this_group(s)
         .iter()
-        .skip(s.history.group_start as usize)
         .filter_map(|e| match e {
             GameEvent::ZoneChange {
                 object,

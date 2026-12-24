@@ -4806,16 +4806,16 @@ impl GameState {
 
     /// Rule 305.2: how many lands `player` has played this turn.
     pub fn lands_played_this_turn(&self, player: PlayerId) -> u32 {
-        crate::engine::history::count_this_turn(
-            self,
+        self.history.this_turn.count(
+            crate::event::EventKind::LandPlayed,
             |e| matches!(e, crate::event::GameEvent::LandPlayed { player: p, .. } if *p == player),
         ) as u32
     }
 
     /// Rule 121.1: how many cards `player` has drawn this turn.
     pub fn cards_drawn_this_turn(&self, player: PlayerId) -> u32 {
-        crate::engine::history::count_this_turn(
-            self,
+        self.history.this_turn.count(
+            crate::event::EventKind::Drew,
             |e| matches!(e, crate::event::GameEvent::Drew { player: p, .. } if *p == player),
         ) as u32
     }
@@ -5398,7 +5398,8 @@ impl GameState {
                 _ => None,
             });
         let used_this_turn = |src: ObjectId| {
-            self.history.this_turn.iter().any(|e| {
+            let casts = crate::event::EventKind::SpellCast;
+            self.history.this_turn.any(casts, |e| {
                 matches!(e, crate::event::GameEvent::SpellCast { allowed_by: Some(by), .. } if *by == src)
             })
         };

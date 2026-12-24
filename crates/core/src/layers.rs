@@ -565,6 +565,20 @@ pub(crate) fn computations() -> u64 {
     COMPUTED.with(|c| c.get())
 }
 
+/// `f()`, which neither uses nor leaves results kept from the last session.
+#[cfg(debug_assertions)]
+pub(crate) fn with_carried_aside<R>(f: impl FnOnce() -> R) -> R {
+    let kept = CARRIED.with(|c| c.borrow_mut().take());
+    let result = f();
+    CARRIED.with(|c| *c.borrow_mut() = kept);
+    result
+}
+
+/// Forgets the results kept from the last session.
+pub(crate) fn forget_carried() {
+    CARRIED.with(|c| *c.borrow_mut() = None);
+}
+
 fn address(s: &GameState) -> usize {
     s as *const GameState as usize
 }
@@ -712,7 +726,7 @@ fn ready(s: &GameState) {
     }
     #[cfg(debug_assertions)]
     if with_top(|t| t.now.is_none()) {
-        check_memo(s);
+        crate::lookups::unnoted(|| check_memo(s));
     }
 }
 
@@ -925,6 +939,7 @@ fn full_text_of_top_graveyard_card(
         _ => None,
     })?;
     // Rule 404.2: the top card is the one put there last.
+    crate::lookups::note_graveyard_order();
     let top = *s.player(obj.controller).graveyard.last()?;
     let printed = &s.object(top)?.card;
     let matches = crate::engine::targets::matches_with_characteristics(
@@ -1049,7 +1064,7 @@ impl Board {
             reads: Parts::NONE,
             bans,
         };
-        let done = sweep.run();
+        let done = crate::lookups::kept(|| sweep.run());
         let (reads, applied) = (sweep.reads, Rc::new(sweep.applied));
         let ordered_by_dependency = sweep.ordered_by_dependency;
         let looks_ahead = sweep.looks_ahead;
@@ -1083,7 +1098,7 @@ impl Board {
             reads: Parts::NONE,
             bans: self.bans,
         };
-        let done = sweep.run();
+        let done = crate::lookups::kept(|| sweep.run());
         if sweep.looks_ahead {
             return None;
         }
@@ -2351,7 +2366,10 @@ fn own_effects(s: &GameState, id: ObjectId, layer: Layer, partial: &Partial) -> 
             for card in crate::mechanics::cipher::encoded_cards(s, id) {
                 out.push(Effect {
                     key: Key::Encoded(card),
-                    timestamp: s.object(card).map_or(0, |o| o.timestamp),
+                    timestamp: s.object(card).map_or(0, |o| {
+                        crate::lookups::note_given_static();
+                        o.timestamp
+                    }),
                     cda: false,
                     source: None,
                     ability: None,
@@ -2474,6 +2492,9 @@ fn own_ability_effect(
     granted: Option<u64>,
     what: fn(Listed) -> What,
 ) -> Effect {
+    if !has_layer_static(&obj.card) {
+        crate::lookups::note_given_static();
+    }
     let listed = Listed {
         card: partial.card.clone(),
         index,

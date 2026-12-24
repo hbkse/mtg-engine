@@ -15,9 +15,9 @@
 //! or with `complete`, that every line from it was searched and none
 //! wins). The search's answer for a state never depends on an entry being
 //! there: a state with no entry is searched again, and since the engine is
-//! deterministic and the key is the whole state up to renumbering
-//! (`canon`), the search below it finds the same wins and the same
-//! completeness (a cycle cut still marks it incomplete). So an evicted
+//! deterministic and the key is all of the state that anything looks at
+//! (`position`), the search below it finds the same wins and the same
+//! completeness. So an evicted
 //! entry costs time, never correctness: a proof (`complete` at the start)
 //! still means every line was searched, and a win is still a line played
 //! by the replay rule. The search still ends: without any table, the depth
@@ -68,6 +68,10 @@ pub struct Entry {
     pub complete: bool,
     /// Terminal win.
     pub won_here: bool,
+    /// Lines from here were cut where they went back to a state on the line
+    /// it was searched on: a win, but not all of its lines are here, so
+    /// it's searched again if met on another.
+    pub looped: bool,
     /// How many states were expanded searching below this one (saturating):
     /// what evicting it would cost to search again.
     pub work: u32,
@@ -155,15 +159,23 @@ impl Table {
             .expect("table")
             .map
             .get(&k)
+            .filter(|e| !e.looped)
             .map(|e| (e.win, e.complete))
     }
 
     /// Records what was found about `k` (the first entry written stays:
-    /// every worker that searches a state finds the same).
+    /// every worker that searches a state finds the same), but for one
+    /// `looped`.
     pub fn put(&self, k: Key, e: Entry) {
         let mut shard = self.shard(k).lock().expect("table");
-        if shard.map.contains_key(&k) {
-            return;
+        match shard.map.get(&k) {
+            Some(old) if old.looped && !e.looped => {
+                let bytes = old.edge_bytes();
+                shard.edge_bytes -= bytes;
+                shard.map.remove(&k);
+            }
+            Some(_) => return,
+            None => {}
         }
         // Full: the map would grow past its budget with one more entry.
         if shard.map.len() >= self.max_entries {

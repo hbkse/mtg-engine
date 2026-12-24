@@ -79,7 +79,7 @@ fn mayhem_abilities(s: &GameState, card: &GameObject) -> Vec<Option<KeywordCost>
 /// `player`'s graveyard, and `player` discarded it this turn.
 fn discarded_this_turn(s: &GameState, player: PlayerId, card: &GameObject) -> bool {
     card.zone == Zone::Graveyard(player)
-        && s.history.this_turn.iter().any(|e| {
+        && s.history.this_turn.any(crate::event::EventKind::Discarded, |e| {
             matches!(e, GameEvent::Discarded { player: p, card: c, .. } if *p == player && *c == card.id)
         })
 }

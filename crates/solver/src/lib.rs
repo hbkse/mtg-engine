@@ -36,7 +36,9 @@
 //! - [`moves`]: every legal action of the player in a state, from the
 //!   engine's queries, each checked with `apply`; [`targets`], [`costs`] and
 //!   [`payments`] enumerate the choices an action carries.
-//! - [`canon`]: the canonical key of a state for the transposition table.
+//! - [`position`]: the key of a state for the transposition table, the same
+//!   for every way of reaching the same position; [`canon`]: the key of a
+//!   state exactly, up to renumbering.
 //! - [`table`]: the transposition table, in a fixed amount of memory.
 //! - [`search`]: the depth-first search with the shared table, workers in
 //!   parallel, and the report.
@@ -48,24 +50,28 @@
 //! outcome known, and merges or leaves out a line only when another line
 //! searched reaches the same states. Each rule, with its argument:
 //!
-//! 1. **Transposition table** (`canon`, `table`). A state is searched once
-//!    while its entry is in the table (an evicted one is searched again:
-//!    see "Memory" below). Its key
-//!    is its whole serialized form (every field, so new engine fields are
-//!    covered) without the log and the per-`apply` inputs and outputs
-//!    (`replacement_choices`, `replacement_order`), with object ids and
-//!    timestamps renumbered by rank and the allocation counters left out.
-//!    Sound because the engine only compares ids and timestamps (equality,
-//!    order) and new ones are always above every one in use: two states with
-//!    one key have the same futures, renumbered. Zone orders (battlefield,
-//!    hand, library, graveyard, stack) and the event history are kept as
-//!    they are: the blocking policy's tie-break reads the battlefield order,
-//!    and the engine reads the history in order ("the most recent ...").
+//! 1. **Transposition table** (`position`, `table`). A position is
+//!    searched once while its entry is in the table (an evicted one is
+//!    searched again: see "Memory" below), whatever the order of the
+//!    actions that led to it. Its key is the whole state (every field, so
+//!    new engine fields are covered) but for what's only bookkeeping (the
+//!    log, the per-`apply` inputs and outputs, the allocation counters),
+//!    the names of objects and timestamps, and what nearly always nothing
+//!    asks about: this turn's events, the order of zones that are only
+//!    collections, what's known of objects that are gone. What asks about
+//!    those isn't judged from the cards but noted by the engine as it
+//!    happens (`mtg_engine_core::lookups`): when anything the search does
+//!    looks up something its keys leave out, it starts over with keys that
+//!    keep it (`Search::run_keep`). So when it ends, all it did depended
+//!    only on what its keys keep, and two states with one key have the same
+//!    futures. `solve --check-merges 1` plays both states of every merge
+//!    forward to check it.
 //! 2. **Deadline**: a move that takes the game past the end step is a loss, so the search never goes past it; a finished game
 //!    is a leaf.
-//! 3. **Cycles**: a state met again on the current line is cut; a line
-//!    through a loop does nothing the line without it doesn't. (A state
-//!    whose result depended on such a cut is marked incomplete.)
+//! 3. **Cycles**: a line that goes back to a position already on it is cut
+//!    there; the line without the loop does the same. What's below stands
+//!    or falls with that position, and is settled with it
+//!    (`search::Worker::visit`).
 //! 4. **Payments up to equivalence** (`payments`): interchangeable mana
 //!    sources (equal permanents but for identity, not creatures, nothing
 //!    attached, same effects on them) are used first-of-class; only minimal
@@ -128,15 +134,16 @@
 //! search with any gap, or cut by the time or node limit, is not a proof.
 //! Two gaps are deliberate. An ability that costs nothing to activate (no
 //! mana, no other cost: Dark Maze's "{0}: ...") can be activated again and
-//! again, each time adding an effect, so its states never repeat and the
-//! search would never end; past 3 activations of one ability in a turn
-//! such activations are left out (`moves::Gen::cap_free_repeats`). And a
+//! again, each time adding an effect (or, in response to itself, another of
+//! it on the stack), so its positions never repeat and the search would
+//! never end; past 3 activations of one ability on a line such activations
+//! are left out (`Move::free`, `search::FREE_REPEATS`). And a
 //! line is searched to at most 200 steps (`Options::max_depth`, five times
 //! the longest stored solution): a loop the player can keep choosing to go
 //! round, each turn of it changing the state (Phyrexian
 //! Vindicator's prevented damage redirected to itself by Gideon's
-//! Sacrifice, targeting you, again and again; the history grows each
-//! time), never repeats a state, so the cycle check never cuts it.
+//! Sacrifice, targeting you, again and again, counted by something that
+//! looks), never repeats a position, so the cycle check never cuts it.
 //!
 //! # Memory
 //!
@@ -160,6 +167,9 @@
 //!   such states per worker (`search::HELD_STATES`), past which a state's
 //!   moves are applied again when searched; and lines are at most
 //!   `max_depth` long.
+//! - The moves found after each line searched are kept for when the search
+//!   starts over (it goes down the same lines first): at most 200,000
+//!   (`search::PLAYED_MOVES`).
 //! - A hunter's memo of expanded states keeps at most 2000 children; the
 //!   report's signature memo at most a quarter of the table's budget (past
 //!   it, `signatures_truncated`).
@@ -226,6 +236,7 @@ pub mod moves;
 pub mod offered;
 pub mod payments;
 pub mod play;
+pub mod position;
 pub mod prof;
 pub mod puzzle;
 pub mod search;

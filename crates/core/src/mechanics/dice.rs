@@ -285,7 +285,7 @@ fn roll_dice(
     // Rule 614.1a: only "if you would roll one or more dice".
     let extra = if count == 0 { 0 } else { extra_dice(s, player) };
     let mut naturals: Vec<u32> = (0..count + extra)
-        .map(|_| s.rng.below(sides as u64) as u32 + 1)
+        .map(|_| s.rng.number(sides as u64) as u32 + 1)
         .collect();
     // Which of several tied for the lowest is ignored makes no difference:
     // the same number on the same kind of die.
@@ -396,7 +396,9 @@ pub(crate) fn result_paid(s: &GameState, costs: &[Cost], since: usize) -> Option
     if !costs.iter().any(|c| matches!(c, Cost::RollDie { .. })) {
         return None;
     }
-    s.history.this_turn[since..]
+    s.history
+        .this_turn
+        .since(since)
         .iter()
         .rev()
         .find_map(|e| match e {

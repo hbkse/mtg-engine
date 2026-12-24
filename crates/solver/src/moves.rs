@@ -39,6 +39,9 @@ use crate::targets::target_vectors;
 pub struct Move {
     pub action: GameAction,
     pub applied: Option<GameState>,
+    /// An activation that costs nothing (no mana, no other cost: Dark Maze's
+    /// "{0}: ..."), so it can be repeated without end.
+    pub free: bool,
 }
 
 impl Move {
@@ -46,16 +49,13 @@ impl Move {
         Move {
             action,
             applied: None,
+            free: false,
         }
     }
 }
 
 /// The largest X tried beyond what the player's mana could pay.
 const X_SLACK: u32 = 2;
-
-/// How many times in a turn an ability that costs nothing is activated
-/// (`Gen::cap_free_repeats`).
-const FREE_REPEATS: usize = 3;
 
 /// What move generation knows about the whole puzzle.
 #[derive(Clone, Debug, Default)]
@@ -163,7 +163,7 @@ fn floated_then_resolved(
     first: &GameState,
     both: &GameState,
 ) -> bool {
-    let [s, after, first, both] = [s, after, first, both].map(|x| &x.history.this_turn[..]);
+    let [s, after, first, both] = [s, after, first, both].map(|x| x.history.this_turn.unnoted());
     let Some(float) = after.strip_prefix(s) else {
         return false;
     };
@@ -419,6 +419,7 @@ impl<'a> Gen<'a> {
             self.out.push(Move {
                 action: a,
                 applied: Some(after),
+                free: false,
             });
         }
     }
@@ -1179,37 +1180,27 @@ impl<'a> Gen<'a> {
                     info.modes.len(),
                     info.alternative.is_some(),
                 );
-                self.cap_free_repeats(before, id, info.index);
+                self.mark_free(before, id);
             }
         }
     }
 
-    /// An activation that costs nothing (no mana, no other cost: Dark
-    /// Maze's "{0}: ...") can be repeated without end, each time making a
-    /// new state (one more effect), so the search would never finish. Past
-    /// [`FREE_REPEATS`] activations of one ability this turn, such
-    /// activations (the moves from `from` on) are left out, as a gap: the
-    /// result is then no proof.
-    fn cap_free_repeats(&mut self, from: usize, source: ObjectId, index: usize) {
+    /// Marks the activations that cost nothing (`Move::free`) among the moves
+    /// from `from` on, all of one of `source`'s abilities.
+    fn mark_free(&mut self, from: usize, source: ObjectId) {
         let s = self.s;
-        let done = s
-            .history
-            .this_turn
-            .iter()
-            .filter(|e| {
-                matches!(e, mtg_engine_core::GameEvent::AbilityActivated {
-                    source: src, index: Some(i), ..
-                } if *src == source && *i == index)
-            })
-            .count();
-        if done < FREE_REPEATS {
-            return;
-        }
-        let free = |m: &Move| {
+        // What other costs use up: its counters, the player's, their cards.
+        let left = |s: &GameState| {
+            let counters = s.object(source).map(|o| o.counters.values().sum::<u32>());
+            let you = s.player(YOU);
+            let cards = you.hand.len() + you.library.len() + you.graveyard.len();
+            (counters.unwrap_or(0) + you.counters.values().sum::<u32>()) as usize + cards
+        };
+        for m in &mut self.out[from..] {
             let (Some(p), Some(after)) = (payment_of(&m.action), &m.applied) else {
-                return false;
+                continue;
             };
-            p.mana_sources.is_empty()
+            m.free = p.mana_sources.is_empty()
                 && p.additional.is_empty()
                 && p.pool.is_none()
                 && p.phyrexian_life == 0
@@ -1217,21 +1208,7 @@ impl<'a> Gen<'a> {
                 && after.player(YOU).mana_pool == s.player(YOU).mana_pool
                 && after.player(YOU).life == s.player(YOU).life
                 && after.object(source).map(|o| o.tapped) == s.object(source).map(|o| o.tapped)
-        };
-        let mut i = from;
-        let mut cut = false;
-        while i < self.out.len() {
-            if free(&self.out[i]) {
-                self.out.remove(i);
-                cut = true;
-            } else {
-                i += 1;
-            }
-        }
-        if cut {
-            self.gaps.add(format!(
-                "a free ability activated more than {FREE_REPEATS} times in a turn"
-            ));
+                && left(after) >= left(s);
         }
     }
 
@@ -1391,6 +1368,7 @@ impl<'a> Gen<'a> {
                             self.out.push(Move {
                                 action: a,
                                 applied: Some(after),
+                                free: false,
                             });
                         }
                     }
@@ -2175,6 +2153,7 @@ fn attack_declarations(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
                     Ok(after) => out.push(Move {
                         action,
                         applied: Some(after),
+                        free: false,
                     }),
                     Err(_) if !attackers.is_empty() => {
                         // A cost to attack (rules 508.1h-j): every payment.
@@ -2183,6 +2162,7 @@ fn attack_declarations(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
                             out.push(Move {
                                 action: a,
                                 applied: Some(after),
+                                free: false,
                             });
                         }
                     }

@@ -407,6 +407,27 @@ fn restricted_abilities_are_usable_once_their_condition_holds() {
     assert!(result.is_ok(), "{result:?}");
 }
 
+/// Rule 302.6: a creature that came under its controller's control this
+/// turn can't pay {T}, so it's no mana source, unless it has haste.
+#[test]
+fn a_summoning_sick_creature_is_no_mana_source() {
+    let elf = |keywords: &[Keyword]| {
+        CardDefinition::creature(OracleId::new("test-elf"), "Elf", "{G}", &["Elf"], 1, 1)
+            .with_keywords(keywords)
+            .with_ability(Ability::mana_ability(
+                vec![Cost::Tap],
+                Effect::add_mana(ManaType::Green),
+            ))
+    };
+    for (keywords, listed) in [(vec![], 0), (vec![Keyword::Haste], 1)] {
+        let mut s = Scenario::new().permanent(P0, elf(&keywords)).build();
+        let id = s.find_on_battlefield_named(P0, "Elf").unwrap();
+        assert_eq!(queries::mana_sources(&s, P0).len(), 1);
+        s.object_mut(id).unwrap().summoning_sick = true;
+        assert_eq!(queries::mana_sources(&s, P0).len(), listed);
+    }
+}
+
 #[test]
 fn a_mana_ability_adding_several_of_one_chosen_color_lists_the_colors() {
     // Redshift: "{T}: Add X mana of any one color, where X is Redshift's

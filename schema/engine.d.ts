@@ -4101,7 +4101,7 @@ type HeldTrigger = { unless: ObjectId[], event: GameEvent, held: HeldAbility };
 
 /** Rule 700.1: the events of this turn and the previous one, oldest first. */
 type History = {
-  this_turn: GameEvent[];
+  this_turn: ThisTurn;
   /** Shared, since it doesn't change until the next turn begins. */
   last_turn: GameEvent[];
   /** Each player's most recent turn that has ended, for `YourLastTurn` (shared with `last_turn` while that's the same turn). */
@@ -6380,6 +6380,9 @@ type That =
   | "Triggering"  // The object the event was about (`Objects::Triggering`).
   | "TriggeringOther"  // The other one (`Objects::TriggeringOther`).
   | { Called: Name }  // The first of the objects an earlier instruction gave that name (`Objects::Called`): "that spell's controller".
+
+/** The events of this turn, oldest first. */
+type ThisTurn = GameEvent[];
 
 /** A requirement on objects chosen together (rule 601.2c: of the targets for one instance of the word "target", as a whole; 608.2d: of the objects chosen as an effect resolves): "with total mana value 3 or less", "that share a creature type", "with different names". */
 type Together =

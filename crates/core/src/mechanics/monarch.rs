@@ -94,8 +94,8 @@ pub(crate) fn become_(s: &mut GameState, player: PlayerId) {
 pub(crate) fn as_turn_began(s: &GameState) -> Option<PlayerId> {
     s.history
         .this_turn
-        .iter()
-        .find_map(|e| match e {
+        .of(crate::event::EventKind::BecameMonarch)
+        .find_map(|(_, e)| match e {
             GameEvent::BecameMonarch { previous, .. } => Some(*previous),
             _ => None,
         })

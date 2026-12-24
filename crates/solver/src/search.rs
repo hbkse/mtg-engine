@@ -1,5 +1,5 @@
 //! The search: depth first over every line from the start, by the replay
-//! rule, with a transposition table keyed by the canonical state, run by
+//! rule, with a transposition table keyed by position (`position`), run by
 //! several workers at once.
 //!
 //! Each worker searches the whole tree depth first, the first in the order
@@ -18,11 +18,12 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use mtg_engine_core::action::ReplacementOrder;
+use mtg_engine_core::lookups::Lookups;
 use mtg_engine_core::{GameAction, GameState};
 
 use crate::play::apply;
 
-use crate::canon::{Key, key_with};
+use crate::canon::Key;
 use crate::describe::{cards_named, describe, signature_words};
 use crate::gaps::{Gaps, factorial, permutations, permutations_capped, product, product_iter};
 use crate::moves::{Context, Move, moves};
@@ -30,6 +31,7 @@ use crate::play::{
     After, LineStep, OrderTriggers, Outcome, Refused, YOU, flags, hold_at_deadline,
     order_triggers_in, outcome, past_deadline, resolve_order, settle, trigger_groups,
 };
+use crate::position::{Position, settled_events};
 use crate::table::{Edge, Entry, Frozen, Table};
 
 #[derive(Clone, Debug)]
@@ -57,14 +59,30 @@ pub struct Options {
     pub table_bytes: usize,
     /// The longest line searched, in steps: a line that reaches it is cut
     /// there (a gap, so no proof). A loop whose every turn changes the
-    /// state (the history grows) never repeats a state, so the cycle check
-    /// can't cut it: without a bound its line, and the memory the search
+    /// position never repeats one, so the cycle check can't cut it: without a bound its line, and the memory the search
     /// holds along it, would grow for ever.
     pub max_depth: usize,
     /// Moves left out of the search: those whose words (`describe`) contain
     /// one of these. A search that ends without a win is then a proof that
     /// every win makes such a move.
     pub without: Vec<String>,
+    /// Of the times a state is met again through one that isn't the same
+    /// state (`canon::key`), check one in this many (0: none): play every
+    /// move of both and compare the positions they lead to (`Merges`).
+    pub check_merges: u64,
+}
+
+/// What `Options::check_merges` found.
+#[derive(Clone, Debug, Default, serde::Serialize)]
+pub struct Merges {
+    /// States met again through one that differs.
+    pub met: u64,
+    pub checked: u64,
+    /// Those whose moves lead elsewhere.
+    pub wrong: u64,
+    /// The first few of those pairs.
+    #[serde(skip)]
+    pub pairs: Vec<(GameState, GameState)>,
 }
 
 /// The search's clock: none when there's no time limit (a build without
@@ -89,11 +107,23 @@ pub const MAX_DEPTH: usize = 200;
 /// together that are searched (rule 603.3b): past it, a gap.
 const TRIGGER_ORDERS: usize = 5040;
 
+/// How many times on a line an ability that costs nothing is activated.
+/// Where that goes back to a position on the line it's cut there; one that
+/// makes a new one each time (one more effect) could go on for ever, so past
+/// this many such activations (`Move::free`) are left out, as a gap.
+const FREE_REPEATS: usize = 3;
+
 /// The most states a worker keeps applied ahead along its line (the moves
 /// of each state on it not searched yet, with the states they lead to, as
 /// the move generator checked them): past it, a state's moves keep only
 /// their actions and are applied again when searched.
 const HELD_STATES: usize = 2000;
+
+/// The most moves kept for when the search starts over (`Shared::played`).
+const PLAYED_MOVES: usize = 200_000;
+
+/// The most states `Options::check_merges` keeps to compare others with.
+const CHECKED_STATES: usize = 60_000;
 
 impl Default for Options {
     fn default() -> Self {
@@ -108,6 +138,7 @@ impl Default for Options {
             table_bytes: 1 << 30,
             max_depth: MAX_DEPTH,
             without: vec![],
+            check_merges: 0,
         }
     }
 }
@@ -136,11 +167,80 @@ struct Shared {
     cycle_cuts: AtomicU64,
     /// Cards fetched during the search already checked (`check_fetched`).
     fetched: Mutex<HashSet<mtg_engine_core::OracleId>>,
+    /// What the keys keep.
+    position: Position,
+    /// What the workers looked up that the keys leave out: the search
+    /// starts over with keys that keep it (`Search::run_keep`).
+    left_out: Mutex<Lookups>,
+    widen: AtomicBool,
+    /// The moves found after each line searched (`Worker::line`), for when
+    /// the search starts over: it goes down the same lines first, and what
+    /// a state's moves are doesn't depend on the keys.
+    played: Mutex<Played>,
+    /// The first line found that wins, whatever the keys were then.
+    won_line: Mutex<Option<Vec<LineStep>>>,
+    /// `Options::check_merges`: the first state met with each key, and the
+    /// keys its moves lead to.
+    first_met: Mutex<HashMap<Key, (GameState, BTreeSet<Key>)>>,
+    merges: Mutex<Merges>,
+}
+
+/// `Shared::played`.
+#[derive(Default)]
+struct Played {
+    after: HashMap<Key, Found>,
+    moves: usize,
+}
+
+/// The moves found in a state, without the states they lead to, and what
+/// couldn't be enumerated.
+#[derive(Clone)]
+struct Found {
+    moves: Vec<Move>,
+    gaps: Gaps,
 }
 
 impl Shared {
+    /// `moves` in `s`, the state after the line hashed `line`.
+    ///
+    /// What was looked up to find them the first time is in the keys by the
+    /// time they're found here: notes go to `left_out` before, and from
+    /// there to the keys before the search starts over.
+    fn moves_after(&self, line: Key, s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
+        let before = self
+            .played
+            .lock()
+            .expect("played")
+            .after
+            .get(&line)
+            .cloned();
+        if let Some(found) = before {
+            gaps.merge(&found.gaps);
+            return found.moves;
+        }
+        let mut missed = Gaps::default();
+        let moves = self.moves(s, &mut missed);
+        gaps.merge(&missed);
+        let mut played = self.played.lock().expect("played");
+        if played.moves + moves.len() <= PLAYED_MOVES {
+            played.moves += moves.len();
+            let bare = |m: &Move| Move {
+                action: m.action.clone(),
+                applied: None,
+                free: m.free,
+            };
+            let found = Found {
+                moves: moves.iter().map(bare).collect(),
+                gaps: missed,
+            };
+            played.after.insert(line, found);
+        }
+        moves
+    }
+
     /// The player's moves in `s`, but those `Options::without` leaves out.
     fn moves(&self, s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
+        Lookups::watch(settled_events(s));
         let mut found = moves(s, &self.ctx, gaps);
         if !self.opts.without.is_empty() {
             found.retain(|m| {
@@ -148,12 +248,25 @@ impl Shared {
                     .is_none_or(|w| !self.opts.without.iter().any(|x| w.contains(x.as_str())))
             });
         }
+        self.noted();
         found
+    }
+
+    /// Whether what was looked up since the last time is in the keys; if
+    /// not, the search stops, to start over.
+    fn noted(&self) {
+        let looked_up = Lookups::take();
+        if !self.position.keep.covers(looked_up) {
+            let mut left_out = self.left_out.lock().expect("left out");
+            *left_out = left_out.with(looked_up);
+            self.widen.store(true, Ordering::Relaxed);
+            self.stop.store(true, Ordering::Relaxed);
+        }
     }
 
     /// A state's key in the table.
     fn key(&self, s: &GameState) -> Key {
-        key_with(s, self.ctx.canon)
+        self.position.key(s)
     }
     /// With the types of mana spent left out of the keys, a card the
     /// rules fetched during the search (outside the start's card table)
@@ -192,7 +305,7 @@ pub struct Search {
 pub struct Finished {
     pub report: Report,
     table: Frozen,
-    canon: crate::canon::Canon,
+    position: Position,
 }
 
 impl Finished {
@@ -207,7 +320,7 @@ impl Finished {
 
     /// `known` of a state.
     pub fn known_state(&self, s: &GameState) -> Option<bool> {
-        self.known(key_with(s, self.canon))
+        self.known(self.position.key(s))
     }
 }
 
@@ -250,12 +363,25 @@ pub struct Report {
     pub mana_spent_lengths: bool,
     /// Lines cut because they went back to a state on the line.
     pub cycle_cuts: u64,
+    /// How many times the search started over with keys that keep more, and
+    /// how many of the nodes were searched since the last time.
+    pub widened: u64,
+    pub nodes_since: u64,
+    /// What the keys kept in the end, of what they leave out if they can.
+    #[serde(skip)]
+    pub kept: Lookups,
+    /// `Options::check_merges`.
+    pub merges: Merges,
 }
 
 impl Search {
     pub fn new(start: GameState, opts: Options) -> Search {
         let ctx = Context::of(&start);
-        let root = key_with(&start, ctx.canon);
+        let position = Position {
+            canon: ctx.canon,
+            keep: Lookups::NONE,
+        };
+        let root = position.key(&start);
         Search {
             shared: Shared {
                 ctx,
@@ -274,7 +400,31 @@ impl Search {
                 max_depth: AtomicU64::new(0),
                 fetched: Mutex::new(HashSet::new()),
                 cycle_cuts: AtomicU64::new(0),
+                position,
+                left_out: Mutex::new(Lookups::NONE),
+                widen: AtomicBool::new(false),
+                played: Mutex::new(Played::default()),
+                won_line: Mutex::new(None),
+                first_met: Mutex::new(HashMap::new()),
+                merges: Mutex::new(Merges::default()),
             },
+        }
+    }
+
+    /// The keys keep what was looked up too, and the search starts over:
+    /// what it settled so far may be of states that only seemed the same.
+    fn widen(&mut self) {
+        let sh = &mut self.shared;
+        let more = std::mem::take(sh.left_out.get_mut().expect("left out"));
+        sh.position.keep = sh.position.keep.with(more);
+        sh.table = Table::new(sh.opts.table_bytes, sh.position.key(&sh.start));
+        *sh.gaps.get_mut().expect("gaps") = Gaps::default();
+        sh.opponent_asked.get_mut().expect("asked").clear();
+        sh.found.get_mut().expect("found").clear();
+        sh.first_met.get_mut().expect("first met").clear();
+        *sh.merges.get_mut().expect("merges") = Merges::default();
+        for flag in [&sh.stop, &sh.won, &sh.widen] {
+            flag.store(false, Ordering::Relaxed);
         }
     }
 
@@ -308,13 +458,38 @@ impl Search {
     }
 
     /// `run`, keeping what the search settled about each state.
+    ///
+    /// The keys begin by leaving out all that `position` says can be. When
+    /// a worker looks up something they leave out, the search starts over
+    /// with keys that keep it: they only ever keep more, so it ends, and
+    /// then everything it did depended on nothing its keys leave out.
     pub fn run_keep(mut self) -> Finished {
         self.shared.t0 = Clock::start(self.shared.opts.time_limit);
+        let (mut widened, mut nodes_before) = (0, 0);
+        loop {
+            self.search_once();
+            let sh = &self.shared;
+            let truncated = sh.truncated.lock().expect("truncated").is_some();
+            // A win found is one whatever the keys were.
+            let done = sh.opts.first_win && sh.won_line.lock().expect("won").is_some();
+            if truncated || done || !sh.widen.load(Ordering::Relaxed) {
+                break;
+            }
+            widened += 1;
+            nodes_before = sh.nodes.load(Ordering::Relaxed);
+            self.widen();
+        }
+        self.report(widened, nodes_before)
+    }
+
+    /// Runs the workers until the start is settled, or they have to stop.
+    fn search_once(&self) {
         let shared = &self.shared;
         let start = shared.start.clone();
         let root = shared.key(&start);
         let threads = shared.opts.threads.max(1);
         let work = move |id: usize, start: GameState| {
+            Lookups::begin();
             let mut w = Worker::new(shared, id);
             if w.hunter {
                 if w.deepens {
@@ -326,6 +501,8 @@ impl Search {
                 // which the hunter joins.
                 if !shared.stop.load(Ordering::Relaxed) {
                     w.hunter = false;
+                    w.path.clear();
+                    w.on_path.clear();
                     w.visit(start, root);
                     shared.stop.store(true, Ordering::Relaxed);
                 }
@@ -349,6 +526,11 @@ impl Search {
                 }
             });
         }
+    }
+
+    fn report(self, widened: u64, nodes_before: u64) -> Finished {
+        let position = self.shared.position;
+        let root = position.key(&self.shared.start);
         let (evicted, evicted_wins) = self.shared.table.evictions();
         let table = self.shared.table.freeze();
         let entry = table.get(root).cloned().unwrap_or_default();
@@ -388,8 +570,21 @@ impl Search {
             }
         }
         drop(sigs);
+        // One found before the search started over and not since.
+        let won_line = self.shared.won_line.into_inner().expect("won line");
+        if sigs_found.is_empty()
+            && let Some((words, cards)) = won_line
+                .as_ref()
+                .and_then(|l| prefix_words(&self.shared.start, l))
+        {
+            found_cards.extend(cards);
+            let mut sig = words.clone();
+            sig.sort();
+            sigs_found.push((sig, words));
+            sig_trunc = true;
+        }
         sigs_found.sort();
-        let win = entry.win || !found.is_empty();
+        let win = entry.win || won_line.is_some();
         let mut paths_memo = HashMap::new();
         let winning_paths = if entry.win {
             paths(&table, root, &mut paths_memo)
@@ -407,7 +602,10 @@ impl Search {
         let opponent_asked = self.shared.opponent_asked.into_inner().expect("asked");
         let truncated = self.shared.truncated.into_inner().expect("truncated");
         let first_win_stopped = opts.first_win && win;
+        // (Stopped by a limit before it could start over.)
+        let settled = !self.shared.widen.load(Ordering::Relaxed);
         let exhaustive = entry.complete
+            && settled
             && gaps.is_empty()
             && opponent_asked.is_empty()
             && truncated.is_none()
@@ -419,6 +617,10 @@ impl Search {
             truncated,
             opponent_asked,
             nodes: self.shared.nodes.load(Ordering::Relaxed),
+            widened,
+            kept: position.keep,
+            nodes_since: self.shared.nodes.load(Ordering::Relaxed) - nodes_before,
+            merges: self.shared.merges.into_inner().expect("merges"),
             applies: self.shared.applies.load(Ordering::Relaxed),
             elapsed: self.shared.t0.elapsed(),
             signatures: sigs_found,
@@ -436,7 +638,7 @@ impl Search {
         Finished {
             report,
             table,
-            canon: self.shared.ctx.canon,
+            position,
         }
     }
 }
@@ -444,12 +646,19 @@ impl Search {
 struct Worker<'a> {
     shared: &'a Shared,
     id: usize,
-    on_path: HashSet<Key>,
+    /// The states on the worker's line, and each one's depth.
+    on_path: HashMap<Key, usize>,
+    /// States no win was found from but by lines cut where they went back
+    /// to a state on the line, with the depth of the first such state: they
+    /// stand or fall with it (`visit`).
+    unsettled: Vec<Key>,
+    /// That depth, and whether every line but those was searched.
+    unsettled_at: HashMap<Key, (usize, bool)>,
     rng: u64,
     /// A hunting worker (`hunt`): it plays random lines from the start
     /// instead of searching exhaustively.
     hunter: bool,
-    /// A hunter's line so far: the steps from the start.
+    /// The line so far: the steps from the start.
     path: Vec<Vec<LineStep>>,
     /// A hunter's memo of the states it expanded (most are near the start,
     /// where every line passes), each one's children.
@@ -529,7 +738,9 @@ impl<'a> Worker<'a> {
         Worker {
             shared,
             id,
-            on_path: HashSet::new(),
+            on_path: HashMap::new(),
+            unsettled: vec![],
+            unsettled_at: HashMap::new(),
             rng: 0x9E37_79B9_7F4A_7C15 ^ (id as u64).wrapping_mul(0xD1B5_4A32_D192_ED03),
             // Of several workers, every third from the second on hunts:
             // the first, third, ... of them by deepening, the others by
@@ -585,7 +796,7 @@ impl<'a> Worker<'a> {
                             },
                         );
                         self.found(k);
-                        self.shared.won.store(true, Ordering::Relaxed);
+                        self.won();
                         break;
                     }
                     Outcome::Lost => break,
@@ -665,7 +876,7 @@ impl<'a> Worker<'a> {
                     },
                 );
                 self.found(k);
-                self.shared.won.store(true, Ordering::Relaxed);
+                self.won();
                 return true;
             }
             Outcome::Lost => return false,
@@ -681,7 +892,7 @@ impl<'a> Worker<'a> {
             }
         }
         if self.failed.get(&k).is_some_and(|b| *b >= budget)
-            || self.on_path.contains(&k)
+            || self.on_path.contains_key(&k)
             || self.on_path.len() >= self.shared.opts.max_depth
         {
             return false;
@@ -696,6 +907,7 @@ impl<'a> Worker<'a> {
             vec![Move {
                 action: GameAction::pass(YOU),
                 applied: None,
+                free: false,
             }]
         } else {
             let mut gaps = Gaps::default();
@@ -708,7 +920,7 @@ impl<'a> Worker<'a> {
             order_moves(&s, &mut c);
             c
         };
-        self.on_path.insert(k);
+        self.on_path.insert(k, self.on_path.len());
         let mut seen: BTreeSet<Key> = BTreeSet::new();
         let mut won = false;
         // The children within the budget, the most damage dealt and
@@ -716,7 +928,7 @@ impl<'a> Worker<'a> {
         let mut children: Vec<(Child, Key, i32, u32)> = vec![];
         for m in candidates {
             let cost = budget_cost(&s, &m.action);
-            if cost > budget {
+            if cost > budget || self.repeats(&m) {
                 continue;
             }
             let mut complete = true;
@@ -835,6 +1047,43 @@ impl<'a> Worker<'a> {
         (n - 1) as usize
     }
 
+    /// Whether it's a free activation done `FREE_REPEATS` times on the line.
+    fn repeats(&self, m: &Move) -> bool {
+        let ability = |a: &GameAction| match a {
+            GameAction::ActivateAbility {
+                source, ability, ..
+            } => Some((*source, *ability)),
+            _ => None,
+        };
+        m.free
+            && self
+                .path
+                .iter()
+                .flatten()
+                .filter(|step| match step {
+                    LineStep::Action(a) => ability(a) == ability(&m.action),
+                    LineStep::Order { .. } => false,
+                })
+                .count()
+                >= FREE_REPEATS
+    }
+
+    /// The hash of the line so far.
+    fn line(&self) -> Key {
+        let steps = serde_json::to_vec(&self.path).expect("a line's steps");
+        crate::canon::hash(&steps)
+    }
+
+    /// The line here is won.
+    fn won(&self) {
+        self.shared.won.store(true, Ordering::Relaxed);
+        self.shared
+            .won_line
+            .lock()
+            .expect("won line")
+            .get_or_insert_with(|| self.path.iter().flatten().cloned().collect());
+    }
+
     /// A hunter reached a state known to win: the line there is a win.
     fn found(&self, k: Key) {
         if self.hunter {
@@ -879,8 +1128,17 @@ impl<'a> Worker<'a> {
         false
     }
 
-    /// Searches from `s` (keyed `k`); returns (win, complete).
-    fn visit(&mut self, s: GameState, k: Key) -> (bool, bool) {
+    /// Searches from `s` (keyed `k`); returns whether it wins, whether
+    /// every line from it was searched, and the depth of the first state on
+    /// the line that lines from it were cut at (`usize::MAX`: none).
+    ///
+    /// Lines through a state already on the line are cut there: a line
+    /// needn't go round. So with no win found below, what's known of `s` is
+    /// that it wins only if that state does by another way; it's settled
+    /// with the first such state on the line (as in Tarjan's search for
+    /// strongly connected components): if every line from that one was
+    /// searched and none wins, none from here does either.
+    fn visit(&mut self, s: GameState, k: Key) -> (bool, bool, usize) {
         // Every state is searched once: a state found again (by another
         // order of the same actions, or by another worker) has the same
         // lines ahead.
@@ -888,14 +1146,17 @@ impl<'a> Worker<'a> {
             if r.0 {
                 self.found(k);
             }
-            return r;
+            if self.shared.opts.check_merges > 0 {
+                self.check_merge(&s, k);
+            }
+            return (r.0, r.1, usize::MAX);
         }
-        if self.on_path.contains(&k) {
-            // A cycle: a line through it is never needed (the line without
-            // the loop does the same), but the result here depends on the
-            // path, so nothing above is final.
+        if let Some(depth) = self.on_path.get(&k) {
             self.shared.cycle_cuts.fetch_add(1, Ordering::Relaxed);
-            return (false, false);
+            return (false, true, *depth);
+        }
+        if let Some((depth, complete)) = self.unsettled_at.get(&k) {
+            return (false, *complete, *depth);
         }
         match outcome(&self.shared.start, &s) {
             Outcome::Won => {
@@ -912,27 +1173,30 @@ impl<'a> Worker<'a> {
                     self.shared.stop.store(true, Ordering::Relaxed);
                 }
                 self.found(k);
-                self.shared.won.store(true, Ordering::Relaxed);
-                return (true, true);
+                self.won();
+                return (true, true, usize::MAX);
             }
             // Not kept in the table: judging it again costs nothing.
-            Outcome::Lost => return (false, true),
+            Outcome::Lost => return (false, true, usize::MAX),
             Outcome::Playing => {}
         }
         if self.stopped() {
-            return (false, false);
+            return (false, false, usize::MAX);
         }
         if self.on_path.len() >= self.shared.opts.max_depth {
             self.shared.gaps.lock().expect("gaps").add(format!(
                 "a line longer than {} steps",
                 self.shared.opts.max_depth
             ));
-            return (false, false);
+            return (false, false, usize::MAX);
         }
         self.shared.nodes.fetch_add(1, Ordering::Relaxed);
         self.expansions += 1;
         let expansions_before = self.expansions;
-        self.on_path.insert(k);
+        let depth = self.on_path.len();
+        self.on_path.insert(k, depth);
+        let mut cut_at = usize::MAX;
+        let unsettled_before = self.unsettled.len();
         self.shared
             .max_depth
             .fetch_max(self.on_path.len() as u64, Ordering::Relaxed);
@@ -941,7 +1205,7 @@ impl<'a> Worker<'a> {
             ..Entry::default()
         };
         let mut gaps = Gaps::default();
-        let mut candidates = self.shared.moves(&s, &mut gaps);
+        let mut candidates = self.shared.moves_after(self.line(), &s, &mut gaps);
         if !gaps.is_empty() {
             self.shared.gaps.lock().expect("gaps").merge(&gaps);
             entry.complete = false;
@@ -965,10 +1229,19 @@ impl<'a> Worker<'a> {
         self.held += held;
         let mut seen: BTreeSet<Key> = BTreeSet::new();
         let mut stopped = false;
+        let mut repeated = false;
         'moves: for m in candidates {
             if m.applied.is_some() && held > 0 {
                 held -= 1;
                 self.held -= 1;
+            }
+            if self.repeats(&m) {
+                self.shared.gaps.lock().expect("gaps").add(format!(
+                    "a free ability activated more than {FREE_REPEATS} times on a line"
+                ));
+                entry.complete = false;
+                repeated = true;
+                continue;
             }
             for c in self.children(&s, m, &mut entry.complete) {
                 let Some(child) = c.state() else { continue };
@@ -981,7 +1254,10 @@ impl<'a> Worker<'a> {
                 if !seen.insert(ck) {
                     continue;
                 }
-                let (win, complete) = self.visit(child, ck);
+                self.path.push(steps.clone());
+                let (win, complete, cut) = self.visit(child, ck);
+                self.path.pop();
+                cut_at = cut_at.min(cut);
                 if !complete {
                     entry.complete = false;
                 }
@@ -1012,15 +1288,85 @@ impl<'a> Worker<'a> {
         self.held -= held;
         if stopped && !entry.win {
             // Cut short: nothing is known here.
-            return (false, false);
+            return (false, false, usize::MAX);
         }
         if stopped {
             entry.complete = false;
         }
         entry.work = u32::try_from(self.expansions - expansions_before + 1).unwrap_or(u32::MAX);
-        let result = (entry.win, entry.complete);
+        if self.shared.opts.check_merges > 0 && !stopped && !repeated {
+            let mut first = self.shared.first_met.lock().expect("first met");
+            if first.len() < CHECKED_STATES {
+                first.entry(k).or_insert((s, seen));
+            }
+        }
+        let result = (entry.win, entry.complete, cut_at);
+        if cut_at < depth {
+            if entry.win {
+                entry.looped = true;
+                self.shared.put(k, entry);
+            } else {
+                self.unsettled.push(k);
+                self.unsettled_at.insert(k, (cut_at, entry.complete));
+            }
+            return result;
+        }
+        // The states below that stand or fall with this one.
+        for below in self.unsettled.split_off(unsettled_before) {
+            let at = self.unsettled_at.remove(&below);
+            if !entry.win {
+                self.shared.put(
+                    below,
+                    Entry {
+                        complete: entry.complete && at.is_some_and(|(_, c)| c),
+                        work: 1,
+                        ..Entry::default()
+                    },
+                );
+            }
+        }
         self.shared.put(k, entry);
-        result
+        (result.0, result.1, usize::MAX)
+    }
+
+    /// `Options::check_merges`: `s`, met again as `k`, against the state
+    /// first met so.
+    fn check_merge(&mut self, s: &GameState, k: Key) {
+        let first = {
+            let met = self.shared.first_met.lock().expect("first met");
+            let Some(first) = met.get(&k) else { return };
+            first.clone()
+        };
+        if crate::canon::key(&first.0) == crate::canon::key(s) {
+            return;
+        }
+        let met = {
+            let mut m = self.shared.merges.lock().expect("merges");
+            m.met += 1;
+            m.met
+        };
+        if !(met - 1).is_multiple_of(self.shared.opts.check_merges) {
+            return;
+        }
+        let mut complete = true;
+        let mut keys = BTreeSet::new();
+        for m in self.shared.moves(s, &mut Gaps::default()) {
+            // Left out for the line that led here, not for the state.
+            if self.repeats(&m) {
+                return;
+            }
+            for c in self.children(s, m, &mut complete) {
+                keys.extend(c.state().map(|child| self.shared.key(&child)));
+            }
+        }
+        let mut m = self.shared.merges.lock().expect("merges");
+        m.checked += 1;
+        if keys != first.1 {
+            m.wrong += 1;
+            if m.pairs.len() < 5 {
+                m.pairs.push((first.0, s.clone()));
+            }
+        }
     }
 
     /// The states a move leads to: the move applied (with the opponent's
@@ -1028,6 +1374,13 @@ impl<'a> Worker<'a> {
     /// abilities that went on the stack together, and every order of
     /// replacement effects where the engine says it matters.
     fn children(&mut self, s: &GameState, m: Move, complete: &mut bool) -> Vec<Child> {
+        Lookups::watch(settled_events(s));
+        let out = self.led_to(s, m, complete);
+        self.shared.noted();
+        out
+    }
+
+    fn led_to(&mut self, s: &GameState, m: Move, complete: &mut bool) -> Vec<Child> {
         let mut variants: Vec<(GameAction, Result<GameState, String>)> = vec![];
         let first = match m.applied {
             Some(a) => Ok(a),

@@ -878,15 +878,18 @@ pub(crate) fn condition_holds_with(
                     | Step::BeginningOfCombat
                     | Step::DeclareAttackers
                     | Step::DeclareBlockers
-            ) && !crate::engine::history::any_this_turn(s, |e| {
-                matches!(
-                    e,
-                    crate::event::GameEvent::StepBegan {
-                        step: Step::EndOfCombat,
-                        ..
-                    }
-                )
-            })
+            ) && !s
+                .history
+                .this_turn
+                .any(crate::event::EventKind::StepBegan, |e| {
+                    matches!(
+                        e,
+                        crate::event::GameEvent::StepBegan {
+                            step: Step::EndOfCombat,
+                            ..
+                        }
+                    )
+                })
         }
         Condition::BeforeAttackersDeclared => {
             use crate::turn::Step;
@@ -1197,7 +1200,8 @@ pub(crate) fn defending_player_of_source(s: &GameState, source: ObjectId) -> Opt
             // Rule 508.5: the attacking creature is gone, and what it left
             // behind (an Equipment) no longer says which it was: the player
             // the last attackers declared this turn were attacking.
-            s.history.this_turn.iter().rev().find_map(|e| match e {
+            let attacks = crate::event::EventKind::Attacked;
+            s.history.this_turn.find_last(attacks, |e| match e {
                 crate::event::GameEvent::Attacked { defenders, .. } => {
                     let first = *defenders.first()?;
                     Some(first).filter(|p| defenders.iter().all(|d| d == p))
@@ -1218,7 +1222,8 @@ pub(crate) fn defending_player(s: &GameState, creature: ObjectId) -> Option<Play
     now.or(before)
         .and_then(|t| crate::engine::combat::attack_target_controller(s, t))
         .or_else(|| {
-            s.history.this_turn.iter().rev().find_map(|e| match e {
+            let attacks = crate::event::EventKind::Attacked;
+            s.history.this_turn.find_last(attacks, |e| match e {
                 crate::event::GameEvent::Attacked {
                     attackers,
                     defenders,
@@ -1491,6 +1496,7 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
                 Quantity::CardsAboveIt(filter) | Quantity::CardsBelowIt(filter) => {
                     match s.object(id).map_or(o.zone, |now| now.zone) {
                         crate::zone::Zone::Graveyard(p) => {
+                            crate::lookups::note_graveyard_order();
                             let yard = &s.player(p).graveyard;
                             let place = yard.iter().position(|c| *c == id).unwrap_or(yard.len());
                             let cards = match what {
@@ -1531,18 +1537,10 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
                 }
                 // Rule 702.40a: the spells cast this turn before it was.
                 Quantity::SpellsCastBeforeItThisTurn => {
-                    let events = &s.history.this_turn;
-                    events
-                        .iter()
-                        .position(|e| {
-                            matches!(e, crate::event::GameEvent::SpellCast { spell, .. } if *spell == id)
-                        })
-                        .map_or(0, |at| {
-                            events[..at]
-                                .iter()
-                                .filter(|e| matches!(e, crate::event::GameEvent::SpellCast { .. }))
-                                .count() as i32
-                        })
+                    let casts = crate::event::EventKind::SpellCast;
+                    let it = |e: &crate::event::GameEvent| matches!(e, crate::event::GameEvent::SpellCast { spell, .. } if *spell == id);
+                    let mut events = s.history.this_turn.of(casts);
+                    events.position(|(_, e)| it(e)).unwrap_or(0) as i32
                 }
             }
         }
@@ -1941,7 +1939,8 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
         Amount::LifePaidToActivate => ctx
             .that(That::TriggeringOther)
             .and_then(|ability| {
-                s.history.this_turn.iter().rev().find_map(|e| match e {
+                let activations = crate::event::EventKind::AbilityActivated;
+                s.history.this_turn.find_last(activations, |e| match e {
                     crate::event::GameEvent::AbilityActivated {
                         ability: Some(a),
                         life_paid,
@@ -1954,6 +1953,7 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
         Amount::ThisAbilityResolutionsThisTurn => ctx
             .this_ability()
             .and_then(|this| {
+                crate::lookups::note_resolutions();
                 let times = &s.noted_on(ctx.source)?.ability_resolutions_this_turn;
                 Some(times.iter().find(|(a, _)| *a == this)?.1)
             })

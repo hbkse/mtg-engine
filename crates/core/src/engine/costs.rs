@@ -1517,8 +1517,8 @@ impl<'a> CostPayer<'a> {
     /// of its loyalty abilities have been activated this turn".
     fn check_loyalty(&self, s: &GameState, change: i32) -> Result<(), InvalidAction> {
         let source = self.source;
-        let activated = crate::engine::history::count_this_turn(
-            s,
+        let activated = s.history.this_turn.count(
+            crate::event::EventKind::AbilityActivated,
             |e| matches!(e, GameEvent::AbilityActivated { source: src, loyalty: true, .. } if *src == source),
         );
         let (each_turn, extra) = loyalty_activation_statics(s, self.player, source);
@@ -1681,7 +1681,7 @@ pub(crate) fn check_sacrifice_ban(
     if bans.is_empty() {
         return Ok(());
     }
-    for e in s.history.this_turn.iter().skip(since) {
+    for e in s.history.this_turn.since(since).iter() {
         let crate::event::GameEvent::Sacrificed {
             object,
             player: by,

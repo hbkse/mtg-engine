@@ -76,11 +76,12 @@ pub fn apply(
 ) -> Result<GameState, InvalidAction> {
     let applied = apply_with(state, action.clone(), flags);
     #[cfg(debug_assertions)]
-    check_request(state, &action, &applied);
-    #[cfg(debug_assertions)]
-    if let Ok(next) = &applied {
-        crate::visibility::check(state, next);
-    }
+    crate::lookups::unnoted(|| {
+        check_request(state, &action, &applied);
+        if let Ok(next) = &applied {
+            crate::visibility::check(state, next);
+        }
+    });
     applied
 }
 

@@ -1004,7 +1004,7 @@ impl GameState {
             });
         };
         let unseen = |zone: &Zone| matches!(zone, Zone::Hand(_) | Zone::Library(_));
-        let hide_events = |events: &mut Vec<E>| {
+        let hide_events = |events: &mut [E]| {
             for e in events {
                 match e {
                     E::ZoneChange {
@@ -1056,15 +1056,15 @@ impl GameState {
                 }
             }
         };
-        hide_events(&mut history.this_turn);
-        hide_events(Arc::make_mut(&mut history.last_turn));
+        hide_events(history.this_turn.events_mut());
+        hide_events(&mut Arc::make_mut(&mut history.last_turn)[..]);
         for (_, events) in history
             .last_turn_of
             .iter_mut()
             .chain(history.since_turn_of.iter_mut())
             .chain(history.last_combat_of.iter_mut())
         {
-            hide_events(Arc::make_mut(events));
+            hide_events(&mut Arc::make_mut(events)[..]);
         }
     }
 }

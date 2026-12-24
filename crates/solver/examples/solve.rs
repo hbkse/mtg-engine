@@ -21,6 +21,9 @@
 //!   --without T   leave out every move whose words contain T (may be given
 //!                 more than once): no win, exhaustively, proves that every
 //!                 win makes such a move
+//!   --check-merges N  of the times a position is met again through a state
+//!                 that differs, play one in N forward and compare
+//!                 (`position`); --dump-merges DIR writes wrong pairs there
 //!   --no-hunters  every worker searches exhaustively
 //!   --inline      one worker on the main thread, no clock read without
 //!                 --secs (as a wasm build runs it; give --nodes)
@@ -301,6 +304,8 @@ fn main() {
                 | "--threads"
                 | "--table-mb"
                 | "--without"
+                | "--check-merges"
+                | "--dump-merges"
         ) {
             skip_next = true;
             continue;
@@ -561,6 +566,9 @@ fn main() {
             inline,
             table_bytes: table_bytes(&args),
             without: without.clone(),
+            check_merges: arg(&args, "--check-merges")
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0),
             ..Options::default()
         };
         let start2 = start.clone();
@@ -646,6 +654,15 @@ fn main() {
         if !r.gaps.is_empty() || !r.opponent_asked.is_empty() {
             t.with_gaps += 1;
         }
+        if let Some(dir) = arg(&args, "--dump-merges") {
+            for (i, (a, b)) in r.merges.pairs.iter().enumerate() {
+                for (state, which) in [(a, "a"), (b, "b")] {
+                    let path = format!("{dir}/{}-{i}{which}.json", short.trim_end_matches(".json"));
+                    let text = serde_json::to_string(state).expect("a state");
+                    std::fs::write(&path, text).expect("writable");
+                }
+            }
+        }
         let rate = r.nodes as f64 / r.elapsed.as_secs_f64().max(1e-9);
         if args.iter().any(|a| a == "--json") {
             let hand: Vec<String> = start
@@ -670,6 +687,10 @@ fn main() {
                 "max_depth": r.max_depth,
                 "mana_spent_lengths": r.mana_spent_lengths,
                 "cycle_cuts": r.cycle_cuts,
+                "widened": r.widened,
+                "nodes_since": r.nodes_since,
+                "kept": format!("{:?}", r.kept),
+                "merges": r.merges,
                 "winning_paths": r.winning_paths.to_string(),
                 "signatures_truncated": r.signatures_truncated,
                 "wins": r.signatures.iter().map(|(sig, line)| serde_json::json!({
@@ -687,7 +708,7 @@ fn main() {
             continue;
         }
         println!(
-            "{short}: {} {} | {} winning signature(s){}, {} winning paths | stored found {}/{}{} | {} nodes, {} applies, {:.1}s, {:.0} nodes/s | table {} states, {} MB, {} evicted ({} wins), depth {}, {} cycle cuts{}",
+            "{short}: {} {} | {} winning signature(s){}, {} winning paths | stored found {}/{}{} | {} nodes ({} since started over {} time(s)), {} applies, {:.1}s, {:.0} nodes/s | table {} states, {} MB, {} evicted ({} wins), depth {}, {} cycle cuts{}{}",
             if r.win { "WIN" } else { "NO WIN" },
             if r.exhaustive {
                 "(exhaustive: proof)"
@@ -705,6 +726,8 @@ fn main() {
                 String::new()
             },
             r.nodes,
+            r.nodes_since,
+            r.widened,
             r.applies,
             r.elapsed.as_secs_f64(),
             rate,
@@ -714,6 +737,14 @@ fn main() {
             r.evicted_wins,
             r.max_depth,
             r.cycle_cuts,
+            if r.merges.met > 0 {
+                format!(
+                    " | merges: {} met, {} checked, {} WRONG",
+                    r.merges.met, r.merges.checked, r.merges.wrong
+                )
+            } else {
+                String::new()
+            },
             r.truncated
                 .map_or(String::new(), |t| format!(" | TRUNCATED by {t}")),
         );

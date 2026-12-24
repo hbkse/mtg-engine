@@ -42,8 +42,8 @@ pub fn foretelling_terms(s: &GameState, player: PlayerId) -> (ManaCost, bool) {
     let (mut less, mut any_turn, mut free) = (0, false, false);
     // Rule 702.143c: only cards foretold as the special action count.
     let first = || {
-        !crate::engine::history::any_this_turn(
-            s,
+        !s.history.this_turn.any(
+            crate::event::EventKind::Foretold,
             |e| matches!(e, crate::event::GameEvent::Foretold { player: p, .. } if *p == player),
         )
     };

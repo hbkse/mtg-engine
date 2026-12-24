@@ -98,7 +98,10 @@ pub(crate) fn answer(
     mut permanents: Vec<ObjectId>,
     since: usize,
 ) -> Result<(), InvalidAction> {
-    let activated: Vec<ObjectId> = s.history.this_turn[since..]
+    let activated: Vec<ObjectId> = s
+        .history
+        .this_turn
+        .since(since)
         .iter()
         .filter_map(|e| match e {
             crate::event::GameEvent::AbilityActivated { source, .. } => Some(*source),
