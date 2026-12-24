@@ -223,3 +223,33 @@ fn mana_floated_only_ahead_of_what_it_matters_to() {
     assert!(!floats(&LIGHTNING_BOLT, false));
     assert!(floats(&STONE_RAIN, true));
 }
+
+/// Two spells on the stack that differ only in the mode chosen are
+/// different positions.
+#[test]
+fn a_mode_is_not_taken_for_another() {
+    let drain = |n: i32| {
+        let lose = Effect::LoseLife {
+            player: PlayerRef::EachOpponent,
+            amount: n.into(),
+        };
+        (vec![], lose)
+    };
+    let modes = vec![drain(1), drain(2), drain(3), drain(4)];
+    let charm = CardDefinition::sorcery(OracleId::new("test-charm"), "Charm", "{0}").modal(modes);
+    let mut s = Scenario::new().card_in_hand(P0, charm).build();
+    // As late in a game, where no timestamp is as low as a mode's number.
+    s.next_timestamp += 1000;
+    for o in s.objects.values_mut() {
+        o.timestamp += 1000;
+    }
+    let card = s.player(P0).hand[0];
+    let keys: std::collections::BTreeSet<_> = (0..4)
+        .map(|mode| {
+            let action = GameAction::cast(P0, card).mode(mode).build();
+            let cast = apply(&s, action, &ApplyFlags::default()).unwrap();
+            mtg_engine_solver::canon::key(&cast)
+        })
+        .collect();
+    assert_eq!(keys.len(), 4);
+}

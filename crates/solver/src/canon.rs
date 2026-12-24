@@ -13,11 +13,13 @@
 //!   (`play::apply`), so it never changes what happens;
 //! - object ids (`ObjectId`, wherever they appear: zones, the objects map,
 //!   targets, attachments, history, last-known information, ...) are
-//!   replaced by their rank among all the ids in the state, and every `u64`
-//!   (the engine's timestamps and the identities it draws from the same
-//!   counter: combat phases, delayed-trigger keys, permission groups, shield
-//!   timestamps; the random generator's state is the one `u64` kept as it
-//!   is) by its rank among all of them.
+//!   replaced by their rank among all the ids in the state, and the
+//!   engine's timestamps and the identities it draws from the same counter
+//!   (combat phases, delayed-trigger keys, permission groups, shields: the
+//!   fields and variants [`STAMPS`] names) by their rank among all of them.
+//!   Every other number is kept as it is. (A `usize`, the index of a mode or
+//!   of an ability, is written as a `u64` is, so only the name tells them
+//!   apart. A name missing from the list only merges less.)
 //!
 //! Soundness: two states with the same key differ only in the numbering of
 //! ids and timestamps, in a way that keeps their order, and in the counters
@@ -79,6 +81,26 @@ const MANA_SPENT: [&str; 5] = [
     "event_mana",
 ];
 
+/// The fields and variants that hold timestamps, or identities drawn from
+/// the same counter.
+pub(crate) const STAMPS: [&str; 15] = [
+    "timestamp",
+    "counter_timestamps",
+    "shield",
+    "given_by",
+    "stops",
+    "ends",
+    "key",
+    "group",
+    "id",
+    "extra_combat_ids",
+    "combat_phase_id",
+    "extra_turn",
+    "phases_after_main_phase",
+    "EndStepOfExtraTurn",
+    "BeginningOfAddedCombat",
+];
+
 /// The canonical key of `s`, nothing left out but the fixed fields.
 pub fn key(s: &GameState) -> Key {
     key_with(s, Canon::EXACT)
@@ -102,8 +124,10 @@ struct Writer {
     ids: Vec<(usize, u32)>,
     /// Where a counter-drawn u64 goes, and its value.
     stamps: Vec<(usize, u64)>,
-    /// Inside the random generator: u64s are kept.
+    /// Inside the random generator: nothing in it is left out.
     raw_u64: u32,
+    /// Inside a field or variant of `STAMPS`.
+    stamping: bool,
     /// How many structs deep the serializer is: 1 inside the top-level
     /// `GameState`'s own fields.
     depth: u32,
@@ -150,7 +174,10 @@ impl Writer {
         }
         self.tag(T_FIELD);
         self.str(key);
-        value.serialize(self)
+        let was = std::mem::replace(&mut self.stamping, STAMPS.contains(&key));
+        let r = value.serialize(&mut *self);
+        self.stamping = was;
+        r
     }
     fn str(&mut self, v: &str) {
         self.tag(T_STR);
@@ -246,7 +273,7 @@ impl ser::Serializer for &mut Writer {
         Ok(())
     }
     fn serialize_u64(self, v: u64) -> R {
-        if self.raw_u64 > 0 {
+        if self.raw_u64 > 0 || !self.stamping {
             self.int(v as i128);
         } else {
             self.tag(T_STAMP);
@@ -320,12 +347,15 @@ impl ser::Serializer for &mut Writer {
         self,
         _name: &'static str,
         index: u32,
-        _variant: &'static str,
+        variant: &'static str,
         value: &T,
     ) -> R {
         self.tag(T_VARIANT);
         self.bytes.extend_from_slice(&index.to_le_bytes());
-        value.serialize(self)
+        let was = std::mem::replace(&mut self.stamping, STAMPS.contains(&variant));
+        let r = value.serialize(&mut *self);
+        self.stamping = was;
+        r
     }
     fn serialize_seq(self, _len: Option<usize>) -> Result<Self, Error> {
         self.tag(T_SEQ);
