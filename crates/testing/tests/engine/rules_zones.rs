@@ -1223,6 +1223,63 @@ fn a_target_card_in_a_graveyard_is_read_as_the_card() {
     assert_eq!(s.player(P0).life, 22, "the card's power, 2, not 3");
 }
 
+/// Rules 400.7 / 608.2h: "return target creature card from your graveyard to
+/// your hand. If it's a Zombie card, ...": the card, not the permanent it
+/// was before it died this turn, asked before it moves or after.
+#[test]
+fn what_a_target_card_in_a_graveyard_is_doesnt_look_back_at_the_permanent() {
+    let shambling = Ability::Static(StaticAbility::SetCharacteristics {
+        filter: ObjectFilter::attached_self(),
+        changes: CharacteristicChanges {
+            add_subtypes: vec!["Zombie".into()],
+            ..Default::default()
+        },
+    });
+    let creature =
+        CardDefinition::creature(OracleId::new("golem"), "Golem", "{3}", &["Golem"], 2, 2)
+            .with_ability(shambling);
+    let gain_if = |subtype: &str, life| {
+        Effect::when(
+            Condition::Matches {
+                what: Objects::Target(0),
+                filter: ObjectFilter::in_zone(FilterZone::Any).subtype(subtype),
+            },
+            Effect::gain_life(life),
+        )
+    };
+    let recruit = CardDefinition::sorcery(OracleId::new("test-recruit"), "Test Recruit", "{0}")
+        .spell(
+            vec![TargetSpec::object(ObjectFilter::card_in_graveyard())],
+            Effect::seq(vec![
+                gain_if("Zombie", 1),
+                gain_if("Golem", 10),
+                Effect::ReturnToHand(Objects::Target(0)),
+                gain_if("Zombie", 100),
+                gain_if("Golem", 1000),
+            ]),
+        );
+    let s = Scenario::new()
+        .permanent(P0, creature)
+        .hand(P0, &[LIGHTNING_BOLT])
+        .card_in_hand(P0, recruit)
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let golem = OracleId::new("golem");
+    let permanent = s.find_on_battlefield(P0, &golem).unwrap();
+    let bolt = vec![Target::Object(permanent)];
+    let s = resolve_top(&cast(&s, P0, &LIGHTNING_BOLT, bolt, Payment::from_pool()));
+    let card = s.find_in_graveyard(P0, &golem).unwrap();
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &OracleId::new("test-recruit"),
+        vec![Target::Object(card)],
+        Payment::default(),
+    ));
+    assert!(s.find_in_hand(P0, &golem).is_some());
+    assert_eq!(s.player(P0).life, 1030, "a Golem and no Zombie, both times");
+}
+
 /// Rules 608.2h / 400.7: "return target creature card from your graveyard
 /// to your hand ... damage equal to that card's power": the card's power as
 /// it last existed in the graveyard, even when it died this turn with

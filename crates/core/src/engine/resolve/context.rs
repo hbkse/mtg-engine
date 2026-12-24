@@ -801,7 +801,19 @@ pub(crate) fn condition_holds_with(
             let first =
                 first_object(ctx, what).or_else(|| object_ids(s, ctx, what).first().copied());
             first.is_some_and(|id| {
-                targets::matches_now_or_last_known(s, filter, id, Asker::of(ctx).as_player(player))
+                let by = Asker::of(ctx).as_player(player);
+                // "If it's a Zombie card" of a card chosen in a graveyard.
+                let card = match (what, filter.zone) {
+                    (Objects::Target(_) | Objects::EachTarget, crate::target::FilterZone::Any) => {
+                        card_it_is(s, ctx, what, id)
+                    }
+                    _ => None,
+                };
+                match card {
+                    Some(_) if s.object(id).is_some() => targets::object_matches(s, filter, id, by),
+                    Some(was) => targets::matches_as_it_was(s, filter, id, was, by),
+                    None => targets::matches_now_or_last_known(s, filter, id, by),
+                }
             })
         }
         // Rules 608.2c / 115.9b.

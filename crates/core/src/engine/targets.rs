@@ -4452,6 +4452,18 @@ pub(crate) fn matches_now_or_last_known(
     if filter.zone == FilterZone::Battlefield && o.zone != Zone::Battlefield {
         return false;
     }
+    matches_as_it_was(s, filter, id, o, by)
+}
+
+/// Rule 608.2h: whether the object that was `o` matched the filter as it
+/// last existed.
+pub(crate) fn matches_as_it_was(
+    s: &GameState,
+    filter: &ObjectFilter,
+    id: ObjectId,
+    o: &GameObject,
+    by: Asker,
+) -> bool {
     Probe {
         s,
         card: &o.card,
