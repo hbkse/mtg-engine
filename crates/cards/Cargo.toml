@@ -203,6 +203,7 @@ default = [
     "set-s99",
     "set-scg",
     "set-shm",
+    "set-slc",
     "set-sld",
     "set-slx",
     "set-snc",
@@ -435,6 +436,7 @@ set-rvr = ["dep:mtg-engine-cards-rvr"]
 set-s99 = ["dep:mtg-engine-cards-s99"]
 set-scg = ["dep:mtg-engine-cards-scg"]
 set-shm = ["dep:mtg-engine-cards-shm"]
+set-slc = ["dep:mtg-engine-cards-slc"]
 set-sld = ["dep:mtg-engine-cards-sld"]
 set-slx = ["dep:mtg-engine-cards-slx"]
 set-snc = ["dep:mtg-engine-cards-snc"]
@@ -672,6 +674,7 @@ mtg-engine-cards-rvr = { path = "sets/rvr", optional = true }
 mtg-engine-cards-s99 = { path = "sets/s99", optional = true }
 mtg-engine-cards-scg = { path = "sets/scg", optional = true }
 mtg-engine-cards-shm = { path = "sets/shm", optional = true }
+mtg-engine-cards-slc = { path = "sets/slc", optional = true }
 mtg-engine-cards-sld = { path = "sets/sld", optional = true }
 mtg-engine-cards-slx = { path = "sets/slx", optional = true }
 mtg-engine-cards-snc = { path = "sets/snc", optional = true }

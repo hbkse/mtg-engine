@@ -27,6 +27,7 @@ mod cards_shm_lands;
 mod cards_shm_multicolor;
 mod cards_shm_red;
 mod cards_shm_white;
+mod cards_slc_multicolor;
 mod cards_sld_black;
 mod cards_sld_blue;
 mod cards_sld_colorless;

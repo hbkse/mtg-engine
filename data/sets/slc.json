@@ -1,0 +1,60 @@
+[
+ {
+  "oracle_id": "ebb58466-dca1-4a5a-83fe-f48d75063cbe",
+  "id": "23a18d46-82d9-42b6-a057-6c1c7d2641a3",
+  "lang": "en",
+  "name": "Beta Ray Bill",
+  "collector_number": "78",
+  "mana_cost": "{2}{G/W}",
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Alien Warrior Hero",
+  "oracle_text": "Valiant — Whenever Beta Ray Bill becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on him and up to one target God you control.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "keywords": [
+   "Valiant"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "slc",
+  "set_name": "Secret Lair Countdown"
+ },
+ {
+  "oracle_id": "554ac5df-b49c-4041-963d-408160f59fc1",
+  "id": "dce65d5f-6fd4-469f-97fd-636be341d793",
+  "lang": "en",
+  "name": "Doctor Strange, Master of Magic",
+  "collector_number": "63",
+  "mana_cost": "{2}{W}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Sorcerer Hero",
+  "oracle_text": "Flying, vigilance, prowess\n{T}: Draw a card. Activate only if you've cast a noncreature spell this turn.",
+  "power": "2",
+  "toughness": "3",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "keywords": [
+   "Flying",
+   "Prowess",
+   "Vigilance"
+  ],
+  "rarity": "rare",
+  "layout": "normal",
+  "set": "slc",
+  "set_name": "Secret Lair Countdown"
+ }
+]
