@@ -45,6 +45,9 @@ pub struct Move {
 }
 
 impl Move {
+    pub fn pass() -> Move {
+        Move::untried(GameAction::pass(YOU))
+    }
     fn untried(action: GameAction) -> Move {
         Move {
             action,

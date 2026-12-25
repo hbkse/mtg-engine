@@ -404,3 +404,126 @@ fn a_loop_ends() {
         assert_eq!(report.merges.wrong, 0);
     }
 }
+
+/// Searches `s` twice, every step in full and passing over those that offer
+/// nothing the main phase before didn't: both find the same solutions.
+fn both_ways(s: &GameState) -> [mtg_engine_solver::Report; 2] {
+    let search = |all_steps| {
+        let options = Options {
+            all_steps,
+            check_merges: 1,
+            ..Options::default()
+        };
+        let report = Search::new(s.clone(), options).run();
+        assert!(
+            report.exhaustive,
+            "{:?} {:?}",
+            report.gaps, report.truncated
+        );
+        assert_eq!(report.merges.wrong, 0);
+        report
+    };
+    let [all, few] = [search(true), search(false)];
+    assert_eq!(all.win, few.win);
+    let solutions = |r: &mtg_engine_solver::Report| {
+        let mut solutions: Vec<String> = r
+            .signatures
+            .iter()
+            .map(|(words, _)| words.join("; "))
+            .collect();
+        solutions.sort();
+        solutions
+    };
+    assert_eq!(solutions(&all), solutions(&few));
+    assert_eq!(all.skipped, 0);
+    [all, few]
+}
+
+fn free_instant(name: &str, effect: Effect) -> CardDefinition {
+    CardDefinition::instant(OracleId::new(format!("test-{name}")), name, "{0}")
+        .spell(vec![], effect)
+}
+
+/// What could be done in the end step or at the beginning of combat could
+/// have been done in the main phase before: those are passed over, with a
+/// win to find or not, and no solution goes missing.
+#[test]
+fn steps_like_the_main_phase_before_are_passed_over() {
+    for life in [3, 4, 5, 6] {
+        let s = Scenario::new()
+            .permanent(P0, body("Attacker", 2, 2))
+            .card_in_hand(P0, free_instant("Bolt", opponent_loses(1)))
+            .card_in_hand(P0, free_instant("Drain", opponent_loses(2)))
+            .life(P1, life)
+            .build();
+        let [all, few] = both_ways(&s);
+        assert_eq!(few.win, life <= 5);
+        if !few.win {
+            assert!(few.skipped > 0);
+            assert!(few.nodes < all.nodes, "{} {}", few.nodes, all.nodes);
+        }
+    }
+}
+
+/// An ability that can be activated in one step only is found there, and so
+/// is a spell that does more in it.
+#[test]
+fn a_step_something_asks_about_is_searched() {
+    for step in [Step::BeginningOfCombat, Step::End] {
+        let mut ability = Ability::activated(
+            vec![Cost::Mana(ManaCost::parse("{0}").unwrap())],
+            vec![],
+            opponent_loses(1),
+        );
+        let Ability::Activated(a) = &mut ability else {
+            unreachable!()
+        };
+        a.condition = Some(Condition::DuringStep(step));
+        a.once_per_turn = true;
+        let s = Scenario::new()
+            .permanent(P0, body("Timely", 0, 1).with_ability(ability))
+            .life(P1, 1)
+            .build();
+        assert!(both_ways(&s)[1].win);
+
+        let effect = Effect::If {
+            condition: Condition::DuringStep(step),
+            then: Box::new(opponent_loses(1)),
+            otherwise: None,
+        };
+        let s = Scenario::new()
+            .card_in_hand(P0, free_instant("Timely Drain", effect))
+            .life(P1, 1)
+            .build();
+        assert!(both_ways(&s)[1].win);
+    }
+}
+
+/// A creature sacrificed at the beginning of combat attacks only if it's
+/// cast after that: what a step's beginning does tells it from the main
+/// phase, also when only a state further on in that phase shows it.
+#[test]
+fn a_step_that_begins_with_something_is_searched() {
+    for step in [Step::BeginningOfCombat, Step::End] {
+        let card = CardDefinition::creature(
+            OracleId::new("test-Fleeting"),
+            "Fleeting",
+            "{0}",
+            &["Soldier"],
+            3,
+            3,
+        );
+        let fleeting = card
+            .with_keywords(&[Keyword::Flash, Keyword::Haste])
+            .with_ability(Ability::triggered(
+                Trigger::step_begins(step, Who::You),
+                vec![],
+                Effect::sacrifice(Objects::This),
+            ));
+        let s = Scenario::new()
+            .card_in_hand(P0, fleeting)
+            .life(P1, 3)
+            .build();
+        assert!(both_ways(&s)[1].win);
+    }
+}

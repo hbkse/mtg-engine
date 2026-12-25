@@ -45,7 +45,8 @@ pub(crate) fn window_open(s: &GameState, player: PlayerId, payment: &Payment) ->
 
 /// Rule 702.190a: it's `player`'s declare blockers step.
 fn in_window(s: &GameState, player: PlayerId) -> bool {
-    s.turn.active_player == player && s.turn.step == Step::DeclareBlockers
+    s.turn.active_player == player
+        && crate::lookups::step_now(s, |step| step == Step::DeclareBlockers)
 }
 
 /// Rule 702.190a: the sneak cost replaces the mana cost (118.9a), only

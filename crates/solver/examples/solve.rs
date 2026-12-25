@@ -24,6 +24,7 @@
 //!   --check-merges N  of the times a position is met again through a state
 //!                 that differs, play one in N forward and compare
 //!                 (`position`); --dump-merges DIR writes wrong pairs there
+//!   --all-steps   search every step in full (`Options::all_steps`)
 //!   --no-hunters  every worker searches exhaustively
 //!   --inline      one worker on the main thread, no clock read without
 //!                 --secs (as a wasm build runs it; give --nodes)
@@ -566,6 +567,7 @@ fn main() {
             inline,
             table_bytes: table_bytes(&args),
             without: without.clone(),
+            all_steps: args.iter().any(|a| a == "--all-steps"),
             check_merges: arg(&args, "--check-merges")
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(0),
@@ -687,6 +689,7 @@ fn main() {
                 "max_depth": r.max_depth,
                 "mana_spent_lengths": r.mana_spent_lengths,
                 "cycle_cuts": r.cycle_cuts,
+                "skipped": r.skipped,
                 "widened": r.widened,
                 "nodes_since": r.nodes_since,
                 "kept": format!("{:?}", r.kept),

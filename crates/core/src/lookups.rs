@@ -1,6 +1,6 @@
 //! What was looked up of the parts of the state that nearly always nothing
-//! asks about: this turn's events, and the order of things that are only
-//! collections.
+//! asks about: this turn's events, the order of things that are only
+//! collections, and which step it is.
 //!
 //! A search over lines of play meets the same position again and again,
 //! reached by the same actions in another order, and the states differ in
@@ -13,6 +13,8 @@
 
 use crate::event::EventKind;
 use crate::object::GameObject;
+use crate::state::GameState;
+use crate::turn::Step;
 use std::cell::Cell;
 
 /// A set of kinds of event.
@@ -40,6 +42,39 @@ impl Kinds {
     }
 }
 
+/// A set of steps.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Steps(u16);
+
+impl Steps {
+    pub const NONE: Steps = Steps(0);
+    pub const ALL: Steps = Steps(u16::MAX);
+
+    fn where_so(holds: impl Fn(Step) -> bool) -> Steps {
+        // Every step, in the order of a turn.
+        let steps = std::iter::successors(Some(Step::Untap), |step| step.next());
+        Steps(
+            steps
+                .filter(|step| holds(*step))
+                .map(|step| 1 << step as u16)
+                .sum(),
+        )
+    }
+    pub fn of(step: Step) -> Steps {
+        Steps(1 << step as u16)
+    }
+    pub fn has(self, step: Step) -> bool {
+        self.meets(Steps::of(step))
+    }
+    /// Whether some step is in both.
+    pub fn meets(self, other: Steps) -> bool {
+        self.0 & other.0 != 0
+    }
+    pub fn with(self, other: Steps) -> Steps {
+        Steps(self.0 | other.0)
+    }
+}
+
 /// What was looked up on this thread since it was last taken.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Lookups {
@@ -63,6 +98,11 @@ pub struct Lookups {
     pub resolutions: bool,
     /// Which spell a permanent was (rule 400.7d).
     pub spells_they_were: bool,
+    /// Which step it is, in a main phase: the steps something would have
+    /// gone otherwise in, had it been one of them instead of the precombat
+    /// main phase, and instead of a postcombat one. (Not noted: what a
+    /// main phase only allows, such as casting a sorcery.)
+    pub not_as_in_main: [Steps; 2],
 }
 
 impl Lookups {
@@ -75,6 +115,7 @@ impl Lookups {
         departed: false,
         resolutions: false,
         spells_they_were: false,
+        not_as_in_main: [Steps::NONE; 2],
     };
     pub const ALL: Lookups = Lookups {
         kinds: Kinds::ALL,
@@ -85,6 +126,7 @@ impl Lookups {
         departed: true,
         resolutions: true,
         spells_they_were: true,
+        not_as_in_main: [Steps::ALL; 2],
     };
 
     pub fn with(self, other: Lookups) -> Lookups {
@@ -97,6 +139,7 @@ impl Lookups {
             departed: self.departed || other.departed,
             resolutions: self.resolutions || other.resolutions,
             spells_they_were: self.spells_they_were || other.spells_they_were,
+            not_as_in_main: [0, 1].map(|i| self.not_as_in_main[i].with(other.not_as_in_main[i])),
         }
     }
     /// Whether `other` looked up nothing more than this.
@@ -212,6 +255,29 @@ pub(crate) fn note_resolutions() {
 pub(crate) fn note_spell_it_was() {
     note(Lookups {
         spells_they_were: true,
+        ..Lookups::NONE
+    });
+}
+
+/// `answer` of the step it is now, noted.
+pub(crate) fn step_now<R: PartialEq>(s: &GameState, answer: impl Fn(Step) -> R) -> R {
+    let now = answer(s.turn.step);
+    if s.turn.step.is_main() {
+        let others = Steps::where_so(|step| answer(step) != now);
+        let mut not_as_in_main = [Steps::NONE; 2];
+        not_as_in_main[usize::from(s.turn.step == Step::PostcombatMain)] = others;
+        note(Lookups {
+            not_as_in_main,
+            ..Lookups::NONE
+        });
+    }
+    now
+}
+
+/// Whether something was done in a main phase is looked at afterwards.
+pub(crate) fn note_steps() {
+    note(Lookups {
+        not_as_in_main: [Steps::ALL; 2],
         ..Lookups::NONE
     });
 }

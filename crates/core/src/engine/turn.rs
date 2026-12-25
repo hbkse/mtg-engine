@@ -843,14 +843,16 @@ fn begin_step(s: &mut GameState) -> Flow {
             }
             triggers::fire(s, crate::event::GameEvent::StepBegan { step, player: ap });
             // Rule 500.8: phases to be added after this main phase.
-            let nth = crate::engine::resolve::main_phase_number(s);
-            let (now, later): (Vec<_>, Vec<_>) =
-                std::mem::take(&mut s.turn.phases_after_main_phase)
-                    .into_iter()
-                    .partition(|(n, _)| *n == nth);
-            s.turn.phases_after_main_phase = later;
-            for (_, id) in now {
-                crate::engine::resolve::add_combat_and_main_phase(s, id);
+            if !s.turn.phases_after_main_phase.is_empty() {
+                let nth = crate::engine::resolve::main_phase_number(s);
+                let (now, later): (Vec<_>, Vec<_>) =
+                    std::mem::take(&mut s.turn.phases_after_main_phase)
+                        .into_iter()
+                        .partition(|(n, _)| *n == nth);
+                s.turn.phases_after_main_phase = later;
+                for (_, id) in now {
+                    crate::engine::resolve::add_combat_and_main_phase(s, id);
+                }
             }
             priority(s, ap)
         }

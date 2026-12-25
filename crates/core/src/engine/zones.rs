@@ -2178,14 +2178,16 @@ fn enter_attacking(s: &mut GameState, id: ObjectId) {
 /// player during combat.
 fn can_be_attacking(s: &GameState, id: ObjectId) -> bool {
     use crate::turn::Step;
-    let in_combat = matches!(
-        s.turn.step,
-        Step::DeclareAttackers
-            | Step::DeclareBlockers
-            | Step::FirstStrikeCombatDamage
-            | Step::CombatDamage
-            | Step::EndOfCombat
-    );
+    let in_combat = crate::lookups::step_now(s, |now| {
+        matches!(
+            now,
+            Step::DeclareAttackers
+                | Step::DeclareBlockers
+                | Step::FirstStrikeCombatDamage
+                | Step::CombatDamage
+                | Step::EndOfCombat
+        )
+    });
     let battle = s
         .characteristics_arc(id)
         .is_some_and(|c| c.has_type(crate::card::CardType::Battle));

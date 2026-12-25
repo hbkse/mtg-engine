@@ -2414,7 +2414,8 @@ fn own_leave_hit(
             trigger,
             step,
             yours,
-        } => (s.turn.step == *step && (!*yours || s.turn.active_player == controller))
+        } => (crate::lookups::step_now(s, |now| now == *step)
+            && (!*yours || s.turn.active_player == controller))
             .then(|| own_leave_hit(s, trigger, event, object, controller))?,
         Trigger::AnyOf(list) => list
             .iter()
@@ -2702,7 +2703,9 @@ fn collect_hits(
             yours,
         } = &t.trigger
         {
-            if s.turn.step != *step || (*yours && s.turn.active_player != controller) {
+            if !crate::lookups::step_now(s, |now| now == *step)
+                || (*yours && s.turn.active_player != controller)
+            {
                 continue;
             }
             during = TriggeredAbility {

@@ -178,7 +178,7 @@ fn add_combat_phase(s: &mut GameState, attackers: Option<crate::target::ObjectFi
 /// `first`, directly after this phase. Whether there is one: not after the
 /// ending phase.
 fn add_phase(s: &mut GameState, first: crate::turn::Step) -> bool {
-    let Some(then) = s.turn.step.after_phase() else {
+    let Some(then) = crate::lookups::step_now(s, |step| step.after_phase()) else {
         return false;
     };
     if s.turn.phases_after.is_empty() {
@@ -11008,7 +11008,7 @@ pub(super) fn step(
             }
         }
         // Rule 725.2g: outside a combat phase nothing happens.
-        Effect::EndTheCombatPhase if !s.turn.step.in_combat() => {}
+        Effect::EndTheCombatPhase if !crate::lookups::step_now(s, |step| step.in_combat()) => {}
         Effect::EndTheTurn | Effect::EndTheCombatPhase => {
             // Rules 725.1b / 725.2b: everything on the stack, including this
             // spell, is exiled, and the rest of its effects don't happen.
@@ -11108,6 +11108,8 @@ pub(super) fn step(
         }
         Effect::AdditionalStep(crate::effect::AdditionalStep { step, player }) => {
             // Rule 500.10a: a player gets a step only on their own turn.
+            // It comes after this one, whichever it is.
+            crate::lookups::step_now(s, |step| step);
             if players(s, ctx, *player).contains(&s.turn.active_player) {
                 s.turn.extra_steps.push(*step);
                 s.log(msg!(
@@ -11119,7 +11121,7 @@ pub(super) fn step(
         Effect::AdditionalStepsAfterPhase { step, count } => {
             // Rule 500.10a: "you get" steps only on your own turn.
             let n = amount(s, ctx, count).max(0);
-            let then = s.turn.step.after_phase();
+            let then = crate::lookups::step_now(s, |step| step.after_phase());
             if s.turn.active_player == ctx.controller
                 && n > 0
                 && let Some(then) = then
@@ -12116,6 +12118,7 @@ pub(super) fn step(
         // given one of this turn), the most recently created first; then
         // the turn goes on as it would have after that main phase.
         Effect::AdditionalCombatAndMainPhase { after_main_phase } => {
+            crate::lookups::step_now(s, |step| step.is_main());
             let now = main_phase_number(s);
             let after = after_main_phase.unwrap_or(now);
             if s.turn.step.is_main() && now == after {
@@ -13551,14 +13554,16 @@ pub(super) fn cant_be_countered(s: &GameState, spell: ObjectId, ctx: &Resolution
 /// player, during combat.
 fn can_enter_combat_attacking(s: &GameState, id: ObjectId) -> bool {
     use crate::turn::Step;
-    let in_combat = matches!(
-        s.turn.step,
-        Step::DeclareAttackers
-            | Step::DeclareBlockers
-            | Step::FirstStrikeCombatDamage
-            | Step::CombatDamage
-            | Step::EndOfCombat
-    );
+    let in_combat = crate::lookups::step_now(s, |now| {
+        matches!(
+            now,
+            Step::DeclareAttackers
+                | Step::DeclareBlockers
+                | Step::FirstStrikeCombatDamage
+                | Step::CombatDamage
+                | Step::EndOfCombat
+        )
+    });
     in_combat
         && s.is_creature(id)
         // Rule 506.3g: a battle never becomes an attacking creature.

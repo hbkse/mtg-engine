@@ -4683,24 +4683,26 @@ fn cast_from(
         let needs_free = paying(AlternativeCost::WithoutPayingManaCost) && !free_other;
         let life = paying(AlternativeCost::LifeEqualToManaValue);
         let now_only_with_flash = !sorcery_timing_ok(s, player);
-        s.static_play_permissions_as_proposed(player, card, Some(x))
-            .into_iter()
-            .min_by_key(|p| {
-                (
-                    (needs_free && !p.free) || p.life_for_mana_value != life,
-                    // Rule 601.3: one that lets it be the permanent type
-                    // named.
-                    permanent_type.is_some_and(|t| {
-                        !p.permanent_types.is_empty() && !p.permanent_types.contains(&t)
-                    }),
-                    // One that allows casting it now.
-                    now_only_with_flash && !p.as_though_flash,
-                    p.free != needs_free,
-                    p.once_each_turn,
-                    // Rule 601.2f: the one that makes it cost least.
-                    std::cmp::Reverse(p.less),
-                )
-            })
+        let permissions = s.static_play_permissions_as_proposed(player, card, Some(x));
+        if permissions.len() > 1 {
+            crate::lookups::step_now(s, |now| now.is_main());
+        }
+        permissions.into_iter().min_by_key(|p| {
+            (
+                (needs_free && !p.free) || p.life_for_mana_value != life,
+                // Rule 601.3: one that lets it be the permanent type
+                // named.
+                permanent_type.is_some_and(|t| {
+                    !p.permanent_types.is_empty() && !p.permanent_types.contains(&t)
+                }),
+                // One that allows casting it now.
+                now_only_with_flash && !p.as_though_flash,
+                p.free != needs_free,
+                p.once_each_turn,
+                // Rule 601.2f: the one that makes it cost least.
+                std::cmp::Reverse(p.less),
+            )
+        })
     };
     // Rules 601.3 / 118.9: of the effects letting `player` cast it from
     // here, the one they cast it by: the first whose terms allow the cast
@@ -6070,8 +6072,11 @@ fn cast_by_own_flash(
     targets: &[Target],
     during_resolution: bool,
 ) -> bool {
-    if during_resolution || sorcery_timing_ok(s, player) || !def.abilities.iter().any(is_own_flash)
-    {
+    if during_resolution || !def.abilities.iter().any(is_own_flash) {
+        return false;
+    }
+    crate::lookups::step_now(s, |now| now.is_main());
+    if sorcery_timing_ok(s, player) {
         return false;
     }
     payment.additional.contains(&AdditionalCost::OwnFlash) || {

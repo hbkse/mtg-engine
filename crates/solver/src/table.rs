@@ -60,6 +60,27 @@ impl Edge {
     }
 }
 
+/// Of the states reached from one in a main phase within that phase, itself
+/// too, with nothing to resolve: whether one of them isn't as good as the
+/// same state in a step after that phase, so that waiting for that step
+/// might do something else (`search::Worker::visit`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Unlike {
+    /// The beginning of combat after this phase.
+    pub combat: bool,
+    /// The end step after this phase, the turn's last.
+    pub end: bool,
+}
+
+impl Unlike {
+    pub fn with(self, other: Unlike) -> Unlike {
+        Unlike {
+            combat: self.combat || other.combat,
+            end: self.end || other.end,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Entry {
     pub win: bool,
@@ -72,6 +93,8 @@ pub struct Entry {
     /// it was searched on: a win, but not all of its lines are here, so
     /// it's searched again if met on another.
     pub looped: bool,
+    /// The steps the search can't skip above it (`Unlike`).
+    pub unlike: Unlike,
     /// How many states were expanded searching below this one (saturating):
     /// what evicting it would cost to search again.
     pub work: u32,
@@ -152,15 +175,16 @@ impl Table {
         &self.shards[(k % self.shards.len() as u128) as usize]
     }
 
-    /// (win, complete) for `k`, if settled.
-    pub fn get(&self, k: Key) -> Option<(bool, bool)> {
+    /// Whether `k` wins, whether that's final and what's `Unlike` below it,
+    /// if settled.
+    pub fn get(&self, k: Key) -> Option<(bool, bool, Unlike)> {
         self.shard(k)
             .lock()
             .expect("table")
             .map
             .get(&k)
             .filter(|e| !e.looped)
-            .map(|e| (e.win, e.complete))
+            .map(|e| (e.win, e.complete, e.unlike))
     }
 
     /// Records what was found about `k` (the first entry written stays:

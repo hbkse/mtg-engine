@@ -18,7 +18,8 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use mtg_engine_core::action::ReplacementOrder;
-use mtg_engine_core::lookups::Lookups;
+use mtg_engine_core::lookups::{Lookups, Steps};
+use mtg_engine_core::turn::Step;
 use mtg_engine_core::{GameAction, GameState};
 
 use crate::play::apply;
@@ -32,7 +33,7 @@ use crate::play::{
     order_triggers_in, outcome, past_deadline, resolve_order, settle, trigger_groups,
 };
 use crate::position::{Position, settled_events};
-use crate::table::{Edge, Entry, Frozen, Table};
+use crate::table::{Edge, Entry, Frozen, Table, Unlike};
 
 #[derive(Clone, Debug)]
 pub struct Options {
@@ -70,6 +71,9 @@ pub struct Options {
     /// state (`canon::key`), check one in this many (0: none): play every
     /// move of both and compare the positions they lead to (`Merges`).
     pub check_merges: u64,
+    /// Search every step in full, also those where whatever can be done
+    /// could have been done the phase before (`Worker::visit`).
+    pub all_steps: bool,
 }
 
 /// What `Options::check_merges` found.
@@ -139,6 +143,7 @@ impl Default for Options {
             max_depth: MAX_DEPTH,
             without: vec![],
             check_merges: 0,
+            all_steps: false,
         }
     }
 }
@@ -165,6 +170,8 @@ struct Shared {
     max_depth: AtomicU64,
     /// Lines cut because they went back to a state on the line.
     cycle_cuts: AtomicU64,
+    /// Steps passed over, or searched only by passing (`Worker::visit`).
+    skipped: AtomicU64,
     /// Cards fetched during the search already checked (`check_fetched`).
     fetched: Mutex<HashSet<mtg_engine_core::OracleId>>,
     /// What the keys keep.
@@ -173,6 +180,7 @@ struct Shared {
     /// starts over with keys that keep it (`Search::run_keep`).
     left_out: Mutex<Lookups>,
     widen: AtomicBool,
+    steps: Mutex<StepNotes>,
     /// The moves found after each line searched (`Worker::line`), for when
     /// the search starts over: it goes down the same lines first, and what
     /// a state's moves are doesn't depend on the keys.
@@ -185,17 +193,26 @@ struct Shared {
     merges: Mutex<Merges>,
 }
 
+/// Of the precombat and the postcombat main phase, the steps told from it
+/// (`Lookups::not_as_in_main`) and those the search took to be like it
+/// (`Worker::visit`). One that's both, and the search starts over.
+#[derive(Clone, Copy, Default)]
+struct StepNotes {
+    told: [Steps; 2],
+    taken_alike: [Steps; 2],
+}
+
 /// `Shared::played`.
 #[derive(Default)]
 struct Played {
-    after: HashMap<Key, Found>,
+    after: HashMap<Key, FoundMoves>,
     moves: usize,
 }
 
 /// The moves found in a state, without the states they lead to, and what
 /// couldn't be enumerated.
 #[derive(Clone)]
-struct Found {
+struct FoundMoves {
     moves: Vec<Move>,
     gaps: Gaps,
 }
@@ -229,7 +246,7 @@ impl Shared {
                 applied: None,
                 free: m.free,
             };
-            let found = Found {
+            let found = FoundMoves {
                 moves: moves.iter().map(bare).collect(),
                 gaps: missed,
             };
@@ -255,13 +272,39 @@ impl Shared {
     /// Whether what was looked up since the last time is in the keys; if
     /// not, the search stops, to start over.
     fn noted(&self) {
-        let looked_up = Lookups::take();
-        if !self.position.keep.covers(looked_up) {
+        let mut looked_up = Lookups::take();
+        let told = std::mem::take(&mut looked_up.not_as_in_main);
+        let mut wrong = false;
+        if told != [Steps::NONE; 2] {
+            let mut steps = self.steps.lock().expect("steps");
+            for (i, told) in told.into_iter().enumerate() {
+                steps.told[i] = steps.told[i].with(told);
+                wrong |= steps.taken_alike[i].meets(told);
+            }
+        }
+        if wrong || !self.position.keep.covers(looked_up) {
             let mut left_out = self.left_out.lock().expect("left out");
             *left_out = left_out.with(looked_up);
             self.widen.store(true, Ordering::Relaxed);
             self.stop.store(true, Ordering::Relaxed);
         }
+    }
+
+    /// Whether nothing was told apart between the main phase `main` and
+    /// `step`, so far.
+    fn alike(&self, main: Step, step: Step) -> bool {
+        let steps = self.steps.lock().expect("steps");
+        !steps.told[usize::from(main == Step::PostcombatMain)].has(step)
+    }
+    /// The same; if so, the search counts on it from now on.
+    fn take_alike(&self, main: Step, step: Step) -> bool {
+        let mut steps = self.steps.lock().expect("steps");
+        let i = usize::from(main == Step::PostcombatMain);
+        if steps.told[i].has(step) {
+            return false;
+        }
+        steps.taken_alike[i] = steps.taken_alike[i].with(Steps::of(step));
+        true
     }
 
     /// A state's key in the table.
@@ -288,7 +331,7 @@ impl Shared {
             }
         }
     }
-    fn get(&self, k: Key) -> Option<(bool, bool)> {
+    fn get(&self, k: Key) -> Option<(bool, bool, Unlike)> {
         self.table.get(k)
     }
     fn put(&self, k: Key, e: Entry) {
@@ -363,6 +406,9 @@ pub struct Report {
     pub mana_spent_lengths: bool,
     /// Lines cut because they went back to a state on the line.
     pub cycle_cuts: u64,
+    /// Steps passed over, or searched only by passing, since all that could
+    /// be done in them could have been done the phase before.
+    pub skipped: u64,
     /// How many times the search started over with keys that keep more, and
     /// how many of the nodes were searched since the last time.
     pub widened: u64,
@@ -400,9 +446,11 @@ impl Search {
                 max_depth: AtomicU64::new(0),
                 fetched: Mutex::new(HashSet::new()),
                 cycle_cuts: AtomicU64::new(0),
+                skipped: AtomicU64::new(0),
                 position,
                 left_out: Mutex::new(Lookups::NONE),
                 widen: AtomicBool::new(false),
+                steps: Mutex::new(StepNotes::default()),
                 played: Mutex::new(Played::default()),
                 won_line: Mutex::new(None),
                 first_met: Mutex::new(HashMap::new()),
@@ -423,6 +471,7 @@ impl Search {
         sh.found.get_mut().expect("found").clear();
         sh.first_met.get_mut().expect("first met").clear();
         *sh.merges.get_mut().expect("merges") = Merges::default();
+        sh.steps.get_mut().expect("steps").taken_alike = [Steps::NONE; 2];
         for flag in [&sh.stop, &sh.won, &sh.widen] {
             flag.store(false, Ordering::Relaxed);
         }
@@ -503,11 +552,11 @@ impl Search {
                     w.hunter = false;
                     w.path.clear();
                     w.on_path.clear();
-                    w.visit(start, root);
+                    w.visit(start, root, false);
                     shared.stop.store(true, Ordering::Relaxed);
                 }
             } else {
-                w.visit(start, root);
+                w.visit(start, root, false);
                 // The start is settled: the others can stop.
                 shared.stop.store(true, Ordering::Relaxed);
             }
@@ -634,6 +683,7 @@ impl Search {
             max_depth: self.shared.max_depth.load(Ordering::Relaxed),
             mana_spent_lengths: self.shared.ctx.canon.mana_spent_lengths,
             cycle_cuts: self.shared.cycle_cuts.load(Ordering::Relaxed),
+            skipped: self.shared.skipped.load(Ordering::Relaxed),
         };
         Finished {
             report,
@@ -652,8 +702,8 @@ struct Worker<'a> {
     /// to a state on the line, with the depth of the first such state: they
     /// stand or fall with it (`visit`).
     unsettled: Vec<Key>,
-    /// That depth, and whether every line but those was searched.
-    unsettled_at: HashMap<Key, (usize, bool)>,
+    /// That depth (`Found::cut_at`), and what else was found.
+    unsettled_at: HashMap<Key, Found>,
     rng: u64,
     /// A hunting worker (`hunt`): it plays random lines from the start
     /// instead of searching exhaustively.
@@ -680,6 +730,61 @@ struct Worker<'a> {
     /// A deepening hunter's memo: the largest budget each state was
     /// searched with and didn't win (`deepen`).
     failed: HashMap<Key, u32>,
+}
+
+/// What the search found from a state.
+#[derive(Clone, Copy, Debug)]
+struct Found {
+    win: bool,
+    /// Every line was searched.
+    complete: bool,
+    /// The depth of the first state on the line that lines from it were cut
+    /// at (`usize::MAX`: none).
+    cut_at: usize,
+    unlike: Unlike,
+}
+
+impl Found {
+    const LOST: Found = Found {
+        win: false,
+        complete: true,
+        cut_at: usize::MAX,
+        unlike: Unlike {
+            combat: false,
+            end: false,
+        },
+    };
+    /// It wasn't searched.
+    const NOTHING: Found = Found {
+        complete: false,
+        ..Found::LOST
+    };
+}
+
+/// How a step begins (`Worker::as_before`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum As {
+    /// As the main phase before it was left.
+    Before,
+    /// But for mana left over, which would have gone as this step ends.
+    ButForMana,
+    Changed,
+}
+
+/// Whether the player can act, with nothing on the stack and nothing to
+/// decide.
+fn at_rest(s: &GameState) -> bool {
+    s.pending.is_none() && s.stack.is_empty() && s.priority == Some(YOU)
+}
+
+/// Whether the turn is over but for the cleanup step once this step ends.
+fn last_step(s: &GameState) -> bool {
+    let t = &s.turn;
+    t.extra_steps.is_empty()
+        && t.phases_after.is_empty()
+        && t.phases_after_main_phase.is_empty()
+        && t.extra_combat_phases == 0
+        && !t.lone_step_phase
 }
 
 /// A child of a state, built when it's searched: the steps to it, the
@@ -802,7 +907,7 @@ impl<'a> Worker<'a> {
                     Outcome::Lost => break,
                     Outcome::Playing => {}
                 }
-                if let Some((win, complete)) = self.shared.get(k) {
+                if let Some((win, complete, _)) = self.shared.get(k) {
                     if win {
                         self.found(k);
                     }
@@ -882,7 +987,7 @@ impl<'a> Worker<'a> {
             Outcome::Lost => return false,
             Outcome::Playing => {}
         }
-        if let Some((win, complete)) = self.shared.get(k) {
+        if let Some((win, complete, _)) = self.shared.get(k) {
             if win {
                 self.found(k);
                 return true;
@@ -904,11 +1009,7 @@ impl<'a> Worker<'a> {
             if s.priority != Some(YOU) {
                 return false;
             }
-            vec![Move {
-                action: GameAction::pass(YOU),
-                applied: None,
-                free: false,
-            }]
+            vec![Move::pass()]
         } else {
             let mut gaps = Gaps::default();
             let mut c = self.shared.moves(&s, &mut gaps);
@@ -1128,9 +1229,7 @@ impl<'a> Worker<'a> {
         false
     }
 
-    /// Searches from `s` (keyed `k`); returns whether it wins, whether
-    /// every line from it was searched, and the depth of the first state on
-    /// the line that lines from it were cut at (`usize::MAX`: none).
+    /// Searches from `s` (keyed `k`).
     ///
     /// Lines through a state already on the line are cut there: a line
     /// needn't go round. So with no win found below, what's known of `s` is
@@ -1138,25 +1237,47 @@ impl<'a> Worker<'a> {
     /// with the first such state on the line (as in Tarjan's search for
     /// strongly connected components): if every line from that one was
     /// searched and none wins, none from here does either.
-    fn visit(&mut self, s: GameState, k: Key) -> (bool, bool, usize) {
+    ///
+    /// The end step and the beginning of combat after a main phase, if they
+    /// begin as it was left ([`Self::as_before`]) and nothing tells them from
+    /// it (`Shared::alike`), offer nothing it didn't (rule 12 in the crate's
+    /// documentation):
+    ///
+    /// - In the end step, the turn's last, all that can be done could have
+    ///   been done in the main phase, where every line but the one that
+    ///   passes has been searched by then: it's searched only if one wins.
+    /// - What's done at the beginning of combat leads to the same attack as
+    ///   when it's done in the main phase, if that step begins as the main
+    ///   phase was left from every state reached there. So with no win by
+    ///   that, all that's searched is to pass (`only_pass`), unless that
+    ///   wins.
+    fn visit(&mut self, s: GameState, k: Key, mut only_pass: bool) -> Found {
         // Every state is searched once: a state found again (by another
         // order of the same actions, or by another worker) has the same
         // lines ahead.
-        if let Some(r) = self.shared.get(k) {
-            if r.0 {
+        if let Some((win, complete, unlike)) = self.shared.get(k) {
+            if win {
                 self.found(k);
             }
             if self.shared.opts.check_merges > 0 {
                 self.check_merge(&s, k);
             }
-            return (r.0, r.1, usize::MAX);
+            return Found {
+                win,
+                complete,
+                unlike,
+                ..Found::LOST
+            };
         }
         if let Some(depth) = self.on_path.get(&k) {
             self.shared.cycle_cuts.fetch_add(1, Ordering::Relaxed);
-            return (false, true, *depth);
+            return Found {
+                cut_at: *depth,
+                ..Found::LOST
+            };
         }
-        if let Some((depth, complete)) = self.unsettled_at.get(&k) {
-            return (false, *complete, *depth);
+        if let Some(found) = self.unsettled_at.get(&k) {
+            return *found;
         }
         match outcome(&self.shared.start, &s) {
             Outcome::Won => {
@@ -1174,21 +1295,24 @@ impl<'a> Worker<'a> {
                 }
                 self.found(k);
                 self.won();
-                return (true, true, usize::MAX);
+                return Found {
+                    win: true,
+                    ..Found::LOST
+                };
             }
             // Not kept in the table: judging it again costs nothing.
-            Outcome::Lost => return (false, true, usize::MAX),
+            Outcome::Lost => return Found::LOST,
             Outcome::Playing => {}
         }
         if self.stopped() {
-            return (false, false, usize::MAX);
+            return Found::NOTHING;
         }
         if self.on_path.len() >= self.shared.opts.max_depth {
             self.shared.gaps.lock().expect("gaps").add(format!(
                 "a line longer than {} steps",
                 self.shared.opts.max_depth
             ));
-            return (false, false, usize::MAX);
+            return Found::NOTHING;
         }
         self.shared.nodes.fetch_add(1, Ordering::Relaxed);
         self.expansions += 1;
@@ -1204,121 +1328,174 @@ impl<'a> Worker<'a> {
             complete: true,
             ..Entry::default()
         };
-        let mut gaps = Gaps::default();
-        let mut candidates = self.shared.moves_after(self.line(), &s, &mut gaps);
-        if !gaps.is_empty() {
-            self.shared.gaps.lock().expect("gaps").merge(&gaps);
-            entry.complete = false;
-        }
-        // Workers after the first spread out: each its own order.
-        if self.id > 0 {
-            for i in (1..candidates.len()).rev() {
-                let j = (self.next_rand() % (i as u64 + 1)) as usize;
-                candidates.swap(i, j);
-            }
-        }
-        order_moves(&s, &mut candidates);
-        // The applied states the moves hold, within the worker's bound.
-        let mut held = candidates.iter().filter(|m| m.applied.is_some()).count();
-        if self.held + held > HELD_STATES {
-            for m in &mut candidates {
-                m.applied = None;
-            }
-            held = 0;
-        }
-        self.held += held;
+        // A main phase that could be left.
+        let leaving = s.turn.step.is_main() && at_rest(&s);
+        let mut unlike = Unlike {
+            combat: false,
+            end: leaving && !last_step(&s),
+        };
+        let mut passed = false;
+        let mut below = Unlike::default();
         let mut seen: BTreeSet<Key> = BTreeSet::new();
         let mut stopped = false;
-        let mut repeated = false;
-        'moves: for m in candidates {
-            if m.applied.is_some() && held > 0 {
-                held -= 1;
-                self.held -= 1;
-            }
-            if self.repeats(&m) {
-                self.shared.gaps.lock().expect("gaps").add(format!(
-                    "a free ability activated more than {FREE_REPEATS} times on a line"
-                ));
-                entry.complete = false;
-                repeated = true;
-                continue;
-            }
-            for c in self.children(&s, m, &mut entry.complete) {
-                let Some(child) = c.state() else { continue };
-                let steps = c.steps;
-                let ck = {
-                    let _t = crate::prof::time(8);
-                    self.shared.key(&child)
-                };
-                self.shared.check_fetched(&child);
-                if !seen.insert(ck) {
+        // Whether `seen` lacks some state a move leads to.
+        let mut partly = only_pass;
+        let mut candidates = if only_pass {
+            vec![Move::pass()]
+        } else {
+            self.candidates(&s, &mut entry)
+        };
+        let mut held = 0;
+        'all: loop {
+            held += self.hold(&mut candidates);
+            for m in std::mem::take(&mut candidates) {
+                if m.applied.is_some() && held > 0 {
+                    held -= 1;
+                    self.held -= 1;
+                }
+                if self.repeats(&m) {
+                    self.shared.gaps.lock().expect("gaps").add(format!(
+                        "a free ability activated more than {FREE_REPEATS} times on a line"
+                    ));
+                    entry.complete = false;
+                    partly = true;
                     continue;
                 }
-                self.path.push(steps.clone());
-                let (win, complete, cut) = self.visit(child, ck);
-                self.path.pop();
-                cut_at = cut_at.min(cut);
-                if !complete {
-                    entry.complete = false;
-                }
-                if win {
-                    entry.win = true;
-                    let cards: Vec<String> = steps
-                        .iter()
-                        .filter_map(|st| match st {
-                            LineStep::Action(a) => Some(cards_named(&s, a)),
-                            _ => None,
-                        })
-                        .flatten()
-                        .collect();
-                    entry.edges.push(Edge {
-                        words: signature_words(&s, &steps),
-                        cards,
-                        child: ck,
-                    });
-                }
-                if self.shared.stop.load(Ordering::Relaxed) {
-                    stopped = true;
-                    break 'moves;
+                let passes = matches!(m.action, GameAction::PassPriority { .. });
+                for c in self.children(&s, m, &mut entry.complete) {
+                    let Some(child) = c.state() else { continue };
+                    let steps = c.steps;
+                    let ck = {
+                        let _t = crate::prof::time(8);
+                        self.shared.key(&child)
+                    };
+                    self.shared.check_fetched(&child);
+                    let mut then_only_pass = false;
+                    if leaving && passes {
+                        passed = true;
+                        let step = child.turn.step;
+                        let asked = !self.shared.opts.all_steps
+                            && matches!(step, Step::BeginningOfCombat | Step::End)
+                            && self.shared.alike(s.turn.step, step);
+                        let begins = match asked {
+                            true => self.as_before(&s, k, &child),
+                            false => As::Changed,
+                        };
+                        let nothing_new = |shared: &Shared| {
+                            begins == As::Before
+                                && !entry.win
+                                && entry.complete
+                                && shared.take_alike(s.turn.step, step)
+                        };
+                        if step == Step::End {
+                            if !unlike.with(below).end && nothing_new(self.shared) {
+                                self.shared.skipped.fetch_add(1, Ordering::Relaxed);
+                                seen.insert(ck);
+                                continue;
+                            }
+                        } else {
+                            unlike.combat |= begins == As::Changed;
+                            then_only_pass = !unlike.with(below).combat && nothing_new(self.shared);
+                        }
+                    }
+                    if !seen.insert(ck) {
+                        continue;
+                    }
+                    self.path.push(steps.clone());
+                    let same_step =
+                        (child.turn.number, child.turn.step) == (s.turn.number, s.turn.step);
+                    let found = self.visit(child, ck, then_only_pass);
+                    self.path.pop();
+                    cut_at = cut_at.min(found.cut_at);
+                    if same_step {
+                        below = below.with(found.unlike);
+                    }
+                    if !found.complete {
+                        entry.complete = false;
+                    }
+                    if found.win {
+                        entry.win = true;
+                        let cards: Vec<String> = steps
+                            .iter()
+                            .filter_map(|st| match st {
+                                LineStep::Action(a) => Some(cards_named(&s, a)),
+                                _ => None,
+                            })
+                            .flatten()
+                            .collect();
+                        entry.edges.push(Edge {
+                            words: signature_words(&s, &steps),
+                            cards,
+                            child: ck,
+                        });
+                    }
+                    if self.shared.stop.load(Ordering::Relaxed) {
+                        stopped = true;
+                        break 'all;
+                    }
                 }
             }
+            if !(only_pass && entry.win) {
+                break;
+            }
+            // Passing wins: so may the rest.
+            only_pass = false;
+            candidates = self.candidates(&s, &mut entry);
         }
+        if only_pass && !entry.win {
+            // The rest doesn't win if what was found of the main phase
+            // stands, the state before this one on the line.
+            self.shared.skipped.fetch_add(1, Ordering::Relaxed);
+            cut_at = cut_at.min(depth - 1);
+        }
+        // (Not left: nothing's known of what comes after.)
+        unlike.combat |= leaving && !passed;
+        entry.unlike = unlike.with(below);
         self.on_path.remove(&k);
         // Moves left unsearched (stopped): their states are dropped.
         self.held -= held;
         if stopped && !entry.win {
             // Cut short: nothing is known here.
-            return (false, false, usize::MAX);
+            return Found::NOTHING;
         }
         if stopped {
             entry.complete = false;
         }
         entry.work = u32::try_from(self.expansions - expansions_before + 1).unwrap_or(u32::MAX);
-        if self.shared.opts.check_merges > 0 && !stopped && !repeated {
+        if self.shared.opts.check_merges > 0 && !stopped && !partly {
             let mut first = self.shared.first_met.lock().expect("first met");
             if first.len() < CHECKED_STATES {
                 first.entry(k).or_insert((s, seen));
             }
         }
-        let result = (entry.win, entry.complete, cut_at);
+        let mut found = Found {
+            win: entry.win,
+            complete: entry.complete,
+            cut_at,
+            unlike: entry.unlike,
+        };
         if cut_at < depth {
             if entry.win {
                 entry.looped = true;
                 self.shared.put(k, entry);
             } else {
                 self.unsettled.push(k);
-                self.unsettled_at.insert(k, (cut_at, entry.complete));
+                self.unsettled_at.insert(k, found);
             }
-            return result;
+            return found;
         }
         // The states below that stand or fall with this one.
         for below in self.unsettled.split_off(unsettled_before) {
             let at = self.unsettled_at.remove(&below);
-            if !entry.win {
+            if let Some(at) = at
+                && !entry.win
+            {
                 self.shared.put(
                     below,
                     Entry {
-                        complete: entry.complete && at.is_some_and(|(_, c)| c),
+                        complete: entry.complete && at.complete,
+                        // Its lines may go on through this one.
+                        unlike: at.unlike.with(entry.unlike),
                         work: 1,
                         ..Entry::default()
                     },
@@ -1326,7 +1503,75 @@ impl<'a> Worker<'a> {
             }
         }
         self.shared.put(k, entry);
-        (result.0, result.1, usize::MAX)
+        found.cut_at = usize::MAX;
+        found
+    }
+
+    /// The moves from `s`, in the order they're searched.
+    fn candidates(&mut self, s: &GameState, entry: &mut Entry) -> Vec<Move> {
+        let mut gaps = Gaps::default();
+        let mut moves = self.shared.moves_after(self.line(), s, &mut gaps);
+        if !gaps.is_empty() {
+            self.shared.gaps.lock().expect("gaps").merge(&gaps);
+            entry.complete = false;
+        }
+        // Workers after the first spread out: each its own order.
+        if self.id > 0 {
+            for i in (1..moves.len()).rev() {
+                let j = (self.next_rand() % (i as u64 + 1)) as usize;
+                moves.swap(i, j);
+            }
+        }
+        order_moves(s, &mut moves);
+        moves
+    }
+
+    /// How many applied states `moves` hold, within the worker's bound: past
+    /// it, none.
+    fn hold(&mut self, moves: &mut [Move]) -> usize {
+        let held = moves.iter().filter(|m| m.applied.is_some()).count();
+        if self.held + held > HELD_STATES {
+            for m in moves {
+                m.applied = None;
+            }
+            return 0;
+        }
+        self.held += held;
+        held
+    }
+
+    /// Whether the step `next` begins just as the main phase of `s` (keyed
+    /// `k`) was left.
+    fn as_before(&self, s: &GameState, k: Key, next: &GameState) -> As {
+        if !at_rest(next) {
+            return As::Changed;
+        }
+        let pool = |s: &GameState| s.players.iter().map(|p| p.mana_pool.clone()).collect();
+        let (before, after): (Vec<_>, Vec<_>) = (pool(s), pool(next));
+        let mut back = next.clone();
+        back.turn.step = s.turn.step;
+        for (p, pool) in back.players.iter_mut().zip(&before) {
+            p.mana_pool = pool.clone();
+        }
+        if self.shared.key(&back) != k {
+            return As::Changed;
+        }
+        if before == after {
+            return As::Before;
+        }
+        // The mana left over is gone. Kept until this step, it would go as
+        // the step ends: if what follows is the same, that was all.
+        let mut kept = back;
+        kept.turn.step = next.turn.step;
+        Lookups::watch(settled_events(next));
+        let then = |s: &GameState| {
+            let next = apply(s, GameAction::pass(YOU), &flags()).ok()?;
+            Some(self.shared.key(&next))
+        };
+        match (then(&kept), then(next)) {
+            (Some(a), Some(b)) if a == b => As::ButForMana,
+            _ => As::Changed,
+        }
     }
 
     /// `Options::check_merges`: `s`, met again as `k`, against the state

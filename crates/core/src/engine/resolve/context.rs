@@ -669,7 +669,7 @@ pub(crate) fn condition_holds_with(
         }
         Condition::YouHaveEnduringStory => s.player(player).enduring_story,
         Condition::YouHaveCitysBlessing => s.player(player).citys_blessing,
-        Condition::DuringStep(step) => s.turn.step == *step,
+        Condition::DuringStep(step) => crate::lookups::step_now(s, |now| now == *step),
         Condition::IsMonarch(who) => s
             .monarch
             .is_some_and(|m| players(s, ctx, *who).contains(&m)),
@@ -708,20 +708,22 @@ pub(crate) fn condition_holds_with(
             .is_some_and(|o| o.cast_from_graveyard),
         Condition::DuringCombat { before_blockers } => {
             use crate::turn::Step;
-            match s.turn.step {
+            crate::lookups::step_now(s, |now| match now {
                 Step::BeginningOfCombat | Step::DeclareAttackers => true,
                 Step::DeclareBlockers
                 | Step::FirstStrikeCombatDamage
                 | Step::CombatDamage
                 | Step::EndOfCombat => !before_blockers,
                 _ => false,
-            }
+            })
         }
         Condition::WasCast => s.last_known_object(ctx.source).is_some_and(|o| o.cast),
         Condition::YouCastIt => cast_by_you(s, ctx).is_some(),
-        Condition::CastWhenSorceryCouldnt => s
-            .last_known_object(ctx.source)
-            .is_some_and(|o| o.cast_when_sorcery_couldnt),
+        Condition::CastWhenSorceryCouldnt => {
+            crate::lookups::note_steps();
+            s.last_known_object(ctx.source)
+                .is_some_and(|o| o.cast_when_sorcery_couldnt)
+        }
         // Rule 601.2i: judged as it became cast, not now, for its caster.
         // While the card is still being cast (not yet on the stack: "choose
         // one. If [condition] as you cast this spell, choose both instead",
@@ -844,13 +846,15 @@ pub(crate) fn condition_holds_with(
         Condition::DuringCombatAfterBlockers => {
             use crate::turn::Step;
             s.turn.blockers_declared
-                && matches!(
-                    s.turn.step,
-                    Step::DeclareBlockers
-                        | Step::FirstStrikeCombatDamage
-                        | Step::CombatDamage
-                        | Step::EndOfCombat
-                )
+                && crate::lookups::step_now(s, |now| {
+                    matches!(
+                        now,
+                        Step::DeclareBlockers
+                            | Step::FirstStrikeCombatDamage
+                            | Step::CombatDamage
+                            | Step::EndOfCombat
+                    )
+                })
         }
         Condition::AfterUpkeep => s.turn.upkeep_ended,
         Condition::ForAnyPlayer {
@@ -869,16 +873,18 @@ pub(crate) fn condition_holds_with(
         // without attackers is followed by the end of combat step).
         Condition::BeforeCombatDamageStep => {
             use crate::turn::Step;
-            matches!(
-                s.turn.step,
-                Step::Untap
-                    | Step::Upkeep
-                    | Step::Draw
-                    | Step::PrecombatMain
-                    | Step::BeginningOfCombat
-                    | Step::DeclareAttackers
-                    | Step::DeclareBlockers
-            ) && !s
+            crate::lookups::step_now(s, |now| {
+                matches!(
+                    now,
+                    Step::Untap
+                        | Step::Upkeep
+                        | Step::Draw
+                        | Step::PrecombatMain
+                        | Step::BeginningOfCombat
+                        | Step::DeclareAttackers
+                        | Step::DeclareBlockers
+                )
+            }) && !s
                 .history
                 .this_turn
                 .any(crate::event::EventKind::StepBegan, |e| {
@@ -894,14 +900,16 @@ pub(crate) fn condition_holds_with(
         Condition::BeforeAttackersDeclared => {
             use crate::turn::Step;
             !s.turn.declare_attackers_began
-                && matches!(
-                    s.turn.step,
-                    Step::Untap
-                        | Step::Upkeep
-                        | Step::Draw
-                        | Step::PrecombatMain
-                        | Step::BeginningOfCombat
-                )
+                && crate::lookups::step_now(s, |now| {
+                    matches!(
+                        now,
+                        Step::Untap
+                            | Step::Upkeep
+                            | Step::Draw
+                            | Step::PrecombatMain
+                            | Step::BeginningOfCombat
+                    )
+                })
         }
     }
 }

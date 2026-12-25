@@ -128,6 +128,17 @@
 //!     a card fetched during the search outside the start's card table that
 //!     reads them is a gap.
 //!
+//! 12. **Steps like the main phase before** (`search::Worker::visit`):
+//!     the end step and the beginning of combat are passed over when all that
+//!     can be done in them could have been done in the main phase before, in
+//!     which no line wins. They must begin just as that phase was left
+//!     (nothing triggers, ends or is lost), the beginning of combat from
+//!     every state that phase goes through, and nothing the search did may
+//!     have gone otherwise in them: the engine notes that too
+//!     (`Lookups::not_as_in_main`), and once a step passed over is told from
+//!     the main phase, the search starts over. `solve --all-steps` searches
+//!     every step in full, to compare.
+//!
 //! Everything the generator can't enumerate exactly is recorded as a gap
 //! (`gaps::Gaps`: a card name to choose, multikicker past 4, a decision of
 //! the opponent's other than blocks, over 5040 trigger orders, ...), and a
@@ -144,7 +155,6 @@
 //! Vindicator's prevented damage redirected to itself by Gideon's
 //! Sacrifice, targeting you, again and again, counted by something that
 //! looks), never repeats a position, so the cycle check never cuts it.
-//!
 //! # Memory
 //!
 //! A search runs in bounded memory, whatever its time limit:
