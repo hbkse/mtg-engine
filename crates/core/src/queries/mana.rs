@@ -951,9 +951,29 @@ fn find_mana_payment(
     };
     let mut sources = mana_sources(state, player);
     sources.retain(|m| !m.names_objects());
-    // Don't tap the permanent whose ability is being activated to pay for it.
-    if let GameAction::ActivateAbility { source, .. } = &action {
-        sources.retain(|m| m.object != *source);
+    // The permanent whose ability is being activated pays for it with its own
+    // mana only where that takes nothing the ability needs ({T}, itself): a
+    // land that becomes a creature may tap for that.
+    let own = match action {
+        GameAction::ActivateAbility {
+            source, ability, ..
+        } => Some((*source, *ability)),
+        _ => None,
+    };
+    if let Some((source, ability)) = own {
+        let costs = |index: usize| {
+            let abilities = state.ability_list(source);
+            super::activated_form_of(state, source, abilities.get(index)).map(|form| form.costs)
+        };
+        let itself = |cost: &Cost| cost.is_paid_by_its_source();
+        let free = costs(ability).is_some_and(|costs| !costs.iter().any(itself));
+        sources.retain(|m| {
+            let taps_only = || {
+                costs(m.ability)
+                    .is_some_and(|costs| costs.iter().all(|c| *c == Cost::Tap || !itself(c)))
+            };
+            m.object != source || (free && m.ability != ability && taps_only())
+        });
     }
     // Rules 118.9 / 601.2h: cast for an alternative cost payable only with
     // mana from certain sources ("spend only mana produced by Treasures to
@@ -983,7 +1003,9 @@ fn find_mana_payment(
             .object(m.object)
             .is_some_and(|o| matches!(o.zone, crate::zone::Zone::Hand(_)))
     };
-    sources.sort_by_key(|m| (from_hand(m), !is_land(m), costs_life(m)));
+    // So does the permanent whose ability is being activated.
+    let itself = |m: &ManaSourceOption| own.is_some_and(|(source, _)| m.object == source);
+    sources.sort_by_key(|m| (from_hand(m), itself(m), !is_land(m), costs_life(m)));
 
     // A mana ability paid with counters of its permanent, and not {T}, may
     // be activated again and again (rule 605.3a): a candidate each time. Ten

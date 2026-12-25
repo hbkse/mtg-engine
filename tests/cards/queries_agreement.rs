@@ -853,26 +853,37 @@ fn client_cast(s: &GameState, card: CardToPlay, way: &CastWay) -> Result<GameSta
         }
         additional.extend(paying);
     }
-    first_accepted(s, &query, |targets| {
-        let mut action = GameAction::cast(P0, card)
-            .targets(targets)
-            .mode(if info.modes_chosen_by_opponent {
-                None
-            } else {
-                way.mode
-            })
-            .modes(way.modes.clone())
-            .adventure(way.adventure)
-            .prototyped_if(way.prototyped)
-            .x(way.x)
-            .payment(Payment {
-                additional: additional.clone(),
-                ..Payment::default()
-            });
-        if let Some(h) = way.half {
-            action = action.half(h);
+    let cast = |additional: &[AdditionalCost]| {
+        first_accepted(s, &query, |targets| {
+            let mut action = GameAction::cast(P0, card)
+                .targets(targets)
+                .mode(if info.modes_chosen_by_opponent {
+                    None
+                } else {
+                    way.mode
+                })
+                .modes(way.modes.clone())
+                .adventure(way.adventure)
+                .prototyped_if(way.prototyped)
+                .x(way.x)
+                .payment(Payment {
+                    additional: additional.to_vec(),
+                    ..Payment::default()
+                });
+            if let Some(h) = way.half {
+                action = action.half(h);
+            }
+            action.build()
+        })
+    };
+    // Rule 601.3c: when it can't be cast now as it is, the player takes the
+    // offer to pay more for casting it as though it had flash.
+    cast(&additional).or_else(|refused| {
+        if info.flash_surcharge.is_none() {
+            return Err(refused);
         }
-        action.build()
+        additional.push(AdditionalCost::FlashSurcharge);
+        cast(&additional)
     })
 }
 

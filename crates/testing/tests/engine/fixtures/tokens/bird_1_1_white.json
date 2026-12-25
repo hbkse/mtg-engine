@@ -1,0 +1,25 @@
+{
+  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+  "name": "Bird Token",
+  "mana_cost": null,
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Bird"
+  ],
+  "power": 1,
+  "toughness": 1,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    }
+  ],
+  "is_token": true,
+  "unknown": false
+}

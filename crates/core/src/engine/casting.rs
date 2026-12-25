@@ -6379,6 +6379,26 @@ enum ActivationThrough {
     },
 }
 
+/// Rules 601.2c / 601.2f: how much mana casting `card` as `def` costs
+/// `player` with these targets, modes and X, its increases and reductions
+/// applied, however it may be paid (but for what the permission it's cast by
+/// takes off, the same for any targets); `None` if it can't be cast so.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spell_mana_value(
+    s: &GameState,
+    def: &CardDefinition,
+    card: ObjectId,
+    player: PlayerId,
+    payment: &Payment,
+    targets: &[Target],
+    modes: &[usize],
+    x: u32,
+) -> Option<u32> {
+    total_cost(s, def, card, player, payment, targets, modes, x, 0)
+        .ok()
+        .map(|(cost, ..)| cost.mana_value())
+}
+
 /// Rules 602.2b / 601.2f: how much mana activating ability `index` of
 /// `source` costs `player` with these targets (and this X, unless its text
 /// defines it, 107.3c), its increases and reductions applied, however it may

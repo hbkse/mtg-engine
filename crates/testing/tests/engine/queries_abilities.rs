@@ -757,3 +757,74 @@ fn an_x_read_from_the_target_is_paid_by_the_action_found() {
     let untapped = s.permanents().filter(|o| o.controller == P0 && !o.tapped);
     assert_eq!(untapped.count(), 2, "the Mirror and one Mountain");
 }
+
+/// Rules 201.5a / 602.2b: the Equipment named in the costs of an ability it
+/// grants ("Equipped creature has '{T}, Tap [this Equipment]: ...'") is what
+/// the cost's choice offers, not another of the same name, and the ability is
+/// offered while it can pay.
+#[test]
+fn a_cost_paid_with_the_object_that_granted_the_ability() {
+    let costs: [fn(ObjectFilter) -> Cost; 2] =
+        [Cost::SacrificeMatching, |f| Cost::tap_matching(f, 1)];
+    for cost in costs {
+        let rod = CardDefinition::equipment(OracleId::new("test-rod"), "Rod", "{0}", "{0}")
+            .with_ability(Ability::Static(StaticAbility::GrantAbility {
+                filter: ObjectFilter::attached(),
+                ability: Box::new(Ability::activated(
+                    vec![Cost::Tap, cost(ObjectFilter::permanent().granting_source())],
+                    vec![],
+                    Effect::gain_life(3),
+                )),
+            }));
+        let s = Scenario::new()
+            .permanent(P0, rod.clone())
+            .permanent(P0, rod)
+            .battlefield(P0, &[MOUNTAIN])
+            .permanent(
+                P0,
+                CardDefinition::creature_token("Angler", &[], &["Human"], 1, 1),
+            )
+            .build();
+        let rods = s.permanents_controlled_by(P0)[..2].to_vec();
+        let angler = s.find_on_battlefield_named(P0, "Angler").unwrap();
+        let equip = vec![Target::Object(angler)];
+        let s = resolve_top(&activate(&s, P0, rods[1], 0, equip, Payment::default()).unwrap());
+        let ability = &queries::abilities(&s, angler, None)[0];
+        assert_eq!(ability.costs[0].candidates, [rods[1]]);
+        let action = queries::activation_action(&s, P0, angler, 0).unwrap();
+        let s = resolve_top(&apply(&s, action, &ApplyFlags::NONE).unwrap());
+        assert_eq!(s.player(P0).life, 23);
+    }
+}
+
+/// Rules 602.2b / 605.3a: a permanent's own mana pays for its other ability,
+/// when nothing else does, unless that ability needs what the mana takes.
+#[test]
+fn a_permanent_pays_for_its_own_ability() {
+    let den = |costs: Vec<Cost>| {
+        CardDefinition::land(OracleId::new("test-den"), "Den")
+            .with_ability(Ability::mana_ability(
+                vec![Cost::Tap],
+                Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless])),
+            ))
+            .with_ability(Ability::activated(costs, vec![], Effect::gain_life(1)))
+    };
+    let two = || Cost::Mana("{2}".parse().unwrap());
+    let with = |costs: Vec<Cost>, mountains: usize| {
+        Scenario::new()
+            .permanent(P0, den(costs))
+            .battlefield(P0, &vec![MOUNTAIN; mountains])
+            .build()
+    };
+    let found = |s: &GameState| {
+        let den = s.find_on_battlefield_named(P0, "Den").unwrap();
+        let action = queries::activation_action(s, P0, den, 1)?;
+        let after = apply(s, action, &ApplyFlags::NONE).unwrap();
+        Some(after.object(den).unwrap().tapped)
+    };
+    assert_eq!(found(&with(vec![two()], 0)), None);
+    assert_eq!(found(&with(vec![two()], 1)), Some(true));
+    assert_eq!(found(&with(vec![two()], 2)), Some(false));
+    assert_eq!(found(&with(vec![two(), Cost::Tap], 1)), None);
+    assert_eq!(found(&with(vec![two(), Cost::Tap], 2)), Some(true));
+}

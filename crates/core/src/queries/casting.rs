@@ -553,6 +553,14 @@ fn caster(state: &GameState, id: ObjectId) -> PlayerId {
                 .priority
                 .filter(|p| state.in_graveyard_to_play_from(*p, zone))
         })
+        .or_else(|| {
+            // Another player's card a static ability lets them play ("you
+            // may play cards you don't own from exile").
+            let owner = state.object(id)?.owner;
+            state
+                .priority
+                .filter(|p| *p != owner && state.static_play_permission(*p, id).is_some())
+        })
         .or_else(|| state.object(id).map(|o| o.owner))
         .unwrap_or(PlayerId(0))
 }
@@ -1178,6 +1186,18 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
                 alternatives.push((None, None, extra));
             }
         }
+        // Rule 601.3c: "as though it had flash if you pay {2} more", which may
+        // be what lets it be cast now: with each way of paying found so far.
+        if card
+            .abilities
+            .iter()
+            .any(|a| matches!(a, Ability::FlashIfPaying(_)))
+        {
+            for (alternative, instance, mut extra) in alternatives.clone() {
+                extra.push(AdditionalCost::FlashSurcharge);
+                alternatives.push((alternative, instance, extra));
+            }
+        }
         // Keywords' alternative costs: only mana (impending 702.176a, face
         // down for morph 702.37c and disguise 702.168b), mana and what else
         // an evoke cost has (702.74a), or returning a permanent (sneak's
@@ -1442,27 +1462,75 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
                     }
                     // Rule 700.2e: an opponent chooses the mode, so the
                     // cast names none (each mode's targets are tried).
-                    let action = GameAction::cast(player, id)
-                        .targets(targets.clone())
-                        .mode(if opponent_chooses { None } else { mode })
-                        .modes(several.clone())
-                        .back_face(back_face)
-                        .adventure(adventure)
-                        .fused_if(fused)
-                        .prototyped_if(prototyped)
-                        .permanent_type(permanent_type)
-                        .permission(original.named_permission(id));
-                    let action = match x {
-                        Some(x) => action.x(x),
-                        None => action,
+                    let paid_with = |targets: &[crate::target::Target]| {
+                        let action = GameAction::cast(player, id)
+                            .targets(targets.to_vec())
+                            .mode(if opponent_chooses { None } else { mode })
+                            .modes(several.clone())
+                            .back_face(back_face)
+                            .adventure(adventure)
+                            .fused_if(fused)
+                            .prototyped_if(prototyped)
+                            .permanent_type(permanent_type)
+                            .permission(original.named_permission(id));
+                        let action = match x {
+                            Some(x) => action.x(x),
+                            None => action,
+                        };
+                        let way = (*alternative, *instance);
+                        cast_pays(original, action, half, additional.clone(), way)
                     };
-                    if let Some(paid) = cast_pays(
-                        original,
-                        action,
-                        half,
-                        additional,
-                        (*alternative, *instance),
-                    ) {
+                    if let Some(paid) = paid_with(&targets) {
+                        return Some(paid);
+                    }
+                    // Rules 601.2c / 601.2f: what it costs may depend on its
+                    // targets ("this spell costs {3} less to cast if it
+                    // targets a tapped creature"): those it costs least with.
+                    let payment = Payment {
+                        additional: additional.clone(),
+                        alternative: *alternative,
+                        alternative_instance: *instance,
+                        ..Payment::default()
+                    };
+                    let modes: Vec<usize> = mode.into_iter().chain(several.clone()).collect();
+                    let mana = |targets: &[crate::target::Target]| {
+                        crate::engine::casting::spell_mana_value(
+                            at_x,
+                            &card,
+                            id,
+                            player,
+                            &payment,
+                            targets,
+                            &modes,
+                            x.unwrap_or(0),
+                        )
+                    };
+                    let with_one = |t: &crate::target::Target| {
+                        let mut with = targets.clone();
+                        if let Some(first) = with.first_mut() {
+                            *first = *t;
+                        }
+                        mana(&with)
+                    };
+                    let least = specs
+                        .first()
+                        .filter(|_| !targets.is_empty())
+                        .and_then(|spec| {
+                            let legal = at_x.legal_targets(spec, player, Some(id));
+                            legal.iter().filter_map(with_one).min()
+                        });
+                    if let Some(least) = least.filter(|n| mana(&targets).is_none_or(|m| *n < m))
+                        && let Some(cheaper) = first_legal_targets_preferring(
+                            at_x,
+                            &specs,
+                            player,
+                            id,
+                            x,
+                            Some(&card),
+                            Some(&|t| with_one(t) == Some(least)),
+                        )
+                        && let Some(paid) = paid_with(&cheaper)
+                    {
                         return Some(paid);
                     }
                     unpaid.push(tried);

@@ -1,0 +1,285 @@
+{
+  "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5",
+  "name": "Beck // Call",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "Delayed": {
+            "at": {
+              "WheneverThisTurn": {
+                "On": {
+                  "kind": "Entered",
+                  "when": [
+                    {
+                      "Object": {
+                        "zone": "Battlefield",
+                        "all": [
+                          {
+                            "Type": [
+                              "Creature"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "effect": {
+              "Optional": {
+                "effect": {
+                  "DrawCards": {
+                    "player": "Controller",
+                    "count": {
+                      "Fixed": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "CreateTokens": {
+            "player": "Controller",
+            "token": {
+              "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+              "name": "Bird Token",
+              "mana_cost": null,
+              "colors": [
+                "White"
+              ],
+              "supertypes": [],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Bird"
+              ],
+              "power": 1,
+              "toughness": 1,
+              "loyalty": null,
+              "abilities": [
+                {
+                  "Keyword": "Flying"
+                }
+              ],
+              "is_token": true,
+              "unknown": false
+            },
+            "count": {
+              "Fixed": 4
+            },
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Keyword": "Fuse"
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "split": {
+    "left": {
+      "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5",
+      "name": "Beck",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Colored": "Green"
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "Blue",
+        "Green"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "Delayed": {
+                "at": {
+                  "WheneverThisTurn": {
+                    "On": {
+                      "kind": "Entered",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "effect": {
+                  "Optional": {
+                    "effect": {
+                      "DrawCards": {
+                        "player": "Controller",
+                        "count": {
+                          "Fixed": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    },
+    "right": {
+      "oracle_id": "5b8472c8-a7e7-46f2-aecf-e954082a5ef5",
+      "name": "Call",
+      "mana_cost": {
+        "symbols": [
+          {
+            "Generic": 4
+          },
+          {
+            "Colored": "White"
+          },
+          {
+            "Colored": "Blue"
+          }
+        ]
+      },
+      "colors": [
+        "White",
+        "Blue"
+      ],
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Spell": {
+            "targets": [],
+            "effect": {
+              "CreateTokens": {
+                "player": "Controller",
+                "token": {
+                  "oracle_id": "b1a2b096-a440-4ef9-ab2a-059c79999297",
+                  "name": "Bird Token",
+                  "mana_cost": null,
+                  "colors": [
+                    "White"
+                  ],
+                  "supertypes": [],
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    "Bird"
+                  ],
+                  "power": 1,
+                  "toughness": 1,
+                  "loyalty": null,
+                  "abilities": [
+                    {
+                      "Keyword": "Flying"
+                    }
+                  ],
+                  "is_token": true,
+                  "unknown": false
+                },
+                "count": {
+                  "Fixed": 4
+                },
+                "tapped": false
+              }
+            },
+            "modes": [],
+            "choose": 0,
+            "same_mode_repeatable": false
+          }
+        },
+        {
+          "Keyword": "Fuse"
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

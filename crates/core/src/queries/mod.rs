@@ -369,12 +369,20 @@ pub(crate) fn activated_form_of(
     id: ObjectId,
     ability: Option<&Ability>,
 ) -> Option<ActivatedAbility> {
-    match ability? {
-        Ability::Activated(a) => Some(a.clone()),
+    let mut form = match ability? {
+        Ability::Activated(a) => a.clone(),
         other => state
             .characteristics_arc(id)
-            .and_then(|card| crate::mechanics::activated_form(other, &card)),
+            .and_then(|card| crate::mechanics::activated_form(other, &card))?,
+    };
+    // Rule 201.5a: what its costs call by the name of the object that
+    // granted it is that object.
+    if let Some(granter) = form.granted_by {
+        for cost in &mut form.costs {
+            cost.name_granter(granter);
+        }
     }
+    Some(form)
 }
 
 /// The `k`-element subsets of `0..n`, in lexicographic order.

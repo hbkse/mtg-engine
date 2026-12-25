@@ -188,3 +188,112 @@ fn a_card_that_gained_flashback() {
     let s = resolve_top(&apply(&s, cast, &ApplyFlags::NONE).unwrap());
     assert!(offered(&s));
 }
+
+/// Whether the card named `name` is among those `player` can play now, with
+/// an action `apply` accepts.
+fn offered(s: &GameState, player: PlayerId, name: &str) -> bool {
+    queries::playable_cards(s, player).cards.iter().any(|c| {
+        s.object(c.object).unwrap().card.name == name
+            && apply(s, c.action.clone(), &ApplyFlags::NONE).is_ok()
+    })
+}
+
+/// Rule 601.3c: "you may cast this spell as though it had flash if you pay
+/// {2} more to cast it" is a way to cast it now when nothing else is, for
+/// those who can pay the {2}.
+#[test]
+fn a_card_with_flash_for_more_mana() {
+    let tides = CardDefinition::creature(
+        OracleId::new("test-tides"),
+        "Tides",
+        "{U}{U}",
+        &["Merfolk"],
+        2,
+        2,
+    )
+    .with_ability(Ability::FlashIfPaying("{2}".parse().unwrap()));
+    let at = |step: Step, islands: usize| {
+        Scenario::new()
+            .step(step)
+            .battlefield(P0, &vec![ISLAND; islands])
+            .card_in_hand(P0, tides.clone())
+            .build()
+    };
+    assert!(offered(&at(Step::PrecombatMain, 2), P0, "Tides"));
+    assert!(!offered(&at(Step::Upkeep, 3), P0, "Tides"));
+    assert!(offered(&at(Step::Upkeep, 4), P0, "Tides"));
+}
+
+/// Rule 601.3: a card another player owns, in exile or on top of their
+/// library, that a static ability lets this one play is offered to this
+/// one, and what casting it asks for is asked of them.
+#[test]
+fn another_players_card_a_static_ability_lets_you_play() {
+    let may_play = |filter: ObjectFilter| {
+        Ability::Static(StaticAbility::MayPlay {
+            exiled_instead_of_graveyard: false,
+            filter,
+            cast_only: false,
+            free: false,
+            once_per_type: false,
+            condition: Some(Condition::YourTurn),
+            additional_costs: vec![],
+            life_for_mana_value: false,
+        })
+    };
+    let thief = CardDefinition::enchantment(OracleId::new("test-thief"), "Thief", "{0}")
+        .with_ability(may_play(ObjectFilter::card_in_exile().opponent_controls()));
+    let s = Scenario::new()
+        .permanent(P0, thief)
+        .battlefield(P0, &[MOUNTAIN])
+        .exile(P1, &[LIGHTNING_BOLT, FOREST])
+        .build();
+    assert!(offered(&s, P0, "Lightning Bolt"));
+    assert!(offered(&s, P0, "Forest"));
+    assert!(!offered(&s, P1, "Lightning Bolt"));
+
+    // Not without the ability, nor on another player's turn.
+    let without = Scenario::new()
+        .battlefield(P0, &[MOUNTAIN])
+        .exile(P1, &[LIGHTNING_BOLT])
+        .build();
+    assert!(!offered(&without, P0, "Lightning Bolt"));
+}
+
+/// Rules 601.2c / 601.2f: "this spell costs {3} less to cast if it targets a
+/// tapped creature": offered when only such a target makes it affordable,
+/// with that target.
+#[test]
+fn a_spell_that_costs_less_with_the_right_target() {
+    let rebuke = CardDefinition::instant(OracleId::new("test-rebuke"), "Rebuke", "{3}{R}")
+        .with_ability(Ability::CostsLess {
+            amount: 3,
+            per: None,
+            condition: Some(Condition::Matches {
+                what: Objects::Target(0),
+                filter: ObjectFilter::permanent().tapped(true),
+            }),
+        })
+        .spell(
+            vec![TargetSpec::creature()],
+            Effect::Destroy(Objects::Target(0)),
+        );
+    let at = |mountains: usize, tapped: bool| {
+        let s = Scenario::new()
+            .battlefield(P0, &vec![MOUNTAIN; mountains])
+            .battlefield(P1, &[BEAR_CUB]);
+        let s = match tapped {
+            true => s.battlefield_tapped(P1, &[SERRA_ANGEL]),
+            false => s.battlefield(P1, &[SERRA_ANGEL]),
+        };
+        s.card_in_hand(P0, rebuke.clone()).build()
+    };
+    assert!(!offered(&at(1, false), P0, "Rebuke"));
+    assert!(offered(&at(4, false), P0, "Rebuke"));
+    let s = at(1, true);
+    assert!(offered(&s, P0, "Rebuke"));
+    let cast = queries::playable_cards(&s, P0).cards[0].action.clone();
+    let s = resolve_top(&apply(&s, cast, &ApplyFlags::NONE).unwrap());
+    assert!(s.find_on_battlefield(P1, &SERRA_ANGEL).is_none());
+    assert!(s.find_on_battlefield(P1, &BEAR_CUB).is_some());
+}
