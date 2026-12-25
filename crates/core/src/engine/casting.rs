@@ -203,13 +203,24 @@ pub(crate) fn usable_mana(
     cost: &ManaCost,
     has_x: bool,
 ) -> Vec<bool> {
+    let units = &s.player(player).mana_pool.units;
+    may_pay_for(s, player, purpose, cost, has_x, units)
+}
+
+/// [`usable_mana`] for these units, in the pool or not.
+fn may_pay_for(
+    s: &GameState,
+    player: PlayerId,
+    purpose: PaymentPurpose,
+    cost: &ManaCost,
+    has_x: bool,
+    units: &[ManaUnit],
+) -> Vec<bool> {
     let _layers = s.layer_session();
     let has_x = has_x || matches!(purpose, PaymentPurpose::Ability { kind, .. } if kind.contains_x);
     // Rules 106.6 / 107.4c: "or pay a cost that contains {C}".
     let has_c = cost.has_colorless_symbol();
-    s.player(player)
-        .mana_pool
-        .units
+    units
         .iter()
         .map(|u| match (&u.restriction, purpose) {
             (None, _) => true,
@@ -359,7 +370,7 @@ pub(crate) fn pay_from_pool_from(
         .mana_pool
         .pay_keeping(cost, x, &usable, &as_though, &keep)
         .map_err(|e| {
-            note_unpaid(s, player, purpose, cost, x);
+            note_unpaid(s, player, purpose, cost, has_x, x);
             InvalidAction::CannotPayCost {
                 reason: e.message(),
             }
@@ -370,14 +381,22 @@ thread_local! {
     /// The last cost a pool on this thread couldn't pay, while `with_unpaid`
     /// asks for it.
     static UNPAID: std::cell::RefCell<Option<crate::mana::UnpaidMana>> = const { std::cell::RefCell::new(None) };
-    static ASKS_UNPAID: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// The mana it asks about, while it does.
+    static ASKS_UNPAID: std::cell::RefCell<Option<Vec<ManaUnit>>> = const { std::cell::RefCell::new(None) };
 }
 
 /// Keeps for `with_unpaid` that `player`'s pool can't pay `cost`.
-fn note_unpaid(s: &GameState, player: PlayerId, purpose: PaymentPurpose, cost: &ManaCost, x: u32) {
-    if !ASKS_UNPAID.get() {
+fn note_unpaid(
+    s: &GameState,
+    player: PlayerId,
+    purpose: PaymentPurpose,
+    cost: &ManaCost,
+    has_x: bool,
+    x: u32,
+) {
+    let Some(asked) = ASKS_UNPAID.with_borrow(Clone::clone) else {
         return;
-    }
+    };
     // A source given up for its mana may be what restricts how mana is
     // spent: then any mana may turn out to pay for anything.
     let restricted = s
@@ -393,17 +412,77 @@ fn note_unpaid(s: &GameState, player: PlayerId, purpose: PaymentPurpose, cost: &
         false => types_spendable_as(s, player, purpose, &units),
     };
     let as_though = units.into_iter().zip(as_though).collect();
-    UNPAID.replace(Some(crate::mana::UnpaidMana::new(cost, x, as_though)));
+    let usable = may_pay_for(s, player, purpose, cost, has_x, &asked);
+    let unpaid = crate::mana::UnpaidMana::new(cost, x, as_though, usable);
+    UNPAID.replace(Some(unpaid));
 }
 
 /// `try_it`, and the mana cost it failed to pay from the mana pool, if
-/// that's how it failed.
-pub(crate) fn with_unpaid<R>(try_it: impl FnOnce() -> R) -> (R, Option<crate::mana::UnpaidMana>) {
-    let asked = ASKS_UNPAID.replace(true);
+/// that's how it failed, with whether each of `mana` may be spent on it.
+pub(crate) fn with_unpaid<R>(
+    mana: Vec<ManaUnit>,
+    try_it: impl FnOnce() -> R,
+) -> (R, Option<crate::mana::UnpaidMana>) {
+    let asked = ASKS_UNPAID.replace(Some(mana));
     let before = UNPAID.take();
     let tried = try_it();
-    ASKS_UNPAID.set(asked);
+    ASKS_UNPAID.replace(asked);
     (tried, UNPAID.replace(before))
+}
+
+/// Rule 106.6: a mana with the restriction that `ability` of `source` puts on
+/// what it makes for `player`, if it does.
+pub(crate) fn restricted_mana(
+    s: &GameState,
+    player: PlayerId,
+    source: ObjectId,
+    ability: &ActivatedAbility,
+) -> Option<ManaUnit> {
+    fn made(effect: &Effect) -> Vec<&Effect> {
+        match effect {
+            Effect::Sequence(effects) => effects.iter().flat_map(made).collect(),
+            other if crate::card_table::mana_said(other).1 => vec![other],
+            _ => vec![],
+        }
+    }
+    let [Effect::ProduceMana { restriction, .. }] = made(&ability.effect)[..] else {
+        return None;
+    };
+    let mut ctx = ResolutionContext::new(player, source);
+    ctx.granted_by = ability.granted_by;
+    let mut restriction = restriction.as_ref().map(|r| ctx.capture(s, r));
+    if ability.costs.contains(&Cost::Tap) && tapped_mana_is_for_spells(s, player, source) {
+        restriction = Some(crate::mana::ManaRestriction::for_spells_only(restriction));
+    }
+    Some(ManaUnit {
+        restriction: Some(restriction?),
+        source: Some(source),
+        ..ManaUnit::plain(ManaType::Colorless)
+    })
+}
+
+/// The least mana activating `ability` of `source` takes (rule 602.2b): what
+/// its text says, or less if effects reduce that.
+pub(crate) fn least_mana_to_activate(
+    s: &GameState,
+    player: PlayerId,
+    source: ObjectId,
+    ability: &ActivatedAbility,
+) -> usize {
+    let mana = |a: &ActivatedAbility| -> usize {
+        let of = |c: &Cost| match c {
+            Cost::Mana(m) => crate::mana::UnpaidMana::new(m, 0, vec![], vec![]).fewest(),
+            _ => 0,
+        };
+        a.costs.iter().map(of).sum()
+    };
+    let said = mana(ability);
+    if said == 0 {
+        return 0;
+    }
+    let mut reduced = ability.clone();
+    reduce_activation_cost(s, &mut reduced, None, player, source, &[], 0);
+    said.min(mana(&reduced))
 }
 
 /// Rules 601.3 / 601.3e: whether `player` could cast the card `id` as a

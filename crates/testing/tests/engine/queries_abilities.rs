@@ -5,7 +5,7 @@
 use crate::cards::ids::{LIGHTNING_BOLT, MOUNTAIN};
 use crate::common::*;
 use crate::queries_common::*;
-use mtg_engine::mana::ManaUnit;
+use mtg_engine::mana::{ManaRestriction, ManaUnit};
 use mtg_engine::queries::{self, CostChoiceKind, FaceUpKind, TargetQuery};
 use mtg_engine::*;
 
@@ -1081,44 +1081,9 @@ fn a_payment_is_found_with_mana_added() {
             if let Ok(found) = &found {
                 assert!(apply(&s, found.clone(), &ApplyFlags::NONE).is_ok());
             }
-            // Every way to tap some of the lands.
-            let sources = queries::mana_sources(&s, P0);
-            let mut ways: Vec<Payment> = vec![Payment::default()];
-            for (i, _) in lands.iter().enumerate() {
-                let id = s
-                    .find_on_battlefield_named(P0, &format!("Land {i}"))
-                    .unwrap();
-                let tapped: Vec<Payment> = sources
-                    .iter()
-                    .filter(|m| m.object == id)
-                    .flat_map(|m| {
-                        let kinds = match m.options.is_empty() {
-                            true => vec![None],
-                            false => m.options.iter().copied().map(Some).collect(),
-                        };
-                        kinds.into_iter().flat_map(|mana_choice| {
-                            let named = vec![];
-                            let way = queries::ManaWay { mana_choice, named };
-                            queries::with_triggered_mana(&s, P0, m, &[], way)
-                                .into_iter()
-                                .map(|way| {
-                                    (ManaSource::new(id, m.ability, way.mana_choice), way.named)
-                                })
-                        })
-                    })
-                    .flat_map(|(source, named)| {
-                        ways.clone().into_iter().map(move |mut p| {
-                            p.mana_sources.push(source.clone());
-                            p.additional.extend(named.clone());
-                            p
-                        })
-                    })
-                    .collect();
-                ways.extend(tapped);
-            }
-            let by_hand = ways.into_iter().any(|payment| {
-                let paid = GameAction::activate(P0, host, 0).payment(payment).build();
-                apply(&s, paid, &ApplyFlags::NONE).is_ok()
+            let names: Vec<String> = (0..lands.len()).map(|i| format!("Land {i}")).collect();
+            let by_hand = paid_by_hand(&s, &names, |payment| {
+                GameAction::activate(P0, host, 0).payment(payment).build()
             });
             assert_eq!(found.is_ok(), by_hand, "{text} on board {board}: {found:?}");
             paid += usize::from(by_hand);
@@ -1126,6 +1091,234 @@ fn a_payment_is_found_with_mana_added() {
         }
     }
     assert!((25..60).contains(&paid), "{paid} of {asked} can be paid");
+}
+
+/// Whether activating some of the mana abilities of these permanents of P0's,
+/// one each at most and in this order, pays for the action.
+fn paid_by_hand(
+    s: &GameState,
+    permanents: &[String],
+    action: impl Fn(Payment) -> GameAction,
+) -> bool {
+    let sources = queries::mana_sources(s, P0);
+    let mut ways: Vec<Payment> = vec![Payment::default()];
+    for name in permanents {
+        let id = s.find_on_battlefield_named(P0, name).unwrap();
+        let mut tapped = vec![];
+        for m in sources.iter().filter(|m| m.object == id) {
+            let kinds = match m.options.is_empty() {
+                true => vec![None],
+                false => m.options.iter().copied().map(Some).collect(),
+            };
+            for mana_choice in kinds {
+                let named = vec![];
+                let way = queries::ManaWay { mana_choice, named };
+                for way in queries::with_triggered_mana(s, P0, m, &[], way) {
+                    tapped.extend(ways.iter().cloned().map(|mut p| {
+                        let source = ManaSource::new(id, m.ability, way.mana_choice);
+                        p.mana_sources.push(source);
+                        p.additional.extend(way.named.clone());
+                        p
+                    }));
+                }
+            }
+        }
+        ways.extend(tapped);
+    }
+    ways.into_iter()
+        .any(|payment| apply(s, action(payment), &ApplyFlags::NONE).is_ok())
+}
+
+/// Rules 106.6, 106.7, 602.2b: among mana that may be spent only on some
+/// things, lands that make what others could, and sources that cost mana
+/// themselves, a payment is found exactly when there is one.
+#[test]
+fn a_payment_is_found_among_uneven_sources() {
+    use ManaType::{Blue, Colorless, Green, Red, White};
+    let tap = |costs: Vec<Cost>, effect: Effect| Ability::mana_ability(costs, effect);
+    let named = |name: &str, abilities: Vec<Ability>| {
+        let card = CardDefinition::land(OracleId::new(format!("test-{name}")), name);
+        abilities
+            .into_iter()
+            .fold(card, CardDefinition::with_ability)
+    };
+    let any = || ManaProduce::Choice {
+        options: Color::ALL.map(ManaType::from_color).to_vec(),
+        count: 1,
+    };
+    let only = |restriction: ManaRestriction, mana: ManaProduce| Effect::ProduceMana {
+        mana,
+        restriction: Some(restriction),
+        rider: None,
+        persistent: false,
+    };
+    let for_spells = || ManaRestriction {
+        spells: Some(ObjectFilter::spell()),
+        ..ManaRestriction::default()
+    };
+    let for_creatures = || ManaRestriction {
+        abilities_of: Some(ObjectFilter::creature()),
+        ..ManaRestriction::default()
+    };
+    let two = || Cost::Mana("{2}".parse().unwrap());
+    let reflecting = ManaProduce::CouldProduce {
+        of: Objects::Matching(
+            ObjectFilter::permanent()
+                .with_type(CardType::Land)
+                .you_control(),
+        ),
+        colors_only: false,
+        count: Amount::Fixed(1),
+    };
+    let boards: Vec<Vec<CardDefinition>> = vec![
+        vec![
+            land_for(0, &[White, Blue], false),
+            named(
+                "Spells",
+                vec![tap(vec![Cost::Tap], only(for_spells(), any()))],
+            ),
+            named(
+                "Creatures",
+                vec![tap(vec![Cost::Tap], only(for_creatures(), any()))],
+            ),
+        ],
+        vec![
+            land_for(0, &[Red], false),
+            land_for(1, &[Colorless], true),
+            named(
+                "Reflecting",
+                vec![tap(vec![Cost::Tap], Effect::produce(reflecting))],
+            ),
+        ],
+        vec![
+            land_for(0, &[White, Blue], false),
+            named(
+                "Colorless",
+                vec![tap(vec![Cost::Tap], only(for_spells(), any()))],
+            ),
+            land_for(1, &[Green], false),
+            named(
+                "Filter",
+                vec![
+                    tap(vec![Cost::Tap], Effect::add_mana(Colorless)),
+                    tap(
+                        vec![two(), Cost::Tap],
+                        Effect::produce(ManaProduce::Fixed(vec![Red, Red, Green])),
+                    ),
+                ],
+            ),
+        ],
+        vec![
+            named("Any", vec![tap(vec![Cost::Tap], Effect::produce(any()))]),
+            named(
+                "Not generic",
+                vec![tap(
+                    vec![Cost::Tap],
+                    only(ManaRestriction::not_for_generic_costs(), any()),
+                )],
+            ),
+            named(
+                "Counting",
+                vec![tap(
+                    vec![Cost::Tap],
+                    Effect::seq(vec![Effect::add_mana(Green), Effect::gain_life(1)]),
+                )],
+            ),
+        ],
+    ];
+    let mut paid = 0;
+    let mut asked = 0;
+    for (n, board) in boards.iter().enumerate() {
+        for text in [
+            "{W}",
+            "{G}",
+            "{1}{G}",
+            "{W}{U}",
+            "{R}{R}",
+            "{R}{R}{G}",
+            "{2}",
+            "{3}",
+            "{4}",
+            "{2}{R}",
+            "{B}{G}",
+            "{W/B}{R/G}",
+            "{C}{R}",
+            "{S}{R}{R}",
+        ] {
+            let mut s = Scenario::new();
+            for land in board {
+                s = s.permanent(P0, land.clone());
+            }
+            let host = CardDefinition::creature_token("Host", &[], &["Elf"], 1, 1);
+            let cost = Cost::Mana(text.parse().unwrap());
+            let gain = Ability::activated(vec![cost], vec![], Effect::gain_life(1));
+            let s = s.permanent(P0, host.with_ability(gain)).build();
+            let host = s.find_on_battlefield_named(P0, "Host").unwrap();
+            let action = GameAction::activate(P0, host, 0).build();
+            let found = queries::auto_payment(&s, &action);
+            let names: Vec<String> = board.iter().map(|card| card.name.clone()).collect();
+            let by_hand = paid_by_hand(&s, &names, |payment| {
+                GameAction::activate(P0, host, 0).payment(payment).build()
+            });
+            assert_eq!(found.is_ok(), by_hand, "{text} on board {n}: {found:?}");
+            paid += usize::from(by_hand);
+            asked += 1;
+        }
+    }
+    assert!((15..45).contains(&paid), "{paid} of {asked} can be paid");
+}
+
+/// Rule 106.6: a spell only the lands can pay for is found to be castable
+/// among creatures whose mana can't be spent on it, and lands of any color
+/// don't take a try for each of their colors.
+#[test]
+fn a_spell_is_castable_among_mana_for_other_things() {
+    let any = || ManaProduce::Choice {
+        options: Color::ALL.map(ManaType::from_color).to_vec(),
+        count: 1,
+    };
+    let castable = |green: usize, of_any_color: usize| {
+        let mut s = Scenario::new().hand(P0, &named_all(&["Craw Wurm"]));
+        for i in 0..8 {
+            let kind = if i < 8 - green {
+                ManaType::Red
+            } else {
+                ManaType::Green
+            };
+            s = s.permanent(P0, land_for(i, &[kind], false));
+        }
+        for i in 8..8 + of_any_color {
+            let id = OracleId::new(format!("test-land-{i}"));
+            let land = CardDefinition::land(id, &format!("Land {i}"));
+            let any = Ability::mana_ability(vec![Cost::Tap], Effect::produce(any()));
+            s = s.permanent(P0, land.with_ability(any));
+        }
+        for i in 0..6 {
+            let id = OracleId::new(format!("test-elf-{i}"));
+            let restriction = ManaRestriction {
+                abilities_of: Some(ObjectFilter::creature()),
+                ..ManaRestriction::default()
+            };
+            let mana = Effect::ProduceMana {
+                mana: any(),
+                restriction: Some(restriction),
+                rider: None,
+                persistent: false,
+            };
+            let mut elf = CardDefinition::creature_token(&format!("Elf {i}"), &[], &["Elf"], 1, 1);
+            elf.oracle_id = Some(id);
+            s = s.permanent(
+                P0,
+                elf.with_ability(Ability::mana_ability(vec![Cost::Tap], mana)),
+            );
+        }
+        let s = s.build();
+        queries::can_cast(&s, s.player(P0).hand[0], false, None)
+    };
+    assert!(castable(2, 0));
+    assert!(!castable(1, 0));
+    assert!(castable(0, 6));
+    assert!(!castable(0, 1));
 }
 
 /// Rule 605.1b: what adds mana to one land doesn't keep a payment from being
@@ -1149,6 +1342,38 @@ fn many_lands_pay_with_mana_added_to_one() {
     };
     assert!(lands(2));
     assert!(!lands(1));
+}
+
+/// Mana added to a land's is of the type its text says: with {G} added to one
+/// of many lands, they pay for {G} and not for {R}, and that's found at once.
+#[test]
+fn mana_added_to_a_land_is_of_its_type() {
+    let castable = |spell: &str| {
+        let mut s = Scenario::new().hand(P0, &named_all(&[spell]));
+        for i in 0..14 {
+            let types = [ManaType::White, ManaType::Blue];
+            s = s.permanent(P0, land_for(i, &types, i == 7));
+        }
+        let adder = CardDefinition::creature_token("Adder", &[], &["Elf"], 1, 1);
+        let s = s
+            .permanent(
+                P0,
+                adder.with_ability(Ability::triggered(
+                    Trigger::TappedForMana(ObjectFilter::permanent().supertype(Supertype::Snow)),
+                    vec![],
+                    Effect::produce(ManaProduce::Fixed(vec![ManaType::Green])),
+                )),
+            )
+            .build();
+        let card = s.player(P0).hand[0];
+        let action = GameAction::cast(P0, card).build();
+        (s, action)
+    };
+    let (s, hill_giant) = castable("Hill Giant");
+    let refused = queries::auto_payment(&s, &hill_giant).expect_err("no red mana");
+    assert!(!refused.contains("too many"), "{refused}");
+    let (s, bears) = castable("Grizzly Bears");
+    queries::auto_payment(&s, &bears).expect("one green mana");
 }
 
 /// `without_words`: an answer without its words is the same otherwise, and

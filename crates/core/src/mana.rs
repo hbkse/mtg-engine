@@ -1219,24 +1219,29 @@ impl ManaUnit {
     }
 }
 
-/// What one mana may pay for: the types it may be spent as (a bit each, by
-/// `ManaType::index`) and whether it comes from a snow source
-/// (`FROM_SNOW`).
-pub(crate) type MaySpend = u8;
+/// What one mana may pay for, a bit each: what it may be spent as, by
+/// `ManaType::index`, and the constants below.
+pub(crate) type MaySpend = u16;
 
-/// Rule 107.4h: the bit of `MaySpend` for mana from a snow source.
-const FROM_SNOW: MaySpend = 1 << 6;
+/// Rule 107.4h: {S}, for mana from a snow source.
+const FOR_SNOW: MaySpend = 1 << 6;
+/// Generic mana.
+const FOR_GENERIC: MaySpend = 1 << 7;
+/// The costs of the mana abilities activated for the rest.
+const FOR_SOURCES: MaySpend = 1 << 8;
 
 /// A mana cost a pool couldn't pay: what tells the search for a payment
 /// which mana could.
 pub(crate) struct UnpaidMana {
     /// Rule 107.4e: the ways to pay it, one for each choice of its hybrid
-    /// symbols' halves: for each mana that can't be just any, what can pay
-    /// it, and how many can be any.
-    ways: Vec<(Vec<MaySpend>, usize)>,
+    /// symbols' halves: for each mana of the cost, what can pay it.
+    ways: Vec<Vec<MaySpend>>,
     /// Rule 609.4b: the types it may be spent as, for each type of mana and
     /// whether it's from a snow source.
     as_though: Vec<((ManaType, bool), [bool; 6])>,
+    /// Rule 106.6: whether each of the mana `with_unpaid` was asked about
+    /// may be spent on it.
+    pub usable: Vec<bool>,
 }
 
 impl UnpaidMana {
@@ -1244,40 +1249,42 @@ impl UnpaidMana {
         cost: &ManaCost,
         x: u32,
         as_though: Vec<((ManaType, bool), [bool; 6])>,
+        usable: Vec<bool>,
     ) -> Self {
         let bit = |kind: ManaType| 1 << kind.index();
         // As `ManaPool::pay_fixed` has them.
         let way = |cost: ManaCost| {
-            let mut specific: Vec<MaySpend> = vec![];
+            let mut needs: Vec<MaySpend> = vec![];
             for symbol in &cost.symbols {
                 if let ManaSymbol::OfX(mana) = symbol {
                     let colors = mana.colors().into_iter().map(ManaType::from_color);
-                    specific.push(match mana.one_of_each {
+                    needs.push(match mana.one_of_each {
                         true => 0,
                         false => colors.map(bit).sum(),
                     });
                 }
             }
-            let any = cost.generic() - specific.len() as u32 + x * cost.x_count();
+            let generic = cost.generic() - needs.len() as u32 + x * cost.x_count();
             for color in Color::ALL {
                 let mana = bit(ManaType::from_color(color));
-                specific.extend(vec![mana; cost.colored_requirement(color) as usize]);
+                needs.extend(vec![mana; cost.colored_requirement(color) as usize]);
             }
             let colorless = cost.colorless_requirement() as usize;
-            specific.extend(vec![bit(ManaType::Colorless); colorless]);
-            specific.extend(vec![FROM_SNOW; cost.snow_requirement() as usize]);
-            (specific, any as usize)
+            needs.extend(vec![bit(ManaType::Colorless); colorless]);
+            needs.extend(vec![FOR_SNOW; cost.snow_requirement() as usize]);
+            needs.extend(vec![FOR_GENERIC; generic as usize]);
+            needs
         };
         UnpaidMana {
             ways: cost.hybrid_choices().into_iter().map(way).collect(),
             as_though,
+            usable,
         }
     }
 
     /// The fewest mana that would pay it, whatever their types.
     pub(crate) fn fewest(&self) -> usize {
-        let of = |(specific, any): &(Vec<MaySpend>, usize)| specific.len() + any;
-        self.ways.iter().map(of).min().unwrap_or(0)
+        self.ways.iter().map(Vec::len).min().unwrap_or(0)
     }
 
     /// What a mana of this type may be spent as.
@@ -1285,71 +1292,72 @@ impl UnpaidMana {
         let types = self.as_though.iter().find(|(m, _)| *m == (kind, snow));
         let types = types.map_or([true; 6], |(_, types)| *types);
         let bits = (0..6).filter(|i| types[*i]).map(|i| 1 << i);
-        bits.sum::<MaySpend>() | if snow { FROM_SNOW } else { 0 }
+        let snow = if snow { FOR_SNOW } else { 0 };
+        bits.sum::<MaySpend>() | snow | FOR_GENERIC | FOR_SOURCES
     }
 
-    /// Any mana at all.
+    /// Mana that may pay for anything.
     pub(crate) const ANY: MaySpend = MaySpend::MAX;
 
+    /// Rule 106.6: mana that can't be spent on this cost: only, as far as is
+    /// looked at here, on what another source takes.
+    pub(crate) const UNUSABLE: MaySpend = FOR_SOURCES;
+
     /// Whether all of `mana` with at most `more` of `others` could pay it
-    /// (what's left over stays in the pool).
+    /// and `first` more mana, whatever its type, for the sources' own costs.
+    /// What's left over stays in the pool.
     pub(crate) fn could_be_paid_with(
         &self,
         mana: &[MaySpend],
         others: &[MaySpend],
         more: usize,
+        first: usize,
     ) -> bool {
-        self.ways.iter().any(|(specific, any)| {
-            // Each mana of the cost takes a unit that can pay it, those
-            // taken so far rearranged when none is left (augmenting paths).
-            // A unit once taken stays taken, so what `mana` can't pay takes
-            // that many of the others and no more.
-            let mut payer_of: Vec<Option<usize>> = vec![None; mana.len() + others.len()];
-            let mut paid = vec![false; specific.len()];
-            let unit = |i: usize| match i.checked_sub(mana.len()) {
-                None => mana[i],
-                Some(i) => others[i],
-            };
-            fn take(
-                need: usize,
-                units: usize,
-                pays: &dyn Fn(usize, usize) -> bool,
-                seen: &mut [bool],
-                payer_of: &mut [Option<usize>],
-            ) -> bool {
-                for i in 0..units {
-                    if seen[i] || !pays(i, need) {
-                        continue;
-                    }
-                    seen[i] = true;
-                    if payer_of[i].is_none_or(|other| take(other, units, pays, seen, payer_of)) {
-                        payer_of[i] = Some(need);
-                        return true;
-                    }
-                }
-                false
-            }
-            let pays = |i: usize, need: usize| unit(i) & specific[need] != 0;
-            for (need, paid) in paid.iter_mut().enumerate() {
-                let mut seen = vec![false; mana.len()];
-                *paid = take(need, mana.len(), &pays, &mut seen, &mut payer_of);
-            }
-            let by_mana = paid.iter().filter(|p| **p).count();
-            let generic_by_mana = (mana.len() - by_mana).min(*any);
-            let rest = specific.len() + any - by_mana - generic_by_mana;
-            if rest == 0 {
-                return true;
-            }
-            if rest > more || rest > others.len() {
+        self.ways.iter().any(|way| {
+            let needs = way.len() + first;
+            if needs > mana.len() + more.min(others.len()) {
                 return false;
             }
-            let all = mana.len() + others.len();
-            (0..specific.len()).filter(|i| !paid[*i]).all(|need| {
-                let mut seen = vec![false; all];
-                take(need, all, &pays, &mut seen, &mut payer_of)
-            })
+            let units: Vec<MaySpend> = mana.iter().chain(others).copied().collect();
+            let pays = |unit: usize, need: usize| {
+                let need = way.get(need).copied().unwrap_or(FOR_SOURCES);
+                units[unit] & need != 0
+            };
+            // Each mana of the cost takes a unit that can pay it, those
+            // taken so far rearranged when none is left (augmenting paths):
+            // first of `mana` alone. A unit once taken stays taken, so what
+            // `mana` can't pay takes that many of the others and no more.
+            let mut payer_of: Vec<Option<usize>> = vec![None; units.len()];
+            let mut take = |need: usize, among: usize| {
+                let mut seen = vec![false; among];
+                takes_unit(need, &pays, &mut seen, &mut payer_of)
+            };
+            let unpaid: Vec<usize> = (0..needs).filter(|n| !take(*n, mana.len())).collect();
+            unpaid.len() <= more && unpaid.iter().all(|n| take(*n, units.len()))
         })
     }
+}
+
+/// Whether `need` finds a unit among the first `seen.len()` that pays it, the
+/// needs those pay for so far moved to others as it takes (an augmenting
+/// path, for `UnpaidMana::could_be_paid_with`).
+fn takes_unit(
+    need: usize,
+    pays: &dyn Fn(usize, usize) -> bool,
+    seen: &mut [bool],
+    payer_of: &mut [Option<usize>],
+) -> bool {
+    for unit in 0..seen.len() {
+        if seen[unit] || !pays(unit, need) {
+            continue;
+        }
+        seen[unit] = true;
+        if payer_of[unit].is_none_or(|other| takes_unit(other, pays, seen, payer_of)) {
+            payer_of[unit] = Some(need);
+            return true;
+        }
+    }
+    false
 }
 
 /// The mana that paid a cost (rule 601.2h).

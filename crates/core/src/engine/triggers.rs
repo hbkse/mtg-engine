@@ -3162,8 +3162,8 @@ pub(crate) struct AddsToTapping {
     /// Who must be the one tapping, if it says.
     who: Option<crate::ability::Who>,
     what: ObjectFilter,
-    /// The most mana it adds each time, if its text says.
-    most: Option<u32>,
+    /// The most mana it adds each time ([`most_mana_added`]).
+    most: Option<Vec<Option<ManaType>>>,
 }
 
 /// All that could add to the mana of a mana ability as things stand; `None`
@@ -3189,13 +3189,13 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
                 _ => return None,
             };
             // Rule 603.2d: it may trigger additional times.
-            let times = 1 + doublers(s, o.id, None, None).len() as u32;
+            let times = 1 + doublers(s, o.id, None, None).len();
             out.push(AddsToTapping {
                 source: o.id,
                 controller: o.controller,
                 who: None,
                 what: t.trigger.tapped_for_mana(o.chosen_color)?.what.clone(),
-                most: most_mana_added(&t.effect).map(|n| n * times),
+                most: most_mana_added(&t.effect).map(|mana| mana.repeat(times)),
             });
         }
     }
@@ -3216,37 +3216,47 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
     (!s.continuous_effects.iter().any(changes)).then_some(out)
 }
 
-/// The most mana these add as `player` taps `source` for mana, if their text
-/// says; the conditions they may have aside.
+/// The most mana these add as `player` taps `source` for mana
+/// ([`most_mana_added`]); the conditions they may have aside.
 pub(crate) fn most_added_to_tapping(
     s: &GameState,
     adds: &[AddsToTapping],
     player: PlayerId,
     source: ObjectId,
-) -> Option<u32> {
-    adds.iter()
+) -> Option<Vec<Option<ManaType>>> {
+    let each: Option<Vec<_>> = adds
+        .iter()
         .filter(|a| {
             let asker = Asker::new(a.controller, Some(a.source));
             a.who
                 .is_none_or(|who| GameState::who_ok(who, player, a.controller))
                 && targets::matches_now_or_last_known(s, &a.what, source, asker)
         })
-        .map(|a| a.most)
-        .sum()
+        .map(|a| a.most.as_deref())
+        .collect();
+    Some(each?.concat())
 }
 
-/// The most mana `effect` adds to one player's pool, if its text says.
-fn most_mana_added(effect: &Effect) -> Option<u32> {
+/// The most mana `effect` adds to one player's pool, each with its type where
+/// that's known; `None` when its text doesn't say how much.
+pub(crate) fn most_mana_added(effect: &Effect) -> Option<Vec<Option<ManaType>>> {
+    let any = |count: u32| Some(vec![None; count as usize]);
     let fixed = |count: &crate::effect::Amount| match count {
-        crate::effect::Amount::Fixed(n) => u32::try_from(*n).ok(),
+        crate::effect::Amount::Fixed(n) => u32::try_from(*n).ok().and_then(any),
         _ => None,
     };
     match effect {
         Effect::ProduceMana { mana, .. } => match mana {
-            ManaProduce::Fixed(mana) => Some(mana.len() as u32),
-            ManaProduce::Choice { count, .. } => Some(*count),
-            ManaProduce::OneOfTypesProduced => Some(1),
+            ManaProduce::Fixed(mana) => Some(mana.iter().copied().map(Some).collect()),
+            ManaProduce::Choice { count, .. } => any(*count),
+            ManaProduce::OneOfTypesProduced
+            | ManaProduce::ChoiceOrChosenColor { .. }
+            | ManaProduce::CircledColors
+            | ManaProduce::NotedType => any(1),
+            ManaProduce::DifferentColors { counts, .. } => any(counts.iter().sum()),
+            ManaProduce::EachColorAmong(_) => any(5),
             ManaProduce::ChosenColor { count }
+            | ManaProduce::CouldProduce { count, .. }
             | ManaProduce::AnyCombination { count, .. }
             | ManaProduce::AnyOfTypesProduced { count } => fixed(count),
             _ => None,
@@ -3257,11 +3267,20 @@ fn most_mana_added(effect: &Effect) -> Option<u32> {
         Effect::If {
             then, otherwise, ..
         } => {
-            let otherwise = otherwise.as_deref().map_or(Some(0), most_mana_added);
-            Some(most_mana_added(then)?.max(otherwise?))
+            let then = most_mana_added(then)?;
+            let otherwise = otherwise.as_deref().map_or(any(0), most_mana_added)?;
+            let either = |i: usize| match (then.get(i), otherwise.get(i)) {
+                (Some(a), Some(b)) => a.filter(|_| a == b),
+                (one, other) => *one.or(other)?,
+            };
+            let most = then.len().max(otherwise.len());
+            Some((0..most).map(either).collect())
         }
-        Effect::Sequence(effects) => effects.iter().map(most_mana_added).sum(),
-        other => (!crate::card_table::mana_said(other).1).then_some(0),
+        Effect::Sequence(effects) => {
+            let each: Option<Vec<_>> = effects.iter().map(most_mana_added).collect();
+            Some(each?.concat())
+        }
+        other => any(0).filter(|_| !crate::card_table::mana_said(other).1),
     }
 }
 

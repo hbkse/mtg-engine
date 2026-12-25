@@ -332,6 +332,69 @@ fn a_spell_whose_target_names_x_is_castable() {
     assert_castable(&s, "Spell Blast");
 }
 
+/// Rules 107.3a / 118.9 / 601.2b: an alternative cost names X ("you may exile
+/// a green card with mana value X from your hand rather than pay this spell's
+/// mana cost"). With no mana it's castable that way alone, and the X found is
+/// the exiled card's mana value.
+#[test]
+fn a_spell_whose_alternative_cost_names_x_is_castable() {
+    let shoal = CardDefinition::instant(OracleId::new("test-shoal"), "Shoal", "{X}{G}{G}")
+        .with_ability(Ability::AlternativeCost {
+            cost: ManaCost::default(),
+            condition: None,
+            additional: vec![Cost::exile_cards(
+                ObjectFilter::card_in_hand()
+                    .you_own()
+                    .color(Color::Green)
+                    .mana_value_amount(Amount::X),
+                1,
+            )],
+            spend_only_mana_from: None,
+        })
+        .spell(
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::X,
+            },
+        );
+    let holding = |card: &str| {
+        Scenario::new()
+            .hand(P0, &named_all(&[card]))
+            .card_in_hand(P0, shoal.clone())
+            .build()
+    };
+    let s = holding("Giant Spider");
+    let card = s.find_in_hand_named(P0, "Shoal").unwrap();
+    let spider = in_hand(&s, "Giant Spider");
+    let found = queries::cast_action(&s, card, false, None).expect("castable");
+    assert!(
+        matches!(
+            &found,
+            GameAction::CastSpell { x: 4, payment, .. }
+                if payment.alternative == Some(AlternativeCost::Printed)
+                    && payment.additional == [AdditionalCost::Exile(spider)]
+        ),
+        "{found:?}"
+    );
+    assert!(queries::can_cast(&s, card, false, None));
+    // The client is asked for the card to exile, at the X it pays for.
+    let info = queries::cast_info(&s, card, false).unwrap();
+    let instead = info
+        .keyword_costs
+        .iter()
+        .find(|k| k.alternative == AlternativeCost::Printed)
+        .expect("offered");
+    assert_eq!(instead.costs.len(), 1);
+    assert_eq!(instead.costs[0].candidates, vec![spider]);
+    assert_eq!(instead.costs[0].x_values, vec![4]);
+
+    // A card that isn't green pays for no X.
+    let s = holding("Hill Giant");
+    let card = s.find_in_hand_named(P0, "Shoal").unwrap();
+    assert!(!queries::can_cast(&s, card, false, None));
+}
+
 #[test]
 fn x_damage_divided_among_attackers_is_castable() {
     // Hail of Arrows: "deals X damage divided as you choose among any
