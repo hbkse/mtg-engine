@@ -62,7 +62,8 @@ pub type Key = u128;
 /// cards allow (`moves::Context::of`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Canon {
-    /// The records of mana spent are keyed by their length only.
+    /// The records of mana spent are keyed by their length only, and not at
+    /// all by the sources it came from ([`MANA_SOURCES`]).
     pub mana_spent_lengths: bool,
 }
 
@@ -74,13 +75,16 @@ impl Canon {
 }
 
 /// The records of mana spent ([`Canon::mana_spent_lengths`]).
-pub(crate) const MANA_SPENT: [&str; 5] = [
+pub(crate) const MANA_SPENT: [&str; 4] = [
     "mana_spent_to_cast",
     "mana_spent_snow",
-    "mana_spent_sources",
     "mana_spent",
     "event_mana",
 ];
+
+/// The record of which sources made the mana spent, an entry each: even their
+/// number tells sources apart.
+pub(crate) const MANA_SOURCES: &str = "mana_spent_sources";
 
 /// The fields and variants that hold timestamps, or identities drawn from
 /// the same counter.
@@ -162,6 +166,9 @@ impl Writer {
     /// A field written as `canon` asks: a record of mana spent (a list)
     /// as its length only.
     fn field<T: ?Sized + Serialize>(&mut self, key: &'static str, value: &T) -> R {
+        if self.canon.mana_spent_lengths && key == MANA_SOURCES {
+            return Ok(());
+        }
         if self.canon.mana_spent_lengths && MANA_SPENT.contains(&key) {
             let mut probe = LenProbe(None);
             let _ = value.serialize(&mut probe);

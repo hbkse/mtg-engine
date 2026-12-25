@@ -540,6 +540,35 @@ fn symbols_payable_with_life(state: &GameState, action: &GameAction) -> Option<V
     }
 }
 
+pub use crate::engine::casting::{CastingCost, ManaNeeded};
+
+/// What trying an action told of the mana it takes ([`mana_taken`]).
+#[derive(Clone, Debug, Default)]
+pub struct ManaTaken {
+    /// What the costs the pool paid take; `None` if several players paid.
+    pub paid: Option<ManaNeeded>,
+    /// The cost the pool couldn't pay, if that's how it failed.
+    pub short_of: Option<UnpaidMana>,
+    /// The total cost of the spell it casts, if it got that far: before the
+    /// spell's targets are checked, so also when those are still missing.
+    pub casting: Option<CastingCost>,
+}
+
+/// `try_it`, which applies one action, and what that told of the mana the
+/// action takes: enough to tell that no mana the player has would pay for it
+/// without trying each way to.
+pub fn mana_taken<R>(try_it: impl FnOnce() -> R) -> (R, ManaTaken) {
+    use crate::engine::casting::{casting_cost, with_from_pool};
+    let (((tried, pool), short_of), casting) =
+        casting_cost(|| with_unpaid(vec![], || with_from_pool(try_it)));
+    let taken = ManaTaken {
+        paid: pool.paid(),
+        short_of,
+        casting,
+    };
+    (tried, taken)
+}
+
 /// How much of a cost may be paid with life (`life_payable`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct LifePayable {

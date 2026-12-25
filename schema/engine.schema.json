@@ -13627,6 +13627,16 @@
       ],
       "description": "Rule 603.7: a delayed triggered ability created by an effect, waiting\nfor the moment it triggers."
     },
+    "Departed": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^\\d+$": {
+          "$ref": "#/$defs/GameObject"
+        }
+      },
+      "description": "Objects as they last existed, by id."
+    },
     "DieResult": {
       "type": "object",
       "properties": {
@@ -33233,7 +33243,7 @@
               "type": "null"
             }
           ],
-          "description": "The id this object had in its previous zone (rule 400.7), for\n\"enchanted creature\" look-backs."
+          "description": "The id this object had in its previous zone (rule 400.7), for\n\"enchanted creature\" look-backs. Read with [`Self::former_id`] or\n[`Self::came_from`]."
         },
         "abilities_activated_ever": {
           "type": "array",
@@ -34180,13 +34190,7 @@
           "default": []
         },
         "last_known": {
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^\\d+$": {
-              "$ref": "#/$defs/GameObject"
-            }
-          },
+          "$ref": "#/$defs/Departed",
           "description": "Last known information (rules 113.7a, 608.2h): objects that left the\nbattlefield this turn, keyed by the id they got in their new zone\n(and their old one), spells that left the stack this turn, keyed\nby their id on the stack, and cards that left a graveyard, exile, the\ncommand zone or a hand this turn, keyed by their id there."
         },
         "left_stack": {
@@ -34197,13 +34201,7 @@
           "description": "Rules 608.2h / 707.10: the stack entries (targets, modes, X and\nother choices) of spells that left the stack this turn other than\nby resolving, and of abilities countered this turn, by their id\nthere, so \"copy that spell\" / \"copy that ability\" still copies one\ncountered in response; a resolving instant's or sorcery's entry until\nit has resolved, and after that as long as its epic ability copies it\n(702.50a). A mana ability with {X} in its activation cost too, which\nnever was on the stack (605.3b) but may be copied onto it."
         },
         "last_known_off_battlefield": {
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^\\d+$": {
-              "$ref": "#/$defs/GameObject"
-            }
-          },
+          "$ref": "#/$defs/Departed",
           "description": "Rules 608.2h / 400.7: cards that left a graveyard, exile, the\ncommand zone or a hand this turn after leaving the battlefield earlier this\nturn, keyed by their id in that zone: how they last existed there.\n(`last_known` keeps, under the same id, how the permanent they were\nlast existed, which that permanent's \"this\" abilities look back at,\n603.10a.)"
         },
         "history": {
@@ -53825,7 +53823,7 @@
       "items": {
         "$ref": "#/$defs/GameEvent"
       },
-      "description": "The events of this turn, oldest first."
+      "description": "The events of this turn, oldest first. Shared by copies of the state\nuntil one of them adds an event: most copies only try an action."
     },
     "Together": {
       "oneOf": [

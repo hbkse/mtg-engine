@@ -1221,7 +1221,7 @@ impl ManaUnit {
 
 /// What one mana may pay for, a bit each: what it may be spent as, by
 /// `ManaType::index`, and the constants below.
-pub(crate) type MaySpend = u16;
+pub type MaySpend = u16;
 
 /// Rule 107.4h: {S}, for mana from a snow source.
 const FOR_SNOW: MaySpend = 1 << 6;
@@ -1232,7 +1232,8 @@ const FOR_SOURCES: MaySpend = 1 << 8;
 
 /// A mana cost a pool couldn't pay: what tells the search for a payment
 /// which mana could.
-pub(crate) struct UnpaidMana {
+#[derive(Clone, Debug)]
+pub struct UnpaidMana {
     /// Rule 107.4e: the ways to pay it, one for each choice of its hybrid
     /// symbols' halves: for each mana of the cost, what can pay it.
     ways: Vec<Vec<MaySpend>>,
@@ -1283,12 +1284,32 @@ impl UnpaidMana {
     }
 
     /// The fewest mana that would pay it, whatever their types.
-    pub(crate) fn fewest(&self) -> usize {
-        self.ways.iter().map(Vec::len).min().unwrap_or(0)
+    pub fn fewest(&self) -> usize {
+        self.numbers().min().unwrap_or(0)
+    }
+
+    /// Whether it takes that many whichever pay it (rule 107.4e: a
+    /// monocolored hybrid symbol takes one or two).
+    pub fn takes_a_fixed_number(&self) -> bool {
+        self.numbers().all(|n| n == self.fewest())
+    }
+
+    /// How many mana each way to pay it takes.
+    fn numbers(&self) -> impl Iterator<Item = usize> {
+        self.ways.iter().map(Vec::len)
+    }
+
+    /// Whether every mana may be spent only as what it is: then what
+    /// [`Self::could_be_paid_with`] says is all there is to it, but for
+    /// restrictions on the mana itself (rule 106.6).
+    pub fn spends_as_is(&self) -> bool {
+        self.as_though
+            .iter()
+            .all(|((kind, _), types)| (0..6).all(|i| types[i] == (i == kind.index())))
     }
 
     /// What a mana of this type may be spent as.
-    pub(crate) fn may_spend(&self, kind: ManaType, snow: bool) -> MaySpend {
+    pub fn may_spend(&self, kind: ManaType, snow: bool) -> MaySpend {
         let types = self.as_though.iter().find(|(m, _)| *m == (kind, snow));
         let types = types.map_or([true; 6], |(_, types)| *types);
         let bits = (0..6).filter(|i| types[*i]).map(|i| 1 << i);
@@ -1306,7 +1327,7 @@ impl UnpaidMana {
     /// Whether all of `mana` with at most `more` of `others` could pay it
     /// and `first` more mana, whatever its type, for the sources' own costs.
     /// What's left over stays in the pool.
-    pub(crate) fn could_be_paid_with(
+    pub fn could_be_paid_with(
         &self,
         mana: &[MaySpend],
         others: &[MaySpend],
@@ -1519,6 +1540,24 @@ impl ManaPool {
             }
         }
         short.unwrap_or(last)
+    }
+
+    /// The fewest mana that pay `cost` with this X, whatever their types:
+    /// rule 107.4e: a monocolored hybrid symbol takes one or two.
+    pub(crate) fn fewest_to_pay(cost: &ManaCost, x: u32) -> u32 {
+        cost.hybrid_choices()
+            .iter()
+            .map(|c| c.mana_value() + x * c.x_count())
+            .min()
+            .unwrap_or(0)
+    }
+
+    /// Whether `cost` takes as many mana whichever pay it.
+    pub(crate) fn takes_a_fixed_number(cost: &ManaCost) -> bool {
+        let choices = cost.hybrid_choices();
+        choices
+            .iter()
+            .all(|c| c.mana_value() == choices[0].mana_value())
     }
 
     /// Removes the units at these indices, each with whether it pays for X.

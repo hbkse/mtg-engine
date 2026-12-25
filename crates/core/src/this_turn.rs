@@ -19,34 +19,54 @@
 
 use crate::event::{EventKind, GameEvent};
 use crate::lookups::{self, Kinds};
+use crate::shared::Shared;
 use serde::{Deserialize, Serialize};
 
-/// The events of this turn, oldest first.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+/// The events of this turn, oldest first. Shared by copies of the state
+/// until one of them adds an event: most copies only try an action.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(transparent)]
-pub struct ThisTurn(Vec<GameEvent>);
+pub struct ThisTurn {
+    events: Shared<Vec<GameEvent>>,
+    /// The watch ([`Lookups::watch`](lookups::Lookups::watch)) this turn
+    /// began in, if it began in one: until the next, all its events are new.
+    #[serde(skip)]
+    began_in: Option<u64>,
+}
+
+impl PartialEq for ThisTurn {
+    fn eq(&self, other: &Self) -> bool {
+        self.events == other.events
+    }
+}
+impl Eq for ThisTurn {}
 
 impl ThisTurn {
     pub fn push(&mut self, event: GameEvent) {
-        self.0.push(event);
+        self.events.push(event);
     }
 
     /// How many events there are: where the ones after now begin
     /// ([`Self::since`]). The number says nothing else.
     pub fn len(&self) -> usize {
-        self.0.len()
+        self.events.len()
     }
     /// Notes that everything was looked up.
     pub fn is_empty(&self) -> bool {
         self[..].is_empty()
     }
 
+    /// Where the events begin that needn't be noted.
+    fn new_from(&self) -> usize {
+        lookups::new_from(self.began_in)
+    }
+
     /// The events from the `from`th on (none when there are fewer).
     pub fn since(&self, from: usize) -> &[GameEvent] {
-        if from < lookups::new_from() {
+        if from < self.new_from() {
             lookups::note_events(Kinds::ALL, true);
         }
-        self.0.get(from..).unwrap_or_default()
+        self.events.get(from..).unwrap_or_default()
     }
 
     /// Whether `pred` holds of an event of this kind.
@@ -62,7 +82,13 @@ impl ThisTurn {
         kind: EventKind,
         pred: impl Fn(usize, &GameEvent) -> bool,
     ) -> bool {
-        self.before(end, kind).any(|(i, e)| pred(i, e))
+        // One of the events the caller takes into account whole is enough.
+        let new = self.new_from();
+        let newest = self.events.iter().enumerate().take(end).skip(new);
+        newest
+            .filter(|(_, e)| e.kind() == kind)
+            .any(|(i, e)| pred(i, e))
+            || self.before(end.min(new), kind).any(|(i, e)| pred(i, e))
     }
 
     /// How many events of this kind `pred` holds of.
@@ -84,8 +110,8 @@ impl ThisTurn {
     /// The order is read only when some of the events the caller doesn't
     /// take into account whole are left out.
     fn before(&self, end: usize, kind: EventKind) -> impl Iterator<Item = (usize, &GameEvent)> {
-        lookups::note_events(Kinds::of(kind), end < lookups::new_from());
-        let first = &self.0[..end.min(self.0.len())];
+        lookups::note_events(Kinds::of(kind), end < self.new_from());
+        let first = &self.events[..end.min(self.events.len())];
         first
             .iter()
             .enumerate()
@@ -106,7 +132,7 @@ impl ThisTurn {
     /// The events of these kinds, in order, each with its place.
     pub fn any_of(&self, kinds: Kinds) -> impl DoubleEndedIterator<Item = (usize, &GameEvent)> {
         lookups::note_events(kinds, true);
-        self.0
+        self.events
             .iter()
             .enumerate()
             .filter(move |(_, e)| kinds.has(e.kind()))
@@ -120,8 +146,14 @@ impl ThisTurn {
         kind: EventKind,
         f: impl Fn(&'a GameEvent) -> Option<T>,
     ) -> Option<T> {
+        // One the caller takes into account whole comes after all the
+        // others.
+        let newest = self.events.iter().skip(self.new_from()).rev();
+        if let Some(last) = newest.filter(|e| e.kind() == kind).find_map(&f) {
+            return Some(last);
+        }
         lookups::note_events(Kinds::of(kind), false);
-        let of_kind = self.0.iter().rev().filter(|e| e.kind() == kind);
+        let of_kind = self.events.iter().rev().filter(|e| e.kind() == kind);
         let mut found = of_kind.filter_map(f);
         let last = found.next()?;
         if found.any(|other| other != last) {
@@ -133,19 +165,23 @@ impl ThisTurn {
     /// The events, to change what they say (hiding what a player can't
     /// see).
     pub(crate) fn events_mut(&mut self) -> &mut [GameEvent] {
-        &mut self.0
+        &mut self.events
     }
 
     /// The turn is over: its events go to the record of past turns, whose
     /// readers note nothing (the caller keeps that record whole).
     pub(crate) fn end(&mut self) -> Vec<GameEvent> {
-        std::mem::take(&mut self.0)
+        let next = ThisTurn {
+            events: Default::default(),
+            began_in: Some(lookups::this_watch()),
+        };
+        Shared::into_inner(std::mem::replace(self, next).events)
     }
 
     /// The events, nothing noted: for a caller that takes what it reads
     /// into account itself, or whose result doesn't depend on it.
     pub fn unnoted(&self) -> &[GameEvent] {
-        &self.0
+        &self.events
     }
 }
 
@@ -154,7 +190,7 @@ impl std::ops::Deref for ThisTurn {
     type Target = [GameEvent];
     fn deref(&self) -> &[GameEvent] {
         lookups::note_events(Kinds::ALL, true);
-        &self.0
+        &self.events
     }
 }
 
@@ -168,6 +204,9 @@ impl<'a> IntoIterator for &'a ThisTurn {
 
 impl From<Vec<GameEvent>> for ThisTurn {
     fn from(events: Vec<GameEvent>) -> ThisTurn {
-        ThisTurn(events)
+        ThisTurn {
+            events: events.into(),
+            began_in: None,
+        }
     }
 }

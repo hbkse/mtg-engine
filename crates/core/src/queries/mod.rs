@@ -86,6 +86,7 @@ pub mod effects;
 pub mod log;
 pub mod mana;
 pub mod playable;
+pub mod reach;
 pub mod request;
 pub mod special;
 pub mod stack;
@@ -117,13 +118,15 @@ pub use decisions::{choice_labels, choice_order, pending_description, pending_de
 pub use effects::{EffectView, EffectViewKind, effects_view};
 pub use log::{ReplacementChoiceText, log_text, replacement_choice_text};
 pub use mana::{
-    LifePayable, ManaSourceOption, ManaWay, TriggeredManaAsk, auto_payment, life_payable,
-    life_payable_symbols, mana_sources, paying_life_for, triggered_mana_asked, with_triggered_mana,
+    CastingCost, LifePayable, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, TriggeredManaAsk,
+    auto_payment, life_payable, life_payable_symbols, mana_sources, mana_taken, paying_life_for,
+    triggered_mana_asked, with_triggered_mana,
 };
 pub use playable::{
     LandPermission, LandPermissions, LandPlays, PlayKind, PlayableCard, PlayableCards, land_plays,
     playable_cards, playable_lands,
 };
+pub use reach::{Least, Reach};
 pub use request::{Asked, DivisionAnswer, Limit, Request, Shown, asked, request, request_for};
 pub use special::{
     CompanionOption, FaceUpKind, FaceUpOption, SpecialActionInfo, SuspendOption, UnlockOption,

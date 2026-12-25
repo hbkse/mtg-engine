@@ -228,6 +228,172 @@ fn mana_floated_only_ahead_of_what_it_matters_to() {
     assert!(floats(&STONE_RAIN, true));
 }
 
+/// The ways found to cast the only card in hand.
+fn ways_to_cast(s: &GameState) -> usize {
+    let mut gaps = Gaps::default();
+    let tried = moves::moves(s, &moves::Context::of(s), &mut gaps);
+    assert!(gaps.is_empty(), "{gaps:?}");
+    let casts = |m: &&moves::Move| matches!(m.action, GameAction::CastSpell { .. });
+    tried.iter().filter(casts).count()
+}
+
+/// A spell that counts the colors of mana spent to cast it.
+fn converging(name: &str, cost: &str) -> CardDefinition {
+    let colors = Amount::Quantity {
+        of: Objects::This,
+        what: Quantity::ColorsOfManaSpentToCast,
+    };
+    CardDefinition::sorcery(OracleId::new(format!("test-{name}")), name, cost)
+        .spell(vec![], opponent_loses(colors))
+}
+
+/// Lands that make either of two colors are tapped for one or the other,
+/// whichever pays: with no mana left over it's the same (rule 601.2h),
+/// unless a card counts the colors spent.
+#[test]
+fn which_types_of_mana_pay_matters_only_to_what_reads_them() {
+    let with = |spell: CardDefinition| {
+        Scenario::new()
+            .battlefield(P0, &[STEAM_VENTS, STEAM_VENTS, STEAM_VENTS])
+            .card_in_hand(P0, spell)
+            .build()
+    };
+    let plain = |cost| {
+        CardDefinition::sorcery(OracleId::new("test-plain"), "Plain", cost)
+            .spell(vec![], opponent_loses(1))
+    };
+    assert_eq!(ways_to_cast(&with(plain("{2}"))), 1);
+    assert_eq!(ways_to_cast(&with(plain("{1}{R}"))), 1);
+    assert_eq!(ways_to_cast(&with(plain("{W}{R}"))), 0);
+    // Two blue, two red, or one of each.
+    assert_eq!(ways_to_cast(&with(converging("Converge", "{2}"))), 3);
+}
+
+/// Two of a land that taps for {C}, or for {R} and hurts: one can be tapped
+/// for each, or both for {R}.
+#[test]
+fn like_lands_tapped_with_different_abilities() {
+    let hurts = Effect::seq(vec![
+        Effect::produce(ManaProduce::Fixed(vec![ManaType::Red])),
+        Effect::DealDamage {
+            from: Objects::This,
+            to: DamageTo::Players(PlayerRef::Controller),
+            amount: Amount::Fixed(1),
+        },
+    ]);
+    let land = CardDefinition::land(OracleId::new("test-forge"), "Forge")
+        .with_ability(Ability::tap_for_mana(ManaType::Colorless))
+        .with_ability(Ability::mana_ability(vec![Cost::Tap], hurts));
+    let spell = CardDefinition::sorcery(OracleId::new("test-plain"), "Plain", "{1}{R}")
+        .spell(vec![], opponent_loses(1));
+    let s = Scenario::new()
+        .permanent(P0, land.clone())
+        .permanent(P0, land)
+        .card_in_hand(P0, spell)
+        .build();
+    assert_eq!(ways_to_cast(&s), 2);
+}
+
+/// Mana in the pool is one like another, whichever land made it, but for its
+/// type.
+#[test]
+fn which_land_made_the_mana_in_the_pool_is_no_difference() {
+    let floating = |spell: CardDefinition| {
+        let mut s = Scenario::new()
+            .battlefield(P0, &[ISLAND, ISLAND, MOUNTAIN, MOUNTAIN])
+            .card_in_hand(P0, spell)
+            .build();
+        for land in s.battlefield.clone() {
+            let tap = GameAction::activate(P0, land, 0).build();
+            s = apply(&s, tap, &ApplyFlags::NONE).unwrap();
+        }
+        s
+    };
+    let plain = CardDefinition::sorcery(OracleId::new("test-plain"), "Plain", "{2}")
+        .spell(vec![], opponent_loses(1));
+    let ways = ways_to_cast(&floating(plain));
+    // The engine's own choice, and each of the three there are.
+    assert!((3..=4).contains(&ways), "{ways}");
+}
+
+/// A land that takes mana to make mana pays with what it makes, whether the
+/// mana it takes was floating or another land's; also when it makes no more
+/// than it takes, so that more lands are tapped than the spell costs mana.
+#[test]
+fn a_land_that_takes_mana_pays_for_a_spell() {
+    let wins = |takes: &str, floating: u32, islands: usize| {
+        let filter = CardDefinition::land(OracleId::new("test-filter"), "Filter").with_ability(
+            Ability::mana_ability(
+                vec![Cost::Mana(ManaCost::parse(takes).unwrap()), Cost::Tap],
+                Effect::produce(ManaProduce::Fixed(vec![ManaType::Red])),
+            ),
+        );
+        let spell = CardDefinition::sorcery(OracleId::new("test-plain"), "Plain", "{R}")
+            .spell(vec![], opponent_loses(1));
+        let mut s = Scenario::new()
+            .life(P1, 1)
+            .battlefield(P0, &vec![ISLAND; islands])
+            .permanent(P0, filter)
+            .card_in_hand(P0, spell)
+            .unknown_library(P1, 5)
+            .build();
+        s.players[0].mana_pool.add(ManaType::Green, floating);
+        let report = Search::new(s, Options::default()).run();
+        assert!(report.exhaustive, "{:?}", report.gaps);
+        report.win
+    };
+    assert!(wins("{2}", 2, 0));
+    assert!(wins("{1}", 0, 1));
+    assert!(wins("{2}", 1, 1));
+    assert!(!wins("{2}", 0, 1));
+}
+
+/// Which cards read the types or sources of mana spent.
+#[test]
+fn what_reads_the_mana_spent() {
+    let reads =
+        |ability: Ability| moves::reads_mana_spent(&body("Bank", 1, 1).with_ability(ability));
+    let on_cast =
+        |filter: EventFilter| Ability::triggered(Trigger::On(filter), vec![], opponent_loses(1));
+    let cast = || EventFilter::cast(Who::You, ObjectFilter::spell());
+    let from = EventPredicate::ManaSpentFrom(ObjectFilter::permanent().subtype("Treasure"));
+    assert!(!reads(on_cast(cast())));
+    assert!(reads(on_cast(cast().with(from))));
+    let on_x = Quantity::ManaOfTypeSpentOnX(ManaType::Black);
+    for (what, does) in [(on_x, true), (Quantity::ManaSpentToCast, false)] {
+        let of = Objects::Triggering;
+        let loses = opponent_loses(Amount::Quantity { of, what });
+        let trigger = Ability::triggered(Trigger::On(cast()), vec![], loses);
+        assert_eq!(reads(trigger), does);
+    }
+}
+
+/// In whichever order mana of different types was made it's the same
+/// position, also beside mana that stays as steps end.
+#[test]
+fn the_order_mana_was_made_in_is_no_difference() {
+    use mtg_engine::mana::ManaUnit;
+    let position = Position {
+        canon: mtg_engine_solver::canon::Canon {
+            mana_spent_lengths: true,
+        },
+        keep: Lookups::NONE,
+    };
+    let stays = ManaUnit {
+        persistent: true,
+        ..ManaUnit::plain(ManaType::Green)
+    };
+    let [red, blue] = [ManaType::Red, ManaType::Blue].map(ManaUnit::plain);
+    let key = |units: [&ManaUnit; 3]| {
+        let mut s = Scenario::new().build();
+        s.players[0].mana_pool.units = units.into_iter().cloned().collect();
+        position.key(&s)
+    };
+    let one = key([&red, &blue, &stays]);
+    assert!(one == key([&blue, &red, &stays]));
+    assert!(one != key([&red, &red, &stays]));
+}
+
 /// Two spells on the stack that differ only in the mode chosen are
 /// different positions.
 #[test]
@@ -277,6 +443,12 @@ fn both_orders(keep: Lookups) -> [u128; 2] {
         .card_in_hand(P0, free_sorcery("Gain", Effect::gain_life(1)))
         .card_in_hand(P0, free_sorcery("Drain", opponent_loses(1)))
         .build();
+    in_both_orders(&s, keep)
+}
+
+/// The keys of the two orders of casting the two sorceries in hand, as in
+/// `both_orders`.
+fn in_both_orders(s: &GameState, keep: Lookups) -> [u128; 2] {
     let position = Position {
         canon: Default::default(),
         keep,
@@ -316,6 +488,132 @@ fn an_order_nothing_asks_about_is_no_difference() {
         ..Lookups::NONE
     }));
     assert!(!same(Lookups::ALL));
+}
+
+/// The keys of the two orders of dealing 1 damage to a creature and
+/// destroying it, where `keep` was looked up.
+fn how_it_died(keep: Lookups) -> [u128; 2] {
+    let every = ObjectFilter::creature;
+    let s = Scenario::new()
+        .permanent(P1, body("Doomed", 2, 2))
+        .card_in_hand(
+            P0,
+            free_sorcery(
+                "Scorch Everyone",
+                Effect::damage(1, DamageTo::Each(every())),
+            ),
+        )
+        .card_in_hand(
+            P0,
+            free_sorcery("Sweep", Effect::Destroy(Objects::Matching(every()))),
+        )
+        .build();
+    in_both_orders(&s, keep)
+}
+
+/// A creature that died damaged and one that died unharmed leave the same
+/// position, until something looks at how it left (rule 608.2h), and not
+/// only which creature the card in the graveyard was (rule 400.7).
+#[test]
+fn how_a_creature_left_is_no_difference_until_something_asks() {
+    let which_it_was = Lookups {
+        former_ids: true,
+        ..Lookups::NONE
+    };
+    for asked in [Lookups::NONE, which_it_was] {
+        let [damaged, unharmed] = how_it_died(asked);
+        assert_eq!(damaged, unharmed);
+    }
+    let how_it_left = Lookups {
+        as_they_left: true,
+        ..Lookups::NONE
+    };
+    let [damaged, unharmed] = how_it_died(how_it_left);
+    assert_ne!(damaged, unharmed);
+}
+
+/// A search notices when a card asks how what left this turn was as it
+/// left, and tells apart the positions where the answer differs: the
+/// creature has to die tapped, which nothing else in the position shows.
+#[test]
+fn how_a_creature_left_is_kept_when_asked() {
+    let every = || Objects::Matching(ObjectFilter::creature());
+    let died_tapped = EventFilter::dies(ObjectFilter::creature().tapped(true));
+    let count = Amount::count_this_turn(died_tapped);
+    let s = Scenario::new()
+        .permanent(P1, body("Doomed", 2, 2))
+        .card_in_hand(P0, free_sorcery("Tire", Effect::Tap(every())))
+        .card_in_hand(P0, free_sorcery("Sweep", Effect::Destroy(every())))
+        .card_in_hand(P0, free_sorcery("Count", opponent_loses(count)))
+        .life(P1, 1)
+        .build();
+    let options = Options {
+        check_merges: 1,
+        ..Options::default()
+    };
+    let report = Search::new(s, options).run();
+    assert!(report.win);
+    assert!(report.exhaustive, "{:?}", report.gaps);
+    assert!(report.kept.as_they_left);
+    assert_eq!(report.merges.wrong, 0);
+}
+
+/// Before anything asks, a key says how a creature left once a spell on the
+/// stack names the card it became; the key of the position before didn't,
+/// which counts as asking.
+#[test]
+fn a_spell_that_names_what_left_brings_back_how_it_was() {
+    let every = Objects::Matching(ObjectFilter::creature());
+    let dead = ObjectFilter::card_in_graveyard().with_type(CardType::Creature);
+    let bury = CardDefinition::sorcery(OracleId::new("test-bury"), "Bury", "{0}").spell(
+        vec![TargetSpec::object(dead)],
+        Effect::exile(Objects::Target(0)),
+    );
+    let s = Scenario::new()
+        .permanent(P1, body("Doomed", 2, 2))
+        .card_in_hand(P0, free_sorcery("Sweep", Effect::Destroy(every)))
+        .card_in_hand(P0, bury)
+        .card_in_hand(P0, free_sorcery("Gain", Effect::gain_life(1)))
+        .build();
+    let hand = s.player(P0).hand.clone();
+    let flags = mtg_engine_solver::play::flags();
+    let sweep = apply(&s, GameAction::cast(P0, hand[0]).build(), &flags).unwrap();
+    let swept = apply(&sweep, GameAction::pass(P0), &flags).unwrap();
+    let doomed = Target::Object(swept.player(P1).graveyard[0]);
+    let position = Position {
+        canon: Default::default(),
+        keep: Lookups::NONE,
+    };
+    let (_, left_out) = position.key_and_left_out(&swept);
+    let watch = position.watch(&swept, left_out);
+    let brings_back = |cast: GameAction| {
+        let next = apply(&swept, cast, &flags).unwrap();
+        position.key_and_left_out(&next).1.brings_back(&watch)
+    };
+    assert!(brings_back(
+        GameAction::cast(P0, hand[1]).targets(vec![doomed]).build()
+    ));
+    assert!(!brings_back(GameAction::cast(P0, hand[2]).build()));
+}
+
+/// What the next turn begins with (untapping, rule 502.3) asks nothing of
+/// the turn that ended.
+#[test]
+fn the_next_turn_asks_nothing_of_this_one() {
+    let s = Scenario::new()
+        .permanent_tapped(P0, body("Mine", 1, 1))
+        .permanent_tapped(P1, body("Theirs", 1, 1))
+        .card_in_hand(P0, free_sorcery("One", Effect::seq(vec![])))
+        .card_in_hand(P0, free_sorcery("Two", Effect::seq(vec![])))
+        .build();
+    let options = Options {
+        check_merges: 1,
+        ..Options::default()
+    };
+    let report = Search::new(s, options).run();
+    assert!(report.exhaustive, "{:?}", report.gaps);
+    assert_eq!(report.kept.ordered, Kinds::NONE);
+    assert_eq!(report.merges.wrong, 0);
 }
 
 /// A search notices when a card asks what happened this turn, and tells
@@ -467,11 +765,32 @@ fn steps_like_the_main_phase_before_are_passed_over() {
     }
 }
 
+/// After an attack that isn't enough, what's left can be cast in the combat
+/// damage step as well as at the end of combat: the latter is passed over.
+#[test]
+fn the_end_of_combat_is_like_the_damage_step() {
+    for life in [4, 5] {
+        let s = Scenario::new()
+            .step(Step::DeclareAttackers)
+            .permanent(P0, body("Attacker", 2, 2))
+            .card_in_hand(P0, free_instant("Bolt", opponent_loses(1)))
+            .card_in_hand(P0, free_sorcery("Drain", opponent_loses(1)))
+            .life(P1, life)
+            .build();
+        let [all, few] = both_ways(&s);
+        assert_eq!(few.win, life == 4);
+        if !few.win {
+            assert!(few.skipped > 0);
+            assert!(few.nodes < all.nodes, "{} {}", few.nodes, all.nodes);
+        }
+    }
+}
+
 /// An ability that can be activated in one step only is found there, and so
 /// is a spell that does more in it.
 #[test]
 fn a_step_something_asks_about_is_searched() {
-    for step in [Step::BeginningOfCombat, Step::End] {
+    for step in [Step::BeginningOfCombat, Step::EndOfCombat, Step::End] {
         let mut ability = Ability::activated(
             vec![Cost::Mana(ManaCost::parse("{0}").unwrap())],
             vec![],
@@ -484,6 +803,7 @@ fn a_step_something_asks_about_is_searched() {
         a.once_per_turn = true;
         let s = Scenario::new()
             .permanent(P0, body("Timely", 0, 1).with_ability(ability))
+            .permanent(P0, body("Attacker", 0, 1))
             .life(P1, 1)
             .build();
         assert!(both_ways(&s)[1].win);
@@ -495,6 +815,7 @@ fn a_step_something_asks_about_is_searched() {
         };
         let s = Scenario::new()
             .card_in_hand(P0, free_instant("Timely Drain", effect))
+            .permanent(P0, body("Attacker", 0, 1))
             .life(P1, 1)
             .build();
         assert!(both_ways(&s)[1].win);

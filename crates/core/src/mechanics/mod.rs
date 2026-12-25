@@ -631,7 +631,7 @@ pub(crate) fn alternative_cost(
 
 /// The alternative cost the resolving effect being decided offers for
 /// `card` (`EffectChoice::CastIfAble::cost`), if one does.
-fn offered(s: &GameState, card: ObjectId) -> Option<&crate::effect::OfferedCost> {
+pub(crate) fn offered(s: &GameState, card: ObjectId) -> Option<&crate::effect::OfferedCost> {
     match &s.pending {
         Some(crate::state::Decision::EffectChoice {
             choice:

@@ -122,21 +122,22 @@
 //!     game can bring in reads the types or sources of the mana spent on
 //!     something (converge, adamant, sunburst, "if mana from a Treasure was
 //!     spent", ...: `moves::reads_mana_spent`), the records of it are keyed
-//!     by their length only, so paying a generic cost with each color a
-//!     source can make is one state. The engine reads those records only
+//!     by their length only (what made it not at all), so paying a generic
+//!     cost with each color a source can make is one state. The engine reads those records only
 //!     through the quantities and effects cards name, and their length;
 //!     a card fetched during the search outside the start's card table that
 //!     reads them is a gap.
 //!
-//! 12. **Steps like the main phase before** (`search::Worker::visit`):
-//!     the end step and the beginning of combat are passed over when all that
-//!     can be done in them could have been done in the main phase before, in
-//!     which no line wins. They must begin just as that phase was left
-//!     (nothing triggers, ends or is lost), the beginning of combat from
-//!     every state that phase goes through, and nothing the search did may
+//! 12. **Steps like the one before** (`search::Worker::visit`): the end
+//!     step and the beginning of combat are passed over when all that can be
+//!     done in them could have been done in the main phase before, in which
+//!     no line wins, and so is the end of combat after the combat damage
+//!     step. They must begin just as that step was left (nothing triggers,
+//!     ends or is lost), the beginning and the end of combat from every
+//!     state the step before goes through, and nothing the search did may
 //!     have gone otherwise in them: the engine notes that too
-//!     (`Lookups::not_as_in_main`), and once a step passed over is told from
-//!     the main phase, the search starts over. `solve --all-steps` searches
+//!     (`Lookups::not_as_in`), and once a step passed over is told from the
+//!     one before, the search starts over. `solve --all-steps` searches
 //!     every step in full, to compare.
 //!
 //! Everything the generator can't enumerate exactly is recorded as a gap

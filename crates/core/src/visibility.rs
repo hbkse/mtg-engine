@@ -638,15 +638,16 @@ impl GameState {
         // battlefield is kept under its new id too (608.2h); for a new
         // object the viewer can't see, it would tell what it is.
         for id in &hidden {
-            if let Some(o) = view.last_known.get_mut(id) {
+            if let Some(o) = view.last_known.unnoted_mut().get_mut(id) {
                 hide(o, &unknown);
             }
         }
         let finished = self.is_finished();
         for o in view
             .last_known
+            .unnoted_mut()
             .values_mut()
-            .chain(view.last_known_off_battlefield.values_mut())
+            .chain(view.last_known_off_battlefield.unnoted_mut().values_mut())
         {
             let seen = match o.zone {
                 // Rule 406.3: only by whoever saw it while it was there
@@ -719,8 +720,9 @@ impl GameState {
         }
         for o in view
             .last_known
+            .unnoted_mut()
             .values_mut()
-            .chain(view.last_known_off_battlefield.values_mut())
+            .chain(view.last_known_off_battlefield.unnoted_mut().values_mut())
         {
             if secret(o) {
                 hide_choices(o);

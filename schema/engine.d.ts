@@ -50,11 +50,11 @@ type GameState = {
   /** Rule 611.2e: characteristic changes that apply to these objects as they enter the battlefield (keyed by their id before they move). */
   entering_with?: ([ObjectId, CharacteristicChanges])[];
   /** Last known information (rules 113.7a, 608.2h): objects that left the battlefield this turn, keyed by the id they got in their new zone (and their old one), spells that left the stack this turn, keyed by their id on the stack, and cards that left a graveyard, exile, the command zone or a hand this turn, keyed by their id there. */
-  last_known: { [key: `${number}`]: GameObject };
+  last_known: Departed;
   /** Rules 608.2h / 707.10: the stack entries (targets, modes, X and other choices) of spells that left the stack this turn other than by resolving, and of abilities countered this turn, by their id there, so "copy that spell" / "copy that ability" still copies one countered in response; a resolving instant's or sorcery's entry until it has resolved, and after that as long as its epic ability copies it (702.50a). */
   left_stack?: StackEntry[];
   /** Rules 608.2h / 400.7: cards that left a graveyard, exile, the command zone or a hand this turn after leaving the battlefield earlier this turn, keyed by their id in that zone: how they last existed there. */
-  last_known_off_battlefield?: { [key: `${number}`]: GameObject };
+  last_known_off_battlefield?: Departed;
   /** Rule 700.1: the events of this turn and the previous one, which "this turn" / "last turn" texts look back at (rule 603.10). */
   history?: History;
   /** Rules 610.3 / 610.3d: cards to return from "until [this] leaves" exile (or phased-out permanents that phase in, 610.4), gathered while the event that ended the durations finishes, then returned together (see `zones::return_until_exiled`). */
@@ -2217,6 +2217,9 @@ type DelayedTrigger = {
   /** Rule 116.2c: the key a special action that stops it names (`SpecialActionGrant::stops`), when one does. */
   key?: u64 | null;
 };
+
+/** Objects as they last existed, by id. */
+type Departed = { [key: `${number}`]: GameObject };
 
 /** A row of a results table (rule 706.3a): "N", "N1–N2" or "N+"; a missing end is unbounded ("0 or less"). */
 type DieResult = { min?: i32 | null, max?: i32 | null, effect: Effect };

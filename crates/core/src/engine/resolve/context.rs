@@ -457,7 +457,7 @@ impl ResolutionContext {
                     .values()
                     .filter(|o| {
                         !matches!(o.zone, Zone::Library(_) | Zone::Hand(_))
-                            && o.previous_id.is_some_and(|p| before.contains(&p))
+                            && before.iter().any(|was| o.came_from(*was))
                     })
                     .map(|o| o.id)
                     .collect()
@@ -476,7 +476,7 @@ impl ResolutionContext {
                     .values()
                     .filter(|o| {
                         !matches!(o.zone, Zone::Library(_) | Zone::Hand(_))
-                            && o.previous_id.is_some_and(|p| self.tracked.contains(&p))
+                            && self.tracked.iter().any(|was| o.came_from(*was))
                     })
                     .map(|o| o.id)
                     .collect(),
@@ -766,7 +766,7 @@ pub(crate) fn condition_holds_with(
             let card = s
                 .objects
                 .values()
-                .find(|o| o.previous_id == Some(r.source))
+                .find(|o| o.came_from(r.source))
                 .map(|o| o.id)
                 .unwrap_or(r.source);
             !r.spell
@@ -2520,7 +2520,7 @@ fn objects_denoted(s: &GameState, ctx: &ResolutionContext, what: &Objects) -> Ve
             .map(|id| match s.object(*id) {
                 // One tapped or untapped for it hasn't moved.
                 Some(o) if o.is_on_battlefield() => *id,
-                Some(o) => o.previous_id.unwrap_or(*id),
+                Some(o) => o.former_id().unwrap_or(*id),
                 None => *id,
             })
             .collect()),

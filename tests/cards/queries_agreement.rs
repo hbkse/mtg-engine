@@ -238,7 +238,9 @@ fn find_in_exile(s: &GameState, card: &OracleId) -> Option<ObjectId> {
 }
 
 fn accepted(s: &GameState, action: &GameAction) -> Result<GameState, String> {
-    let next = apply(s, action.clone(), &ApplyFlags::NONE).map_err(|e| {
+    let try_it = || apply(s, action.clone(), &ApplyFlags::NONE);
+    let (tried, taken) = queries::mana_taken(try_it);
+    let next = tried.map_err(|e| {
         // A refusal says why in words a player reads.
         let message = e.to_string();
         assert_readable("refusal", &message);
@@ -247,7 +249,58 @@ fn accepted(s: &GameState, action: &GameAction) -> Result<GameState, String> {
     })?;
     // A decision the action leads to is worded in whole messages.
     assert_prompt_localized(&format!("after {action:?}"), &next);
+    if let Some(paid) = taken.paid {
+        assert_within_reach(s, action, paid.least);
+    }
     Ok(next)
+}
+
+/// What `apply` accepted for `paid` mana isn't said to take more or to be
+/// impossible: by `queries::Reach`, and by what a cast that names no targets
+/// yet tells of its cost (`queries::mana_taken`).
+fn assert_within_reach(s: &GameState, action: &GameAction, paid: u32) {
+    let reach = queries::Reach::new(s, P0);
+    let least = match action {
+        GameAction::CastSpell {
+            card: CardToPlay::Object(card),
+            ..
+        } => reach.casting(*card),
+        // (Not of a mana ability, which it says nothing of.)
+        GameAction::ActivateAbility {
+            source, ability, ..
+        } => {
+            let abilities = queries::abilities(s, *source, None);
+            let this = abilities.iter().find(|info| info.index == *ability);
+            if this.is_none_or(|info| info.mana_ability) {
+                return;
+            }
+            reach.activating(*source)
+        }
+        _ => return,
+    };
+    assert!(
+        !least.is_beyond(Some(paid)),
+        "accepted for {paid} mana, said to take {least:?}: {action:?}"
+    );
+    let mut untargeted = action.clone();
+    if let GameAction::CastSpell { targets, .. } = &mut untargeted {
+        targets.clear();
+        let try_it = || apply(s, untargeted, &ApplyFlags::NONE);
+        if let (
+            _,
+            queries::ManaTaken {
+                casting: Some(cost),
+                ..
+            },
+        ) = queries::mana_taken(try_it)
+            && !cost.by_targets
+        {
+            assert!(
+                cost.mana <= paid + cost.payable_with_life as u32,
+                "accepted for {paid} mana, said to cost {cost:?}: {action:?}"
+            );
+        }
+    }
 }
 
 /// The text the queries give a client about `card` reads as words

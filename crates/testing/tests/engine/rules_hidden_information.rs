@@ -1569,6 +1569,7 @@ fn how_a_face_down_exiled_card_last_existed_stays_hidden() {
     let known = |s: &GameState, p: PlayerId| {
         let view = s.view_for(p);
         view.last_known
+            .unnoted()
             .values()
             .filter(|o| o.zone == Zone::Exile)
             .map(|o| !o.card.unknown)

@@ -1881,12 +1881,10 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
             ..
         } = event
         {
-            let was = s.object(*sacrificed).and_then(|o| o.previous_id);
-            let source = if was == Some(*exploiter) {
-                *exploiter
-            } else {
-                *sacrificed
-            };
+            let itself = s
+                .object(*sacrificed)
+                .is_some_and(|o| o.came_from(*exploiter));
+            let source = if itself { *exploiter } else { *sacrificed };
             collect_hits(
                 s,
                 (source, last_known.card.name.as_str(), last_known.controller),
@@ -3952,7 +3950,7 @@ fn source_found(s: &GameState, trigger: &PendingTrigger) -> Option<ObjectId> {
         return Some(found);
     }
     let obj = s.object(found)?;
-    let is_it = |o: ObjectId| o == found || Some(o) == obj.previous_id;
+    let is_it = |o: ObjectId| o == found || obj.came_from(o);
     let moved_itself = matches!(trigger.triggering, Some(Target::Object(o)) if is_it(o))
         || trigger.group_objects.iter().any(|o| is_it(*o));
     let public = matches!(

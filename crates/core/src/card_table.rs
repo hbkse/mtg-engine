@@ -361,8 +361,8 @@ impl GameState {
         for o in self
             .objects
             .values()
-            .chain(self.last_known.values())
-            .chain(self.last_known_off_battlefield.values())
+            .chain(self.last_known.unnoted().values())
+            .chain(self.last_known_off_battlefield.unnoted().values())
         {
             cards.push(&*o.card);
             cards.extend(o.original_card.as_deref());

@@ -39,6 +39,7 @@ pub mod ability;
 pub mod action;
 pub mod card;
 pub mod card_table;
+pub mod departed;
 pub mod effect;
 pub mod engine;
 pub mod error;

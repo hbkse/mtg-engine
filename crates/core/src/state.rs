@@ -3565,7 +3565,7 @@ pub struct GameState {
     /// Indexed by `PlayerId`.
     #[serde(deserialize_with = "crate::player::load_players")]
     pub players: Vec<Player>,
-    pub objects: BTreeMap<ObjectId, crate::shared::Shared<GameObject>>,
+    pub objects: crate::shared::Shared<BTreeMap<ObjectId, crate::shared::Shared<GameObject>>>,
     pub battlefield: Vec<ObjectId>,
     pub exile: Vec<ObjectId>,
     /// Bottom of the stack first; the last entry resolves next.
@@ -3625,7 +3625,7 @@ pub struct GameState {
     /// (and their old one), spells that left the stack this turn, keyed
     /// by their id on the stack, and cards that left a graveyard, exile, the
     /// command zone or a hand this turn, keyed by their id there.
-    pub last_known: BTreeMap<ObjectId, crate::shared::Shared<GameObject>>,
+    pub last_known: crate::departed::Departed,
     /// Rules 608.2h / 707.10: the stack entries (targets, modes, X and
     /// other choices) of spells that left the stack this turn other than
     /// by resolving, and of abilities countered this turn, by their id
@@ -3642,8 +3642,8 @@ pub struct GameState {
     /// (`last_known` keeps, under the same id, how the permanent they were
     /// last existed, which that permanent's "this" abilities look back at,
     /// 603.10a.)
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub last_known_off_battlefield: BTreeMap<ObjectId, crate::shared::Shared<GameObject>>,
+    #[serde(default, skip_serializing_if = "crate::departed::Departed::is_empty")]
+    pub last_known_off_battlefield: crate::departed::Departed,
     /// Rule 700.1: the events of this turn and the previous one, which
     /// "this turn" / "last turn" texts look back at (rule 603.10).
     #[serde(default)]
@@ -3995,7 +3995,10 @@ impl GameState {
                     self.casting_targets
                         .as_ref()
                         .filter(|(card, _)| *card == id)
-                        .map(|(_, targets)| targets.as_slice())
+                        .map(|(_, targets)| {
+                            crate::engine::casting::note_targets_asked();
+                            targets.as_slice()
+                        })
                 }),
         }
     }
@@ -4088,7 +4091,7 @@ impl GameState {
                 .enumerate()
                 .map(|(i, name)| Player::new(PlayerId(i as u8), name, starting_life))
                 .collect(),
-            objects: BTreeMap::new(),
+            objects: BTreeMap::new().into(),
             battlefield: vec![],
             exile: vec![],
             stack: vec![],
@@ -4138,9 +4141,9 @@ impl GameState {
             command: vec![],
             entering: vec![],
             entering_with: vec![],
-            last_known: BTreeMap::new(),
+            last_known: Default::default(),
             left_stack: vec![],
-            last_known_off_battlefield: BTreeMap::new(),
+            last_known_off_battlefield: Default::default(),
             history: crate::event::History::default(),
             until_returns: vec![],
             exiled_until: vec![],
@@ -7143,7 +7146,7 @@ impl GameState {
         }
         self.objects
             .values()
-            .find(|o| o.previous_id == Some(id))
+            .find(|o| o.came_from(id))
             .map(|o| o.id)
     }
 

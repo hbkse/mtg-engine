@@ -401,7 +401,10 @@ impl Carried {
         for (these, others) in [
             (&old.continuous_effects, &s.continuous_effects),
             (&s.continuous_effects, &old.continuous_effects),
-        ] {
+        ]
+        .into_iter()
+        .take(if effects_changed { 2 } else { 1 })
+        {
             for e in these {
                 let Some(read) = reads::effect_reads(&e.kind) else {
                     continue;
@@ -439,7 +442,7 @@ impl Carried {
             }
         };
         let (mut before, mut after) = (old.objects.iter().peekable(), s.objects.iter().peekable());
-        loop {
+        while !Shared::ptr_eq(&old.objects, &s.objects) {
             match (before.peek(), after.peek()) {
                 (Some((a, x)), Some((b, y))) if a == b => {
                     if !Shared::ptr_eq(x, y) {

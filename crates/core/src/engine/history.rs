@@ -1274,14 +1274,12 @@ fn hits(
                 };
                 // Rule 400.7: a spell that has since resolved is judged as it last
                 // existed.
-                let was = played
-                    .and_then(|p| s.last_known_object(p))
-                    .and_then(|o| o.previous_id);
+                let played = played.and_then(|p| s.last_known_object(p));
                 let source = asker
                     .source
                     .and_then(|src| s.object(src).or_else(|| s.last_known_object(src)));
-                match (was, source) {
-                    (Some(was), Some(src)) => src.exiled_with.contains(&was),
+                match (played, source) {
+                    (Some(o), Some(src)) => src.exiled_with.iter().any(|was| o.came_from(*was)),
                     _ => false,
                 }
             }

@@ -1144,8 +1144,8 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
         }
         // Rule 702.173a: freerunning, each instance (118.9a), with the first
         // way to pay the parts of its cost that aren't mana.
-        if crate::mechanics::freerunning::available(state, player, id) {
-            let as_cast = state.abilities_as_cast(id, player);
+        let as_cast = state.abilities_as_cast(id, player);
+        if crate::mechanics::freerunning::available(state, player, id, &as_cast) {
             for (i, (_, other)) in crate::mechanics::freerunning::instances(&as_cast)
                 .into_iter()
                 .enumerate()
@@ -4098,8 +4098,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     // Rule 702.173a: freerunning, printed or granted to the spell as it's
     // cast (610.5), each named by its instance (118.9a), once an Assassin
     // its caster controlled has dealt combat damage to a player.
-    if crate::mechanics::freerunning::available(state, by, id) {
-        let as_cast = state.abilities_as_cast(id, by);
+    if crate::mechanics::freerunning::available(state, by, id, &as_cast) {
         for (i, (mana, other)) in crate::mechanics::freerunning::instances(&as_cast)
             .into_iter()
             .enumerate()

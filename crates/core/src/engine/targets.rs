@@ -1433,7 +1433,6 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // the battlefield.
         P::WasAttachedTo(host) => {
             let id = x.now()?.id;
-            crate::lookups::note_departed();
             s.last_known.iter().any(|(host_id, lk)| {
                 was_attached_as_it_left(s, lk, id)
                     && !s.object(*host_id).is_some_and(|o| o.is_on_battlefield())
@@ -2099,7 +2098,7 @@ fn is_one_of(ids: &[ObjectId], x: &Probe) -> Option<bool> {
         // card ... When you cast it"): a spell on the stack cast
         // straight from being that object.
         Subject::Now(o) if o.zone == Zone::Stack && o.cast => {
-            ids.contains(&x.id) || o.previous_id.is_some_and(|p| ids.contains(&p))
+            ids.contains(&x.id) || ids.iter().any(|id| o.came_from(*id))
         }
         // Rules 400.7 / 603.10a: "it", for an ability that looks back at a
         // permanent that left the battlefield, is that permanent: an event
@@ -2115,8 +2114,7 @@ fn is_one_of(ids: &[ObjectId], x: &Probe) -> Option<bool> {
                 || (permanent
                     && (x.s.object(x.id))
                         .or_else(|| x.s.last_known.get(&x.id).map(|o| &**o))
-                        .and_then(|o| o.previous_id)
-                        .is_some_and(|was| ids.contains(&was)))
+                        .is_some_and(|o| ids.iter().any(|id| o.came_from(*id))))
         }
         Subject::Now(_) => ids.contains(&x.id),
     })
@@ -2156,13 +2154,12 @@ fn was_attached_as_it_left(s: &GameState, host: &GameObject, id: ObjectId) -> bo
     let Some(was) = s
         .object(id)
         .filter(|o| matches!(o.zone, Zone::Graveyard(_)))
-        .and_then(|o| o.previous_id)
-        .filter(|was| ids.contains(was))
+        .and_then(|o| ids.iter().find(|was| o.came_from(**was)))
     else {
         return false;
     };
     s.last_known
-        .get(&was)
+        .get(was)
         .is_some_and(|o| o.card.has_subtype("Aura") && o.attached_to == Some(host.id))
 }
 
@@ -2203,9 +2200,11 @@ fn alone_in_combat(x: &Probe, doing_it: fn(&GameObject) -> bool) -> bool {
 fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
     use SourceRelation as R;
     let (s, card, id, source) = (x.s, x.card, x.id, x.by.source);
-    // Rule 400.7: a last-known object is a new object now; `previous` is
-    // the id it had on the battlefield.
-    let previous = || s.object(id).and_then(|o| o.previous_id);
+    // Rule 400.7: a last-known object is a new object now; whether it's the
+    // one that had the id `was` on the battlefield.
+    let it_was = |was: Option<ObjectId>| {
+        was.is_some_and(|was| s.object(id).is_some_and(|o| o.came_from(was)))
+    };
     Some(match relation {
         R::Itself => match x.subject {
             Subject::Card => return None,
@@ -2216,7 +2215,7 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
                 source == Some(id)
                     || source
                         .and_then(|src| s.object(src))
-                        .is_some_and(|o| o.previous_id == Some(id))
+                        .is_some_and(|o| o.came_from(id))
             }
             // Rules 400.7 / 603.10a: the ability of a permanent that left the
             // battlefield (a "when this dies" trigger, its source the card in
@@ -2232,7 +2231,7 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
                     || source
                         .and_then(|src| s.last_known.get(&src))
                         .is_some_and(|o| o.id == id)
-                    || (source.is_some() && previous() == source)
+                    || it_was(source)
             }
             _ => {
                 source == Some(id)
@@ -2261,9 +2260,7 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
                 .and_then(|o| o.attached_to);
             match x.subject {
                 Subject::Now(_) => attached == Some(id),
-                Subject::LastKnown { .. } => {
-                    attached.is_some() && (attached == Some(id) || attached == previous())
-                }
+                Subject::LastKnown { .. } => attached == Some(id) || it_was(attached),
                 Subject::Card => return None,
             }
         }
@@ -2365,8 +2362,9 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
         // Rule 611.2c: the objects affected by the effect it stands for.
         R::WhatItsAbout => {
             let about = x.source_object().and_then(|o| s.effect_giving(o));
-            let is_it = |id| about.is_some_and(|e| e.affected.contains(&id));
-            is_it(id) || previous().is_some_and(is_it)
+            about.is_some_and(|e| {
+                e.affected.contains(&id) || e.affected.iter().any(|was| it_was(Some(*was)))
+            })
         }
         // Rule 201.5a.
         R::Named(object) => {
@@ -2382,8 +2380,8 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
         // Rule 607.2c: the dying object (a new object now, 400.7) was put
         // onto the battlefield with the source; compare its old id.
         R::LinkedToIt => match x.subject {
-            Subject::Now(_) => linked_to(s, source, id),
-            Subject::LastKnown { .. } => previous().is_some_and(|p| linked_to(s, source, p)),
+            Subject::Now(_) => linked(s, source).contains(&id),
+            Subject::LastKnown { .. } => linked(s, source).iter().any(|was| it_was(Some(*was))),
             Subject::Card => return None,
         },
         // Rule 702.55b: the object the source card haunts; rules 603.10a /
@@ -2392,7 +2390,7 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
             let haunted = x.source_object().and_then(|o| o.haunting);
             match x.subject {
                 Subject::Now(_) => haunted == Some(id),
-                Subject::LastKnown { .. } => haunted.is_some() && previous() == haunted,
+                Subject::LastKnown { .. } => it_was(haunted),
                 Subject::Card => return None,
             }
         }
@@ -2591,12 +2589,12 @@ pub(crate) fn object_matches_as(
     .matches(filter)
 }
 
-/// Rule 607.2c: whether `id` is one of the objects the source put onto the
-/// battlefield (the source as it is, or as it last existed).
-fn linked_to(s: &GameState, source: Option<ObjectId>, id: ObjectId) -> bool {
+/// Rule 607.2c: the objects the source put onto the battlefield (the source
+/// as it is, or as it last existed).
+fn linked(s: &GameState, source: Option<ObjectId>) -> &[ObjectId] {
     source
         .and_then(|src| s.last_known_object(src))
-        .is_some_and(|o| o.linked_objects.contains(&id))
+        .map_or(&[], |o| &o.linked_objects)
 }
 
 /// Whether a card that isn't an object in the game (one outside the game,

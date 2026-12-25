@@ -5136,7 +5136,7 @@ fn a_card_leaving_a_graveyard_is_remembered_the_same_whatever_was_asked_before()
         }))
         .collect();
     for r in &results {
-        assert_eq!(r.last_known[&bears].copiable_as_it_left, None);
+        assert_eq!(r.last_known.unnoted()[&bears].copiable_as_it_left, None);
         assert_eq!(
             serde_json::to_string(r).unwrap(),
             serde_json::to_string(&results[0]).unwrap()

@@ -2424,7 +2424,7 @@ fn as_last_seen(s: &GameState, id: ObjectId, chooser: PlayerId) -> ObjectId {
         return id;
     }
     s.object(id)
-        .and_then(|o| o.previous_id)
+        .and_then(|o| o.former_id())
         .filter(|before| s.last_known.contains_key(before))
         .unwrap_or(id)
 }
@@ -2499,7 +2499,7 @@ fn as_event_was_about(s: &GameState, id: ObjectId) -> ObjectId {
     while let Some(o) = s.object(at)
         && !o.is_on_battlefield()
         && !s.last_known.contains_key(&at)
-        && let Some(prev) = o.previous_id
+        && let Some(prev) = o.former_id()
         && s.last_known.contains_key(&prev)
     {
         at = prev;

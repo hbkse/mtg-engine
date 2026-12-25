@@ -705,7 +705,8 @@ pub struct GameObject {
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub adapts_as_though_no_counters: bool,
     /// The id this object had in its previous zone (rule 400.7), for
-    /// "enchanted creature" look-backs.
+    /// "enchanted creature" look-backs. Read with [`Self::former_id`] or
+    /// [`Self::came_from`].
     pub previous_id: Option<ObjectId>,
     /// "Activate only once": the abilities used for good.
     pub abilities_activated_ever: Vec<AbilityIdentity>,
@@ -1239,6 +1240,19 @@ impl CostsPaid {
 }
 
 impl GameObject {
+    /// The id it had in the zone it came from (rule 400.7), to go back from
+    /// what it is to what it was. To tell whether it's what a known object
+    /// became, ask [`Self::came_from`].
+    pub fn former_id(&self) -> Option<ObjectId> {
+        crate::lookups::note_former_id(self.id);
+        self.previous_id
+    }
+    /// Whether it's the object that the one with the id `was` became by
+    /// moving once (rule 400.7).
+    pub fn came_from(&self, was: ObjectId) -> bool {
+        self.previous_id == Some(was)
+    }
+
     pub fn name(&self) -> &str {
         &self.card.name
     }

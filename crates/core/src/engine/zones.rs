@@ -249,10 +249,7 @@ fn order_its_cards(
     let there: Vec<ObjectId> = library
         .iter()
         .copied()
-        .filter(|c| {
-            s.object(*c)
-                .is_some_and(|o| o.previous_id == Some(permanent))
-        })
+        .filter(|c| s.object(*c).is_some_and(|o| o.came_from(permanent)))
         .collect();
     // Rule 111.1: a token isn't a card.
     let cards: Vec<ObjectId> = there
@@ -851,13 +848,10 @@ fn move_object_inner(
         if last_known != old.card {
             snapshot.copiable_as_it_left = Some(old.card.clone());
         }
-        match s.last_known.entry(id) {
-            std::collections::btree_map::Entry::Occupied(_) => {
-                s.last_known_off_battlefield.insert(id, snapshot);
-            }
-            std::collections::btree_map::Entry::Vacant(e) => {
-                e.insert(snapshot);
-            }
+        if s.last_known.contains_key(&id) {
+            s.last_known_off_battlefield.insert(id, snapshot);
+        } else {
+            s.last_known.insert(id, snapshot);
         }
     }
     push_to_zone_list(s, new_id, to, library_bottom);
@@ -1362,7 +1356,7 @@ pub(crate) fn never_entered(
 /// that were there (`was`, in the zone's order; 404.2), whichever of them
 /// are left; what was put into a graveyard since is above them.
 fn never_left(s: &mut GameState, id: ObjectId, zone: Zone, was: &[ObjectId]) {
-    let Some(prev) = s.object(id).and_then(|o| o.previous_id) else {
+    let Some(prev) = s.object(id).and_then(|o| o.former_id()) else {
         return;
     };
     // As it last existed there, or, when it died this turn, apart from how
@@ -2256,7 +2250,7 @@ pub(crate) fn attack_target_still_there(
 /// spell).
 fn before_entering(s: &GameState, id: ObjectId) -> Option<GameState> {
     let obj = s.object(id)?;
-    let prev = obj.previous_id?;
+    let prev = obj.former_id()?;
     let from = obj.entered_from?;
     if !matches!(
         from,
@@ -2268,11 +2262,14 @@ fn before_entering(s: &GameState, id: ObjectId) -> Option<GameState> {
     // As it last existed there (a card that was on the battlefield earlier
     // this turn is kept apart). How a card was in a hand or library isn't
     // kept: it's the card alone, its owner's.
-    let was = [&s.last_known_off_battlefield, &s.last_known]
-        .into_iter()
-        .filter_map(|known| known.get(&prev))
-        .find(|was| was.zone == from)
-        .cloned();
+    let was = [
+        s.last_known_off_battlefield.get(&prev),
+        s.last_known.get(&prev),
+    ]
+    .into_iter()
+    .flatten()
+    .find(|was| was.zone == from)
+    .cloned();
     let mut before = s.clone();
     remove_from_zone_list(&mut before, id, Zone::Battlefield);
     match was {
@@ -7225,7 +7222,7 @@ fn draw_one(s: &mut GameState, player: PlayerId, already: &[EffectId]) -> (Vec<O
         ctx.affected = s.resolving.as_ref().filter(|r| !r.spell).map(|r| {
             s.objects
                 .values()
-                .find(|o| o.previous_id == Some(r.source))
+                .find(|o| o.came_from(r.source))
                 .map_or(r.source, |o| o.id)
         });
         crate::engine::resolve::follow_instead(s, effect, ctx);
@@ -7731,7 +7728,7 @@ fn attachments_as_it_left(s: &GameState, id: ObjectId) -> Vec<(ObjectId, crate::
         })
         .collect();
     // Rule 603.2c: the permanents moved together with this one so far.
-    let left_together: Vec<ObjectId> = crate::engine::history::this_group(s)
+    let left_together: std::collections::BTreeSet<ObjectId> = crate::engine::history::this_group(s)
         .iter()
         .filter_map(|e| match e {
             GameEvent::ZoneChange {
@@ -7742,8 +7739,11 @@ fn attachments_as_it_left(s: &GameState, id: ObjectId) -> Vec<(ObjectId, crate::
             _ => None,
         })
         .collect();
-    for (key, was) in s.last_known.iter() {
-        if *key != was.id && was.attached_to == Some(id) && left_together.contains(key) {
+    for (key, was) in left_together
+        .iter()
+        .filter_map(|key| Some((key, s.last_known.get(key)?)))
+    {
+        if *key != was.id && was.attached_to == Some(id) {
             let last =
                 crate::event::LastKnown::new(was.card.clone(), was.controller, was.card.is_token);
             out.push((was.id, last.owned_by(was.owner)));

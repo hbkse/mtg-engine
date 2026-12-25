@@ -9,11 +9,13 @@
 //! - **Interchangeable sources.** Two sources whose permanents are equal in
 //!   everything but identity (id, timestamps), are not creatures, have the
 //!   same characteristics and the same continuous effects on them, have
-//!   nothing attached, and offer the same mana ability: which of them is
+//!   nothing attached, and offer the same mana abilities: which of them is
 //!   tapped can't matter (except through the battlefield order, which the
 //!   rules and the blocking policy only read for creatures and attackers),
 //!   so only the first ones of each class in battlefield order are used,
 //!   with their mana choices in one order.
+//!   One permanent's mana abilities are one member's (`Class`): of two that
+//!   tap it only one is used, and another permanent's may be used beside it.
 //! - **Minimal source sets.** A payment is listed only if no source in it
 //!   can be left out (with the others' choices kept) and the action still
 //!   be paid. Tapping an extra source as part of the payment only adds its
@@ -22,22 +24,34 @@
 //!   choice then covers what the extra mana would have paid.
 //!   Mana abilities whose own cost names objects are left to that move too:
 //!   using one here matters when it takes a target of the spell, or pays for
-//!   something as it resolves, and that is reported as a gap.
+//!   something as it resolves, and that is reported as a gap. So are those
+//!   that take mana, when the player has priority: which mana pays for one
+//!   is a choice of its own.
 //! - **Which mana pays** (rule 106.4). With two or more kinds of mana in
 //!   the pool to choose from (floating, or left over by the sources
 //!   tapped), each distinct choice of the units that pay
 //!   (`Payment::pool`, units equal in content being interchangeable) is
 //!   tried, besides the engine's own (`pool: None`); the units the sources
 //!   add are found by activating them in order on a copy of the state.
+//! - **Which types pay, with none left over.** Where no card reads the types
+//!   of mana spent (`canon::Canon::mana_spent_lengths`), the sources tapped
+//!   may each add any of their types as long as the cost is paid: with no
+//!   mana left over, nothing else of it stays. That holds of ways to use a
+//!   permanent that differ in nothing but the type (`Adds::kind`: each is
+//!   tried).
 
+use std::cell::OnceCell;
+
+use mtg_engine_core::ability::{Ability, Cost};
 use mtg_engine_core::action::{AdditionalCost, ManaSource, Payment};
 use mtg_engine_core::card::CardType;
-use mtg_engine_core::mana::life_choices;
+use mtg_engine_core::lookups::Kinds;
+use mtg_engine_core::mana::{ManaUnit, MaySpend, UnpaidMana, life_choices};
 use mtg_engine_core::queries::{
-    ManaSourceOption, ManaWay, life_payable_symbols, mana_sources, paying_life_for,
-    with_triggered_mana,
+    CastingCost, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, life_payable_symbols,
+    mana_sources, mana_taken, paying_life_for, with_triggered_mana,
 };
-use mtg_engine_core::{GameAction, GameState, ManaType, ObjectId, PlayerId};
+use mtg_engine_core::{GameAction, GameState, InvalidAction, ManaType, ObjectId, PlayerId};
 
 use crate::play::apply;
 
@@ -53,6 +67,45 @@ const MAX_TRIED: usize = 3000;
 struct Variant {
     mana_choice: Option<ManaType>,
     extra: Vec<AdditionalCost>,
+}
+
+/// Leaves out what makes no difference of the mana in a pool, where no card
+/// reads the types and sources of mana spent
+/// (`canon::Canon::mana_spent_lengths`): what made it, but for mana with a
+/// restriction or something that happens when it's spent, which may look at
+/// that; and the order of mana of different types (what pays when the payment
+/// doesn't say goes by type, and only of one type by the order).
+pub fn forget_sources(units: &mut [ManaUnit]) {
+    for unit in units.iter_mut() {
+        if unit.restriction.is_none() && unit.rider.is_none() {
+            unit.source = None;
+        }
+    }
+    units.sort_by_key(|u| u.kind.index());
+}
+
+/// Each one's type, and whether it's from a snow source.
+fn types_of(units: &[ManaUnit]) -> Vec<(ManaType, bool)> {
+    units.iter().map(|u| (u.kind, u.snow)).collect()
+}
+
+/// The units of `pool` in kinds of equal ones: each kind's first, and all of
+/// them. `types_read`: whether a card reads the types and sources of mana
+/// spent.
+fn kinds(pool: &[ManaUnit], types_read: bool) -> Vec<(ManaUnit, Vec<usize>)> {
+    let mut kinds: Vec<(ManaUnit, Vec<usize>)> = vec![];
+    for (i, u) in pool.iter().enumerate() {
+        let mut unit = [u.clone()];
+        if !types_read {
+            forget_sources(&mut unit);
+        }
+        let [unit] = unit;
+        match kinds.iter_mut().find(|(k, _)| *k == unit) {
+            Some((_, v)) => v.push(i),
+            None => kinds.push((unit, vec![i])),
+        }
+    }
+    kinds
 }
 
 /// The payment of an action, if it has one.
@@ -170,21 +223,24 @@ fn own_variants(src: &ManaSourceOption, gaps: &mut Gaps) -> Vec<Variant> {
     }]
 }
 
-/// Whether paying with `a` or `b` can't make a difference (see the module
-/// documentation).
-fn interchangeable(s: &GameState, a: &ManaSourceOption, b: &ManaSourceOption) -> bool {
-    if a.ability != b.ability
-        || a.options != b.options
-        || a.produces != b.produces
-        || a.combination != b.combination
-        || !a.choices.is_empty()
-        || !b.choices.is_empty()
-        || !a.players.is_empty()
-        || !b.players.is_empty()
-    {
+/// Whether paying with `a` or `b`, each the sources of one object, can't
+/// make a difference (see the module documentation).
+fn interchangeable(s: &GameState, a: &[&ManaSourceOption], b: &[&ManaSourceOption]) -> bool {
+    let same = |(a, b): (&&ManaSourceOption, &&ManaSourceOption)| {
+        a.ability == b.ability
+            && a.options == b.options
+            && a.produces == b.produces
+            && a.combination == b.combination
+            && a.choices.is_empty()
+            && b.choices.is_empty()
+            && a.players.is_empty()
+            && b.players.is_empty()
+    };
+    if a.len() != b.len() || !a.iter().zip(b).all(same) {
         return false;
     }
-    let (Some(x), Some(y)) = (s.object(a.object), s.object(b.object)) else {
+    let (a, b) = (a[0].object, b[0].object);
+    let (Some(x), Some(y)) = (s.object(a), s.object(b)) else {
         return false;
     };
     if x.zone != y.zone {
@@ -198,10 +254,7 @@ fn interchangeable(s: &GameState, a: &ManaSourceOption, b: &ManaSourceOption) ->
         o.counter_timestamps.clear();
         o
     };
-    let (Some(cx), Some(cy)) = (
-        s.characteristics_arc(a.object),
-        s.characteristics_arc(b.object),
-    ) else {
+    let (Some(cx), Some(cy)) = (s.characteristics_arc(a), s.characteristics_arc(b)) else {
         return false;
     };
     if cx.types.contains(&CardType::Creature) || cy.types.contains(&CardType::Creature) {
@@ -216,87 +269,403 @@ fn interchangeable(s: &GameState, a: &ManaSourceOption, b: &ManaSourceOption) ->
     };
     cx == cy
         && anon(x) == anon(y)
-        && !attached(a.object)
-        && !attached(b.object)
+        && !attached(a)
+        && !attached(b)
         && s.continuous_effects
             .iter()
-            .all(|e| e.affected.contains(&a.object) == e.affected.contains(&b.object))
-}
-
-/// The classes of `sources` (each source's class is the first source it's
-/// interchangeable with).
-fn classes(s: &GameState, sources: &[ManaSourceOption]) -> Vec<usize> {
-    (0..sources.len())
-        .map(|i| {
-            (0..i)
-                .find(|&j| interchangeable(s, &sources[i], &sources[j]))
-                .unwrap_or(i)
-        })
-        .collect()
+            .all(|e| e.affected.contains(&a) == e.affected.contains(&b))
 }
 
 /// A player's mana sources in a state, sorted into classes of
-/// interchangeable ones, with each one's ways to be activated.
+/// interchangeable objects, with each one's ways to be activated.
 pub struct Sources {
     pub sources: Vec<ManaSourceOption>,
-    /// Per class: its first source, and its members in order.
-    pub class_members: Vec<(usize, Vec<usize>)>,
+    classes: Vec<Class>,
     vars: Vec<Vec<Variant>>,
     /// The mana each source adds when activated on its own now, measured
-    /// (triggered mana abilities included); `None` if not known.
+    /// (triggered mana abilities included), less what it costs; `None` if
+    /// not known.
     amounts: Vec<Option<usize>>,
+    /// The mana each source's own cost takes, as its text says.
+    takes: Vec<u32>,
+    /// By source and variant, `s` after it's activated on its own, once
+    /// that's asked (`alone`).
+    alone: Vec<Vec<OnceCell<Option<Alone>>>>,
+    read: Read,
+}
+
+/// The state after a source is activated on its own.
+struct Alone {
+    after: GameState,
+    /// That took no mana.
+    free: bool,
+}
+
+/// What may be read later of how mana was made and spent.
+#[derive(Clone, Copy, Debug)]
+pub struct Read {
+    /// The types or sources of the mana spent.
+    pub types: bool,
+    /// The events of this turn of these kinds.
+    pub events: Kinds,
+}
+
+/// Interchangeable objects that have mana abilities.
+struct Class {
+    /// Each object's sources, in the order of its abilities.
+    members: Vec<Vec<usize>>,
+    /// Every way a payment may use one of them.
+    uses: Vec<Use>,
+    /// By how many sources: the ways to use members for so many in all (a
+    /// multiset of `uses`, the members taken in order).
+    picks: Vec<OnceCell<Vec<Vec<usize>>>>,
+    /// What each of `uses` adds, worked out when needed (`Sources::adds`).
+    adds: OnceCell<Vec<Adds>>,
+}
+
+/// Some of an object's sources, in the order they're activated: which of
+/// them, and the variant of each.
+type Use = Vec<(usize, usize)>;
+
+/// The type of each mana a source adds and whether it's from a snow source,
+/// and the state after with the types left out.
+type Typeless = (Vec<(ManaType, bool)>, GameState);
+
+/// What a use of an object adds to the pool.
+struct Adds {
+    /// The type of each mana and whether it's from a snow source, when that's
+    /// known.
+    types: Option<Vec<(ManaType, bool)>>,
+    /// The first of the class's uses that differs from it in nothing but the
+    /// types.
+    kind: usize,
+    /// An earlier one differs in nothing at all, as when a land's own ability
+    /// is also one its type gives it (rule 305.6).
+    again: bool,
+}
+
+impl Class {
+    /// The most sources a payment may use of its members.
+    fn most(&self) -> usize {
+        self.uses.iter().map(Vec::len).max().unwrap_or(0) * self.members.len()
+    }
+
+    /// The ways to use its members for `size` sources in all (at most
+    /// `most`).
+    fn picks(&self, size: usize) -> &[Vec<usize>] {
+        fn from(
+            class: &Class,
+            u: usize,
+            size: usize,
+            now: &mut Vec<usize>,
+            out: &mut Vec<Vec<usize>>,
+        ) {
+            if size == 0 {
+                out.push(now.clone());
+                return;
+            }
+            if now.len() == class.members.len() {
+                return;
+            }
+            for (i, used) in class.uses.iter().enumerate().skip(u) {
+                if used.len() <= size {
+                    now.push(i);
+                    from(class, i, size - used.len(), now, out);
+                    now.pop();
+                }
+            }
+        }
+        self.picks[size].get_or_init(|| {
+            let mut out = vec![];
+            from(self, 0, size, &mut vec![], &mut out);
+            out
+        })
+    }
+
+    /// Whether leaving some sources out of `more` (a pick) can give `fewer`:
+    /// each use in `fewer` is part of one in `more`, each of another.
+    fn covers(&self, more: &[usize], fewer: &[usize]) -> bool {
+        let Some((first, fewer)) = fewer.split_first() else {
+            return true;
+        };
+        let part = |m: usize| {
+            m == *first
+                || self.uses[*first]
+                    .iter()
+                    .all(|one| self.uses[m].contains(one))
+        };
+        (0..more.len()).any(|i| {
+            part(more[i]) && {
+                let mut more = more.to_vec();
+                more.remove(i);
+                self.covers(&more, fewer)
+            }
+        })
+    }
+}
+
+/// Every way to use the sources `of` one object for a payment: any of them
+/// that aren't two that tap it (rule 602.2b), in any order (one may be to
+/// sacrifice it).
+fn uses(
+    s: &GameState,
+    sources: &[ManaSourceOption],
+    vars: &[Vec<Variant>],
+    of: &[usize],
+) -> Vec<Use> {
+    let taps = |i: usize| {
+        let src = &sources[of[i]];
+        let abilities = s.ability_list(src.object);
+        matches!(&abilities[src.ability], Ability::Activated(a) if a.costs.contains(&Cost::Tap))
+    };
+    let taps: Vec<bool> = (0..of.len()).map(taps).collect();
+    let mut out: Vec<Use> = vec![];
+    let mut last: Vec<Use> = vec![vec![]];
+    while !last.is_empty() {
+        let mut next = vec![];
+        for used in &last {
+            for i in 0..of.len() {
+                if used.iter().any(|&(u, _)| u == i || (taps[u] && taps[i])) {
+                    continue;
+                }
+                next.extend((0..vars[of[i]].len()).map(|v| {
+                    let mut used = used.clone();
+                    used.push((i, v));
+                    used
+                }));
+            }
+        }
+        out.extend(next.iter().cloned());
+        last = next;
+    }
+    out
 }
 
 impl Sources {
-    pub fn of(s: &GameState, player: mtg_engine_core::PlayerId, gaps: &mut Gaps) -> Sources {
+    /// `player`'s in `s`.
+    pub fn of(s: &GameState, player: PlayerId, read: Read, gaps: &mut Gaps) -> Sources {
         s.with_layers(|| {
             let sources = mana_sources(s, player);
-            let class = classes(s, &sources);
             let vars: Vec<Vec<Variant>> = sources
                 .iter()
                 .map(|m| variants(s, player, m, gaps))
                 .collect();
-            let mut class_members: Vec<(usize, Vec<usize>)> = vec![];
-            for (i, &c) in class.iter().enumerate() {
-                match class_members.iter_mut().find(|(k, _)| *k == c) {
-                    Some((_, m)) => m.push(i),
-                    None => class_members.push((c, vec![i])),
+            let mut objects: Vec<Vec<usize>> = vec![];
+            for (i, src) in sources.iter().enumerate() {
+                match objects.last_mut() {
+                    Some(o) if sources[o[0]].object == src.object => o.push(i),
+                    _ => objects.push(vec![i]),
                 }
             }
-            // Measured once per class (its members are interchangeable).
-            let mut amounts: Vec<Option<usize>> = vec![None; sources.len()];
-            let pool = s.player(player).mana_pool.total() as usize;
-            for (first, members) in &class_members {
-                let src = &sources[*first];
-                let Some(v) = vars[*first].first() else {
+            let mut members: Vec<Vec<Vec<usize>>> = vec![];
+            for o in objects {
+                let of = |o: &[usize]| -> Vec<&ManaSourceOption> {
+                    o.iter().map(|&i| &sources[i]).collect()
+                };
+                let these = of(&o);
+                match members
+                    .iter_mut()
+                    .find(|m| interchangeable(s, &these, &of(&m[0])))
+                {
+                    Some(m) => m.push(o),
+                    None => members.push(vec![o]),
+                }
+            }
+            let takes: Vec<u32> = sources.iter().map(|m| mana_taken_by(s, m)).collect();
+            // A mana ability whose own cost names objects ("Sacrifice a
+            // creature: Add ...", `ManaSource::costs`) is only activated
+            // beforehand (`moves::floats`), never tried in a payment; and so
+            // is one that takes mana itself where there is a beforehand, with
+            // each mana that could pay for it.
+            let beforehand = s.pending.is_none() && s.priority == Some(player);
+            let left_out = |i: usize| sources[i].names_objects() || (beforehand && takes[i] > 0);
+            let classes = members
+                .into_iter()
+                .map(|members| {
+                    let mut uses = uses(s, &sources, &vars, &members[0]);
+                    uses.retain(|u| !u.iter().any(|&(i, _)| left_out(members[0][i])));
+                    let mut class = Class {
+                        members,
+                        uses,
+                        picks: vec![],
+                        adds: OnceCell::new(),
+                    };
+                    class.picks = vec![OnceCell::new(); class.most() + 1];
+                    class
+                })
+                .collect();
+            let alone = vars
+                .iter()
+                .map(|v| v.iter().map(|_| OnceCell::new()).collect())
+                .collect();
+            let mut srcs = Sources {
+                amounts: vec![None; sources.len()],
+                sources,
+                classes,
+                vars,
+                takes,
+                alone,
+                read,
+            };
+            srcs.measure(s, player);
+            srcs
+        })
+    }
+
+    /// Works out `amounts`, once per class (its members are interchangeable).
+    fn measure(&mut self, s: &GameState, player: PlayerId) {
+        let total = |s: &GameState| s.player(player).mana_pool.total() as usize;
+        let mut amounts = vec![None; self.sources.len()];
+        for class in &self.classes {
+            for (k, &first) in class.members[0].iter().enumerate() {
+                let Some(v) = self.vars[first].first() else {
                     continue;
                 };
-                let a = GameAction::activate(player, src.object, src.ability)
-                    .mana_choice(v.mana_choice)
-                    .payment(Payment {
-                        additional: v.extra.clone(),
-                        ..Payment::default()
-                    })
-                    .build();
-                let measured = apply(s, a, &flags())
-                    .ok()
-                    .filter(|after| after.pending.is_none())
-                    .map(|after| {
-                        (after.player(player).mana_pool.total() as usize).saturating_sub(pool)
-                    });
-                // A source whose activation alone can't be measured (it has
-                // other costs to pay) is unknown.
-                for &m in members {
-                    amounts[m] = measured.filter(|n| *n > 0);
+                let measured = self
+                    .alone(s, player, first, 0)
+                    .map(|alone| total(&alone.after).saturating_sub(total(s)))
+                    .filter(|n| *n > 0);
+                // One that takes mana itself adds what's left of it, at
+                // most. (Any other whose activation alone can't be measured
+                // is unknown.)
+                let measured = measured.or_else(|| {
+                    let rich = rich(s, player);
+                    let alone = activated(&rich, player, &self.sources[first], v)?;
+                    Some(total(&alone.after).saturating_sub(total(&rich)))
+                });
+                for m in &class.members {
+                    amounts[m[k]] = measured;
                 }
             }
-            Sources {
-                sources,
-                class_members,
-                vars,
-                amounts,
+        }
+        self.amounts = amounts;
+    }
+
+    /// `s`, the state they're the sources in, after source `i` is activated
+    /// on its own in its `v`th way, if that asks nothing.
+    fn alone(&self, s: &GameState, player: PlayerId, i: usize, v: usize) -> Option<&Alone> {
+        self.alone[i][v]
+            .get_or_init(|| activated(s, player, &self.sources[i], &self.vars[i][v]))
+            .as_ref()
+    }
+
+    /// The same, if it also took no mana: then there's no other way to pay
+    /// for it.
+    pub fn for_free(
+        &self,
+        s: &GameState,
+        player: PlayerId,
+        i: usize,
+        v: usize,
+    ) -> Option<&GameState> {
+        let alone = self.alone(s, player, i, v)?;
+        alone.free.then_some(&alone.after)
+    }
+
+    /// Whether activating source `i` takes mana.
+    pub fn takes_mana(&self, i: usize) -> bool {
+        self.takes[i] > 0
+    }
+
+    /// One object's sources of each class of interchangeable ones.
+    pub fn distinct(&self) -> impl Iterator<Item = usize> {
+        self.classes
+            .iter()
+            .flat_map(|c| c.members[0].iter().copied())
+    }
+
+    /// What each use of a member of `class` adds: each activated on its own
+    /// in `s`, the state they're the sources in.
+    fn adds<'a>(&self, s: &GameState, player: PlayerId, class: &'a Class) -> &'a [Adds] {
+        class.adds.get_or_init(|| {
+            let units = s.player(player).mana_pool.units.len();
+            let events = s.history.this_turn.len();
+            // Of each source alone, by variant: the types, and the state
+            // after as if all the mana added were colorless, with what's new
+            // in the turn's history if it may be read.
+            let alone: Vec<Vec<Option<Typeless>>> = class.members[0]
+                .iter()
+                .map(|&i| {
+                    let after = |v| {
+                        // (What one adds that takes mana itself depends on
+                        // what the pool holds by then.)
+                        let mut after = self.for_free(s, player, i, v)?.clone();
+                        after.log = s.log.clone();
+                        let new = &after.history.this_turn.unnoted()[events..];
+                        if !new.iter().any(|e| self.read.events.has(e.kind())) {
+                            after.history = s.history.clone();
+                        }
+                        let pool = &mut after.players[player.0 as usize].mana_pool;
+                        let added = types_of(&pool.units[units..]);
+                        for unit in &mut pool.units[units..] {
+                            unit.kind = ManaType::Colorless;
+                        }
+                        Some((added, after))
+                    };
+                    (0..self.vars[i].len()).map(after).collect()
+                })
+                .collect();
+            let of = |&(i, v): &(usize, usize)| alone[i][v].as_ref();
+            let state = |used: &Use| match used[..] {
+                [one] => of(&one).map(|(_, after)| after),
+                _ => None,
+            };
+            let kind = |u: usize| {
+                let this = state(&class.uses[u])?;
+                (0..u).find(|&k| state(&class.uses[k]).is_some_and(|other| other == this))
+            };
+            let mut adds: Vec<Adds> = vec![];
+            for (u, used) in class.uses.iter().enumerate() {
+                let types: Option<Vec<_>> = used
+                    .iter()
+                    .map(|one| of(one).map(|(types, _)| types.clone()))
+                    .collect();
+                let types = types.map(|types| types.concat());
+                let kind = kind(u);
+                let same = |a: &Adds| Some(a.kind) == kind && a.types == types;
+                adds.push(Adds {
+                    again: adds.iter().any(same),
+                    types,
+                    kind: kind.unwrap_or(u),
+                });
             }
+            adds
         })
+    }
+
+    /// The mana `used` (a use of a class whose first member is `member`) adds.
+    fn amount(&self, member: &[usize], used: &Use) -> Option<usize> {
+        used.iter().map(|&(i, _)| self.amounts[member[i]]).sum()
+    }
+
+    /// The most mana a payment can use: the pool's, and every source's it
+    /// may name. `None` if that isn't known, or some source's own cost names
+    /// objects (`payments` leaves it out, and says so).
+    pub fn most_mana(&self, s: &GameState, player: PlayerId) -> Option<usize> {
+        if self.sources.iter().any(ManaSourceOption::names_objects) {
+            return None;
+        }
+        let pool = s.player(player).mana_pool.total() as usize;
+        self.classes.iter().try_fold(pool, |sum, class| {
+            let mut most = 0;
+            for used in &class.uses {
+                most = most.max(self.amount(&class.members[0], used)?);
+            }
+            Some(sum + most * class.members.len())
+        })
+    }
+
+    /// Whether `action`, a cast whose targets may still be missing, costs
+    /// more mana than there is, whatever its targets.
+    pub fn too_costly(&self, s: &GameState, action: &GameAction, taken: &ManaTaken) -> bool {
+        let Some(cost) = taken.casting else {
+            return false;
+        };
+        !cost.by_targets
+            && cost.payable_with_life == 0
+            && self
+                .most_mana(s, action.player())
+                .is_some_and(|most| most < cost.mana as usize)
     }
 
     /// Each way to activate source `i`: the mana it adds when it chooses,
@@ -309,34 +678,67 @@ impl Sources {
     }
 }
 
+/// The mana that `src`'s own cost takes, as its text says.
+fn mana_taken_by(s: &GameState, src: &ManaSourceOption) -> u32 {
+    let abilities = s.ability_list(src.object);
+    let Ability::Activated(ability) = &abilities[src.ability] else {
+        return 0;
+    };
+    let mana = |cost: &Cost| match cost {
+        Cost::Mana(mana) => mana.mana_value(),
+        _ => 0,
+    };
+    ability.costs.iter().map(mana).sum()
+}
+
+/// `s` after `src` is activated on its own, in the way `v`, if that asks
+/// nothing.
+fn activated(
+    s: &GameState,
+    player: PlayerId,
+    src: &ManaSourceOption,
+    v: &Variant,
+) -> Option<Alone> {
+    let a = GameAction::activate(player, src.object, src.ability)
+        .mana_choice(v.mana_choice)
+        .payment(Payment {
+            additional: v.extra.clone(),
+            ..Payment::default()
+        })
+        .build();
+    let (after, taken) = mana_taken(|| apply(s, a, &flags()));
+    let none = ManaNeeded {
+        least: 0,
+        exactly: true,
+    };
+    Some(Alone {
+        after: after.ok().filter(|after| after.pending.is_none())?,
+        free: taken.paid == Some(none),
+    })
+}
+
 /// Every distinct payment for `action` (whose other choices are set): the
 /// actions `apply` accepts, with the states it returns. The symbols of its
 /// cost that may be paid with 2 life (rule 107.4f) are paid so in every way.
-/// `srcs`: the acting player's sources in `s`.
+/// `srcs`: the acting player's sources in `s`. `cost`: what's known of the
+/// cost of the spell it casts, whatever its targets.
 pub fn payments(
     s: &GameState,
     srcs: &Sources,
     action: &GameAction,
+    cost: Option<&CastingCost>,
     gaps: &mut Gaps,
 ) -> Vec<(GameAction, GameState)> {
     let _t = crate::prof::time(9);
     let player = action.player();
     let sources = &srcs.sources;
-    // A mana ability whose own cost names objects ("Sacrifice a creature: Add
-    // ...", `ManaSource::costs`) is only activated beforehand
-    // (`moves::floats`), never tried here.
-    let class_members: &Vec<(usize, Vec<usize>)> = &srcs
-        .class_members
-        .iter()
-        .filter(|(first, _)| !sources[*first].names_objects())
-        .cloned()
-        .collect();
-    let left_out = class_members.len() < srcs.class_members.len();
-    let vars = &srcs.vars;
+    let classes = &srcs.classes;
+    let left_out = sources.iter().any(ManaSourceOption::names_objects);
     let pool_total = s.player(player).mana_pool.total() as usize;
-    // The mana each source adds (None: not known in advance).
-    let amount = |i: usize| -> Option<usize> { srcs.amounts[i] };
-    let payable = life_payable_symbols(s, action);
+    let payable = match cost {
+        Some(c) if !c.by_targets && c.payable_with_life == 0 => vec![],
+        _ => life_payable_symbols(s, action),
+    };
     let lifes = life_choices(&payable);
     let mut out: Vec<(GameAction, GameState)> = vec![];
     // With no mana and nothing to make any, what's payable needs none.
@@ -351,16 +753,51 @@ pub fn payments(
         }
         return out;
     }
+    let most_mana = srcs.most_mana(s, player);
     let mut needs: Vec<Option<usize>> = vec![];
     let mut tried = 0;
     for life in &lifes {
         let a0 = paying_life_for(action, life, &payable);
-        // The mana the costs need, found by paying from a pool holding plenty
-        // of every type. A refusal there for any reason but the payment
-        // means no payment makes the action legal.
-        let needed = {
-            let _t = crate::prof::time(14);
-            mana_needed(s, &a0)
+        // First with no source tapped. A refusal for any reason but the
+        // payment, or for more mana than there is, means no payment makes
+        // the action legal.
+        let (unaided, taken) = unaided(s, &a0);
+        let hopeless = match &unaided {
+            Ok(_) => false,
+            Err(e) if !is_unpaid(e) => matches!(
+                a0,
+                GameAction::CastSpell { .. } | GameAction::ActivateAbility { .. }
+            ),
+            Err(_) => most_mana
+                .zip(taken.short_of.as_ref())
+                .is_some_and(|(most, short)| most < short.fewest()),
+        };
+        if hopeless {
+            needs.push(Some(usize::MAX));
+            continue;
+        }
+        // The mana the costs need: known from that try if they take one
+        // number of mana, whichever pays (a spell's mana is paid at once, so
+        // what the pool fell short of is all of it); else found by paying
+        // from a pool holding plenty of every type.
+        let cost = taken
+            .short_of
+            .filter(|_| matches!(a0, GameAction::CastSpell { .. }));
+        let known = match (&unaided, &cost) {
+            (Ok(_), _) => taken
+                .paid
+                .filter(|paid| paid.exactly)
+                .map(|paid| paid.least as usize),
+            (Err(_), Some(cost)) if cost.takes_a_fixed_number() => Some(cost.fewest()),
+            _ => None,
+        };
+        let mut unaided = Some(unaided);
+        let needed = match known {
+            Some(n) => Ok(n),
+            None => {
+                let _t = crate::prof::time(14);
+                mana_needed(s, &a0)
+            }
         };
         let needed = match needed {
             Ok(n) => Some(n),
@@ -375,80 +812,101 @@ pub fn payments(
             gaps.add("mana ability whose cost names objects, while paying (beforehand only)");
         }
         // A minimal payment taps at most as many sources as the mana the
-        // cost needs (each source pays at least one of it, or it could be
-        // left out).
-        let most = needed.map_or(sources.len(), |n| n.min(sources.len()));
-        if std::env::var("SOLVER_DEBUG_PAY").is_ok() {
-            eprintln!(
-                "debug pay: pool {pool_total} needed {needed:?}, most {most}, sources {:?}, classes {:?}",
-                sources
-                    .iter()
-                    .map(|m| (m.object.0, m.produces.clone(), m.options.clone()))
-                    .collect::<Vec<_>>(),
-                class_members
-            );
-        }
+        // cost needs, and the sources' own costs: each source pays at least
+        // one of it, or it could be left out.
+        let own: u32 = srcs.takes.iter().sum();
+        let most = needed.map_or(sources.len(), |n| (n + own as usize).min(sources.len()));
+        let pool: Vec<(ManaType, bool)> = types_of(&s.player(player).mana_pool.units);
+        // How many of each class are used in the payments found that leave no
+        // mana over, by kind (`Adds::kind`): one with other types is no other
+        // payment.
+        let mut spent: Vec<Vec<Vec<usize>>> = vec![];
         let mut found: Vec<Vec<Vec<usize>>> = vec![];
         let mut stop = false;
         for size in 0..=most {
-            let mut picks: Vec<Vec<usize>> = vec![];
-            enumerate(
-                class_members,
-                vars,
-                0,
-                size,
-                &mut picks,
-                &mut |combo: &[Vec<usize>]| {
-                    if stop {
-                        return;
-                    }
-                    // Not enough mana in all: can't pay.
-                    if let Some(n) = needed {
-                        let mut total = Some(pool_total);
-                        for (j, pick) in combo.iter().enumerate() {
-                            let members = &class_members[j].1;
-                            for &m in members.iter().take(pick.len()) {
-                                total = match (total, amount(m)) {
-                                    (Some(t), Some(a)) => Some(t + a),
-                                    _ => None,
-                                };
-                            }
-                        }
-                        if total.is_some_and(|t| t < n) {
-                            return;
-                        }
-                    }
-                    let cc: Vec<Vec<usize>> = combo
+            let mut picks: Vec<&[usize]> = vec![];
+            enumerate(classes, size, &mut picks, &mut |combo: &[&[usize]]| {
+                if stop {
+                    return;
+                }
+                let used = || {
+                    classes
                         .iter()
-                        .enumerate()
-                        .map(|(j, p)| {
-                            let mut v = vec![0; vars[class_members[j].0].len()];
-                            for &i in p {
-                                v[i] += 1;
-                            }
-                            v
+                        .zip(combo)
+                        .flat_map(|(class, pick)| pick.iter().map(move |&u| (class, u)))
+                };
+                let again = |(class, u): (&Class, usize)| {
+                    class.members[0].len() > 1 && srcs.adds(s, player, class)[u].again
+                };
+                if used().any(again) {
+                    return;
+                }
+                // Not enough mana in all: can't pay.
+                let mut left_over = true;
+                if let Some(n) = needed {
+                    let total = used().try_fold(pool_total, |total, (class, u)| {
+                        Some(total + srcs.amount(&class.members[0], &class.uses[u])?)
+                    });
+                    if total.is_some_and(|t| t < n) {
+                        return;
+                    }
+                    left_over = total != Some(n);
+                }
+                // Nor with mana of the wrong types.
+                if let Some(cost) = &cost {
+                    let mana = used().try_fold(pool.clone(), |mut mana, (class, u)| {
+                        mana.extend(srcs.adds(s, player, class)[u].types.as_ref()?);
+                        Some(mana)
+                    });
+                    let mana: Option<Vec<MaySpend>> = mana.map(|mana| {
+                        mana.into_iter()
+                            .map(|(kind, snow)| cost.may_spend(kind, snow))
+                            .collect()
+                    });
+                    if mana.is_some_and(|mana| !cost.could_be_paid_with(&mana, &[], 0, 0)) {
+                        return;
+                    }
+                }
+                if found.iter().any(|f| {
+                    let mut classes = classes.iter().zip(combo).zip(f);
+                    classes.all(|((class, more), fewer)| class.covers(more, fewer))
+                }) {
+                    return;
+                }
+                let this: Vec<Vec<usize>> = combo.iter().map(|pick| pick.to_vec()).collect();
+                let by_types = !left_over
+                    && !srcs.read.types
+                    && cost.as_ref().is_some_and(UnpaidMana::spends_as_is);
+                let kinds: Vec<Vec<usize>> = match by_types {
+                    false => vec![],
+                    true => classes
+                        .iter()
+                        .zip(combo)
+                        .map(|(class, pick)| {
+                            let kind = |&u: &usize| srcs.adds(s, player, class)[u].kind;
+                            let mut kinds: Vec<usize> = pick.iter().map(kind).collect();
+                            kinds.sort_unstable();
+                            kinds
                         })
-                        .collect();
-                    if found.iter().any(|f| {
-                        f.iter()
-                            .zip(&cc)
-                            .all(|(fv, cv)| fv.iter().zip(cv).all(|(a, b)| a <= b))
-                    }) {
-                        return;
-                    }
-                    tried += 1;
-                    if tried > MAX_TRIED {
-                        stop = true;
-                        return;
-                    }
-                    let mut a = a0.clone();
-                    let p = payment_mut(&mut a).expect("an action with a payment");
-                    p.mana_sources.clear();
-                    for (j, pick) in combo.iter().enumerate() {
-                        let members = &class_members[j].1;
-                        for (k, &v) in pick.iter().enumerate() {
-                            let src = &sources[members[k]];
-                            let var = &vars[class_members[j].0][v];
+                        .collect(),
+                };
+                if by_types && spent.contains(&kinds) {
+                    found.push(this);
+                    return;
+                }
+                tried += 1;
+                if tried > MAX_TRIED {
+                    stop = true;
+                    return;
+                }
+                let mut a = a0.clone();
+                let p = payment_mut(&mut a).expect("an action with a payment");
+                p.mana_sources.clear();
+                for (class, pick) in classes.iter().zip(combo) {
+                    for (member, &u) in class.members.iter().zip(*pick) {
+                        for &(i, v) in &class.uses[u] {
+                            let src = &sources[member[i]];
+                            let var = &srcs.vars[class.members[0][i]][v];
                             p.mana_sources.push(ManaSource::new(
                                 src.object,
                                 src.ability,
@@ -459,34 +917,40 @@ pub fn payments(
                                 .extend(var.extra.iter().map(|e| renamed(e, src.object)));
                         }
                     }
-                    match apply(s, a.clone(), &flags()) {
-                        Ok(after) => {
-                            found.push(cc);
-                            // Mana left over: which of the pool's units pay is
-                            // the player's choice too (rule 106.4), each
-                            // distinct choice by unit content.
-                            if let Some(n) = needed {
-                                for (b, after_b) in pool_choices(s, &a, n) {
-                                    out.push((b, after_b));
-                                }
-                            }
-                            out.push((a, after));
-                        }
-                        Err(e) => {
-                            if std::env::var("SOLVER_DEBUG_PAY").is_ok() {
-                                eprintln!(
-                                    "debug pay: {:?} -> {e}",
-                                    payment_mut(&mut a.clone()).map(|p| p
-                                        .mana_sources
-                                        .iter()
-                                        .map(|m| m.source.0)
-                                        .collect::<Vec<_>>())
-                                );
-                            }
+                }
+                // Those that take mana themselves once the others made it.
+                p.mana_sources.sort_by_key(|m| {
+                    let is =
+                        |src: &ManaSourceOption| (src.object, src.ability) == (m.source, m.ability);
+                    sources.iter().position(is).map(|i| srcs.takes[i])
+                });
+                let taking = used().flat_map(|(class, u)| {
+                    let member = &class.members[0];
+                    class.uses[u].iter().map(|&(i, _)| srcs.takes[member[i]])
+                });
+                if taking.filter(|&takes| takes > 0).count() > 1 {
+                    gaps.add("mana abilities that take mana, while paying (one order)");
+                }
+                let tried = match unaided.take_if(|_| size == 0) {
+                    Some(unaided) => unaided,
+                    None => apply(s, a.clone(), &flags()),
+                };
+                if let Ok(after) = tried {
+                    found.push(this);
+                    if by_types {
+                        spent.push(kinds);
+                    }
+                    // Mana left over: which of the pool's units pay is
+                    // the player's choice too (rule 106.4), each
+                    // distinct choice by unit content.
+                    if let Some(n) = needed {
+                        for (b, after_b) in pool_choices(s, &a, n, srcs.read.types) {
+                            out.push((b, after_b));
                         }
                     }
-                },
-            );
+                    out.push((a, after));
+                }
+            });
             if stop {
                 gaps.add(format!(
                     "over {MAX_TRIED} candidate payments for one action"
@@ -499,13 +963,7 @@ pub fn payments(
     // source tapped.
     let pool = &s.player(player).mana_pool;
     if !pool.units.is_empty() {
-        let mut kinds: Vec<(usize, Vec<usize>)> = vec![];
-        for (i, u) in pool.units.iter().enumerate() {
-            match kinds.iter_mut().find(|(k, _)| pool.units[*k] == *u) {
-                Some((_, v)) => v.push(i),
-                None => kinds.push((i, vec![i])),
-            }
-        }
+        let kinds = kinds(&pool.units, srcs.read.types);
         if kinds.len() > 1 {
             let picks: Vec<Vec<usize>> =
                 kinds.iter().map(|(_, v)| (0..=v.len()).collect()).collect();
@@ -540,7 +998,12 @@ pub fn payments(
 /// other choice of the units that pay its `needed` mana, when its sources
 /// leave mana over and the pool then holds units of two or more kinds: the
 /// pool the sources make is found by activating them in order on a copy.
-fn pool_choices(s: &GameState, paid: &GameAction, needed: usize) -> Vec<(GameAction, GameState)> {
+fn pool_choices(
+    s: &GameState,
+    paid: &GameAction,
+    needed: usize,
+    types_read: bool,
+) -> Vec<(GameAction, GameState)> {
     let mut a = paid.clone();
     let Some(p) = payment_mut(&mut a) else {
         return vec![];
@@ -582,13 +1045,7 @@ fn pool_choices(s: &GameState, paid: &GameAction, needed: usize) -> Vec<(GameAct
     if units.len() <= needed {
         return vec![];
     }
-    let mut kinds: Vec<(usize, Vec<usize>)> = vec![];
-    for (i, u) in units.iter().enumerate() {
-        match kinds.iter_mut().find(|(k, _)| units[*k] == *u) {
-            Some((_, v)) => v.push(i),
-            None => kinds.push((i, vec![i])),
-        }
-    }
+    let kinds = kinds(units, types_read);
     if kinds.len() < 2 {
         return vec![];
     }
@@ -612,45 +1069,67 @@ fn pool_choices(s: &GameState, paid: &GameAction, needed: usize) -> Vec<(GameAct
     out
 }
 
-/// Every pick of `size` sources in all, class by class from `j`: for each
-/// class, a multiset of its variants (its first members, in order).
-fn enumerate(
-    classes: &[(usize, Vec<usize>)],
-    vars: &[Vec<Variant>],
-    j: usize,
+/// Every way to use `size` sources in all: a pick of each class's
+/// (`Class::picks`), after those in `picks`.
+fn enumerate<'a>(
+    classes: &'a [Class],
     size: usize,
-    picks: &mut Vec<Vec<usize>>,
-    f: &mut dyn FnMut(&[Vec<usize>]),
+    picks: &mut Vec<&'a [usize]>,
+    f: &mut dyn FnMut(&[&'a [usize]]),
 ) {
-    if j == classes.len() {
+    let Some(class) = classes.get(picks.len()) else {
         if size == 0 {
             f(picks);
         }
         return;
-    }
-    let (first, members) = &classes[j];
-    let rest: usize = classes[j + 1..].iter().map(|(_, m)| m.len()).sum();
-    for k in 0..=members.len().min(size) {
-        if size - k > rest {
-            continue;
-        }
-        for m in multisets(vars[*first].len(), k) {
-            picks.push(m);
-            enumerate(classes, vars, j + 1, size - k, picks, f);
+    };
+    let rest: usize = classes[picks.len() + 1..].iter().map(Class::most).sum();
+    for here in size.saturating_sub(rest)..=size.min(class.most()) {
+        for pick in class.picks(here) {
+            picks.push(pick);
+            enumerate(classes, size - here, picks, f);
             picks.pop();
         }
     }
 }
 
-/// `action` tried with a pool holding plenty of every type of mana: the
-/// mana it spends, or the engine's refusal.
-pub fn probe(s: &GameState, action: &GameAction) -> Result<usize, mtg_engine_core::InvalidAction> {
+/// `action` tried with what's in the pool, and what that told of the mana
+/// it takes.
+pub fn unaided(
+    s: &GameState,
+    action: &GameAction,
+) -> (Result<GameState, InvalidAction>, ManaTaken) {
+    let mut a = action.clone();
+    if let Some(p) = payment_mut(&mut a) {
+        p.mana_sources.clear();
+        p.pool = None;
+    }
+    mana_taken(|| apply(s, a, &flags()))
+}
+
+/// Whether an action was refused for its payment.
+fn is_unpaid(e: &InvalidAction) -> bool {
+    matches!(
+        e,
+        InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. }
+    )
+}
+
+/// `s` with plenty of every type of mana in the player's pool.
+fn rich(s: &GameState, player: PlayerId) -> GameState {
     let mut rich = s.clone();
-    let player = action.player();
-    let before: u32 = 40 * ManaType::ALL.len() as u32 + rich.player(player).mana_pool.total();
     for t in ManaType::ALL {
         rich.player_mut(player).mana_pool.add(t, 40);
     }
+    rich
+}
+
+/// `action` tried with a pool holding plenty of every type of mana: the
+/// mana it spends, or the engine's refusal.
+pub fn probe(s: &GameState, action: &GameAction) -> Result<usize, InvalidAction> {
+    let player = action.player();
+    let rich = rich(s, player);
+    let before = rich.player(player).mana_pool.total();
     let mut a = action.clone();
     if let Some(p) = payment_mut(&mut a) {
         p.mana_sources.clear();
@@ -674,10 +1153,7 @@ enum Probe {
 fn mana_needed(s: &GameState, action: &GameAction) -> Result<usize, Probe> {
     match probe(s, action) {
         Ok(n) => Ok(n),
-        Err(
-            mtg_engine_core::InvalidAction::CannotPayCost { .. }
-            | mtg_engine_core::InvalidAction::AlreadyTapped { .. },
-        ) => Err(Probe::Unpaid),
+        Err(e) if is_unpaid(&e) => Err(Probe::Unpaid),
         Err(_) => Err(Probe::Illegal),
     }
 }

@@ -12,10 +12,13 @@
 //! little, and nothing in the engine reads them.
 
 use crate::event::EventKind;
+use crate::ids::ObjectId;
 use crate::object::GameObject;
 use crate::state::GameState;
 use crate::turn::Step;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 /// A set of kinds of event.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -75,6 +78,18 @@ impl Steps {
     }
 }
 
+/// The steps from which the others are told ([`Lookups::not_as_in`]).
+pub const STEPS_TOLD: [Step; 3] = [
+    Step::PrecombatMain,
+    Step::PostcombatMain,
+    Step::CombatDamage,
+];
+
+/// Its place in [`STEPS_TOLD`].
+pub fn step_told(step: Step) -> Option<usize> {
+    STEPS_TOLD.iter().position(|told| *told == step)
+}
+
 /// What was looked up on this thread since it was last taken.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Lookups {
@@ -98,11 +113,17 @@ pub struct Lookups {
     pub resolutions: bool,
     /// Which spell a permanent was (rule 400.7d).
     pub spells_they_were: bool,
-    /// Which step it is, in a main phase: the steps something would have
-    /// gone otherwise in, had it been one of them instead of the precombat
-    /// main phase, and instead of a postcombat one. (Not noted: what a
-    /// main phase only allows, such as casting a sorcery.)
-    pub not_as_in_main: [Steps; 2],
+    /// What an object was in the zone it came from
+    /// ([`GameObject::former_id`]). (Not noted: whether it's what an object
+    /// known already became, [`GameObject::came_from`].)
+    pub former_ids: bool,
+    /// How something that left was ([`crate::departed::Departed`]).
+    pub as_they_left: bool,
+    /// Which step it is, in one of [`STEPS_TOLD`]: the steps something would
+    /// have gone otherwise in, had it been one of them instead of that one.
+    /// (Not noted: what a main phase only allows, such as casting a
+    /// sorcery.)
+    pub not_as_in: [Steps; STEPS_TOLD.len()],
 }
 
 impl Lookups {
@@ -115,7 +136,9 @@ impl Lookups {
         departed: false,
         resolutions: false,
         spells_they_were: false,
-        not_as_in_main: [Steps::NONE; 2],
+        former_ids: false,
+        as_they_left: false,
+        not_as_in: [Steps::NONE; STEPS_TOLD.len()],
     };
     pub const ALL: Lookups = Lookups {
         kinds: Kinds::ALL,
@@ -126,7 +149,9 @@ impl Lookups {
         departed: true,
         resolutions: true,
         spells_they_were: true,
-        not_as_in_main: [Steps::ALL; 2],
+        former_ids: true,
+        as_they_left: true,
+        not_as_in: [Steps::ALL; STEPS_TOLD.len()],
     };
 
     pub fn with(self, other: Lookups) -> Lookups {
@@ -139,7 +164,9 @@ impl Lookups {
             departed: self.departed || other.departed,
             resolutions: self.resolutions || other.resolutions,
             spells_they_were: self.spells_they_were || other.spells_they_were,
-            not_as_in_main: [0, 1].map(|i| self.not_as_in_main[i].with(other.not_as_in_main[i])),
+            former_ids: self.former_ids || other.former_ids,
+            as_they_left: self.as_they_left || other.as_they_left,
+            not_as_in: std::array::from_fn(|i| self.not_as_in[i].with(other.not_as_in[i])),
         }
     }
     /// Whether `other` looked up nothing more than this.
@@ -153,16 +180,31 @@ impl Lookups {
         crate::layers::forget_carried();
         Lookups::take();
     }
-    /// From now on [`since`](crate::this_turn::ThisTurn::since) needs no
-    /// note for this turn's events from the `from`th on: the caller takes
-    /// them all into account.
-    pub fn watch(from: usize) {
-        NEW_FROM.with(|n| n.set(from));
+    /// From now on no note is needed of what `watch` says, nor of the events
+    /// of a turn that begins from now on.
+    pub fn watch(watch: &Watch) {
+        WATCH.with(|n| n.set(WATCHES.fetch_add(1, Ordering::Relaxed)));
+        NEW_FROM.with(|n| n.set(watch.events_from));
+        NEW_OBJECTS_FROM.with(|n| n.set(watch.objects_from));
+        LEFT_OUT.with(|l| l.replace(watch.left_out.clone()));
     }
     /// What was looked up since this was last called; forgets it.
     pub fn take() -> Lookups {
         NOTED.with(|n| n.replace(Lookups::NONE))
     }
+}
+
+/// What the caller of the engine takes into account by itself, so that no
+/// look at it need be noted.
+#[derive(Clone, Debug)]
+pub struct Watch {
+    /// This turn's events from this one on.
+    pub events_from: usize,
+    /// What the objects with ids from this one on were in the zone they
+    /// came from.
+    pub objects_from: ObjectId,
+    /// How the objects that left were, but for these (ascending).
+    pub left_out: Rc<[ObjectId]>,
 }
 
 /// Whether an object has an effect of its own that applies in the layers
@@ -171,9 +213,15 @@ pub fn timed_effects(o: &GameObject) -> bool {
     o.suspected || o.bestowed || crate::layers::has_layer_static(&o.card)
 }
 
+/// The number of the next watch.
+static WATCHES: AtomicU64 = AtomicU64::new(0);
+
 thread_local! {
     static NOTED: Cell<Lookups> = const { Cell::new(Lookups::NONE) };
+    static WATCH: Cell<u64> = Cell::new(WATCHES.fetch_add(1, Ordering::Relaxed));
     static NEW_FROM: Cell<usize> = const { Cell::new(0) };
+    static NEW_OBJECTS_FROM: Cell<ObjectId> = const { Cell::new(ObjectId(0)) };
+    static LEFT_OUT: RefCell<Rc<[ObjectId]>> = RefCell::default();
     static KEEPING: Cell<bool> = const { Cell::new(false) };
 }
 
@@ -181,13 +229,22 @@ fn note(more: Lookups) {
     NOTED.with(|n| n.set(n.get().with(more)));
 }
 
-/// Where the events begin that needn't be noted (`Lookups::watch`).
-pub(crate) fn new_from() -> usize {
+/// Where the events begin that needn't be noted (`Lookups::watch`), of a
+/// turn that began in the watch `began_in`.
+pub(crate) fn new_from(began_in: Option<u64>) -> usize {
     if KEEPING.with(Cell::get) {
         usize::MAX
+    } else if began_in == Some(this_watch()) {
+        0
     } else {
         NEW_FROM.with(Cell::get)
     }
+}
+
+/// The number of the last call of `Lookups::watch` on this thread: no other
+/// call has it, on any thread.
+pub(crate) fn this_watch() -> u64 {
+    WATCH.with(Cell::get)
 }
 
 /// `work_out()`, whose result is kept for later states (the layers'
@@ -259,25 +316,45 @@ pub(crate) fn note_spell_it_was() {
     });
 }
 
+/// What the object `id` was in the zone it came from is looked at.
+pub(crate) fn note_former_id(id: ObjectId) {
+    if id < NEW_OBJECTS_FROM.with(Cell::get) || KEEPING.with(Cell::get) {
+        note(Lookups {
+            former_ids: true,
+            ..Lookups::NONE
+        });
+    }
+}
+
+/// How the object kept under `id` was as it left is looked at.
+pub(crate) fn note_as_it_left(id: ObjectId) {
+    let left_out = || LEFT_OUT.with(|l| l.borrow().binary_search(&id).is_ok());
+    if KEEPING.with(Cell::get) || left_out() {
+        note(Lookups {
+            as_they_left: true,
+            ..Lookups::NONE
+        });
+    }
+}
+
 /// `answer` of the step it is now, noted.
 pub(crate) fn step_now<R: PartialEq>(s: &GameState, answer: impl Fn(Step) -> R) -> R {
     let now = answer(s.turn.step);
-    if s.turn.step.is_main() {
-        let others = Steps::where_so(|step| answer(step) != now);
-        let mut not_as_in_main = [Steps::NONE; 2];
-        not_as_in_main[usize::from(s.turn.step == Step::PostcombatMain)] = others;
+    if let Some(told) = step_told(s.turn.step) {
+        let mut not_as_in = [Steps::NONE; STEPS_TOLD.len()];
+        not_as_in[told] = Steps::where_so(|step| answer(step) != now);
         note(Lookups {
-            not_as_in_main,
+            not_as_in,
             ..Lookups::NONE
         });
     }
     now
 }
 
-/// Whether something was done in a main phase is looked at afterwards.
+/// In which step something was done is looked at afterwards.
 pub(crate) fn note_steps() {
     note(Lookups {
-        not_as_in_main: [Steps::ALL; 2],
+        not_as_in: [Steps::ALL; STEPS_TOLD.len()],
         ..Lookups::NONE
     });
 }

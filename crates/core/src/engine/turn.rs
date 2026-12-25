@@ -497,12 +497,19 @@ fn start_turn(s: &mut GameState, next: PlayerId, turn_rules: Vec<crate::ability:
         .filter(|d| matches!(d.at, crate::state::DelayedAt::WheneverForRestOfGame(_)))
         .map(|d| d.source)
         .collect();
-    s.last_known.retain(|id, was| {
-        referred_to.contains(id) || (remembering.contains(id) && !was.remembered.is_empty())
-    });
+    let remembered: std::collections::BTreeSet<ObjectId> = remembering
+        .into_iter()
+        .filter(|id| {
+            s.last_known
+                .get(id)
+                .is_some_and(|was| !was.remembered.is_empty())
+        })
+        .collect();
+    s.last_known
+        .retain(|id| referred_to.contains(id) || remembered.contains(id));
     // Rule 113.7a: what's noted this turn on last known
     // information (`source_to_note_on`) end with the turn.
-    for lk in s.last_known.values_mut() {
+    for lk in s.last_known.unnoted_mut().values_mut() {
         if !lk.ability_resolutions_this_turn.is_empty()
             || !lk.triggers_fired_this_turn.is_empty()
             || !lk.done_once_this_turn.is_empty()

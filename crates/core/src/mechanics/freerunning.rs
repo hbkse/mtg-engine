@@ -86,10 +86,17 @@ pub(crate) fn instances(abilities: &[Ability]) -> Vec<(&ManaCost, &Vec<Cost>)> {
         .collect()
 }
 
-/// Rule 702.173a: whether `player` may cast `card` for a freerunning cost
-/// now, if it has one.
-pub(crate) fn available(s: &GameState, player: PlayerId, card: ObjectId) -> bool {
-    crate::engine::resolve::condition_holds(s, &Condition::freerunning(), player, Some(card), false)
+/// Rule 702.173a: whether `player` may cast `card`, which has `abilities` as
+/// it's cast, for a freerunning cost now.
+pub(crate) fn available(
+    s: &GameState,
+    player: PlayerId,
+    card: ObjectId,
+    abilities: &[Ability],
+) -> bool {
+    let condition = Condition::freerunning();
+    !instances(abilities).is_empty()
+        && crate::engine::resolve::condition_holds(s, &condition, player, Some(card), false)
 }
 
 /// Rule 702.173a: the freerunning cost (the `instance`-th) replaces the mana
@@ -110,7 +117,7 @@ pub(crate) fn cost(
             reason: crate::i18n::msg!("errors-no-freerunning"),
         });
     };
-    if !available(s, player, card) {
+    if !available(s, player, card, abilities) {
         return Err(InvalidAction::InvalidChoice {
             reason: crate::i18n::msg!("errors-freerunning-condition"),
         });

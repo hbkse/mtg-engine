@@ -7,6 +7,7 @@
 //! serializes, and has the JSON schema of, the value itself.
 
 use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, btree_map};
 use std::fmt;
 use std::ops::{Deref, DerefMut};
 use std::sync::Arc;
@@ -88,6 +89,14 @@ impl<T> FromIterator<T> for Shared<Vec<T>> {
 impl<'a, T> IntoIterator for &'a Shared<Vec<T>> {
     type Item = &'a T;
     type IntoIter = std::slice::Iter<'a, T>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.iter()
+    }
+}
+
+impl<'a, K, V> IntoIterator for &'a Shared<BTreeMap<K, V>> {
+    type Item = (&'a K, &'a V);
+    type IntoIter = btree_map::Iter<'a, K, V>;
     fn into_iter(self) -> Self::IntoIter {
         self.0.iter()
     }

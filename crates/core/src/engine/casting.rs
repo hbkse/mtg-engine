@@ -361,6 +361,7 @@ pub(crate) fn pay_from_pool_from(
             .player_mut(player)
             .mana_pool
             .pay_chosen(cost, x, &usable, &as_though, chosen)
+            .inspect(|_| note_paid(player, cost, x))
             .map_err(|e| InvalidAction::CannotPayCost {
                 reason: e.message(),
             });
@@ -369,6 +370,7 @@ pub(crate) fn pay_from_pool_from(
     s.player_mut(player)
         .mana_pool
         .pay_keeping(cost, x, &usable, &as_though, &keep)
+        .inspect(|_| note_paid(player, cost, x))
         .map_err(|e| {
             note_unpaid(s, player, purpose, cost, has_x, x);
             InvalidAction::CannotPayCost {
@@ -428,6 +430,135 @@ pub(crate) fn with_unpaid<R>(
     let tried = try_it();
     ASKS_UNPAID.replace(asked);
     (tried, UNPAID.replace(before))
+}
+
+/// How much mana pays a cost.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ManaNeeded {
+    /// The fewest that pay it, whatever their types.
+    pub least: u32,
+    /// Whichever pay it, it takes that many (rule 107.4e: a monocolored
+    /// hybrid symbol takes one or two).
+    pub exactly: bool,
+}
+
+impl ManaNeeded {
+    fn of(cost: &ManaCost, x: u32) -> ManaNeeded {
+        ManaNeeded {
+            least: crate::mana::ManaPool::fewest_to_pay(cost, x),
+            exactly: crate::mana::ManaPool::takes_a_fixed_number(cost),
+        }
+    }
+}
+
+/// What the mana pools paid (`with_from_pool`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct FromPool {
+    /// The mana all the costs they paid take, and whose pool paid; `None` if
+    /// none paid any.
+    paid: Option<(PlayerId, ManaNeeded)>,
+    /// Several players' pools paid.
+    shared: bool,
+}
+
+impl FromPool {
+    /// The mana the costs paid take of one player's pool; `None` if several
+    /// players paid.
+    pub(crate) fn paid(self) -> Option<ManaNeeded> {
+        let none = ManaNeeded {
+            least: 0,
+            exactly: true,
+        };
+        (!self.shared).then(|| self.paid.map_or(none, |(_, paid)| paid))
+    }
+}
+
+thread_local! {
+    static FROM_POOL: std::cell::Cell<FromPool> = const {
+        std::cell::Cell::new(FromPool { paid: None, shared: false })
+    };
+}
+
+/// Notes that `player`'s pool paid `cost`.
+fn note_paid(player: PlayerId, cost: &ManaCost, x: u32) {
+    let mut noted = FROM_POOL.get();
+    let cost = ManaNeeded::of(cost, x);
+    noted.paid = Some(match noted.paid {
+        None => (player, cost),
+        Some((by, before)) => {
+            noted.shared |= by != player;
+            let both = ManaNeeded {
+                least: before.least + cost.least,
+                exactly: before.exactly && cost.exactly,
+            };
+            (by, both)
+        }
+    });
+    FROM_POOL.set(noted);
+}
+
+/// `try_it`, and what it paid from the mana pools.
+pub(crate) fn with_from_pool<R>(try_it: impl FnOnce() -> R) -> (R, FromPool) {
+    FROM_POOL.take();
+    let tried = try_it();
+    (tried, FROM_POOL.take())
+}
+
+/// The mana a spell's total cost takes (rule 601.2f), as `casting_cost`
+/// tells it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CastingCost {
+    /// The fewest mana that pay it, whatever their types.
+    pub mana: u32,
+    /// How many of its symbols the player may pay with life instead (rule
+    /// 107.4f); `mana` counts those the payment doesn't.
+    pub payable_with_life: usize,
+    /// Something looked at the spell's targets to determine it, so it may be
+    /// less, or other symbols, with other targets. Otherwise it's the same
+    /// whatever they are, but for generic mana some may add.
+    pub by_targets: bool,
+}
+
+thread_local! {
+    /// What `casting_cost` is told by the cast it tries; `None` when it
+    /// isn't trying one.
+    static COST: std::cell::Cell<Option<Option<CastingCost>>> = const { std::cell::Cell::new(None) };
+    /// Whether what the targets of the spell being cast are was asked since
+    /// its total cost began to be determined.
+    static TARGETS_ASKED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// `try_it` (casting one spell), and the mana that spell's total cost takes
+/// if it got as far as determining it, whether or not it could then be paid
+/// or its targets were legal.
+pub(crate) fn casting_cost<R>(try_it: impl FnOnce() -> R) -> (R, Option<CastingCost>) {
+    COST.set(Some(None));
+    let tried = try_it();
+    (tried, COST.take().flatten())
+}
+
+/// Notes that something asked what the targets of the spell being cast are.
+pub(crate) fn note_targets_asked() {
+    TARGETS_ASKED.set(true);
+}
+
+/// The targets chosen for a spell, as its total cost is determined (rules
+/// 601.2c / 601.2f). Looking at them is noted, for `casting_cost`.
+#[derive(Clone, Copy)]
+struct Announced<'a>(&'a [Target]);
+
+impl<'a> Announced<'a> {
+    fn look(self) -> &'a [Target] {
+        note_targets_asked();
+        self.0
+    }
+    /// For what only ever adds to the cost, and nothing with no targets.
+    fn look_to_add(self) -> &'a [Target] {
+        self.0
+    }
+    fn for_context(self) -> Vec<Option<Target>> {
+        self.look().iter().map(|t| Some(*t)).collect()
+    }
 }
 
 /// Rule 106.6: a mana with the restriction that `ability` of `source` puts on
@@ -2859,8 +2990,7 @@ fn exiled_from_graveyards_since(s: &GameState, since: usize) -> Vec<ObjectId> {
     let is = |id: &ObjectId| {
         moved.contains(id)
             || s.object(*id)
-                .and_then(|o| o.previous_id)
-                .is_some_and(|was| moved.contains(&was))
+                .is_some_and(|o| moved.iter().any(|was| o.came_from(*was)))
     };
     s.exile.iter().copied().filter(is).collect()
 }
@@ -2933,7 +3063,7 @@ fn cost_reduction(
     def: &CardDefinition,
     card: ObjectId,
     player: PlayerId,
-    targets: &[Target],
+    targets: Announced,
     payment: &Payment,
     x: u32,
 ) -> u32 {
@@ -2958,7 +3088,7 @@ fn cost_reduction(
                 let applies = condition.as_ref().is_none_or(|c| {
                     // "if it targets a tapped creature": the chosen targets.
                     let mut ctx = ResolutionContext::new(player, card);
-                    ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+                    ctx.targets = targets.for_context();
                     ctx.x = x;
                     // Rules 601.2b / 601.2f: "if it's bargained": the
                     // optional costs declared before the total cost is
@@ -2983,7 +3113,7 @@ fn cost_reduction(
                 let mut ctx = ResolutionContext::new(player, card);
                 ctx.x = x;
                 ctx.paid_for_cost = named_for_costs(payment);
-                ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+                ctx.targets = targets.for_context();
                 reduction += crate::engine::resolve::amount(s, &ctx, amount).max(0) as u32;
             }
             _ => {}
@@ -3013,6 +3143,7 @@ fn cost_reduction(
         } = st
             && GameState::who_ok(casters, player, controller)
             && targets
+                .look()
                 .iter()
                 .any(|t| target_matches(s, &target, *t, controller, src))
         {
@@ -3108,7 +3239,7 @@ fn static_cost_amount(
     controller: PlayerId,
     src: ObjectId,
     spell: ObjectId,
-    targets: &[Target],
+    targets: Announced,
 ) -> u32 {
     let mut ctx = ResolutionContext::new(controller, src);
     ctx.x = s.object(src).map_or(0, |o| o.x);
@@ -3116,7 +3247,7 @@ fn static_cost_amount(
     // it's applied to ("for each card with the same name as that spell",
     // `Predicate::Affected`).
     ctx.affected = Some(spell);
-    ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+    ctx.targets = targets.for_context();
     crate::engine::resolve::amount(s, &ctx, amount).max(0) as u32
 }
 
@@ -3334,7 +3465,7 @@ fn reduction_per(
                 over: crate::effect::Objects::Matching(filter.clone()),
                 what: crate::effect::Aggregate::Count,
             };
-            amount * static_cost_amount(s, &count, player, source, spell, &[])
+            amount * static_cost_amount(s, &count, player, source, spell, Announced(&[]))
         }
         None => amount,
     }
@@ -3673,7 +3804,7 @@ fn total_cost(
     card: ObjectId,
     player: PlayerId,
     payment: &Payment,
-    targets: &[Target],
+    targets: Announced,
     modes: &[usize],
     x: u32,
     less_this_way: u32,
@@ -3683,7 +3814,8 @@ fn total_cost(
     // them.
     // A spell with no targets targets nothing.
     let mut proposed = s.clone();
-    proposed.casting_targets = Some((card, targets.to_vec()));
+    proposed.casting_targets = Some((card, targets.0.to_vec()));
+    TARGETS_ASKED.set(false);
     // Rules 202.3e / 601.2b / 601.2f: X is announced before the total cost
     // is determined, so "spells with mana value 4 or greater" counts it.
     if let Some(o) = proposed.object_mut(card) {
@@ -3764,7 +3896,7 @@ fn total_cost(
                     && controller == player
                 {
                     let src = src.unwrap_or(card);
-                    let less = static_cost_amount(s, amount, player, src, card, &[]);
+                    let less = static_cost_amount(s, amount, player, src, card, Announced(&[]));
                     reduce_generic(&mut mana, less);
                 }
             }
@@ -4004,7 +4136,7 @@ fn total_cost(
     }
     // Rule 601.2f: "spells your opponents cast that target this creature
     // cost {N} more", determined with the chosen targets (601.2c).
-    let targeting = targeting_cost_increase(s, player, targets);
+    let targeting = targeting_cost_increase(s, player, targets.look_to_add());
     if targeting > 0 {
         total.symbols.push(ManaSymbol::Generic(targeting));
     }
@@ -4013,7 +4145,7 @@ fn total_cost(
     for ability in &def.abilities {
         if let Ability::CostsMoreBy(more) = ability {
             let mut ctx = ResolutionContext::new(player, card);
-            ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+            ctx.targets = targets.for_context();
             ctx.x = x;
             let n = crate::engine::resolve::amount(s, &ctx, more).max(0) as u32;
             if n > 0 {
@@ -4024,7 +4156,7 @@ fn total_cost(
         // many times.
         if let Ability::CostsMoreMana { mana, times } = ability {
             let mut ctx = ResolutionContext::new(player, card);
-            ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+            ctx.targets = targets.for_context();
             ctx.x = x;
             let n = crate::engine::resolve::amount(s, &ctx, times).max(0);
             for _ in 0..n {
@@ -4040,7 +4172,7 @@ fn total_cost(
         .permissions_to_play(player, card)
         .filter(|p| {
             p.extra_generic_unless_targets.as_ref().is_none_or(|f| {
-                !targets.iter().any(|t| {
+                !targets.look().iter().any(|t| {
                     matches!(t, Target::Object(id)
                         if targets::object_matches(s, f, *id, Asker::new(player, p.source)))
                 })
@@ -4120,7 +4252,7 @@ fn total_cost(
         if let Ability::CostsLessMana { mana, times } = ability {
             // "If it targets ...": the chosen targets.
             let mut ctx = ResolutionContext::new(player, card);
-            ctx.targets = targets.iter().map(|t| Some(*t)).collect();
+            ctx.targets = targets.for_context();
             ctx.x = x;
             let times = crate::engine::resolve::amount(s, &ctx, times).max(0) as u32;
             reduce_by_mana(&mut total, mana, times);
@@ -5288,7 +5420,7 @@ pub(crate) fn cast_spell(
         card,
         player,
         payment,
-        &targets,
+        Announced(&targets),
         &chosen_modes,
         x,
         from.by_static.as_ref().map_or(0, |p| p.less),
@@ -5351,6 +5483,11 @@ pub(crate) fn cast_spell(
     // Rule 601.2f: reductions the declared costs make (harmonize's tapped
     // creature, 702.180a).
     let cost = crate::mechanics::declared_cost_reductions(s, &declared, cost, x);
+    let payable_with_life = if COST.get().is_some() {
+        cost.life_symbols(&s.life_for_mana(player)).len()
+    } else {
+        0
+    };
     // Rules 107.4f / 118.13 / 118.13a: the symbols the player pays with
     // life, as chosen when proposing the spell (601.2f).
     let phyrexian_symbols = symbols_paid_with_life(s, player, &cost, payment)?
@@ -5407,6 +5544,18 @@ pub(crate) fn cast_spell(
     // waterbending, 701.67b) apply once the total cost is determined.
     let cost =
         tap_to_pay::reduce_spell_cost(s, player, &as_cast, cost, payment, waterbend_generic)?;
+    // (Rule 702.132a: another player may pay for part of it with assist.)
+    if COST.get().is_some()
+        && !as_cast
+            .iter()
+            .any(|a| matches!(a, Ability::Keyword(Keyword::Assist)))
+    {
+        COST.set(Some(Some(CastingCost {
+            mana: crate::mana::ManaPool::fewest_to_pay(&cost, x),
+            payable_with_life,
+            by_targets: TARGETS_ASKED.get(),
+        })));
+    }
     // Rule 601.2b: a modal spell needs its mode chosen (700.2a); 601.2c:
     // choose targets, which for an Aura come from its enchant ability
     // (303.4a, 702.5a) and for a modal spell from the chosen mode.
@@ -5734,11 +5883,12 @@ pub(crate) fn cast_spell(
         .iter()
         .copied()
         .filter(|id| {
-            let was = s.object(*id).and_then(|o| o.previous_id);
-            payment
-                .additional
-                .iter()
-                .any(|c| matches!(c, AdditionalCost::Discard(card) if was == Some(*card)))
+            s.object(*id).is_some_and(|o| {
+                payment
+                    .additional
+                    .iter()
+                    .any(|c| matches!(c, AdditionalCost::Discard(card) if o.came_from(*card)))
+            })
         })
         .collect();
     check_sacrifice_ban(s, player, since, CostFor::SpellOrAbility)?;
@@ -5752,7 +5902,7 @@ pub(crate) fn cast_spell(
             crate::event::GameEvent::Sacrificed { object, .. }
                 if sacrificed_for_cost.contains(object) =>
             {
-                s.object(*object).and_then(|o| o.previous_id)
+                s.object(*object).and_then(|o| o.former_id())
             }
             _ => None,
         })
@@ -6510,9 +6660,19 @@ pub(crate) fn spell_mana_value(
     modes: &[usize],
     x: u32,
 ) -> Option<u32> {
-    total_cost(s, def, card, player, payment, targets, modes, x, 0)
-        .ok()
-        .map(|(cost, ..)| cost.mana_value())
+    total_cost(
+        s,
+        def,
+        card,
+        player,
+        payment,
+        Announced(targets),
+        modes,
+        x,
+        0,
+    )
+    .ok()
+    .map(|(cost, ..)| cost.mana_value())
 }
 
 /// Rules 602.2b / 601.2f: how much mana activating ability `index` of
@@ -7091,7 +7251,7 @@ fn activate_ability_through(
         && let Some(card) = s
             .objects
             .values()
-            .find(|o| o.previous_id == Some(source))
+            .find(|o| o.came_from(source))
             .map(|o| o.id)
     {
         // Rule 702.29a: remembered for the rest of the game.

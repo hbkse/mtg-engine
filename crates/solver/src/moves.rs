@@ -16,9 +16,11 @@ use mtg_engine_core::action::{
     Payment,
 };
 use mtg_engine_core::card::SplitHalf;
+use mtg_engine_core::lookups::Kinds;
 use mtg_engine_core::queries::{
-    self, AbilityKind, Asked, CastInfo, DivisionAnswer, TargetQuery, abilities, activation_action,
-    attack_options, can_activate, cast_info, mana_sources,
+    self, AbilityKind, Asked, CastInfo, CastingCost, DivisionAnswer, Least, Reach, TargetQuery,
+    abilities, activation_action, attack_options, can_activate, cast_info, mana_sources,
+    without_words,
 };
 use mtg_engine_core::state::{Decision, EffectChoice};
 use mtg_engine_core::target::Target;
@@ -29,7 +31,7 @@ use crate::play::apply;
 use crate::canon::Key;
 use crate::costs;
 use crate::gaps::{Gaps, permutations, product, subsets};
-use crate::payments::{Sources, payment_mut, payments};
+use crate::payments::{Read, Sources, payment_mut, payments};
 use crate::play::{YOU, flags};
 use crate::targets::target_vectors;
 
@@ -71,6 +73,9 @@ pub struct Context {
     /// types and sources of mana spent, when no card reads them
     /// ([`reads_mana_spent`]).
     pub canon: crate::canon::Canon,
+    /// The kinds of event of this turn that something looked up: moves that
+    /// differ only in events of others are one.
+    pub events: Kinds,
 }
 
 impl Context {
@@ -94,34 +99,53 @@ impl Context {
         for c in cards {
             let v = serde_json::to_value(c).unwrap_or_default();
             if asks_for_tapped(&v, false) {
-                if std::env::var("SOLVER_DEBUG").is_ok() {
-                    eprintln!("debug: full floats because of {}", c.name);
-                }
                 full_floats = true;
                 break;
             }
         }
-        Context { full_floats, canon }
+        Context {
+            full_floats,
+            canon,
+            events: Kinds::NONE,
+        }
+    }
+
+    /// What may be read later of how mana was made and spent.
+    fn read(&self) -> Read {
+        Read {
+            types: !self.canon.mana_spent_lengths,
+            events: self.events,
+        }
     }
 }
 
 /// The quantities and effects that read the types or sources of mana
 /// spent (not only how much): a card naming none of them can't tell two
 /// payments of a generic cost apart (`canon::Canon::mana_spent_lengths`).
-const MANA_SPENT_READERS: [&str; 7] = [
+const MANA_SPENT_READERS: [&str; 9] = [
     "ColorsOfManaSpentToCast",
     "ManaOfTypeSpentToCast",
     "ManaFromSourcesSpentToCast",
+    "ManaSpentFrom",
+    "SpentOnX",
     "SnowManaOfItsColorsSpentToCast",
     "ManaSpentToActivate",
     "EventManaSpent",
     "NoteManaSpent",
 ];
 
-/// Whether `card` reads the types or sources of mana spent.
+/// How a card's JSON says that only mana from some sources may be spent.
+const MANA_FROM: [&str; 3] = [
+    "\"SpendOnlyManaFrom\"",
+    "\"spend_only_mana_from\":{",
+    "\"mana_from\":{",
+];
+
+/// Whether `card` reads the types or sources of mana spent, or that may be.
 pub fn reads_mana_spent(card: &mtg_engine_core::CardDefinition) -> bool {
     let text = serde_json::to_string(card).unwrap_or_default();
-    MANA_SPENT_READERS.iter().any(|r| text.contains(r))
+    let mut readers = MANA_SPENT_READERS.iter().chain(&MANA_FROM);
+    readers.any(|r| text.contains(r))
 }
 
 /// Whether a card's definition (as JSON) has the `Tapped` predicate other
@@ -143,7 +167,7 @@ fn asks_for_tapped(v: &serde_json::Value, negated: bool) -> bool {
 /// Whether the mana ability activation that led from `s` (keyed `s_key`)
 /// to `after` only tapped `source` and added mana (history and log aside),
 /// with the board unchanged and nothing triggered.
-fn pure_float(s: &GameState, s_key: Key, after: &GameState, source: ObjectId) -> bool {
+fn pure_float(s: &GameState, as_it_is: &AsItIs, after: &GameState, source: ObjectId) -> bool {
     if after.stack != s.stack || after.pending.is_some() || !after.pending_triggers.is_empty() {
         return false;
     }
@@ -154,7 +178,10 @@ fn pure_float(s: &GameState, s_key: Key, after: &GameState, source: ObjectId) ->
     }
     back.players[YOU.0 as usize].mana_pool = s.player(YOU).mana_pool.clone();
     back.history = s.history.clone();
-    crate::canon::key(&back) == s_key && queries::board_view(after) == queries::board_view(s)
+    // Words only (`canon::key` leaves them out too).
+    back.log = s.log.clone();
+    (back == *s || crate::canon::key(&back) == as_it_is.key(s))
+        && queries::board_view(after) == *as_it_is.board(s)
 }
 
 /// Whether the turn's history is `s`'s in all three after different events:
@@ -224,7 +251,8 @@ fn commutes_with_pass(
     if !floated_then_resolved(s, after, &first, &both) {
         return false;
     }
-    let same = |a: &GameState, b: &GameState| crate::canon::key(a) == crate::canon::key(b);
+    let same =
+        |a: &GameState, b: &GameState| a == b || crate::canon::key(a) == crate::canon::key(b);
     // Passing leads to choosing targets for a triggered ability (603.3d),
     // when no mana can be floated: it can be as soon as they're chosen, the
     // same as before, if all that floating first changed is its source and
@@ -250,6 +278,8 @@ fn commutes_with_pass(
     };
     let mut both = both;
     both.history = second.history.clone();
+    // Words only (`canon::key` leaves them out too).
+    both.log = second.log.clone();
     same(&both, &second)
 }
 
@@ -340,13 +370,13 @@ fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
             return vec![];
         }
         let _t = crate::prof::time(5);
-        return decision_answers(s, gaps);
+        return decision_answers(s, ctx, gaps);
     }
     if s.priority != Some(YOU) {
         return vec![];
     }
     let mut out = vec![Move::untried(GameAction::pass(YOU))];
-    let mut g = Gen::new(s, gaps);
+    let mut g = Gen::new(s, ctx, gaps);
     {
         let _t = crate::prof::time(0);
         g.lands();
@@ -375,50 +405,85 @@ fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
     out
 }
 
+/// What floats are compared with (`pure_float`) of the state they're made
+/// in, each worked out once, when needed.
+#[derive(Default)]
+struct AsItIs {
+    key: std::cell::OnceCell<Key>,
+    board: std::cell::OnceCell<std::collections::BTreeMap<u32, queries::PermanentView>>,
+}
+
+impl AsItIs {
+    /// The state's canonical key.
+    fn key(&self, s: &GameState) -> Key {
+        *self.key.get_or_init(|| crate::canon::key(s))
+    }
+    /// Its battlefield, as the players see it.
+    fn board(&self, s: &GameState) -> &std::collections::BTreeMap<u32, queries::PermanentView> {
+        self.board.get_or_init(|| queries::board_view(s))
+    }
+}
+
 struct Gen<'a> {
     s: &'a GameState,
+    read: Read,
     gaps: &'a mut Gaps,
     out: Vec<Move>,
     mana: Option<u32>,
     sources: Option<std::rc::Rc<Sources>>,
-    /// The canonical key of `s` (computed once, when needed).
-    key: Option<Key>,
+    reach: Reach<'a>,
+    as_it_is: AsItIs,
     /// `apply` of passing priority in `s`, once tried (`floats`): the pass
     /// move's result.
     passed: Option<Option<GameState>>,
 }
 
 impl<'a> Gen<'a> {
-    fn new(s: &'a GameState, gaps: &'a mut Gaps) -> Self {
+    fn new(s: &'a GameState, ctx: &Context, gaps: &'a mut Gaps) -> Self {
         Gen {
             s,
+            read: ctx.read(),
             gaps,
             out: vec![],
             mana: None,
             sources: None,
-            key: None,
+            reach: Reach::new(s, YOU),
+            as_it_is: AsItIs::default(),
             passed: None,
         }
-    }
-
-    /// The canonical key of the state (computed once).
-    fn key(&mut self) -> Key {
-        *self.key.get_or_insert_with(|| crate::canon::key(self.s))
     }
 
     /// The player's mana sources, in classes (computed once).
     fn sources(&mut self) -> std::rc::Rc<Sources> {
         if self.sources.is_none() {
             let _t = crate::prof::time(13);
-            self.sources = Some(std::rc::Rc::new(Sources::of(self.s, YOU, self.gaps)));
+            self.sources = Some(std::rc::Rc::new(Sources::of(
+                self.s, YOU, self.read, self.gaps,
+            )));
         }
         self.sources.clone().expect("set above")
     }
 
+    /// Whether what takes this much at the least can't be done with the mana
+    /// there is.
+    fn beyond_reach(&mut self, least: Least) -> bool {
+        let most = match least {
+            Least::Mana(1..) => self.sources().most_mana(self.s, YOU),
+            _ => None,
+        };
+        least.is_beyond(most.map(|most| most as u32))
+    }
+
     /// Adds every payment of `action` (its other choices set).
     fn paid(&mut self, action: GameAction) {
+        self.paid_at(action, None);
+    }
+
+    /// `paid`, with what's known of the cost of the spell it casts, whatever
+    /// its targets.
+    fn paid_at(&mut self, action: GameAction, cost: Option<&CastingCost>) {
         let srcs = self.sources();
-        for (a, after) in payments(self.s, &srcs, &action, self.gaps) {
+        for (a, after) in payments(self.s, &srcs, &action, cost, self.gaps) {
             self.out.push(Move {
                 action: a,
                 applied: Some(after),
@@ -490,6 +555,9 @@ impl<'a> Gen<'a> {
         }
         for id in cards {
             let Some(o) = s.object(id) else { continue };
+            if self.beyond_reach(self.reach.casting(id)) {
+                continue;
+            }
             let card = o.card.clone();
             let base = GameAction::cast(YOU, id).build();
             self.casts_of(&base);
@@ -565,7 +633,7 @@ impl<'a> Gen<'a> {
             return;
         };
         let Some(object) = card.object() else { return };
-        let Ok(info) = cast_info(self.s, object, *back_face) else {
+        let Ok(info) = without_words(|| cast_info(self.s, object, *back_face)) else {
             return;
         };
         // Rule 601.3: by each permission there is to choose; from hand, also
@@ -760,14 +828,6 @@ impl<'a> Gen<'a> {
                     alts.push((Some(AlternativeCost::WithoutPayingManaCost), None, vec![]));
                 }
             }
-        }
-        if std::env::var("SOLVER_DEBUG").is_ok() {
-            eprintln!(
-                "debug: way {way:?} of {object:?}: alternatives {:?}, flashback {:?}, alternative {:?}",
-                alts.iter().map(|a| a.0).collect::<Vec<_>>(),
-                flashback,
-                alternative
-            );
         }
         // Rule 601.3: cast from another zone by an effect's permission, a
         // keyword's alternative cost (evoke, impending, morph, disguise)
@@ -1023,10 +1083,8 @@ impl<'a> Gen<'a> {
                     Way::Normal | Way::Special(_) => {}
                 }
                 use mtg_engine_core::InvalidAction as I;
-                let probed = crate::payments::probe(s, &b.build());
-                if std::env::var("SOLVER_DEBUG").is_ok() {
-                    eprintln!("debug: probe of {object:?} alt {alt:?}: {probed:?}");
-                }
+                let (probed, _) = crate::payments::unaided(s, &b.build());
+                let probed = probed.map(drop);
                 if let Err(
                     I::WrongZone { .. }
                     | I::CannotCastLand { .. }
@@ -1089,6 +1147,13 @@ impl<'a> Gen<'a> {
                                     Way::Normal | Way::Special(_) => {}
                                 }
                                 let base = builder.build();
+                                // What it costs is known before its targets
+                                // are: too much, whatever they are, and
+                                // there's no need to choose them.
+                                let (_, taken) = crate::payments::unaided(s, &base);
+                                if self.sources().too_costly(s, &base, &taken) {
+                                    continue;
+                                }
                                 let mut q = TargetQuery::spell(object)
                                     .mode(*mode)
                                     .modes(modes_vec.clone())
@@ -1116,24 +1181,15 @@ impl<'a> Gen<'a> {
                                 }
                                 let Some(vectors) = target_vectors(s, YOU, &q, Some(x), self.gaps)
                                 else {
-                                    if std::env::var("SOLVER_DEBUG").is_ok() {
-                                        eprintln!("debug: no target options for {:?}", q);
-                                    }
                                     continue;
                                 };
-                                if std::env::var("SOLVER_DEBUG").is_ok() {
-                                    eprintln!(
-                                        "debug: cast {object:?} alt {alt:?} x {x} additional {additional:?}: {} target vectors",
-                                        vectors.len()
-                                    );
-                                }
                                 for targets in vectors {
                                     let mut a = base.clone();
                                     if let GameAction::CastSpell { targets: t, .. } = &mut a {
                                         *t = targets;
                                     }
                                     let before = self.out.len();
-                                    self.paid(a);
+                                    self.paid_at(a, taken.casting.as_ref());
                                     if self.out.len() > before {
                                         found_at_x = true;
                                     }
@@ -1168,7 +1224,10 @@ impl<'a> Gen<'a> {
                 .filter(|id| s.object(*id).is_some_and(|o| o.owner == YOU)),
         );
         for id in objects {
-            for info in abilities(s, id, None) {
+            if self.beyond_reach(self.reach.activating(id)) {
+                continue;
+            }
+            for info in without_words(|| abilities(s, id, None)) {
                 if info.kind != AbilityKind::Activated || info.mana_ability {
                     continue;
                 }
@@ -1241,7 +1300,7 @@ impl<'a> Gen<'a> {
         };
         for &x in &xs {
             let mut found_at_x = false;
-            let infos = abilities(s, id, Some(x));
+            let infos = without_words(|| abilities(s, id, Some(x)));
             let Some(info) = infos.iter().find(|i| i.index == index) else {
                 continue;
             };
@@ -1250,18 +1309,6 @@ impl<'a> Gen<'a> {
                 .iter()
                 .map(|c| costs::answers(c, x, self.gaps))
                 .collect();
-            if std::env::var("SOLVER_DEBUG").is_ok() {
-                for c in &info.costs {
-                    eprintln!(
-                        "debug: cost choice of {id:?}#{index}: {:?} count {} max {:?} candidates {} mana_value {:?}",
-                        c.kind,
-                        c.count,
-                        c.max,
-                        c.candidates.len(),
-                        c.mana_value
-                    );
-                }
-            }
             let cost_combos = product(&per);
             for mode in &modes {
                 let q = TargetQuery::ability(id, index).mode(*mode);
@@ -1312,8 +1359,8 @@ impl<'a> Gen<'a> {
     /// reads the pool...), when some move's costs name the source, or
     /// everywhere when the game has a card that asks for a *tapped*
     /// permanent (`Context::full_floats`). Any other activation (it
-    /// triggers, costs more than tapping, changes the board) is always
-    /// offered.
+    /// triggers, costs more than tapping, takes mana, changes the board) is
+    /// always offered.
     fn floats(&mut self, ctx: &Context) {
         let s = self.s;
         let srcs = self.sources();
@@ -1325,11 +1372,11 @@ impl<'a> Gen<'a> {
         };
         let mut passed = self.passed.take();
         // One activation per class of interchangeable sources.
-        for (first, _) in &srcs.class_members {
-            let src = &srcs.sources[*first];
+        for first in srcs.distinct() {
+            let src = &srcs.sources[first];
             let infos = {
                 let _t = crate::prof::time(10);
-                abilities(s, src.object, None)
+                without_words(|| abilities(s, src.object, None))
             };
             let Some(info) = infos.iter().find(|a| a.index == src.ability) else {
                 continue;
@@ -1344,7 +1391,7 @@ impl<'a> Gen<'a> {
                 .map(|c| costs::answers(c, 0, self.gaps))
                 .collect();
             let named = named_in_costs(&self.out, src.object);
-            for v in srcs.variants_of(*first) {
+            for (way, v) in srcs.variants_of(first).into_iter().enumerate() {
                 for combo in product(&per) {
                     let mut additional: Vec<AdditionalCost> = combo.into_iter().flatten().collect();
                     additional.extend(v.1.iter().cloned());
@@ -1355,13 +1402,21 @@ impl<'a> Gen<'a> {
                             ..Payment::default()
                         })
                         .build();
-                    for (a, after) in payments(s, &srcs, &a, self.gaps) {
+                    let alone = match per[..] {
+                        [] => srcs.for_free(s, YOU, first, way),
+                        _ => None,
+                    };
+                    let paid = match alone {
+                        Some(after) => vec![(a, after.clone())],
+                        None => payments(s, &srcs, &a, None, self.gaps),
+                    };
+                    for (a, after) in paid {
                         let keep = ctx.full_floats
                             || named
+                            || srcs.takes_mana(first)
                             || {
                                 let _t = crate::prof::time(11);
-                                let s_key = self.key();
-                                !pure_float(s, s_key, &after, src.object)
+                                !pure_float(s, &self.as_it_is, &after, src.object)
                             }
                             || (!s.stack.is_empty() && {
                                 let _t = crate::prof::time(12);
@@ -1385,7 +1440,10 @@ impl<'a> Gen<'a> {
         let s = self.s;
         // Plot and foretell, from hand.
         for &card in &s.player(YOU).hand {
-            let Ok(info) = cast_info(s, card, false) else {
+            if self.beyond_reach(self.reach.casting(card)) {
+                continue;
+            }
+            let Ok(info) = without_words(|| cast_info(s, card, false)) else {
                 continue;
             };
             for (i, _) in info.plots.iter().enumerate() {
@@ -1619,7 +1677,7 @@ fn object_answers(
 
 /// Every answer to the player's pending decision, as `queries::asked`
 /// describes it.
-fn decision_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
+fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
     let Some(asked) = queries::asked(s) else {
         return vec![];
     };
@@ -1634,7 +1692,7 @@ fn decision_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
         targets,
     };
     let actions: Vec<GameAction> = match asked {
-        Asked::Attackers => return attack_declarations(s, gaps),
+        Asked::Attackers => return attack_declarations(s, ctx, gaps),
         Asked::Blockers { .. } => {
             gaps.add("the player declaring blockers");
             vec![]
@@ -1744,7 +1802,7 @@ fn decision_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
             .into_iter()
             .map(|set| aimed(set.into_iter().map(|i| among[i]).collect()))
             .collect(),
-        Asked::Payment { .. } => return payment_answers(s, gaps),
+        Asked::Payment { .. } => return payment_answers(s, ctx, gaps),
         Asked::Play {
             cards,
             lands,
@@ -1755,7 +1813,7 @@ fn decision_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
                 .then(|| Move::untried(option(0)))
                 .into_iter()
                 .collect();
-            v.extend(cast_answers(s, &cards, gaps));
+            v.extend(cast_answers(s, ctx, &cards, gaps));
             v.extend(
                 lands
                     .into_iter()
@@ -1795,7 +1853,7 @@ fn divisions(among: &[(Target, u32)], amount: u32) -> Vec<Vec<Target>> {
 }
 
 /// Paying the cost an effect asks for, or not.
-fn payment_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
+fn payment_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
     let mut v = vec![Move::untried(GameAction::PayCost {
         player: YOU,
         payment: None,
@@ -1836,7 +1894,7 @@ fn payment_answers(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
             })
             .collect()
     };
-    let mut g = Gen::new(s, gaps);
+    let mut g = Gen::new(s, ctx, gaps);
     for additional in extras {
         let a = GameAction::PayCost {
             player: YOU,
@@ -1861,7 +1919,7 @@ fn mana_ability_answers(
     gaps.add("a mana ability an effect has a player activate (one way for each)");
     let mut v = vec![];
     for &id in permanents {
-        for info in abilities(s, id, None) {
+        for info in without_words(|| abilities(s, id, None)) {
             if !info.mana_ability {
                 continue;
             }
@@ -1887,10 +1945,10 @@ fn mana_ability_answers(
 }
 
 /// Casting one of `cards` as an effect lets it be cast (rule 608.2g).
-fn cast_answers(s: &GameState, cards: &[ObjectId], gaps: &mut Gaps) -> Vec<Move> {
+fn cast_answers(s: &GameState, ctx: &Context, cards: &[ObjectId], gaps: &mut Gaps) -> Vec<Move> {
     let pending = queries::pending_cast(s);
     let alternative = pending.as_ref().and_then(|p| p.alternative);
-    let mut g = Gen::new(s, gaps);
+    let mut g = Gen::new(s, ctx, gaps);
     for &c in cards {
         if pending.as_ref().is_some_and(|p| !p.castable.contains(&c)) {
             continue;
@@ -1956,7 +2014,7 @@ fn up_to_equivalence(s: &GameState, names: Vec<String>) -> Vec<String> {
     }
     let mut found: Vec<String> = vec![];
     strings(&serde_json::to_value(s).unwrap_or_default(), &mut found);
-    for o in s.objects.values().chain(s.last_known.values()) {
+    for o in s.objects.values().chain(s.last_known.unnoted().values()) {
         strings(
             &serde_json::to_value(&*o.card).unwrap_or_default(),
             &mut found,
@@ -2058,7 +2116,7 @@ fn bandings(
 /// Every declaration of attackers (rule 508.1): each creature attacks one
 /// of what it may attack or stays back, exerted or not, enlisting or not, in
 /// any bands they can form (702.22c).
-fn attack_declarations(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
+fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
     let opts = attack_options(s, YOU);
     // Per attacker: None, or each target.
     let per: Vec<Vec<Option<mtg_engine_core::AttackTarget>>> = opts
@@ -2160,8 +2218,8 @@ fn attack_declarations(s: &GameState, gaps: &mut Gaps) -> Vec<Move> {
                     }),
                     Err(_) if !attackers.is_empty() => {
                         // A cost to attack (rules 508.1h-j): every payment.
-                        let srcs = Sources::of(s, YOU, gaps);
-                        for (a, after) in payments(s, &srcs, &action, gaps) {
+                        let srcs = Sources::of(s, YOU, ctx.read(), gaps);
+                        for (a, after) in payments(s, &srcs, &action, None, gaps) {
                             out.push(Move {
                                 action: a,
                                 applied: Some(after),

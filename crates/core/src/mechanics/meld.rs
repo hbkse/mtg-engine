@@ -241,12 +241,12 @@ pub(crate) fn with_other_melded_cards(s: &GameState, ids: Vec<ObjectId>) -> Vec<
         let Some((was, zone)) = s
             .object(id)
             .filter(|o| !o.is_on_battlefield())
-            .and_then(|o| Some((o.previous_id?, o.zone)))
+            .and_then(|o| Some((o.former_id()?, o.zone)))
         else {
             continue;
         };
         for o in s.objects.values() {
-            if o.previous_id == Some(was) && o.zone == zone && !all.contains(&o.id) {
+            if o.came_from(was) && o.zone == zone && !all.contains(&o.id) {
                 all.push(o.id);
             }
         }

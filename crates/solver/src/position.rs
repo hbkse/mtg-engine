@@ -21,7 +21,16 @@
 //! - **object ids**, which are only names: they're replaced by a numbering
 //!   of the objects by what they are and what refers to them;
 //! - **what's known of objects that are gone** and that nothing in the state
-//!   leads to, until something goes through all of it (noted too);
+//!   leads to, until something goes through all of it (noted too). Of one
+//!   that only what's past leads to (a creature it dealt damage to, an event
+//!   it was in), and not what's still to happen (a spell or ability on the
+//!   stack, an effect, a delayed trigger), the key keeps that something is
+//!   known of it, but how it was only once something looks at that (noted);
+//! - **what a card was** in the zone it came from (rule 400.7), the creature
+//!   that died, until something goes back so (noted): that it became the
+//!   card is kept only where something else leads to the creature;
+//! - **what made the mana in a pool**, and its order there, where no card
+//!   reads the sources of mana (`payments::forget_sources`);
 //! - **when effects that only add began** (+N/+N until end of turn, a keyword
 //!   gained), but for what they came before and after of the effects that
 //!   take away or set something (rule 613.7);
@@ -53,12 +62,12 @@
 
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
-use std::hash::{DefaultHasher, Hasher};
 use std::rc::Rc;
 
 use mtg_engine_core::ability::Ability;
 use mtg_engine_core::event::GameEvent;
-use mtg_engine_core::lookups::{Kinds, Lookups, timed_effects};
+use mtg_engine_core::lookups::{Kinds, Lookups, Watch, timed_effects};
+use mtg_engine_core::mana::ManaUnit;
 use mtg_engine_core::object::GameObject;
 use mtg_engine_core::shared::Shared;
 use mtg_engine_core::stack::StackSource;
@@ -66,7 +75,7 @@ use mtg_engine_core::state::{ContinuousEffect, ContinuousEffectKind};
 use mtg_engine_core::{GameState, ObjectId, Zone};
 use serde::ser::{self, Serialize};
 
-use crate::canon::{Canon, Key, MANA_SPENT, STAMPS, key_with};
+use crate::canon::{Canon, Key, MANA_SOURCES, MANA_SPENT, STAMPS, key_with};
 use crate::play::OPP;
 
 /// What the keys keep.
@@ -80,27 +89,85 @@ pub struct Position {
 impl Position {
     /// The key of `s`.
     pub fn key(&self, s: &GameState) -> Key {
-        if self.keep.picked {
-            return key_with(s, self.canon);
-        }
-        Builder::of(s, *self).key()
+        self.key_and_left_out(s).0
     }
+
+    /// The key of `s`, and the objects that left of which it keeps only that
+    /// they did ([`Self::watch`]).
+    pub fn key_and_left_out(&self, s: &GameState) -> (Key, LeftOut) {
+        if self.keep.picked {
+            return (key_with(s, self.canon), LeftOut::default());
+        }
+        let b = Builder::of(s, *self);
+        (b.key(), b.left_out)
+    }
+
+    /// For `Lookups::watch`, to note what's looked up of `s`, and of the
+    /// states it leads to, that its key keeps only as `keep` says
+    /// (`left_out`: `key_and_left_out`).
+    pub fn watch(&self, s: &GameState, left_out: LeftOut) -> Watch {
+        Watch {
+            events_from: settled_events(s),
+            objects_from: new_objects(s),
+            left_out: left_out.out.into(),
+        }
+    }
+}
+
+/// Which of the objects that left a key keeps only that they did.
+#[derive(Clone, Debug, Default)]
+pub struct LeftOut {
+    /// Those, ascending.
+    out: Vec<ObjectId>,
+    /// Those of which it keeps all that's known.
+    whole: Vec<ObjectId>,
+}
+
+impl LeftOut {
+    /// Whether this key, of a state a move led to, keeps something that the
+    /// key of the state before (`Position::watch`) left out: a spell or
+    /// ability on the stack came to name what only the past did. Then the
+    /// key before said too little, as if that had been looked at.
+    pub fn brings_back(&self, before: &Watch) -> bool {
+        !before.left_out.is_empty()
+            && self
+                .whole
+                .iter()
+                .any(|id| before.left_out.binary_search(id).is_ok())
+    }
+}
+
+/// The objects of `s` whose ids are at least this moved since what's half
+/// done began: its key names what they were in the zone they came from,
+/// and what the others were only as `keep` says.
+fn new_objects(s: &GameState) -> ObjectId {
+    if let Some(from) = s.under_way.as_ref().and_then(|u| u.from.as_deref()) {
+        return new_objects(from);
+    }
+    let half_done = s.history.this_turn.unnoted().iter().skip(settled_events(s));
+    half_done
+        .filter_map(|e| match e {
+            GameEvent::ZoneChange { object, .. } => Some(*object),
+            _ => None,
+        })
+        .min()
+        .unwrap_or(ObjectId(s.next_object_id))
 }
 
 /// How many of this turn's events the key of `s` keeps only as `keep`
 /// says: the later ones, those since what's half done began, it keeps
-/// whole. (`Lookups::watch` is given the same number.)
-pub fn settled_events(s: &GameState) -> usize {
+/// whole.
+fn settled_events(s: &GameState) -> usize {
     let events = s.history.this_turn.len();
     if let Some(from) = s.under_way.as_ref().and_then(|u| u.from.as_deref()) {
         return settled_events(from).min(events);
     }
-    let at_rest = s.pending.is_none()
+    let settled = s.pending.is_none()
         && s.paused_resolution.is_none()
         && s.pending_triggers.is_empty()
         && s.held_triggers.is_empty()
         && s.entering.is_empty();
-    if at_rest {
+    if settled {
         return events;
     }
     let mut from = s.history.group_start as usize;
@@ -130,6 +197,8 @@ struct Part {
     /// Where goes how many of `Builder::basis` a timestamp comes after, and
     /// its value.
     times: Vec<(u32, u64)>,
+    /// `digest` of the bytes, gaps and all, once it's written (`finish`).
+    digest: u128,
 }
 
 /// Whether an effect only adds: none of its kind changes what another
@@ -158,13 +227,22 @@ fn only_adds(e: &ContinuousEffect) -> bool {
 struct Builder<'a> {
     s: &'a GameState,
     position: Position,
-    /// The objects of the game, by id (ascending).
-    objects: Vec<(u32, Rc<Part>)>,
+    /// The objects of the game, by id (ascending), each with its place in
+    /// its zone where that matters.
+    objects: Vec<(u32, Rc<Part>, Option<u32>)>,
     /// The other parts.
     loose: Vec<Rc<Part>>,
     /// The timestamps of the effects that don't only add: all of the order
     /// of timestamps that can matter to those that do.
     basis: Vec<u64>,
+    /// The objects from this id on came to be since what's half done began:
+    /// what they were is all there. What the others were, only as far as it
+    /// was looked up (`last_known`).
+    new_objects_from: ObjectId,
+    /// Which of `GameState::left_stack` are written.
+    left_stack_written: Vec<usize>,
+    /// The objects that left of which only that they did is written.
+    left_out: LeftOut,
 }
 
 /// An object, and its part.
@@ -174,9 +252,12 @@ thread_local! {
     /// The parts of objects written lately, by the object's address (kept
     /// alive with it, so an address is never another object's), and what
     /// was kept.
-    static OBJECTS: RefCell<HashMap<(usize, [bool; 4]), Written>> =
-        RefCell::new(HashMap::new());
+    static OBJECTS: RefCell<HashMap<Remembered, Written>> = RefCell::new(HashMap::new());
 }
+
+/// What a remembered part is of: the object's address, what was kept, and
+/// for the last known information of an object, whose, and which.
+type Remembered = (usize, [bool; 5], Option<(u32, u8)>);
 
 /// At most this many objects' parts are remembered.
 const REMEMBERED: usize = 20_000;
@@ -200,10 +281,28 @@ enum Tag {
     LastKnown,
     LastKnownElsewhere,
     LeftStack,
+    /// What an object was in the zone it came from.
+    Former,
+    /// There's last known information of an object.
+    Known,
+    KnownElsewhere,
     Object,
     /// An object as it was where the action under way was taken.
     ObjectBefore,
 }
+
+/// The parts that aren't about what's still to happen: they name objects as
+/// they were, or as the objects there now do.
+const PAST: [Tag; 8] = [
+    Tag::Event,
+    Tag::Ordered,
+    Tag::LastKnown,
+    Tag::LastKnownElsewhere,
+    Tag::Former,
+    Tag::Known,
+    Tag::KnownElsewhere,
+    Tag::ObjectBefore,
+];
 
 impl<'a> Builder<'a> {
     fn of(s: &'a GameState, position: Position) -> Self {
@@ -213,6 +312,9 @@ impl<'a> Builder<'a> {
             objects: Vec::with_capacity(s.objects.len()),
             loose: vec![],
             basis: vec![],
+            new_objects_from: new_objects(s),
+            left_stack_written: vec![],
+            left_out: LeftOut::default(),
         };
         b.write(s);
         // The state the action under way was taken in: what differs.
@@ -236,7 +338,7 @@ impl<'a> Builder<'a> {
     fn add<T: Serialize + ?Sized>(&mut self, tag: Tag, value: &T) {
         let mut w = self.part(tag);
         value.serialize(&mut w).expect("states serialize");
-        self.loose.push(Rc::new(w.part));
+        self.loose.push(w.part.finish());
     }
 
     fn write(&mut self, s: &'a GameState) {
@@ -250,7 +352,7 @@ impl<'a> Builder<'a> {
                 self.basis.push(e.timestamp);
             }
             e.serialize(&mut w).expect("effects serialize");
-            self.loose.push(Rc::new(w.part));
+            self.loose.push(w.part.finish());
         }
         for e in &s.delayed_triggers {
             self.add(Tag::DelayedTrigger, e);
@@ -317,21 +419,19 @@ impl<'a> Builder<'a> {
             if keep.given_statics || timed_effects(o) {
                 self.basis.push(o.timestamp);
             }
-            let mut part = self.object(o);
-            if let Some(n) = places.get(&id.0) {
-                let mut p = (*part).clone();
-                p.bytes.push(INT);
-                p.bytes.extend_from_slice(&i64::from(*n).to_le_bytes());
-                part = Rc::new(p);
-            }
+            let part = self.object(o, None);
+            let place = places.get(&id.0).copied();
             match &now {
-                None => self.objects.push((id.0, part)),
+                None => self.objects.push((id.0, part, place)),
                 Some(_) => {
                     let mut w = self.part(Tag::ObjectBefore);
                     w.id(id.0);
                     let at = w.part.bytes.len() as u32;
                     w.part.append(&part, at);
-                    self.loose.push(Rc::new(w.part));
+                    if let Some(place) = place {
+                        w.int(place.into());
+                    }
+                    self.loose.push(w.part.finish());
                 }
             }
         }
@@ -340,10 +440,13 @@ impl<'a> Builder<'a> {
         }
     }
 
-    /// One object's part (remembered).
-    fn object(&self, o: &Shared<GameObject>) -> Rc<Part> {
+    /// One object's part (remembered); with `known`, that of the last known
+    /// information of the object with that id, one of `Tag`.
+    fn object(&self, o: &Shared<GameObject>, known: Option<(u32, Tag)>) -> Rc<Part> {
         let keep = self.position.keep;
         let given = keep.given_statics;
+        let id = known.map_or(o.id, |(id, _)| ObjectId(id));
+        let former_id = keep.former_ids || id >= self.new_objects_from;
         let address = &**o as *const GameObject as usize;
         let k = (
             address,
@@ -352,17 +455,33 @@ impl<'a> Builder<'a> {
                 given,
                 keep.resolutions,
                 keep.spells_they_were,
+                former_id,
             ],
+            known.map(|(id, tag)| (id, tag as u8)),
         );
         if let Some(p) = OBJECTS.with(|m| m.borrow().get(&k).map(|(_, p)| p.clone())) {
             return p;
         }
-        let mut w = self.part(Tag::Object);
-        if !given && !matches!(o.zone, Zone::Battlefield | Zone::PhasedOut | Zone::Command) {
-            w.times = Times::None;
+        let mut w;
+        match known {
+            None => {
+                w = self.part(Tag::Object);
+                if !given && !matches!(o.zone, Zone::Battlefield | Zone::PhasedOut | Zone::Command)
+                {
+                    w.times = Times::None;
+                }
+            }
+            Some((id, tag)) => {
+                w = self.part(tag);
+                w.id(id);
+                if o.zone != Zone::Battlefield {
+                    w.times = Times::None;
+                }
+            }
         }
+        w.former_id = former_id;
         w.object(o);
-        let part = Rc::new(w.part);
+        let part = w.part.finish();
         OBJECTS.with(|m| {
             let mut m = m.borrow_mut();
             if m.len() >= REMEMBERED {
@@ -374,62 +493,121 @@ impl<'a> Builder<'a> {
     }
 
     /// What's known of the objects no longer there that something kept
-    /// still names.
+    /// still names. How they were is all there only of those that what's
+    /// still to happen names (what's on the stack, a delayed trigger, ...);
+    /// of the others (`left_out`), such as a creature that dealt damage to
+    /// one still there, only as far as it was looked up.
     fn last_known(&mut self, s: &GameState) {
-        if s.last_known.is_empty()
-            && s.last_known_off_battlefield.is_empty()
-            && s.left_stack.is_empty()
-        {
-            return;
-        }
-        let mut seen: BTreeSet<u32> = s.objects.keys().map(|id| id.0).collect();
-        let mut next: Vec<u32> = seen.iter().copied().collect();
-        if self.position.keep.departed {
-            next.extend(
-                s.last_known
-                    .keys()
-                    .map(|id| id.0)
-                    .filter(|id| seen.insert(*id)),
-            );
-        }
-        let reach = |p: &Part, seen: &mut BTreeSet<u32>, next: &mut Vec<u32>| {
-            next.extend(
-                p.ids
-                    .iter()
-                    .map(|(_, id)| *id)
-                    .filter(|id| seen.insert(*id)),
-            );
+        let keep = self.position.keep;
+        self.left_stack_written.clear();
+        let (known, elsewhere) = (
+            s.last_known.unnoted(),
+            s.last_known_off_battlefield.unnoted(),
+        );
+        // What objects were, for those that don't name it.
+        let mut became: Vec<(u32, u32)> = [&*s.objects, known, elsewhere]
+            .into_iter()
+            .flatten()
+            .filter(|(id, _)| !keep.former_ids && **id < self.new_objects_from)
+            .filter_map(|(id, o)| Some((id.0, o.previous_id?.0)))
+            .collect();
+        became.sort_unstable();
+        became.dedup();
+        // The ids named, and those of them whose objects are all there.
+        let mut named: BTreeSet<u32> = s.objects.keys().map(|id| id.0).collect();
+        let mut whole: BTreeSet<u32> = BTreeSet::new();
+        // Those still to go on from.
+        let mut next: Vec<u32> = named.iter().copied().collect();
+        let mut next_whole: Vec<u32> = match keep.departed {
+            true => known.keys().map(|id| id.0).collect(),
+            false => vec![],
         };
-        for p in self.objects.iter().map(|(_, p)| p).chain(&self.loose) {
-            reach(p, &mut seen, &mut next);
+        let new = s.objects.range(self.new_objects_from..);
+        next_whole.extend(new.map(|(id, _)| id.0));
+        for (_, p, _) in &self.objects {
+            next.extend(p.ids.iter().map(|(_, id)| *id));
         }
-        while let Some(id) = next.pop() {
-            let oid = ObjectId(id);
-            for (tag, known) in [
-                (Tag::LastKnown, &s.last_known),
-                (Tag::LastKnownElsewhere, &s.last_known_off_battlefield),
-            ] {
-                if let Some(o) = known.get(&oid) {
-                    let mut w = self.part(tag);
-                    w.id(id);
-                    if o.zone != Zone::Battlefield {
-                        w.times = Times::None;
+        for p in &self.loose {
+            let past = PAST.iter().any(|tag| *tag as u8 == p.bytes[0]);
+            let to = if past { &mut next } else { &mut next_whole };
+            to.extend(p.ids.iter().map(|(_, id)| *id));
+        }
+        loop {
+            if let Some(id) = next_whole.pop() {
+                next.push(id);
+                if !whole.insert(id) {
+                    continue;
+                }
+                for (tag, known) in [
+                    (Tag::LastKnown, known),
+                    (Tag::LastKnownElsewhere, elsewhere),
+                ] {
+                    if let Some(o) = known.get(&ObjectId(id)) {
+                        let part = self.object(o, Some((id, tag)));
+                        next.extend(part.ids.iter().map(|(_, id)| *id));
+                        self.loose.push(part);
                     }
-                    w.object(o);
-                    reach(&w.part, &mut seen, &mut next);
-                    self.loose.push(Rc::new(w.part));
+                }
+            } else if let Some(id) = next.pop() {
+                if keep.as_they_left && !whole.contains(&id) {
+                    next_whole.push(id);
+                }
+                named.insert(id);
+            } else {
+                // The entries of what's named, and what became of it, which
+                // is then named with it.
+                let before = (self.loose.len(), became.len());
+                self.left_stack(s, &named, &mut next_whole);
+                became.retain(|(id, was)| {
+                    if !named.contains(was) {
+                        return true;
+                    }
+                    let mut w = self.part(Tag::Former);
+                    w.id(*id);
+                    w.id(*was);
+                    self.loose.push(w.part.finish());
+                    next.push(*id);
+                    false
+                });
+                if before == (self.loose.len(), became.len()) {
+                    break;
                 }
             }
-            for e in &s.left_stack {
-                if matches!(e.source, StackSource::Spell(x) if x == oid)
-                    || e.ability_id == Some(oid)
-                {
-                    let mut w = self.part(Tag::LeftStack);
-                    e.serialize(&mut w).expect("entries serialize");
-                    reach(&w.part, &mut seen, &mut next);
-                    self.loose.push(Rc::new(w.part));
+        }
+        for id in named.difference(&whole) {
+            for (tag, known) in [(Tag::Known, known), (Tag::KnownElsewhere, elsewhere)] {
+                if known.contains_key(&ObjectId(*id)) {
+                    let mut w = self.part(tag);
+                    w.id(*id);
+                    self.loose.push(w.part.finish());
+                    self.left_out.out.push(ObjectId(*id));
                 }
             }
+        }
+        self.left_out.out.sort_unstable();
+        self.left_out.out.dedup();
+        self.left_out.whole = whole.into_iter().map(ObjectId).collect();
+    }
+
+    /// The entries of the spells and abilities that left the stack, of
+    /// those `named`; what they name is still to happen, if they're copied.
+    fn left_stack(&mut self, s: &GameState, named: &BTreeSet<u32>, names: &mut Vec<u32>) {
+        for (i, e) in s.left_stack.iter().enumerate() {
+            let spell = match e.source {
+                StackSource::Spell(x) => Some(x),
+                _ => None,
+            };
+            let ids = [spell, e.ability_id];
+            if self.left_stack_written.contains(&i)
+                || !ids.into_iter().flatten().any(|id| named.contains(&id.0))
+            {
+                continue;
+            }
+            self.left_stack_written.push(i);
+            let mut w = self.part(Tag::LeftStack);
+            e.serialize(&mut w).expect("entries serialize");
+            names.extend(w.part.ids.iter().map(|(_, id)| *id));
+            self.loose.push(w.part.finish());
         }
     }
 
@@ -437,11 +615,16 @@ impl<'a> Builder<'a> {
     /// the numbers in.
     fn key(&self) -> Key {
         // The things named: the objects, and ids of ones that are gone.
-        let mut names: Vec<u32> = self.objects.iter().map(|(id, _)| *id).collect();
+        let mut names: Vec<u32> = self.objects.iter().map(|(id, ..)| *id).collect();
         let present = names.len();
         {
             let mut gone: Vec<u32> = vec![];
-            for p in self.objects.iter().map(|(_, p)| p).chain(self.loose.iter()) {
+            for p in self
+                .objects
+                .iter()
+                .map(|(_, p, _)| p)
+                .chain(self.loose.iter())
+            {
                 for (_, id) in &p.ids {
                     if names[..present].binary_search(id).is_err() {
                         gone.push(*id);
@@ -463,7 +646,7 @@ impl<'a> Builder<'a> {
         let parts: Vec<(&Part, Vec<Option<usize>>)> = self
             .objects
             .iter()
-            .map(|(_, p)| &**p)
+            .map(|(_, p, _)| &**p)
             .chain(self.loose.iter().map(|p| &**p))
             .map(|p| (p, p.ids.iter().map(|(_, id)| index(*id)).collect()))
             .collect();
@@ -477,10 +660,13 @@ impl<'a> Builder<'a> {
         stamps.dedup();
         let stamp = |v: &u64| stamps.binary_search(v).expect("collected") as u32;
         let time = |v: &u64| self.basis.partition_point(|b| b <= v) as u32;
+        let place = |i: usize| self.objects.get(i).and_then(|(_, _, place)| *place);
         let first: Vec<u64> = parts
             .iter()
-            .map(|(p, _)| {
-                let mut h = hash64(&p.bytes);
+            .enumerate()
+            .map(|(i, (p, _))| {
+                let mut h = mix(p.digest as u64, (p.digest >> 64) as u64);
+                h = place(i).map_or(h, |n| mix(h, u64::from(n)));
                 for (_, v) in &p.stamps {
                     h = mix(h, u64::from(stamp(v)));
                 }
@@ -584,52 +770,37 @@ impl<'a> Builder<'a> {
         for (r, &i) in order.iter().enumerate() {
             rank[i] = r as u32 + 1;
         }
-        let write = |i: usize| -> Vec<u8> {
+        // Each part with its gaps filled in: what's between them, then what
+        // goes in each.
+        let whole = |i: usize| -> u128 {
             let (p, slots) = &parts[i];
-            let mut bytes = p.bytes.clone();
-            for ((pos, _), slot) in p.ids.iter().zip(slots) {
-                let pos = *pos as usize;
-                let n = slot.map_or(0, |n| rank[n]);
-                bytes[pos..pos + 4].copy_from_slice(&n.to_le_bytes());
-            }
+            let mut d = Digest::new();
+            d.add(p.digest as u64, (p.digest >> 64) as u64);
+            d.add(place(i).map_or(0, |n| u64::from(n) + 1), slots.len() as u64);
+            let mut ranks: Vec<u32> = slots.iter().map(|n| n.map_or(0, |n| rank[n])).collect();
             for (from, to) in &p.sets {
-                let at = |j: u32| p.ids[j as usize].0 as usize;
-                let mut ranks: Vec<u32> = (*from..*to)
-                    .map(|j| slots[j as usize].map_or(0, |n| rank[n]))
-                    .collect();
-                ranks.sort_unstable();
-                for (j, n) in (*from..*to).zip(ranks) {
-                    bytes[at(j)..at(j) + 4].copy_from_slice(&n.to_le_bytes());
-                }
+                ranks[*from as usize..*to as usize].sort_unstable();
             }
-            let ranks = p.stamps.iter().map(|(at, v)| (at, stamp(v)));
-            for (at, r) in ranks.chain(p.times.iter().map(|(at, v)| (at, time(v)))) {
-                let at = *at as usize;
-                bytes[at..at + 4].copy_from_slice(&r.to_le_bytes());
+            let stamps = p.stamps.iter().map(|(_, v)| stamp(v));
+            let times = p.times.iter().map(|(_, v)| time(v));
+            for n in ranks.into_iter().chain(stamps).chain(times) {
+                d.add(u64::from(n), 0);
             }
-            bytes
+            d.finish()
         };
-        let mut a = DefaultHasher::new();
-        a.write_u8(0xA5);
-        let mut b = DefaultHasher::new();
-        b.write_u8(0x5A);
-        let mut feed = |bytes: &[u8]| {
-            a.write_usize(bytes.len());
-            a.write(bytes);
-            b.write(bytes);
-            b.write_usize(bytes.len());
-        };
-        feed(&(names.len() as u32).to_le_bytes());
+        let mut d = Digest::new();
+        d.add(names.len() as u64, present as u64);
         for &i in order.iter().filter(|&&i| i < present) {
-            feed(&rank[i].to_le_bytes());
-            feed(&write(i));
+            let part = whole(i);
+            d.add(u64::from(rank[i]), 0);
+            d.add(part as u64, (part >> 64) as u64);
         }
-        let mut rest: Vec<Vec<u8>> = (present..parts.len()).map(write).collect();
+        let mut rest: Vec<u128> = (present..parts.len()).map(whole).collect();
         rest.sort_unstable();
-        for bytes in &rest {
-            feed(bytes);
+        for part in rest {
+            d.add(part as u64, (part >> 64) as u64);
         }
-        ((a.finish() as u128) << 64) | b.finish() as u128
+        d.finish()
     }
 }
 
@@ -691,6 +862,8 @@ struct Writer<'a> {
     s: &'a GameState,
     mana_spent_lengths: bool,
     keep: Lookups,
+    /// Whether the object written names what it was in the zone it came from.
+    former_id: bool,
     part: Part,
     /// The structs being written, outermost first.
     within: Vec<&'static str>,
@@ -719,6 +892,12 @@ const FALSE: u8 = 11;
 const RELATIVE: u8 = 12;
 
 impl Part {
+    /// The part, all written.
+    fn finish(mut self) -> Rc<Part> {
+        self.digest = Digest::of(&self.bytes);
+        Rc::new(self)
+    }
+
     /// `other`, whose bytes go at `at`, the end.
     fn append(&mut self, other: &Part, at: u32) {
         let slots = self.ids.len() as u32;
@@ -740,6 +919,7 @@ impl<'a> Writer<'a> {
             s,
             mana_spent_lengths: position.canon.mana_spent_lengths,
             keep: position.keep,
+            former_id: true,
             part: Part::default(),
             within: vec![],
             times: Times::Ranked,
@@ -846,6 +1026,18 @@ impl<'a> Writer<'a> {
                 return Ok(());
             }
             ("GameObject", "spell_it_was") if !self.keep.spells_they_were => return Ok(()),
+            ("GameObject", "previous_id") if !self.former_id && self.within.len() == 1 => {
+                return Ok(());
+            }
+            ("ManaPool", "units") if self.mana_spent_lengths => {
+                let units = serde_json::to_value(value).ok();
+                let mut units: Vec<ManaUnit> = units
+                    .and_then(|v| serde_json::from_value(v).ok())
+                    .unwrap_or_default();
+                crate::payments::forget_sources(&mut units);
+                self.str(key);
+                return units.serialize(&mut *self);
+            }
             // Lists of names, whose order is only that they were added in.
             ("Player", "resolved_spell_names" | "cycled_this_game") => {
                 let names = serde_json::to_value(value).ok();
@@ -862,6 +1054,7 @@ impl<'a> Writer<'a> {
             {
                 return Ok(());
             }
+            _ if self.mana_spent_lengths && key == MANA_SOURCES => return Ok(()),
             _ if self.mana_spent_lengths && MANA_SPENT.contains(&key) => {
                 let mut l = List::default();
                 let _ = value.serialize(&mut l);
@@ -910,10 +1103,46 @@ impl<'a> Writer<'a> {
     }
 }
 
-fn hash64(bytes: &[u8]) -> u64 {
-    let mut h = DefaultHasher::new();
-    h.write(bytes);
-    h.finish()
+/// A 128-bit hash, made for speed: nobody picks what's hashed, so it need
+/// only be unlikely to give two different inputs the same value by chance.
+/// Two sums, each multiplying what's added into all of what came before.
+struct Digest(u64, u64);
+
+impl Digest {
+    fn new() -> Digest {
+        Digest(0x243F_6A88_85A3_08D3, 0x1319_8A2E_0370_7344)
+    }
+
+    fn add(&mut self, x: u64, y: u64) {
+        let fold = |a: u64, b: u64| {
+            let product = u128::from(a) * u128::from(b);
+            product as u64 ^ (product >> 64) as u64
+        };
+        let Digest(a, b) = *self;
+        self.0 = fold(a ^ x ^ 0xA409_3822_299F_31D0, y ^ 0x082E_FA98_EC4E_6C89)
+            .wrapping_add(b.rotate_left(23));
+        self.1 = fold(b ^ y ^ 0x4528_21E6_38D0_1377, x ^ 0xBE54_66CF_34E9_0C6C)
+            .wrapping_add(a.rotate_left(41));
+    }
+
+    fn of(bytes: &[u8]) -> u128 {
+        let mut d = Digest::new();
+        let (whole, rest) = bytes.as_chunks::<16>();
+        let mut last = [0; 16];
+        last[..rest.len()].copy_from_slice(rest);
+        for chunk in whole.iter().chain([&last]) {
+            let both = u128::from_le_bytes(*chunk);
+            d.add(both as u64, (both >> 64) as u64);
+        }
+        d.add(bytes.len() as u64, 0);
+        d.finish()
+    }
+
+    fn finish(mut self) -> u128 {
+        self.add(0xC0AC_29B7_C97C_50DD, 0x3F84_D5B5_B547_0917);
+        self.add(0x9216_D5D9_8979_FB1B, 0xD131_0BA6_98DF_B5AC);
+        u128::from(self.0) << 64 | u128::from(self.1)
+    }
 }
 
 fn mix(a: u64, b: u64) -> u64 {

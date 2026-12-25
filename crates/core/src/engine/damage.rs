@@ -1788,9 +1788,7 @@ impl DamageModifier {
 /// on the stack became) still names that object: damage from it as it last
 /// existed is from the chosen source.
 fn chosen_as_it_became(s: &GameState, chosen: ObjectId, source: ObjectId) -> bool {
-    s.object(source).is_none()
-        && s.object(chosen)
-            .is_some_and(|o| o.previous_id == Some(source))
+    s.object(source).is_none() && s.object(chosen).is_some_and(|o| o.came_from(source))
 }
 
 fn shield_applies(
