@@ -18,7 +18,7 @@
 //! Commander decks. The page isn't committed.
 //!
 //!     cargo run --example coverage            # summary per set, blocked and excluded cards
-//!     cargo run --example coverage -- --list  # also list each set's missing cards
+//!     cargo run --example coverage -- --list  # also list each set's missing cards, and the kind of the left-out ones
 //!     cargo run --example coverage -- --html [file]  # the page (default target/coverage.html)
 
 use mtg_engine::OracleId;
@@ -138,7 +138,9 @@ fn terminal(list: bool) {
                     match e.status {
                         Status::Blocked(needs) => format!(" [blocked: needs {}]", needs.join("; ")),
                         Status::Excluded(reason) => format!(" [excluded: {}]", reason.describe()),
-                        _ => String::new(),
+                        _ => left_out(&e.card)
+                            .map(|kind| format!(" [left out: {kind}]"))
+                            .unwrap_or_default(),
                     }
                 );
             }
@@ -147,7 +149,7 @@ fn terminal(list: bool) {
 }
 
 /// A card's status for the page: 0 implemented, 1 blocked, 2 excluded,
-/// 3 missing, and the reason for blocked and excluded.
+/// 3 missing, and the reason, for a missing one its kind (`left_out`).
 fn status(id: &OracleId) -> (u8, Option<String>) {
     if implemented(id) {
         return (0, None);
@@ -162,7 +164,35 @@ fn status(id: &OracleId) -> (u8, Option<String>) {
     if let Some(reason) = cards::excluded_reason(id) {
         return (2, Some(reason.describe().to_string()));
     }
-    (3, None)
+    (3, left_out(id).map(str::to_string))
+}
+
+/// Why the engine doesn't take on a missing card that isn't blocked or
+/// excluded one by one: its kind, from the set index (`left_out` in
+/// `scripts/fetch_cards.py`), or `None` for a card still to write.
+fn left_out(id: &OracleId) -> Option<&'static str> {
+    static KINDS: std::sync::LazyLock<BTreeMap<OracleId, String>> =
+        std::sync::LazyLock::new(|| {
+            let kind = |c: &Value| {
+                let id = OracleId::new(c[0].as_str()?);
+                Some((id, c[3].as_str()?.to_string()))
+            };
+            let cards = index()["cards"].as_array().into_iter().flatten();
+            cards.filter_map(kind).collect()
+        });
+    KINDS.get(id).map(String::as_str)
+}
+
+/// The set index.
+fn index() -> &'static Value {
+    static INDEX: std::sync::LazyLock<Value> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(
+            &std::fs::read_to_string("data/index.json")
+                .expect("no data/index.json: run `python3 scripts/fetch_cards.py --index`"),
+        )
+        .expect("data/index.json")
+    });
+    &INDEX
 }
 
 /// Whether the card store has the card (by the manifests, which know it
@@ -185,11 +215,7 @@ fn implemented_cards() -> &'static BTreeSet<OracleId> {
 }
 
 fn html(path: &str) {
-    let index: Value = serde_json::from_str(
-        &std::fs::read_to_string("data/index.json")
-            .expect("no data/index.json: run `python3 scripts/fetch_cards.py --index`"),
-    )
-    .expect("data/index.json");
+    let index = index();
     let index_cards = index["cards"].as_array().unwrap();
 
     // Every card on the page: the index's, then those of the sets it lists

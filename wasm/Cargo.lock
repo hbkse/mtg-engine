@@ -321,6 +321,7 @@ dependencies = [
  "mtg-engine-cards-s99",
  "mtg-engine-cards-scg",
  "mtg-engine-cards-shm",
+ "mtg-engine-cards-slc",
  "mtg-engine-cards-sld",
  "mtg-engine-cards-slx",
  "mtg-engine-cards-snc",
@@ -2008,6 +2009,15 @@ dependencies = [
 
 [[package]]
 name = "mtg-engine-cards-shm"
+version = "0.1.0"
+dependencies = [
+ "mtg-engine-card-build",
+ "mtg-engine-card-helpers",
+ "mtg-engine-core",
+]
+
+[[package]]
+name = "mtg-engine-cards-slc"
 version = "0.1.0"
 dependencies = [
  "mtg-engine-card-build",

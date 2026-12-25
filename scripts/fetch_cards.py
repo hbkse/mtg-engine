@@ -32,7 +32,8 @@ Cards") and writes data/index.json, the set index the progress report
 Scryfall has (code, name, release date, set_type), and for the sets in
 scope (set_type core, expansion, masters or draft_innovation, not
 digital-only) the cards each prints: one entry per card (oracle id), as in
---set, with its collector number, name and layout. Other sets are listed as out of scope, without cards. It
+--set, with its collector number, name, layout, and why it isn't one the engine
+takes on (`left_out`), if so. Other sets are listed as out of scope, without cards. It
 never touches data/sets/.
 
 --refresh rewrites every file in data/sets/ and data/tokens/ from the same
@@ -287,10 +288,32 @@ def bulk_printings():
                 yield json.loads(line)
 
 
+def is_token(card):
+    """Whether it's a token, by its type line too: a double-faced one printed
+    in a card set has its token faces in another layout."""
+    return card.get("layout") in {"token", "double_faced_token"} or card.get("type_line", "").startswith("Token ")
+
+
+def left_out(card):
+    """The kind of card this printing says it is, if one that isn't for the
+    games the engine plays, or None: a conspiracy (rule 315), or a card legal
+    in no format with "playtest card" on it, an acorn stamp or a silver
+    border. Another printing of it may not say so."""
+    if card.get("type_line", "").startswith("Conspiracy"):
+        return "conspiracies"
+    if card["legalities"]["vintage"] != "not_legal":
+        return None
+    if "playtest" in card.get("promo_types", []):
+        return "playtest cards"
+    if card.get("security_stamp") == "acorn" or card.get("border_color") == "silver":
+        return "acorn and silver-bordered cards"
+    return None
+
+
 def is_set_card(card):
     """Whether a printing is one of its set's cards, as a set search lists
     them (not a token, emblem, art card or variation)."""
-    return card.get("layout") not in NOT_CARDS and not card.get("variation") and not card.get("oversized")
+    return card.get("layout") not in NOT_CARDS and not is_token(card) and not card.get("variation") and not card.get("oversized")
 
 
 # A data/sets file this small holds single cards added by name, not its whole set.
@@ -364,9 +387,12 @@ def fetch_index(dry_run):
     # set -> oracle id -> the printing that stands for it (lowest collector
     # number, as a `unique=cards` search per set gives one per card)
     chosen = {code: {} for code in scope}
+    kinds = {}
     for card in bulk_printings():
+        if kind := left_out(card):
+            kinds.setdefault(card.get("oracle_id"), [kind])
         code = card["set"]
-        if code not in scope or card.get("layout") in NOT_CARDS or card.get("variation"):
+        if code not in scope or card.get("layout") in NOT_CARDS or is_token(card) or card.get("variation"):
             continue
         if card.get("oversized") or "paper" not in card.get("games", ["paper"]):
             continue
@@ -408,7 +434,7 @@ def fetch_index(dry_run):
             json.dumps(time.strftime("%Y-%m-%d")), json.dumps(IN_SCOPE_TYPES)))
         f.write(",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in out_sets))
         f.write('\n],\n"cards": [\n')
-        f.write(",\n".join(json.dumps([oid, n, layout], ensure_ascii=False, separators=(",", ":"))
+        f.write(",\n".join(json.dumps([oid, n, layout, *kinds.get(oid, [])], ensure_ascii=False, separators=(",", ":"))
                             for oid, (n, layout) in card_list))
         f.write("\n]\n}\n")
     in_scope_sets = sum(1 for e in out_sets if "cards" in e)

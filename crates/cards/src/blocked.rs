@@ -15,6 +15,10 @@ use crate::ids::*;
 /// Every blocked card, by name.
 pub const BLOCKED: &[Blocked] = &[
     Blocked {
+        card: BLACKER_LOTUS,
+        needs: "a physical action: tearing the card into pieces",
+    },
+    Blocked {
         card: CHAOS_ORB,
         needs: "a physical dexterity action: flipping the card onto the table (rule 100.1)",
     },
