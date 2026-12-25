@@ -828,3 +828,36 @@ fn a_permanent_pays_for_its_own_ability() {
     assert_eq!(found(&with(vec![two(), Cost::Tap], 1)), None);
     assert_eq!(found(&with(vec![two(), Cost::Tap], 2)), Some(true));
 }
+
+/// Rules 602.2b / 605.1b: a card in the game that adds mana of its own, but
+/// none to a land's mana ability (Savage Ventmaw), doesn't get in the way of
+/// paying with many lands that each make several colors.
+#[test]
+fn many_lands_pay_in_a_game_with_other_mana() {
+    let mut s = Scenario::new().hand(P0, &named_all(&["Savage Ventmaw"]));
+    for i in 0..12 {
+        let id = OracleId::new(format!("test-land-{i}"));
+        let any = ManaProduce::Choice {
+            options: Color::ALL.map(ManaType::from_color).to_vec(),
+            count: 1,
+        };
+        let mut land = CardDefinition::land(id, &format!("Land {i}"));
+        for _ in 0..1 + i % 2 {
+            land = land.with_ability(Ability::mana_ability(
+                vec![Cost::Tap],
+                Effect::produce(any.clone()),
+            ));
+        }
+        s = s.permanent(P0, land);
+    }
+    let invoker = CardDefinition::creature_token("Invoker", &[], &["Elf"], 4, 3).with_ability(
+        Ability::activated(
+            vec![Cost::Mana("{11}{W}".parse().unwrap())],
+            vec![],
+            Effect::gain_life(1),
+        ),
+    );
+    let s = s.permanent(P0, invoker).build();
+    let invoker = s.find_on_battlefield_named(P0, "Invoker").unwrap();
+    assert!(queries::activation_action(&s, P0, invoker, 0).is_some());
+}

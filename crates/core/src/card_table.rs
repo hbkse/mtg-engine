@@ -419,8 +419,8 @@ pub(crate) const ORACLE_ID: &str = "OracleId";
 /// holds (each `OracleId` serializes as a newtype struct of that name), and
 /// the cards the rules bring in for the enum variants it passes
 /// (`mechanics::brings_in`); and whether anything in it looks at the order
-/// of a graveyard, this whole game's events, damage dealt, or steps, or makes
-/// mana beside what an activated ability itself adds.
+/// of a graveyard, this whole game's events, damage dealt, or steps, or adds
+/// to the mana another object's mana ability makes.
 #[derive(Default)]
 struct Walk {
     found: BTreeSet<OracleId>,
@@ -428,8 +428,6 @@ struct Walk {
     asks_this_game: bool,
     asks_damage: bool,
     asks_steps: bool,
-    /// It's inside an activated ability.
-    activated: bool,
     adds_to_mana: bool,
     abilities: BTreeSet<&'static str>,
 }
@@ -446,13 +444,15 @@ impl Walk {
         if name == "Ability" {
             self.abilities.insert(variant);
         }
-        // Any mana but what an activated ability itself adds, and whatever
-        // looks at a permanent tapped for mana or a mana ability resolving.
-        self.adds_to_mana |= match variant {
-            "ProduceMana" | "AddManaLostThisWay" => !self.activated,
-            "ColoredManaAdded" | "ManaAbilityResolved" => true,
-            _ => variant.starts_with("TappedForMana"),
-        };
+        // Whatever looks at a permanent tapped for mana (now, or for the
+        // rest of the turn), a mana ability resolving or mana being added.
+        // Any other effect that makes mana does it apart from the abilities
+        // that pay for something: it's a spell, or it uses the stack
+        // (605.1b, 605.5a, 605.5b).
+        self.adds_to_mana |= matches!(
+            variant,
+            "TapsForManaThisTurn" | "ColoredManaAdded" | "ManaAbilityResolved"
+        ) || variant.starts_with("TappedForMana");
     }
 }
 
@@ -549,11 +549,7 @@ impl Serializer for &mut Walk {
         value: &T,
     ) -> Done {
         self.variant(name, variant);
-        let around = self.activated;
-        self.activated |= name == "Ability" && variant == "Activated";
-        let done = value.serialize(&mut *self);
-        self.activated = around;
-        done
+        value.serialize(self)
     }
 
     fn serialize_seq(self, _: Option<usize>) -> Result<Self, Stop> {
