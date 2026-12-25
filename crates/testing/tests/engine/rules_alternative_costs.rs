@@ -244,6 +244,102 @@ fn a_spell_with_two_sneak_abilities_is_cast_with_either() {
     assert!(s.object(ninja).unwrap().is_attacking());
 }
 
+/// Rules 118.9a / 601.2b / 702.34a: a card with its own flashback that gains
+/// another ("the flashback cost is equal to its mana cost") is cast for
+/// either: each is offered, and the rest of its own cost ("discard a card")
+/// goes with its own only.
+#[test]
+fn a_card_with_two_flashback_abilities_is_cast_for_either() {
+    let recall = CardDefinition::instant(OracleId::new("test-recall"), "Recall", "{0}").spell(
+        vec![TargetSpec::object(
+            ObjectFilter::card_in_graveyard()
+                .you_own()
+                .with_type(CardType::Instant),
+        )],
+        Effect::GainFlashbackForManaCost {
+            what: Objects::Target(0),
+        },
+    );
+    let cheap = CardDefinition::instant(OracleId::new("test-cheap"), "Cheap Instant", "{W}")
+        .spell(
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::Fixed(1),
+            },
+        )
+        .with_ability(Ability::flashback("{W}{W}"))
+        .with_ability(Ability::FlashbackAdditionalCost(Cost::DiscardCard));
+    let s = Scenario::new()
+        .battlefield(P0, &[PLAINS, PLAINS])
+        .card_in_hand(P0, recall)
+        .hand(P0, &[FOREST])
+        .card_in_graveyard(P0, cheap)
+        .build();
+    let card = s.player(P0).graveyard[0];
+    let forest = s.find_in_hand(P0, &FOREST).unwrap();
+    let recall = s.find_in_hand_named(P0, "Recall").unwrap();
+    let info = queries::cast_info(&s, card, false).unwrap();
+    assert_eq!(info.flashback.as_deref(), Some("{W}{W}"));
+    let s = resolve_top(
+        &cast_from(
+            &s,
+            P0,
+            recall,
+            vec![Target::Object(card)],
+            Payment::default(),
+        )
+        .unwrap(),
+    );
+
+    let info = queries::cast_info(&s, card, false).unwrap();
+    let offered: Vec<_> = info
+        .keyword_costs
+        .iter()
+        .map(|k| (k.alternative, k.instance, k.cost.as_str(), k.costs.len()))
+        .collect();
+    assert_eq!(
+        offered,
+        [
+            (
+                AlternativeCost::Flashback,
+                Some(0),
+                "{W}{W}, Discard a card",
+                1
+            ),
+            (AlternativeCost::Flashback, Some(1), "{W}", 0),
+        ]
+    );
+    assert!(info.flashback.is_none() && info.costs.is_empty());
+
+    let plains = s.find_all_on_battlefield(P0, &PLAINS);
+    let pay = |n: usize, instance, additional| Payment {
+        alternative: Some(AlternativeCost::Flashback),
+        alternative_instance: instance,
+        additional,
+        ..Payment::tap(&plains[..n])
+    };
+    let discard = vec![AdditionalCost::Discard(forest)];
+    let cast = |payment| cast_from(&s, P0, card, vec![], payment);
+    assert!(cast(pay(1, None, vec![])).is_err());
+    assert!(cast(pay(2, Some(0), vec![])).is_err());
+    assert!(cast(pay(1, Some(2), vec![])).is_err());
+    let own = cast(pay(2, Some(0), discard)).unwrap();
+    assert!(own.player(P0).hand.is_empty());
+    let granted = cast(pay(1, Some(1), vec![])).unwrap();
+    assert_eq!(granted.player(P0).hand, [forest]);
+    // Exiled as it leaves the stack, whichever it was.
+    for s in [own, granted] {
+        assert_eq!(resolve_top(&s).exile.len(), 1);
+    }
+
+    // With mana for that one alone, it can still be played.
+    let mut poor = s.clone();
+    poor.object_mut(plains[0]).unwrap().tapped = true;
+    let playable = queries::playable_cards(&poor, P0).cards;
+    assert!(playable.iter().any(|c| c.object == card));
+}
+
 fn web_slinger() -> CardDefinition {
     CardDefinition::creature(
         OracleId::new("test-web-slinger"),

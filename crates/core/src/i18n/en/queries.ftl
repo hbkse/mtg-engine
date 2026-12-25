@@ -122,6 +122,7 @@ cast-splice = Splice { $card } onto it ({ $costs })
 cast-offering = offering: you may sacrifice one of these to pay the difference in mana costs, at any time you could cast an instant
 cast-keyword-freerunning = Freerunning
 cast-keyword-escape = Escape
+cast-keyword-flashback = Flashback
 cast-keyword-evoke = Evoke
 cast-keyword-impending = Impending
 cast-keyword-morph = Morph

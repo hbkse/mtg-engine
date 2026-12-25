@@ -152,7 +152,9 @@ pub fn not_offered(s: &GameState, action: &GameAction) -> Option<String> {
 /// Whether `info` offers casting for `alt` (rule 118.9).
 fn alternative_offered(info: &CastInfo, alt: AlternativeCost) -> bool {
     match alt {
-        AlternativeCost::Flashback => info.flashback.is_some(),
+        AlternativeCost::Flashback => {
+            info.flashback.is_some() || info.keyword_costs.iter().any(|k| k.alternative == alt)
+        }
         AlternativeCost::Printed => {
             info.alternative.is_some() || info.keyword_costs.iter().any(|k| k.alternative == alt)
         }

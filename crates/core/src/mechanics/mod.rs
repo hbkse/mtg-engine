@@ -589,7 +589,7 @@ pub(crate) fn alternative_cost(
     instance: Option<usize>,
 ) -> Result<(ManaCost, Vec<Cost>), InvalidAction> {
     match alternative {
-        AlternativeCost::Flashback => flashback::cost(abilities, def),
+        AlternativeCost::Flashback => flashback::cost(abilities, def, instance),
         AlternativeCost::Disturb => disturb::cost(def),
         AlternativeCost::MoreThanMeetsTheEye => {
             more_than_meets_the_eye::cost(def).map(|c| (c, vec![]))

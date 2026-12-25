@@ -315,6 +315,7 @@ type CastInfo = {
   /** Rule 702.27a: its buyback cost in words, paid with `AdditionalCost::Buyback`; what its parts other than mana ask for are `buyback_costs`. */
   buyback?: string | null;
   buyback_costs?: CostChoice[];
+  /** Rule 702.34a: its flashback cost; if it has several, they're among `keyword_costs`. */
   flashback?: string | null;
   /** A printed alternative cost (`AlternativeCost::Printed`) that is mana alone; one with other parts ("exile a blue card from your hand") is among `keyword_costs`, with what they ask for. */
   alternative?: string | null;
@@ -1176,7 +1177,7 @@ type AlreadyAttached = { to: ObjectId, objects: ObjectId[] };
 
 /** Rule 118.9: alternative costs. */
 type AlternativeCost =
-  | "Flashback"  // Rule 702.34a: cast from the graveyard for the flashback cost.
+  | "Flashback"  // Rule 702.34a: cast from the graveyard for the flashback cost; with several flashback abilities (its own and one granted to it), `Payment::alternative_instance` names which (118.9a).
   | "Printed"  // The alternative cost printed on the card (`Ability::AlternativeCost`).
   | "WithoutPayingManaCost"  // "Without paying its mana cost" (rule 118.9), when an effect allows it.
   | "Offered"  // Rule 118.9: the alternative cost a resolving effect that lets the card be cast names, other than miracle's ("you may cast that card by discarding a card rather than paying its mana cost"; `EffectChoice::CastIfAble::cost`): only as that effect resolves.
@@ -4324,7 +4325,7 @@ type KeywordCostOption = {
   required: boolean;
   /** What it also asks for, answered in `Payment.additional` (sneak's unblocked attacker and web-slinging's tapped creature to return, `Return`, rules 702.190a / 702.188a). */
   costs: CostChoice[];
-  /** For `Allowed` (rule 118.9: a static ability of a permanent allowing it) and for a keyword the spell may have several times (118.9a: escape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one. */
+  /** For `Allowed` (rule 118.9: a static ability of a permanent allowing it) and for a keyword the spell may have several times (118.9a: flashback, escape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one. */
   instance?: usize | null;
   /** The choice in words: "Warp {1}{R} instead of its mana cost", "Cast face down for {3} (morph: a 2/2 creature)"; when `required`, what the cast is: "Casting it for its mayhem cost {1}{B}". */
   label?: string;

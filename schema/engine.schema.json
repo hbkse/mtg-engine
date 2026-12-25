@@ -3856,7 +3856,7 @@
         {
           "type": "string",
           "const": "Flashback",
-          "description": "Rule 702.34a: cast from the graveyard for the flashback cost."
+          "description": "Rule 702.34a: cast from the graveyard for the flashback cost; with\nseveral flashback abilities (its own and one granted to it),\n`Payment::alternative_instance` names which (118.9a)."
         },
         {
           "type": "string",
@@ -6776,7 +6776,8 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Rule 702.34a: its flashback cost; if it has several, they're among\n`keyword_costs`."
         },
         "alternative": {
           "type": [
@@ -36687,7 +36688,7 @@
           ],
           "format": "uint",
           "minimum": 0,
-          "description": "For `Allowed` (rule 118.9: a static ability of a permanent allowing\nit) and for a keyword the spell may have several times (118.9a:\nescape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one."
+          "description": "For `Allowed` (rule 118.9: a static ability of a permanent allowing\nit) and for a keyword the spell may have several times (118.9a:\nflashback, escape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one."
         },
         "label": {
           "type": "string",

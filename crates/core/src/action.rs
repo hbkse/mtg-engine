@@ -337,7 +337,9 @@ pub enum AdditionalCost {
     mtg_engine_derive::Walk,
 )]
 pub enum AlternativeCost {
-    /// Rule 702.34a: cast from the graveyard for the flashback cost.
+    /// Rule 702.34a: cast from the graveyard for the flashback cost; with
+    /// several flashback abilities (its own and one granted to it),
+    /// `Payment::alternative_instance` names which (118.9a).
     Flashback,
     /// The alternative cost printed on the card (`Ability::AlternativeCost`).
     Printed,

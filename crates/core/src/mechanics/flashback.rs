@@ -14,6 +14,8 @@
 //!   flashback, 613.1f; `StaticAbility::GrantAbility`): the card's current
 //!   abilities count, and "the flashback cost is equal to its mana cost" is
 //!   `KeywordCost::ItsManaCost`.
+//! - Several flashback abilities (its own and one granted to it): the
+//!   caster names which one's cost is paid (118.9a, [`instances`]).
 //! - Exiled as it leaves the stack: the stack entry's `flashback` flag,
 //!   read by `resolve::leave_stack` (400.7g: also for granted flashback).
 
@@ -82,20 +84,41 @@ pub(crate) fn cast_permission(
     Ok(Some(CastPermission::new(false)))
 }
 
-/// Rule 702.34a: flashback's cost replaces the mana cost (118.9a), and the
-/// rest of the flashback cost (`Ability::FlashbackAdditionalCost`) is paid
-/// with it; flashback may have been granted (613.1f), so `abilities` are
-/// the card's current abilities.
-pub(crate) fn cost(
-    abilities: &[Ability],
+/// The flashback abilities among `abilities`, the card's current ones
+/// (613.1f: granted ones too), in order (118.9a: the payment's
+/// `alternative_instance` counts them), each with the rest of its cost. That
+/// (`Ability::FlashbackAdditionalCost`) is of the card's own, the first.
+pub(crate) fn instances<'a>(
+    abilities: &'a [Ability],
     def: &CardDefinition,
-) -> Result<(ManaCost, Vec<Cost>), InvalidAction> {
-    let cost = abilities
+) -> Vec<(&'a KeywordCost, Vec<Cost>)> {
+    abilities
         .iter()
-        .find_map(|a| match a {
+        .filter_map(|a| match a {
             Ability::Flashback(cost) => Some(cost),
             _ => None,
         })
+        .enumerate()
+        .map(|(i, cost)| {
+            let rest = def.abilities.iter().filter_map(|a| match a {
+                Ability::FlashbackAdditionalCost(c) if i == 0 => Some(c.clone()),
+                _ => None,
+            });
+            (cost, rest.collect())
+        })
+        .collect()
+}
+
+/// Rule 702.34a: flashback's cost replaces the mana cost (118.9a), and the
+/// rest of the flashback cost is paid with it.
+pub(crate) fn cost(
+    abilities: &[Ability],
+    def: &CardDefinition,
+    instance: Option<usize>,
+) -> Result<(ManaCost, Vec<Cost>), InvalidAction> {
+    let (cost, other) = instances(abilities, def)
+        .into_iter()
+        .nth(instance.unwrap_or(0))
         .ok_or_else(|| InvalidAction::InvalidChoice {
             reason: crate::i18n::msg!(
                 "errors-no-flashback",
@@ -111,13 +134,5 @@ pub(crate) fn cost(
                 card = crate::i18n::Arg::name(&def.name)
             ),
         })?;
-    let other = def
-        .abilities
-        .iter()
-        .filter_map(|a| match a {
-            Ability::FlashbackAdditionalCost(c) => Some(c.clone()),
-            _ => None,
-        })
-        .collect();
     Ok((mana, other))
 }

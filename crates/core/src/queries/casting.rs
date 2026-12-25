@@ -970,7 +970,9 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
         )
     };
     let in_graveyard = matches!(obj.zone, Zone::Graveyard(_));
-    let costs_of_instance = |alternative: Option<AlternativeCost>, instance| -> Vec<Cost> {
+    let costs_of_instance = |alternative: Option<AlternativeCost>,
+                             instance: Option<usize>|
+     -> Vec<Cost> {
         let mut costs: Vec<Cost> = card
             .abilities
             .iter()
@@ -979,7 +981,8 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
                 // Rule 702.34a: the rest of a flashback cost ("Flashback—
                 // {1}{R}, Discard a card"), paid only when cast with it.
                 Ability::FlashbackAdditionalCost(c)
-                    if alternative == Some(AlternativeCost::Flashback) =>
+                    if alternative == Some(AlternativeCost::Flashback)
+                        && instance.unwrap_or(0) == 0 =>
                 {
                     Some(c.clone())
                 }
@@ -1052,8 +1055,12 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
                     }),
             )
             .collect();
-        // Rule 118.9a: its other escape or foretell costs.
-        for a in [AlternativeCost::Escape, AlternativeCost::Foretell] {
+        // Rule 118.9a: its other flashback, escape or foretell costs.
+        for a in [
+            AlternativeCost::Flashback,
+            AlternativeCost::Escape,
+            AlternativeCost::Foretell,
+        ] {
             for i in later_instances(state, id, &card, a) {
                 if let Some(extra) = pay_first(&costs_of_instance(Some(a), Some(i)), x) {
                     alternatives.push((Some(a), Some(i), extra));
@@ -1648,6 +1655,8 @@ pub struct CastInfo {
     pub buyback: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub buyback_costs: Vec<CostChoice>,
+    /// Rule 702.34a: its flashback cost; if it has several, they're among
+    /// `keyword_costs`.
     pub flashback: Option<String>,
     /// A printed alternative cost (`AlternativeCost::Printed`) that is mana
     /// alone; one with other parts ("exile a blue card from your hand") is
@@ -1996,7 +2005,7 @@ pub struct KeywordCostOption {
     pub costs: Vec<CostChoice>,
     /// For `Allowed` (rule 118.9: a static ability of a permanent allowing
     /// it) and for a keyword the spell may have several times (118.9a:
-    /// escape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one.
+    /// flashback, escape, emerge, freerunning, beam me up), the `Payment.alternative_instance` that names this one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub instance: Option<usize>,
     /// The choice in words: "Warp {1}{R} instead of its mana cost", "Cast
@@ -2651,6 +2660,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         info.alternative_mana_from = mana_from.as_ref().map(describe_filter_plural);
     }
     let mut additional = vec![];
+    let flashbacks = crate::mechanics::flashback::instances(&state.ability_list(id), card).len();
     for a in &card.abilities {
         match a {
             Ability::Kicker(c) => {
@@ -2708,8 +2718,11 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             Ability::SpendOnlyManaFrom(f) => info.mana_from = Some(describe_filter_plural(f)),
             Ability::AdditionalCost(c) => additional.push(c.clone()),
             // Rule 702.34a: the rest of a flashback cost, for a card in the
-            // graveyard (cast from there with flashback).
-            Ability::FlashbackAdditionalCost(c) if matches!(obj.zone, Zone::Graveyard(_)) => {
+            // graveyard (cast from there with flashback); of several, each
+            // one's is offered with it (118.9a).
+            Ability::FlashbackAdditionalCost(c)
+                if matches!(obj.zone, Zone::Graveyard(_)) && flashbacks == 1 =>
+            {
                 additional.push(c.clone())
             }
             // Every other ability is listed (no `_` arm), so a new one fails
@@ -2849,11 +2862,12 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         info.suspend_count = c.count;
     }
     // Flashback, printed or granted (613.1f), with "equal to its mana
-    // cost" resolved.
-    for a in state.ability_list(id) {
-        if let Ability::Flashback(c) = a {
-            info.flashback = c.for_card(card).map(|c| c.to_string());
-            break;
+    // cost" resolved; several are offered by `keyword_cost_options`.
+    if flashbacks == 1 {
+        for a in state.ability_list(id) {
+            if let Ability::Flashback(c) = a {
+                info.flashback = c.for_card(card).map(|c| c.to_string());
+            }
         }
     }
     // Rules 702.185a / 702.152a: the rest of a warp or blitz cost cast from
@@ -3564,7 +3578,7 @@ fn keyword_cost_rest(
 
 /// The instances after the first of an alternative cost `player` may cast
 /// `id` for that several of its abilities, or effects, give it (118.9a):
-/// escape (702.138a), foretell (702.143d).
+/// flashback (702.34a), escape (702.138a), foretell (702.143d).
 fn later_instances(
     state: &GameState,
     id: ObjectId,
@@ -3572,6 +3586,9 @@ fn later_instances(
     alt: AlternativeCost,
 ) -> std::ops::Range<usize> {
     let count = match alt {
+        AlternativeCost::Flashback => {
+            crate::mechanics::flashback::instances(&state.ability_list(id), card).len()
+        }
         AlternativeCost::Escape => state
             .ability_list(id)
             .iter()
@@ -3706,6 +3723,27 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             option.costs = cost_choices(state, owner, id, additional);
             option.instance = Some(i);
             escape_options.push(option);
+        }
+    }
+    // Rule 702.34a: flashback, from its owner's graveyard, if it has several,
+    // each named by its instance (118.9a); one alone is `CastInfo::flashback`.
+    let flashbacks = crate::mechanics::flashback::instances(&abilities, &obj.card);
+    let mut flashback_options = vec![];
+    if in_graveyard && flashbacks.len() > 1 {
+        for (i, (cost, other)) in flashbacks.iter().enumerate() {
+            // Rule 118.6: "equal to its mana cost" with no mana cost.
+            let Some(mana) = cost.for_card(&obj.card) else {
+                continue;
+            };
+            let mut option = KeywordCostOption::new(
+                AlternativeCost::Flashback,
+                tr!("cast-keyword-flashback"),
+                costs_text(&mana, other),
+                only_way_from_here(state, id, AlternativeCost::Flashback),
+            );
+            option.costs = cost_choices(state, owner, id, other);
+            option.instance = Some(i);
+            flashback_options.push(option);
         }
     }
     // Rule 118.9: an effect lets it be cast without paying its mana cost
@@ -3925,6 +3963,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
         }
     }
     out.extend(escape_options);
+    out.extend(flashback_options);
     out.extend(foretell_options);
     // Rule 118.9: a printed alternative cost with parts that aren't mana
     // ("you may pay 1 life and exile a blue card from your hand rather than

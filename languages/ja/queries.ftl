@@ -107,6 +107,7 @@ cast-keyword-life = ライフ
 cast-keyword-harmonize = 協和
 cast-keyword-freerunning = フリーランニング
 cast-keyword-escape = 脱出
+cast-keyword-flashback = フラッシュバック
 cast-keyword-evoke = 想起
 cast-keyword-emerge = 現出
 cast-keyword-bestow = 授与
