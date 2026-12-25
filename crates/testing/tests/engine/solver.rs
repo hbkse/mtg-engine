@@ -4,10 +4,12 @@
 use crate::cards::ids::*;
 use crate::common::*;
 use mtg_engine::lookups::{Kinds, Lookups};
+use mtg_engine::queries::TargetQuery;
 use mtg_engine::*;
 use mtg_engine_solver::blocking::sensible_assignment;
 use mtg_engine_solver::play::settle;
 use mtg_engine_solver::position::Position;
+use mtg_engine_solver::targets::{MAX_TARGET_VECTORS, target_vectors};
 use mtg_engine_solver::{Options, Search, gaps::Gaps, moves};
 
 fn body(name: &str, power: i32, toughness: i32) -> CardDefinition {
@@ -526,4 +528,30 @@ fn a_step_that_begins_with_something_is_searched() {
             .build();
         assert!(both_ways(&s)[1].win);
     }
+}
+
+/// "Any number of target creatures" on a crowded board has far more sets of
+/// targets than fit in memory: the first are listed, and no more made.
+#[test]
+fn any_number_of_targets_among_a_crowd() {
+    let call = CardDefinition::instant(OracleId::new("test-call"), "Call", "{0}").spell(
+        vec![TargetSpec::creature().any_number()],
+        Effect::LoseLife {
+            player: PlayerRef::Controller,
+            amount: Amount::TargetsChosen,
+        },
+    );
+    let mut s = Scenario::new().card_in_hand(P0, call);
+    for _ in 0..32 {
+        s = s.permanent(P1, body("A", 1, 1));
+    }
+    let s = s.build();
+    let query = TargetQuery::spell(s.find_in_hand_named(P0, "Call").unwrap());
+    let mut gaps = Gaps::default();
+    let all = target_vectors(&s, P0, &query, None, &mut gaps).unwrap();
+    assert_eq!(all.len(), MAX_TARGET_VECTORS);
+    assert!(!gaps.0.is_empty());
+    // None, then each alone, then pairs.
+    let sizes: Vec<usize> = all.iter().map(Vec::len).collect();
+    assert_eq!(sizes[..34], [vec![0], vec![1; 32], vec![2]].concat());
 }

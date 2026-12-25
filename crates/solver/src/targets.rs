@@ -7,7 +7,7 @@ use mtg_engine_core::queries::{TargetOptions, TargetQuery, target_options};
 use mtg_engine_core::target::Target;
 use mtg_engine_core::{GameState, PlayerId};
 
-use crate::gaps::{Gaps, compositions, subsets};
+use crate::gaps::{Gaps, compositions, each_subset};
 
 /// At most this many target vectors for one action.
 pub const MAX_TARGET_VECTORS: usize = 20_000;
@@ -96,27 +96,8 @@ fn go(
     let o = &opts[slot];
     let (min, max) = range(o, x);
     let total = divide_total(o, x);
-    let mut lists: Vec<Vec<Target>> = vec![];
-    for set in subsets(o.legal.len(), min, max) {
-        let picked: Vec<Target> = set.iter().map(|&i| o.legal[i]).collect();
-        match total {
-            Some(total) if !picked.is_empty() => {
-                // "Up to that many": any smaller total too.
-                let least = if o.divide_up_to { 1 } else { total };
-                for parts in (least..=total).flat_map(|n| compositions(n, picked.len())) {
-                    let mut list = vec![];
-                    for (t, n) in picked.iter().zip(&parts) {
-                        for _ in 0..*n {
-                            list.push(*t);
-                        }
-                    }
-                    lists.push(list);
-                }
-            }
-            _ => lists.push(picked),
-        }
-    }
-    for list in lists {
+    let later_depends = opts[slot + 1..].iter().any(|o| o.depends_on_earlier);
+    let mut take = |list: Vec<Target>| {
         let add = if list.is_empty() && o.optional && !o.any_number {
             vec![Target::Unchosen]
         } else {
@@ -124,17 +105,40 @@ fn go(
         };
         let mut next = chosen.clone();
         next.extend(add);
-        let later_depends = opts[slot + 1..].iter().any(|o| o.depends_on_earlier);
         let next_opts = if later_depends {
             let mut q2 = q.clone();
             q2.chosen = next.clone();
             match target_options(s, player, &q2) {
                 Ok(o) => o,
-                Err(_) => continue,
+                Err(_) => return true,
             }
         } else {
             opts.clone()
         };
         go(s, player, q, x, slot + 1, next, next_opts, out, capped);
-    }
+        !*capped
+    };
+    // One set at a time: on a crowded board there may be far more than fit
+    // in memory.
+    each_subset(o.legal.len(), min, max, &mut |set| {
+        let picked: Vec<Target> = set.iter().map(|&i| o.legal[i]).collect();
+        match total {
+            Some(total) if !picked.is_empty() => {
+                // "Up to that many": any smaller total too.
+                let least = if o.divide_up_to { 1 } else { total };
+                (least..=total)
+                    .flat_map(|n| compositions(n, picked.len()))
+                    .all(|parts| {
+                        let mut list = vec![];
+                        for (t, n) in picked.iter().zip(&parts) {
+                            for _ in 0..*n {
+                                list.push(*t);
+                            }
+                        }
+                        take(list)
+                    })
+            }
+            _ => take(picked),
+        }
+    });
 }

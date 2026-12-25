@@ -31,37 +31,33 @@ pub fn subsets(n: usize, min: usize, max: usize) -> Vec<Vec<usize>> {
 /// `subsets`, at most `cap` of them (the first ones).
 pub fn subsets_capped(n: usize, min: usize, max: usize, cap: usize) -> Vec<Vec<usize>> {
     let mut out = vec![];
-    for k in min..=max.min(n) {
-        combos(n, k, 0, &mut vec![], &mut out, cap);
-        if out.len() >= cap {
-            break;
-        }
+    if cap > 0 {
+        each_subset(n, min, max, &mut |set| {
+            out.push(set.to_vec());
+            out.len() < cap
+        });
     }
     out
 }
 
-fn combos(
-    n: usize,
-    k: usize,
-    from: usize,
-    cur: &mut Vec<usize>,
-    out: &mut Vec<Vec<usize>>,
-    cap: usize,
-) {
-    if out.len() >= cap {
-        return;
-    }
-    if cur.len() == k {
-        out.push(cur.clone());
-        return;
-    }
-    for i in from..n {
-        if n - i < k - cur.len() {
-            break;
+/// Calls `each` with the same subsets in the same order, none made ahead of
+/// need, until it says to stop: there may be far more than fit in memory.
+pub fn each_subset(n: usize, min: usize, max: usize, each: &mut dyn FnMut(&[usize]) -> bool) {
+    for k in min..=max.min(n) {
+        let mut cur: Vec<usize> = (0..k).collect();
+        loop {
+            if !each(&cur) {
+                return;
+            }
+            // The last that can move up does, and those after it follow.
+            let Some(i) = (0..k).rev().find(|&i| cur[i] < n - k + i) else {
+                break;
+            };
+            cur[i] += 1;
+            for j in i + 1..k {
+                cur[j] = cur[j - 1] + 1;
+            }
         }
-        cur.push(i);
-        combos(n, k, i + 1, cur, out, cap);
-        cur.pop();
     }
 }
 
@@ -197,4 +193,30 @@ pub fn product<T: Clone>(lists: &[Vec<T>]) -> Vec<Vec<T>> {
         out = next;
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn subsets_by_size_then_in_order() {
+        for (n, min, max) in [
+            (5, 0, 5),
+            (6, 2, 4),
+            (4, 3, 9),
+            (3, 0, 0),
+            (2, 3, 4),
+            (0, 0, 2),
+        ] {
+            let mut all: Vec<Vec<usize>> = (0..1usize << n)
+                .map(|bits| (0..n).filter(|i| bits >> i & 1 == 1).collect())
+                .filter(|set: &Vec<usize>| (min..=max).contains(&set.len()))
+                .collect();
+            all.sort_by_key(|set| (set.len(), set.clone()));
+            assert_eq!(subsets(n, min, max), all, "{n} {min} {max}");
+            all.truncate(3);
+            assert_eq!(subsets_capped(n, min, max, 3), all, "{n} {min} {max}");
+        }
+    }
 }
