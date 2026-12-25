@@ -1257,6 +1257,9 @@ fn card_it_is<'a>(
         // do, ... that creature's power"): as it last existed on the
         // battlefield, wherever its card went since.
         Objects::LastMoved | Objects::LastSacrificed => None,
+        // Likewise one sacrificed, exiled or returned to pay a cost ("the
+        // sacrificed creature's toughness").
+        Objects::PaidForCost | Objects::PermanentsPaidForCost => None,
         Objects::Called(n) if ctx.known(*n).is_some_and(|o| o.moved) => None,
         _ => s.last_known_off_battlefield(id),
     }

@@ -405,6 +405,57 @@ fn the_power_of_a_sacrificed_creature_is_its_last_known_power() {
     assert_eq!(s.player(P0).life, 26);
 }
 
+/// Rule 608.2h: likewise once its card has left the graveyard too, with the
+/// ability still on the stack: neither its power there nor where it went.
+#[test]
+fn a_sacrificed_creature_whose_card_moved_on_is_judged_as_the_permanent() {
+    let gain = |amount| Effect::GainLife {
+        player: PlayerRef::Controller,
+        amount,
+    };
+    let outlet =
+        CardDefinition::artifact(id("Outlet"), "Outlet", "{0}").with_ability(Ability::activated(
+            vec![Cost::SacrificeMatching(ObjectFilter::creature())],
+            vec![],
+            Effect::seq(vec![
+                gain(Amount::Quantity {
+                    of: Objects::PaidForCost,
+                    what: Quantity::Toughness,
+                }),
+                gain(Amount::Aggregate {
+                    over: Objects::PaidForCost,
+                    what: Aggregate::TotalPower,
+                }),
+            ]),
+        ));
+    let digger = instant(
+        "Digger",
+        vec![TargetSpec::object(ObjectFilter::card_in_graveyard())],
+        Effect::exile(Objects::Target(0)),
+    );
+    let s = Scenario::new()
+        .permanent(P0, outlet)
+        .permanent(P0, creature("Fodder", 2, 2))
+        .counters(P0, &id("Fodder"), CounterKind::PlusOnePlusOne, 1)
+        .card_in_hand(P0, digger)
+        .build();
+    let fodder = bf(&s, P0, "Fodder");
+    let outlet = bf(&s, P0, "Outlet");
+    let s = activate(&s, P0, outlet, 0, vec![], sacrificing(fodder)).unwrap();
+    let card = s.find_in_graveyard_named(P0, "Fodder").unwrap();
+    let digger = s.find_in_hand_named(P0, "Digger").unwrap();
+    let dig = cast_from(
+        &s,
+        P0,
+        digger,
+        vec![Target::Object(card)],
+        Payment::default(),
+    );
+    let s = resolve_top(&dig.unwrap());
+    assert_eq!(s.exile.len(), 1);
+    assert_eq!(resolve_top(&s).player(P0).life, 20 + 3 + 3);
+}
+
 /// Rules 608.2h / 400.7j: "Exile target creature. You gain life equal to
 /// its power": the creature left the battlefield earlier in the same
 /// resolution, so its power is its last known information (with its +1/+1
