@@ -177,6 +177,28 @@ decision-pay-assisted = Pay { $mana } for { $spell }
 decision-pay-assisted-detail = If you don't, it isn't cast and nobody pays anything.
 decision-choose-mana-for-chosen-player = Choose the color of mana { $source } adds for you
 decision-choose-mana-for-chosen-player-detail = { $player } activated it and chose you; you choose the color.
+# $results are the results of the dice rolled ("2, 5").
+decision-change-roll = You rolled { $results }. Change a result?
+decision-ignore-roll = You rolled { $results }. Choose the roll to ignore
+decision-ignore-other-players-roll = { $player } rolled { $results }. Choose the roll to ignore
+decision-reroll-stored = Stored results: { $results }. Reroll any of them?
+decision-label-reroll-no-more = Don't reroll any more
+decision-label-keep-results = { $count ->
+    [one] Keep the result
+   *[other] Keep the results
+  }
+decision-label-ignore-roll = Ignore the { $result }
+decision-label-reroll = Reroll a { $result }
+# $from is the die's result now, $to what it becomes.
+decision-label-change-result = { $card }: make the { $from } a { $to }
+decision-label-exchange-with-power = { $card }: exchange the { $from } with its base power, { $to }
+decision-label-exchange-with-toughness = { $card }: exchange the { $from } with its base toughness, { $to }
+decision-choose-sector = Choose a sector for { $creature }
+decision-label-sector = { $sector ->
+        [alpha] Alpha
+        [beta] Beta
+       *[gamma] Gamma
+    }
 decision-choose-target-of-opponents-choice = Choose a target for { $source }
 decision-choose-target-of-opponents-choice-detail = { $player } is casting or activating it; you choose this target.
 decision-opening-hand = Choose cards from your opening hand to begin the game on the battlefield

@@ -86,7 +86,6 @@ handle and announce what they see, not what they may see.
 - 100.7 — cards for casual play not covered by the rules (Un-sets)
 - 107.17, 107.17a — the ticket symbol and ticket costs (Unfinity)
 - 603.1b — "all" of several trigger conditions (only All-Star Kicker, a Mystery Booster playtest card)
-- 706.5, 706.8, 706.8a, 706.8b, 706.8c — rolling two dice for Celebr-8000 and storing results for Centaur of Attention (Unfinity)
 - 701.45 — assemble puts Contraptions onto the battlefield (Unstable)
 
 ## Set-specific mechanics
@@ -99,7 +98,6 @@ handle and announce what they see, not what they may see.
 - 701.27j — an effect making a front-face-up spell enter transformed (no card in the data has one)
 - 506.4e — a permanent being attacked that's both a planeswalker and a battle (no card in the data is both)
 - 400.7k, 702.35c — finding a card discarded with madness once its trigger put it into a graveyard (no implemented card refers to a discarded card after the madness trigger resolved)
-- 706.2a, 706.2b — modifiers to a die's result, optional, with costs, or several at once (no card in the data modifies a result; Pixie Guide and Barbarian Class roll an extra die, rule 706.6)
 
 ## Rules for a single named card or keyword variant
 

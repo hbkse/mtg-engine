@@ -14,9 +14,7 @@ use mtg_engine_core::target::TargetSpec;
 pub fn card() -> CardDefinition {
     CardDefinition::class(BARBARIAN_CLASS, "Barbarian Class", "{R}")
         // Rules 614.1a / 706.6.
-        .with_ability(Ability::Static(StaticAbility::RollExtraDieIgnoringLowest {
-            who: Who::You,
-        }))
+        .with_ability(Ability::Static(StaticAbility::RollExtraDie { who: Who::You, ignoring: Default::default(), next_time: false }))
         .class_level(
             2,
             "{1}{R}",

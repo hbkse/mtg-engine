@@ -675,6 +675,23 @@ pub(crate) fn sum(s: &GameState, filter: &EventFilter, window: Window, asker: As
     })
 }
 
+/// How many different amounts the window's matching events had ("for each
+/// different result", rule 706.4).
+pub(crate) fn different_amounts(
+    s: &GameState,
+    filter: &EventFilter,
+    window: Window,
+    asker: Asker,
+) -> i32 {
+    let mut amounts = std::collections::BTreeSet::new();
+    each(s, filter.kind, window, asker, |i, e| {
+        if !hits(s, filter, e, window, i, asker, false).is_empty() {
+            amounts.insert(e.amount());
+        }
+    });
+    amounts.len() as i32
+}
+
 /// Rules 120.4b / 120.10: the total excess damage of the window's matching
 /// damage events ("that excess damage").
 pub(crate) fn sum_excess(s: &GameState, filter: &EventFilter, window: Window, asker: Asker) -> i32 {

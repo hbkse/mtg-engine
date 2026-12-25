@@ -275,6 +275,7 @@ pub mod room;
 pub mod saddle;
 pub mod saga;
 pub mod scavenge;
+pub mod sector;
 pub mod shadow;
 pub mod skulk;
 pub mod sneak;

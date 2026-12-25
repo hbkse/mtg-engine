@@ -706,6 +706,9 @@ pub(crate) fn condition_holds_with(
         Condition::CastFromGraveyard => s
             .last_known_object(ctx.source)
             .is_some_and(|o| o.cast_from_graveyard),
+        Condition::CastByItsPermission => s
+            .last_known_object(ctx.source)
+            .is_some_and(|o| o.cast_by_its_permission),
         Condition::DuringCombat { before_blockers } => {
             use crate::turn::Step;
             crate::lookups::step_now(s, |now| match now {
@@ -1475,7 +1478,15 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
                     let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
                     creature_types(&card).len() as i32
                 }
+                Quantity::SupertypesTypesAndSubtypes => {
+                    let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
+                    (card.supertypes.len() + card.types.len() + card.subtypes.len()) as i32
+                }
                 Quantity::NotedCreatureTypes => o.noted_types.len() as i32,
+                // Rule 706.8a.
+                Quantity::MostStoredResultsAlike => {
+                    crate::mechanics::dice::most_alike(&o.stored_results)
+                }
                 // Rules 702.33d / 702.33f: the kicker costs paid for it.
                 Quantity::TimesKicked => {
                     (o.costs_paid.times_kicked).max(o.kickers_paid().count_ones()) as i32
@@ -1886,6 +1897,12 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
         Amount::CountEvents { event, window } => {
             crate::engine::history::count(s, event, *window, crate::engine::asker::Asker::of(ctx))
         }
+        Amount::DifferentAmounts { event, window } => crate::engine::history::different_amounts(
+            s,
+            event,
+            *window,
+            crate::engine::asker::Asker::of(ctx),
+        ),
         Amount::SumEvents { event, window } => {
             crate::engine::history::sum(s, event, *window, crate::engine::asker::Asker::of(ctx))
         }

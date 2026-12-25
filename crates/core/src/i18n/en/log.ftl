@@ -485,6 +485,13 @@ log-coins-were-for = Those coins were for { $object }
 log-coins-flipped = { $count } coins flipped: { $heads } heads
 log-die-rolled = { $player } rolls { $natural } on a d{ $sides } (result { $result })
 log-die-roll-ignored = { $player } ignores a roll of { $natural }
+log-die-result-changed = { $player } makes a result of { $from } a { $to } ({ $card })
+log-die-result-exchanged = { $player } exchanges a result of { $from } for { $to } ({ $card })
+log-assigned-to-sector = { $card } is in the { $sector ->
+        [alpha] alpha
+        [beta] beta
+       *[gamma] gamma
+    } sector
 log-ventures-into-room = { $player } ventures into { $room } ({ $card })
 log-completes-dungeon = { $player } completes { $card }
 log-cant-venture = { $player } can't venture into the dungeon again this turn

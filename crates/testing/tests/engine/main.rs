@@ -232,6 +232,7 @@ mod rules_sagas;
 mod rules_scavenge;
 mod rules_searching;
 mod rules_soulbond;
+mod rules_space_sculptor;
 mod rules_special_actions;
 mod rules_spectacle;
 mod rules_speed;

@@ -7,7 +7,9 @@
 //! each result falls in happens, as part of the same ability), 706.3c
 //! ("roll again": the same dice, modifiers and table), 706.4 (no table: the
 //! text says how the results are used), 706.6 (an ignored roll never
-//! happened: no trigger, no effect).
+//! happened: no trigger, no effect), 706.8 / 706.8a / 706.8b (results stored
+//! on a permanent, and rerolled), 706.5 ("rolled doubles", from
+//! `Amount::DifferentAmounts`).
 //!
 //! Built as `Effect::RollDie(DieRoll)` (`Effect::roll_die(sides, rows)`,
 //! `Effect::roll_dice(count, sides)` for several at once,
@@ -26,20 +28,34 @@
 //! 6, is `Amount::dice_rolled(..)`. "Whenever you roll one or
 //! more dice" is `Trigger::rolls_dice(who)` (once for the dice one
 //! instruction rolls, 603.2c), "whenever you roll a natural 20"
-//! `Trigger::rolls_natural(who, 20)`, and "whenever you roll a die's highest
-//! natural result" `Trigger::rolls_highest_natural(who)`. "If you would roll one or more dice,
-//! instead roll that many dice plus one and ignore the lowest roll" is
-//! `StaticAbility::RollExtraDieIgnoringLowest`.
+//! `Trigger::rolls_natural(who, 20)`, "whenever you roll a die's highest
+//! natural result" `Trigger::rolls_highest_natural(who)`, and "whenever you
+//! roll a die" / "roll a 6" `Trigger::rolls_a_die(who, ..)`. "If you would
+//! roll one or more dice, instead roll that many dice plus one and ignore the
+//! lowest roll" is `StaticAbility::RollExtraDie`.
+//!
+//! What changes a result once the dice are rolled is a
+//! `StaticAbility::ChangesRolls`: "instead roll them and you may exchange one
+//! result with this creature's base power or base toughness" (part of the
+//! roll, 614.1a), then "after you roll a die, you may [cost]. If you do,
+//! increase or decrease the result by 1" (706.2a-b), each effect once for a
+//! die. The player sees every result and picks one change at a time
+//! (`Decision::DiceRolled`). "The result" everywhere is what's left.
 
 use serde::{Deserialize, Serialize};
 
 use crate::ability::{Cost, StaticAbility, Trigger, Who};
 use crate::effect::{Amount, Effect, PlayerRef};
+use crate::engine::ask::{Shown, ask, option_of, stopped};
+use crate::engine::casting::AbilityPayKind;
+use crate::engine::costs::{CostFor, CostPayer};
 use crate::event::{EventFilter, EventKind, EventPredicate, GameEvent, Window};
 use crate::i18n::msg;
-use crate::ids::PlayerId;
+use crate::ids::{ObjectId, PlayerId};
 use crate::name::Name;
-use crate::state::{GameState, Outcome, ResolutionContext};
+use crate::state::{
+    ContinuousEffectKind, Decision, Duration, GameState, Outcome, ResolutionContext,
+};
 
 /// "Roll [`count`] d`sides` [and add / subtract `modifier`]" with its
 /// results table (rules 706.1-706.3). With no row for the result, its number
@@ -77,6 +93,91 @@ pub struct DieRoll {
     /// range, [effect]".
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub results: Vec<DieResult>,
+    /// Rule 706.8a: "... and store those results on it": on the source.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub stored: bool,
+}
+
+/// Rule 706.8a: a result stored on a permanent: the kind of die, and the
+/// result (its value). The abilities that store and that read them are linked
+/// (706.8c): no card has two pairs of them.
+#[derive(
+    Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, schemars::JsonSchema,
+)]
+pub struct StoredResult {
+    pub sides: u32,
+    pub value: i32,
+}
+
+/// Rule 706.6: which roll "roll that many dice plus one and ignore [one]"
+/// ignores.
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum IgnoredRoll {
+    /// "... and ignore the lowest roll".
+    #[default]
+    Lowest,
+    /// "... and you choose one of those rolls to ignore": the effect's
+    /// controller, once they're rolled.
+    Chosen,
+}
+
+/// What a `StaticAbility::ChangesRolls` lets its controller do to the result
+/// of a die.
+#[derive(
+    Copy,
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum RollChange {
+    /// "Exchange one result with this creature's base power or base
+    /// toughness" (rules 614.1a, 701.12a, 208.4b), of all the dice one
+    /// instruction rolls; the new base power or toughness lasts while it's
+    /// on the battlefield.
+    ExchangeWithBasePowerOrToughness,
+    /// "Increase or decrease the result by N" (rule 706.2), of each die.
+    IncreaseOrDecrease(u32),
+}
+
+/// What a player may answer to `Decision::DiceRolled`.
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub enum RollOption {
+    /// Leave the results as they are.
+    Keep,
+    /// Rule 706.6: ignore the roll that shows this.
+    Ignore { result: i32 },
+    /// Rule 706.8b: reroll a stored result with this value.
+    Reroll { result: StoredResult },
+    /// Rule 706.2: `source`'s ability makes `result` this instead.
+    Change {
+        source: ObjectId,
+        result: i32,
+        to: i32,
+    },
+    /// Rule 701.12a: `source`'s base power or, with `toughness`, its base
+    /// toughness becomes `result`, and the result what that was.
+    Exchange {
+        source: ObjectId,
+        result: i32,
+        to: i32,
+        toughness: bool,
+    },
 }
 
 /// "Choose one result" (rules 706.4, 608.2d: whoever rolled chooses, among
@@ -143,6 +244,7 @@ impl Effect {
                     effect,
                 })
                 .collect(),
+            stored: false,
         }))
     }
     /// "Roll [count] [sides]-sided dice" (rules 706.1, 706.4): all of them
@@ -177,6 +279,14 @@ impl Effect {
     pub fn ignoring_lowest_roll(mut self) -> Effect {
         if let Effect::RollDie(r) = &mut self {
             r.ignored += 1;
+        }
+        self
+    }
+    /// "... and store those results on it" (rule 706.8a), on a `RollDie`:
+    /// on the source of the ability.
+    pub fn storing_results(mut self) -> Effect {
+        if let Effect::RollDie(r) = &mut self {
+            r.stored = true;
         }
         self
     }
@@ -237,6 +347,15 @@ impl Amount {
             window: Window::ThisResolution,
         }
     }
+    /// "For each different result" (rule 706.4) of the dice "you" rolled as
+    /// this spell or ability resolves; 1 for two dice is "you rolled
+    /// doubles" (706.5).
+    pub fn different_results() -> Amount {
+        Amount::DifferentAmounts {
+            event: EventFilter::rolled_dice(Who::You),
+            window: Window::ThisResolution,
+        }
+    }
 }
 
 impl Trigger {
@@ -245,6 +364,17 @@ impl Trigger {
     /// highest result.
     pub fn rolls_dice(who: Who) -> Trigger {
         Trigger::OneOrMore(EventFilter::rolled_dice(who))
+    }
+    /// "Whenever [who] roll(s) a die" (rules 706.2, 603.2c): once for each
+    /// die whose result matches all of `results` ("a 6", "a 3 or higher":
+    /// `EventPredicate::AmountAtLeast` and `AmountAtMost`);
+    /// `Amount::EventAmount` is the result.
+    pub fn rolls_a_die(who: Who, results: Vec<EventPredicate>) -> Trigger {
+        Trigger::On(
+            results
+                .into_iter()
+                .fold(EventFilter::rolled_dice(who), EventFilter::with),
+        )
     }
     /// "Whenever [who] roll(s) a natural `n`" (rule 706.2): once for each
     /// die whose natural result is `n`.
@@ -258,17 +388,42 @@ impl Trigger {
     }
 }
 
-/// Rule 706.6: how many extra dice `player` rolls, ignoring that many of
-/// the lowest ("instead roll that many dice plus one and ignore the lowest
-/// roll", once for each such effect, 616.1).
-fn extra_dice(s: &GameState, player: PlayerId) -> usize {
+/// An effect "if you would roll one or more dice, instead roll that many
+/// dice plus one and ignore [one]" that applies to a roll (rule 706.6).
+struct ExtraDie {
+    source: ObjectId,
+    chooser: PlayerId,
+    ignoring: IgnoredRoll,
+    next_time: bool,
+}
+
+/// Those that apply to `player` rolling dice, each once (rule 616.1).
+fn extra_dice(s: &GameState, player: PlayerId) -> Vec<ExtraDie> {
     crate::engine::replacement::static_effects(s, None)
         .into_iter()
-        .filter(|(src, _, st)| {
-            matches!(st, StaticAbility::RollExtraDieIgnoringLowest { who }
-                if GameState::who_ok(*who, player, src.controller))
+        .filter_map(|(src, _, st)| match st {
+            StaticAbility::RollExtraDie {
+                who,
+                ignoring,
+                next_time,
+            } if GameState::who_ok(who, player, src.controller) => Some(ExtraDie {
+                source: src.id,
+                chooser: src.controller,
+                ignoring,
+                next_time,
+            }),
+            _ => None,
         })
-        .count()
+        .collect()
+}
+
+/// A die rolled: its natural result, and its result (rule 706.2), with the
+/// effects that have changed it (by their place in the list `changes` gave).
+#[derive(Clone, PartialEq, Eq)]
+struct Rolled {
+    natural: u32,
+    result: i32,
+    changed_by: Vec<(ObjectId, usize)>,
 }
 
 /// `player` rolls `count` d`sides` at once (rules 706.1, 706.2), ignoring
@@ -283,44 +438,378 @@ fn roll_dice(
     modifier: i32,
 ) -> Vec<i32> {
     // Rule 614.1a: only "if you would roll one or more dice".
-    let extra = if count == 0 { 0 } else { extra_dice(s, player) };
-    let mut naturals: Vec<u32> = (0..count + extra)
+    if count == 0 {
+        return vec![];
+    }
+    let extra = extra_dice(s, player);
+    // Rule 611.2a: "the next time" has come.
+    for e in extra.iter().filter(|e| e.next_time) {
+        crate::engine::zones::end_granted_player_abilities(s, e.source);
+    }
+    let mut dice: Vec<Rolled> = (0..count + extra.len())
         .map(|_| s.rng.number(sides as u64) as u32 + 1)
+        .map(|natural| Rolled {
+            natural,
+            result: natural as i32,
+            changed_by: vec![],
+        })
         .collect();
     // Which of several tied for the lowest is ignored makes no difference:
-    // the same number on the same kind of die.
-    for _ in 0..ignored + extra {
-        if let Some(i) = (0..naturals.len()).min_by_key(|i| naturals[*i]) {
-            let natural = naturals.remove(i);
-            s.log(msg!(
-                "log-die-roll-ignored",
-                player = s.player_arg(player),
-                natural = natural
-            ));
+    // the same number on the same kind of die. Nor does it make one in which
+    // order the lowest and a chosen one are ignored.
+    let lowest = extra
+        .iter()
+        .filter(|e| e.ignoring == IgnoredRoll::Lowest)
+        .count();
+    for _ in 0..ignored + lowest {
+        if let Some(i) = (0..dice.len()).min_by_key(|i| dice[*i].natural) {
+            ignore(s, player, &mut dice, i);
         }
     }
-    let mut results = vec![];
-    for natural in naturals {
-        let result = natural as i32 + modifier;
+    for e in extra.iter().filter(|e| e.ignoring == IgnoredRoll::Chosen) {
+        let options = different(&dice)
+            .into_iter()
+            .map(|d| RollOption::Ignore { result: d.result })
+            .collect();
+        let chosen = choose(s, e.chooser, player, sides, &dice, options);
+        let i = match chosen {
+            Some(RollOption::Ignore { result }) => dice.iter().position(|d| d.result == result),
+            _ => Some(0),
+        };
+        if let Some(i) = i {
+            ignore(s, player, &mut dice, i);
+        }
+    }
+    exchange_results(s, player, sides, &mut dice);
+    for die in &mut dice {
+        die.result += modifier;
+    }
+    increase_or_decrease(s, player, sides, &mut dice);
+    for die in &dice {
         s.log(msg!(
             "log-die-rolled",
             player = s.player_arg(player),
             sides = sides,
-            natural = natural,
-            result = result
+            natural = die.natural,
+            result = die.result
         ));
         crate::engine::triggers::fire(
             s,
             GameEvent::DieRolled {
                 player,
                 sides,
-                natural,
-                result,
+                natural: die.natural,
+                result: die.result,
             },
         );
-        results.push(result);
     }
-    results
+    dice.into_iter().map(|d| d.result).collect()
+}
+
+/// Rule 706.6: `dice[i]` is ignored: that roll never happened.
+fn ignore(s: &mut GameState, player: PlayerId, dice: &mut Vec<Rolled>, i: usize) {
+    let natural = dice.remove(i).natural;
+    s.log(msg!(
+        "log-die-roll-ignored",
+        player = s.player_arg(player),
+        natural = natural
+    ));
+}
+
+/// One of each different die: which of several alike is meant makes no
+/// difference.
+fn different(dice: &[Rolled]) -> Vec<Rolled> {
+    let mut out: Vec<Rolled> = vec![];
+    for die in dice {
+        if !out.iter().any(|d| d.result == die.result) {
+            out.push(die.clone());
+        }
+    }
+    out.sort_by_key(|d| d.result);
+    out
+}
+
+/// Asks `chooser` for one of `options`, seeing what `player` rolled; with
+/// one option there's nothing to ask.
+fn choose(
+    s: &mut GameState,
+    chooser: PlayerId,
+    player: PlayerId,
+    sides: u32,
+    dice: &[Rolled],
+    options: Vec<RollOption>,
+) -> Option<RollOption> {
+    if let [only] = options[..] {
+        return Some(only);
+    }
+    let question = Decision::DiceRolled {
+        player: chooser,
+        roller: player,
+        sides,
+        results: dice.iter().map(|d| d.result).collect(),
+        options: options.clone(),
+    };
+    ask(s, question, Shown::Now, |_, answer| {
+        option_of(&options, answer)
+    })
+}
+
+/// The `StaticAbility::ChangesRolls` of what `player` controls that apply to
+/// a d`sides`: whose, which of its abilities, the cost and whether it's only
+/// once each turn (then not yet done this turn).
+fn changes(
+    s: &GameState,
+    player: PlayerId,
+    sides: u32,
+) -> Vec<(ObjectId, usize, RollChange, Option<Cost>, bool)> {
+    crate::engine::replacement::static_effects(s, None)
+        .into_iter()
+        .filter_map(|(src, index, st)| match st {
+            StaticAbility::ChangesRolls {
+                sides: only,
+                change,
+                cost,
+                once_each_turn,
+            } if src.controller == player && only.is_none_or(|n| n == sides) => {
+                let done = once_each_turn
+                    && src
+                        .done_once_this_turn
+                        .contains(&s.ability_identity(src.id, index));
+                (!done).then_some((src.id, index, change, cost, once_each_turn))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// Rules 614.1a / 701.12a: "instead roll them and you may exchange one
+/// result with this creature's base power or base toughness", each such
+/// effect once for the dice rolled.
+fn exchange_results(s: &mut GameState, player: PlayerId, sides: u32, dice: &mut [Rolled]) {
+    let mut used: Vec<(ObjectId, usize)> = vec![];
+    loop {
+        let mut options = vec![RollOption::Keep];
+        let mut by = vec![None];
+        for (source, index, change, ..) in changes(s, player, sides) {
+            if change != RollChange::ExchangeWithBasePowerOrToughness
+                || used.contains(&(source, index))
+            {
+                continue;
+            }
+            for (to, toughness) in [
+                (crate::layers::base_power(s, source), false),
+                (crate::layers::base_toughness(s, source), true),
+            ] {
+                let Some(to) = to else { continue };
+                for die in different(dice).iter().filter(|d| d.result != to) {
+                    options.push(RollOption::Exchange {
+                        source,
+                        result: die.result,
+                        to,
+                        toughness,
+                    });
+                    by.push(Some((source, index)));
+                }
+            }
+        }
+        let chosen = choose(s, player, player, sides, dice, options.clone());
+        let Some(RollOption::Exchange {
+            source,
+            result,
+            to,
+            toughness,
+        }) = chosen
+        else {
+            return;
+        };
+        if let Some(i) = options.iter().position(|o| Some(*o) == chosen) {
+            used.extend(by[i]);
+        }
+        if let Some(die) = dice.iter_mut().find(|d| d.result == result) {
+            die.result = to;
+        }
+        // Rule 613.4b.
+        let becomes = crate::effect::CharacteristicChanges {
+            set_base_power: (!toughness).then_some(result),
+            set_base_toughness: toughness.then_some(result),
+            ..Default::default()
+        };
+        crate::engine::resolve::add_continuous_with(
+            s,
+            ContinuousEffectKind::Characteristics(becomes),
+            vec![source],
+            Duration::Permanent,
+        );
+        s.log(msg!(
+            "log-die-result-exchanged",
+            player = s.player_arg(player),
+            from = result,
+            to = to,
+            card = s.name_arg(source)
+        ));
+    }
+}
+
+/// Rules 706.2a-b: "after you roll a die, you may [cost]. If you do,
+/// increase or decrease the result by N", each such effect once for each
+/// die, in the order the player who rolled chooses.
+fn increase_or_decrease(s: &mut GameState, player: PlayerId, sides: u32, dice: &mut [Rolled]) {
+    loop {
+        let mut options = vec![RollOption::Keep];
+        let mut by = vec![None];
+        for (source, index, change, cost, once) in changes(s, player, sides) {
+            let RollChange::IncreaseOrDecrease(n) = change else {
+                continue;
+            };
+            let this = (source, index);
+            if !payer(player, source, &Default::default())
+                .check(s, cost.as_slice())
+                .is_ok()
+            {
+                continue;
+            }
+            let free = |d: &&Rolled| !d.changed_by.contains(&this);
+            let mut seen = vec![];
+            for die in dice.iter().filter(free) {
+                if seen.contains(&die.result) {
+                    continue;
+                }
+                seen.push(die.result);
+                for to in [die.result + n as i32, die.result - n as i32] {
+                    options.push(RollOption::Change {
+                        source,
+                        result: die.result,
+                        to,
+                    });
+                    by.push(Some((this, cost.clone(), once)));
+                }
+            }
+        }
+        let chosen = choose(s, player, player, sides, dice, options.clone());
+        let Some(RollOption::Change { source, result, to }) = chosen else {
+            return;
+        };
+        let Some((this, cost, once)) = options
+            .iter()
+            .position(|o| Some(*o) == chosen)
+            .and_then(|i| by[i].clone())
+        else {
+            return;
+        };
+        // Rule 706.2a: the cost, then the change.
+        let paid = payer(player, source, &Default::default()).pay(s, cost.as_slice());
+        if paid.is_err() || stopped(s) {
+            return;
+        }
+        if once {
+            let identity = s.ability_identity(source, this.1);
+            if let Some(o) = s.object_mut(source) {
+                o.done_once_this_turn.push(identity);
+            }
+        }
+        if let Some(die) = dice
+            .iter_mut()
+            .find(|d| d.result == result && !d.changed_by.contains(&this))
+        {
+            die.result = to;
+            die.changed_by.push(this);
+        }
+        s.log(msg!(
+            "log-die-result-changed",
+            player = s.player_arg(player),
+            from = result,
+            to = to,
+            card = s.name_arg(source)
+        ));
+    }
+}
+
+/// Whoever rolled pays an ability of `source`'s cost, with nothing to name.
+fn payer(player: PlayerId, source: ObjectId, payment: &crate::action::Payment) -> CostPayer<'_> {
+    CostPayer {
+        player,
+        source,
+        payment,
+        x: 0,
+        kind: AbilityPayKind::default(),
+        paying: CostFor::Other,
+        life_beside: 0,
+        targets: &[],
+    }
+}
+
+/// Rule 706.8b: "you may reroll any number of [this]'s stored results": the
+/// player picks them one at a time, then those dice are rolled, all of one
+/// kind at once, and the new results are stored in their place.
+pub(crate) fn reroll_stored(s: &mut GameState, ctx: &ResolutionContext) {
+    let player = ctx.performer.unwrap_or(ctx.controller);
+    let stored = |s: &GameState| {
+        s.object(ctx.source)
+            .filter(|o| o.is_on_battlefield())
+            .map_or(vec![], |o| o.stored_results.clone())
+    };
+    let mut kept = stored(s);
+    let mut rerolled: Vec<StoredResult> = vec![];
+    loop {
+        let mut different = kept.clone();
+        different.sort();
+        different.dedup();
+        let mut options = vec![RollOption::Keep];
+        options.extend(
+            different
+                .into_iter()
+                .map(|result| RollOption::Reroll { result }),
+        );
+        if options.len() == 1 {
+            break;
+        }
+        let question = Decision::DiceRolled {
+            player,
+            roller: player,
+            sides: kept[0].sides,
+            results: kept.iter().map(|r| r.value).collect(),
+            options: options.clone(),
+        };
+        let chosen = ask(s, question, Shown::Now, |_, answer| {
+            option_of(&options, answer)
+        });
+        let Some(RollOption::Reroll { result }) = chosen else {
+            break;
+        };
+        if let Some(i) = kept.iter().position(|r| *r == result) {
+            rerolled.push(kept.remove(i));
+        }
+    }
+    let mut kinds: Vec<u32> = rerolled.iter().map(|r| r.sides).collect();
+    kinds.sort();
+    kinds.dedup();
+    if let Some(o) = s.object_mut(ctx.source) {
+        o.stored_results = kept;
+    }
+    for sides in kinds {
+        let count = rerolled.iter().filter(|r| r.sides == sides).count();
+        let results = roll_dice(s, player, sides, count, 0, 0);
+        store(s, ctx, sides, &results);
+    }
+}
+
+/// Rule 706.8a: the results are stored on the ability's source, if it's
+/// still there.
+fn store(s: &mut GameState, ctx: &ResolutionContext, sides: u32, results: &[i32]) {
+    if let Some(o) = crate::engine::resolve::source_to_note_on(s, ctx.source) {
+        o.stored_results
+            .extend(results.iter().map(|&value| StoredResult { sides, value }));
+    }
+}
+
+/// "The greatest number of stored results on it of the same value" (rule
+/// 706.8a).
+pub(crate) fn most_alike(stored: &[StoredResult]) -> i32 {
+    stored
+        .iter()
+        .map(|r| stored.iter().filter(|o| o.value == r.value).count())
+        .max()
+        .unwrap_or(0) as i32
 }
 
 /// Rule 706.1: how many dice the instruction says to roll, now.
@@ -344,6 +833,9 @@ pub(crate) fn roll(s: &mut GameState, ctx: &mut ResolutionContext, die: &DieRoll
         .as_ref()
         .map_or(0, |m| crate::engine::resolve::amount(s, ctx, m));
     let results = roll_dice(s, player, die.sides, count, die.ignored, modifier);
+    if die.stored {
+        store(s, ctx, die.sides, &results);
+    }
     let total: i32 = results.iter().sum();
     if let Some(names) = die.choose {
         let mut options: Vec<Effect> = vec![];

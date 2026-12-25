@@ -10803,6 +10803,10 @@ pub(super) fn step(
         Effect::KeepResult { that, other, names } => {
             crate::mechanics::dice::keep(ctx, *that, *other, *names);
         }
+        // Rule 706.8b.
+        Effect::RerollStoredResults => {
+            crate::mechanics::dice::reroll_stored(s, ctx);
+        }
         // Rule 706.3c.
         Effect::RollAgain => {
             if let Some(die) = ctx.rolling.clone() {
@@ -11352,6 +11356,17 @@ pub(super) fn step(
                     o.put_onto_battlefield_with_if
                         .push((filter.clone(), counter.clone(), n));
                 }
+            }
+        }
+        // Rules 208.2b / 707.2.
+        Effect::EntersWithPowerToughness { power, toughness } => {
+            let (p, t) = (amount(s, ctx, power), amount(s, ctx, toughness));
+            if let Some(o) = s.object_mut(ctx.source) {
+                // Rule 400.7: anywhere else it's the printed card again.
+                o.original_card.get_or_insert_with(|| o.card.clone());
+                let card = std::sync::Arc::make_mut(&mut o.card);
+                card.power = Some(p);
+                card.toughness = Some(t);
             }
         }
         Effect::EntersWithCountersOf { what, of } => {
@@ -12690,6 +12705,18 @@ pub(super) fn step(
                     .map(|card| Effect::CastCopyOfCard { card: card.clone() })
                     .collect(),
             ));
+        }
+        // Rule 707.13.
+        Effect::CastCopyOfNotedCard => {
+            let noted = s
+                .last_known_object(ctx.source)
+                .and_then(|o| o.noted_card.clone());
+            let Some(named) = noted.and_then(|card| s.definition(&card)) else {
+                return Progress::Continue;
+            };
+            let caster = ctx.performer.unwrap_or(ctx.controller);
+            let copy = new_copy_to_cast(s, named, caster, Zone::Outside(caster));
+            return may_cast_copy(s, ctx, copy, caster, true, 0);
         }
         // Rule 707.13: the card's characteristics come from the Oracle card
         // reference (the game's card table), and the copy is created outside

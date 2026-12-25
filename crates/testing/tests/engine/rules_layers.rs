@@ -1896,3 +1896,48 @@ fn rule_208_4b_base_toughness() {
     };
     assert!(marked(bears) && !marked(giant));
 }
+
+/// Rule 205.1a: "becomes a Vehicle artifact" loses the creature types for as
+/// long as it lasts: becoming a creature again doesn't bring them back.
+#[test]
+fn a_permanent_that_loses_all_subtypes_stays_without_them_as_a_creature() {
+    let becomes = |name: &str, changes: CharacteristicChanges| {
+        instant(
+            name,
+            vec![TargetSpec::permanent()],
+            Effect::until_end_of_turn(
+                Objects::Target(0),
+                ContinuousEffectKind::Characteristics(changes),
+            ),
+        )
+    };
+    let vehicle = becomes(
+        "Test Vehicle",
+        CharacteristicChanges {
+            set_types: Some(vec![CardType::Artifact]),
+            lose_all_subtypes: true,
+            set_subtypes: Some(vec!["Vehicle".into()]),
+            ..Default::default()
+        },
+    );
+    let creature = becomes(
+        "Test Creature",
+        CharacteristicChanges {
+            add_types: vec![CardType::Creature],
+            ..Default::default()
+        },
+    );
+    let s = Scenario::new()
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .card_in_hand(P0, vehicle)
+        .card_in_hand(P0, creature)
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let s = ["Test Vehicle", "Test Creature"].iter().fold(s, |s, name| {
+        let at = vec![Target::Object(bears)];
+        resolve_top(&cast(&s, P0, &OracleId::new(*name), at, Payment::default()))
+    });
+    let c = s.characteristics(bears).unwrap();
+    assert!(c.is_creature() && c.has_type(CardType::Artifact));
+    assert_eq!(c.subtypes, vec!["Vehicle".to_string()]);
+}

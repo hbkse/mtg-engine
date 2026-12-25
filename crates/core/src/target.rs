@@ -507,6 +507,8 @@ pub enum Predicate {
     Prepared,
     /// Rule 701.60b: a suspected permanent.
     Suspected,
+    /// Rule 702.158b: a permanent in this sector.
+    InSector(crate::mechanics::sector::Sector),
     /// Rule 701.15b: a permanent goaded by a player `Who` describes ("goaded"
     /// is by any), as it last existed too.
     Goaded(crate::ability::Who),

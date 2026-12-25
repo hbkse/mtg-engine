@@ -9,6 +9,8 @@ use crate::common::*;
 
 use mtg_engine::rng::Rng;
 
+use mtg_engine::mechanics::dice;
+
 use mtg_engine::*;
 
 /// A seed whose first d`sides` rolls are `naturals`, in order.
@@ -109,8 +111,10 @@ fn a_modifier_changes_the_result() {
 #[test]
 fn an_extra_die_and_the_lowest_ignored() {
     let guide = CardDefinition::enchantment(OracleId::new("test-guide"), "Test Guide", "{0}")
-        .with_ability(Ability::Static(StaticAbility::RollExtraDieIgnoringLowest {
+        .with_ability(Ability::Static(StaticAbility::RollExtraDie {
             who: Who::You,
+            ignoring: Default::default(),
+            next_time: false,
         }));
     let s = Scenario::new()
         .permanent(P0, guide)
@@ -203,7 +207,11 @@ fn cast_roller(s: &GameState) -> GameState {
 /// one and ignore the lowest roll."
 fn guide() -> CardDefinition {
     CardDefinition::enchantment(OracleId::new("test-guide"), "Test Guide", "{0}").with_ability(
-        Ability::Static(StaticAbility::RollExtraDieIgnoringLowest { who: Who::You }),
+        Ability::Static(StaticAbility::RollExtraDie {
+            who: Who::You,
+            ignoring: Default::default(),
+            next_time: false,
+        }),
     )
 }
 
@@ -609,4 +617,383 @@ fn rule_706_4_a_result_without_a_table() {
     assert_eq!(roll(&s, &[9]).player(P0).life, 21);
     assert_eq!(roll(&s, &[10]).player(P0).life, 27);
     assert_eq!(roll(&s, &[20]).player(P0).life, 27);
+}
+
+/// Rule 706.3a / 706.5: how many of the results are different: 1 of two dice
+/// is "you rolled doubles".
+#[test]
+fn different_results_and_doubles() {
+    let effect = |count| {
+        Effect::seq(vec![
+            Effect::roll_dice(Amount::Fixed(count), 6),
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::different_results(),
+            },
+        ])
+    };
+    for (naturals, life) in [([1, 4, 4], 22), ([5, 5, 5], 21), ([1, 2, 3], 23)] {
+        let s = game_rolling(Scenario::new(), 6, &naturals, effect(3));
+        assert_eq!(cast_roller(&s).player(P0).life, life, "{naturals:?}");
+    }
+    let s = game_rolling(Scenario::new(), 6, &[2, 2], effect(2));
+    assert_eq!(cast_roller(&s).player(P0).life, 21, "doubles");
+}
+
+/// Rules 603.2c / 706.2: "whenever you roll a 1 or 2, [that many]": once for
+/// each such die, with its own result.
+#[test]
+fn rolling_a_die_triggers_for_each_with_its_result() {
+    let acrobat = CardDefinition::enchantment(OracleId::new("test-acrobat"), "Test Acrobat", "{0}")
+        .with_ability(Ability::triggered(
+            Trigger::rolls_a_die(
+                Who::You,
+                vec![
+                    EventPredicate::AmountAtLeast(1),
+                    EventPredicate::AmountAtMost(2),
+                ],
+            ),
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::EventAmount,
+            },
+        ));
+    let s = Scenario::new().permanent(P0, acrobat);
+    let s = game_rolling(s, 6, &[2, 5, 1, 2], Effect::roll_dice(Amount::Fixed(4), 6));
+    let s = cast_roller(&s);
+    assert_eq!(s.stack.len(), 3);
+    assert_eq!(resolve_stack(&s).player(P0).life, 25);
+}
+
+fn all_named(s: &GameState, name: &str) -> Vec<ObjectId> {
+    s.permanents()
+        .filter(|o| *o.card.name == *name)
+        .map(|o| o.id)
+        .collect()
+}
+
+/// Rules 706.6 / 611.2a: "the next time target player would roll one or more
+/// dice this turn, instead they roll that many dice plus one and you choose
+/// one of those rolls to ignore": once, and the ignored roll never happened.
+#[test]
+fn a_chosen_roll_is_ignored_the_next_time() {
+    let trick = CardDefinition::instant(OracleId::new("test-trick"), "Test Trick", "{0}").spell(
+        vec![TargetSpec::player()],
+        Effect::player_gets(
+            PlayerRef::Controller,
+            StaticAbility::RollExtraDie {
+                who: Who::TargetPlayer(0),
+                ignoring: dice::IgnoredRoll::Chosen,
+                next_time: true,
+            },
+        ),
+    );
+    let two_rolls = Effect::seq(vec![
+        Effect::roll_die(6, vec![]).named("first"),
+        Effect::roll_die(6, vec![]).named("second"),
+        gain("first"),
+        opponent_loses("second"),
+    ]);
+    // The opponent chooses about player 0's roll.
+    let s = Scenario::new()
+        .permanent(P0, gambler())
+        .card_in_hand(P1, trick.clone());
+    let s = game_rolling(s, 6, &[6, 2, 4], two_rolls.clone());
+    let s = act(&s, GameAction::pass(P0));
+    // Nobody rolled yet: the pass ended the step's priority only for P0.
+    let trick_card = s.find_in_hand_named(P1, "Test Trick").unwrap();
+    let s = cast_from(
+        &s,
+        P1,
+        trick_card,
+        vec![Target::Player(P0)],
+        Payment::from_pool(),
+    )
+    .unwrap();
+    let s = resolve_top(&s);
+    let s = cast_roller(&s);
+    let (player, results, options) = dice_options(&s);
+    assert_eq!((player, results), (P1, vec![6, 2]));
+    assert_eq!(options.len(), 2);
+    let after = dice_answer(&s, |o| *o == dice::RollOption::Ignore { result: 6 });
+    assert_eq!(
+        rolls(&after),
+        vec![(2, 2), (4, 4)],
+        "one die the second time"
+    );
+    let after = resolve_stack(&after);
+    assert_eq!(after.player(P1).life, 16);
+    assert_eq!(after.player(P0).life, 20 + 2 + 2 + 4);
+    let after = dice_answer(&s, |o| *o == dice::RollOption::Ignore { result: 2 });
+    assert_eq!(rolls(&after), vec![(6, 6), (4, 4)]);
+    // Rule 611.2a: not used by its controller's own roll.
+    let own = Scenario::new().card_in_hand(P0, trick);
+    let s = game_rolling(own, 6, &[3, 5], two_rolls);
+    let card = s.find_in_hand_named(P0, "Test Trick").unwrap();
+    let s = resolve_top(
+        &cast_from(&s, P0, card, vec![Target::Player(P1)], Payment::from_pool()).unwrap(),
+    );
+    let s = cast_roller(&s);
+    assert_eq!(rolls(&s), vec![(3, 3), (5, 5)]);
+}
+
+/// "After you roll a die, you may pay 1 life. If you do, increase or
+/// decrease the result by 1. Do this only once each turn."
+fn shift() -> CardDefinition {
+    CardDefinition::enchantment(OracleId::new("test-shift"), "Test Shift", "{0}").with_ability(
+        Ability::Static(StaticAbility::ChangesRolls {
+            sides: None,
+            change: dice::RollChange::IncreaseOrDecrease(1),
+            cost: Some(Cost::PayLife(1)),
+            once_each_turn: true,
+        }),
+    )
+}
+
+/// "After you roll a die, you may remove a +1/+1 counter from this creature.
+/// If you do, increase or decrease the result by 1."
+fn nudger() -> CardDefinition {
+    CardDefinition::creature(
+        OracleId::new("test-nudger"),
+        "Test Nudger",
+        "{0}",
+        &[],
+        1,
+        1,
+    )
+    .with_ability(Ability::Static(StaticAbility::ChangesRolls {
+        sides: None,
+        change: dice::RollChange::IncreaseOrDecrease(1),
+        cost: Some(Cost::RemoveCounters {
+            counter: CounterKind::PlusOnePlusOne,
+            count: 1,
+        }),
+        once_each_turn: false,
+    }))
+}
+
+/// Rules 706.2a-b: the player sees every result, then pays and shifts one,
+/// once each turn; the roll's triggers and the instruction see what's left.
+#[test]
+fn a_result_is_increased_or_decreased_once_each_turn() {
+    let two = Effect::seq(vec![
+        Effect::roll_dice(Amount::Fixed(2), 6).named("total"),
+        gain("total"),
+    ]);
+    let s = Scenario::new()
+        .permanent(P0, shift())
+        .permanent(P0, gambler())
+        .card_in_hand(P0, roller(two.clone()));
+    let s = game_rolling(s, 6, &[6, 3, 1, 1], two);
+    let s = cast_roller(&s);
+    let (player, results, options) = dice_options(&s);
+    assert_eq!((player, results), (P0, vec![6, 3]));
+    assert_eq!(options.len(), 5, "keep, 6 to 7 or 5, 3 to 4 or 2");
+    let kept = dice_answer(&s, |o| *o == dice::RollOption::Keep);
+    assert_eq!(kept.player(P0).life, 29, "nothing paid");
+    let s = dice_answer(&s, |o| {
+        matches!(
+            o,
+            dice::RollOption::Change {
+                result: 6,
+                to: 7,
+                ..
+            }
+        )
+    });
+    assert_eq!(rolls(&s), vec![(6, 7), (3, 3)]);
+    assert_eq!(s.player(P0).life, 20 - 1 + 10);
+    let s = resolve_stack(&s);
+    assert_eq!(s.player(P0).life, 20 - 1 + 10 + 7);
+    // Once each turn: no question about the next roll.
+    let s = cast_roller(&s);
+    assert_eq!(rolls(&s).len(), 4);
+    // Kept, it's still there to be used.
+    assert!(matches!(
+        cast_roller(&resolve_stack(&kept)).pending,
+        Some(Decision::DiceRolled { .. })
+    ));
+}
+
+/// Rules 706.2a-b / 118.3: a cost for each change: one ability changes each
+/// die once, two of them both the same die, and with nothing to pay with
+/// there's no question.
+#[test]
+fn several_effects_change_the_same_result() {
+    let one = Effect::seq(vec![Effect::roll_die(6, vec![]).named("r"), gain("r")]);
+    let bare = Scenario::new().permanent(P0, nudger());
+    let s = cast_roller(&game_rolling(bare, 6, &[3], one.clone()));
+    assert_eq!(s.player(P0).life, 23, "no counter to remove");
+    let s = Scenario::new()
+        .permanent(P0, nudger())
+        .permanent(P0, nudger());
+    let mut s = game_rolling(s, 6, &[6], one);
+    let nudgers = all_named(&s, "Test Nudger");
+    for n in &nudgers {
+        s.objects
+            .get_mut(n)
+            .unwrap()
+            .counters
+            .insert(CounterKind::PlusOnePlusOne, 2);
+    }
+    let s = cast_roller(&s);
+    let up = |s: &GameState, by: ObjectId| {
+        dice_answer(
+            s,
+            |o| matches!(o, dice::RollOption::Change { source, result, to } if *source == by && to > result),
+        )
+    };
+    let s = up(&s, nudgers[0]);
+    let (_, results, options) = dice_options(&s);
+    assert_eq!(results, vec![7]);
+    assert_eq!(options.len(), 3, "keep, or the other's two");
+    let s = up(&s, nudgers[1]);
+    assert_eq!(s.player(P0).life, 28);
+    assert_eq!(pt(&s, nudgers[0]), (2, 2));
+    assert_eq!(pt(&s, nudgers[1]), (2, 2));
+}
+
+/// Rules 614.1a / 701.12a / 208.4b: "instead roll them and you may exchange
+/// one result with this creature's base power or base toughness": one result
+/// at most, of the named kind of die, before the instruction's modifier.
+#[test]
+fn a_result_is_exchanged_with_base_power_or_toughness() {
+    let whacker = CardDefinition::creature(
+        OracleId::new("test-whacker"),
+        "Test Whacker",
+        "{0}",
+        &[],
+        2,
+        5,
+    )
+    .with_ability(Ability::Static(StaticAbility::ChangesRolls {
+        sides: Some(6),
+        change: dice::RollChange::ExchangeWithBasePowerOrToughness,
+        cost: None,
+        once_each_turn: false,
+    }));
+    let roll = |sides| {
+        Effect::seq(vec![
+            Effect::roll_dice(Amount::Fixed(2), sides)
+                .die_modifier(Amount::Fixed(1))
+                .named("r"),
+            gain("r"),
+        ])
+    };
+    let with = Scenario::new().permanent(P0, whacker.clone());
+    let mut s = game_rolling(with, 6, &[3, 5], roll(6));
+    let whacks = all_named(&s, "Test Whacker")[0];
+    // Counters aren't part of the base power and toughness.
+    s.objects
+        .get_mut(&whacks)
+        .unwrap()
+        .counters
+        .insert(CounterKind::PlusOnePlusOne, 1);
+    let s = cast_roller(&s);
+    let (_, results, options) = dice_options(&s);
+    assert_eq!(results, vec![3, 5]);
+    assert_eq!(options.len(), 4, "keep; 3 or 5 with 2; 3 with 5");
+    let kept = dice_answer(&s, |o| *o == dice::RollOption::Keep);
+    assert_eq!((kept.player(P0).life, pt(&kept, whacks)), (30, (3, 6)));
+    let power = dice_answer(&s, |o| {
+        matches!(
+            o,
+            dice::RollOption::Exchange {
+                result: 5,
+                to: 2,
+                toughness: false,
+                ..
+            }
+        )
+    });
+    assert_eq!((power.player(P0).life, pt(&power, whacks)), (27, (6, 6)));
+    assert_eq!(rolls(&power), vec![(3, 4), (5, 3)]);
+    let toughness = dice_answer(&s, |o| {
+        matches!(
+            o,
+            dice::RollOption::Exchange {
+                result: 3,
+                toughness: true,
+                ..
+            }
+        )
+    });
+    assert_eq!(
+        (toughness.player(P0).life, pt(&toughness, whacks)),
+        (32, (3, 4))
+    );
+    // Another kind of die, or another player's.
+    let s = game_rolling(
+        Scenario::new().permanent(P0, whacker.clone()),
+        8,
+        &[3, 4],
+        roll(8),
+    );
+    assert_eq!(cast_roller(&s).player(P0).life, 29);
+    let s = game_rolling(Scenario::new().permanent(P1, whacker), 6, &[3, 4], roll(6));
+    assert_eq!(cast_roller(&s).player(P0).life, 29);
+}
+
+/// Rules 706.8a-b: results stored on a permanent, more of them by a second
+/// roll, any number of them rerolled, each die replaced by its new result.
+#[test]
+fn results_are_stored_and_rerolled() {
+    let alike = || Amount::Quantity {
+        of: Objects::This,
+        what: Quantity::MostStoredResultsAlike,
+    };
+    let centaur = CardDefinition::creature(
+        OracleId::new("test-centaur"),
+        "Test Centaur",
+        "{0}",
+        &[],
+        3,
+        3,
+    )
+    .with_ability(Ability::Static(StaticAbility::ModifyPowerToughness {
+        filter: ObjectFilter::attached_self(),
+        power: alike(),
+        toughness: alike(),
+    }))
+    .with_ability(
+        Ability::activated(
+            vec![],
+            vec![],
+            Effect::roll_dice(Amount::Fixed(5), 6).storing_results(),
+        )
+        .with_text("store"),
+    )
+    .with_ability(
+        Ability::activated(vec![], vec![], Effect::RerollStoredResults).with_text("reroll"),
+    );
+    let mut s = Scenario::new().permanent(P0, centaur).build();
+    s.rng = Rng::new(seed_for(6, &[1, 1, 3, 3, 4]));
+    let centaur = all_named(&s, "Test Centaur")[0];
+    let use_it = |s: &GameState, text: &str| {
+        let i = ability_index(s, centaur, text);
+        resolve_top(&activate(s, P0, centaur, i, vec![], Payment::from_pool()).unwrap())
+    };
+    let nothing = use_it(&s, "reroll");
+    assert_eq!(nothing.pending, None, "nothing stored, nothing to ask");
+    assert_eq!(pt(&s, centaur), (3, 3));
+    let mut s = use_it(&s, "store");
+    assert_eq!(pt(&s, centaur), (5, 5), "1 1 3 3 4");
+    s.rng = Rng::new(seed_for(6, &[3, 3]));
+    let asked = use_it(&s, "reroll");
+    let (_, results, options) = dice_options(&asked);
+    assert_eq!(results, vec![1, 1, 3, 3, 4]);
+    assert_eq!(options.len(), 4, "stop, a 1, a 3, a 4");
+    let one = |o: &dice::RollOption| matches!(o, dice::RollOption::Reroll { result } if result.value == 1);
+    let stop = |o: &dice::RollOption| *o == dice::RollOption::Keep;
+    let kept = dice_answer(&asked, stop);
+    assert_eq!(pt(&kept, centaur), (5, 5));
+    assert_eq!(rolls(&kept).len(), 5, "nothing rolled");
+    let after = dice_answer(&dice_answer(&dice_answer(&asked, one), one), stop);
+    assert_eq!(rolls(&after).len(), 7);
+    assert_eq!(pt(&after, centaur), (7, 7), "3 3 4 3 3");
+    // Stored results are the permanent's: they add up.
+    assert_eq!(after.object(centaur).unwrap().stored_results.len(), 5);
+    let more = use_it(&after, "store");
+    assert_eq!(more.object(centaur).unwrap().stored_results.len(), 10);
 }

@@ -22,7 +22,7 @@ cargo test --test engine                 # the rules' tests
 ## What it doesn't do
 - Games of three or more players, and the formats that need them.
 - Ante, subgames, and flipping cards onto the table. The coverage tool names each card this leaves out.
-- Cards for other kinds of play: Un-set, playtest and digital-only cards, stickers, Attractions, conspiracies, planes, schemes and Vanguard. A card about the draft is in, and plays as if no draft came before the game.
+- Cards for other kinds of play: acorn and silver-bordered cards, playtest and digital-only cards, stickers, tickets, Attractions, conspiracies, planes, schemes and Vanguard. The Unfinity cards that are legal in Vintage and need none of these are in. A card about the draft is in, and plays as if no draft came before the game.
 - Deck building, match-making, an AI opponent, or a user interface: it only knows the rules. `crates/solver` finds a win this turn from a given position, for puzzles.
 
 ## Clients and servers

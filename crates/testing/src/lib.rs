@@ -1504,6 +1504,53 @@ pub fn find_in_library(s: &GameState, player: PlayerId, card: &OracleId) -> Opti
     })
 }
 
+// ----- Rolling dice (rule 706) --------------------------------------------------
+
+/// The same game, whose next rolls of d`sides` are `naturals`, in order.
+pub fn next_rolls(s: &GameState, sides: u64, naturals: &[u64]) -> GameState {
+    let seed = (0..1_000_000u64)
+        .find(|seed| {
+            let mut r = mtg_engine_core::rng::Rng::new(*seed);
+            naturals.iter().all(|n| r.below(sides) + 1 == *n)
+        })
+        .expect("a seed");
+    let mut s = s.clone();
+    s.rng = mtg_engine_core::rng::Rng::new(seed);
+    s
+}
+
+/// Who chooses about a roll (`Decision::DiceRolled`), the results they see,
+/// and what they may do.
+pub fn dice_options(
+    s: &GameState,
+) -> (
+    PlayerId,
+    Vec<i32>,
+    Vec<mtg_engine_core::mechanics::dice::RollOption>,
+) {
+    match &s.pending {
+        Some(Decision::DiceRolled {
+            player,
+            results,
+            options,
+            ..
+        }) => (*player, results.clone(), options.clone()),
+        other => panic!("no dice to choose about: {other:?}"),
+    }
+}
+
+/// Answers it with the first option like this one.
+pub fn dice_answer(
+    s: &GameState,
+    like: impl Fn(&mtg_engine_core::mechanics::dice::RollOption) -> bool,
+) -> GameState {
+    assert_prompt_readable("dice", s);
+    assert_prompt_localized("dice", s);
+    let (player, _, options) = dice_options(s);
+    let i = options.iter().position(like).expect("offered");
+    option(s, player, i)
+}
+
 // ----- Combat damage to a player (renown, rule 702.112) ------------------------
 
 /// P0 attacks P1 with `attacker` (from P0's main phase), nobody blocks, and
@@ -1545,6 +1592,15 @@ pub fn through_end_step(s: &GameState) -> GameState {
         s = resolve_top(&s);
     }
     s
+}
+
+/// Passes to the next turn's upkeep, so "until end of turn" is over, resolving
+/// whatever triggers on the way.
+pub fn to_next_turn(s: &GameState) -> GameState {
+    let turn = s.turn.number;
+    advance_until(&through_end_step(s), |s| {
+        s.turn.number > turn && s.priority.is_some()
+    })
 }
 
 /// Why `text`, a string the engine hands a client (a decision's

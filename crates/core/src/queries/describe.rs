@@ -2184,9 +2184,9 @@ pub fn describe_effect(e: &Effect) -> String {
             (false, false) => tr!("effect-keep-tails"),
         },
         // The name is the state's to say (`describe_card_option`).
-        Effect::CastCopyOfCard { .. } | Effect::CastCopyOfCardNotYetChosen { .. } => {
-            tr!("effect-copy-a-card")
-        }
+        Effect::CastCopyOfCard { .. }
+        | Effect::CastCopyOfCardNotYetChosen { .. }
+        | Effect::CastCopyOfNotedCard => tr!("effect-copy-a-card"),
         // Rule 608.2d: "choose left or right".
         Effect::ChooseDirection => tr!("effect-choose-direction"),
         Effect::DirectionChosen(direction) => direction_word(*direction),
@@ -2281,6 +2281,7 @@ pub fn describe_effect(e: &Effect) -> String {
             tr!("effect-keep-result", that = *that, other = *other)
         }
         Effect::RollAgain => tr!("effect-roll-again"),
+        Effect::RerollStoredResults => tr!("effect-reroll-stored-results"),
         Effect::Venture => tr!("effect-venture"),
         Effect::VentureIntoUndercity => tr!("effect-venture-into-undercity"),
         Effect::BecomeMonarch(PlayerRef::Controller) => tr!("effect-become-monarch-you"),
@@ -2913,6 +2914,8 @@ pub fn describe_decision(d: &crate::state::Decision) -> String {
         D::Assist { .. } => tr!("decision-named-assist"),
         D::PayAssisted { .. } => tr!("decision-named-pay-assisted"),
         D::ChooseManaForChosenPlayer { .. } => tr!("decision-named-choose-mana-for-chosen-player"),
+        D::DiceRolled { .. } => tr!("decision-named-dice-rolled"),
+        D::ChooseSector { .. } => tr!("decision-named-choose-sector"),
         D::ChooseTargetOfOpponentsChoice { .. } => {
             tr!("decision-named-choose-target-of-opponents-choice")
         }

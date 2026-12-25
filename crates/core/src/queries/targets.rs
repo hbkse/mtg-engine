@@ -1014,6 +1014,8 @@ fn decision_target_specs(
         | Decision::PayAssisted { .. }
         | Decision::ChooseTargetOfOpponentsChoice { .. }
         | Decision::ChooseManaForChosenPlayer { .. }
+        | Decision::DiceRolled { .. }
+        | Decision::ChooseSector { .. }
         | Decision::OpeningHand { .. }
         | Decision::PreventionShieldChoice { .. }
         | Decision::ShieldRecipientChoice { .. }

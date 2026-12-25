@@ -6201,3 +6201,32 @@ fn actions_saved_before_naming_a_permission_still_load() {
         assert_eq!(serde_json::from_str::<GameAction>(&json).unwrap(), with);
     }
 }
+
+/// "Roll an extra die and ignore the lowest" saved before a card could let
+/// its player choose the ignored roll, or have it for the next roll only,
+/// still loads as what it was; so do objects without a sector, a noted card
+/// or how they were cast.
+#[test]
+fn an_extra_die_saved_as_ignoring_the_lowest_still_loads() {
+    let old = r#"{"RollExtraDieIgnoringLowest":{"who":"You"}}"#;
+    let loaded: StaticAbility = serde_json::from_str(old).expect("old save loads");
+    let now = StaticAbility::RollExtraDie {
+        who: Who::You,
+        ignoring: Default::default(),
+        next_time: false,
+    };
+    assert_eq!(loaded, now);
+    let s = Scenario::new().battlefield(P0, &[GRIZZLY_BEARS]).build();
+    let json = serde_json::to_string(&s).unwrap();
+    for new in [
+        "\"sector\"",
+        "\"noted_card\"",
+        "\"cast_by_its_permission\"",
+        "\"stored_results\"",
+    ] {
+        assert!(
+            !json.contains(new),
+            "{new} is written only when there's one"
+        );
+    }
+}

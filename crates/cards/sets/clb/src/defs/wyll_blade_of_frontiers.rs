@@ -19,8 +19,10 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_keywords(&[Keyword::ChooseABackground])
     // Rules 614.1a / 706.6.
-    .with_ability(Ability::Static(StaticAbility::RollExtraDieIgnoringLowest {
+    .with_ability(Ability::Static(StaticAbility::RollExtraDie {
         who: Who::You,
+        ignoring: Default::default(),
+        next_time: false,
     }))
     .with_ability(
         Ability::triggered(

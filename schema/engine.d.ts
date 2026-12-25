@@ -1226,6 +1226,7 @@ type Amount =
   | "GreatestNotedThisTurn"  // "The greatest number noted for it this turn": of the mana values the source noted (`StaticAbility::NotesManaValuesOfExiledCards`); 0 if none this turn, or it's not on the battlefield.
   | "StartingLife"  // Rule 103.4: the starting life total.
   | { CountEvents: { event: EventFilter, window: Window } }  // Rules 700.1 / 603.10: how many events matching the pattern happened in the window ("the number of cards you've drawn this turn", "for each creature that died this turn"); an event about several objects counts each one the pattern's object filter matches.
+  | { DifferentAmounts: { event: EventFilter, window: Window } }  // How many different amounts the events matching the pattern in the window had ("for each different result" of the dice rolled, rule 706.4: `Amount::different_results`).
   | { SumEvents: { event: EventFilter, window: Window } }  // The total amount of the events matching the pattern in the window ("the amount of life you gained this turn").
   | { SumExcessDamage: { event: EventFilter, window: Window } }  // "That excess damage", all of it (rules 120.4b, 120.10): the total excess damage of the damage events matching the pattern in the window ("if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage").
   | "DifferentDungeonsCompleted"  // The number of different dungeons the controller has completed this game (rule 309.7).
@@ -1542,6 +1543,8 @@ type CharacteristicChanges = {
   all_creature_types?: boolean;
   /** "Loses all creature types" (rules 205.3m, 613.1d): it has no creature type, changeling's included (applied after it, 613.3). */
   lose_all_creature_types?: boolean;
+  /** "Becomes a [type]", losing all its subtypes, before `set_subtypes` (rule 205.1a): they don't come back if it's given a card type again. */
+  lose_all_subtypes?: boolean;
   /** "Loses all land types" (rule 613.1d): it has no land type (its other subtypes stay, 205.1a). */
   lose_all_land_types?: boolean;
   /** "Is the chosen type" (rules 305.7, 205.1a): its land types are set to the basic land type chosen for the source (as it entered, 614.12a, or, for a resolving effect, as it resolved, 608.2d: fixed then, 611.2c), so it loses its old land types and its rules-text abilities and has the new type's mana ability. */
@@ -1649,6 +1652,7 @@ type Condition =
   | { Any: Condition[] }  // At least one of these holds ("if you've scried or surveilled this turn").
   | { ThisIsIn: FilterZone[] }  // "This is in [one of these zones]", the object it is now (rules 113.6b, 400.7: one that has changed zones since is another object): "if [this] is in the command zone or on the battlefield" (eminence).
   | "CastFromGraveyard"  // "If this spell was cast from a graveyard" (rule 601.2a: the card moved from that zone to the stack).
+  | "CastByItsPermission"  // "[You may cast this card from your graveyard.] If you do" / "if you cast it this way" (rules 601.3, 400.7d): cast by its own ability that says so, not by another permission.
   | { AnchorWordChosen: usize }  // "As long as [anchor word] was chosen" (rule 614.12c): the source's as-enters anchor word choice (0 or 1), or the combination of abilities chosen (`Ability::as_enters_choose_abilities`).
   | { ChosenTypeIs: string }  // "If [Goblin] was chosen" (rules 607.2d, 614.12a): the source's chosen type (a creature type, or a basic land type) as it entered is this one; none chosen, it isn't ("choose white Citizen, blue Camarid, ...
   | { ChosenColorIs: Color }  // The color chosen as this resolves, or the source's chosen color, is this one (rules 105.4, 607.2d).
@@ -2140,6 +2144,8 @@ type Decision =
   | { PayAssisted: { player: PlayerId, spell: ObjectId, mana: ManaCost } }  // Rules 702.132a / 601.2g-h: `player` pays `mana`, what's left of the cost of the spell with assist they're casting after another player's help.
   | { ChooseTargetOfOpponentsChoice: { player: PlayerId, caster: PlayerId, source: ObjectId, index: usize, candidates: Target[] } }  // Rules 601.2c / 602.2b: `caster` is casting a spell or activating an ability of `source` ("target creature of an opponent's choice", `TargetSpec::chosen_by_opponent`): `player`, their opponent, chooses its target at `index` among `candidates` (those with which the action is legal).
   | { ChooseManaForChosenPlayer: { player: PlayerId, activator: PlayerId, source: ObjectId, ability: usize, options: ManaType[] } }  // Rules 605.3a / 106.4: `activator`'s action activates the mana ability `ability` of `source` ("choose a player.
+  | { ChooseSector: { player: PlayerId, object: ObjectId, chosen: ([ObjectId, Sector])[] } }  // Rules 702.158c / 704.5u: choose a sector designation for the creature `object`, with those `chosen` already in the same check of state-based actions (they're all given at once, 704.3).
+  | { DiceRolled: { player: PlayerId, roller: PlayerId, sides: u32, results: i32[], options: RollOption[] } }  // Rules 706.2, 706.6, 706.8b: `roller` rolled dice with this many sides, showing `results` before what `player` may still do to them: change one, choose the one to ignore, or, of the results stored on a permanent, pick those to reroll.
   | { OpeningHand: { player: PlayerId, candidates: ObjectId[], exiling_for?: ([ObjectId, u32])[] } }  // Rule 103.6: actions from the opening hand ("you may begin the game with it on the battlefield").
   | { PreventionShieldChoice: { player: PlayerId, shield: u64, recipient: Target, sources: ([ObjectId, u32])[], amount: u32 } }  // Rule 615.7: two or more `sources` would deal damage (each listed with how much) at the same time to `recipient`, which a prevention or redirection shield (the continuous effect with timestamp `shield`; 614.9) protects from less than all of it; `player`, the shielded player or the permanent's controller, chooses which `amount` of it the shield prevents (or redirects).
   | { ShieldRecipientChoice: { player: PlayerId, shield: u64, recipients: ([Target, u32])[], amount: u32 } }  // Rules 615.7 / 614.9: damage would be dealt at the same time to two or more `recipients` (players or permanents, each listed with how much of the damage the shield applies to) that one prevention or redirection shield (the continuous effect with timestamp `shield`) protects, more than the `amount` left of it; `player`, the shield's controller, chooses which `amount` of that damage it applies to (Harm's Way: "the next 2 damage that a source of your choice would deal to you and/or permanents you control").
@@ -2238,6 +2244,8 @@ type DieRoll = {
   modifier?: Amount | null;
   /** Rule 706.3a: the results table, each row "if the result is in this range, [effect]". */
   results?: DieResult[];
+  /** Rule 706.8a: "... */
+  stored?: boolean;
 };
 
 /** A direction around the table ("choose left or right"): left is the way the turn passes (rule 103.1). */
@@ -2729,6 +2737,7 @@ type Effect =
   | { BecomeMonarch: PlayerRef }  // "[Player] becomes the monarch" (rules 726.1, 726.3; `mechanics::monarch`).
   | { TakeInitiative: PlayerRef }  // "[Player] takes the initiative" (rules 727.1-727.5; `mechanics::initiative`).
   | { RollDie: DieRoll }  // "Roll a d[N]" with its modifiers and results table, or several dice at once (rule 706; `mechanics::dice`, built with `Effect::roll_die` or `Effect::roll_dice`).
+  | "RerollStoredResults"  // "You may reroll any number of this creature's stored results" (rule 706.8b): of the source's.
   | "RollAgain"  // "Roll again" (rule 706.3c): the die roll this is part of, again, with the same die, modifiers and table.
   | { KeepResult: { that: i32, other: i32, names: ChosenResult } }  // Of the results of the dice just rolled, the one chosen and the other(s), for what follows (`mechanics::dice::ChosenResult`).
   | { FlipCoins: { count: Amount, called?: boolean } }  // "Flip [N] coins", all at once (rule 705.2): its number (`Amount::named`) is the number of heads, with the game's random number generator.
@@ -2787,6 +2796,7 @@ type Effect =
   | "DrawGame"  // "The game is a draw" (rule 104.4c).
   | { RestartGame: { leaving_in_exile: ObjectFilter, then: Effect } }  // "Restart the game, leaving in exile [cards].
   | { SetDayNight: DayNight }  // "It becomes day" / "it becomes night" (rule 732.1; build it with `Effect::becomes_day` / `becomes_night`).
+  | { EntersWithPowerToughness: { power: Amount, toughness: Amount } }  // "As this creature enters, [...].
   | { SetBasePowerToughness: { what: Objects, power?: Amount | null, toughness?: Amount | null, until_end_of_turn?: boolean } }  // "[Objects] [have / get] base power and toughness N/N" with N computed as the effect applies (rule 613.4b, layer 7b); no duration: it lasts while the object stays on the battlefield.
   | { TapAnyNumber: { filter: ObjectFilter } }  // "You may tap X untapped [filter] you control" (rule 107.3f: an X the text doesn't define is chosen by the controller, here as the effect resolves): the controller chooses any number of them, they become tapped, and X is its number (`Amount::named`).
   | { CastIfAble: {
@@ -2826,6 +2836,7 @@ type Effect =
   | { Encode: { on: Objects } }  // Rules 702.99a-b: "exile this card encoded on [the first creature of `on` on the battlefield]": the resolving spell, if it's represented by a card (not a copy), is exiled and encoded on that creature; nothing happens if there's none.
   | { CastCopyOf: { what: Objects, free: boolean, less?: u32, cost?: OfferedCost | null } }  // "You may copy [the card].
   | { CastCopyOfCardNotYetChosen: { among: OracleId[] } }  // "Choose a card name that hasn't been chosen from among [these].
+  | "CastCopyOfNotedCard"  // "You may create a copy of the card with the noted name.
   | { CastCopyOfCard: { card: OracleId } }  // "Create a copy of the card named [name].
   | { CastCopiesWithTotalManaValue: { what: Objects, max_total: Amount } }  // "Copy [these cards].
   | { CastCopiesUpTo: { what: Objects, max: u32, paying_costs?: boolean } }  // "Copy [these cards].
@@ -3418,6 +3429,7 @@ type FaceDown =
   | "UntilItActs"  // Cast face down by an effect (`Effect::cast_face_down`): a 2/2 creature; if it would assign or deal damage, be dealt damage or become tapped, it's turned face up first ([`turn_up_first`]).
   | { Stated: { power: i32, toughness: i32, artifact: boolean, subtype?: CreatureType | null } }  // Put onto the battlefield or turned face down by an effect that lists its characteristics (rule 708.2: "they're 5/5 artifact creatures", "they're 2/2 Horror creatures"): a `power`/`toughness` creature, an artifact too with `artifact`, of this creature type, with no text, name, other subtypes or mana cost (708.2a).
   | { Land: { land_type: BasicLandType } }  // Put onto the battlefield face down by an effect that makes it a land (rules 708.2, 708.2a: "It's a Forest land.
+  | { NotedSpell: { power: i32, toughness: i32 } }  // An instant or sorcery card put onto the battlefield face down by an effect that notes its name (rule 708.2): a creature with "Whenever this creature deals combat damage to a player, you may create a copy of the card with the noted name.
 
 /** A face of a double-faced card that may be cast (rule 712.8b). */
 type FaceInfo = { name: string, mana_cost: string };
@@ -3817,6 +3829,8 @@ type GameObject = {
   noted_amount?: ManaType[];
   /** Rule 607.2e: the creature types its abilities noted (`Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`). */
   noted_types?: string[];
+  /** Rule 706.8a: the results of dice stored on this permanent. */
+  stored_results?: StoredResult[];
   /** Rule 601.2i: this object was cast (as opposed to put onto the battlefield), and where from; carried from the stack to the battlefield. */
   cast: boolean;
   cast_from_hand: boolean;
@@ -3955,6 +3969,8 @@ type GameObject = {
   hidden_away?: boolean;
   /** Rule 601.2a: the zone the spell was cast from (the card moved from there to the stack); carried to the permanent it becomes (400.7d). */
   cast_from_zone?: Zone | null;
+  /** Rule 601.3: what let it be cast from there was its own ability ("you may cast this card from your graveyard"), not another permission; carried to the permanent it becomes (400.7d). */
+  cast_by_its_permission?: boolean;
   /** Rule 601.2a: the player who cast the spell (who put it on the stack as it began to be cast); carried to the permanent it becomes (400.7d), whoever controls it now ("you cast it"). */
   cast_by?: PlayerId | null;
   /** Rule 305.1: the player who played this land, set as it's played. */
@@ -3987,6 +4003,10 @@ type GameObject = {
   dealt_combat_damage?: boolean;
   /** Rule 120.1: this permanent has dealt damage, of any kind, since it entered the battlefield (a new object after a zone change, 400.7). */
   dealt_damage?: boolean;
+  /** Rule 702.158b: the sector designation (`crate::mechanics::sector`). */
+  sector?: Sector | null;
+  /** "Note the name of [a card] and put it onto the battlefield face down": that card (`FaceDown::NotedSpell`); not copiable. */
+  noted_card?: OracleId | null;
   /** Rules 701.60a-b: the suspected designation (until it leaves the battlefield, a new object then, 400.7, or an effect ends it). */
   suspected?: boolean;
   /** Rules 701.15b / 608.2h: the players who had goaded this permanent as it left the battlefield; empty while it's there (`GameState::goaders`). */
@@ -4121,6 +4141,11 @@ type History = {
   /** For each player whose most recent turn had no combat phase, the events of the last one they had, for `Window::YourLastCombat`. */
   last_combat_of?: ([PlayerId, GameEvent[]])[];
 };
+
+/** Rule 706.6: which roll "roll that many dice plus one and ignore [one]" ignores. */
+type IgnoredRoll =
+  | "Lowest"  // "...
+  | "Chosen"  // "...
 
 /** A whole definition in a saved state. */
 type InlineCard = {
@@ -5083,6 +5108,7 @@ type Predicate =
   | "ToughnessAbovePower"  // Toughness greater than its power (current values).
   | "Prepared"  // Rule 723.3a: a permanent that is prepared; for a spell, a prepare spell (723.3d).
   | "Suspected"  // Rule 701.60b: a suspected permanent.
+  | { InSector: Sector }  // Rule 702.158b: a permanent in this sector.
   | { Goaded: Who }  // Rule 701.15b: a permanent goaded by a player `Who` describes ("goaded" is by any), as it last existed too.
   | "Harnessed"  // Rule 701.64b: a harnessed permanent.
   | "Renowned"  // Rule 702.112b: a renowned permanent.
@@ -5298,7 +5324,9 @@ type Quantity =
   | { ManaSymbols: Color }  // The number of mana symbols of this color in its mana cost (rules 107.4, 202.1): a hybrid symbol with that color counts (107.4e), as does a Phyrexian one (107.4f) — "one or more blue mana symbols in its mana cost ...
   | "StationAmount"  // Rules 702.184a / 702.184c: the number of charge counters it stations permanents with: its power, or its toughness while a static ability says it stations using toughness, plus any bonus a static ability gives (`StaticAbility::CountsForTapCosts`).
   | "CreatureTypes"  // The number of its creature types (rule 205.3m: one that is every creature type has each of them).
+  | "SupertypesTypesAndSubtypes"  // How many supertypes, card types and subtypes it has (rules 205.2a, 205.3a, 205.4a), as it is now or last existed.
   | "NotedCreatureTypes"  // "The number of creature types noted for it" (rule 607.2e; `Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`).
+  | "MostStoredResultsAlike"  // "The greatest number of stored results on it of the same value" (rule 706.8a; `Effect::storing_results`).
   | { CardsAboveIt: ObjectFilter }  // Rule 404.2: the number of cards matching the filter above it in its graveyard (put there after it: "with three or more creature cards above it"); 0 for an object not in a graveyard.
   | { CardsBelowIt: ObjectFilter }  // Rule 404.2: the number of cards matching the filter below it in its graveyard; 0 for an object not in a graveyard.
   | "CardsAboveItInLibrary"  // Rule 701.20a: the number of cards above it in its library ("until an artifact card or X cards are revealed, whichever comes first": the card with X - 1 above it stops `Effect::RevealUntil`); 0 for an object not in a library.
@@ -5645,6 +5673,19 @@ type Rng = { state: u64 };
 /** What the event a triggered ability triggered on was about (rules 603.2, 608.2k), by the names its words use: "it" / "that creature", "that player", and the other object. */
 type Roles = { object?: Target | null, player?: PlayerId | null, other?: Target | null };
 
+/** What a `StaticAbility::ChangesRolls` lets its controller do to the result of a die. */
+type RollChange =
+  | "ExchangeWithBasePowerOrToughness"  // "Exchange one result with this creature's base power or base toughness" (rules 614.1a, 701.12a, 208.4b), of all the dice one instruction rolls; the new base power or toughness lasts while it's on the battlefield.
+  | { IncreaseOrDecrease: u32 }  // "Increase or decrease the result by N" (rule 706.2), of each die.
+
+/** What a player may answer to `Decision::DiceRolled`. */
+type RollOption =
+  | "Keep"  // Leave the results as they are.
+  | { Ignore: { result: i32 } }  // Rule 706.6: ignore the roll that shows this.
+  | { Reroll: { result: StoredResult } }  // Rule 706.8b: reroll a stored result with this value.
+  | { Change: { source: ObjectId, result: i32, to: i32 } }  // Rule 706.2: `source`'s ability makes `result` this instead.
+  | { Exchange: { source: ObjectId, result: i32, to: i32, toughness: boolean } }  // Rule 701.12a: `source`'s base power or, with `toughness`, its base toughness becomes `result`, and the result what that was.
+
 /** A room of a dungeon (rules 309.4, 309.4b-c). */
 type RoomView = { name: string, text: string, next: u32[] };
 
@@ -5655,6 +5696,9 @@ type SavedCard =
 
 /** A number a player chose secretly (`ResolutionContext::secret_numbers`). */
 type SecretNumber = { player: PlayerId, number: u32, revealed?: boolean };
+
+/** Rule 702.158b: a sector designation. */
+type Sector = "Alpha" | "Beta" | "Gamma";
 
 /** A quality objects may share (`Together::Share`, `Predicate::Shares`). */
 type SharedQuality =
@@ -6195,7 +6239,9 @@ type StaticAbility =
   | "EquipAtInstantSpeed"  // "You may activate equip abilities any time you could cast an instant" (rules 702.6a, 602.5d).
   | "MayExileHandWhenDecidingToMulligan"  // "Any time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then draw that many cards" (rule 103.5b): answered to `Decision::Mulligan` with this card (`GameAction::ChooseObjects`), after which its player decides again.
   | { SkipCombatPhases: { who: Who } }  // "[Who] skip each combat phase" (rule 500.11): the whole phase, an additional one included.
-  | { RollExtraDieIgnoringLowest: { who: Who } }  // "If [who] would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll" (rules 614.1a, 706.6; `mechanics::dice`).
+  | "SpaceSculptor"  // Space sculptor (rule 702.158a; `mechanics::sector`).
+  | { RollExtraDie: { who: Who, ignoring?: IgnoredRoll, next_time?: boolean } }  // "If [who] would roll one or more dice, instead roll that many dice plus one and ignore [the lowest roll / one you choose]" (rules 614.1a, 706.6; `mechanics::dice`).
+  | { ChangesRolls: { sides?: u32 | null, change: RollChange, cost?: Cost | null, once_each_turn?: boolean } }  // Rules 706.2, 706.2a: what "you" may do to the result of a die once you've rolled it: "if you would roll one or more six-sided dice, instead roll them and you may exchange one result with [...]", or "after you roll a die, you may [cost].
   | "CantVentureMoreThanOnceEachTurn"  // "[Player] can't venture into the dungeon more than once each turn" (rules 701.49, 101.2): a player's static (given with `ForPlayers`).
   | { DamageNotRemovedDuringCleanup: { filter: ObjectFilter } }  // "Damage isn't removed from [filter permanents] during cleanup steps" (an exception to rule 514.2's removal of all marked damage).
   | { UntapDuringOtherPlayersUntapSteps: { filter: ObjectFilter } }  // "Untap [filter permanents] during each other player's untap step" (rule 502.3: the untap step's untapping, extended by the effect to these permanents of a player who isn't the active player).
@@ -6261,6 +6307,9 @@ type Step =
 
 /** One step of a phase (`PhaseView::steps`). */
 type StepView = { step: Step, label: string, name: string, now: boolean, added: boolean };
+
+/** Rule 706.8a: a result stored on a permanent: the kind of die, and the result (its value). */
+type StoredResult = { sides: u32, value: i32 };
 
 /** Rule 205.4: supertypes (205.4a), printed before the card types. */
 type Supertype =

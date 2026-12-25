@@ -973,6 +973,79 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
                 out.option(capitalized(&mana_type_word(*mana)), i);
             }
         }
+        // Rule 702.158c.
+        D::ChooseSector { object, .. } => {
+            let name = out.name(*object, || tr!("decision-fallback-creature"));
+            out.source = Some(name.clone());
+            out.ask(tr!("decision-choose-sector", creature = name));
+            for (i, sector) in crate::mechanics::sector::Sector::ALL.iter().enumerate() {
+                out.option(tr!("decision-label-sector", sector = sector.key()), i);
+            }
+        }
+        // Rules 706.2, 706.6, 706.8b.
+        D::DiceRolled {
+            player,
+            roller,
+            results,
+            options,
+            ..
+        } => {
+            use crate::mechanics::dice::RollOption as R;
+            let rolled = results
+                .iter()
+                .map(|n| n.to_string())
+                .collect::<Vec<_>>()
+                .join(", ");
+            let stored = options.iter().any(|o| matches!(o, R::Reroll { .. }));
+            let ignoring = options.iter().any(|o| matches!(o, R::Ignore { .. }));
+            out.ask(match (stored, ignoring) {
+                (true, _) => tr!("decision-reroll-stored", results = rolled),
+                (_, true) if player != roller => tr!(
+                    "decision-ignore-other-players-roll",
+                    player = out.who(*roller),
+                    results = rolled
+                ),
+                (_, true) => tr!("decision-ignore-roll", results = rolled),
+                _ => tr!("decision-change-roll", results = rolled),
+            });
+            for (i, option) in options.iter().enumerate() {
+                let card = |id: &ObjectId| out.name(*id, || tr!("decision-fallback-permanent"));
+                let label = match option {
+                    R::Keep if stored => tr!("decision-label-reroll-no-more"),
+                    R::Keep => tr!("decision-label-keep-results", count = results.len()),
+                    R::Ignore { result } => tr!("decision-label-ignore-roll", result = *result),
+                    R::Reroll { result } => {
+                        tr!("decision-label-reroll", result = result.value)
+                    }
+                    R::Change { source, result, to } => tr!(
+                        "decision-label-change-result",
+                        card = card(source),
+                        from = *result,
+                        to = *to
+                    ),
+                    R::Exchange {
+                        source,
+                        result,
+                        to,
+                        toughness: false,
+                    } => tr!(
+                        "decision-label-exchange-with-power",
+                        card = card(source),
+                        from = *result,
+                        to = *to
+                    ),
+                    R::Exchange {
+                        source, result, to, ..
+                    } => tr!(
+                        "decision-label-exchange-with-toughness",
+                        card = card(source),
+                        from = *result,
+                        to = *to
+                    ),
+                };
+                out.option(label, i);
+            }
+        }
         // Rules 601.2c / 602.2b: "target ... of an opponent's choice".
         D::ChooseTargetOfOpponentsChoice {
             caster,

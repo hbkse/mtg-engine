@@ -720,6 +720,7 @@ fn move_object_inner(
             obj.cast_from_hand = old.cast_from_hand;
             obj.cast_from_graveyard = old.cast_from_graveyard;
             obj.cast_from_zone = old.cast_from_zone;
+            obj.cast_by_its_permission = old.cast_by_its_permission;
             obj.cast_by = old.cast_by;
             // Rule 400.7d: the spell it was ("the second spell you cast").
             obj.spell_it_was = old.cast.then_some(old.id);

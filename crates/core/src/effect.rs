@@ -92,6 +92,13 @@ pub enum Amount {
         event: EventFilter,
         window: Window,
     },
+    /// How many different amounts the events matching the pattern in the
+    /// window had ("for each different result" of the dice rolled, rule
+    /// 706.4: `Amount::different_results`).
+    DifferentAmounts {
+        event: EventFilter,
+        window: Window,
+    },
     /// The total amount of the events matching the pattern in the window
     /// ("the amount of life you gained this turn").
     SumEvents {
@@ -446,9 +453,15 @@ pub enum Quantity {
     /// The number of its creature types (rule 205.3m: one that is every
     /// creature type has each of them).
     CreatureTypes,
+    /// How many supertypes, card types and subtypes it has (rules 205.2a,
+    /// 205.3a, 205.4a), as it is now or last existed.
+    SupertypesTypesAndSubtypes,
     /// "The number of creature types noted for it" (rule 607.2e;
     /// `Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`).
     NotedCreatureTypes,
+    /// "The greatest number of stored results on it of the same value" (rule
+    /// 706.8a; `Effect::storing_results`).
+    MostStoredResultsAlike,
     /// Rule 404.2: the number of cards matching the filter above it in its
     /// graveyard (put there after it: "with three or more creature cards
     /// above it"); 0 for an object not in a graveyard.
@@ -1201,6 +1214,10 @@ pub enum Condition {
     /// "If this spell was cast from a graveyard" (rule 601.2a: the card
     /// moved from that zone to the stack).
     CastFromGraveyard,
+    /// "[You may cast this card from your graveyard.] If you do" / "if you
+    /// cast it this way" (rules 601.3, 400.7d): cast by its own ability
+    /// that says so, not by another permission.
+    CastByItsPermission,
     /// "As long as [anchor word] was chosen" (rule 614.12c): the source's
     /// as-enters anchor word choice (0 or 1), or the combination of
     /// abilities chosen (`Ability::as_enters_choose_abilities`). Rule
@@ -4690,6 +4707,9 @@ pub enum Effect {
     /// at once (rule 706; `mechanics::dice`, built with `Effect::roll_die`
     /// or `Effect::roll_dice`).
     RollDie(Box<crate::mechanics::dice::DieRoll>),
+    /// "You may reroll any number of this creature's stored results" (rule
+    /// 706.8b): of the source's.
+    RerollStoredResults,
     /// "Roll again" (rule 706.3c): the die roll this is part of, again,
     /// with the same die, modifiers and table.
     RollAgain,
@@ -5143,6 +5163,14 @@ pub enum Effect {
     /// "It becomes day" / "it becomes night" (rule 732.1; build it with
     /// `Effect::becomes_day` / `becomes_night`).
     SetDayNight(crate::mechanics::day_night::DayNight),
+    /// "As this creature enters, [...]. Its base power becomes [N] and its
+    /// base toughness becomes [N]" (rule 208.2b), in an
+    /// `StaticAbility::AsEntersEffect`: they're its own, so a copy of it has
+    /// them too (707.2).
+    EntersWithPowerToughness {
+        power: Amount,
+        toughness: Amount,
+    },
     /// "[Objects] [have / get] base power and toughness N/N" with N computed
     /// as the effect applies (rule 613.4b, layer 7b); no duration: it lasts
     /// while the object stays on the battlefield. `None` leaves that value
@@ -5301,6 +5329,12 @@ pub enum Effect {
     CastCopyOfCardNotYetChosen {
         among: Vec<crate::card::OracleId>,
     },
+    /// "You may create a copy of the card with the noted name. You may cast
+    /// the copy without paying its mana cost" (rule 707.13): the name noted
+    /// for the source as it was put onto the battlefield
+    /// (`FaceDown::NotedSpell`), as it last existed (608.2h); none noted,
+    /// nothing happens.
+    CastCopyOfNotedCard,
     /// "Create a copy of the card named [name]. You may cast the copy" (rule
     /// 707.13): created outside the game from the card's Oracle text, and
     /// cast, if at all, as this resolves (608.2g), for its costs. The card is
@@ -6539,6 +6573,10 @@ pub struct CharacteristicChanges {
     /// type, changeling's included (applied after it, 613.3).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub lose_all_creature_types: bool,
+    /// "Becomes a [type]", losing all its subtypes, before `set_subtypes`
+    /// (rule 205.1a): they don't come back if it's given a card type again.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub lose_all_subtypes: bool,
     /// "Loses all land types" (rule 613.1d): it has no land type (its other
     /// subtypes stay, 205.1a).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

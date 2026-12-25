@@ -122,6 +122,15 @@ pub enum FaceDown {
     Land {
         land_type: crate::subtypes::BasicLandType,
     },
+    /// An instant or sorcery card put onto the battlefield face down by an
+    /// effect that notes its name (rule 708.2): a creature with "Whenever
+    /// this creature deals combat damage to a player, you may create a copy
+    /// of the card with the noted name. You may cast the copy without paying
+    /// its mana cost" and "If this creature would leave the battlefield,
+    /// exile it instead of putting it anywhere else". The name noted
+    /// (`GameObject::noted_card`) isn't one of its characteristics. Never
+    /// turned face up (708.2).
+    NotedSpell { power: i32, toughness: i32 },
 }
 
 impl FaceDown {
@@ -165,7 +174,10 @@ impl FaceDown {
             FaceDown::Disguise => "disguise",
             FaceDown::Manifest => "manifest",
             FaceDown::Cloak => "cloak",
-            FaceDown::UntilItActs | FaceDown::Stated { .. } | FaceDown::Land { .. } => "stated",
+            FaceDown::UntilItActs
+            | FaceDown::Stated { .. }
+            | FaceDown::NotedSpell { .. }
+            | FaceDown::Land { .. } => "stated",
         }
     }
 
@@ -204,10 +216,36 @@ pub fn characteristics(kind: FaceDown) -> CardDefinition {
             c.types = vec![CardType::Artifact, CardType::Creature];
         }
     }
+    if let FaceDown::NotedSpell { power, toughness } = kind {
+        c.power = Some(power);
+        c.toughness = Some(toughness);
+        c.abilities = noted_spell_abilities().into();
+    }
     if kind.has_ward() {
         c.abilities = vec![Ability::ward("{2}", 0)].into();
     }
     c
+}
+
+/// The abilities of a `FaceDown::NotedSpell`.
+fn noted_spell_abilities() -> Vec<Ability> {
+    use crate::ability::{Instead, ProposedEvent, StaticAbility};
+    vec![
+        // Rule 707.13.
+        Ability::triggered(
+            Trigger::this_deals_combat_damage_to_player(),
+            vec![],
+            crate::effect::Effect::CastCopyOfNotedCard,
+        )
+        .with_text("Whenever this creature deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost."),
+        // Rule 614.1a.
+        Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::LeavesBattlefield {
+                what: ObjectFilter::attached_self(),
+            },
+            instead: Instead::Exile,
+        }),
+    ]
 }
 
 thread_local! {
@@ -227,7 +265,7 @@ pub(crate) fn characteristics_arc(kind: FaceDown) -> Arc<CardDefinition> {
         FaceDown::Disguise => 1,
         FaceDown::Manifest => 2,
         FaceDown::Cloak => 3,
-        FaceDown::Stated { .. } | FaceDown::Land { .. } => {
+        FaceDown::Stated { .. } | FaceDown::NotedSpell { .. } | FaceDown::Land { .. } => {
             return Arc::new(characteristics(kind));
         }
     };
@@ -405,9 +443,17 @@ pub(crate) fn put_onto_battlefield(
     o.face_down = true;
     o.face_down_as = Some(kind);
     o.put_onto_battlefield_tapped = tapped;
+    let noted = o
+        .card
+        .oracle_id
+        .clone()
+        .filter(|_| matches!(kind, FaceDown::NotedSpell { .. }));
     let entered = crate::engine::zones::move_to_battlefield(s, card, controller, false);
     match entered {
         Some(id) => {
+            if let Some(o) = s.object_mut(id).filter(|o| o.is_on_battlefield()) {
+                o.noted_card = noted;
+            }
             // Rule 614.1a: an effect may have sent it elsewhere instead.
             if s.object(id).is_some_and(|o| o.is_on_battlefield()) {
                 s.log(msg!(
@@ -765,13 +811,12 @@ fn turn_up(s: &mut GameState, player: PlayerId, id: ObjectId, mega: bool) -> boo
     if s.cant_be_turned_face_up(id) {
         return false;
     }
-    // Rules 701.40g / 701.58g: a manifested or cloaked instant or sorcery
-    // card is revealed and stays face down; nothing triggers.
-    let kind = o.face_down_as.expect("face down");
+    // Rules 701.40g / 701.58g / 304.4 / 307.4: an instant or sorcery card
+    // is revealed and stays face down; nothing triggers.
     // Rule 731.2g: nor a merged permanent with such a component.
     let no_permanent =
         |c: &CardDefinition| c.has_type(CardType::Instant) || c.has_type(CardType::Sorcery);
-    if (kind.by_mana_cost() && no_permanent(&o.card)) || o.any_component(no_permanent) {
+    if no_permanent(&o.card) || o.any_component(no_permanent) {
         s.log(msg!(
             "log-revealed-stays-face-down",
             what = o.name_arg(),

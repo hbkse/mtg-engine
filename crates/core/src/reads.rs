@@ -440,6 +440,7 @@ pub(crate) fn static_reads(st: &StaticAbility) -> Parts {
         | S::Foretelling { .. }
         | S::Storied
         | S::Ascend
+        | S::SpaceSculptor
         | S::Tribute(..)
         | S::Riot
         | S::Unleash
@@ -457,7 +458,8 @@ pub(crate) fn static_reads(st: &StaticAbility) -> Parts {
         | S::EquipAtInstantSpeed
         | S::MayExileHandWhenDecidingToMulligan
         | S::SkipCombatPhases { .. }
-        | S::RollExtraDieIgnoringLowest { .. }
+        | S::RollExtraDie { .. }
+        | S::ChangesRolls { .. }
         | S::CantVentureMoreThanOnceEachTurn
         | S::DamageNotRemovedDuringCleanup { .. }
         | S::UntapDuringOtherPlayersUntapSteps { .. }
@@ -634,6 +636,7 @@ fn predicate_reads(p: &Predicate) -> Parts {
         | P::FaceDown
         | P::Prepared
         | P::Suspected
+        | P::InSector(_)
         | P::Harnessed
         | P::Renowned
         | P::Monstrous
@@ -864,7 +867,7 @@ fn quantity_reads(what: &Quantity) -> Parts {
     match what {
         Q::Power | Q::Toughness | Q::BasePower | Q::BaseToughness => Parts::POWER | Parts::TYPES,
         Q::ColorCount | Q::SnowManaOfItsColorsSpentToCast => Parts::COLORS,
-        Q::CreatureTypes => Parts::TYPES,
+        Q::CreatureTypes | Q::SupertypesTypesAndSubtypes => Parts::TYPES,
         Q::TotalToxicValue => Parts::ABILITIES,
         Q::ManaValue
         | Q::CardManaValue
@@ -875,6 +878,7 @@ fn quantity_reads(what: &Quantity) -> Parts {
         | Q::ValueOfX
         | Q::TotalCounters
         | Q::NotedCreatureTypes
+        | Q::MostStoredResultsAlike
         | Q::Level
         | Q::ManaSymbols(_)
         | Q::CreaturesThatConvokedIt
@@ -992,6 +996,7 @@ pub(crate) fn amount_reads(a: &Amount) -> Parts {
         | A::AttackersTotalPower { .. }
         | A::CardTypesAmongEvents { .. }
         | A::CountDistinct { .. }
+        | A::DifferentAmounts { .. }
         | A::GreatestDamageBySourceToRecipient { .. }
         | A::GreatestSumOfOne { .. }
         | A::ThisAbilityResolutionsThisTurn
@@ -1019,6 +1024,7 @@ pub(crate) fn condition_reads(c: &Condition) -> Parts {
         C::Kicked
         | C::KickedWith(_)
         | C::CastFromGraveyard
+        | C::CastByItsPermission
         | C::AnchorWordChosen(_)
         | C::ChosenTypeIs(_)
         | C::ChosenColorIs(_)
@@ -1121,6 +1127,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         noted_mana,
         noted_amount,
         noted_types,
+        stored_results,
         cast,
         cast_from_hand,
         cast_from_graveyard,
@@ -1192,6 +1199,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         on_adventure,
         hidden_away,
         cast_from_zone,
+        cast_by_its_permission,
         cast_by,
         land_played_by,
         spell_it_was,
@@ -1209,6 +1217,8 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         dealt_combat_damage,
         dealt_damage,
         suspected,
+        sector,
+        noted_card,
         goaded_as_it_left,
         alone_in_combat_as_it_left,
         harnessed,
@@ -1296,6 +1306,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         && *noted_mana == b.noted_mana
         && *noted_amount == b.noted_amount
         && *noted_types == b.noted_types
+        && *stored_results == b.stored_results
         && *cast == b.cast
         && *cast_from_hand == b.cast_from_hand
         && *cast_from_graveyard == b.cast_from_graveyard
@@ -1358,6 +1369,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         && *on_adventure == b.on_adventure
         && *hidden_away == b.hidden_away
         && *cast_from_zone == b.cast_from_zone
+        && *cast_by_its_permission == b.cast_by_its_permission
         && *cast_by == b.cast_by
         && *land_played_by == b.land_played_by
         && *spell_it_was == b.spell_it_was
@@ -1373,6 +1385,8 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         && *was_foretold == b.was_foretold
         && *foretell_cost == b.foretell_cost
         && *suspected == b.suspected
+        && *sector == b.sector
+        && *noted_card == b.noted_card
         && *goaded_as_it_left == b.goaded_as_it_left
         && *alone_in_combat_as_it_left == b.alone_in_combat_as_it_left
         && *harnessed == b.harnessed

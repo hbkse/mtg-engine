@@ -35,7 +35,7 @@ pub fn card() -> CardDefinition {
         counter: CounterKind::PlusOnePlusOne,
         count: Amount::Fixed(2),
         condition: Some(Condition::All(vec![
-            Condition::CastFromGraveyard,
+            Condition::CastByItsPermission,
             Condition::AlternativeCostPaid(AlternativeCost::Printed),
         ])),
     }))

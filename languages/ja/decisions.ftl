@@ -146,6 +146,23 @@ decision-pay-assisted = { $spell }のために{ $mana }を支払う
 decision-pay-assisted-detail = 支払わないなら、それは唱えられず、誰も何も支払わない。
 decision-choose-mana-for-chosen-player = { $source }があなたに加えるマナの色を選ぶ
 decision-choose-mana-for-chosen-player-detail = { $player }がそれを起動してあなたを選んだ。あなたがその色を選ぶ。
+decision-change-roll = { $results }を出した。結果を変更しますか？
+decision-ignore-roll = { $results }を出した。無視する出目を選ぶ
+decision-ignore-other-players-roll = { $player }が{ $results }を出した。無視する出目を選ぶ
+decision-reroll-stored = 保存された結果：{ $results }。振り直しますか？
+decision-label-reroll-no-more = これ以上振り直さない
+decision-label-keep-results = 結果を変えない
+decision-label-ignore-roll = { $result }を無視する
+decision-label-reroll = { $result }を振り直す
+decision-label-change-result = { $card }：{ $from }を{ $to }にする
+decision-label-exchange-with-power = { $card }：{ $from }と基本のパワー{ $to }を交換する
+decision-label-exchange-with-toughness = { $card }：{ $from }と基本のタフネス{ $to }を交換する
+decision-choose-sector = { $creature }の区画を選ぶ
+decision-label-sector = { $sector ->
+        [alpha] α
+        [beta] β
+       *[gamma] γ
+    }
 decision-choose-target-of-opponents-choice = { $source }の対象を選ぶ
 decision-choose-target-of-opponents-choice-detail = { $player }がそれを唱えるか起動している。あなたがこの対象を選ぶ。
 decision-opening-hand = 開始時の手札から、戦場に出た状態でゲームを開始するカードを選ぶ

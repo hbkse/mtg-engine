@@ -4743,6 +4743,9 @@ struct CastFrom {
     /// permanent type" permission (`by_static`) or a resolved effect's "for
     /// each nonland card type, ... a spell of that type".
     permanent_type: Option<crate::card::CardType>,
+    /// The card's own ability is what lets it be cast
+    /// (`GameObject::cast_by_its_permission`).
+    by_its_permission: bool,
 }
 
 /// Rules 118.9 / 601.3: whether a static ability lets `player` cast
@@ -5225,7 +5228,16 @@ fn cast_from(
     // or static ability is.
     let by_permission = permission
         .filter(|_| mechanic.is_none() && by_static.is_none() && graveyard_costs.is_none());
+    // "You may cast this card from your graveyard [by paying ...]".
+    let by_its_permission = graveyard_costs.is_some()
+        || (mechanic.is_some()
+            && matches!(zone, Zone::Graveyard(_))
+            && payment.alternative.is_some_and(|a| {
+                s.ability_list(card)
+                    .contains(&Ability::CastFromGraveyardUsing(a))
+            }));
     Ok(CastFrom {
+        by_its_permission,
         from_hand,
         by_permission: by_permission.is_some(),
         permission_group: by_permission.and_then(|p| p.group),
@@ -6025,6 +6037,7 @@ pub(crate) fn cast_spell(
         obj.cast_from_hand = from.from_hand;
         obj.cast_from_graveyard = from_graveyard;
         obj.cast_from_zone = Some(from_zone);
+        obj.cast_by_its_permission = from.by_its_permission;
         // Rule 601.2a: who cast it.
         obj.cast_by = Some(player);
         // Rule 118.9: the alternative cost paid, if any.

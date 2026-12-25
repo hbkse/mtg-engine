@@ -9,6 +9,11 @@ view-player-name = { $name }
 
 view-designation-solved = 解決済み
 view-designation-suspected = 容疑者
+view-designation-sector = { $sector ->
+        [alpha] α
+        [beta] β
+       *[gamma] γ
+    }区画
 view-designation-renowned = 高名
 view-designation-monstrous = 怪物的
 view-designation-ring-bearer = 指輪所持者
@@ -39,6 +44,7 @@ view-chosen-anchor-word = 選ばれた語：{ $word }
 view-circled-colors = 丸で囲まれた色：{ $colors }
 # $kinds are the creature types noted for it ("Elf and Druid").
 view-noted-creature-types = 記録されたクリーチャー・タイプ：{ $kinds }
+view-stored-results = 保存された結果：{ $results }
 view-chosen-number = 選ばれた数：{ $number }
 view-chosen-direction = 選ばれた方向：{ $direction ->
     [left] 左

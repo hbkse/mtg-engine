@@ -25,7 +25,7 @@
 use crate::ability::{ProposedEvent, StaticAbility};
 use crate::action::GameAction;
 use crate::card::CardType;
-use crate::engine::ask::{Shown, ask};
+use crate::engine::ask::{Shown, ask, option_of};
 use crate::engine::asker::Asker;
 use crate::engine::{targets, zones};
 use crate::error::InvalidAction;
@@ -358,6 +358,8 @@ pub(crate) fn run(s: &mut GameState) -> bool {
     // What the legend rule's choices put into their owners' graveyards with
     // everything else the check does (704.3).
     let mut legends: Vec<ObjectId> = vec![];
+    // Rule 704.5u: and the sectors chosen.
+    let mut sectors = vec![];
     // Rule 611.2b: "for as long as" durations that have lapsed are over
     // before anything is checked.
     zones::end_lapsed_durations(s);
@@ -368,6 +370,18 @@ pub(crate) fn run(s: &mut GameState) -> bool {
         // Rule 704.3: every applicable action is found first, then all are
         // performed as one event.
         targets::record_already_attached(s);
+        crate::mechanics::sector::lapse(s);
+        if let Some(decision) = s.with_layers(|| crate::mechanics::sector::next_choice(s, &sectors))
+            && let Decision::ChooseSector { object, .. } = decision
+        {
+            let Some(sector) = ask(s, decision, Shown::Now, |_, answer| {
+                option_of(&crate::mechanics::sector::Sector::ALL, answer)
+            }) else {
+                return true;
+            };
+            sectors.push((object, sector));
+            continue;
+        }
         // One layer session for the whole (read-only) check.
         let (found, legend_rule) = s.with_layers(|| {
             let ask = legend_rule_decision(s, &legends);
@@ -408,7 +422,10 @@ pub(crate) fn run(s: &mut GameState) -> bool {
             }
         }
         let legends = std::mem::take(&mut legends);
-        let mut changed = !found.is_empty_but_destroy() || !legends.is_empty();
+        let sectors = std::mem::take(&mut sectors);
+        let mut changed =
+            !found.is_empty_but_destroy() || !legends.is_empty() || !sectors.is_empty();
+        crate::mechanics::sector::assign(s, sectors);
 
         for id in found.losers {
             // Rule 614.1a: "if you would lose the game, instead ...".

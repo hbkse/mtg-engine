@@ -968,6 +968,7 @@ effect-roll-dice = roll { $count } d{ $sides }
 # One of the results of the dice just rolled, chosen for what follows; $other is the result left.
 effect-keep-result = choose { $that } (the other result is { $other })
 effect-roll-again = roll again
+effect-reroll-stored-results = reroll any number of stored results
 effect-venture = venture into the dungeon
 effect-venture-into-undercity = venture into Undercity
 effect-become-monarch-you = you become the monarch
@@ -1153,6 +1154,8 @@ decision-named-choose-spell-mode = choose a spell's mode
 decision-named-assist = help pay for a spell
 decision-named-pay-assisted = pay the rest of a spell's cost
 decision-named-choose-mana-for-chosen-player = choose the mana another player's ability adds for you
+decision-named-dice-rolled = choose what to do with the dice rolled
+decision-named-choose-sector = choose a sector for a creature
 decision-named-choose-target-of-opponents-choice = choose a target for an opponent's spell or ability
 decision-named-opening-hand = choose cards to begin the game with
 decision-named-prevention-shield = choose which damage a prevention shield prevents

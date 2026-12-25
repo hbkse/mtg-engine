@@ -1607,7 +1607,8 @@ fn waiting_for(s: &GameState, layer: Layer, effect: Effect, to: Option<Vec<Objec
             // Rule 305.7: a land's new types replace its abilities.
             let replaces = ch.set_subtypes.is_some()
                 || (ch.sets_chosen_type() && chosen.kind.is_some())
-                || ch.lose_all_land_types;
+                || ch.lose_all_land_types
+                || ch.lose_all_subtypes;
             if replaces {
                 Parts::TYPES | Parts::LOSSES
             } else {
@@ -2034,6 +2035,7 @@ impl View<'_> {
                         || c.all_nonlegendary_creature_names
                         || c.all_creature_types
                         || c.lose_all_creature_types
+                        || c.lose_all_subtypes
                         || c.lose_all_land_types
                         || (c.sets_chosen_type() && chosen.kind.is_some())
                         || !c.add_supertypes.is_empty()
@@ -2744,6 +2746,12 @@ fn apply_part(s: &GameState, id: ObjectId, layer: Layer, c: &Effect, does: Does,
             // Rule 613.1d: "isn't a [type]".
             if p.card.types.iter().any(|t| ch.lose_types.contains(t)) {
                 p.card_mut().types.retain(|t| !ch.lose_types.contains(t));
+            }
+            // Rules 205.1a / 205.3m: changeling's creature types included.
+            if ch.lose_all_subtypes {
+                let card = p.card_mut();
+                card.subtypes.clear();
+                card.all_creature_types = false;
             }
             // Rule 305.7: "is the chosen [basic land] type".
             let chosen_land_type = ch

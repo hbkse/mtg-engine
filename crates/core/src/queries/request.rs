@@ -435,6 +435,7 @@ fn about(state: &GameState, decision: &Decision) -> Vec<ObjectId> {
         | D::EnterOnlyIf { object, .. }
         | D::ChoosePlayer { object, .. }
         | D::ChooseEnchanted { object, .. }
+        | D::ChooseSector { object, .. }
         | D::OptionalReplacement { object, .. } => vec![*object],
         D::MaySkipStep { source, .. }
         | D::MaySkipTurn { source, .. }
@@ -443,6 +444,22 @@ fn about(state: &GameState, decision: &Decision) -> Vec<ObjectId> {
         | D::OptionalRedirection { source, .. }
         | D::ReplacementEffectChoice { source, .. } => vec![*source],
         D::Miracle { card, .. } | D::RevealDrawn { card, .. } => vec![*card],
+        D::DiceRolled { options, .. } => {
+            use crate::mechanics::dice::RollOption as R;
+            let mut sources: Vec<ObjectId> = options
+                .iter()
+                .filter_map(|o| match o {
+                    R::Change { source, .. } | R::Exchange { source, .. } => Some(*source),
+                    R::Keep | R::Ignore { .. } | R::Reroll { .. } => None,
+                })
+                .collect();
+            sources.sort();
+            sources.dedup();
+            match sources.is_empty() {
+                true => resolving(),
+                false => sources,
+            }
+        }
         D::ChooseSpellMode { spell, .. }
         | D::Assist { spell, .. }
         | D::PayAssisted { spell, .. } => vec![*spell],
@@ -792,6 +809,8 @@ fn asked_by(state: &GameState, decision: &Decision) -> Asked {
                 .collect(),
         ),
         D::ChooseManaForChosenPlayer { options, .. } => labelled(state, options.len()),
+        D::DiceRolled { options, .. } => labelled(state, options.len()),
+        D::ChooseSector { .. } => labelled(state, crate::mechanics::sector::Sector::ALL.len()),
         D::OpeningHand {
             candidates,
             exiling_for,

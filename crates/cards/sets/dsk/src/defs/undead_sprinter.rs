@@ -30,6 +30,6 @@ pub fn card() -> CardDefinition {
         filter: ObjectFilter::attached_self(),
         counter: CounterKind::PlusOnePlusOne,
         count: Amount::Fixed(1),
-        condition: Some(Condition::CastFromGraveyard),
+        condition: Some(Condition::CastByItsPermission),
     }))
 }

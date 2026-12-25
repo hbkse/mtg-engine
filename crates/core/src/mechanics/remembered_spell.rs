@@ -82,6 +82,7 @@ pub(crate) fn put_on_stack(
         cast_from_hand: false,
         cast_from_graveyard: false,
         cast_from_zone: None,
+        cast_by_its_permission: false,
         cast_by: None,
         mana_spent_to_cast: vec![],
         mana_spent_snow: vec![],

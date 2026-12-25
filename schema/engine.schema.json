@@ -4193,6 +4193,31 @@
         {
           "type": "object",
           "properties": {
+            "DifferentAmounts": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "$ref": "#/$defs/EventFilter"
+                },
+                "window": {
+                  "$ref": "#/$defs/Window"
+                }
+              },
+              "required": [
+                "event",
+                "window"
+              ]
+            }
+          },
+          "required": [
+            "DifferentAmounts"
+          ],
+          "additionalProperties": false,
+          "description": "How many different amounts the events matching the pattern in the\nwindow had (\"for each different result\" of the dice rolled, rule\n706.4: `Amount::different_results`)."
+        },
+        {
+          "type": "object",
+          "properties": {
             "SumEvents": {
               "type": "object",
               "properties": {
@@ -7473,6 +7498,10 @@
           "type": "boolean",
           "description": "\"Loses all creature types\" (rules 205.3m, 613.1d): it has no creature\ntype, changeling's included (applied after it, 613.3)."
         },
+        "lose_all_subtypes": {
+          "type": "boolean",
+          "description": "\"Becomes a [type]\", losing all its subtypes, before `set_subtypes`\n(rule 205.1a): they don't come back if it's given a card type again."
+        },
         "lose_all_land_types": {
           "type": "boolean",
           "description": "\"Loses all land types\" (rule 613.1d): it has no land type (its other\nsubtypes stay, 205.1a)."
@@ -8142,6 +8171,11 @@
           "type": "string",
           "const": "CastFromGraveyard",
           "description": "\"If this spell was cast from a graveyard\" (rule 601.2a: the card\nmoved from that zone to the stack)."
+        },
+        {
+          "type": "string",
+          "const": "CastByItsPermission",
+          "description": "\"[You may cast this card from your graveyard.] If you do\" / \"if you\ncast it this way\" (rules 601.3, 400.7d): cast by its own ability\nthat says so, not by another permission."
         },
         {
           "type": "object",
@@ -12747,6 +12781,94 @@
         {
           "type": "object",
           "properties": {
+            "ChooseSector": {
+              "type": "object",
+              "properties": {
+                "player": {
+                  "$ref": "#/$defs/PlayerId"
+                },
+                "object": {
+                  "$ref": "#/$defs/ObjectId"
+                },
+                "chosen": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "$ref": "#/$defs/ObjectId"
+                      },
+                      {
+                        "$ref": "#/$defs/Sector"
+                      }
+                    ],
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "required": [
+                "player",
+                "object",
+                "chosen"
+              ]
+            }
+          },
+          "required": [
+            "ChooseSector"
+          ],
+          "additionalProperties": false,
+          "description": "Rules 702.158c / 704.5u: choose a sector designation for the creature\n`object`, with those `chosen` already in the same check of\nstate-based actions (they're all given at once, 704.3). Answer\n`ChooseOption` with an index into `Sector::ALL` (alpha, beta, gamma)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DiceRolled": {
+              "type": "object",
+              "properties": {
+                "player": {
+                  "$ref": "#/$defs/PlayerId"
+                },
+                "roller": {
+                  "$ref": "#/$defs/PlayerId"
+                },
+                "sides": {
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/RollOption"
+                  }
+                }
+              },
+              "required": [
+                "player",
+                "roller",
+                "sides",
+                "results",
+                "options"
+              ]
+            }
+          },
+          "required": [
+            "DiceRolled"
+          ],
+          "additionalProperties": false,
+          "description": "Rules 706.2, 706.6, 706.8b: `roller` rolled dice with this many\nsides, showing `results` before what `player` may still do to them:\nchange one, choose the one to ignore, or, of the results stored on a\npermanent, pick those to reroll. One thing at a time, asked again\nwhile there's more. Answer `ChooseOption` with an index into\n`options`."
+        },
+        {
+          "type": "object",
+          "properties": {
             "OpeningHand": {
               "type": "object",
               "properties": {
@@ -13717,6 +13839,10 @@
             "$ref": "#/$defs/DieResult"
           },
           "description": "Rule 706.3a: the results table, each row \"if the result is in this\nrange, [effect]\"."
+        },
+        "stored": {
+          "type": "boolean",
+          "description": "Rule 706.8a: \"... and store those results on it\": on the source."
         }
       },
       "required": [
@@ -20033,6 +20159,11 @@
         },
         {
           "type": "string",
+          "const": "RerollStoredResults",
+          "description": "\"You may reroll any number of this creature's stored results\" (rule\n706.8b): of the source's."
+        },
+        {
+          "type": "string",
           "const": "RollAgain",
           "description": "\"Roll again\" (rule 706.3c): the die roll this is part of, again,\nwith the same die, modifiers and table."
         },
@@ -21235,6 +21366,31 @@
         {
           "type": "object",
           "properties": {
+            "EntersWithPowerToughness": {
+              "type": "object",
+              "properties": {
+                "power": {
+                  "$ref": "#/$defs/Amount"
+                },
+                "toughness": {
+                  "$ref": "#/$defs/Amount"
+                }
+              },
+              "required": [
+                "power",
+                "toughness"
+              ]
+            }
+          },
+          "required": [
+            "EntersWithPowerToughness"
+          ],
+          "additionalProperties": false,
+          "description": "\"As this creature enters, [...]. Its base power becomes [N] and its\nbase toughness becomes [N]\" (rule 208.2b), in an\n`StaticAbility::AsEntersEffect`: they're its own, so a copy of it has\nthem too (707.2)."
+        },
+        {
+          "type": "object",
+          "properties": {
             "SetBasePowerToughness": {
               "type": "object",
               "properties": {
@@ -21559,6 +21715,11 @@
           ],
           "additionalProperties": false,
           "description": "\"Choose a card name that hasn't been chosen from among [these].\nCreate a copy of the card with the chosen name. You may cast the\ncopy\" (rule 707.13): what's been chosen is kept for this object\n(400.7); with every name chosen, nothing happens. The cards are named\nby oracle id, and the game's card table has them."
+        },
+        {
+          "type": "string",
+          "const": "CastCopyOfNotedCard",
+          "description": "\"You may create a copy of the card with the noted name. You may cast\nthe copy without paying its mana cost\" (rule 707.13): the name noted\nfor the source as it was put onto the battlefield\n(`FaceDown::NotedSpell`), as it last existed (608.2h); none noted,\nnothing happens."
         },
         {
           "type": "object",
@@ -27962,6 +28123,33 @@
           ],
           "additionalProperties": false,
           "description": "Put onto the battlefield face down by an effect that makes it a land\n(rules 708.2, 708.2a: \"It's a Forest land. (It has no other types or\nabilities.)\"): a land with this basic land type, whose mana ability\nis the only one it has (305.6), and no other characteristics. Never\na creature: it enters as this land (708.3). Turned face up like a\n`Stated` one."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "NotedSpell": {
+              "type": "object",
+              "properties": {
+                "power": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "toughness": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "required": [
+                "power",
+                "toughness"
+              ]
+            }
+          },
+          "required": [
+            "NotedSpell"
+          ],
+          "additionalProperties": false,
+          "description": "An instant or sorcery card put onto the battlefield face down by an\neffect that notes its name (rule 708.2): a creature with \"Whenever\nthis creature deals combat damage to a player, you may create a copy\nof the card with the noted name. You may cast the copy without paying\nits mana cost\" and \"If this creature would leave the battlefield,\nexile it instead of putting it anywhere else\". The name noted\n(`GameObject::noted_card`) isn't one of its characteristics. Never\nturned face up (708.2)."
         }
       ],
       "description": "Which ability or rule made a spell or permanent face down (rules 708.2,\n708.6), which decides its face-down characteristics and how it may be\nturned face up."
@@ -33009,6 +33197,13 @@
           },
           "description": "Rule 607.2e: the creature types its abilities noted\n(`Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`)."
         },
+        "stored_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StoredResult"
+          },
+          "description": "Rule 706.8a: the results of dice stored on this permanent."
+        },
         "cast": {
           "type": "boolean",
           "description": "Rule 601.2i: this object was cast (as opposed to put onto the\nbattlefield), and where from; carried from the stack to the battlefield."
@@ -33629,6 +33824,10 @@
           ],
           "description": "Rule 601.2a: the zone the spell was cast from (the card moved from\nthere to the stack); carried to the permanent it becomes (400.7d)."
         },
+        "cast_by_its_permission": {
+          "type": "boolean",
+          "description": "Rule 601.3: what let it be cast from there was its own ability (\"you\nmay cast this card from your graveyard\"), not another permission;\ncarried to the permanent it becomes (400.7d)."
+        },
         "cast_by": {
           "anyOf": [
             {
@@ -33766,6 +33965,28 @@
         "dealt_damage": {
           "type": "boolean",
           "description": "Rule 120.1: this permanent has dealt damage, of any kind, since it\nentered the battlefield (a new object after a zone change, 400.7)."
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Rule 702.158b: the sector designation (`crate::mechanics::sector`)."
+        },
+        "noted_card": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OracleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "\"Note the name of [a card] and put it onto the battlefield face\ndown\": that card (`FaceDown::NotedSpell`); not copiable."
         },
         "suspected": {
           "type": "boolean",
@@ -34800,6 +35021,21 @@
         "last_turn"
       ],
       "description": "Rule 700.1: the events of this turn and the previous one, oldest first."
+    },
+    "IgnoredRoll": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": "Lowest",
+          "description": "\"... and ignore the lowest roll\"."
+        },
+        {
+          "type": "string",
+          "const": "Chosen",
+          "description": "\"... and you choose one of those rolls to ignore\": the effect's\ncontroller, once they're rolled."
+        }
+      ],
+      "description": "Rule 706.6: which roll \"roll that many dice plus one and ignore [one]\"\nignores."
     },
     "InlineCard": {
       "type": "object",
@@ -41861,6 +42097,19 @@
         {
           "type": "object",
           "properties": {
+            "InSector": {
+              "$ref": "#/$defs/Sector"
+            }
+          },
+          "required": [
+            "InSector"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 702.158b: a permanent in this sector."
+        },
+        {
+          "type": "object",
+          "properties": {
             "Goaded": {
               "$ref": "#/$defs/Who"
             }
@@ -44162,8 +44411,18 @@
         },
         {
           "type": "string",
+          "const": "SupertypesTypesAndSubtypes",
+          "description": "How many supertypes, card types and subtypes it has (rules 205.2a,\n205.3a, 205.4a), as it is now or last existed."
+        },
+        {
+          "type": "string",
           "const": "NotedCreatureTypes",
           "description": "\"The number of creature types noted for it\" (rule 607.2e;\n`Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`)."
+        },
+        {
+          "type": "string",
+          "const": "MostStoredResultsAlike",
+          "description": "\"The greatest number of stored results on it of the same value\" (rule\n706.8a; `Effect::storing_results`)."
         },
         {
           "type": "object",
@@ -46509,6 +46768,150 @@
       },
       "description": "What the event a triggered ability triggered on was about (rules 603.2,\n608.2k), by the names its words use: \"it\" / \"that creature\", \"that\nplayer\", and the other object. A replacement effect's, and those of the\nadditional effect of a prevention or regeneration (614.1a, 615.5): the\nevent it applied to."
     },
+    "RollChange": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": "ExchangeWithBasePowerOrToughness",
+          "description": "\"Exchange one result with this creature's base power or base\ntoughness\" (rules 614.1a, 701.12a, 208.4b), of all the dice one\ninstruction rolls; the new base power or toughness lasts while it's\non the battlefield."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "IncreaseOrDecrease": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "IncreaseOrDecrease"
+          ],
+          "additionalProperties": false,
+          "description": "\"Increase or decrease the result by N\" (rule 706.2), of each die."
+        }
+      ],
+      "description": "What a `StaticAbility::ChangesRolls` lets its controller do to the result\nof a die."
+    },
+    "RollOption": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": "Keep",
+          "description": "Leave the results as they are."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Ignore": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "required": [
+                "result"
+              ]
+            }
+          },
+          "required": [
+            "Ignore"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 706.6: ignore the roll that shows this."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Reroll": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/$defs/StoredResult"
+                }
+              },
+              "required": [
+                "result"
+              ]
+            }
+          },
+          "required": [
+            "Reroll"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 706.8b: reroll a stored result with this value."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Change": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/ObjectId"
+                },
+                "result": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "to": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "required": [
+                "source",
+                "result",
+                "to"
+              ]
+            }
+          },
+          "required": [
+            "Change"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 706.2: `source`'s ability makes `result` this instead."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Exchange": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/ObjectId"
+                },
+                "result": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "to": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "toughness": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source",
+                "result",
+                "to",
+                "toughness"
+              ]
+            }
+          },
+          "required": [
+            "Exchange"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 701.12a: `source`'s base power or, with `toughness`, its base\ntoughness becomes `result`, and the result what that was."
+        }
+      ],
+      "description": "What a player may answer to `Decision::DiceRolled`."
+    },
     "RoomView": {
       "type": "object",
       "properties": {
@@ -46847,6 +47250,15 @@
         "number"
       ],
       "description": "A number a player chose secretly (`ResolutionContext::secret_numbers`)."
+    },
+    "Sector": {
+      "type": "string",
+      "enum": [
+        "Alpha",
+        "Beta",
+        "Gamma"
+      ],
+      "description": "Rule 702.158b: a sector designation."
     },
     "SharedQuality": {
       "oneOf": [
@@ -52501,13 +52913,25 @@
           "description": "\"[Who] skip each combat phase\" (rule 500.11): the whole phase, an\nadditional one included."
         },
         {
+          "type": "string",
+          "const": "SpaceSculptor",
+          "description": "Space sculptor (rule 702.158a; `mechanics::sector`)."
+        },
+        {
           "type": "object",
           "properties": {
-            "RollExtraDieIgnoringLowest": {
+            "RollExtraDie": {
               "type": "object",
               "properties": {
                 "who": {
                   "$ref": "#/$defs/Who"
+                },
+                "ignoring": {
+                  "$ref": "#/$defs/IgnoredRoll",
+                  "default": "Lowest"
+                },
+                "next_time": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -52516,10 +52940,55 @@
             }
           },
           "required": [
-            "RollExtraDieIgnoringLowest"
+            "RollExtraDie"
           ],
           "additionalProperties": false,
-          "description": "\"If [who] would roll one or more dice, instead roll that many dice\nplus one and ignore the lowest roll\" (rules 614.1a, 706.6;\n`mechanics::dice`)."
+          "description": "\"If [who] would roll one or more dice, instead roll that many dice\nplus one and ignore [the lowest roll / one you choose]\" (rules\n614.1a, 706.6; `mechanics::dice`). With `next_time`, \"the next time\n[who] would roll one or more dice this turn\", on an ability a player\nhas until end of turn (`Effect::player_gets`), which ends then\n(611.2a)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ChangesRolls": {
+              "type": "object",
+              "properties": {
+                "sides": {
+                  "description": "Only of dice with this many sides.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "change": {
+                  "$ref": "#/$defs/RollChange"
+                },
+                "cost": {
+                  "description": "Paid for each change, with nothing to name for it.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Cost"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "once_each_turn": {
+                  "description": "\"Do this only once each turn\" (rule 603.2h).",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "change"
+              ]
+            }
+          },
+          "required": [
+            "ChangesRolls"
+          ],
+          "additionalProperties": false,
+          "description": "Rules 706.2, 706.2a: what \"you\" may do to the result of a die once\nyou've rolled it: \"if you would roll one or more six-sided dice,\ninstead roll them and you may exchange one result with [...]\", or\n\"after you roll a die, you may [cost]. If you do, increase or\ndecrease the result by 1\" (`mechanics::dice`)."
         },
         {
           "type": "string",
@@ -52965,6 +53434,25 @@
         "added"
       ],
       "description": "One step of a phase (`PhaseView::steps`)."
+    },
+    "StoredResult": {
+      "type": "object",
+      "properties": {
+        "sides": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "value": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "sides",
+        "value"
+      ],
+      "description": "Rule 706.8a: a result stored on a permanent: the kind of die, and the\nresult (its value). The abilities that store and that read them are linked\n(706.8c): no card has two pairs of them."
     },
     "Supertype": {
       "oneOf": [

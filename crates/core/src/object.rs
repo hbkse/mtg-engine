@@ -576,6 +576,9 @@ pub struct GameObject {
     /// (`Effect::NoteCreatureType`, `Effect::NoteCreatureTypeOf`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub noted_types: Vec<String>,
+    /// Rule 706.8a: the results of dice stored on this permanent.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub stored_results: Vec<crate::mechanics::dice::StoredResult>,
     /// Rule 601.2i: this object was cast (as opposed to put onto the
     /// battlefield), and where from; carried from the stack to the battlefield.
     pub cast: bool,
@@ -908,6 +911,11 @@ pub struct GameObject {
     /// there to the stack); carried to the permanent it becomes (400.7d).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cast_from_zone: Option<Zone>,
+    /// Rule 601.3: what let it be cast from there was its own ability ("you
+    /// may cast this card from your graveyard"), not another permission;
+    /// carried to the permanent it becomes (400.7d).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub cast_by_its_permission: bool,
     /// Rule 601.2a: the player who cast the spell (who put it on the stack
     /// as it began to be cast); carried to the permanent it becomes
     /// (400.7d), whoever controls it now ("you cast it").
@@ -985,6 +993,13 @@ pub struct GameObject {
     /// entered the battlefield (a new object after a zone change, 400.7).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub dealt_damage: bool,
+    /// Rule 702.158b: the sector designation (`crate::mechanics::sector`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sector: Option<crate::mechanics::sector::Sector>,
+    /// "Note the name of [a card] and put it onto the battlefield face
+    /// down": that card (`FaceDown::NotedSpell`); not copiable.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub noted_card: Option<crate::card::OracleId>,
     /// Rules 701.60a-b: the suspected designation (until it leaves the
     /// battlefield, a new object then, 400.7, or an effect ends it).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

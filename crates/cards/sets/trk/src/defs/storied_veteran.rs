@@ -21,11 +21,11 @@ pub fn card() -> CardDefinition {
         restriction: Restriction::CantBlock,
     }))
     .with_ability(Ability::CastFromGraveyardWithCosts(vec![]))
-    // Rule 122.1h: the finality counter, only when cast from the graveyard.
+    // Rule 122.1h: the finality counter, only when cast this way.
     .with_ability(Ability::Static(StaticAbility::EntersWithCounters {
         filter: ObjectFilter::attached_self(),
         counter: CounterKind::finality(),
         count: 1.into(),
-        condition: Some(Condition::CastFromGraveyard),
+        condition: Some(Condition::CastByItsPermission),
     }))
 }

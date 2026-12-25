@@ -416,6 +416,28 @@ pub enum Decision {
         ability: usize,
         options: Vec<crate::mana::ManaType>,
     },
+    /// Rules 702.158c / 704.5u: choose a sector designation for the creature
+    /// `object`, with those `chosen` already in the same check of
+    /// state-based actions (they're all given at once, 704.3). Answer
+    /// `ChooseOption` with an index into `Sector::ALL` (alpha, beta, gamma).
+    ChooseSector {
+        player: PlayerId,
+        object: ObjectId,
+        chosen: Vec<(ObjectId, crate::mechanics::sector::Sector)>,
+    },
+    /// Rules 706.2, 706.6, 706.8b: `roller` rolled dice with this many
+    /// sides, showing `results` before what `player` may still do to them:
+    /// change one, choose the one to ignore, or, of the results stored on a
+    /// permanent, pick those to reroll. One thing at a time, asked again
+    /// while there's more. Answer `ChooseOption` with an index into
+    /// `options`.
+    DiceRolled {
+        player: PlayerId,
+        roller: PlayerId,
+        sides: u32,
+        results: Vec<i32>,
+        options: Vec<crate::mechanics::dice::RollOption>,
+    },
     /// Rule 103.6: actions from the opening hand ("you may begin the game
     /// with it on the battlefield"). Answer with `ChooseObjects` naming any
     /// subset of `candidates`. With `exiling_for`, it's the follow-up "if
@@ -700,6 +722,8 @@ impl Decision {
             | Decision::PayAssisted { player, .. }
             | Decision::ChooseTargetOfOpponentsChoice { player, .. }
             | Decision::ChooseManaForChosenPlayer { player, .. }
+            | Decision::DiceRolled { player, .. }
+            | Decision::ChooseSector { player, .. }
             | Decision::OpeningHand { player, .. }
             | Decision::PreventionShieldChoice { player, .. }
             | Decision::ShieldRecipientChoice { player, .. }
@@ -6907,6 +6931,7 @@ impl GameState {
                 noted_mana: None,
                 noted_amount: vec![],
                 noted_types: vec![],
+                stored_results: vec![],
                 cast: false,
                 cast_from_hand: false,
                 cast_from_graveyard: false,
@@ -6972,6 +6997,7 @@ impl GameState {
                 on_adventure: None,
                 hidden_away: false,
                 cast_from_zone: None,
+                cast_by_its_permission: false,
                 cast_by: None,
                 land_played_by: None,
                 spell_it_was: None,
@@ -7003,6 +7029,8 @@ impl GameState {
                 mana_spent_sources: vec![],
                 helped_by: None,
                 suspected: false,
+                sector: None,
+                noted_card: None,
                 goaded_as_it_left: vec![],
                 alone_in_combat_as_it_left: false,
                 harnessed: false,

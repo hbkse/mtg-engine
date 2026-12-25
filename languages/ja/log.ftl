@@ -467,6 +467,13 @@ log-coins-were-for = それらのコインは{ $object }のもの
 log-coins-flipped = コイン{ $count }枚を投げた：表が{ $heads }回
 log-die-rolled = { $player }は{ $sides }面ダイスで{ $natural }を出した（結果{ $result }）
 log-die-roll-ignored = { $player }は{ $natural }の出目を無視した
+log-die-result-changed = { $player }は結果{ $from }を{ $to }にした（{ $card }）
+log-die-result-exchanged = { $player }は結果{ $from }を{ $to }と交換した（{ $card }）
+log-assigned-to-sector = { $card }は{ $sector ->
+        [alpha] α
+        [beta] β
+       *[gamma] γ
+    }区画に入った
 log-ventures-into-room = { $player }は{ $room }（{ $card }）に進んだ
 log-completes-dungeon = { $player }は{ $card }を踏破した
 log-cant-venture = { $player }はこのターンにもうダンジョンを探索できない

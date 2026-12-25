@@ -1566,6 +1566,7 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         // Rules 701.60b / 701.64b / 702.112b: designations of a permanent
         // (as it last existed, 603.10a).
         P::Suspected => x.status()?.suspected,
+        P::InSector(sector) => x.status()?.sector == Some(*sector),
         // Rule 701.15b (as it last existed, 603.10a).
         P::Goaded(who) => {
             let by = match x.subject {

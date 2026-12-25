@@ -2801,3 +2801,148 @@ fn cards_put_onto_the_battlefield_face_down_enter_together() {
         assert_eq!(resolve_stack(&s).player(P0).life, 20 + triggers as i32);
     }
 }
+
+/// "Note the name of target instant or sorcery card in your graveyard and put
+/// it onto the battlefield face down. It's a 3/3 creature with ..."
+/// (`FaceDown::NotedSpell`).
+fn noter() -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new("test-noter"), "Test Noter", "{0}").spell(
+        vec![TargetSpec::object(ObjectFilter::in_zone(
+            FilterZone::Graveyard,
+        ))],
+        Effect::PutOntoBattlefieldFaceDown {
+            what: Objects::Target(0),
+            face_down: FaceDown::NotedSpell {
+                power: 3,
+                toughness: 3,
+            },
+            under: None,
+            tapped: false,
+        },
+    )
+}
+
+fn free_spell(name: &'static str, target: TargetSpec, effect: Effect) -> CardDefinition {
+    CardDefinition::instant(OracleId::new(name), name, "{0}").spell(vec![target], effect)
+}
+
+/// Player 0 has a 3/3 made of a noted "You gain 7 life", which can attack.
+fn noted(with: Vec<CardDefinition>) -> (GameState, ObjectId) {
+    let spell = CardDefinition::sorcery(OracleId::new("test-seven"), "Test Seven", "{5}{W}")
+        .spell(vec![], Effect::gain_life(7));
+    let mut scenario = Scenario::new()
+        .card_in_graveyard(P0, spell)
+        .card_in_hand(P0, noter());
+    for card in with {
+        scenario = scenario.card_in_hand(P0, card);
+    }
+    let s = scenario.build();
+    let card = s.find_in_graveyard_named(P0, "Test Seven").unwrap();
+    let mut s = cast_named(&s, "Test Noter", card);
+    let made = s.permanents().next().expect("on the battlefield").id;
+    s.objects.get_mut(&made).unwrap().summoning_sick = false;
+    (s, made)
+}
+
+fn cast_named(s: &GameState, name: &str, target: ObjectId) -> GameState {
+    let card = s.find_in_hand_named(P0, name).unwrap();
+    let target = vec![Target::Object(target)];
+    resolve_top(&cast_from(s, P0, card, target, Payment::from_pool()).unwrap())
+}
+
+/// Rules 708.2 / 707.13: the face-down card has only the characteristics it's
+/// given, and its combat damage makes a copy of the noted card, which may be
+/// cast for free; the card itself stays on the battlefield.
+#[test]
+fn a_noted_spell_is_cast_by_its_damage() {
+    let (s, made) = noted(vec![]);
+    let c = s.characteristics(made).unwrap();
+    assert!(c.is_creature() && c.name.is_empty() && c.subtypes.is_empty());
+    assert_eq!(pt(&s, made), (3, 3));
+    assert_state_readable("noted", &s);
+    let hit = resolve_top(&hit_unblocked(&s, made));
+    assert_prompt_readable("noted", &hit);
+    let Some(Decision::EffectChoice {
+        choice: EffectChoice::CastCopy { copy, free: true },
+        ..
+    }) = hit.pending
+    else {
+        panic!("a copy to cast: {:?}", hit.pending);
+    };
+    let paid = Payment {
+        alternative: Some(AlternativeCost::WithoutPayingManaCost),
+        ..Payment::default()
+    };
+    let cast = resolve_stack(&cast_from(&hit, P0, copy, vec![], paid).unwrap());
+    assert_eq!((cast.player(P0).life, cast.player(P1).life), (27, 17));
+    assert!(cast.object(made).unwrap().is_on_battlefield());
+    let declined = option(&hit, P0, 0);
+    assert_eq!(declined.player(P0).life, 20);
+}
+
+/// Rules 708.2 / 614.1a / 708.7: it's exiled instead of leaving, an
+/// instruction to turn it face up does nothing, and one exiled to be returned
+/// stays in exile (an instant or sorcery card can't enter, 304.4 / 307.4).
+#[test]
+fn a_noted_spell_is_exiled_and_never_turned_up() {
+    let bounce = free_spell(
+        "Test Bounce",
+        TargetSpec::object(ObjectFilter::creature()),
+        Effect::ReturnToHand(Objects::Target(0)),
+    );
+    let reveal = free_spell(
+        "Test Reveal",
+        TargetSpec::object(ObjectFilter::creature()),
+        Effect::TurnFaceUp(Objects::Target(0)),
+    );
+    let (s, made) = noted(vec![bounce, reveal]);
+    let s = cast_named(&s, "Test Reveal", made);
+    assert!(s.object(made).unwrap().face_down);
+    assert_eq!(pt(&s, made), (3, 3));
+    let s = cast_named(&s, "Test Bounce", made);
+    assert!(s.find_in_hand_named(P0, "Test Seven").is_none());
+    let exiled = s
+        .exile
+        .iter()
+        .filter_map(|id| s.object(*id))
+        .next()
+        .unwrap();
+    assert_eq!(
+        (&*exiled.card.name, exiled.face_down),
+        ("Test Seven", false)
+    );
+}
+
+/// Rule 707.2: a copy of it has its characteristics and abilities, but the
+/// noted name isn't among its copiable values: no copy is made.
+#[test]
+fn a_copy_of_a_noted_spell_has_no_name_noted() {
+    let copier = free_spell(
+        "Test Copier",
+        TargetSpec::object(ObjectFilter::creature()),
+        Effect::CreateTokenCopies {
+            attached_to: None,
+            tapped: false,
+            of: Objects::Target(0),
+            count: 1.into(),
+            extra: vec![],
+            extra_subtypes: vec![],
+            player: None,
+            except: CopyExceptions::default(),
+        },
+    );
+    let (s, made) = noted(vec![copier]);
+    let mut s = cast_named(&s, "Test Copier", made);
+    let token = s
+        .permanents()
+        .find(|o| o.card.is_token)
+        .expect("a token")
+        .id;
+    s.objects.get_mut(&token).unwrap().summoning_sick = false;
+    assert_eq!(pt(&s, token), (3, 3));
+    let hit = hit_unblocked(&s, token);
+    assert_eq!(hit.stack.len(), 1);
+    let hit = resolve_top(&hit);
+    assert_eq!(hit.pending, None);
+    assert!(hit.stack.is_empty());
+}

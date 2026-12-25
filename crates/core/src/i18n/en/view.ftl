@@ -9,6 +9,11 @@ view-player-name = { $name }
 
 view-designation-solved = solved
 view-designation-suspected = suspected
+view-designation-sector = in the { $sector ->
+        [alpha] alpha
+        [beta] beta
+       *[gamma] gamma
+    } sector
 view-designation-renowned = renowned
 view-designation-monstrous = monstrous
 view-designation-ring-bearer = Ring-bearer
@@ -42,6 +47,8 @@ view-chosen-anchor-word = chosen: { $word }
 view-circled-colors = circled colors: { $colors }
 # $kinds are the creature types noted for it ("Elf and Druid").
 view-noted-creature-types = noted creature types: { $kinds }
+# $results are the results of dice stored on it ("1, 1, 4").
+view-stored-results = stored results: { $results }
 view-chosen-number = chosen number: { $number }
 view-chosen-direction = chosen direction: { $direction ->
     [left] left

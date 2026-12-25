@@ -3804,10 +3804,39 @@ pub enum StaticAbility {
     /// "[Who] skip each combat phase" (rule 500.11): the whole phase, an
     /// additional one included.
     SkipCombatPhases { who: Who },
+    /// Space sculptor (rule 702.158a; `mechanics::sector`).
+    SpaceSculptor,
     /// "If [who] would roll one or more dice, instead roll that many dice
-    /// plus one and ignore the lowest roll" (rules 614.1a, 706.6;
-    /// `mechanics::dice`).
-    RollExtraDieIgnoringLowest { who: Who },
+    /// plus one and ignore [the lowest roll / one you choose]" (rules
+    /// 614.1a, 706.6; `mechanics::dice`). With `next_time`, "the next time
+    /// [who] would roll one or more dice this turn", on an ability a player
+    /// has until end of turn (`Effect::player_gets`), which ends then
+    /// (611.2a).
+    #[serde(alias = "RollExtraDieIgnoringLowest")]
+    RollExtraDie {
+        who: Who,
+        #[serde(default)]
+        ignoring: crate::mechanics::dice::IgnoredRoll,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        next_time: bool,
+    },
+    /// Rules 706.2, 706.2a: what "you" may do to the result of a die once
+    /// you've rolled it: "if you would roll one or more six-sided dice,
+    /// instead roll them and you may exchange one result with [...]", or
+    /// "after you roll a die, you may [cost]. If you do, increase or
+    /// decrease the result by 1" (`mechanics::dice`).
+    ChangesRolls {
+        /// Only of dice with this many sides.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sides: Option<u32>,
+        change: crate::mechanics::dice::RollChange,
+        /// Paid for each change, with nothing to name for it.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        cost: Option<Cost>,
+        /// "Do this only once each turn" (rule 603.2h).
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        once_each_turn: bool,
+    },
     /// "[Player] can't venture into the dungeon more than once each turn"
     /// (rules 701.49, 101.2): a player's static (given with `ForPlayers`).
     CantVentureMoreThanOnceEachTurn,

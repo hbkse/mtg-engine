@@ -5572,3 +5572,57 @@ fn queries_list_the_permissions_a_card_may_be_played_by() {
         assert!(playable_lands(&s, P0).cards[0].permissions.is_none());
     }
 }
+
+/// Rules 601.3 / 400.7d: "you may cast this card from your graveyard. If you
+/// do, it enters with [a counter]": not when it was cast from there by
+/// another permission, which its player may name.
+#[test]
+fn a_card_cast_from_the_graveyard_by_its_own_permission() {
+    let revenant = CardDefinition::creature(
+        OracleId::new("test-own-permission"),
+        "Test Revenant",
+        "{0}",
+        &["Zombie"],
+        2,
+        2,
+    )
+    .with_ability(Ability::CastFromGraveyardWithCosts(vec![]))
+    .with_ability(Ability::Static(StaticAbility::EntersWithCounters {
+        filter: ObjectFilter::attached_self(),
+        counter: CounterKind::PlusOnePlusOne,
+        count: 1.into(),
+        condition: Some(Condition::CastByItsPermission),
+    }));
+    let door = with_static(
+        "Grave Door",
+        StaticAbility::MayPlay {
+            exiled_instead_of_graveyard: false,
+            filter: ObjectFilter::card_in_graveyard().you_own(),
+            cast_only: true,
+            free: false,
+            once_per_type: false,
+            condition: None,
+            additional_costs: vec![],
+            life_for_mana_value: false,
+        },
+    );
+    let power = |s: &GameState, by: Option<ObjectId>| {
+        let card = s.find_in_graveyard_named(P0, "Test Revenant").unwrap();
+        let action = GameAction::cast(P0, card).permission(by).build();
+        let s = resolve_top(&act(s, action));
+        let id = s.find_on_battlefield_named(P0, "Test Revenant").unwrap();
+        pt(&s, id).0
+    };
+    let alone = Scenario::new()
+        .card_in_graveyard(P0, revenant.clone())
+        .build();
+    assert_eq!(power(&alone, None), 3);
+    let s = Scenario::new()
+        .card_in_graveyard(P0, revenant)
+        .permanent(P0, door)
+        .build();
+    let card = s.find_in_graveyard_named(P0, "Test Revenant").unwrap();
+    let door = s.find_on_battlefield_named(P0, "Grave Door").unwrap();
+    assert_eq!(power(&s, Some(card)), 3);
+    assert_eq!(power(&s, Some(door)), 2);
+}

@@ -203,6 +203,7 @@ fn face_down_words(kind: FaceDown) -> String {
             artifact,
             subtype,
         } => (power, toughness, artifact, subtype),
+        FaceDown::NotedSpell { power, toughness } => (power, toughness, false, None),
         FaceDown::Morph
         | FaceDown::Disguise
         | FaceDown::Manifest
@@ -214,7 +215,10 @@ fn face_down_words(kind: FaceDown) -> String {
         FaceDown::Disguise => tr!("view-face-down-how-disguise"),
         FaceDown::Manifest => tr!("view-face-down-how-manifest"),
         FaceDown::Cloak => tr!("view-face-down-how-cloak"),
-        FaceDown::UntilItActs | FaceDown::Stated { .. } | FaceDown::Land { .. } => {
+        FaceDown::UntilItActs
+        | FaceDown::Stated { .. }
+        | FaceDown::NotedSpell { .. }
+        | FaceDown::Land { .. } => {
             tr!("view-face-down-how-stated")
         }
     };
@@ -1089,6 +1093,13 @@ fn chosen(o: &crate::object::GameObject) -> Vec<String> {
         let kinds: Vec<String> = o.noted_types.iter().map(|t| i18n::subtype(t)).collect();
         out.push(tr!("view-noted-creature-types", kinds = and_list(&kinds)));
     }
+    // Rule 706.8a.
+    if !o.stored_results.is_empty() {
+        let mut values: Vec<i32> = o.stored_results.iter().map(|r| r.value).collect();
+        values.sort();
+        let values: Vec<String> = values.iter().map(|n| n.to_string()).collect();
+        out.push(tr!("view-stored-results", results = values.join(", ")));
+    }
     if let Some(d) = o.chosen_direction {
         out.push(tr!("view-chosen-direction", direction = d.key()));
     }
@@ -1105,6 +1116,10 @@ fn designations(o: &crate::object::GameObject) -> Vec<String> {
     // Rule 701.60b.
     if o.suspected {
         out.push(tr!("view-designation-suspected"));
+    }
+    // Rule 702.158b.
+    if let Some(sector) = o.sector {
+        out.push(tr!("view-designation-sector", sector = sector.key()));
     }
     // Rule 702.112b.
     if o.renowned {
