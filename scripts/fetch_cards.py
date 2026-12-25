@@ -57,6 +57,7 @@ we sleep between requests to be polite.
 import gzip
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -104,8 +105,10 @@ def search(params):
 
 def plays(card):
     """Whether a card is one the engine could play: not a plane, a scheme, a sticker sheet, an acorn or silver-bordered
-    card, or a playtest card, which some sets print among the others."""
-    return (card.get("layout") not in {"planar", "scheme", "vanguard"}
+    card, a playtest card, or one about stickers, tickets or Attractions, which some sets print among the others."""
+    texts = [f.get("oracle_text", "") + f.get("type_line", "") for f in [card, *card.get("card_faces", [])]]
+    return (not any(re.search(r"\bsticker|\{TK\}|\bAttractions?\b", t) for t in texts)
+            and card.get("layout") not in {"planar", "scheme", "vanguard"}
             and card.get("security_stamp") not in {"acorn", "heart"}
             and card.get("border_color") != "silver"
             and "playtest" not in (card.get("promo_types") or [])
@@ -157,7 +160,8 @@ def fetch_set(code, dry_run):
     code = code.lower()
     path = set_path(code)
     cards = search({"q": f"set:{code}", "order": "set", "unique": "cards"})
-    entries = [e for e in map(slim, filter(plays, cards)) if not e["type_line"].startswith("Token")]
+    paper = [c for c in cards if "paper" in c.get("games", ["paper"])]
+    entries = [e for e in map(slim, filter(plays, paper or cards)) if not e["type_line"].startswith("Token")]
     entries.sort(key=collector_order)
     write(path, entries, dry_run)
 

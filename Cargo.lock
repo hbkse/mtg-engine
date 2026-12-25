@@ -373,6 +373,7 @@ dependencies = [
  "mtg-engine-cards-uds",
  "mtg-engine-cards-ulg",
  "mtg-engine-cards-uma",
+ "mtg-engine-cards-unf",
  "mtg-engine-cards-usg",
  "mtg-engine-cards-vis",
  "mtg-engine-cards-voc",
@@ -2301,6 +2302,15 @@ dependencies = [
 
 [[package]]
 name = "mtg-engine-cards-uma"
+version = "0.1.0"
+dependencies = [
+ "mtg-engine-card-build",
+ "mtg-engine-card-helpers",
+ "mtg-engine-core",
+]
+
+[[package]]
+name = "mtg-engine-cards-unf"
 version = "0.1.0"
 dependencies = [
  "mtg-engine-card-build",

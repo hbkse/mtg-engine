@@ -63,6 +63,20 @@ fn velukan_dragon_rolls_as_it_attacks_or_blocks() {
         seen.insert(power);
     }
     assert_eq!(seen.into_iter().collect::<Vec<_>>(), [5, 6, 7, 8, 9, 10]);
+    // Another effect makes the result 7.
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &[VELUKAN_DRAGON, NIGHT_SHIFT_OF_THE_LIVING_DEAD])
+        .build();
+    let dragon = bf(&s, P0, &VELUKAN_DRAGON);
+    let s = resolve_top(&next_rolls(&attack(&s, P0, &[dragon], P1), 6, &[6]));
+    let s = dice_answer(&s, |o| {
+        matches!(
+            o,
+            mtg_engine::mechanics::dice::RollOption::Change { to: 7, .. }
+        )
+    });
+    assert_eq!(pt(&s, dragon), (11, 5));
 
     let s = Scenario::new()
         .step(Step::DeclareAttackers)

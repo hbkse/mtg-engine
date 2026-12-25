@@ -638,3 +638,43 @@ fn fall_from_favor_holds_a_creature_down_until_its_controller_is_the_monarch() {
     s.monarch = Some(P1);
     assert!(!tapped(&their_upkeep(&s)));
 }
+
+/// Each has the other's rules text for as long as the enchantment stays,
+/// whatever becomes of the other creature; not with one target gone.
+#[test]
+fn exchange_of_words_swaps_text_boxes_while_it_stays() {
+    let s = Scenario::new()
+        .hand(P0, &[EXCHANGE_OF_WORDS])
+        .mana(P0, ManaType::Blue, 3)
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .battlefield(P1, &[SERRA_ANGEL])
+        .build();
+    let (bears, angel) = (bf(&s, P0, &GRIZZLY_BEARS), bf(&s, P1, &SERRA_ANGEL));
+    let s = play(&s, P0, &EXCHANGE_OF_WORDS, vec![]);
+    let s = choose_targets(&s, P0, vec![Target::Object(bears), Target::Object(angel)]);
+    let shock = |s: &GameState, target: ObjectId| {
+        let s = Scenario::new()
+            .hand(P0, &[SHOCK])
+            .mana(P0, ManaType::Red, 1)
+            .add_to(s);
+        play(&s, P0, &SHOCK, vec![Target::Object(target)])
+    };
+    let too_late = resolve_stack(&shock(&s, bears));
+    assert!(too_late.has_keyword(angel, Keyword::Flying));
+    let s = resolve_top(&s);
+    let flies = |s: &GameState, id: ObjectId| s.has_keyword(id, Keyword::Flying);
+    assert!(flies(&s, bears) && !flies(&s, angel));
+    assert_eq!((pt(&s, bears), pt(&s, angel)), ((2, 2), (4, 4)));
+    let alone = shock(&s, bears);
+    assert!(alone.find_on_battlefield(P0, &GRIZZLY_BEARS).is_none());
+    assert!(!flies(&alone, angel));
+    let next = to_next_turn(&Scenario::new().unknown_library(P1, 2).add_to(&s));
+    assert!(flies(&next, bears), "not only this turn");
+    let words = bf(&s, P0, &EXCHANGE_OF_WORDS);
+    let s = Scenario::new()
+        .hand(P0, &[DISENCHANT])
+        .mana(P0, ManaType::White, 2)
+        .add_to(&s);
+    let s = play(&s, P0, &DISENCHANT, vec![Target::Object(words)]);
+    assert!(!flies(&s, bears) && flies(&s, angel));
+}

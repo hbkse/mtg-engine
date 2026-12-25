@@ -1,0 +1,341 @@
+[
+ {
+  "oracle_id": "f28b61ad-8295-4fc6-9ace-594ae98a71a4",
+  "id": "a16b4228-ed85-4d31-8760-88539b9a3cf9",
+  "lang": "en",
+  "name": "Cat",
+  "collector_number": "1",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Cat",
+  "oracle_text": "Flying",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "f96931c5-9395-44d4-8ada-47b62e6bd623",
+  "id": "54d001ca-285e-4033-9d97-0a1db3a8ec7b",
+  "lang": "en",
+  "name": "Clown Robot",
+  "collector_number": "2",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Clown Robot",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "f96931c5-9395-44d4-8ada-47b62e6bd623",
+  "id": "7fcd324b-8325-40f3-8a02-b84102cc63ab",
+  "lang": "en",
+  "name": "Clown Robot",
+  "collector_number": "3",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact Creature — Clown Robot",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "a14eb966-d80e-4a2f-8dfa-33f6ccc03acf",
+  "id": "dd308e57-6ded-4131-bc52-6c04025b8e60",
+  "lang": "en",
+  "name": "Contortionist // Contortionist",
+  "collector_number": "4",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Octopus Performer // Token Creature — Octopus Performer",
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "double_faced_token",
+  "card_faces": [
+   {
+    "name": "Contortionist",
+    "mana_cost": "",
+    "type_line": "Token Creature — Octopus Performer",
+    "oracle_text": "At the beginning of your upkeep, you may fold this token in half.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "U"
+    ]
+   },
+   {
+    "name": "Contortionist",
+    "mana_cost": "",
+    "type_line": "Token Creature — Octopus Performer",
+    "oracle_text": "At the beginning of your upkeep, you may fold this token in half.",
+    "power": "2",
+    "toughness": "2",
+    "colors": [
+     "U"
+    ]
+   }
+  ],
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "38d87b87-0c67-47a5-8093-b49aa11f6196",
+  "id": "32c73960-1dd9-4f11-81b3-2ae4d3a5e283",
+  "lang": "en",
+  "name": "Storm Crow",
+  "collector_number": "5",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Bird",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "2",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "24c88f13-7603-4d8e-bbd3-c9514f23b9a7",
+  "id": "c6d7d1d3-8989-4c54-9029-c1298c6ff8ca",
+  "lang": "en",
+  "name": "Zombie Employee",
+  "collector_number": "6",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Zombie Employee",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "46a178da-30d1-40ea-8a25-f068f7175f17",
+  "id": "4c8f2c0f-7ed8-4d72-8f94-33ad615bf21d",
+  "lang": "en",
+  "name": "Balloon",
+  "collector_number": "7",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Balloon",
+  "oracle_text": "Flying",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "keywords": [
+   "Flying"
+  ],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "67f21c0c-2083-4eda-9dc3-cc8aee42289f",
+  "id": "0b4170e0-c899-481a-8076-cae9f3effc37",
+  "lang": "en",
+  "name": "Squirrel",
+  "collector_number": "8",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Squirrel",
+  "oracle_text": "",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "3c73c9f4-4b1f-4a8d-ad15-6a7730290cb1",
+  "id": "4aef57de-7b99-47f3-af44-3c0bc546bbac",
+  "lang": "en",
+  "name": "Teddy Bear",
+  "collector_number": "9",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Creature — Teddy Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "01136e91-1ad3-4e01-8f7e-2718c3a9da27",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "10",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "a468338f-635e-4206-89d6-72d723071d45",
+  "id": "b95643f5-16f8-4ea6-8328-b3c227d87d83",
+  "lang": "en",
+  "name": "Food",
+  "collector_number": "11",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "e2ef2b17-e7cd-49e3-a84d-cc4653b1ca8b",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "12",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "3c549374-6c37-42e0-8d88-a8555d46732d",
+  "id": "fab1ec58-5299-4604-8feb-212a6c5e7ffd",
+  "lang": "en",
+  "name": "Treasure",
+  "collector_number": "13",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Token Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "token",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ },
+ {
+  "oracle_id": "fb4bdab7-22b7-4073-a72d-d4adb8bd84d8",
+  "id": "52942a5c-0552-4a9b-9c0f-7a9ffd04d0af",
+  "lang": "en",
+  "name": "Ticket Bucket-Bot",
+  "collector_number": "14",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Card",
+  "oracle_text": "Collect your {TK} (ticket counters) here! Spend them whenever you place a sticker with a {TK} cost.",
+  "colors": [],
+  "color_identity": [],
+  "keywords": [],
+  "rarity": "common",
+  "layout": "normal",
+  "set": "tunf",
+  "set_name": "Unfinity Tokens"
+ }
+]

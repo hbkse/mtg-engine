@@ -1,7 +1,7 @@
 use crate::ids::VELUKAN_DRAGON;
 use mtg_engine_core::ability::{Ability, Keyword, Trigger};
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::Effect;
+use mtg_engine_core::effect::{Amount, Effect, Objects};
 use mtg_engine_core::target::ObjectFilter;
 
 // Velukan Dragon: Flying
@@ -27,12 +27,14 @@ pub fn card() -> CardDefinition {
                 },
             ]),
             vec![],
-            Effect::roll_die(
-                6,
-                (1..=6)
-                    .map(|n| (n, n, Effect::pump_self(n - 1, 0)))
-                    .collect(),
-            ),
+            Effect::seq(vec![
+                Effect::roll_die(6, vec![]).named("result"),
+                Effect::Pump {
+                    what: Objects::This,
+                    power: Amount::Minus(Box::new(Amount::named("result")), Box::new(Amount::Fixed(1))),
+                    toughness: Amount::Fixed(0),
+                },
+            ]),
         )
         .with_text("Whenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1."),
     )

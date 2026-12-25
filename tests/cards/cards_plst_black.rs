@@ -574,3 +574,27 @@ fn court_of_ambition_takes_life_or_cards() {
     let s = court(P0, &[SHOCK]);
     assert_eq!((s.pending.is_none(), s.player(P1).life), (true, 14));
 }
+
+/// X dice: two -1/-1 counters for each even result, a Storm Crow for each odd
+/// one.
+#[test]
+fn attempted_murder_rolls_x_dice() {
+    let s = Scenario::new()
+        .hand(P0, &[ATTEMPTED_MURDER])
+        .mana(P0, ManaType::Black, 5)
+        .battlefield(P1, &[CRAW_WURM])
+        .build();
+    let wurm = bf(&s, P1, &CRAW_WURM);
+    let target = vec![Target::Object(wurm)];
+    let s = cast_x(&s, P0, &ATTEMPTED_MURDER, target, 3, Payment::from_pool());
+    let s = resolve_top(&next_rolls(&s, 6, &[4, 1, 5]));
+    assert_eq!(pt(&s, wurm), (4, 2));
+    let crows: Vec<ObjectId> = s
+        .permanents()
+        .filter(|o| o.controller == P0 && o.card.name == "Storm Crow")
+        .map(|o| o.id)
+        .collect();
+    assert_eq!(crows.len(), 2);
+    assert_eq!(pt(&s, crows[0]), (1, 2));
+    assert!(s.has_keyword(crows[0], Keyword::Flying));
+}

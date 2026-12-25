@@ -314,3 +314,29 @@ fn triplicate_titan_creates_its_golems_at_once() {
     assert_eq!(count_named(&s, P0, "Golem Token"), 3);
     assert_eq!(count_named(&s, P0, "Map Token"), 1);
 }
+
+/// The X it was cast for: a Clown Robot for each odd result, a counter for
+/// each even one.
+#[test]
+fn clown_car_unloads_clowns() {
+    let s = Scenario::new()
+        .hand(P0, &[CLOWN_CAR])
+        .mana(P0, ManaType::Colorless, 4)
+        .build();
+    let s = cast_x(&s, P0, &CLOWN_CAR, vec![], 4, Payment::from_pool());
+    let s = resolve_top(&next_rolls(&resolve_top(&s), 6, &[1, 2, 3, 5]));
+    let car = bf(&s, P0, &CLOWN_CAR);
+    assert_eq!(
+        s.object(car)
+            .unwrap()
+            .counters
+            .get(&CounterKind::PlusOnePlusOne),
+        Some(&1)
+    );
+    assert!(!s.is_creature(car));
+    let clowns = s
+        .permanents()
+        .filter(|o| o.card.name == "Clown Robot Token");
+    assert_eq!(clowns.count(), 3);
+    assert!(s.ability_list(car).iter().any(|a| *a == Ability::crew(2)));
+}

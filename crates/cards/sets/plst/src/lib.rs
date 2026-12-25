@@ -77,6 +77,7 @@ pub(crate) mod ids {
     pub const ASSASSINS_BLADE: OracleId = OracleId::from_static("76da2150-34b9-4483-99df-131e1c5468d5");
     pub const ATLA_PALANI_NEST_TENDER: OracleId = OracleId::from_static("b56cebe0-3752-4ce5-afbd-911543784015");
     pub const ATRAXAS_FALL: OracleId = OracleId::from_static("22677153-bd87-4ff8-af92-ced4da2aac6c");
+    pub const ATTEMPTED_MURDER: OracleId = OracleId::from_static("89e90361-822f-42b6-9ed9-d94e6d24fb95");
     pub const AUGUR_OF_AUTUMN: OracleId = OracleId::from_static("9e774188-caa1-4b62-b9cc-547f8e444b7f");
     pub const AVATAR_OF_GROWTH: OracleId = OracleId::from_static("07db0374-3297-49c3-886d-a6bb42f7bb18");
     pub const AXGARD_CAVALRY: OracleId = OracleId::from_static("6a92b011-fd01-4b6a-a17c-73ac1967ff98");
@@ -186,6 +187,7 @@ pub(crate) mod ids {
     pub const CLOISTER_GARGOYLE: OracleId = OracleId::from_static("e1e84b14-c521-4eb7-92ed-bde1131e8662");
     pub const CLOUDKILL: OracleId = OracleId::from_static("1941239b-e131-4bde-b493-1c8c805b6a3c");
     pub const CLOUD_DRAGON: OracleId = OracleId::from_static("3c46f309-69ae-43b1-adf6-bdb26599c1f4");
+    pub const CLOWN_CAR: OracleId = OracleId::from_static("e0a6947f-3d52-45e0-8fd7-0bc07cc8c784");
     pub const COASTLINE_MARAUDERS: OracleId = OracleId::from_static("c93bef6e-b676-43df-9f0f-026aaff25604");
     pub const CODECRACKER_HOUND: OracleId = OracleId::from_static("ae791b61-5825-4987-a8c2-80813758d3f7");
     pub const COLLECTIVE_RESISTANCE: OracleId = OracleId::from_static("bffdfe7b-f17a-41b6-a460-80280fe497d4");
@@ -316,6 +318,7 @@ pub(crate) mod ids {
     pub const ETHERSWORN_SPHINX: OracleId = OracleId::from_static("71366469-04ea-4526-bf24-7abc02fdc5ab");
     pub const EVOLUTIONARY_ESCALATION: OracleId = OracleId::from_static("f9837988-a097-4f00-a94f-4856d5d9894e");
     pub const EXCAVATION_TECHNIQUE: OracleId = OracleId::from_static("bcd3e6a1-7b76-408d-9236-3791c3e1064a");
+    pub const EXCHANGE_OF_WORDS: OracleId = OracleId::from_static("a55ef412-257b-4ecd-9440-4545521be938");
     pub const EXPERIMENTAL_AUGURY: OracleId = OracleId::from_static("2ee08dcd-5558-45be-b619-8a550f3865ad");
     pub const EXPERIMENTAL_SYNTHESIZER: OracleId = OracleId::from_static("11db299a-0918-46a3-b39b-16acc3f4e281");
     pub const EXPLOSIVE_WELCOME: OracleId = OracleId::from_static("ac27ccb8-81e2-42e2-a340-0b0ce9609688");
@@ -771,6 +774,7 @@ pub(crate) mod ids {
     pub const SOPHIA_DOGGED_DETECTIVE: OracleId = OracleId::from_static("eaf8027a-017a-4471-ae7b-a372fd8e0ff3");
     pub const SORCEROUS_SIGHT: OracleId = OracleId::from_static("20370c3b-231f-4d9d-8b6e-f1eb25fa4b5d");
     pub const SOUL_OF_ETERNITY: OracleId = OracleId::from_static("4d211447-9f18-4d23-8f19-cdf6ad3c68ba");
+    pub const SPACE_BELEREN: OracleId = OracleId::from_static("cfca44cb-8ca5-4ebb-bd5c-b621eca41944");
     pub const SPAWNING_GROUNDS: OracleId = OracleId::from_static("1961dd92-db0b-4f02-b9c8-08f760f4051b");
     pub const SPECIMEN_COLLECTOR: OracleId = OracleId::from_static("fdb51cc1-ce0e-4920-b123-1cdd570fc38b");
     pub const SPHINX_OF_THE_SECOND_SUN: OracleId = OracleId::from_static("516101be-be39-4d84-8fee-d8a79930dd0a");
@@ -983,6 +987,7 @@ pub(crate) mod token_ids {
     pub const BOO: OracleId = OracleId::from_static("53c0975a-a240-4889-a7cb-8bca6dfe5a1b");
     pub const CAT_DRAGON: OracleId = OracleId::from_static("afdf7400-0723-4f0d-b3d8-46ad3a698908");
     pub const CITIZEN_1_1_WHITE_GREEN: OracleId = OracleId::from_static("ffbc4833-01db-45f8-b8b4-c2e2c8235d0c");
+    pub const CLOWN_ROBOT: OracleId = OracleId::from_static("f96931c5-9395-44d4-8ada-47b62e6bd623");
     pub const CLUE: OracleId = OracleId::from_static("496e1083-c792-40a4-adf4-fec1d559cd5e");
     pub const CONSTRUCT_0_0_COLORLESS: OracleId = OracleId::from_static("ee740c48-59cd-4fcc-b4a5-fe3dde1361d5");
     pub const CRAB: OracleId = OracleId::from_static("f7e9f009-c52f-4d32-a52d-22e1b193f342");
@@ -1055,6 +1060,7 @@ pub(crate) mod token_ids {
     pub const SPIRIT_X_X_WHITE_BLACK: OracleId = OracleId::from_static("78adae1b-3c0f-4ded-9303-bb7db1b570a0");
     pub const SQUIRREL: OracleId = OracleId::from_static("67f21c0c-2083-4eda-9dc3-cc8aee42289f");
     pub const STONEFORGED_BLADE: OracleId = OracleId::from_static("0c14074c-58b0-4497-a0c3-9f2a28536964");
+    pub const STORM_CROW: OracleId = OracleId::from_static("38d87b87-0c67-47a5-8093-b49aa11f6196");
     pub const SURVIVOR: OracleId = OracleId::from_static("a4c1272a-ca44-4150-84c7-7eea48a89604");
     pub const THOPTER_1_1_COLORLESS: OracleId = OracleId::from_static("7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f");
     pub const THRULL_0_1_BLACK: OracleId = OracleId::from_static("3c8dd2e4-a808-4313-8463-f5cef7bb077e");
@@ -1130,6 +1136,7 @@ mod defs {
     pub(crate) mod assassins_blade;
     pub(crate) mod atla_palani_nest_tender;
     pub(crate) mod atraxas_fall;
+    pub(crate) mod attempted_murder;
     pub(crate) mod augur_of_autumn;
     pub(crate) mod avatar_of_growth;
     pub(crate) mod axgard_cavalry;
@@ -1236,6 +1243,7 @@ mod defs {
     pub(crate) mod cloister_gargoyle;
     pub(crate) mod cloud_dragon;
     pub(crate) mod cloudkill;
+    pub(crate) mod clown_car;
     pub(crate) mod coastline_marauders;
     pub(crate) mod codecracker_hound;
     pub(crate) mod collective_resistance;
@@ -1365,6 +1373,7 @@ mod defs {
     pub(crate) mod ethersworn_sphinx;
     pub(crate) mod evolutionary_escalation;
     pub(crate) mod excavation_technique;
+    pub(crate) mod exchange_of_words;
     pub(crate) mod experimental_augury;
     pub(crate) mod experimental_synthesizer;
     pub(crate) mod explosive_welcome;
@@ -1818,6 +1827,7 @@ mod defs {
     pub(crate) mod sophia_dogged_detective;
     pub(crate) mod sorcerous_sight;
     pub(crate) mod soul_of_eternity;
+    pub(crate) mod space_beleren;
     pub(crate) mod spawning_grounds;
     pub(crate) mod specimen_collector;
     pub(crate) mod sphinx_of_the_second_sun;
@@ -2077,6 +2087,7 @@ pub static DEFS: &[(&str, CardBuilder)] = &[
     ("76da2150-34b9-4483-99df-131e1c5468d5", defs::assassins_blade::card),
     ("b56cebe0-3752-4ce5-afbd-911543784015", defs::atla_palani_nest_tender::card),
     ("22677153-bd87-4ff8-af92-ced4da2aac6c", defs::atraxas_fall::card),
+    ("89e90361-822f-42b6-9ed9-d94e6d24fb95", defs::attempted_murder::card),
     ("9e774188-caa1-4b62-b9cc-547f8e444b7f", defs::augur_of_autumn::card),
     ("07db0374-3297-49c3-886d-a6bb42f7bb18", defs::avatar_of_growth::card),
     ("6a92b011-fd01-4b6a-a17c-73ac1967ff98", defs::axgard_cavalry::card),
@@ -2183,6 +2194,7 @@ pub static DEFS: &[(&str, CardBuilder)] = &[
     ("e1e84b14-c521-4eb7-92ed-bde1131e8662", defs::cloister_gargoyle::card),
     ("3c46f309-69ae-43b1-adf6-bdb26599c1f4", defs::cloud_dragon::card),
     ("1941239b-e131-4bde-b493-1c8c805b6a3c", defs::cloudkill::card),
+    ("e0a6947f-3d52-45e0-8fd7-0bc07cc8c784", defs::clown_car::card),
     ("c93bef6e-b676-43df-9f0f-026aaff25604", defs::coastline_marauders::card),
     ("ae791b61-5825-4987-a8c2-80813758d3f7", defs::codecracker_hound::card),
     ("bffdfe7b-f17a-41b6-a460-80280fe497d4", defs::collective_resistance::card),
@@ -2312,6 +2324,7 @@ pub static DEFS: &[(&str, CardBuilder)] = &[
     ("71366469-04ea-4526-bf24-7abc02fdc5ab", defs::ethersworn_sphinx::card),
     ("f9837988-a097-4f00-a94f-4856d5d9894e", defs::evolutionary_escalation::card),
     ("bcd3e6a1-7b76-408d-9236-3791c3e1064a", defs::excavation_technique::card),
+    ("a55ef412-257b-4ecd-9440-4545521be938", defs::exchange_of_words::card),
     ("2ee08dcd-5558-45be-b619-8a550f3865ad", defs::experimental_augury::card),
     ("11db299a-0918-46a3-b39b-16acc3f4e281", defs::experimental_synthesizer::card),
     ("ac27ccb8-81e2-42e2-a340-0b0ce9609688", defs::explosive_welcome::card),
@@ -2765,6 +2778,7 @@ pub static DEFS: &[(&str, CardBuilder)] = &[
     ("eaf8027a-017a-4471-ae7b-a372fd8e0ff3", defs::sophia_dogged_detective::card),
     ("20370c3b-231f-4d9d-8b6e-f1eb25fa4b5d", defs::sorcerous_sight::card),
     ("4d211447-9f18-4d23-8f19-cdf6ad3c68ba", defs::soul_of_eternity::card),
+    ("cfca44cb-8ca5-4ebb-bd5c-b621eca41944", defs::space_beleren::card),
     ("1961dd92-db0b-4f02-b9c8-08f760f4051b", defs::spawning_grounds::card),
     ("fdb51cc1-ce0e-4920-b123-1cdd570fc38b", defs::specimen_collector::card),
     ("516101be-be39-4d84-8fee-d8a79930dd0a", defs::sphinx_of_the_second_sun::card),

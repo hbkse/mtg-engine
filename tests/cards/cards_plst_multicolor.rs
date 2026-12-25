@@ -903,3 +903,51 @@ fn kirri_returns_a_plant_treefolk_or_land_card() {
         assert!(s.find_in_hand(P0, &card).is_some());
     }
 }
+
+/// The opponent's creatures are assigned first; each ability uses the
+/// sectors, and without Space Beleren there are none.
+#[test]
+fn space_beleren_divides_the_battlefield() {
+    let s = Scenario::new()
+        .hand(P0, &[SPACE_BELEREN])
+        .mana(P0, ManaType::Blue, 2)
+        .mana(P0, ManaType::White, 2)
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .battlefield(P1, &[HILL_GIANT, CRAW_WURM])
+        .build();
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
+    let (giant, wurm) = (bf(&s, P1, &HILL_GIANT), bf(&s, P1, &CRAW_WURM));
+    let s = play(&s, P0, &SPACE_BELEREN, vec![]);
+    let s = [(P1, giant, 0), (P1, wurm, 1), (P0, bears, 0)]
+        .into_iter()
+        .fold(s, |s, (chooser, creature, sector)| {
+            let Some(Decision::ChooseSector { player, object, .. }) = s.pending else {
+                panic!("{:?}", s.pending);
+            };
+            assert_eq!((player, object), (chooser, creature));
+            option(&s, player, sector)
+        });
+    assert_eq!(s.pending, None);
+    let jace = bf(&s, P0, &SPACE_BELEREN);
+    let use_it = |s: &GameState, text: &str| {
+        let i = ability_index(s, jace, text);
+        resolve_top(&activate(s, P0, jace, i, vec![], Payment::default()).unwrap())
+    };
+    let grown = option(&use_it(&s, "+1/+1 counter"), P0, 0);
+    assert_eq!(pt(&grown, bears), (3, 3));
+    assert_eq!((pt(&grown, giant), pt(&grown, wurm)), ((4, 4), (6, 4)));
+    // -5, with the loyalty for it: he's gone, and the sectors with him.
+    let mut rich = s.clone();
+    let jaces = rich.objects.get_mut(&jace).unwrap();
+    jaces.counters.insert(CounterKind::Loyalty, 5);
+    let destroyed = option(&use_it(&rich, "Destroy all creatures"), P0, 0);
+    assert!(destroyed.find_on_battlefield(P0, &GRIZZLY_BEARS).is_none());
+    assert!(destroyed.find_on_battlefield(P1, &HILL_GIANT).is_none());
+    assert_eq!(destroyed.object(wurm).unwrap().sector, None);
+    // +1: only the Giant, in alpha too, may block the Bears.
+    let s = use_it(&s, "can be blocked");
+    let s = attack(&to_declare_attackers(&s), P0, &[bears], P1);
+    let s = to_declare_blockers(&s);
+    assert!(try_declare_blocks(&s, P1, &[(wurm, bears)]).is_err());
+    assert!(try_declare_blocks(&s, P1, &[(giant, bears)]).is_ok());
+}

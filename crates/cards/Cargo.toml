@@ -233,6 +233,7 @@ default = [
     "set-uds",
     "set-ulg",
     "set-uma",
+    "set-unf",
     "set-usg",
     "set-vis",
     "set-voc",
@@ -466,6 +467,7 @@ set-tsp = ["dep:mtg-engine-cards-tsp"]
 set-uds = ["dep:mtg-engine-cards-uds"]
 set-ulg = ["dep:mtg-engine-cards-ulg"]
 set-uma = ["dep:mtg-engine-cards-uma"]
+set-unf = ["dep:mtg-engine-cards-unf"]
 set-usg = ["dep:mtg-engine-cards-usg"]
 set-vis = ["dep:mtg-engine-cards-vis"]
 set-voc = ["dep:mtg-engine-cards-voc"]
@@ -704,6 +706,7 @@ mtg-engine-cards-tsp = { path = "sets/tsp", optional = true }
 mtg-engine-cards-uds = { path = "sets/uds", optional = true }
 mtg-engine-cards-ulg = { path = "sets/ulg", optional = true }
 mtg-engine-cards-uma = { path = "sets/uma", optional = true }
+mtg-engine-cards-unf = { path = "sets/unf", optional = true }
 mtg-engine-cards-usg = { path = "sets/usg", optional = true }
 mtg-engine-cards-vis = { path = "sets/vis", optional = true }
 mtg-engine-cards-voc = { path = "sets/voc", optional = true }
