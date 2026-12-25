@@ -45,7 +45,9 @@ use crate::mechanics::assist::Assisted;
 use crate::object::{AbilityIdentity, CounterKind, times_listed};
 use crate::stack::{StackEntry, StackSource, TargetedBy};
 use crate::state::PendingTrigger;
-use crate::state::{AllowedCost, Decision, GameState, ResolutionContext, StaticPlay};
+use crate::state::{
+    ActiveStatics, AllowedCost, Decision, GameState, ResolutionContext, StaticPlay,
+};
 use crate::target::{ObjectFilter, Target, TargetSpec};
 use crate::zone::Zone;
 
@@ -83,9 +85,9 @@ fn loyalty_at_instant_speed(s: &GameState, player: PlayerId, source: ObjectId) -
     s.static_sources()
         .filter(|o| o.controller == player)
         .any(|src| {
-            s.active_statics(src).into_iter().any(|st| {
+            s.active_statics(src).iter().any(|st| {
                 matches!(st, StaticAbility::LoyaltyAbilitiesAtInstantSpeed { filter }
-                    if targets::object_matches(s, &filter, source, Asker::new(player, Some(src.id))))
+                    if targets::object_matches(s, filter, source, Asker::new(player, Some(src.id))))
             })
         })
 }
@@ -105,22 +107,22 @@ pub(crate) fn loyalty_activation_statics(
     let mut times = vec![];
     let mut additional = 0;
     for src in s.static_sources().filter(|o| o.controller == player) {
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             match st {
                 StaticAbility::LoyaltyActivationsEachTurn { filter, times: n }
                     if targets::object_matches(
                         s,
-                        &filter,
+                        filter,
                         source,
                         Asker::new(player, Some(src.id)),
                     ) =>
                 {
-                    times.push(n as usize)
+                    times.push(*n as usize)
                 }
                 StaticAbility::AdditionalLoyaltyActivation { filter }
                     if targets::object_matches(
                         s,
-                        &filter,
+                        filter,
                         source,
                         Asker::new(player, Some(src.id)),
                     ) =>
@@ -149,9 +151,9 @@ pub(crate) fn can_activate_tap_abilities(s: &GameState, source: ObjectId) -> boo
     s.static_sources()
         .filter(|o| o.controller == controller)
         .any(|src| {
-            s.active_statics(src).into_iter().any(|st| {
+            s.active_statics(src).iter().any(|st| {
                 matches!(st, StaticAbility::ActivateAsThoughHaste { filter }
-                    if targets::object_matches(s, &filter, source, Asker::new(controller, Some(src.id))))
+                    if targets::object_matches(s, filter, source, Asker::new(controller, Some(src.id))))
             })
         })
 }
@@ -1009,13 +1011,13 @@ pub(crate) fn may_play_land_now(
     }
     // Rules 305.1 / 101.2: "you can't play lands" wins over any permission.
     for src in s.static_sources() {
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             if let StaticAbility::CantPlayLands {
                 players,
                 from,
                 lands,
             } = st
-                && GameState::who_ok(players, player, src.controller)
+                && GameState::who_ok(*players, player, src.controller)
                 && from.is_none_or(|z| crate::engine::targets::zone_ok(z, zone))
                 && lands.as_ref().is_none_or(|f| {
                     crate::engine::targets::object_matches(
@@ -2446,7 +2448,7 @@ fn activation_cost_increases(
     let mut more_life = 0;
     let mut more_costs = vec![];
     for src in s.static_sources() {
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             if let StaticAbility::ActivationCostIncrease {
                 sources,
                 mana,
@@ -2462,7 +2464,7 @@ fn activation_cost_increases(
                 && activators
                     .as_ref()
                     .is_none_or(|who| GameState::who_ok(*who, player, src.controller))
-                && targets::object_matches(s, &sources, source, Asker::new(src.controller, Some(src.id)))
+                && targets::object_matches(s, sources, source, Asker::new(src.controller, Some(src.id)))
                 // Rule 601.2f: "that target [filter]", judged with the
                 // targets chosen (601.2c), once however many match.
                 && targeting.as_ref().is_none_or(|filter| {
@@ -2519,7 +2521,7 @@ pub(crate) fn costs_added_to_casting(
     card: ObjectId,
 ) -> Vec<Cost> {
     let mut added = vec![];
-    for (st, controller, src) in cost_statics(s) {
+    for (st, controller, src) in cost_statics(s, &all_active_statics(s)) {
         if let StaticAbility::SpellCostsAlso {
             spells,
             costs,
@@ -2608,7 +2610,7 @@ fn reduce_activation_cost(
         .map(|less| (less.mana.clone(), own(&less.times)))
         .filter(|(_, times)| *times > 0);
     for src in s.static_sources() {
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             if let StaticAbility::ActivationCostReduction {
                 sources,
                 amount,
@@ -2616,7 +2618,7 @@ fn reduce_activation_cost(
                 min_mana,
                 abilities,
                 activators,
-            } = &st
+            } = st
                 // Rules 605.1a / 606.3: only abilities of that kind; 602.2:
                 // only those the named players activate.
                 && abilities.covers(ability)
@@ -2656,7 +2658,7 @@ fn reduce_activation_cost(
             } = st
                 && src.controller == player
                 && class.marks(keyword, ability)
-                && targets::object_matches(s, &filter, source, Asker::new(player, Some(src.id)))
+                && targets::object_matches(s, filter, source, Asker::new(player, Some(src.id)))
             {
                 // "For each Dragon you control" (rule 118.7a).
                 n += match &for_each {
@@ -2669,7 +2671,7 @@ fn reduce_activation_cost(
                             )
                             .len() as u32
                     }
-                    None => amount,
+                    None => *amount,
                 };
             }
         }
@@ -2780,7 +2782,7 @@ fn times_each_turn(
         if src.controller != obj.controller {
             continue;
         }
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             if let StaticAbility::KeywordAbilitiesMoreTimesEachTurn {
                 keyword: class,
                 filter,
@@ -2794,12 +2796,12 @@ fn times_each_turn(
                 )
                 && targets::object_matches(
                     s,
-                    &filter,
+                    filter,
                     source,
                     Asker::new(src.controller, Some(src.id)),
                 )
             {
-                times = times.max(n);
+                times = times.max(*n);
             }
         }
     }
@@ -3121,8 +3123,10 @@ fn cost_reduction(
     }
     // Rule 118.7a: "[spells] you cast cost {X} less, where X is ...", X
     // for the reducing permanent (its power, ...).
-    let statics: Vec<_> = cost_statics(s)
-        .into_iter()
+    let active = all_active_statics(s);
+    let all = cost_statics(s, &active);
+    let statics: Vec<_> = all
+        .iter()
         .filter(|(_, controller, _)| *controller == player)
         .collect();
     for (st, _, src) in &statics {
@@ -3135,17 +3139,17 @@ fn cost_reduction(
     // Rules 601.2f / 118.7a: "spells your opponents cast that target this
     // creature cost {1} less": any controller's ability, for the casters
     // it names, judged with the chosen targets (601.2c).
-    for (st, controller, src) in cost_statics(s) {
+    for (st, controller, src) in &all {
         if let StaticAbility::TargetingCostsLess {
             casters,
             target,
             amount,
         } = st
-            && GameState::who_ok(casters, player, controller)
+            && GameState::who_ok(*casters, player, *controller)
             && targets
                 .look()
                 .iter()
-                .any(|t| target_matches(s, &target, *t, controller, src))
+                .any(|t| target_matches(s, target, *t, *controller, *src))
         {
             reduction += amount;
         }
@@ -3204,29 +3208,40 @@ fn target_matches(
 /// rule 613.10: "instant and sorcery spells cost {2} less to cast" is each
 /// player's "spells you cast cost {2} less"), each player it gives one
 /// being "you" for theirs.
-fn cost_statics(s: &GameState) -> Vec<(StaticAbility, PlayerId, Option<ObjectId>)> {
-    let _layers = s.layer_session();
-    let mut out: Vec<(StaticAbility, PlayerId, Option<ObjectId>)> = vec![];
-    for src in s.static_sources() {
-        for st in s.active_statics(src) {
+fn cost_statics<'a>(
+    s: &GameState,
+    active: &'a [(ActiveStatics, PlayerId, ObjectId)],
+) -> Vec<(&'a StaticAbility, PlayerId, Option<ObjectId>)> {
+    let mut out = vec![];
+    for (statics, controller, src) in active {
+        for st in statics.iter() {
             match st {
                 StaticAbility::ForPlayers { players, ability } => {
                     for p in &s.players {
                         if targets::player_is(
                             s,
-                            players,
+                            *players,
                             p.id,
-                            Asker::new(src.controller, Some(src.id)),
+                            Asker::new(*controller, Some(*src)),
                         ) {
-                            out.push(((*ability).clone(), p.id, Some(src.id)));
+                            out.push((&**ability, p.id, Some(*src)));
                         }
                     }
                 }
-                st => out.push((st, src.controller, Some(src.id))),
+                st => out.push((st, *controller, Some(*src))),
             }
         }
     }
     out
+}
+
+/// Every object's static abilities that apply now, each object's with its
+/// controller: what `cost_statics` reads.
+fn all_active_statics(s: &GameState) -> Vec<(ActiveStatics, PlayerId, ObjectId)> {
+    let _layers = s.layer_session();
+    s.static_sources()
+        .map(|src| (s.active_statics(src), src.controller, src.id))
+        .collect()
 }
 
 /// Rule 601.2f: the X of a static ability's "[spells] cost {X} less / more
@@ -3890,7 +3905,7 @@ fn total_cost(
             )?;
             keyword_costs = other;
             // Rule 118.7a: "blitz costs you pay cost {1} less".
-            for (st, controller, src) in cost_statics(s) {
+            for (st, controller, src) in cost_statics(s, &all_active_statics(s)) {
                 if let StaticAbility::AlternativeCostReduction { cost, amount } = &st
                     && *cost == alt
                     && controller == player
@@ -4109,7 +4124,8 @@ fn total_cost(
     // Rule 601.2f: the total cost is the mana or alternative cost plus
     // additional costs and cost increases, minus cost reductions (which
     // reduce only generic mana, never below {0}).
-    let statics = cost_statics(s);
+    let active = all_active_statics(s);
+    let statics = cost_statics(s, &active);
     for (st, controller, src) in &statics {
         let (spells, increase) = match st {
             StaticAbility::CostIncrease { spells, amount } if *amount > 0 => {
@@ -4766,7 +4782,7 @@ pub(crate) fn may_cast_without_paying(
         targets::matches_as_cast(s, f, def, player, card, zone, Asker::new(chooser, source))
     };
     let by_static = s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(&st, StaticAbility::CastWithoutPayingManaCost { spells, casters, .. }
                 if GameState::who_ok(*casters, player, src.controller)
                     && as_cast(spells, src.controller, Some(src.id)))
@@ -6568,22 +6584,22 @@ fn check_may_begin_casting(
     // Rules 101.2 / 601.3 / 601.3a: a spell a player can't cast, judged as
     // it would be on the stack with the choices made while proposing it.
     for src in s.static_sources() {
-        for st in s.active_statics(src) {
+        for st in s.active_statics(src).iter() {
             // Rule 613.10: "enchanted creature's controller can't cast
             // [spells]" gives that player the ability, being its "you".
             let (st, you) = match st {
                 StaticAbility::ForPlayers { players, ability } => {
                     let by = Asker::new(src.controller, Some(src.id));
-                    if !targets::player_is(s, players, player, by) {
+                    if !targets::player_is(s, *players, player, by) {
                         continue;
                     }
-                    (*ability, player)
+                    (&**ability, player)
                 }
                 st => (st, src.controller),
             };
             if let StaticAbility::CantCast { spells, casters } = st
-                && GameState::who_ok(casters, player, you)
-                && as_proposed(&spells, src.controller, Some(src.id))
+                && GameState::who_ok(*casters, player, you)
+                && as_proposed(spells, src.controller, Some(src.id))
             {
                 return Err(InvalidAction::InvalidChoice {
                     reason: crate::i18n::msg!(
@@ -7286,11 +7302,11 @@ fn activate_ability_through(
     // Rules 602.2b / 106.3: where it came from: the units that left the
     // pool, their sources judged now (a Treasure sacrificed for its mana as
     // it last existed).
-    let mut left_in_pool = s.player(player).mana_pool.units.clone();
+    let mut left_in_pool: Vec<&ManaUnit> = s.player(player).mana_pool.units.iter().collect();
     let spent_units: Vec<ManaUnit> = pool_before
         .units
         .iter()
-        .filter(|u| match left_in_pool.iter().position(|l| l == *u) {
+        .filter(|u| match left_in_pool.iter().position(|l| l == u) {
             Some(i) => {
                 left_in_pool.remove(i);
                 false

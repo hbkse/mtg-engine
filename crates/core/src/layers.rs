@@ -388,7 +388,7 @@ impl Carried {
     ///
     /// `None` if the board has to be worked out again.
     fn kept_for(mut self, s: &GameState) -> Option<Carried> {
-        let old = self.state.take()?;
+        let mut old = self.state.take()?;
         if self.board.bans
             || !CardTable::ptr_eq(&old.card_table, &s.card_table) && old.card_table != s.card_table
         {
@@ -539,7 +539,11 @@ impl Carried {
         // changed; the lists alone say which are on the battlefield.
         if dropped.is_empty() && !lists_changed {
             // All of it holds for both states: until something is worked
-            // out for this one, there's no need to copy it.
+            // out for this one, there's no need to copy it. Its objects are
+            // shared, though: with them, the next state is compared with
+            // the objects as they are now, not once more with how they were
+            // before a change that nothing here reads.
+            old.objects = s.objects.clone();
             self.state = Some(old);
             return Some(self);
         }

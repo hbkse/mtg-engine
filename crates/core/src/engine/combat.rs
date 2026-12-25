@@ -709,11 +709,11 @@ fn attacks_as_though_haste(s: &GameState, id: ObjectId, target: Option<AttackTar
             .map_or(vec![], |o| attack_targets(s, o.controller)),
     };
     s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             let StaticAbility::AttackAsThoughHaste { filter, defending } = st else {
                 return false;
             };
-            targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id)))
+            targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id)))
                 && defending.is_none_or(|who| {
                     attackable().into_iter().any(|target| {
                         // Rule 310.5: a battle is neither.
@@ -732,9 +732,9 @@ fn attacks_as_though_haste(s: &GameState, id: ObjectId, target: Option<AttackTar
 fn attacks_as_though_no_defender(s: &GameState, id: ObjectId) -> bool {
     let _layers = s.layer_session();
     s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::AttackAsThoughNoDefender { filter }
-                if targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id))))
+                if targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id))))
         })
     })
 }
@@ -750,11 +750,11 @@ fn held_back_by_defender(s: &GameState, id: ObjectId) -> bool {
 fn attacks_player_as_though_no_defender(s: &GameState, id: ObjectId, player: PlayerId) -> bool {
     let _layers = s.layer_session();
     s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::AttackPlayersAsThoughNoDefender { filter, players }
-            if targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id)))
+            if targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id)))
                 && crate::engine::resolve::condition_holds(
-                    s, &players, player, Some(src.id), false,
+                    s, players, player, Some(src.id), false,
                 ))
         })
     })
@@ -764,9 +764,9 @@ fn attacks_player_as_though_no_defender(s: &GameState, id: ObjectId, player: Pla
 fn blocks_as_though_untapped(s: &GameState, id: ObjectId) -> bool {
     let _layers = s.layer_session();
     s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::BlockAsThoughUntapped { filter }
-                if targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id))))
+                if targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id))))
         })
     })
 }
@@ -853,9 +853,9 @@ fn damage_assigner(s: &GameState, id: ObjectId) -> PlayerId {
 fn combat_damage_amount(s: &GameState, id: ObjectId) -> i32 {
     let _layers = s.layer_session();
     let by_toughness = s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::AssignCombatDamageByToughness { filter }
-                if targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id))))
+                if targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id))))
         })
     });
     if by_toughness {

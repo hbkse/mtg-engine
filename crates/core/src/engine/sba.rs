@@ -330,12 +330,12 @@ fn check(s: &GameState) -> Check {
     // Rules 704.5r / 122.4: a permanent that can't have more than N
     // counters of a kind loses all but N of them.
     for obj in s.permanents() {
-        for st in s.active_statics(obj) {
+        for st in s.active_statics(obj).iter() {
             if let StaticAbility::MaxCounters { counter, max } = st
-                && obj.counter(&counter) > max
-                && !s.cant_lose_counters(obj.id, &counter)
+                && obj.counter(counter) > *max
+                && !s.cant_lose_counters(obj.id, counter)
             {
-                c.too_many.push((obj.id, counter, max));
+                c.too_many.push((obj.id, counter.clone(), *max));
             }
         }
     }

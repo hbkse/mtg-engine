@@ -2281,7 +2281,7 @@ fn damage_cant_be_prevented(
 ) -> bool {
     s.static_sources().any(|src| {
         let by = Asker::new(src.controller, Some(src.id));
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::DamageCantBePrevented { from, to, combat_only, .. }
                 // Rule 120.2a: combat damage, or all of it (120.2).
                 if (combat || !combat_only)
@@ -2295,7 +2295,7 @@ fn damage_cant_be_prevented(
 fn damage_is_fixed(s: &GameState, source: ObjectId, target: DamageTarget) -> bool {
     s.static_sources().any(|src| {
         let by = Asker::new(src.controller, Some(src.id));
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, StaticAbility::DamageCantBePrevented { from, to, or_redirected: true, .. }
                 if damage_between(s, source, target, from.as_ref(), to.as_ref(), by))
         })
@@ -3161,9 +3161,9 @@ fn target_arg(s: &GameState, target: DamageTarget) -> Arg {
 pub(crate) fn lethal_damage_by_power(s: &GameState, id: ObjectId) -> bool {
     let _layers = s.layer_session();
     s.static_sources().any(|src| {
-        s.active_statics(src).into_iter().any(|st| {
+        s.active_statics(src).iter().any(|st| {
             matches!(st, crate::ability::StaticAbility::LethalDamageByPower { filter }
-                if crate::engine::targets::object_matches(s, &filter, id, Asker::new(src.controller, Some(src.id))))
+                if crate::engine::targets::object_matches(s, filter, id, Asker::new(src.controller, Some(src.id))))
         })
     })
 }

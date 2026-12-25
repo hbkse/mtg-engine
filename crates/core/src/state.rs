@@ -3991,6 +3991,57 @@ pub struct PreventedAtOnce {
     pub prevented: i32,
 }
 
+/// The static abilities of an object that apply now
+/// (`GameState::active_statics`), read where its characteristics hold them:
+/// `iter` copies none, `into_iter` each one asked for.
+#[derive(Default)]
+pub(crate) struct ActiveStatics {
+    card: Option<Arc<CardDefinition>>,
+    /// Which of its abilities they are.
+    which: Vec<usize>,
+}
+
+impl ActiveStatics {
+    pub(crate) fn iter(&self) -> impl Iterator<Item = &StaticAbility> {
+        let abilities = self.card.iter().map(|card| &card.abilities);
+        abilities.flat_map(|all| self.which.iter().filter_map(|i| Self::unwrapped(&all[*i])))
+    }
+
+    pub(crate) fn contains(&self, st: &StaticAbility) -> bool {
+        self.iter().any(|x| x == st)
+    }
+
+    /// What `a` says without the "as long as" that holds (rule 611.3a), and
+    /// the cost to ignore it that no one paid (116.2d).
+    fn unwrapped(a: &Ability) -> Option<&StaticAbility> {
+        let Ability::Static(st) = a else {
+            return None;
+        };
+        let mut st: &StaticAbility = st;
+        if let StaticAbility::Conditional { ability, .. } = st {
+            st = ability;
+        }
+        if let StaticAbility::MayIgnore { ability, .. } = st {
+            st = ability;
+        }
+        Some(st)
+    }
+}
+
+impl IntoIterator for ActiveStatics {
+    type Item = StaticAbility;
+    type IntoIter = Box<dyn Iterator<Item = StaticAbility>>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        let ActiveStatics { card, which } = self;
+        let Some(card) = card.filter(|_| !which.is_empty()) else {
+            return Box::new(std::iter::empty());
+        };
+        let ability = move |i| Self::unwrapped(&card.abilities[i]).cloned();
+        Box::new(which.into_iter().filter_map(ability))
+    }
+}
+
 impl GameState {
     /// The controller of the spell or ability resolving now, if any (rule
     /// 603.2: what caused an event).
@@ -6103,7 +6154,7 @@ impl GameState {
 
     /// The static abilities of a permanent that currently apply: rule 604.2,
     /// with "as long as" conditions (611.3a) unwrapped when they hold.
-    pub(crate) fn active_statics(&self, src: &GameObject) -> Vec<StaticAbility> {
+    pub(crate) fn active_statics(&self, src: &GameObject) -> ActiveStatics {
         // Nothing to compute for an object that can't have any (most lands
         // and creatures): no static printed, and none can be granted.
         let printed = src
@@ -6112,30 +6163,30 @@ impl GameState {
             .iter()
             .any(|a| matches!(a, Ability::Static(_)));
         if !printed && !crate::layers::statics_may_be_granted(self, Self::statics_may_be_granted) {
-            return vec![];
+            return ActiveStatics::default();
         }
-        let Some(chars) = self.characteristics_arc(src.id) else {
-            return vec![];
+        let Some(card) = self.characteristics_arc(src.id) else {
+            return ActiveStatics::default();
         };
-        chars
-            .abilities
-            .iter()
-            .filter(|a| src.static_functions_here(a))
-            .filter_map(|a| match a {
-                Ability::Static(st) => self.functioning(src, st).cloned(),
-                _ => None,
-            })
-            .filter_map(|st| match st {
-                // Rule 116.2d: not while the player it's about ignores it (each
-                // of them, when it's about each player).
-                StaticAbility::MayIgnore { ability, who, .. } => self
-                    .static_players(src, &who)
-                    .into_iter()
-                    .any(|p| !self.ignores_effect_of(p, src.id))
-                    .then_some(*ability),
-                st => Some(st),
-            })
-            .collect()
+        let active = |a: &Ability| {
+            let Ability::Static(st) = a else { return false };
+            src.static_functions_here(a)
+                && match self.functioning(src, st) {
+                    // Rule 116.2d: not while the player it's about ignores it (each
+                    // of them, when it's about each player).
+                    Some(StaticAbility::MayIgnore { who, .. }) => self
+                        .static_players(src, who)
+                        .into_iter()
+                        .any(|p| !self.ignores_effect_of(p, src.id)),
+                    st => st.is_some(),
+                }
+        };
+        let listed = card.abilities.iter().enumerate();
+        let which = listed.filter(|(_, a)| active(a)).map(|(i, _)| i).collect();
+        ActiveStatics {
+            card: Some(card),
+            which,
+        }
     }
 
     /// Rule 611.3a: `st`, a static ability of `src`, without its "as long
@@ -6299,19 +6350,19 @@ impl GameState {
         let _layers = self.layer_session();
         let mut out = vec![];
         for src in self.static_sources() {
-            for a in self.active_statics(src) {
+            for a in self.active_statics(src).iter() {
                 if let StaticAbility::Restriction {
                     filter,
                     restriction,
                 } = a
                     && targets::object_matches(
                         self,
-                        &filter,
+                        filter,
                         id,
                         Asker::new(src.controller, Some(src.id)),
                     )
                 {
-                    out.push((restriction, src.controller, Some(src.id)));
+                    out.push((restriction.clone(), src.controller, Some(src.id)));
                 }
             }
         }
@@ -6589,7 +6640,7 @@ impl GameState {
         let _layers = self.layer_session();
         let mut statics = vec![];
         for o in self.static_sources() {
-            for st in self.active_statics(o) {
+            for st in self.active_statics(o).iter() {
                 match st {
                     // Rule 613.10: an effect on other players ("your
                     // opponents play with their hands revealed", "the
@@ -6597,15 +6648,20 @@ impl GameState {
                     StaticAbility::ForPlayers { players, ability } => {
                         if targets::player_is(
                             self,
-                            players,
+                            *players,
                             player,
                             Asker::new(o.controller, Some(o.id)),
                         ) {
-                            statics.push((o.timestamp, *ability, o.controller, Some(o.id)));
+                            statics.push((
+                                o.timestamp,
+                                (**ability).clone(),
+                                o.controller,
+                                Some(o.id),
+                            ));
                         }
                     }
                     st if o.controller == player => {
-                        statics.push((o.timestamp, st, o.controller, Some(o.id)))
+                        statics.push((o.timestamp, st.clone(), o.controller, Some(o.id)))
                     }
                     _ => {}
                 }

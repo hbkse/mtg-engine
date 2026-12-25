@@ -360,7 +360,9 @@ pub fn board_view_for(state: &GameState, viewer: Option<PlayerId>) -> BTreeMap<u
                                 c.push(tr!("view-chosen-player-hidden"));
                             }
                             // Rule 614.12a: "each player chooses [A] or [B]".
-                            if let Some((a, b)) = super::decision_words::anchor_words(&o.card) {
+                            if !o.words_chosen.is_empty()
+                                && let Some((a, b)) = super::decision_words::anchor_words(&o.card)
+                            {
                                 c.extend(o.words_chosen.iter().map(|(p, word)| {
                                     tr!(
                                         "view-chosen-word",
