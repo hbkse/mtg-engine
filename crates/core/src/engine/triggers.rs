@@ -48,7 +48,7 @@
 //!   on), and combat-damage triggers: the events in `GameEvent`, matched
 //!   against `Trigger::On` patterns in one place (`history::live_hits`).
 
-use crate::ability::{Ability, SpellMode, StaticAbility, Trigger, TriggeredAbility};
+use crate::ability::{Ability, ProposedEvent, SpellMode, StaticAbility, Trigger, TriggeredAbility};
 use crate::card::CardDefinition;
 use crate::effect::{Effect, ManaProduce};
 use crate::engine::ask::decide;
@@ -3164,9 +3164,10 @@ pub(crate) struct AddsToTapping {
     most: Option<Vec<Option<ManaType>>>,
 }
 
-/// All that could add to the mana of a mana ability as things stand; `None`
-/// when something could in a way that isn't just more mana for a tapped
-/// permanent (a replacement effect, 106.12b).
+/// All that could add to the mana of a mana ability as things stand, apart
+/// from the replacement effects `replacement::mana_changes` finds (106.12b);
+/// `None` when something could in another way than more mana for a tapped
+/// permanent.
 pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
     use crate::card_table::mana_said;
     let _layers = s.layer_session();
@@ -3184,15 +3185,23 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
                 Ability::Triggered(t) if !produces || !mana_said(&t.trigger).0 => continue,
                 Ability::Activated(a) if !mana_said(&a.effect).1 => continue,
                 Ability::Triggered(t) => t,
+                Ability::Static(StaticAbility::Replace {
+                    event:
+                        ProposedEvent::TappedForMana { .. } | ProposedEvent::ColoredManaAdded { .. },
+                    ..
+                }) => continue,
                 _ => return None,
             };
             // Rule 603.2d: it may trigger additional times.
             let times = 1 + doublers(s, o.id, None, None).len();
+            // (One that waits for a color its source hasn't chosen adds
+            // nothing, 607.5a: any color says what it's about.)
+            let color = o.chosen_color.or(Some(crate::mana::Color::White));
             out.push(AddsToTapping {
                 source: o.id,
                 controller: o.controller,
                 who: None,
-                what: t.trigger.tapped_for_mana(o.chosen_color)?.what.clone(),
+                what: t.trigger.tapped_for_mana(color)?.what.clone(),
                 most: most_mana_added(&t.effect).map(|mana| mana.repeat(times)),
             });
         }

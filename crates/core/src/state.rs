@@ -5020,7 +5020,7 @@ impl GameState {
     /// number its cost settles counted as one (`Amount::once_paid_for`), when
     /// `kind` is the type chosen for it ("your devotion to that color");
     /// one for a kind that adds one mana of each type it names.
-    fn amount_produced(
+    pub(crate) fn amount_produced(
         &self,
         mana: &crate::effect::ManaProduce,
         kind: ManaType,

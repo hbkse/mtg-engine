@@ -8,9 +8,12 @@ use super::describe::describe_mana_ability;
 use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment};
 use crate::card::CardType;
-use crate::effect::{Effect, ManaProduce};
+use crate::effect::{Amount, Effect, ManaProduce, Objects, Quantity};
 use crate::engine::casting::{least_mana_to_activate, objects_paid, restricted_mana, with_unpaid};
-use crate::engine::triggers::{adds_to_tapping, most_added_to_tapping, most_mana_added};
+use crate::engine::replacement::{ManaChange, changed_mana, mana_changes};
+use crate::engine::triggers::{
+    AddsToTapping, adds_to_tapping, most_added_to_tapping, most_mana_added,
+};
 use crate::error::InvalidAction;
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
@@ -672,7 +675,7 @@ fn search_payment(
     let first = match search_life_payment(state, action, budget, keywords, &[]) {
         Ok(paid) => return Ok(paid),
         Err(NoPayment::Settled(e)) => return Err(e),
-        Err(NoPayment::NoneFound(e)) => e,
+        Err(NoPayment::NoneFound(e) | NoPayment::NoneAsCounted(e)) => e,
     };
     // Nothing else pays.
     let naming = sources_naming_objects(state, action, keywords);
@@ -688,6 +691,9 @@ enum NoPayment {
     Settled(String),
     /// None of the ways tried pays.
     NoneFound(String),
+    /// None pays, if what counts something for how much mana it makes would
+    /// make as much as it counts now, which other sources could change.
+    NoneAsCounted(String),
 }
 
 /// A mana ability with what its own costs name (`ManaSource::costs`).
@@ -941,6 +947,25 @@ fn find_mana_payment(
     budget: usize,
     keywords: bool,
     naming: &[NamingSource],
+) -> Result<GameAction, NoPayment> {
+    match find_counted_payment(state, action, budget, keywords, naming, true) {
+        Err(NoPayment::NoneAsCounted(_)) => {
+            find_counted_payment(state, action, budget, keywords, naming, false)
+        }
+        found => found,
+    }
+}
+
+/// [`find_mana_payment`]; `as_counted`: with only as much mana from an
+/// ability that counts something ("for each creature you control") as it
+/// counts now.
+fn find_counted_payment(
+    state: &GameState,
+    action: &GameAction,
+    budget: usize,
+    keywords: bool,
+    naming: &[NamingSource],
+    as_counted: bool,
 ) -> Result<GameAction, NoPayment> {
     let player = action.player();
     let Some(payment) = payment_mut(&mut action.clone()).cloned() else {
@@ -1318,25 +1343,52 @@ fn find_mana_payment(
         })
         .collect();
     let (of_pool, of_sources) = limits.split_at(units.len());
-    let adds = match cost {
-        Some(_) if !only_makes_what_it_says(state) => adds_to_tapping(state),
-        _ => Some(vec![]),
+    let as_said = cost.is_none() || only_makes_what_it_says(state);
+    let adds = match as_said {
+        false => adds_to_tapping(state),
+        true => Some(vec![]),
     };
     let cost = cost.filter(|_| adds.is_some());
     let adds = adds.unwrap_or_default();
+    // Rule 106.12b: what replaces the mana of each, and what replaces any
+    // its player adds.
+    let replaced = cost.is_some() && !as_said;
+    let changes: Vec<Vec<ManaChange>> = sources
+        .iter()
+        .zip(&taps)
+        .map(|(m, tapped)| match replaced {
+            true => mana_changes(state, m.object, player, tapped.is_some()),
+            false => vec![],
+        })
+        .collect();
+    let changes_added: Vec<Vec<ManaChange>> = sources
+        .iter()
+        .map(|m| match replaced && !adds.is_empty() {
+            true => mana_changes(state, m.object, player, false),
+            false => vec![],
+        })
+        .collect();
+    let counting = match cost.is_some() && as_counted {
+        true => sources.as_slice(),
+        false => &[],
+    };
+    let counted = CountedMana::new(state, counting, &payers, &adds);
     let makes: Vec<Vec<Option<Vec<MaySpend>>>> = (0..n)
         .map(|i| {
             (0..options(i))
                 .map(|c| match (&cost, payer(i)) {
                     (None, _) => None,
                     (Some(cost), None) => {
-                        let mut made = mana_made(state, &sources[i], way(i, c), cost)?;
+                        let (m, way) = (&sources[i], way(i, c));
+                        let counted = as_counted.then_some(&counted);
+                        let kinds = mana_made(state, m, way, &changes[i], counted)?;
+                        let mut made =
+                            may_be_spent(&kinds, &changes[i], way.mana_choice, cost, m.snow);
                         made.iter_mut().for_each(|mana| *mana &= of_sources[i]);
                         if let Some(source) = taps[i] {
                             let more = most_added_to_tapping(state, &adds, player, source)?;
                             // (It's snow mana if the source adding it is.)
-                            let spent = |kind| cost.may_spend(kind, true);
-                            made.extend(more.iter().map(|k| k.map_or(UnpaidMana::ANY, spent)));
+                            made.extend(may_be_spent(&more, &changes_added[i], None, cost, true));
                         }
                         Some(made)
                     }
@@ -1506,7 +1558,12 @@ fn find_mana_payment(
         Err(e @ (InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. })) => e,
         _ => last_error.unwrap_or(unpaid.why),
     };
-    Err(NoPayment::NoneFound(last_error.to_string()))
+    let unsure = as_counted && counted.unsure.get();
+    let none = match unsure {
+        true => NoPayment::NoneAsCounted,
+        false => NoPayment::NoneFound,
+    };
+    Err(none(last_error.to_string()))
 }
 
 /// What `visit` first finds among the ways to choose a number for each
@@ -1629,19 +1686,128 @@ pub(super) fn in_table(state: &GameState, o: &crate::object::GameObject) -> bool
     o.card.is_token || id.is_some_and(|id| state.card_table.contains(id))
 }
 
-/// The mana activating `m` once in this way adds, as what it may be spent
-/// as to pay `cost`, if its text says.
+/// How much mana the abilities that count something for it make
+/// ("Add {G} for each creature you control").
+struct CountedMana<'a> {
+    state: &'a GameState,
+    /// The state with every permanent that taps for mana tapped, when that's
+    /// all that paying does to it; `None` when a source or a keyword payer
+    /// does something else, which could change what's counted.
+    tapped: Option<GameState>,
+    /// Whether what it said could be too little.
+    unsure: std::cell::Cell<bool>,
+}
+
+impl<'a> CountedMana<'a> {
+    fn new(
+        state: &'a GameState,
+        sources: &[ManaSourceOption],
+        payers: &[KeywordPayer],
+        adds: &[AddsToTapping],
+    ) -> CountedMana<'a> {
+        let ability = |m: &ManaSourceOption| match state.ability_list(m.object).get(m.ability) {
+            Some(Ability::Activated(a)) => Some(a.clone()),
+            _ => None,
+        };
+        let only_taps = |m: &ManaSourceOption| {
+            ability(m).is_some_and(|a| {
+                a.costs
+                    .iter()
+                    .all(|c| matches!(c, Cost::Tap | Cost::Mana(_)))
+                    && matches!(a.effect, Effect::ProduceMana { .. })
+            })
+        };
+        let counts = |m: &ManaSourceOption| {
+            ability(m).is_some_and(|a| {
+                a.effect.mana_produced().is_some() && most_mana_added(&a.effect).is_none()
+            })
+        };
+        let quiet = sources.iter().any(counts)
+            && adds.is_empty()
+            && sources.iter().all(only_taps)
+            && !payers.iter().any(|p| matches!(p, KeywordPayer::Delve(_)));
+        let tapped = quiet.then(|| {
+            let mut s = state.clone();
+            let paying = sources.iter().map(|m| m.object);
+            for id in paying.chain(payers.iter().map(|p| p.object())) {
+                if let Some(o) = s.object_mut(id) {
+                    o.tapped = true;
+                }
+            }
+            s
+        });
+        CountedMana {
+            state,
+            tapped,
+            unsure: std::cell::Cell::new(false),
+        }
+    }
+
+    /// How much mana `m`'s ability makes as `mana`, `kind` the type chosen;
+    /// `None` if its cost settles that.
+    fn amount(&self, m: &ManaSourceOption, mana: &ManaProduce, kind: ManaType) -> Option<usize> {
+        let on_battlefield = |filter: &crate::target::ObjectFilter| {
+            filter.zone == crate::target::FilterZone::Battlefield
+        };
+        // `plain`: nothing changes it but what's tapped, as far as paying
+        // goes.
+        let (count, plain) = match mana {
+            ManaProduce::Per { filter, .. } => (None, on_battlefield(filter)),
+            ManaProduce::ChoiceCounted { count, .. }
+            | ManaProduce::ChosenColor { count }
+            | ManaProduce::CouldProduce { count, .. } => {
+                let plain = matches!(
+                    count,
+                    Amount::Fixed(_)
+                        | Amount::DevotionToChosenColor
+                        | Amount::Devotion(_)
+                        | Amount::Quantity {
+                            of: Objects::This,
+                            ..
+                        }
+                ) || matches!(count, Amount::Aggregate { over: Objects::Matching(f), .. }
+                    if on_battlefield(f));
+                (Some(count), plain)
+            }
+            _ => return None,
+        };
+        if count.is_some_and(|count| count.once_paid_for() != *count) {
+            return None;
+        }
+        let counted = |s: &GameState| Some(s.amount_produced(mana, kind, s.object(m.object)?));
+        let now = counted(self.state)?;
+        // Nothing a mana ability does changes another permanent's counters.
+        if let Some(Amount::Quantity {
+            of: Objects::This,
+            what: Quantity::Counters(_),
+        }) = count
+        {
+            return Some(now);
+        }
+        match self.tapped.as_ref().filter(|_| plain) {
+            Some(tapped) => Some(now.max(counted(tapped)?)),
+            None => {
+                self.unsure.set(true);
+                Some(now)
+            }
+        }
+    }
+}
+
+/// The mana activating `m` once in this way adds before anything replaces it
+/// (`changes`), each with its type where that's known, if its text says how
+/// much, or what it counts does (`counted`).
 fn mana_made(
     state: &GameState,
     m: &ManaSourceOption,
     way: &ManaWay,
-    cost: &UnpaidMana,
-) -> Option<Vec<MaySpend>> {
+    changes: &[ManaChange],
+    counted: Option<&CountedMana>,
+) -> Option<Vec<Option<ManaType>>> {
     let abilities = state.ability_list(m.object);
     let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
         return None;
     };
-    let most = most_mana_added(&a.effect).map(|mana| mana.len());
     let named = way.named.iter().find_map(|c| match c {
         AdditionalCost::ManaCombination {
             source,
@@ -1650,20 +1816,92 @@ fn mana_made(
         } if (*source, *ability) == (m.object, m.ability) => Some(mana),
         _ => None,
     });
-    let produced = match &a.effect {
-        Effect::ProduceMana { mana, .. } => Some(mana),
+    let produced = only_mana_produced(&a.effect);
+    // Rule 106.12b: the type chosen is then the one produced instead.
+    let own_choice = way
+        .mana_choice
+        .filter(|_| !changes.iter().any(ManaChange::asks_type));
+    // (In a sequence it could count what an earlier instruction found.)
+    let counted = counted.filter(|_| matches!(a.effect, Effect::ProduceMana { .. }));
+    let most = |kind: ManaType| match (most_mana_added(&a.effect), produced, counted) {
+        (Some(mana), ..) => Some(mana.len()),
+        (None, Some(mana), Some(counted)) => counted.amount(m, mana, kind),
         _ => None,
     };
-    let mana = match produced {
-        Some(ManaProduce::Fixed(mana)) => mana.clone(),
-        Some(ManaProduce::Choice { .. } | ManaProduce::CouldProduce { .. }) => {
-            vec![way.mana_choice?; most?]
+    match produced {
+        Some(ManaProduce::Fixed(mana)) => {
+            return Some(mana.iter().copied().map(Some).collect());
         }
-        Some(ManaProduce::AnyCombination { .. }) if named.is_some() => named?.clone(),
-        _ => return Some(vec![UnpaidMana::ANY; most?]),
+        Some(ManaProduce::AnyCombination { .. }) if let Some(named) = named => {
+            return Some(named.iter().copied().map(Some).collect());
+        }
+        _ => {}
+    }
+    let kind = match produced {
+        Some(ManaProduce::Choice { .. } | ManaProduce::CouldProduce { .. }) => own_choice,
+        Some(ManaProduce::ChoiceCounted { options, .. }) => match options.as_slice() {
+            [only] => Some(*only),
+            _ => own_choice,
+        },
+        Some(ManaProduce::Per { mana, .. }) => Some(*mana),
+        _ => None,
     };
-    let spent = mana.iter().map(|kind| cost.may_spend(*kind, m.snow));
-    Some(spent.collect())
+    let amount = match kind {
+        Some(kind) => most(kind)?,
+        // Whichever it is.
+        None => {
+            let each: Option<Vec<usize>> = ManaType::ALL.into_iter().map(most).collect();
+            each?.into_iter().max().unwrap_or(0)
+        }
+    };
+    Some(vec![kind; amount])
+}
+
+/// What `effect` produces when that's all it does with mana ("Add {C}{C}.
+/// This land deals 2 damage to you.").
+fn only_mana_produced(effect: &Effect) -> Option<&ManaProduce> {
+    match effect {
+        Effect::ProduceMana { mana, .. } => Some(mana),
+        Effect::Sequence(effects) => {
+            let mut about_mana = effects.iter().filter(|e| crate::card_table::mana_said(e).1);
+            let only = about_mana.next()?;
+            about_mana
+                .next()
+                .is_none()
+                .then(|| only_mana_produced(only))?
+        }
+        _ => None,
+    }
+}
+
+/// What the mana made (each with its type where that's known) may be spent
+/// as to pay `cost`, once these effects have replaced it, in whichever order;
+/// `choice` is the type its player chose.
+fn may_be_spent(
+    made: &[Option<ManaType>],
+    changes: &[ManaChange],
+    choice: Option<ManaType>,
+    cost: &UnpaidMana,
+    snow: bool,
+) -> Vec<MaySpend> {
+    let spent = |kind| cost.may_spend(kind, snow);
+    if changes.is_empty() || made.is_empty() {
+        let spent = made.iter().map(|kind| kind.map_or(UnpaidMana::ANY, spent));
+        return spent.collect();
+    }
+    let unknown = match made.contains(&None) {
+        true => &ManaType::ALL[..],
+        false => &ManaType::ALL[..1],
+    };
+    let mut all = vec![];
+    for kind in unknown {
+        let made = made.iter().map(|known| known.unwrap_or(*kind)).collect();
+        for mana in changed_mana(made, changes, choice) {
+            let mana: Vec<MaySpend> = mana.into_iter().map(spent).collect();
+            all = either(all, &mana);
+        }
+    }
+    all
 }
 
 /// Rules 118.9 / 601.2h: the sources whose mana alone may pay for a spell

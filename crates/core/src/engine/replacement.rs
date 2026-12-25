@@ -482,6 +482,11 @@ impl ManaChange {
             }
     }
 
+    /// Whether its player chooses the type produced instead.
+    pub fn asks_type(&self) -> bool {
+        matches!(&self.instead, Instead::ProducesType { options, .. } if options.len() > 1)
+    }
+
     /// The mana produced instead of `mana` (none, if none would be);
     /// `choice` is the type its player named as they tapped the permanent,
     /// for "mana of a color of your choice".
@@ -581,7 +586,39 @@ pub(crate) fn possible_replaced_mana(
     tapped: bool,
     mana: Vec<ManaType>,
 ) -> BTreeSet<Vec<ManaType>> {
-    fn apply(mana: Vec<ManaType>, effects: &[ManaChange], out: &mut BTreeSet<Vec<ManaType>>) {
+    if mana.is_empty() {
+        return BTreeSet::from([mana]);
+    }
+    changed_mana(mana, &mana_changes(s, source, player, tapped), None)
+}
+
+/// What [`mana_replacements`] do to the mana.
+pub(crate) fn mana_changes(
+    s: &GameState,
+    source: ObjectId,
+    player: PlayerId,
+    tapped: bool,
+) -> Vec<ManaChange> {
+    mana_replacements(s, source, player, tapped)
+        .into_iter()
+        .map(|r| r.change)
+        .collect()
+}
+
+/// What `mana` can come out as when these effects apply to it, in any order;
+/// for "mana of a color of your choice", with `choice` when it's one of those
+/// offered, else with any of them.
+pub(crate) fn changed_mana(
+    mana: Vec<ManaType>,
+    effects: &[ManaChange],
+    choice: Option<ManaType>,
+) -> BTreeSet<Vec<ManaType>> {
+    fn apply(
+        mana: Vec<ManaType>,
+        effects: &[ManaChange],
+        choice: Option<ManaType>,
+        out: &mut BTreeSet<Vec<ManaType>>,
+    ) {
         let mut done = true;
         for (i, effect) in effects.iter().enumerate() {
             // Two effects doing the same needn't be told apart.
@@ -594,12 +631,15 @@ pub(crate) fn possible_replaced_mana(
             rest.remove(i);
             let choices = match &effect.instead {
                 Instead::ProducesType { options, .. } => {
-                    options.iter().copied().map(Some).collect()
+                    match choice.filter(|chosen| options.contains(chosen)) {
+                        None => options.iter().copied().map(Some).collect(),
+                        chosen => vec![chosen],
+                    }
                 }
                 _ => vec![None],
             };
-            for choice in choices {
-                apply(effect.apply(mana.clone(), choice), &rest, out);
+            for chosen in choices {
+                apply(effect.apply(mana.clone(), chosen), &rest, choice, out);
             }
         }
         if done {
@@ -607,15 +647,7 @@ pub(crate) fn possible_replaced_mana(
         }
     }
     let mut out = BTreeSet::new();
-    if mana.is_empty() {
-        out.insert(mana);
-        return out;
-    }
-    let effects: Vec<ManaChange> = mana_replacements(s, source, player, tapped)
-        .into_iter()
-        .map(|r| r.change)
-        .collect();
-    apply(mana, &effects, &mut out);
+    apply(mana, effects, choice, &mut out);
     out
 }
 

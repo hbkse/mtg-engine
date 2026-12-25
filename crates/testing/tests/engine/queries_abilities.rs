@@ -1268,6 +1268,124 @@ fn a_payment_is_found_among_uneven_sources() {
     assert!((15..45).contains(&paid), "{paid} of {asked} can be paid");
 }
 
+/// Rules 106.12b, 605.1b, 608.2h: with every pair of these changing the mana
+/// or adding to it, and mana counted as it's made, a payment is found exactly
+/// when there is one.
+#[test]
+fn a_payment_is_found_when_the_mana_is_changed() {
+    use ManaType::{Blue, Colorless, Green, Red, White};
+    let land = || ObjectFilter::permanent().with_type(CardType::Land);
+    let replacing = |event: ProposedEvent, instead: Instead| {
+        Ability::Static(StaticAbility::Replace { event, instead })
+    };
+    let tapped = || ProposedEvent::tapped_for_mana(land());
+    let one_of = |options: &[ManaType], amount: Option<u32>| Instead::ProducesType {
+        options: options.to_vec(),
+        amount,
+    };
+    let white_or_blue = ObjectFilter::permanent().supertype(Supertype::Snow);
+    let changers: Vec<Ability> = vec![
+        replacing(tapped(), Instead::Double),
+        replacing(tapped(), one_of(&[Red, Green], Some(1))),
+        replacing(
+            tapped().producing_at_least(2),
+            Instead::Produces(vec![Colorless]),
+        ),
+        replacing(
+            tapped(),
+            Instead::ProducesInsteadOf {
+                from: White,
+                to: Red,
+            },
+        ),
+        replacing(
+            ProposedEvent::ColoredManaAdded { by: Who::You },
+            one_of(&[White], None),
+        ),
+        Ability::triggered(
+            Trigger::TappedForMana(white_or_blue),
+            vec![],
+            Effect::add_mana(Green),
+        ),
+    ];
+    let mana =
+        |costs: Vec<Cost>, mana: ManaProduce| Ability::mana_ability(costs, Effect::produce(mana));
+    let named = |name: &str, ability: Ability| {
+        CardDefinition::land(OracleId::new(format!("test-{name}")), name).with_ability(ability)
+    };
+    let board = || {
+        vec![
+            land_for(0, &[White, Blue], true),
+            named(
+                "Counting",
+                mana(
+                    vec![Cost::Tap],
+                    ManaProduce::Per {
+                        mana: Blue,
+                        filter: land().tapped(true),
+                    },
+                ),
+            ),
+            named(
+                "Leaving",
+                mana(
+                    vec![Cost::SacrificeThis],
+                    ManaProduce::Fixed(vec![White, Colorless]),
+                ),
+            ),
+        ]
+    };
+    let names: Vec<String> = board().iter().map(|card| card.name.clone()).collect();
+    let (mut paid, mut asked) = (0, 0);
+    for (n, first) in changers.iter().enumerate() {
+        for (m, second) in changers.iter().enumerate().skip(n) {
+            let mut s = Scenario::new();
+            for land in board() {
+                s = s.permanent(P0, land);
+            }
+            let mut changer = CardDefinition::creature_token("Changer", &[], &["Elf"], 1, 1)
+                .with_ability(first.clone());
+            if m != n {
+                changer = changer.with_ability(second.clone());
+            }
+            let costs = [
+                "{G}",
+                "{R}{R}",
+                "{C}{C}",
+                "{1}{W}",
+                "{4}",
+                "{G}{G}",
+                "{W}{W}{W}",
+                "{6}",
+            ];
+            for text in costs {
+                let cost = Cost::Mana(text.parse().unwrap());
+                changer = changer.with_ability(Ability::activated(
+                    vec![cost],
+                    vec![],
+                    Effect::gain_life(1),
+                ));
+            }
+            let s = s.permanent(P0, changer).build();
+            let host = s.find_on_battlefield_named(P0, "Changer").unwrap();
+            let before = 1 + usize::from(m != n);
+            for (i, text) in costs.iter().enumerate() {
+                let action = |payment| {
+                    GameAction::activate(P0, host, before + i)
+                        .payment(payment)
+                        .build()
+                };
+                let found = queries::auto_payment(&s, &action(Payment::default()));
+                let by_hand = paid_by_hand(&s, &names, action);
+                assert_eq!(found.is_ok(), by_hand, "{text} with {n} and {m}: {found:?}");
+                paid += usize::from(by_hand);
+                asked += 1;
+            }
+        }
+    }
+    assert!((40..130).contains(&paid), "{paid} of {asked} can be paid");
+}
+
 /// Rule 106.6: a spell only the lands can pay for is found to be castable
 /// among creatures whose mana can't be spent on it, and lands of any color
 /// don't take a try for each of their colors.
@@ -1342,6 +1460,134 @@ fn many_lands_pay_with_mana_added_to_one() {
     };
     assert!(lands(2));
     assert!(!lands(1));
+}
+
+/// Rule 106.12b: what replaces the mana of tapped lands doesn't keep a
+/// payment from being found, or found to be missing, among many of them.
+#[test]
+fn many_lands_pay_with_replaced_mana() {
+    let replacing = |instead: Instead| {
+        Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::tapped_for_mana(ObjectFilter::permanent()),
+            instead,
+        })
+    };
+    let paid = |abilities: Vec<Ability>, cost: &str| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-hymn"), "Hymn", cost)
+            .spell(vec![], Effect::gain_life(3));
+        let mut s = Scenario::new().card_in_hand(P0, spell);
+        for i in 0..14 {
+            let types = [ManaType::White, ManaType::Blue];
+            s = s.permanent(P0, land_for(i, &types, false));
+        }
+        let changer = CardDefinition::creature_token("Changer", &[], &["Elf"], 1, 1);
+        let changer = abilities
+            .into_iter()
+            .fold(changer, CardDefinition::with_ability);
+        let s = s.permanent(P1, changer).build();
+        let action = GameAction::cast(P0, s.player(P0).hand[0]).build();
+        queries::auto_payment(&s, &action)
+    };
+    let refused = |abilities: Vec<Ability>, cost: &str| {
+        let why = paid(abilities, cost).expect_err(cost);
+        assert!(!why.contains("too many"), "{cost}: {why}");
+    };
+    let any_color = || Instead::ProducesType {
+        options: Color::ALL.map(ManaType::from_color).to_vec(),
+        amount: Some(1),
+    };
+    paid(vec![replacing(any_color())], "{6}{B}{B}{R}").expect("one mana of any color each");
+    refused(vec![replacing(any_color())], "{12}{B}{B}{R}");
+    refused(vec![replacing(any_color())], "{2}{C}");
+    paid(vec![replacing(Instead::Double)], "{24}{W}{W}").expect("two mana each");
+    refused(vec![replacing(Instead::Double)], "{27}{W}{W}");
+    refused(vec![replacing(Instead::Triple)], "{3}{G}");
+    let colorless = || Instead::Produces(vec![ManaType::Colorless]);
+    paid(vec![replacing(colorless())], "{12}{C}{C}").expect("one colorless mana each");
+    refused(vec![replacing(colorless())], "{3}{W}");
+    let red_for_white = Instead::ProducesInsteadOf {
+        from: ManaType::White,
+        to: ManaType::Red,
+    };
+    let both = || vec![replacing(red_for_white.clone()), replacing(Instead::Double)];
+    paid(both(), "{20}{R}{R}{U}{U}").expect("two red or two blue mana each");
+    refused(both(), "{2}{W}");
+}
+
+/// Rule 608.2h: a permanent whose mana is counted as it's made doesn't keep a
+/// payment from being found, or found to be missing, among many lands; also
+/// when tapping what pays for it changes the count.
+#[test]
+fn many_lands_pay_with_counted_mana() {
+    let paid = |lands: usize, counted: ObjectFilter, spawn: bool, cost: &str| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-hymn"), "Hymn", cost)
+            .spell(vec![], Effect::gain_life(3));
+        let mut s = Scenario::new().card_in_hand(P0, spell);
+        for i in 0..lands {
+            let types = [ManaType::White, ManaType::Blue];
+            s = s.permanent(P0, land_for(i, &types, false));
+        }
+        if spawn {
+            let token = CardDefinition::creature_token("Spawn", &[], &["Spawn"], 0, 1);
+            s = s.permanent(
+                P0,
+                token.with_ability(Ability::mana_ability(
+                    vec![Cost::SacrificeThis],
+                    Effect::add_mana(ManaType::Colorless),
+                )),
+            );
+        }
+        let counter = CardDefinition::creature_token("Counter", &[], &["Elf"], 1, 1);
+        let count = Effect::produce(ManaProduce::Per {
+            mana: ManaType::Green,
+            filter: counted,
+        });
+        let counter = counter.with_ability(Ability::mana_ability(vec![Cost::Tap], count));
+        let elf = CardDefinition::creature_token("Elf", &[], &["Elf"], 1, 1);
+        let s = s.permanent(P0, counter).permanent(P0, elf).build();
+        let action = GameAction::cast(P0, s.player(P0).hand[0]).build();
+        queries::auto_payment(&s, &action)
+    };
+    let elves = || ObjectFilter::permanent().subtype("Elf");
+    paid(14, elves(), false, "{14}{G}{G}").expect("{G} for each of two Elves");
+    paid(14, elves(), true, "{3}{G}{G}").expect("{G} for each of two Elves");
+    for cost in ["{3}{G}{G}{G}", "{17}", "{2}{R}"] {
+        let why = paid(14, elves(), false, cost).expect_err(cost);
+        assert!(!why.contains("too many"), "{cost}: {why}");
+    }
+    let tapped = ObjectFilter::permanent().tapped(true);
+    paid(5, tapped, false, "{G}{G}{G}{G}{G}").expect("{G} for each permanent tapped before");
+}
+
+/// Lands that do something besides adding mana ("This land deals 2 damage to
+/// you") make mana of the types they say: many of them are found at once not
+/// to pay for another.
+#[test]
+fn many_lands_that_do_more_than_add_mana() {
+    let paid = |cost: &str| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-hymn"), "Hymn", cost)
+            .spell(vec![], Effect::gain_life(3));
+        let mut s = Scenario::new().card_in_hand(P0, spell);
+        for i in 0..14 {
+            let id = OracleId::new(format!("test-land-{i}"));
+            let mana = ManaProduce::Choice {
+                options: vec![ManaType::White, ManaType::Blue],
+                count: 1,
+            };
+            let effect = Effect::seq(vec![Effect::produce(mana), Effect::gain_life(1)]);
+            let land = CardDefinition::land(id, &format!("Land {i}"));
+            s = s.permanent(
+                P0,
+                land.with_ability(Ability::mana_ability(vec![Cost::Tap], effect)),
+            );
+        }
+        let s = s.build();
+        let action = GameAction::cast(P0, s.player(P0).hand[0]).build();
+        queries::auto_payment(&s, &action)
+    };
+    paid("{10}{W}{W}{U}{U}").expect("one mana of either type each");
+    let why = paid("{2}{R}").expect_err("no red mana");
+    assert!(!why.contains("too many"), "{why}");
 }
 
 /// Mana added to a land's is of the type its text says: with {G} added to one
