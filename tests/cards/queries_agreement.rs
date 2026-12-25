@@ -490,7 +490,10 @@ fn client_costs(s: &GameState, choices: &[CostChoice], x: u32) -> Option<Vec<Add
         use CostChoiceKind as K;
         let picked: Vec<AdditionalCost> = match c.kind {
             K::Sacrifice => vec![AdditionalCost::Sacrifice(*free.first()?)],
-            K::Discard => vec![AdditionalCost::Discard(*free.first()?)],
+            K::Discard => first(c.count)?
+                .into_iter()
+                .map(AdditionalCost::Discard)
+                .collect(),
             K::Exile => vec![AdditionalCost::Exile(*free.first()?)],
             // Rule 107.3a: as many as the count (none for "reveal X" with X 0).
             K::Reveal => first(c.count)?

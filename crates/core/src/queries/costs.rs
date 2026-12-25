@@ -306,6 +306,12 @@ pub struct CostChoice {
     /// from Name").
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub counter_labels: Vec<String>,
+    /// Rules 118.3 / 602.2b: what the candidates named must meet together,
+    /// and the object whose cost asks it (`first_payment`; the description
+    /// says it to a client).
+    #[serde(skip)]
+    #[schemars(skip)]
+    pub(crate) together: Option<(ObjectId, Vec<Together>)>,
 }
 
 impl CostChoice {
@@ -335,6 +341,7 @@ impl CostChoice {
             done_label: None,
             skip_label: None,
             counter_labels: vec![],
+            together: None,
         }
     }
 
@@ -470,6 +477,19 @@ impl CostChoice {
 
     pub(crate) fn candidates(mut self, candidates: Vec<ObjectId>) -> CostChoice {
         self.candidates = candidates;
+        self
+    }
+
+    pub(crate) fn together(mut self, source: ObjectId, together: &[Together]) -> CostChoice {
+        // (How many is in `count` and `max`.)
+        let number = |t: &Together| {
+            matches!(
+                t,
+                Together::AtLeast(Amount::Fixed(_)) | Together::AtMost(Amount::Fixed(_))
+            )
+        };
+        let asked: Vec<Together> = together.iter().filter(|t| !number(t)).cloned().collect();
+        self.together = (!asked.is_empty()).then_some((source, asked));
         self
     }
 
@@ -775,6 +795,7 @@ fn listed_cost_choices(
                     .optional(min == 0)
                     // Permanents you control and cards in your graveyard (118.3).
                     .candidates(exilable(filter))
+                    .together(source, together)
                     .exile_mana_values(state, together);
                 choice.max = max;
                 choice
@@ -829,7 +850,8 @@ fn listed_cost_choices(
                 let mut choice = CostChoice::new(K::SacrificeAny, description)
                 .count(min)
                 .optional(min == 0)
-                .candidates(mine_on_battlefield(matching(filter), false));
+                .candidates(mine_on_battlefield(matching(filter), false))
+                .together(source, together);
                 choice.max = max;
                 choice
             }
@@ -894,6 +916,7 @@ fn listed_cost_choices(
                 )
                 .count(*count as usize)
                 .candidates(in_hand(matching(filter)))
+                .together(source, together)
             }
             // Rule 701.9a: "discard a [filter] card".
             Cost::DiscardMatching(f) => {
@@ -920,7 +943,8 @@ fn listed_cost_choices(
                 },
             )
             .count(*count)
-            .candidates(mine_on_battlefield(matching(filter), true)),
+            .candidates(mine_on_battlefield(matching(filter), true))
+            .together(source, together),
             // "Return a [filter] you control to its owner's hand".
             Cost::ReturnMatching { filter, count } => CostChoice::new(
                 K::Return,
@@ -1168,7 +1192,8 @@ fn listed_cost_choices(
                 Amount::Fixed(n) => (*n).max(0) as usize,
                 _ => 0,
             })
-            .candidates(in_hand(not_source(matching(filter)))),
+            .candidates(in_hand(not_source(matching(filter))))
+            .together(source, together),
             // Rule 701.20a: "reveal a [filter] card from your hand".
             Cost::RevealFromHand(f) => CostChoice::new(
                 K::Reveal,
@@ -1586,13 +1611,16 @@ pub(crate) fn first_payment(
                 .copied()
                 .collect::<Vec<_>>()
         };
+        let most = choice
+            .max
+            .unwrap_or(usize::MAX)
+            .min(choice.candidates.len());
         use CostChoiceKind as K;
         match choice.kind {
-            K::Sacrifice | K::Discard if choice.candidates.is_empty() => return None,
+            K::Sacrifice if choice.candidates.is_empty() => return None,
             // "Sacrifice one or more": the fewest allowed.
-            K::SacrificeAny if choice.candidates.len() < choice.count => return None,
             K::SacrificeAny => additional.extend(
-                first(choice.count)
+                first_set(state, player, &choice, choice.count..=most)?
                     .into_iter()
                     .map(AdditionalCost::Sacrifice),
             ),
@@ -1608,7 +1636,11 @@ pub(crate) fn first_payment(
                     additional.push(AdditionalCost::Behold(*c))
                 }
             }
-            K::Discard => additional.push(AdditionalCost::Discard(choice.candidates[0])),
+            K::Discard => additional.extend(
+                first_set(state, player, &choice, choice.count..=choice.count)?
+                    .into_iter()
+                    .map(AdditionalCost::Discard),
+            ),
             K::Untap if choice.candidates.len() < choice.count => return None,
             K::Untap => additional.push(AdditionalCost::Untap(first(choice.count))),
             // Rule 118.8: the first option that can be paid.
@@ -1623,8 +1655,12 @@ pub(crate) fn first_payment(
                 additional.push(AdditionalCost::OneOf(i));
                 additional.extend(rest);
             }
-            K::Tap if choice.candidates.len() < choice.count => return None,
-            K::Tap => additional.push(AdditionalCost::Tap(first(choice.count))),
+            K::Tap => additional.push(AdditionalCost::Tap(first_set(
+                state,
+                player,
+                &choice,
+                choice.count..=choice.count,
+            )?)),
             K::Crew => additional.push(AdditionalCost::Tap(choice.candidates.clone())),
             // Every candidate: the most a "for each tapped this way"
             // reduction could take off.
@@ -1640,10 +1676,11 @@ pub(crate) fn first_payment(
             K::TapX | K::DiscardX | K::SacrificeX | K::ExileX | K::ReturnX | K::RemoveCountersX => {
             }
             // Rule 107.3a: "reveal X cards" with X = 0 reveals none.
-            K::Reveal if choice.candidates.len() < choice.count => return None,
-            K::Reveal => {
-                additional.extend(first(choice.count).into_iter().map(AdditionalCost::Reveal))
-            }
+            K::Reveal => additional.extend(
+                first_set(state, player, &choice, choice.count..=choice.count)?
+                    .into_iter()
+                    .map(AdditionalCost::Reveal),
+            ),
             K::Exile if choice.candidates.is_empty() => return None,
             K::Exile => additional.push(AdditionalCost::Exile(choice.candidates[0])),
             // With too few cards to exile, the mana is paid instead.
@@ -1717,20 +1754,19 @@ pub(crate) fn first_payment(
             K::Behold => {
                 additional.extend(first(choice.count).into_iter().map(AdditionalCost::Behold))
             }
-            // "Exile N cards": the first N (none to spare, none paid).
-            K::ExileAny if choice.count > 0 && choice.candidates.len() < choice.count => {
-                return None;
-            }
-            K::ExileAny if choice.count > 0 => {
-                additional.extend(first(choice.count).into_iter().map(AdditionalCost::Exile))
-            }
+            // "Exile N cards": the first N.
+            K::ExileAny if choice.count > 0 => additional.extend(
+                first_set(state, player, &choice, choice.count..=most)?
+                    .into_iter()
+                    .map(AdditionalCost::Exile),
+            ),
             // As many as may be named: the most any requirement could ask
             // for ("exile X cards" with X = 0 allows none).
-            K::ExileAny => {
-                let most = choice.max.unwrap_or(choice.candidates.len());
-                let named = choice.candidates.iter().copied().take(most);
-                additional.extend(named.map(AdditionalCost::Exile))
-            }
+            K::ExileAny => additional.extend(
+                first_set(state, player, &choice, (0..=most).rev())?
+                    .into_iter()
+                    .map(AdditionalCost::Exile),
+            ),
             // Rule 701.61a: a Food, else three cards from the
             // graveyard, else (with "or pay [mana]") the mana.
             K::Forage => {
@@ -1808,6 +1844,34 @@ pub(crate) fn first_payment(
         }
     }
     Some(additional)
+}
+
+/// How many sets of candidates [`first_set`] judges for one cost.
+const MAX_SETS: usize = 5_000;
+
+/// Rules 118.3 / 602.2b: the first of `choice`'s candidates that pay it
+/// together ("three cards with different names"), as many as one of `sizes`,
+/// in that order.
+fn first_set(
+    state: &GameState,
+    player: PlayerId,
+    choice: &CostChoice,
+    sizes: impl DoubleEndedIterator<Item = usize>,
+) -> Option<Vec<ObjectId>> {
+    let n = choice.candidates.len();
+    let holds = |set: &Vec<ObjectId>| {
+        choice.together.as_ref().is_none_or(|(source, together)| {
+            let ctx = crate::state::ResolutionContext::new(player, *source);
+            let holds = |t| crate::engine::targets::together_holds(state, t, set, &ctx);
+            together.iter().all(holds)
+        })
+    };
+    let _layers = state.layer_session();
+    sizes
+        .flat_map(|size| super::each_combination(n, size))
+        .map(|set| set.into_iter().map(|i| choice.candidates[i]).collect())
+        .take(MAX_SETS)
+        .find(holds)
 }
 
 /// Whether a permanent has a mana ability (so tapping it to help pay would

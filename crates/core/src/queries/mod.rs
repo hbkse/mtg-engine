@@ -390,21 +390,21 @@ pub(crate) fn activated_form_of(
 
 /// The `k`-element subsets of `0..n`, in lexicographic order.
 pub(crate) fn combinations(n: usize, k: usize) -> Vec<Vec<usize>> {
-    let mut out = vec![];
-    let mut combo: Vec<usize> = (0..k).collect();
-    if k > n {
-        return out;
-    }
-    loop {
-        out.push(combo.clone());
-        let Some(i) = (0..k).rev().find(|&i| combo[i] != i + n - k) else {
-            return out;
-        };
-        combo[i] += 1;
-        for j in i + 1..k {
-            combo[j] = combo[j - 1] + 1;
-        }
-    }
+    each_combination(n, k).collect()
+}
+
+/// [`combinations`], one at a time.
+pub(crate) fn each_combination(n: usize, k: usize) -> impl Iterator<Item = Vec<usize>> {
+    let mut next = (k <= n).then(|| (0..k).collect::<Vec<usize>>());
+    std::iter::from_fn(move || {
+        let combo = next.take()?;
+        next = (0..k).rev().find(|&i| combo[i] != i + n - k).map(|i| {
+            let first = combo[i] + 1;
+            let moved = (0..k - i).map(|later| first + later);
+            combo[..i].iter().copied().chain(moved).collect()
+        });
+        Some(combo)
+    })
 }
 
 /// An object as a label names it: its card's name (in the reader's

@@ -1376,6 +1376,108 @@ fn mana_added_to_a_land_is_of_its_type() {
     queries::auto_payment(&s, &bears).expect("one green mana");
 }
 
+/// Rules 118.3 / 602.2b: a cost taking several objects is paid with as many,
+/// and one that asks something of them together with the first that meet it
+/// ("three cards with different names"), wherever they are among the
+/// candidates.
+#[test]
+fn a_cost_naming_several_objects_is_paid_with_a_set_that_meets_it() {
+    let cards =
+        |count, together| Cost::discard_cards(ObjectFilter::card_in_hand(), count, together);
+    let creatures = || ObjectFilter::creature().you_control();
+    let share = |what| vec![Together::Share(what)];
+    let costs = [
+        // Two of any, three different, two of one name.
+        (cards(2, vec![]), true),
+        (cards(3, vec![Together::DifferentNames]), true),
+        (cards(4, vec![Together::DifferentNames]), false),
+        (cards(2, share(SharedQuality::Name)), true),
+        (cards(3, share(SharedQuality::Name)), false),
+        (cards(5, vec![]), false),
+        (
+            Cost::RevealCards {
+                filter: ObjectFilter::card_in_hand(),
+                count: Amount::Fixed(3),
+                together: vec![Together::DifferentNames],
+            },
+            true,
+        ),
+        (
+            Cost::TapMatching {
+                filter: creatures(),
+                count: 2,
+                together: share(SharedQuality::CreatureType),
+            },
+            true,
+        ),
+        (
+            Cost::TapMatching {
+                filter: creatures(),
+                count: 3,
+                together: share(SharedQuality::CreatureType),
+            },
+            false,
+        ),
+        (
+            Cost::sacrifice_permanents(creatures(), 3, vec![Together::DifferentNames]),
+            true,
+        ),
+        // At least the fewest, and as many more as it takes.
+        (
+            Cost::SacrificeAnyNumber {
+                filter: creatures(),
+                min: Amount::Fixed(1),
+                together: vec![Together::TotalPowerAtLeast(Amount::Fixed(6))],
+            },
+            true,
+        ),
+        (
+            Cost::ExileAnyNumber {
+                filter: creatures(),
+                together: vec![
+                    Together::TotalManaValueAtLeast(Amount::Fixed(3)),
+                    Together::TotalManaValueAtMost(Amount::Fixed(3)),
+                ],
+            },
+            true,
+        ),
+    ];
+    let mut wrong = vec![];
+    for (cost, payable) in costs {
+        let source = CardDefinition::creature_token("Source", &[], &["Wall"], 0, 5).with_ability(
+            Ability::activated(vec![cost.clone()], vec![], Effect::gain_life(1)),
+        );
+        let s = Scenario::new()
+            .hand(
+                P0,
+                &named_all(&["Hill Giant", "Hill Giant", "Craw Wurm", "Giant Spider"]),
+            )
+            .battlefield(
+                P0,
+                &named_all(&[
+                    "Grizzly Bears",
+                    "Grizzly Bears",
+                    "Hill Giant",
+                    "Llanowar Elves",
+                ]),
+            )
+            .permanent(P0, source)
+            .build();
+        let id = s
+            .permanents()
+            .find(|o| o.card.name == "Source")
+            .expect("on the battlefield")
+            .id;
+        let found = queries::activation_action(&s, P0, id, 0);
+        if found.is_some() != payable {
+            wrong.push((cost, found));
+        } else if let Some(action) = found {
+            apply(&s, action, &ApplyFlags::NONE).expect("accepted");
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
 /// `without_words`: an answer without its words is the same otherwise, and
 /// the words are back after it.
 #[test]
