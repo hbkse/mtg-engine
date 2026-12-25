@@ -2569,10 +2569,11 @@ fn does(s: &GameState, id: ObjectId, layer: Layer, c: &Effect) -> Does {
         let Some(you) = you() else {
             return Does::AsWritten;
         };
-        Does::PowerToughness(
-            Some(s.evaluate_amount_affecting(p, you, c.source, Some(id))),
-            Some(s.evaluate_amount_affecting(t, you, c.source, Some(id))),
-        )
+        let value = |a: &Amount| match c.source == Some(id) {
+            true => s.evaluate_own_amount(a, id),
+            false => s.evaluate_amount_affecting(a, you, c.source, Some(id)),
+        };
+        Does::PowerToughness(Some(value(p)), Some(value(t)))
     };
     match (c.view(s), layer) {
         (View::Changes(ch, _), Layer::PtSet) => match &ch.set_base_pt_amounts {
@@ -2607,10 +2608,7 @@ fn does(s: &GameState, id: ObjectId, layer: Layer, c: &Effect) -> Does {
         }
         // Rule 613.4b: set to the amounts, computed for its controller.
         (View::SetBase(p, t), Layer::PtSet) => {
-            let Some(you) = s.object(id).map(|o| o.controller) else {
-                return Does::AsWritten;
-            };
-            let value = |a: &Amount| s.evaluate_amount(a, you, Some(id));
+            let value = |a: &Amount| s.evaluate_own_amount(a, id);
             Does::PowerToughness(p.map(value), t.map(value))
         }
         // Rule 613.1f: the activated (and triggered) abilities the matching

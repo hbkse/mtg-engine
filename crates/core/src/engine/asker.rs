@@ -3,6 +3,7 @@
 
 use crate::effect::{Amount, Objects};
 use crate::ids::{ObjectId, PlayerId};
+use crate::object::GameObject;
 use crate::state::{GameState, ResolutionContext};
 use crate::target::{ControllerFilter, Predicate, Target};
 
@@ -24,6 +25,9 @@ pub(crate) enum ChosenTargets<'a> {
 pub(crate) struct Asker<'a> {
     pub controller: PlayerId,
     pub source: Option<ObjectId>,
+    /// Rule 400.7: "this" is the source as it is, not the permanent it was
+    /// before (`ResolutionContext::source_as_it_is`).
+    pub source_as_it_is: bool,
     /// The object the question is about ("its controller", rules 611.3a,
     /// 608.2h), when there is one.
     pub affected: Option<ObjectId>,
@@ -43,6 +47,7 @@ impl<'a> Asker<'a> {
         Asker {
             controller,
             source,
+            source_as_it_is: false,
             affected: None,
             ctx: None,
             granter: None,
@@ -55,11 +60,21 @@ impl<'a> Asker<'a> {
         Asker {
             controller: ctx.controller,
             source: Some(ctx.source),
+            source_as_it_is: ctx.source_as_it_is,
             affected: ctx.affected,
             ctx: Some(ctx),
             granter: ctx.granted_by,
             targets: None,
             proposed: None,
+        }
+    }
+
+    /// The source as it is or, once it has left the battlefield this turn,
+    /// as it last existed there (rules 113.7a, 608.2h).
+    pub(crate) fn source_object<'s>(&self, s: &'s GameState) -> Option<&'s GameObject> {
+        match self.source_as_it_is {
+            true => s.object(self.source?),
+            false => s.last_known_object(self.source?),
         }
     }
 
@@ -105,6 +120,7 @@ impl<'a> Asker<'a> {
         let mut ctx = ResolutionContext::new(self.controller, source);
         ctx.x = s.object(source).map_or(0, |o| o.x);
         ctx.affected = self.affected;
+        ctx.source_as_it_is = self.source_as_it_is;
         ctx.targets = targets.iter().copied().map(Some).collect();
         ctx
     }
@@ -149,6 +165,7 @@ impl<'a> Asker<'a> {
             Some(ctx) => {
                 let mut ctx = ctx.clone();
                 ctx.affected = self.affected;
+                ctx.source_as_it_is = self.source_as_it_is;
                 crate::engine::resolve::amount(s, &ctx, a)
             }
         }

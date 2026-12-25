@@ -1808,6 +1808,11 @@ pub struct ResolutionContext {
     pub granted_by: Option<ObjectId>,
     pub controller: PlayerId,
     pub source: ObjectId,
+    /// What an object's own static ability does to it is being worked out:
+    /// the source is that object as it is, not the permanent it was before
+    /// (rule 400.7). Never so while a resolution is paused.
+    #[serde(skip)]
+    pub source_as_it_is: bool,
     /// Chosen targets; `None` where the target became illegal (608.2b).
     pub targets: Vec<Option<Target>>,
     pub x: u32,
@@ -4862,6 +4867,19 @@ impl GameState {
             .map(|o| o.x)
             .unwrap_or(0);
         ctx.affected = affected;
+        crate::engine::resolve::amount(self, &ctx, amount)
+    }
+
+    /// `amount` for an effect of the object `id`'s own static ability on
+    /// it, which reads the object as it is: a card in a graveyard has no
+    /// memory of the choices made for the permanent it was (rules 400.7,
+    /// 604.3).
+    pub(crate) fn evaluate_own_amount(&self, amount: &Amount, id: ObjectId) -> i32 {
+        let Some(o) = self.object(id) else { return 0 };
+        let mut ctx = ResolutionContext::new(o.controller, id);
+        ctx.x = o.x;
+        ctx.affected = Some(id);
+        ctx.source_as_it_is = true;
         crate::engine::resolve::amount(self, &ctx, amount)
     }
 

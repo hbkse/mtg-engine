@@ -207,10 +207,7 @@ pub(crate) fn player_matches(
         }
         // Rule 607.2d: the player chosen as the source entered.
         ControllerFilter::ChosenPlayer => {
-            source
-                .and_then(|src| s.last_known_object(src))
-                .and_then(|o| o.chosen_player)
-                == Some(who)
+            by.source_object(s).and_then(|o| o.chosen_player) == Some(who)
         }
         // Rule 607.2d: the players who chose the word as the source entered.
         ControllerFilter::ChoseWord(word) => source
@@ -678,7 +675,7 @@ impl Probe<'_> {
 
     /// The source as it is, or as it last existed.
     fn source_object(&self) -> Option<&GameObject> {
-        self.by.source.and_then(|src| self.s.last_known_object(src))
+        self.by.source_object(self.s)
     }
 
     /// Rule 607.2a: what "exiled with this" looks at: the source, or for an

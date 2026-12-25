@@ -1941,3 +1941,67 @@ fn a_permanent_that_loses_all_subtypes_stays_without_them_as_a_creature() {
     assert!(c.is_creature() && c.has_type(CardType::Artifact));
     assert_eq!(c.subtypes, vec!["Vehicle".to_string()]);
 }
+
+/// Rules 400.7 / 604.3: a card in a graveyard still has the ability that
+/// defines its power and toughness, but no memory of what was chosen, paid
+/// or exiled for the permanent it was, neither at once nor later.
+#[test]
+fn a_size_defined_by_a_choice_is_forgotten_as_the_permanent_leaves() {
+    let count = |filter| Amount::Aggregate {
+        over: Objects::Matching(filter),
+        what: Aggregate::Count,
+    };
+    let of_chosen_player = ObjectFilter::permanent()
+        .with_type(CardType::Land)
+        .controlled_by(ControllerFilter::ChosenPlayer);
+    let exiled_with_it = ObjectFilter::card_in_exile().exiled_with_source();
+    let sizes = [
+        ("Test Player", count(of_chosen_player), 2),
+        ("Test Number", Amount::ChosenNumber, 5),
+        ("Test Life", Amount::LifePaidAsEntered, 4),
+        ("Test Exile", count(exiled_with_it), 1),
+    ];
+    for (name, size, there) in sizes {
+        let creature = CardDefinition::creature(OracleId::new(name), name, "{1}", &[], 0, 0)
+            .star_pt(true, true)
+            .with_ability(Ability::Static(
+                StaticAbility::CharacteristicPowerToughness {
+                    power: size.clone(),
+                    toughness: size,
+                },
+            ));
+        let destroy = instant(
+            "Test Destroy",
+            vec![TargetSpec::creature()],
+            Effect::Destroy(Objects::Target(0)),
+        );
+        let mut s = Scenario::new()
+            .permanent(P0, creature)
+            .battlefield(P1, &[FOREST, FOREST])
+            .exile(P1, &[GRIZZLY_BEARS])
+            .library(P0, &[FOREST])
+            .library(P1, &[FOREST])
+            .card_in_hand(P0, destroy)
+            .build();
+        let id = s.find_on_battlefield_named(P0, name).unwrap();
+        let exiled = s.exile[0];
+        let o = s.object_mut(id).unwrap();
+        o.chosen_player = Some(P1);
+        o.chosen_number = Some(5);
+        o.life_paid_on_entry = Some(4);
+        o.exiled_with = vec![exiled];
+        assert_eq!(pt(&s, id), (Some(there), Some(there)), "{name}");
+        let at = vec![Target::Object(id)];
+        let spell = OracleId::new("Test Destroy");
+        let s = resolve_top(&cast(&s, P0, &spell, at, Payment::default()));
+        let card = |s: &GameState| {
+            let mut cards = s.player(P0).graveyard.iter().copied();
+            let card = cards.find(|c| s.object(*c).unwrap().name() == name);
+            let c = s.characteristics(card.unwrap()).unwrap();
+            (c.power, c.toughness)
+        };
+        assert_eq!(card(&s), (Some(0), Some(0)), "{name}, just destroyed");
+        let s = advance_until(&s, |s| s.turn.number == 2);
+        assert_eq!(card(&s), (Some(0), Some(0)), "{name}, a turn later");
+    }
+}

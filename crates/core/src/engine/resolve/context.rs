@@ -85,6 +85,7 @@ impl ResolutionContext {
             granted_by: None,
             controller,
             source,
+            source_as_it_is: false,
             targets: vec![],
             x: 0,
             kicked: 0,
@@ -1864,7 +1865,8 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
             .map(|n| n.number)
             .or(ctx.chosen_number)
             .or_else(|| {
-                s.last_known_object(ctx.source)
+                Asker::of(ctx)
+                    .source_object(s)
                     .and_then(|o| o.chosen_number)
             })
             .unwrap_or(0) as i32,
@@ -1872,8 +1874,8 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
         Amount::GreatestNotedThisTurn => {
             crate::mechanics::noted_mana_value::greatest_this_turn(s, ctx.source) as i32
         }
-        Amount::LifePaidAsEntered => s
-            .last_known_object(ctx.source)
+        Amount::LifePaidAsEntered => Asker::of(ctx)
+            .source_object(s)
             .and_then(|o| o.life_paid_on_entry)
             .unwrap_or(0) as i32,
         Amount::LifeOf(who) => players(s, ctx, *who)
