@@ -282,7 +282,9 @@ struct Now {
 struct Session {
     state: usize,
     /// The state the memo came from, if all of it holds for this one too.
-    snapshot: Option<GameState>,
+    /// (Boxed: a state is kilobytes, and this is passed on with every
+    /// session opened and closed.)
+    snapshot: Option<Box<GameState>>,
     /// Something was worked out in this session, so it's known to hold for
     /// this state only.
     added: bool,
@@ -329,7 +331,7 @@ impl Session {
 struct Carried {
     /// The state it was worked out for (`None`: the one it's being kept
     /// for).
-    state: Option<GameState>,
+    state: Option<Box<GameState>>,
     board: Board,
     plain: BTreeMap<ObjectId, Arc<CardDefinition>>,
 }
@@ -614,7 +616,7 @@ impl Drop for SessionScope<'_> {
                 session
                     .snapshot
                     .filter(|_| !session.added)
-                    .unwrap_or_else(|| state.clone()),
+                    .unwrap_or_else(|| Box::new(state.clone())),
             ),
             board,
             plain: session.plain,
