@@ -326,6 +326,8 @@ pub(crate) fn brings_in(name: &str, variant: &str) -> &'static [crate::card::Ora
         // Rules 701.49d / 727.2: so do venturing into Undercity, and the
         // initiative, which has its player do that.
         ("Effect", "VentureIntoUndercity" | "TakeInitiative") => dungeon::UNDERCITY_ONLY,
+        // Rule 701.63a: enduring may create a Spirit token.
+        ("Effect", "Endure") => endure::BROUGHT_IN,
         _ => &[],
     }
 }

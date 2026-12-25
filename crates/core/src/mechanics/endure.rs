@@ -7,20 +7,23 @@
 
 use crate::card::{CardDefinition, OracleId};
 use crate::effect::{Amount, Effect, Objects};
-use crate::registry;
+use crate::state::GameState;
 
 /// The X/X white Spirit creature token's oracle id
 /// (`cards::token_ids::SPIRIT_X_X_WHITE`; the test suite checks they
 /// agree). Its definition is with the other tokens, in the cards crate.
 pub const SPIRIT: OracleId = OracleId::from_static("e1bcaae8-7409-4af2-a3e3-f21510b51694");
 
+/// What an instruction to endure brings into the game.
+pub(crate) const BROUGHT_IN: &[OracleId] = &[SPIRIT];
+
 /// Rule 701.63a: the N/N white Spirit creature token (111.4: the effect
 /// creating it sets its size).
-pub(crate) fn spirit(n: i32) -> CardDefinition {
-    let mut token = registry::token(&SPIRIT).expect("the Spirit token (a compiled token)");
+pub(crate) fn spirit(s: &mut GameState, n: i32) -> Option<CardDefinition> {
+    let mut token = CardDefinition::clone(&*s.definition(&SPIRIT)?);
     token.power = Some(n);
     token.toughness = Some(n);
-    token
+    Some(token)
 }
 
 impl Effect {

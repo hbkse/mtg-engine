@@ -7084,9 +7084,12 @@ pub(super) fn step(
             let Some(controller) = s.last_known_object(id).map(|o| o.controller) else {
                 return Progress::Continue;
             };
+            let Some(spirit) = crate::mechanics::endure::spirit(s, n) else {
+                return Progress::Continue;
+            };
             let token = Effect::CreateTokens {
                 player: PlayerRef::Specific(controller),
-                token: Box::new(crate::mechanics::endure::spirit(n)),
+                token: Box::new(spirit),
                 count: Amount::Fixed(1),
                 tapped: false,
                 counters: vec![],

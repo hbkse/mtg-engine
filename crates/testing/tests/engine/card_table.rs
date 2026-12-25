@@ -62,7 +62,7 @@ fn cast_free(s: &GameState, name: &str) -> GameState {
 /// Clue, 701.16a), the card a token copies by name (111.11), a meld card's
 /// partner and combined back face and a back face's two cards (713.1,
 /// 701.42), and what the rules bring in for an instruction (venture's
-/// dungeons, 309.2a / 701.49a); nothing for a card that brings nothing in.
+/// dungeons, 309.2a / 701.49a; endure's Spirit, 701.63a); nothing for a card that brings nothing in.
 #[test]
 fn references_name_what_a_card_can_bring_into_the_game() {
     let card = |id: &OracleId| cards::card(id).unwrap();
@@ -81,6 +81,12 @@ fn references_name_what_a_card_can_bring_into_the_game() {
         DUNGEONS.iter().cloned().collect::<BTreeSet<_>>()
     );
     assert!(card(&LIGHTNING_BOLT).references().is_empty());
+    let enduring = CardDefinition::sorcery(OracleId::new("test-endure"), "Test Endurer", "{W}")
+        .spell(vec![], Effect::endure(Objects::This, Amount::Fixed(1)));
+    assert_eq!(
+        enduring.references(),
+        BTreeSet::from([mtg_engine::mechanics::endure::SPIRIT])
+    );
 }
 
 /// Setting up a game builds its table as the closure of its cards over
