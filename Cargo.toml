@@ -132,6 +132,10 @@ opt-level = 3
 [profile.dev.package.zmij]
 opt-level = 3
 [profile.release.package]
+# As one unit each: it takes longer to compile, and the solver, which spends
+# its time in these two, is a sixth faster.
+mtg-engine-core = { codegen-units = 1 }
+mtg-engine-solver = { codegen-units = 1 }
 # Build scripts build without optimizations in release builds too, unless
 # told otherwise.
 mtg-engine-card-build = { opt-level = 3 }

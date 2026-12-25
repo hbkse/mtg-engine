@@ -213,8 +213,13 @@
 //! Hunters settle nothing in the shared table but the won and lost leaves
 //! they reach, so they never make a search exhaustive, nor stop one being
 //! so; their wins are real (each line is played by the replay rule) and
-//! are reported with the others. Once a win is found, the hunters join the
+//! are reported with the others. Once a win is found, or after a while
+//! (a quarter of the time limit, a minute at most), the hunters join the
 //! exhaustive search.
+//!
+//! The others share the exhaustive search through the table: each goes down
+//! the same tree in its own order, and leaves a state that another is
+//! searching from until last, when it's likely settled (`Worker::visit`).
 //!
 //! # Checking the port
 //!

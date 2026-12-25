@@ -876,3 +876,41 @@ fn any_number_of_targets_among_a_crowd() {
     let sizes: Vec<usize> = all.iter().map(Vec::len).collect();
     assert_eq!(sizes[..34], [vec![0], vec![1; 32], vec![2]].concat());
 }
+
+/// Several threads that share a search find the wins that one does, and are
+/// done when all is searched.
+#[test]
+fn threads_share_a_search() {
+    let position = |life: i32| {
+        let mut s = Scenario::new()
+            .permanent(P0, body("First", 2, 2))
+            .permanent(P0, body("Second", 1, 1))
+            .permanent(P1, body("Wall", 0, 4))
+            .life(P1, life);
+        for (name, n) in [("One", 1), ("Two", 2), ("Three", 3)] {
+            s = s.card_in_hand(P0, free_sorcery(name, opponent_loses(n)));
+        }
+        s.build()
+    };
+    // The wall stops one of the attackers.
+    for life in [7, 8] {
+        let searched = |threads: usize, hunters: bool| {
+            let options = Options {
+                threads,
+                hunters,
+                ..Options::default()
+            };
+            let r = Search::new(position(life), options).run();
+            assert!(r.exhaustive, "{:?}", r.gaps);
+            let mut wins: Vec<_> = r.signatures.into_iter().map(|(cards, _)| cards).collect();
+            wins.sort();
+            (r.win, r.winning_paths, wins)
+        };
+        let alone = searched(1, false);
+        assert_eq!(alone.0, life == 7);
+        for _ in 0..5 {
+            assert_eq!(searched(4, false), alone);
+        }
+        assert_eq!(searched(4, true).0, alone.0);
+    }
+}
