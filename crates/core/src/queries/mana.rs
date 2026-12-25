@@ -757,9 +757,12 @@ fn sources_naming_objects(
         for _ in 0..MAX_NAMING {
             let mut choices = option.costs.clone();
             for c in &mut choices {
-                c.candidates.retain(|id| !taken.contains(id));
-                c.candidates
-                    .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
+                c.keep(|id| !taken.contains(&id));
+                // (Those with a value each are all used.)
+                if c.values.is_empty() {
+                    c.candidates
+                        .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
+                }
             }
             let Some(costs) = first_payment(state, player, choices) else {
                 break;

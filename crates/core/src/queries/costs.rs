@@ -315,6 +315,16 @@ pub struct CostChoice {
 }
 
 impl CostChoice {
+    /// Keeps only these candidates, each with its value.
+    pub(crate) fn keep(&mut self, kept: impl Fn(ObjectId) -> bool) {
+        if !self.values.is_empty() {
+            let worth = self.candidates.iter().zip(&self.values);
+            let values = worth.filter(|(c, _)| kept(**c)).map(|(_, value)| *value);
+            self.values = values.collect();
+        }
+        self.candidates.retain(|c| kept(*c));
+    }
+
     /// A choice of `kind`, described as `description`, asking for nothing
     /// yet (count 0, no candidates, required).
     pub(crate) fn new(kind: CostChoiceKind, description: impl Into<String>) -> CostChoice {
@@ -1540,7 +1550,7 @@ fn listed_cost_choices(
                 K::Tap | K::TapX | K::TapAny | K::TapOrPay | K::Crew
             )
         {
-            choice.candidates.retain(|c| *c != source);
+            choice.keep(|c| c != source);
         }
         // Rule 107.3a: an "exile any number" cost's candidates depend on X
         // only through its filter; a total naming X ("with total mana value
@@ -1602,7 +1612,7 @@ pub(crate) fn first_payment(
         // before it didn't (two "exile a creature card" costs, two
         // cards).
         let used: Vec<ObjectId> = additional.iter().flat_map(objects_paid).collect();
-        choice.candidates.retain(|c| !used.contains(c));
+        choice.keep(|c| !used.contains(&c));
         let first = |n: usize| {
             choice
                 .candidates
@@ -1648,7 +1658,7 @@ pub(crate) fn first_payment(
                 let (i, rest) = choice.options.iter().enumerate().find_map(|(i, option)| {
                     let mut choices = option.choices.clone();
                     for c in &mut choices {
-                        c.candidates.retain(|o| !used.contains(o));
+                        c.keep(|o| !used.contains(&o));
                     }
                     first_payment(state, player, choices).map(|rest| (i, rest))
                 })?;
@@ -1661,7 +1671,13 @@ pub(crate) fn first_payment(
                 &choice,
                 choice.count..=choice.count,
             )?)),
-            K::Crew => additional.push(AdditionalCost::Tap(choice.candidates.clone())),
+            // Every candidate that adds to the total: one with negative power
+            // (107.1b) takes from it.
+            K::Crew => {
+                let worth = choice.candidates.iter().zip(&choice.values);
+                let adding = worth.filter(|(_, value)| **value > 0).map(|(c, _)| *c);
+                additional.push(AdditionalCost::Tap(adding.collect()));
+            }
             // Every candidate: the most a "for each tapped this way"
             // reduction could take off.
             K::TapAny if choice.candidates.is_empty() => {}

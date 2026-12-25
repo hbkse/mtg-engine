@@ -112,6 +112,21 @@ fn crew_needs_enough_power() {
     assert!(s.is_creature(wagon));
 }
 
+/// Rules 702.122a / 107.1b: a creature with negative power would take from the
+/// total, so having one doesn't keep the others from crewing.
+#[test]
+fn a_creature_with_negative_power_doesnt_keep_others_from_crewing() {
+    let weak = CardDefinition::creature_token("Weakling", &[], &["Elf"], -2, 2);
+    let s = Scenario::new()
+        .permanent(P0, test_wagon())
+        .permanent(P0, weak)
+        .battlefield(P0, &[LLANOWAR_ELVES, BEAR_CUB])
+        .build();
+    let wagon = find(&s, "Test Wagon");
+    let i = crew_index(&s, wagon);
+    assert!(mtg_engine::queries::can_activate(&s, P0, wagon, i));
+}
+
 /// Rules 702.122a / 101.2: a creature that "can't crew Vehicles"
 /// (Intercessor's Arrest) can't be tapped to pay a crew cost, even with
 /// other creatures; the others still can.
