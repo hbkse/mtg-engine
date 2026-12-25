@@ -3,7 +3,7 @@
 //! for a legal choice of them all together.
 
 use super::describe::describe_spec;
-use super::{activated_form_of, as_adventure, as_half, back_face_up, combinations};
+use super::{activated_form_of, as_adventure, as_half, back_face_up, each_combination};
 use crate::card::{CardDefinition, SplitHalf};
 use crate::effect::Amount;
 use crate::engine::asker::{Asker, ChosenTargets};
@@ -1165,8 +1165,7 @@ pub(crate) fn first_legal_targets_preferring(
                 }
                 _ if exactly.is_some_and(|n| n > 0) => {
                     let legal = legal();
-                    combinations(legal.len(), exactly.unwrap_or(0) as usize)
-                        .into_iter()
+                    each_combination(legal.len(), exactly.unwrap_or(0) as usize)
                         .take(TARGET_BUDGET)
                         .map(|c| c.into_iter().map(|i| legal[i]).collect())
                         .collect()

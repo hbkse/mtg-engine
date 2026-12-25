@@ -272,6 +272,25 @@ fn spells_paid_with_several_treasures_are_castable() {
     assert_castable(&s, "Craw Wurm");
 }
 
+/// Rule 601.2c: a legal choice of exactly twenty targets among forty is found
+/// without listing every one there is.
+#[test]
+fn many_exact_targets_among_many_are_found() {
+    use crate::cards::ids::MOUNTAIN;
+    let mut s = Scenario::new();
+    for _ in 0..40 {
+        s = s.permanent(
+            P1,
+            CardDefinition::creature_token("Goblin", &[], &["Goblin"], 1, 1),
+        );
+    }
+    let s = s.battlefield(P0, &[MOUNTAIN]).build();
+    let twenty = [TargetSpec::creature().exactly(Amount::Fixed(20))];
+    let source = s.find_on_battlefield(P0, &MOUNTAIN).unwrap();
+    let found = queries::first_legal_targets(&s, &twenty, P0, source, None, None);
+    assert_eq!(found.map(|targets| targets.len()), Some(20));
+}
+
 #[test]
 fn spells_with_exactly_n_targets_teamwork_or_two_cost_cards_are_castable() {
     let names = [
