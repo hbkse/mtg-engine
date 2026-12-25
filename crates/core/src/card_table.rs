@@ -411,6 +411,15 @@ pub fn apply_with_cards(
     }
 }
 
+/// Whether `what` (an ability, an effect) could itself add to or change the
+/// mana another object's mana ability makes, as `CardTable::adds_to_mana`
+/// says of definitions, and whether it speaks of adding mana at all.
+pub(crate) fn mana_said(what: &impl Serialize) -> (bool, bool) {
+    let mut walk = Walk::default();
+    let _ = what.serialize(&mut walk);
+    (walk.adds_to_mana_itself, walk.produces_mana)
+}
+
 /// The `serde` data model name `OracleId` serializes under, which
 /// [`Walk`] recognises.
 pub(crate) const ORACLE_ID: &str = "OracleId";
@@ -429,6 +438,10 @@ struct Walk {
     asks_damage: bool,
     asks_steps: bool,
     adds_to_mana: bool,
+    /// As `adds_to_mana`, apart from an effect that makes something add to
+    /// mana later (`DelayedAt::TapsForManaThisTurn`).
+    adds_to_mana_itself: bool,
+    produces_mana: bool,
     abilities: BTreeSet<&'static str>,
 }
 
@@ -449,10 +462,11 @@ impl Walk {
         // Any other effect that makes mana does it apart from the abilities
         // that pay for something: it's a spell, or it uses the stack
         // (605.1b, 605.5a, 605.5b).
-        self.adds_to_mana |= matches!(
-            variant,
-            "TapsForManaThisTurn" | "ColoredManaAdded" | "ManaAbilityResolved"
-        ) || variant.starts_with("TappedForMana");
+        let itself = matches!(variant, "ColoredManaAdded" | "ManaAbilityResolved")
+            || variant.starts_with("TappedForMana");
+        self.adds_to_mana_itself |= itself;
+        self.adds_to_mana |= itself || variant == "TapsForManaThisTurn";
+        self.produces_mana |= variant == "ProduceMana";
     }
 }
 

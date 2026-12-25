@@ -297,7 +297,6 @@ special-face-up-disguise = 表向きにする：変装{ $cost }
 ## Paying mana (queries::auto_payment).
 
 auto-pay-too-many-ways = 支払い方が多すぎる。マナ源を手動で選ぶこと
-auto-pay-no-way = 支払う方法がない
 
 ## Playing cards (queries::playable_cards).
 

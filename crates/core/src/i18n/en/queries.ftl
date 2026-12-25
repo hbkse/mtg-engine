@@ -323,7 +323,6 @@ special-face-up-disguise = Turn face up: disguise { $cost }
 ## Paying mana (queries::auto_payment).
 
 auto-pay-too-many-ways = too many ways to pay; choose mana sources by hand
-auto-pay-no-way = no way to pay
 
 ## Playing cards (queries::playable_cards).
 

@@ -3154,6 +3154,117 @@ pub(crate) fn tapped_for_mana(
     }
 }
 
+/// Something that may add mana as permanents are tapped for mana (rule
+/// 106.12a).
+pub(crate) struct AddsToTapping {
+    source: ObjectId,
+    controller: PlayerId,
+    /// Who must be the one tapping, if it says.
+    who: Option<crate::ability::Who>,
+    what: ObjectFilter,
+    /// The most mana it adds each time, if its text says.
+    most: Option<u32>,
+}
+
+/// All that could add to the mana of a mana ability as things stand; `None`
+/// when something could in a way that isn't just more mana for a tapped
+/// permanent (a replacement effect, 106.12b).
+pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
+    use crate::card_table::mana_said;
+    let _layers = s.layer_session();
+    let mut out = vec![];
+    for o in s.static_sources() {
+        for ability in s.ability_list(o.id).iter() {
+            let (adds, produces) = mana_said(ability);
+            if !adds {
+                continue;
+            }
+            // What a spell or ability that uses the stack makes happen
+            // hasn't happened (605.3b, 605.4a: only mana abilities resolve
+            // while something is paid for).
+            let t = match ability {
+                Ability::Triggered(t) if !produces || !mana_said(&t.trigger).0 => continue,
+                Ability::Activated(a) if !mana_said(&a.effect).1 => continue,
+                Ability::Triggered(t) => t,
+                _ => return None,
+            };
+            // Rule 603.2d: it may trigger additional times.
+            let times = 1 + doublers(s, o.id, None, None).len() as u32;
+            out.push(AddsToTapping {
+                source: o.id,
+                controller: o.controller,
+                who: None,
+                what: t.trigger.tapped_for_mana(o.chosen_color)?.what.clone(),
+                most: most_mana_added(&t.effect).map(|n| n * times),
+            });
+        }
+    }
+    for d in &s.delayed_triggers {
+        if let DelayedAt::TapsForManaThisTurn(taps) = &d.at {
+            out.push(AddsToTapping {
+                source: d.source,
+                controller: d.controller,
+                who: Some(taps.who),
+                what: taps.what.clone(),
+                most: most_mana_added(&d.effect),
+            });
+        } else if mana_said(d).0 {
+            return None;
+        }
+    }
+    let changes = |e: &crate::state::ContinuousEffect| mana_said(e).0;
+    (!s.continuous_effects.iter().any(changes)).then_some(out)
+}
+
+/// The most mana these add as `player` taps `source` for mana, if their text
+/// says; the conditions they may have aside.
+pub(crate) fn most_added_to_tapping(
+    s: &GameState,
+    adds: &[AddsToTapping],
+    player: PlayerId,
+    source: ObjectId,
+) -> Option<u32> {
+    adds.iter()
+        .filter(|a| {
+            let asker = Asker::new(a.controller, Some(a.source));
+            a.who
+                .is_none_or(|who| GameState::who_ok(who, player, a.controller))
+                && targets::matches_now_or_last_known(s, &a.what, source, asker)
+        })
+        .map(|a| a.most)
+        .sum()
+}
+
+/// The most mana `effect` adds to one player's pool, if its text says.
+fn most_mana_added(effect: &Effect) -> Option<u32> {
+    let fixed = |count: &crate::effect::Amount| match count {
+        crate::effect::Amount::Fixed(n) => u32::try_from(*n).ok(),
+        _ => None,
+    };
+    match effect {
+        Effect::ProduceMana { mana, .. } => match mana {
+            ManaProduce::Fixed(mana) => Some(mana.len() as u32),
+            ManaProduce::Choice { count, .. } => Some(*count),
+            ManaProduce::OneOfTypesProduced => Some(1),
+            ManaProduce::ChosenColor { count }
+            | ManaProduce::AnyCombination { count, .. }
+            | ManaProduce::AnyOfTypesProduced { count } => fixed(count),
+            _ => None,
+        },
+        Effect::ForEachPlayer { effect, .. } | Effect::Optional { effect } => {
+            most_mana_added(effect)
+        }
+        Effect::If {
+            then, otherwise, ..
+        } => {
+            let otherwise = otherwise.as_deref().map_or(Some(0), most_mana_added);
+            Some(most_mana_added(then)?.max(otherwise?))
+        }
+        Effect::Sequence(effects) => effects.iter().map(most_mana_added).sum(),
+        other => (!crate::card_table::mana_said(other).1).then_some(0),
+    }
+}
+
 /// Rule 605.1b: whether the triggered ability is a mana ability: no target,
 /// triggering from an activated mana ability or from mana being added, and
 /// able to add mana.

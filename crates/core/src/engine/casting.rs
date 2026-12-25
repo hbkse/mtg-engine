@@ -359,7 +359,7 @@ pub(crate) fn pay_from_pool_from(
         .mana_pool
         .pay_keeping(cost, x, &usable, &as_though, &keep)
         .map_err(|e| {
-            UNPAID.set(Some(crate::mana::ManaPool::fewest_to_pay(cost, x)));
+            note_unpaid(s, player, purpose, cost, x);
             InvalidAction::CannotPayCost {
                 reason: e.message(),
             }
@@ -367,18 +367,43 @@ pub(crate) fn pay_from_pool_from(
 }
 
 thread_local! {
-    /// The fewest mana that would pay the last cost a pool on this thread
-    /// couldn't pay (`with_unpaid`).
-    static UNPAID: std::cell::Cell<Option<u32>> = const { std::cell::Cell::new(None) };
+    /// The last cost a pool on this thread couldn't pay, while `with_unpaid`
+    /// asks for it.
+    static UNPAID: std::cell::RefCell<Option<crate::mana::UnpaidMana>> = const { std::cell::RefCell::new(None) };
+    static ASKS_UNPAID: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// `try_it`, and the fewest mana that would pay the cost it failed to pay
-/// from the mana pool, if that's how it failed: what tells the search for a
-/// payment how much mana is needed at least.
-pub(crate) fn with_unpaid<R>(try_it: impl FnOnce() -> R) -> (R, Option<u32>) {
-    UNPAID.set(None);
+/// Keeps for `with_unpaid` that `player`'s pool can't pay `cost`.
+fn note_unpaid(s: &GameState, player: PlayerId, purpose: PaymentPurpose, cost: &ManaCost, x: u32) {
+    if !ASKS_UNPAID.get() {
+        return;
+    }
+    // A source given up for its mana may be what restricts how mana is
+    // spent: then any mana may turn out to pay for anything.
+    let restricted = s
+        .player_statics(player)
+        .iter()
+        .any(|st| matches!(st, StaticAbility::SpendManaOnlyAsColorless { .. }));
+    let units: Vec<(ManaType, bool)> = ManaType::ALL
+        .into_iter()
+        .flat_map(|kind| [(kind, false), (kind, true)])
+        .collect();
+    let as_though = match restricted {
+        true => vec![[true; 6]; units.len()],
+        false => types_spendable_as(s, player, purpose, &units),
+    };
+    let as_though = units.into_iter().zip(as_though).collect();
+    UNPAID.replace(Some(crate::mana::UnpaidMana::new(cost, x, as_though)));
+}
+
+/// `try_it`, and the mana cost it failed to pay from the mana pool, if
+/// that's how it failed.
+pub(crate) fn with_unpaid<R>(try_it: impl FnOnce() -> R) -> (R, Option<crate::mana::UnpaidMana>) {
+    let asked = ASKS_UNPAID.replace(true);
+    let before = UNPAID.take();
     let tried = try_it();
-    (tried, UNPAID.take())
+    ASKS_UNPAID.set(asked);
+    (tried, UNPAID.replace(before))
 }
 
 /// Rules 601.3 / 601.3e: whether `player` could cast the card `id` as a
@@ -484,23 +509,35 @@ pub(crate) fn spendable_as_though(
     player: PlayerId,
     purpose: PaymentPurpose,
 ) -> Vec<[bool; 6]> {
-    let _layers = s.layer_session();
     let units = &s.player(player).mana_pool.units;
+    let units: Vec<(ManaType, bool)> = units.iter().map(|u| (u.kind, u.snow)).collect();
+    types_spendable_as(s, player, purpose, &units)
+}
+
+/// [`spendable_as_though`] for mana of these types, each with whether it's
+/// from a snow source.
+fn types_spendable_as(
+    s: &GameState,
+    player: PlayerId,
+    purpose: PaymentPurpose,
+    units: &[(ManaType, bool)],
+) -> Vec<[bool; 6]> {
+    let _layers = s.layer_session();
     // Rule 118.14: "mana of any type can be spent to cast that spell".
     let any_type = match purpose {
         PaymentPurpose::Spell(card) => s.any_mana_for_spell(player, card),
         _ => false,
     };
     let mut out = vec![[any_type; 6]; units.len()];
-    for (unit, types) in units.iter().zip(&mut out) {
-        types[unit.kind.index()] = true;
+    for ((kind, _), types) in units.iter().zip(&mut out) {
+        types[kind.index()] = true;
     }
     // The mana spent (`None`: any), what it counts as (`None`: any color),
     // and whether only mana from snow sources does.
     let mut allow =
         |mana: Option<ManaType>, as_color: Option<crate::mana::Color>, snow_only: bool| {
-            for (unit, types) in units.iter().zip(&mut out) {
-                if (snow_only && !unit.snow) || mana.is_some_and(|m| unit.kind != m) {
+            for ((kind, snow), types) in units.iter().zip(&mut out) {
+                if (snow_only && !snow) || mana.is_some_and(|m| *kind != m) {
                     continue;
                 }
                 for color in crate::mana::Color::ALL {
@@ -600,8 +637,8 @@ pub(crate) fn spendable_as_though(
         let StaticAbility::SpendManaOnlyAsColorless { except } = st else {
             continue;
         };
-        for (unit, types) in units.iter().zip(&mut out) {
-            if except.is_none_or(|c| unit.kind.color() != Some(c)) {
+        for ((kind, _), types) in units.iter().zip(&mut out) {
+            if except.is_none_or(|c| kind.color() != Some(c)) {
                 *types = [false; 6];
                 types[ManaType::Colorless.index()] = true;
             }

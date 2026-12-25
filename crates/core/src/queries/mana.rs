@@ -3,7 +3,6 @@
 //! which tries each candidate payment with `apply` itself.
 
 use super::abilities::{ManaOptionsPaidWith, mana_options_paid_with};
-use super::combinations;
 use super::costs::{CostChoice, CostChoiceKind, cost_choices, first_payment};
 use super::describe::describe_mana_ability;
 use crate::ability::{Ability, ActivatedAbility, Cost};
@@ -11,10 +10,11 @@ use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment}
 use crate::card::CardType;
 use crate::effect::{Effect, ManaProduce};
 use crate::engine::casting::objects_paid;
+use crate::engine::triggers::{adds_to_tapping, most_added_to_tapping};
 use crate::error::InvalidAction;
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
-use crate::mana::{ManaSymbol, ManaType};
+use crate::mana::{ManaSymbol, ManaType, MaySpend, UnpaidMana};
 use crate::state::GameState;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -1257,162 +1257,258 @@ fn find_mana_payment(
         with_sources(chosen, combos).expect("checked above")
     };
     // A spell's or ability's cost is determined before the mana abilities are
-    // activated (rules 601.2f-g / 602.2b), so sources that make less mana in all than it takes
-    // can't pay it, whichever they are.
-    let mut missing = unpaid.mana.unwrap_or(0);
-    let most: Vec<Option<u32>> = if missing > 0 && only_makes_what_it_says(state) {
-        let floating = state.player(player).mana_pool.units.len() as u32;
-        missing = missing.saturating_sub(floating);
-        (0..n)
-            .map(|i| match payer(i) {
-                None => most_mana(state, &sources[i]),
-                // Each pays for one mana at most.
-                Some(_) => Some(1),
-            })
-            .collect()
-    } else {
-        vec![None; n]
+    // activated (rules 601.2f-g / 602.2b), so sources whose mana can't pay it
+    // aren't tried. For each candidate, the mana each of its ways makes, if
+    // its text says so.
+    let cost = unpaid.mana.filter(|cost| cost.fewest() > 0);
+    let adds = match cost {
+        Some(_) if !only_makes_what_it_says(state) => adds_to_tapping(state),
+        _ => Some(vec![]),
     };
-    // The fewest sources that could make it, a permanent tapped once: fewer
-    // aren't tried. (If all of them can't, they're gone through for the
-    // reason to give.)
-    let mut each: Vec<u32> = vec![];
-    for i in 0..n {
-        let made = most[i].unwrap_or(u32::MAX);
-        match (0..i).find(|&j| taps[i].is_some() && taps[j] == taps[i]) {
-            Some(j) => {
-                let best = each[j].max(made);
-                each[j] = best;
-                each.push(0);
-            }
-            None => each.push(made),
-        }
-    }
-    each.sort_unstable_by(|a, b| b.cmp(a));
-    let fewest = each
-        .iter()
-        .scan(0u32, |sum, made| {
-            *sum = sum.saturating_add(*made);
-            Some(*sum)
+    let cost = cost.filter(|_| adds.is_some());
+    let adds = adds.unwrap_or_default();
+    let makes: Vec<Vec<Option<Vec<MaySpend>>>> = (0..n)
+        .map(|i| {
+            (0..options(i))
+                .map(|c| match (&cost, payer(i)) {
+                    (None, _) => None,
+                    (Some(cost), None) => {
+                        let mut made = mana_made(state, &sources[i], way(i, c), cost)?;
+                        if let Some(source) = taps[i] {
+                            let more = most_added_to_tapping(state, &adds, player, source)?;
+                            made.extend(vec![UnpaidMana::ANY; more as usize]);
+                        }
+                        Some(made)
+                    }
+                    // Each pays for one mana at most.
+                    (Some(_), Some(_)) => Some(vec![UnpaidMana::ANY]),
+                })
+                .collect()
         })
-        .position(|sum| sum >= missing)
-        .map_or(1, |i| i + 1);
-    let too_little = |combo: &[usize]| {
-        let made: Option<u32> = combo.iter().map(|&i| most[i]).sum();
-        made.is_some_and(|made| made < missing)
+        .collect();
+    // The mana of any of its ways at once.
+    let could_make: Vec<Option<Vec<MaySpend>>> = makes
+        .iter()
+        .map(|ways| {
+            let mut ways = ways.iter();
+            let first = ways.next()?.clone()?;
+            ways.try_fold(first, |all, way| Some(either(all, way.as_ref()?)))
+        })
+        .collect();
+    let floating: Vec<MaySpend> = cost.as_ref().map_or(vec![], |cost| {
+        let units = &state.player(player).mana_pool.units;
+        units
+            .iter()
+            .map(|u| cost.may_spend(u.kind, u.snow))
+            .collect()
+    });
+    // Whether these candidates, each in the way chosen, could make the mana.
+    let enough = |combo: &[usize], choices: &[usize]| {
+        let Some(cost) = &cost else {
+            return true;
+        };
+        let mut mana = floating.clone();
+        for (&i, &c) in combo.iter().zip(choices) {
+            match &makes[i][c] {
+                Some(made) => mana.extend(made),
+                None => return true,
+            }
+        }
+        cost.could_be_paid_with(&mana, &[], 0)
+    };
+    // Whether these candidates could with `more` of those after the last.
+    let could_be_enough = |combo: &[usize], more: usize| {
+        let Some(cost) = &cost else {
+            return true;
+        };
+        let mut mana = floating.clone();
+        for &i in combo {
+            match &could_make[i] {
+                Some(made) => mana.extend(made),
+                None => return true,
+            }
+        }
+        // What each of the others could make, a permanent tapped once.
+        let mut others: Vec<(Option<ObjectId>, Vec<MaySpend>)> = vec![];
+        for i in combo.last().map_or(0, |last| last + 1)..n {
+            if taps[i].is_some() && combo.iter().any(|&j| taps[j] == taps[i]) {
+                continue;
+            }
+            let Some(made) = &could_make[i] else {
+                return more > 0 || cost.could_be_paid_with(&mana, &[], 0);
+            };
+            let same =
+                |(tapped, _): &&mut (Option<ObjectId>, _)| tapped.is_some() && *tapped == taps[i];
+            match others.iter_mut().find(same) {
+                Some((_, other)) => *other = either(std::mem::take(other), made),
+                None => others.push((taps[i], made.clone())),
+            }
+        }
+        let mut most: Vec<usize> = others.iter().map(|(_, made)| made.len()).collect();
+        most.sort_unstable_by(|a, b| b.cmp(a));
+        let others: Vec<MaySpend> = others.into_iter().flat_map(|(_, made)| made).collect();
+        cost.could_be_paid_with(&mana, &others, most.iter().take(more).sum())
+    };
+    // Whether to go on with these candidates, `more` of those after the last
+    // to come.
+    let goes_on = |combo: &[usize], more: usize| {
+        let Some((&last, before)) = combo.split_last() else {
+            return could_be_enough(combo, more);
+        };
+        // A class's later members only with all its earlier ones.
+        if (0..last).any(|m| class[m] == class[last] && !before.contains(&m)) {
+            return false;
+        }
+        if taps[last].is_some() && before.iter().any(|&i| taps[i] == taps[last]) {
+            return false;
+        }
+        // A permanent's choice, once it's settled.
+        let choice = |a: usize| {
+            let group = &tapped_by_several[a];
+            match group.iter().position(|i| combo.contains(i)) {
+                Some(p) => Some(p + 1),
+                None => (more == 0 || group.iter().all(|&i| i <= last)).then_some(0),
+            }
+        };
+        (0..tapped_by_several.len()).all(|b| {
+            (0..b)
+                .rev()
+                .find(|&a| permanent_class[a] == permanent_class[b])
+                .and_then(|a| choice(a).zip(choice(b)))
+                .is_none_or(|(a, b)| a >= b)
+        }) && could_be_enough(combo, more)
     };
     // (No source at all was tried above.)
     let mut tried = 1;
-    let mut last_error = Some(unpaid.why);
-    // The payments passed over as too little since the last one that was
-    // tried and couldn't pay.
-    let mut passed_over: Vec<(Vec<usize>, Vec<usize>)> = vec![];
-    for k in fewest..=n {
-        for combo in combinations(n, k) {
-            // A class's later members only with all its earlier ones.
-            let canonical = combo.iter().all(|&i| {
-                (0..i)
-                    .filter(|&m| class[m] == class[i])
-                    .all(|m| combo.contains(&m))
-            });
-            let choice = |a: usize| {
-                tapped_by_several[a]
-                    .iter()
-                    .position(|i| combo.contains(i))
-                    .map_or(0, |p| p + 1)
-            };
-            let canonical = canonical
-                && (0..tapped_by_several.len()).all(|b| {
-                    (0..b)
-                        .rev()
-                        .find(|&a| permanent_class[a] == permanent_class[b])
-                        .is_none_or(|a| choice(a) >= choice(b))
-                });
-            if !canonical {
-                continue;
-            }
-            let taps_twice = combo.iter().enumerate().any(|(a, &i)| {
-                taps[i].is_some_and(|o| combo[a + 1..].iter().any(|&j| taps[j] == Some(o)))
-            });
-            if taps_twice {
-                continue;
-            }
-            // Every assignment of colors to the "any color" sources in
-            // `combo`; within a class, each source's at least the next one's
-            // (the first of its orderings the odometer below reaches).
-            let too_little = too_little(&combo);
-            let mut choices: Vec<usize> = vec![0; k];
-            loop {
+    let mut passed_over = 0;
+    let mut last_error = None;
+    let mut try_ways = |combo: &[usize]| {
+        // Every assignment of colors to the "any color" sources in
+        // `combo`; within a class, each source's at least the next one's
+        // (the first of its orderings the odometer below reaches).
+        let k = combo.len();
+        let mut choices: Vec<usize> = vec![0; k];
+        loop {
+            if enough(combo, &choices) {
                 tried += 1;
                 if tried > budget {
-                    return Err(NoPayment::NoneFound(tr!("auto-pay-too-many-ways")));
+                    return Some(Err(NoPayment::NoneFound(tr!("auto-pay-too-many-ways"))));
                 }
-                if too_little {
-                    passed_over.push((combo.clone(), choices.clone()));
-                } else {
-                    let candidate = paying(&combo, &choices);
-                    match crate::apply(state, candidate.clone(), &ApplyFlags::NONE) {
-                        Ok(_) => return Ok(candidate),
-                        Err(
-                            e @ (InvalidAction::CannotPayCost { .. }
-                            | InvalidAction::AlreadyTapped { .. }),
-                        ) => {
-                            last_error = Some(e);
-                            passed_over.clear();
-                        }
-                        // Without sources the only problem was the payment, so
-                        // it's one of these that can't be activated (a creature
-                        // that came under your control this turn, 302.6).
-                        Err(_) => {}
-                    }
+                let candidate = paying(combo, &choices);
+                match crate::apply(state, candidate.clone(), &ApplyFlags::NONE) {
+                    Ok(_) => return Some(Ok(candidate)),
+                    Err(
+                        e @ (InvalidAction::CannotPayCost { .. }
+                        | InvalidAction::AlreadyTapped { .. }),
+                    ) => last_error = Some(e),
+                    // Without sources the only problem was the payment, so
+                    // it's one of these that can't be activated (a creature
+                    // that came under your control this turn, 302.6).
+                    Err(_) => {}
                 }
-                // Next color assignment (odometer over each source's options).
-                let mut j = 0;
-                while j < k {
-                    let n = options(combo[j]);
-                    choices[j] += 1;
-                    if choices[j] < n {
-                        break;
-                    }
-                    choices[j] = 0;
-                    j += 1;
-                }
-                if j == k {
-                    break;
-                }
-                // The positions below restart at the least each may take:
-                // the most any later source of its class has.
-                for p in (0..j).rev() {
-                    choices[p] = (p + 1..k)
-                        .filter(|&q| class[combo[q]] == class[combo[p]])
-                        .map(|q| choices[q])
-                        .max()
-                        .unwrap_or(0);
+            } else {
+                passed_over += 1;
+                if passed_over > budget * PASSED_OVER_PER_TRY {
+                    return Some(Err(NoPayment::NoneFound(tr!("auto-pay-too-many-ways"))));
                 }
             }
+            // Next color assignment (odometer over each source's options).
+            let mut j = 0;
+            while j < k {
+                let n = options(combo[j]);
+                choices[j] += 1;
+                if choices[j] < n {
+                    break;
+                }
+                choices[j] = 0;
+                j += 1;
+            }
+            if j == k {
+                return None;
+            }
+            // The positions below restart at the least each may take:
+            // the most any later source of its class has.
+            for p in (0..j).rev() {
+                choices[p] = (p + 1..k)
+                    .filter(|&q| class[combo[q]] == class[combo[p]])
+                    .map(|q| choices[q])
+                    .max()
+                    .unwrap_or(0);
+            }
+        }
+    };
+    for k in 1..=n {
+        if let Some(found) = first_combination(n, k, &goes_on, &mut try_ways) {
+            return found;
         }
     }
-    // The reason to give is the last one's.
-    for (combo, choices) in passed_over.iter().rev() {
-        if let Err(
-            e @ (InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. }),
-        ) = crate::apply(state, paying(combo, choices), &ApplyFlags::NONE)
-        {
-            last_error = Some(e);
-            break;
+    // The reason to give is that of everything at once: each source, a
+    // permanent tapped by several of them for the last of those.
+    let all: Vec<usize> = (0..n)
+        .filter(|&i| taps[i].is_none() || (i + 1..n).all(|j| taps[j] != taps[i]))
+        .collect();
+    let last_ways: Vec<usize> = all.iter().map(|&i| options(i) - 1).collect();
+    let last_error = match crate::apply(state, paying(&all, &last_ways), &ApplyFlags::NONE) {
+        Err(e @ (InvalidAction::CannotPayCost { .. } | InvalidAction::AlreadyTapped { .. })) => e,
+        _ => last_error.unwrap_or(unpaid.why),
+    };
+    Err(NoPayment::NoneFound(last_error.to_string()))
+}
+
+/// How many payments [`find_mana_payment`] may pass over for their mana for
+/// each one it may try.
+const PASSED_OVER_PER_TRY: usize = 20;
+
+/// What `visit` first finds among the `k`-element subsets of `0..n`, in
+/// lexicographic order. `goes_on` says whether any subset that begins with
+/// these is to be visited, given how many more it has.
+fn first_combination<T>(
+    n: usize,
+    k: usize,
+    goes_on: &dyn Fn(&[usize], usize) -> bool,
+    visit: &mut dyn FnMut(&[usize]) -> Option<T>,
+) -> Option<T> {
+    fn extend<T>(
+        combo: &mut Vec<usize>,
+        n: usize,
+        more: usize,
+        goes_on: &dyn Fn(&[usize], usize) -> bool,
+        visit: &mut dyn FnMut(&[usize]) -> Option<T>,
+    ) -> Option<T> {
+        if !goes_on(combo, more) {
+            return None;
         }
+        if more == 0 {
+            return visit(combo);
+        }
+        let next = combo.last().map_or(0, |last| last + 1);
+        for i in next..=n - more {
+            combo.push(i);
+            let found = extend(combo, n, more - 1, goes_on, visit);
+            combo.pop();
+            if found.is_some() {
+                return found;
+            }
+        }
+        None
     }
-    Err(NoPayment::NoneFound(
-        last_error.map_or_else(|| tr!("auto-pay-no-way"), |e| e.to_string()),
-    ))
+    extend(&mut Vec::with_capacity(k), n, k, goes_on, visit)
+}
+
+/// The mana of `a` or of `b`, whichever is needed.
+fn either(mut a: Vec<MaySpend>, b: &[MaySpend]) -> Vec<MaySpend> {
+    a.resize(a.len().max(b.len()), 0);
+    for (a, b) in a.iter_mut().zip(b) {
+        *a |= b;
+    }
+    a
 }
 
 /// Why an action that names no mana source couldn't be paid for.
 struct Unpaid {
     why: InvalidAction,
-    /// The least mana that would pay the spell's or ability's cost, when
-    /// that's what is missing.
-    mana: Option<u32>,
+    /// The spell's or ability's mana cost, when that's what is missing.
+    mana: Option<UnpaidMana>,
 }
 
 /// Tries `action`, which names no mana source: `None` if it needs none, the
@@ -1441,10 +1537,15 @@ fn without_sources(state: &GameState, action: &GameAction) -> Result<Option<Unpa
     Ok(Some(Unpaid { why, mana }))
 }
 
-/// Whether every mana ability in this game makes just the mana it says:
-/// nothing any card does adds to it or changes it.
+/// Whether every mana ability in this game makes just the mana it says, now
+/// and later: nothing any card does adds to it or changes it.
 fn only_makes_what_it_says(state: &GameState) -> bool {
-    !state.card_table.adds_to_mana() && state.static_sources().all(|o| in_table(state, o))
+    let adds_none = |o: &crate::object::GameObject| {
+        let id = o.card.oracle_id.as_ref();
+        id.is_some_and(|id| state.card_table.contains(id))
+            || !crate::card_table::mana_said(&*o.card).0
+    };
+    !state.card_table.adds_to_mana() && state.static_sources().all(adds_none)
 }
 
 /// Whether the game's card table has the definition `o` comes from (a token
@@ -1454,20 +1555,28 @@ pub(super) fn in_table(state: &GameState, o: &crate::object::GameObject) -> bool
     o.card.is_token || id.is_some_and(|id| state.card_table.contains(id))
 }
 
-/// The most mana activating `m` once adds, if its text says a number.
-fn most_mana(state: &GameState, m: &ManaSourceOption) -> Option<u32> {
+/// The mana activating `m` once in this way adds, as what it may be spent
+/// as to pay `cost`, if its text says.
+fn mana_made(
+    state: &GameState,
+    m: &ManaSourceOption,
+    way: &ManaWay,
+    cost: &UnpaidMana,
+) -> Option<Vec<MaySpend>> {
     let abilities = state.ability_list(m.object);
     let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
         return None;
     };
-    match &a.effect {
-        Effect::ProduceMana { mana, .. } => match mana {
-            ManaProduce::Fixed(mana) => Some(mana.len() as u32),
-            ManaProduce::Choice { count, .. } => Some(*count),
-            _ => None,
-        },
-        _ => None,
-    }
+    let Effect::ProduceMana { mana, .. } = &a.effect else {
+        return None;
+    };
+    let mana = match mana {
+        ManaProduce::Fixed(mana) => mana.clone(),
+        ManaProduce::Choice { count, .. } => vec![way.mana_choice?; *count as usize],
+        _ => return None,
+    };
+    let spent = mana.iter().map(|kind| cost.may_spend(*kind, m.snow));
+    Some(spent.collect())
 }
 
 /// Rules 118.9 / 601.2h: the sources whose mana alone may pay for a spell

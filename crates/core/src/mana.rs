@@ -1219,6 +1219,139 @@ impl ManaUnit {
     }
 }
 
+/// What one mana may pay for: the types it may be spent as (a bit each, by
+/// `ManaType::index`) and whether it comes from a snow source
+/// (`FROM_SNOW`).
+pub(crate) type MaySpend = u8;
+
+/// Rule 107.4h: the bit of `MaySpend` for mana from a snow source.
+const FROM_SNOW: MaySpend = 1 << 6;
+
+/// A mana cost a pool couldn't pay: what tells the search for a payment
+/// which mana could.
+pub(crate) struct UnpaidMana {
+    /// Rule 107.4e: the ways to pay it, one for each choice of its hybrid
+    /// symbols' halves: for each mana that can't be just any, what can pay
+    /// it, and how many can be any.
+    ways: Vec<(Vec<MaySpend>, usize)>,
+    /// Rule 609.4b: the types it may be spent as, for each type of mana and
+    /// whether it's from a snow source.
+    as_though: Vec<((ManaType, bool), [bool; 6])>,
+}
+
+impl UnpaidMana {
+    pub(crate) fn new(
+        cost: &ManaCost,
+        x: u32,
+        as_though: Vec<((ManaType, bool), [bool; 6])>,
+    ) -> Self {
+        let bit = |kind: ManaType| 1 << kind.index();
+        // As `ManaPool::pay_fixed` has them.
+        let way = |cost: ManaCost| {
+            let mut specific: Vec<MaySpend> = vec![];
+            for symbol in &cost.symbols {
+                if let ManaSymbol::OfX(mana) = symbol {
+                    let colors = mana.colors().into_iter().map(ManaType::from_color);
+                    specific.push(match mana.one_of_each {
+                        true => 0,
+                        false => colors.map(bit).sum(),
+                    });
+                }
+            }
+            let any = cost.generic() - specific.len() as u32 + x * cost.x_count();
+            for color in Color::ALL {
+                let mana = bit(ManaType::from_color(color));
+                specific.extend(vec![mana; cost.colored_requirement(color) as usize]);
+            }
+            let colorless = cost.colorless_requirement() as usize;
+            specific.extend(vec![bit(ManaType::Colorless); colorless]);
+            specific.extend(vec![FROM_SNOW; cost.snow_requirement() as usize]);
+            (specific, any as usize)
+        };
+        UnpaidMana {
+            ways: cost.hybrid_choices().into_iter().map(way).collect(),
+            as_though,
+        }
+    }
+
+    /// The fewest mana that would pay it, whatever their types.
+    pub(crate) fn fewest(&self) -> usize {
+        let of = |(specific, any): &(Vec<MaySpend>, usize)| specific.len() + any;
+        self.ways.iter().map(of).min().unwrap_or(0)
+    }
+
+    /// What a mana of this type may be spent as.
+    pub(crate) fn may_spend(&self, kind: ManaType, snow: bool) -> MaySpend {
+        let types = self.as_though.iter().find(|(m, _)| *m == (kind, snow));
+        let types = types.map_or([true; 6], |(_, types)| *types);
+        let bits = (0..6).filter(|i| types[*i]).map(|i| 1 << i);
+        bits.sum::<MaySpend>() | if snow { FROM_SNOW } else { 0 }
+    }
+
+    /// Any mana at all.
+    pub(crate) const ANY: MaySpend = MaySpend::MAX;
+
+    /// Whether all of `mana` with at most `more` of `others` could pay it
+    /// (what's left over stays in the pool).
+    pub(crate) fn could_be_paid_with(
+        &self,
+        mana: &[MaySpend],
+        others: &[MaySpend],
+        more: usize,
+    ) -> bool {
+        self.ways.iter().any(|(specific, any)| {
+            // Each mana of the cost takes a unit that can pay it, those
+            // taken so far rearranged when none is left (augmenting paths).
+            // A unit once taken stays taken, so what `mana` can't pay takes
+            // that many of the others and no more.
+            let mut payer_of: Vec<Option<usize>> = vec![None; mana.len() + others.len()];
+            let mut paid = vec![false; specific.len()];
+            let unit = |i: usize| match i.checked_sub(mana.len()) {
+                None => mana[i],
+                Some(i) => others[i],
+            };
+            fn take(
+                need: usize,
+                units: usize,
+                pays: &dyn Fn(usize, usize) -> bool,
+                seen: &mut [bool],
+                payer_of: &mut [Option<usize>],
+            ) -> bool {
+                for i in 0..units {
+                    if seen[i] || !pays(i, need) {
+                        continue;
+                    }
+                    seen[i] = true;
+                    if payer_of[i].is_none_or(|other| take(other, units, pays, seen, payer_of)) {
+                        payer_of[i] = Some(need);
+                        return true;
+                    }
+                }
+                false
+            }
+            let pays = |i: usize, need: usize| unit(i) & specific[need] != 0;
+            for (need, paid) in paid.iter_mut().enumerate() {
+                let mut seen = vec![false; mana.len()];
+                *paid = take(need, mana.len(), &pays, &mut seen, &mut payer_of);
+            }
+            let by_mana = paid.iter().filter(|p| **p).count();
+            let generic_by_mana = (mana.len() - by_mana).min(*any);
+            let rest = specific.len() + any - by_mana - generic_by_mana;
+            if rest == 0 {
+                return true;
+            }
+            if rest > more || rest > others.len() {
+                return false;
+            }
+            let all = mana.len() + others.len();
+            (0..specific.len()).filter(|i| !paid[*i]).all(|need| {
+                let mut seen = vec![false; all];
+                take(need, all, &pays, &mut seen, &mut payer_of)
+            })
+        })
+    }
+}
+
 /// The mana that paid a cost (rule 601.2h).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManaPaid {
@@ -1378,16 +1511,6 @@ impl ManaPool {
             }
         }
         short.unwrap_or(last)
-    }
-
-    /// The fewest mana that pay `cost` with this X, whatever their types:
-    /// rule 107.4e: a monocolored hybrid symbol takes one or two.
-    pub(crate) fn fewest_to_pay(cost: &ManaCost, x: u32) -> u32 {
-        cost.hybrid_choices()
-            .iter()
-            .map(|c| c.mana_value() + x * c.x_count())
-            .min()
-            .unwrap_or(0)
     }
 
     /// Removes the units at these indices, each with whether it pays for X.
