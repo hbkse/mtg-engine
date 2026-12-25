@@ -505,7 +505,15 @@ pub fn activation_action(
     object: ObjectId,
     ability: usize,
 ) -> Option<GameAction> {
-    let id = object;
+    i18n::without_words(|| activation(state, player, object, ability))
+}
+
+fn activation(
+    state: &GameState,
+    player: PlayerId,
+    id: ObjectId,
+    ability: usize,
+) -> Option<GameAction> {
     let abilities = state.ability_list(id);
     let form = activated_form_of(state, id, abilities.get(ability))?;
     // Rule 107.3c: an X the text defines isn't announced.
@@ -665,6 +673,9 @@ pub(crate) fn mode_labels(
     text: Option<&str>,
     modes: &[crate::ability::SpellMode],
 ) -> Vec<String> {
+    if i18n::wordless() {
+        return vec![String::new(); modes.len()];
+    }
     fn mode_line(line: &str) -> Option<String> {
         let line = line.trim();
         if let Some(rest) = line.strip_prefix('•') {

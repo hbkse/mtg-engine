@@ -829,16 +829,19 @@ enum Way {
 /// Adventure or Omen, as a modal double-faced card's back face, as that
 /// half of a split card (rule 709.3), or prototyped (719.3).
 fn castable(state: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
-    castable_as_is(state, id, way).or_else(|| {
-        // Rule 601.3: by another permission than the one it's cast by with
-        // none named (one that makes it cost less).
-        let player = caster(state, id);
-        super::permissions_to_name(state, player, id, way == Way::BackFace)
-            .into_iter()
-            .find_map(|source| {
-                castable_as_is(&super::played_by(state, player, id, source), id, way)
-            })
-    })
+    let any = || {
+        castable_as_is(state, id, way).or_else(|| {
+            // Rule 601.3: by another permission than the one it's cast by with
+            // none named (one that makes it cost less).
+            let player = caster(state, id);
+            super::permissions_to_name(state, player, id, way == Way::BackFace)
+                .into_iter()
+                .find_map(|source| {
+                    castable_as_is(&super::played_by(state, player, id, source), id, way)
+                })
+        })
+    };
+    crate::i18n::without_words(any)
 }
 
 /// [`castable`] by the permission the state names, if any, else the one the

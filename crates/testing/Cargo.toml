@@ -17,12 +17,12 @@ doctest = false
 # program supplies the registry's compiled cards: the store in the card
 # suite (`mtg-engine-cards`), the fixtures in the engine suite.
 mtg-engine-core = { path = "../core", features = ["linked-cards"] }
+serde.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
 # The puzzle solver's own rules (`solver.rs`).
 mtg-engine-solver = { path = "../solver" }
 schemars.workspace = true
-serde.workspace = true
 # Keeps the generated schema's fields in declaration order (the schema test).
 serde_json = { version = "1", features = ["preserve_order"] }

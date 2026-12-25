@@ -129,6 +129,9 @@ pub(crate) fn energy_symbols(n: u32) -> String {
 
 /// A cost paid as an effect resolves, in words ("Get 5 poison counters").
 pub fn describe_resolution_cost(cost: &crate::effect::ResolutionCost) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     use crate::effect::ResolutionCost as C;
     match cost {
         C::Mana { mana, life: 0 } => tr!("resolution-pay-mana", mana = mana.to_string()),
@@ -274,6 +277,9 @@ pub fn describe_door_option(state: &GameState, e: &Effect) -> Option<String> {
 /// One option of a "your choice of" effect: a keyword it grants by name,
 /// anything else in its compact form.
 pub fn describe_option(e: &Effect) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     use crate::state::ContinuousEffectKind as K;
     match e {
         Effect::Continuous {
@@ -386,6 +392,9 @@ fn with_another(another: bool, plural: bool, phrase: String) -> String {
 
 /// "permanent", "Elf creature you control", "another creature".
 pub fn describe_filter(f: &ObjectFilter) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     let (another, words) = filter_phrase(f, Phrase::default());
     with_another(another, false, words)
 }
@@ -393,6 +402,9 @@ pub fn describe_filter(f: &ObjectFilter) -> String {
 /// `f` with an indefinite article, as a cost or choice names one object:
 /// "a creature", "an artifact you control", "another creature".
 pub fn describe_filter_a(f: &ObjectFilter) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     let (another, words) = filter_phrase(f, Phrase::default());
     if another {
         return with_another(true, false, words);
@@ -431,6 +443,9 @@ fn starts_with_vowel(words: &str) -> &'static str {
 /// `f` in the plural ("creatures you control", "other creatures",
 /// "creature cards in graveyards").
 pub fn describe_filter_plural(f: &ObjectFilter) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     let (another, words) = filter_phrase(
         f,
         Phrase {
@@ -1079,6 +1094,9 @@ fn excepted_quality(f: &ObjectFilter, alts: &[ObjectFilter]) -> Option<Predicate
 }
 
 pub fn describe_target_filter(filter: &TargetFilter) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     target_filter_phrase(filter, false).1
 }
 
@@ -1219,6 +1237,9 @@ pub fn describe_spec_prompt(spec: &TargetSpec, count: Option<u32>) -> String {
 /// [`describe_spec`], or with `prompt` [`describe_spec_prompt`] with that
 /// count.
 fn spec_phrase(spec: &TargetSpec, prompt: Option<Option<u32>>) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     let divided = spec.divided_total();
     let plural = divided.is_some() || spec.max_count.is_some() || spec.any_number;
     let (another, what) = match (&spec.filter, prompt) {
@@ -1278,6 +1299,9 @@ fn spec_phrase(spec: &TargetSpec, prompt: Option<Option<u32>>) -> String {
 }
 
 pub fn describe_together(t: &Together) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     match t {
         Together::TotalManaValueAtMost(Amount::Fixed(n)) => {
             tr!("together-total-mana-value-at-most", value = *n)
@@ -1337,10 +1361,16 @@ pub fn describe_together(t: &Together) -> String {
 
 /// Costs in words, joined by commas ("{T}, Sacrifice this").
 pub fn costs_list(costs: &[Cost]) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     comma_list(costs.iter().map(describe_cost).collect())
 }
 
 pub fn describe_ability(a: &Ability) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     match a {
         Ability::Keyword(k) => capitalized(&keyword_name(k)),
         Ability::Kicker(c) => tr!("ability-kicker", cost = c.to_string()),
@@ -1573,6 +1603,9 @@ pub fn describe_ability(a: &Ability) -> String {
 
 /// A cost in words ("{T}", "Sacrifice a creature", "Pay 2 life").
 pub fn describe_cost(c: &Cost) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     match c {
         Cost::Tap => tr!("cost-tap-symbol"),
         Cost::Untap => tr!("cost-untap-symbol"),
@@ -1953,6 +1986,9 @@ fn first_letter(text: &str) -> Option<usize> {
 /// A mana ability in words: the oracle text the card gives it, or its
 /// costs and the mana it adds ("{T}: Add {G}.").
 pub fn describe_mana_ability(a: &ActivatedAbility) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     if let Some(text) = &a.text {
         return i18n::card_text(text);
     }
@@ -2098,6 +2134,9 @@ fn only_notes(e: &Effect) -> bool {
 /// common effects spelled out, any other generically. A best effort, not a
 /// full rendering of the effect.
 pub fn describe_effect(e: &Effect) -> String {
+    if i18n::wordless() {
+        return String::new();
+    }
     use crate::state::ContinuousEffectKind as K;
     match e {
         Effect::Sequence(v) if v.is_empty() => tr!("effect-nothing"),

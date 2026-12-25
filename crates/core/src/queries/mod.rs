@@ -68,6 +68,8 @@
 //! - [`stack`]: [`stack_view`], each spell and ability on the stack with
 //!   its card, name, text and targets in the reader's language.
 //! - [`describe`]: values in words, for labels.
+//! - [`without_words`]: any of these without the words, for a caller that
+//!   reads only the rest.
 //!
 //! The JavaScript bindings (`wasm/`) are a JSON layer over these and
 //! `apply`: a client question is answered here, never in the bindings.
@@ -90,6 +92,7 @@ pub mod stack;
 pub mod targets;
 pub mod view;
 
+pub use crate::i18n::without_words;
 pub use crate::state::DecisionDescription;
 pub use abilities::{
     AbilityInfo, AbilityKind, AbilityModeInfo, ManaOptionsPaidWith, abilities, abilities_for,

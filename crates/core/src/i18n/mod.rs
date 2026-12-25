@@ -456,6 +456,30 @@ pub fn current() -> Language {
         .unwrap_or_else(Language::english)
 }
 
+thread_local! {
+    static WORDLESS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs `f` putting nothing in words: every message, name and card text it
+/// asks for is empty. For a caller that reads only the rest of an answer (a
+/// search through many positions): the words are most of the work of some
+/// queries. Everything else in the answer is the same.
+pub fn without_words<R>(f: impl FnOnce() -> R) -> R {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            WORDLESS.set(self.0);
+        }
+    }
+    let _restore = Restore(WORDLESS.replace(true));
+    f()
+}
+
+/// Whether it's within [`without_words`].
+pub(crate) fn wordless() -> bool {
+    WORDLESS.get()
+}
+
 /// Runs `f` with this thread's catalog, if a language is set.
 fn with_catalog<R>(f: impl FnOnce(Option<&Catalog>) -> R) -> R {
     CURRENT.with(|c| {
@@ -489,6 +513,9 @@ pub fn message(key: &str, args: &[(&str, Arg)]) -> String {
 /// `None` when English has no such message either: for a message whose id
 /// is made from data (a named counter's).
 pub fn try_message(key: &str, args: &[(&str, Arg)]) -> Option<String> {
+    if wordless() {
+        return Some(String::new());
+    }
     // Values first: rendering one may render messages itself.
     let mut fluent = FluentArgs::new();
     for (name, value) in args {
@@ -542,6 +569,9 @@ const ENGINE_NAMES: &[(&str, &str)] = &[
 /// message, or for a token named by its subtypes (rule 111.4: "Goblin
 /// Soldier Token"), those subtypes in the language and its word for "Token".
 pub fn card_name(english: &str) -> String {
+    if wordless() {
+        return String::new();
+    }
     if let Some((_, key)) = ENGINE_NAMES.iter().find(|(name, _)| *name == english) {
         return message(key, &[]);
     }
@@ -593,6 +623,9 @@ fn subtype_words(english: &str) -> Option<String> {
 /// player is shown as it is; the engine's default names ("Player 1",
 /// `GameConfig::two_player`, `Scenario`) in the language's words.
 pub fn player_name(name: &str) -> String {
+    if wordless() {
+        return String::new();
+    }
     match name
         .strip_prefix("Player ")
         .and_then(|n| n.parse::<u32>().ok())
@@ -609,6 +642,9 @@ pub fn player_name(name: &str) -> String {
 /// translation, or each line's when it spans several; English when the
 /// pack lacks any of it.
 pub fn card_text(english: &str) -> String {
+    if wordless() {
+        return String::new();
+    }
     with_catalog(|catalog| {
         let text = catalog
             .and_then(|c| translate_text(&c.cards.text, english))
@@ -631,6 +667,9 @@ fn translate_text(map: &HashMap<String, String>, english: &str) -> Option<String
 /// A subtype (in English, "Elf"), or several in a row ("Goblin Soldier"),
 /// in this thread's language.
 pub fn subtype(english: &str) -> String {
+    if wordless() {
+        return String::new();
+    }
     if english.contains(' ')
         && let Some(words) = subtype_words(english)
     {
@@ -648,6 +687,9 @@ pub fn subtype(english: &str) -> String {
 /// A card's type line (in English, "Creature — Elf Druid") in this
 /// thread's language: as a card printed it, else English.
 pub fn type_line(english: &str) -> String {
+    if wordless() {
+        return String::new();
+    }
     with_catalog(|catalog| {
         let line = catalog
             .and_then(|c| c.cards.type_lines.get(english))

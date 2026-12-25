@@ -95,3 +95,38 @@ pub fn face_down_craghorn(lands: usize) -> (GameState, ObjectId) {
     assert!(s.object(face_down).unwrap().face_down);
     (s, face_down)
 }
+
+/// Checks that `query` gives the same `without_words`: only the words are
+/// gone (a text left out, or empty but for symbols and punctuation).
+pub fn check_without_words<T: serde::Serialize>(
+    what: &str,
+    query: impl Fn() -> T,
+) -> Result<(), String> {
+    use serde_json::Value;
+    fn differ(with: &Value, without: &Value, at: &str) -> Option<String> {
+        // "{2}{R}" is what a cost is, not a word.
+        let word_left = |s: &str| {
+            let outside = s.split('{').filter_map(|p| p.split('}').next_back());
+            outside.flat_map(str::chars).any(char::is_alphabetic)
+        };
+        match (with, without) {
+            (Value::String(a), Value::String(b)) if a == b || !word_left(b) => None,
+            (Value::String(_), Value::Null) => None,
+            (Value::Array(a), Value::Array(b)) if a.len() == b.len() => a
+                .iter()
+                .zip(b)
+                .enumerate()
+                .find_map(|(i, (a, b))| differ(a, b, &format!("{at}[{i}]"))),
+            (Value::Object(a), Value::Object(b)) if b.keys().all(|k| a.contains_key(k)) => {
+                a.iter().find_map(|(k, a)| {
+                    differ(a, b.get(k).unwrap_or(&Value::Null), &format!("{at}.{k}"))
+                })
+            }
+            (a, b) if a == b => None,
+            (a, b) => Some(format!("{at} is {b} without words, {a} with them")),
+        }
+    }
+    let json = |x: T| serde_json::to_value(x).expect("JSON");
+    let without = json(queries::without_words(&query));
+    differ(&json(query()), &without, what).map_or(Ok(()), Err)
+}

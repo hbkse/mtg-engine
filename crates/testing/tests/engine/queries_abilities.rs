@@ -861,3 +861,29 @@ fn many_lands_pay_in_a_game_with_other_mana() {
     let invoker = s.find_on_battlefield_named(P0, "Invoker").unwrap();
     assert!(queries::activation_action(&s, P0, invoker, 0).is_some());
 }
+
+/// `without_words`: an answer without its words is the same otherwise, and
+/// the words are back after it.
+#[test]
+fn an_answer_without_its_words() {
+    let s = Scenario::new()
+        .hand(P0, &[LIGHTNING_BOLT])
+        .battlefield(
+            P0,
+            &named_all(&["Sidisi, Regent of the Mire", "Grizzly Bears"]),
+        )
+        .build();
+    let sidisi = on_battlefield(&s, "Sidisi, Regent of the Mire");
+    let with = queries::abilities(&s, sidisi, None);
+    let without = queries::without_words(|| queries::abilities(&s, sidisi, None));
+    assert_eq!((with.len(), without.len()), (1, 1));
+    assert!(!with[0].label.is_empty() && !with[0].costs[0].description.is_empty());
+    assert!(without[0].label.is_empty() && without[0].costs[0].description.is_empty());
+    assert_eq!(with[0].costs[0].candidates, without[0].costs[0].candidates);
+    check_without_words("abilities", || queries::abilities(&s, sidisi, None)).unwrap();
+    let bolt = s.player(P0).hand[0];
+    check_without_words("cast_info", || queries::cast_info(&s, bolt, false)).unwrap();
+    let query = TargetQuery::spell(bolt);
+    check_without_words("targets", || queries::target_options(&s, P0, &query)).unwrap();
+    assert_eq!(queries::abilities(&s, sidisi, None), with);
+}

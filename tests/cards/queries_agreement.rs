@@ -37,6 +37,8 @@
 //!   `can_cast` / `can_activate` say no, the simplest action (the first
 //!   legal targets of the engine's own specs, no optional cost, mana from
 //!   the pool or the lands) is refused, and so is the client's.
+//! - **The words change nothing else.** `cast_info` and `abilities` give the
+//!   same `without_words`, but for the words.
 //! - **Every word is from the catalog.** Under the pseudo-language,
 //!   `board_view`, `effects_view` and `stack_view` give only whole
 //!   messages and cards' own words, for the sandboxes, with the cast spell
@@ -45,6 +47,7 @@
 //! A disagreement fails the test with the card and what disagreed.
 
 use crate::common::*;
+use crate::queries_common::check_without_words;
 
 use mtg_engine::cards::ids::*;
 
@@ -1142,6 +1145,10 @@ fn check_cast(
         return;
     };
     let where_ = format!("{}, {place:?}", if rich { "rich" } else { "lean" });
+    if let CardToPlay::Object(id) = id {
+        let what = format!("{name} ({where_}): cast_info");
+        out.extend(check_without_words(&what, || queries::cast_info(&s, id, false)).err());
+    }
     // `playable_lands` lists the card exactly when `apply` lets it be played
     // as a land, and every land it lists is accepted.
     // (by each face: rule 712.9, a modal double-faced card's back face).
@@ -1442,6 +1449,8 @@ fn check_abilities(
             | Place::HandGranted => s.find_in_hand(P0, card),
         };
         let Some(id) = id else { continue };
+        let what = format!("{name} ({where_}, {place:?}): abilities");
+        out.extend(check_without_words(&what, || queries::abilities(&s, id, None)).err());
         for info in queries::abilities(&s, id, None) {
             let works_here = match place {
                 Place::Battlefield => !info.from_hand && !info.from_graveyard,
