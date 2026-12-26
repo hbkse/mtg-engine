@@ -405,7 +405,7 @@ fn main() {
         if args.iter().any(|a| a == "--check-moves") {
             // Each stored step must be among the moves generated (the state
             // it leads to is a successor's).
-            let mut probe = Search::new(start.clone(), Options::default());
+            let probe = Search::new(start.clone(), Options::default());
             let mut checked_exact = 0;
             let mut checked_loose = 0;
             for (i, line) in puzzle.solutions.iter().enumerate() {

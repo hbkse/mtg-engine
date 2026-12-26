@@ -510,7 +510,7 @@ impl Search {
 
     /// The keys keep what was looked up too, and the search starts over:
     /// what it settled so far may be of states that only seemed the same.
-    fn widen(&mut self) {
+    pub fn widen(&mut self) {
         let sh = &mut self.shared;
         let more = std::mem::take(sh.left_out.get_mut().expect("left out"));
         sh.position.keep = sh.position.keep.with(more);
@@ -542,7 +542,7 @@ impl Search {
     /// Every state the player can reach from `s` in one move (with the
     /// trigger orders and replacement orders that go with it), and the
     /// steps that get there: what the search expands `s` into.
-    pub fn successors(&mut self, s: &GameState) -> Vec<(Vec<LineStep>, GameState)> {
+    pub fn successors(&self, s: &GameState) -> Vec<(Vec<LineStep>, GameState)> {
         let mut w = Worker::new(&self.shared, 0);
         let mut gaps = Gaps::default();
         let watch = self.shared.watch(s);
@@ -558,6 +558,45 @@ impl Search {
             }
         }
         out
+    }
+
+    /// The key `s` has in this search: for a caller that goes through the
+    /// positions itself, with [`Self::follow`].
+    pub fn key(&self, s: &GameState) -> Key {
+        self.shared.key(s)
+    }
+
+    /// The states `make` gives, which follow from `s` ([`Self::successors`],
+    /// or a step the caller takes with the engine), each with its key.
+    ///
+    /// Two states with one key have the same futures, so a caller that goes
+    /// through all of them needs only one of the two, as `run` does. That
+    /// holds while [`Self::fell_short`] is false: once `make` has looked at
+    /// something the keys leave out, the caller has to start over.
+    /// A thread that calls this begins with `Lookups::begin`.
+    pub fn follow<T>(
+        &self,
+        s: &GameState,
+        make: impl FnOnce() -> Vec<(T, GameState)>,
+    ) -> Vec<(T, GameState, Key)> {
+        let watch = self.shared.watch(s);
+        Lookups::watch(&watch);
+        let made = make();
+        self.shared.noted();
+        made.into_iter()
+            .map(|(what, next)| {
+                let (k, _) = self.shared.next_key(&watch, &next);
+                self.shared.check_fetched(&next);
+                (what, next, k)
+            })
+            .collect()
+    }
+
+    /// Whether something looked at what the keys leave out: then those given
+    /// so far don't count, and the caller does [`Self::widen`] and starts
+    /// over.
+    pub fn fell_short(&self) -> bool {
+        self.shared.widen.load(Ordering::Relaxed)
     }
 
     /// `run`, keeping what the search settled about each state.

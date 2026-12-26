@@ -27,6 +27,11 @@
 //! worker on the calling thread, with a node budget (`max_nodes`) and
 //! `time_limit: Duration::MAX`.
 //!
+//! To go through every position by another measure than winning (the most
+//! damage, say), take the moves from [`Search::successors`] and the keys
+//! from [`Search::follow`]: they tell positions apart as the search does.
+//! [`canon::key`] tells apart many that have the same future.
+//!
 //! # Modules
 //!
 //! - [`play`]: the client's play loop: `act` (apply with the opponent auto-passing, then

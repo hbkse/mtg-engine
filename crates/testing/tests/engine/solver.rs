@@ -1,13 +1,15 @@
 //! The puzzle solver (`mtg_engine_solver`) on small positions: the moves it
 //! tries and the opponent it plays against.
 
+use std::collections::BTreeSet;
+
 use crate::cards::ids::*;
 use crate::common::*;
 use mtg_engine::lookups::{Kinds, Lookups};
 use mtg_engine::queries::TargetQuery;
 use mtg_engine::*;
 use mtg_engine_solver::blocking::sensible_assignment;
-use mtg_engine_solver::play::settle;
+use mtg_engine_solver::play::{Outcome, outcome, settle};
 use mtg_engine_solver::position::Position;
 use mtg_engine_solver::targets::{MAX_TARGET_VECTORS, target_vectors};
 use mtg_engine_solver::{Options, Search, gaps::Gaps, moves};
@@ -913,4 +915,55 @@ fn threads_share_a_search() {
         }
         assert_eq!(searched(4, true).0, alone.0);
     }
+}
+
+/// A caller that goes through the positions itself, and starts over as the
+/// keys turn out to leave out something, meets each position once and finds
+/// what the search does. How many it met, whether one is won, and how often
+/// it started over.
+fn gone_through(s: &GameState) -> (usize, bool, usize) {
+    let mut search = Search::new(s.clone(), Options::default());
+    for widened in 0.. {
+        Lookups::begin();
+        let mut met = BTreeSet::from([search.key(s)]);
+        let (mut next, mut won) = (vec![s.clone()], false);
+        while let Some(s) = next.pop()
+            && !search.fell_short()
+        {
+            for (_, state, key) in search.follow(&s, || search.successors(&s)) {
+                match outcome(&s, &state) {
+                    Outcome::Playing if met.insert(key) => next.push(state),
+                    Outcome::Won => won = true,
+                    _ => {}
+                }
+            }
+        }
+        if !search.fell_short() {
+            return (met.len(), won, widened);
+        }
+        search.widen();
+    }
+    unreachable!()
+}
+
+#[test]
+fn a_caller_can_go_through_the_positions_itself() {
+    let hand = |last: Effect| {
+        ["One", "Two"]
+            .iter()
+            .fold(Scenario::new().life(P1, 3), |s, name| {
+                s.card_in_hand(P0, free_sorcery(name, Effect::seq(vec![])))
+            })
+            .card_in_hand(P0, free_sorcery("Last", last))
+            .build()
+    };
+    let (plain, won, before) = gone_through(&hand(opponent_loses(2)));
+    assert!(!won);
+    // The positions where one, both or neither of the others was cast before
+    // are kept apart only when a card counts them.
+    let count = Amount::spells_cast_this_turn(ObjectFilter::spell());
+    let (counted, won, widened) = gone_through(&hand(opponent_loses(count)));
+    assert!(won);
+    assert!(widened > before);
+    assert!(counted > plain);
 }
