@@ -1,0 +1,48 @@
+{
+  "oracle_id": "7eff84f1-f772-497a-b350-bbc93d0230f7",
+  "name": "Harmonize",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [],
+        "effect": {
+          "DrawCards": {
+            "player": "Controller",
+            "count": {
+              "Fixed": 3
+            }
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

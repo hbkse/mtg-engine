@@ -535,6 +535,17 @@ pub fn playable_lands(state: &str, player: u8) -> String {
     })
 }
 
+/// `queries::usable_elsewhere`: every card outside `player`'s hand and the
+/// battlefield that they can play or activate an ability of right now:
+/// `[{ object, zone, label }]`, `label` what lets them ("Flashback",
+/// "From exile").
+#[wasm_bindgen]
+pub fn usable_elsewhere(state: &str, player: u8) -> String {
+    on_state(state, |state| {
+        Ok(queries::usable_elsewhere(state, PlayerId(player)))
+    })
+}
+
 /// `queries::can_activate`: whether `player` can activate ability
 /// `ability` of `object` right now. Returns `true` or `false`.
 #[wasm_bindgen]

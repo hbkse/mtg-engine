@@ -48,6 +48,7 @@ mod queries_abilities;
 mod queries_casting;
 mod queries_decisions;
 mod queries_effects;
+mod queries_elsewhere;
 mod queries_labels;
 mod queries_playable;
 mod queries_stack;

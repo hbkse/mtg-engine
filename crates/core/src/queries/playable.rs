@@ -163,7 +163,7 @@ pub fn land_plays(state: &GameState, player: PlayerId) -> LandPlays {
 /// hand, every graveyard, exile, the command zone and the top card of each
 /// library (rules 305.1, 601.3: other zones need an effect allowing it,
 /// which `apply` checks).
-fn candidates(state: &GameState, player: PlayerId) -> Vec<(ObjectId, Zone)> {
+pub(super) fn candidates(state: &GameState, player: PlayerId) -> Vec<(ObjectId, Zone)> {
     let mut out: Vec<ObjectId> = state.player(player).hand.clone();
     for p in &state.players {
         out.extend(p.graveyard.iter().copied());
@@ -218,7 +218,7 @@ fn from_outside(state: &GameState, player: PlayerId, spells: bool) -> Vec<Playab
 /// Rules 305.1-305.3: `PlayLand` for the card, if `apply` accepts it; rule
 /// 712.9: for a modal double-faced card, by each of its faces that's a
 /// land ("Play [that face]").
-fn playable_land(
+pub(super) fn playable_land(
     state: &GameState,
     player: PlayerId,
     id: ObjectId,
@@ -280,7 +280,12 @@ fn playable_land(
 /// The ways `player` can cast the card now (`cast_action`): normally (or
 /// as its Adventure or a half), and as a modal double-faced card's back
 /// face.
-fn castable(state: &GameState, player: PlayerId, id: ObjectId, zone: Zone) -> Vec<PlayableCard> {
+pub(super) fn castable(
+    state: &GameState,
+    player: PlayerId,
+    id: ObjectId,
+    zone: Zone,
+) -> Vec<PlayableCard> {
     let Some(obj) = state.object(id) else {
         return vec![];
     };

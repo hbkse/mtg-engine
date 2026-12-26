@@ -6652,6 +6652,9 @@ type TurnState = {
 /** Rule 502.3: "[players] can't untap more than `max` [of these]" in an untap step: the candidates it counts. */
 type UntapLimit = { among: ObjectId[], max: u32 };
 
+/** One card [`usable_elsewhere`] lists. */
+type UsableElsewhere = { object: ObjectId, zone: Zone, label: string };
+
 /** A vote cast (rule 701.38a). */
 type Vote = { voter: PlayerId, chosen_by: PlayerId, vote: VoteFor, secret?: boolean };
 

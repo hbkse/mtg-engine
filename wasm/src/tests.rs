@@ -82,6 +82,20 @@ fn playable_cards_lists_lands_and_spells_with_land_plays() {
 }
 
 #[test]
+fn usable_elsewhere_lists_cards_with_what_lets_them_be_used() {
+    let s = Scenario::new()
+        .battlefield(P0, &cards_named(&["Island", "Island", "Island"]))
+        .hand(P0, &cards_named(&["Think Twice"]))
+        .graveyard(P0, &cards_named(&["Think Twice", "Lightning Bolt"]))
+        .build();
+    let buried = s.find_in_graveyard(P0, &card("Think Twice")).unwrap();
+    assert_eq!(
+        value(&usable_elsewhere(&json(&s), 0)),
+        serde_json::json!([{ "object": buried.0, "zone": { "Graveyard": 0 }, "label": "Flashback" }])
+    );
+}
+
+#[test]
 fn a_scenario_sets_the_turns_each_player_has_taken() {
     let spec = serde_json::json!({ "turns_taken": [[0, 3], [1, 2]] });
     let state: GameState = serde_json::from_str(&scenario(&spec.to_string())).expect("a state");

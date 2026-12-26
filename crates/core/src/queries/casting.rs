@@ -3710,7 +3710,11 @@ fn mana_and_other(mana: &ManaCost, other: &[Cost]) -> String {
 /// where it is now ("cast this card from your graveyard using its blitz
 /// ability"): it may be cast from there for it, but not for its mana cost.
 /// As casting it judges the zone.
-fn only_way_from_here(state: &GameState, id: ObjectId, alternative: AlternativeCost) -> bool {
+pub(super) fn only_way_from_here(
+    state: &GameState,
+    id: ObjectId,
+    alternative: AlternativeCost,
+) -> bool {
     let by = caster(state, id);
     !crate::engine::casting::may_cast_from_its_zone(state, by, id, None)
         && crate::engine::casting::may_cast_from_its_zone(state, by, id, Some(alternative))

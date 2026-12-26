@@ -341,6 +341,25 @@ play-land-plays-left = { $count ->
    *[other] { $count } land plays left this turn
 }
 
+## What lets a card be used from outside the hand (queries::usable_elsewhere),
+## on a small label: with cast-keyword-flashback and its like.
+
+elsewhere-aftermath = Aftermath
+elsewhere-embalm = Embalm
+elsewhere-encore = Encore
+elsewhere-eternalize = Eternalize
+elsewhere-jump-start = Jump-start
+elsewhere-on-adventure = On an adventure
+elsewhere-plotted = Plotted
+elsewhere-prepared = Prepared
+elsewhere-retrace = Retrace
+elsewhere-scavenge = Scavenge
+elsewhere-unearth = Unearth
+elsewhere-from-graveyard = From graveyard
+elsewhere-from-exile = From exile
+elsewhere-from-library = Top of library
+elsewhere-from-command = Command zone
+
 ## Attacking (queries::attack_options).
 
 # Rule 702.154a: $name is the attacking creature.

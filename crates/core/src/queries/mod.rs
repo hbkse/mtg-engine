@@ -42,6 +42,8 @@
 //! - [`playable`]: [`playable_cards`], every card a player can play now
 //!   from any zone, lands and spells, with the action, and their land
 //!   plays this turn ([`land_plays`]); [`playable_lands`] for lands alone.
+//! - [`elsewhere`]: [`usable_elsewhere`], the cards a player can use now
+//!   from outside their hand, each with what lets them ("Flashback").
 //! - [`combat`]: [`attack_options`], what each creature may attack (a
 //!   player, a planeswalker, a battle); [`band_options`], which of the
 //!   chosen attackers can attack as a band.
@@ -83,6 +85,7 @@ pub(crate) mod decision_words;
 pub mod decisions;
 pub mod describe;
 pub mod effects;
+pub mod elsewhere;
 pub mod log;
 pub mod mana;
 pub mod playable;
@@ -116,6 +119,7 @@ pub use combat::{
 pub use costs::{CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x};
 pub use decisions::{choice_labels, choice_order, pending_description, pending_description_for};
 pub use effects::{EffectView, EffectViewKind, effects_view};
+pub use elsewhere::{UsableElsewhere, usable_elsewhere};
 pub use log::{ReplacementChoiceText, log_text, replacement_choice_text};
 pub use mana::{
     CastingCost, LifePayable, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, TriggeredManaAsk,

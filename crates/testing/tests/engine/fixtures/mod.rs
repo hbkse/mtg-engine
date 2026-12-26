@@ -417,6 +417,7 @@ pub mod ids {
     pub const HALLOWED_MOONLIGHT: OracleId = OracleId::from_static("e9541db2-2874-4307-b896-c403f6d82e68");
     pub const HALL_OF_THE_BANDIT_LORD: OracleId = OracleId::from_static("32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba");
     pub const HARMLESS_OFFERING: OracleId = OracleId::from_static("f5d32e5f-066b-42cf-8dd1-072a96275313");
+    pub const HARMONIZE: OracleId = OracleId::from_static("7eff84f1-f772-497a-b350-bbc93d0230f7");
     pub const HAUNTED_PLATE_MAIL: OracleId = OracleId::from_static("84594f86-724b-4f6b-b374-2265a00db566");
     pub const HEALERS_HAWK: OracleId = OracleId::from_static("28a52ba1-95da-44e1-8ac5-0dc23c902394");
     pub const HEARTFIRE_HERO: OracleId = OracleId::from_static("49e1e202-37bf-46ed-93d1-1adb13726039");
@@ -1711,6 +1712,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("7e7ec3d6-a84f-4cc3-93f4-4d181d41e126", include_str!("cards/final_showdown.json")),
     ("7e86fb1e-9987-43ba-b59e-0cb03bbdedb6", include_str!("cards/involuntary_employment.json")),
     ("7ebde396-6672-491a-a6ce-1de49b12379b", include_str!("cards/destined_lead.json")),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", include_str!("cards/harmonize.json")),
     ("7f2ba562-8d5e-4915-967e-54916c3c5876", include_str!("cards/eager_trufflesnout.json")),
     ("7ffadb3f-0b88-416f-b1a1-876383c22720", include_str!("cards/study.json")),
     ("80559618-9dd9-4987-b3bc-1a1b5537bbc5", include_str!("cards/tunnel.json")),
@@ -2819,6 +2821,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Hallow", "60b6a31f-043e-4de3-ad37-67eec02114f8"),
     ("Hallowed Moonlight", "e9541db2-2874-4307-b896-c403f6d82e68"),
     ("Harmless Offering", "f5d32e5f-066b-42cf-8dd1-072a96275313"),
+    ("Harmonize", "7eff84f1-f772-497a-b350-bbc93d0230f7"),
     ("Haunted Plate Mail", "84594f86-724b-4f6b-b374-2265a00db566"),
     ("Healer's Hawk", "28a52ba1-95da-44e1-8ac5-0dc23c902394"),
     ("Heartfire Hero", "49e1e202-37bf-46ed-93d1-1adb13726039"),
@@ -4142,6 +4145,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("7e7ec3d6-a84f-4cc3-93f4-4d181d41e126", "Spree (Choose one or more additional costs.)\n+ {1} — All creatures lose all abilities until end of turn.\n+ {1} — Choose a creature you control. It gains indestructible until end of turn.\n+ {3}{W}{W} — Destroy all creatures."),
     ("7e86fb1e-9987-43ba-b59e-0cb03bbdedb6", "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"),
     ("7ebde396-6672-491a-a6ce-1de49b12379b", "Target creature gets +1/+0 and gains indestructible until end of turn.\n//\nAftermath (Cast this spell only from your graveyard. Then exile it.)\nAll creatures able to block target creature this turn do so."),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "Draw three cards."),
     ("7f2ba562-8d5e-4915-967e-54916c3c5876", "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature deals combat damage to a player, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"),
     ("7ffadb3f-0b88-416f-b1a1-876383c22720", "This land enters tapped.\n{T}: Add {W} or {U}.\n{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"),
     ("80559618-9dd9-4987-b3bc-1a1b5537bbc5", "Destroy target Wall. It can't be regenerated."),
@@ -6800,6 +6804,27 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("7e86fb1e-9987-43ba-b59e-0cb03bbdedb6", "fdn", "203"),
     ("7e86fb1e-9987-43ba-b59e-0cb03bbdedb6", "snc", "110"),
     ("7ebde396-6672-491a-a6ce-1de49b12379b", "akh", "217"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "blc", "120"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "c13", "148"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "c17", "151"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "c19", "171"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "c20", "173"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "cmd", "158"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "cmr", "427"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "dsc", "182"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "ecc", "111"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "ema", "170"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "fic", "308"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "ltc", "248"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "m3c", "231"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "msc", "175"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "ncc", "295"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "pip", "201"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "plc", "149"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "sld", "7015"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "tmc", "51"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "trc", "464"),
+    ("7eff84f1-f772-497a-b350-bbc93d0230f7", "znc", "68"),
     ("7f2ba562-8d5e-4915-967e-54916c3c5876", "fdn", "102"),
     ("7ffadb3f-0b88-416f-b1a1-876383c22720", "clu", "21"),
     ("80559618-9dd9-4987-b3bc-1a1b5537bbc5", "2ed", "179"),

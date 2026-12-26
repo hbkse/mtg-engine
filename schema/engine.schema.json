@@ -44,6 +44,12 @@
         "playable_cards": {
           "$ref": "#/$defs/PlayableCards"
         },
+        "usable_elsewhere": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UsableElsewhere"
+          }
+        },
         "life_payable": {
           "anyOf": [
             {
@@ -55816,6 +55822,28 @@
         "max"
       ],
       "description": "Rule 502.3: \"[players] can't untap more than `max` [of these]\" in an\nuntap step: the candidates it counts."
+    },
+    "UsableElsewhere": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/ObjectId"
+        },
+        "zone": {
+          "$ref": "#/$defs/Zone",
+          "description": "The zone it's in and is used from."
+        },
+        "label": {
+          "type": "string",
+          "description": "What lets it be used from there: the keyword or designation that\ndoes (\"Flashback\", \"Escape\", \"Embalm\", \"Plotted\"), or else where it\nis (\"From graveyard\", \"From exile\")."
+        }
+      },
+      "required": [
+        "object",
+        "zone",
+        "label"
+      ],
+      "description": "One card [`usable_elsewhere`] lists."
     },
     "Vote": {
       "type": "object",
