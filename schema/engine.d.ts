@@ -81,7 +81,7 @@ type GameState = {
   under_way?: ActionUnderWay | null;
   /** Rules 615.10 / 615.7 / 616.1: what the controllers of static prevention abilities chose about the damage being dealt at the same time (`Decision::OptionalPreventionChoice`, `Decision::PreventionDivisionChoice`), kept from the answer until that damage is dealt; empty otherwise. */
   static_preventions?: StaticPreventionChoice[];
-  /** What the `apply` call that returned this state did, oldest first (its automatic passes included): one message per entry, rendered in the reader's language when shown (`queries::log_text`). */
+  /** What the `apply` call that returned this state did, oldest first (its automatic passes included): one message per entry (`queries::log_text` has them in words). */
   log: Message[];
   /** The card table (`crate::card_table`): every card and token definition the game may need, by oracle id — the game's cards and what they can bring in (tokens, a named card, a meld pair's back face, the dungeons). */
   card_table?: { [key: string]: SavedCard };
@@ -651,16 +651,16 @@ type BandOptions = {
 /** A permanent as it is now (rule 613: after continuous effects), for display: the state JSON only has printed characteristics. */
 type PermanentView = {
   id: ObjectId;
-  /** Its name now, in the reader's language: a flipped or transformed permanent's is the half or face that's up (710.2, 712.8d). */
+  /** Its name now: a flipped or transformed permanent's is the half or face that's up (710.2, 712.8d). */
   name?: string;
-  /** Its supertypes, types and subtypes now, as a card prints them ("Legendary Creature — Rat Wizard"), in the reader's language. */
+  /** Its supertypes, types and subtypes now, as a card prints them ("Legendary Creature — Rat Wizard"). */
   type_line?: string;
   power?: i32 | null;
   toughness?: i32 | null;
   types: CardType[];
   /** Its subtypes as the rules name them (English, the data's: "Elf"); `subtype_names` has them in words. */
   subtypes: string[];
-  /** Its subtypes in the reader's language, in the order of `subtypes`. */
+  /** Its subtypes as shown, in the order of `subtypes`. */
   subtype_names?: string[];
   /** Its keywords (`keyword_names` has them in words). */
   keywords: Keyword[];
@@ -698,16 +698,16 @@ type PermanentView = {
   melded?: OracleId[];
 };
 
-/** A card as a search bar sees it, in the reader's language. */
+/** A card as a search bar sees it. */
 type CardSummary = {
   oracle_id: string;
-  /** Its name in the reader's language. */
+  /** Its name. */
   name: string;
   mana_cost: string;
   types: CardType[];
   /** Its subtypes as the rules name them (English, the data's); `subtype_names` has them in words. */
   subtypes: string[];
-  /** Its subtypes in the reader's language, in the order of `subtypes`. */
+  /** Its subtypes as shown, in the order of `subtypes`. */
   subtype_names?: string[];
   supertypes: Supertype[];
   power?: i32 | null;
@@ -801,11 +801,11 @@ type StackItemView = {
   source?: ObjectId | null;
   /** The source's card, for an image and hover (the display data's oracle id); `None` for a token without one, or while it's face down (rule 708.2: hidden). */
   card?: OracleId | null;
-  /** The source's name in the reader's language (what it is, when it's face down); `None` for an ability with no source. */
+  /** The source's name (what it is, when it's face down); `None` for an ability with no source. */
   source_name?: string | null;
   /** A short title: the spell's name ("Copy of X" for a copy), "Ability of X", "Triggered ability of X". */
   label: string;
-  /** What the ability does, in the reader's language: its printed text, else the effect in words. */
+  /** What the ability does: its printed text, else the effect in words. */
   text?: string | null;
   /** Rule 707.10: a copy of a spell. */
   copy?: boolean;
@@ -1277,11 +1277,11 @@ type Amount =
 type Arg =
   | { Number: i64 }
   | { Text: string }  // Words already rendered, or data shown as it is (a player's name, a mana cost's symbols).
-  | { Name: string }  // A card's or token's name, in English: shown in the language's (`card_name`).
-  | { CardText: string }  // A piece of a card's rules text, in English: shown in the language's (`card_text`).
-  | { PlayerName: string }  // A player's name: shown as it is, or, for a name the engine gave ("Player 1"), in the language's words (`player_name`).
-  | { Subtype: string }  // A subtype ("Elf"), or several in a row ("Goblin Soldier"), in English: shown in the language's (`subtype`).
-  | { HiddenName: { name: string, known_to: PlayerId[], object?: ObjectId | null } }  // The name, in English, of a card not every player knew when the log named it (`GameState::name_arg`): shown like `Name`, but the view of a player who isn't in `known_to` says "a card" instead (`GameState::view_for`).
+  | { Name: string }  // A card's or token's name (`card_name`).
+  | { CardText: string }  // A piece of a card's rules text (`card_text`).
+  | { PlayerName: string }  // A player's name (`player_name`).
+  | { Subtype: string }  // A subtype ("Elf"), or several in a row ("Goblin Soldier") (`subtype`).
+  | { HiddenName: { name: string, known_to: PlayerId[], object?: ObjectId | null } }  // The name of a card not every player knew when the log named it (`GameState::name_arg`): shown like `Name`, but the view of a player who isn't in `known_to` says "a card" instead (`GameState::view_for`).
   | { Message: Message }  // Another message.
 
 /** What a request asks for: each kind says what is legal and which action answers it. */
@@ -1289,7 +1289,7 @@ type Asked =
   | { Objects: { from: ObjectId[], min: usize, max: usize, or_none: boolean, ordered: boolean, limits?: Limit[] } }  // Objects, each at most once: `ChooseObjects` naming between `min` and `max` of `from`, or none if `or_none`.
   | { Option: { options: usize[], labels?: string[], shows?: Shown[] } }  // One of a list: `ChooseOption` with one of `options`, in the order to show them; `labels[option]` is its words (empty when the option is an object, a player or a card that `shows` lists by option).
   | { Several: { labels: string[] } }  // One or more of a list: `ChooseOption` with the sum of 2^i over each chosen label i, at least one.
-  | { Name: { names: string[], labels: string[] } }  // One of these words: `ChooseName` with one of `names`; `labels[i]` is `names[i]` in the reader's language.
+  | { Name: { names: string[], labels: string[] } }  // One of these words: `ChooseName` with one of `names`; `labels[i]` is `names[i]` as shown.
   | { CardName: { kind: EnterChoiceKind } }  // The name of a card of this kind (rule 201.4): `ChooseName`.
   | { Number: { min: u32, max?: u32 | null, or_zero: boolean, zero_label?: string | null } }  // A number: `ChooseOption` with one from `min` to `max` (any number up from `min` if there's no `max`), or 0 if `or_zero`.
   | { Division: { among: ([Target, u32])[], amount: u32, answer: DivisionAnswer } }  // A division of `amount` among some of `among`, each at most as much as listed with it.
@@ -5364,7 +5364,7 @@ type ReplacementChoice = {
   player: PlayerId;
   /** The object or player the event affects. */
   affected: Target;
-  /** What the event is as the choice is made (before these effects, after any applied to it earlier), for display ("3 damage from Lightning Bolt to Player 2"), rendered in the reader's language (`queries::replacement_choice_text`). */
+  /** What the event is as the choice is made (before these effects, after any applied to it earlier), for display ("3 damage from Lightning Bolt to Player 2"): `queries::replacement_choice_text`. */
   event: Message;
   /** The effects that could be applied at this point, in the engine's default order. */
   effects: ReplacementEffectRef[];

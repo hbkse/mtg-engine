@@ -78,7 +78,7 @@ impl VoteChoice {
         }
     }
 
-    /// In the reader's language.
+    /// The choice in words.
     pub(crate) fn label(&self) -> String {
         match self {
             VoteChoice::Word(w) => crate::i18n::card_text(w),

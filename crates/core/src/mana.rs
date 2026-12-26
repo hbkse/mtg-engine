@@ -883,7 +883,7 @@ impl ManaShortfall {
 }
 
 impl fmt::Display for ManaShortfall {
-    /// The shortfall in this thread's language.
+    /// The shortfall in words.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.message().render())
     }
@@ -920,7 +920,7 @@ impl ManaChoiceError {
 }
 
 impl fmt::Display for ManaChoiceError {
-    /// The error in this thread's language.
+    /// The error in words.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.message().render())
     }

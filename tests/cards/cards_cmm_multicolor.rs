@@ -256,7 +256,7 @@ fn leori_copies_the_abilities_of_the_planeswalker_type_chosen() {
         .build();
     let leori = bf(&s, P0, &LEORI_SPARKTOUCHED_HUNTER);
     let s = resolve_top(&hit_unblocked(&s, leori));
-    assert_prompt_localized("Leori's planeswalker type", &s);
+    assert_prompt_from_catalog("Leori's planeswalker type", &s);
     let s = name(&s, P0, "Jace");
     let s = advance_until(&s, |s| {
         s.turn.step == Step::PostcombatMain && s.priority == Some(P0)

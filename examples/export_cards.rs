@@ -1,7 +1,6 @@
 //! Writes the cards as data (`cards::export::files`: each implemented
 //! card's definition, the index, the sets' manifests, the tokens and the
-//! display data, and the language packs of this build (features
-//! `lang-<tag>`); that module documents the files) into each directory
+//! display data; that module documents the files) into each directory
 //! given, for tools. The wasm build embeds the same data (`wasm/build.rs`),
 //! so the frontends don't need this.
 //!
@@ -20,8 +19,7 @@ fn main() {
         eprintln!("usage: export_cards <dir> [<dir> ...]");
         std::process::exit(2);
     }
-    let mut files = cards::export::files();
-    files.extend(cards::export::language_files());
+    let files = cards::export::files();
     for dir in &dirs {
         write_dir(Path::new(dir), &files);
     }

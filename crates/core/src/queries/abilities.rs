@@ -166,9 +166,8 @@ pub(crate) fn without_reminder(text: &str) -> String {
 
 impl AbilityInfo {
     /// Fills the labels from the rest (`label`, `cost_label`, ...);
-    /// `english_text` is the card's oracle text for it (`text` is that in
-    /// the reader's language). For an activated ability without text,
-    /// `costs` are its costs.
+    /// `english_text` is the card's oracle text for it (`text` is that, as
+    /// shown). For an activated ability without text, `costs` are its costs.
     fn labelled(
         mut self,
         english_text: Option<&str>,
@@ -181,12 +180,11 @@ impl AbilityInfo {
                 // shows the first.
                 let first = full.lines().next().unwrap_or_default();
                 self.label = without_reminder(&i18n::card_text(first));
-                self.cost_label = card_text_part(first, |text| {
-                    let text = without_reminder(text);
-                    text.split_once([':', '：'])
-                        .map(|(cost, _)| cost.trim().to_string())
-                        .filter(|c| !c.is_empty())
-                });
+                self.cost_label = without_reminder(first)
+                    .split_once(':')
+                    .map(|(cost, _)| cost.trim())
+                    .filter(|c| !c.is_empty())
+                    .map(i18n::card_text);
             }
             None => {
                 let first = self.description.lines().next().unwrap_or_default();
@@ -443,17 +441,6 @@ pub(crate) fn english_text(a: &Ability) -> Option<&str> {
         Ability::Activated(x) | Ability::EquipWith(x) => x.text.as_deref(),
         Ability::Triggered(t) => t.text.as_deref(),
         _ => None,
-    }
-}
-
-/// A part of the card text `english` (`part` picks it out of the whole):
-/// in a language the whole is translated into, that part of the
-/// translation; otherwise the English part, as card text.
-fn card_text_part(english: &str, part: impl Fn(&str) -> Option<String>) -> Option<String> {
-    if i18n::translates_card_text(english) {
-        part(&i18n::card_text(english))
-    } else {
-        part(english).map(|p| i18n::card_text(&p))
     }
 }
 

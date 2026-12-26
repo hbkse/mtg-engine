@@ -92,11 +92,6 @@ name = "cards_t_z"
 path = "tests/cards/main_t_z.rs"
 # card suite: end
 
-[features]
-# Language packs: `lang-<tag>` includes that language's pack
-# (`cards::language`). English is always there.
-lang-ja = ["mtg-engine-cards/lang-ja"]
-
 [dependencies]
 mtg-engine-core = { path = "crates/core" }
 mtg-engine-cards = { path = "crates/cards" }
@@ -104,8 +99,6 @@ mtg-engine-cards = { path = "crates/cards" }
 [dev-dependencies]
 # The test harness both suites use.
 mtg-engine-testing = { path = "crates/testing" }
-# The tests check every language pack.
-mtg-engine-cards = { path = "crates/cards", features = ["lang-ja"] }
 schemars.workspace = true
 serde.workspace = true
 # Keeps the generated schema's fields in declaration order (the schema test).

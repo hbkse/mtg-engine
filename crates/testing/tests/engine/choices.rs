@@ -2036,7 +2036,7 @@ fn a_planeswalker_type_chosen_as_it_resolves() {
         .build();
     let card = s.find_in_hand_named(P0, "Test Echo").unwrap();
     let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
-    assert_prompt_localized("the planeswalker type", &s);
+    assert_prompt_from_catalog("the planeswalker type", &s);
     let words = mtg_engine::queries::pending_description(&s).unwrap();
     assert_eq!(words.text, "Choose a planeswalker type");
     assert!(try_name(&s, "Elf").is_err());

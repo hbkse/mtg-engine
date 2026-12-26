@@ -1,8 +1,7 @@
 //! Values of the game log's messages (`GameState::log`, `i18n/en/log.ftl`).
 //!
 //! A log entry is a [`Message`] kept in the state and rendered when shown,
-//! in the reader's language, so every value in it renders then too: card
-//! names as [`Arg::Name`], subtypes as [`Arg::Subtype`], and the engine's
+//! so every value in it renders then too: card names as [`Arg::Name`], subtypes as [`Arg::Subtype`], and the engine's
 //! own words (steps, zones, colors, counters, lists) as nested messages,
 //! never as text rendered when the entry was made.
 
@@ -81,8 +80,7 @@ pub(crate) fn zone(state: &GameState, zone: crate::zone::Zone) -> Message {
     }
 }
 
-/// A player, by name (shown as it is, or an engine-given name in the
-/// reader's language: `i18n::player_name`).
+/// A player, by name (`i18n::player_name`).
 pub(crate) fn player(state: &GameState, p: crate::ids::PlayerId) -> Arg {
     Arg::PlayerName(
         state

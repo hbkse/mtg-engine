@@ -1,8 +1,8 @@
 //! Why an action was rejected. Applying an invalid action never changes the
 //! game state; the caller keeps the state it had.
 //!
-//! Each refusal shows as one catalog message (`i18n/en/errors.ftl`), in the
-//! language of the thread that displays it (`Display`, [`InvalidAction::message`]);
+//! Each refusal shows as one catalog message (`i18n/en/errors.ftl`:
+//! `Display`, [`InvalidAction::message`]);
 //! a variant's `reason` is a [`Message`] kept to render then.
 
 use crate::i18n::{Arg, Message, msg};
@@ -112,7 +112,7 @@ pub enum InvalidAction {
 }
 
 impl InvalidAction {
-    /// The refusal as one message, to render in a thread's language.
+    /// The refusal as one message.
     pub fn message(&self) -> Message {
         use InvalidAction as E;
         let id = |o: &ObjectId| o.to_string();
@@ -203,7 +203,7 @@ impl InvalidAction {
 }
 
 impl std::fmt::Display for InvalidAction {
-    /// The refusal in this thread's language.
+    /// The refusal in words.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(&self.message().render())
     }
@@ -211,8 +211,7 @@ impl std::fmt::Display for InvalidAction {
 
 impl std::error::Error for InvalidAction {}
 
-/// An object as a refusal names it: its name (a card's, shown in the
-/// language's), "a face-down creature" for a face-down one (rule 708.2),
+/// An object as a refusal names it: its name, "a face-down creature" for a face-down one (rule 708.2),
 /// or its id when it no longer exists anywhere.
 pub(crate) fn object_name(s: &GameState, id: ObjectId) -> Arg {
     use crate::zone::Zone;

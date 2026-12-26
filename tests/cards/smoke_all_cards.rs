@@ -198,7 +198,7 @@ fn drive(mut s: GameState, steps: usize, what: &str) -> GameState {
                     Ok(n) => Some(n),
                     Err(e) => {
                         assert_readable(&format!("{what}: error"), &e.to_string());
-                        assert_refusal_localized(what, &e);
+                        assert_refusal_from_catalog(what, &e);
                         None
                     }
                 })
@@ -248,7 +248,7 @@ fn drive(mut s: GameState, steps: usize, what: &str) -> GameState {
         assert_readable(&format!("{what}: log"), &line);
     }
     // Each log line is one whole message from the catalog.
-    assert_log_localized(what, &s);
+    assert_log_from_catalog(what, &s);
     s
 }
 

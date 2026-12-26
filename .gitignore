@@ -3,8 +3,6 @@
 wasm/target
 __pycache__/
 # Wizards of the Coast's words, fetched, not kept here: the rules document
-# (examples/rules_coverage.rs) and card text in other languages
-# (scripts/fetch_language.py).
+# (examples/rules_coverage.rs).
 /rules/*.txt
 !/rules/index.txt
-/data/languages/*.json

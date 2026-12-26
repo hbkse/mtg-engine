@@ -3,8 +3,7 @@
 #
 # Filters ("untapped Elf creature you control") are built from the inside
 # out: a noun, then each modifier wrapped around it as its own message
-# ({ $noun } is everything inside so far), so each language puts a
-# modifier before or after the noun as its grammar wants. $count is 1 for
+# ({ $noun } is everything inside so far). $count is 1 for
 # one object, 2 for several: it picks plural forms.
 
 ## Lists.

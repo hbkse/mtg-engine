@@ -5,8 +5,7 @@
 //!
 //! Every word is a message of the catalog (`i18n`, `en/describe.ftl`). A
 //! filter is built from the inside out: its noun, then each modifier as a
-//! message wrapped around what's inside, so each language puts modifiers
-//! where its grammar wants them; `$count` (1 or 2) picks plural forms.
+//! message wrapped around what's inside; `$count` (1 or 2) picks plural forms.
 
 use crate::ability::{Ability, ActivatedAbility, Cost, Keyword, Restriction, StaticAbility};
 use crate::card::{CardType, Supertype};
@@ -559,7 +558,7 @@ fn negated(items: &[String], word: impl Fn(&String) -> String, noun: String) -> 
     tr!("filter-negated", words = Arg::Text(words), noun = noun)
 }
 
-/// Subtypes as the current language words them.
+/// Subtypes, as shown.
 fn subtypes_in_words(subtypes: &[String]) -> Vec<String> {
     subtypes.iter().map(|s| i18n::subtype(s)).collect()
 }
@@ -1912,8 +1911,8 @@ pub fn named_counter_has_message(name: &str) -> bool {
     i18n::try_message(&named_counter_key(name), &[]).is_some()
 }
 
-/// A named counter kind ("oil", "charge") in this thread's language: its
-/// message `counter-<name>` ("+" as "plus", "-" as "minus", other
+/// A named counter kind ("oil", "charge"): its message
+/// `counter-<name>` ("+" as "plus", "-" as "minus", other
 /// punctuation as "-").
 fn named_counter(name: &str) -> String {
     let key = named_counter_key(name);
@@ -1976,7 +1975,7 @@ pub fn capitalized(text: &str) -> String {
     }
 }
 
-/// Where `text`'s first character is, past the pseudo-language's marks.
+/// Where `text`'s first character is, past the marks of `i18n::marking_words`.
 fn first_letter(text: &str) -> Option<usize> {
     text.char_indices()
         .find(|(_, c)| !matches!(c, '⟦' | '⟧'))
@@ -2802,11 +2801,8 @@ pub fn options_list(options: &[usize]) -> String {
 /// ("Search your library for a basic land card, reveal it, then shuffle and
 /// put that card on top."), or the whole text when it says "may" more than
 /// once or not at all; with no text, the effect in words ("Draw a card").
-/// In a language the card's text is translated into, the whole text, in
-/// that language (its clauses can't be told apart).
 pub fn optional_description(text: Option<&str>, effect: &Effect) -> String {
     match text {
-        Some(text) if i18n::translates_card_text(text) => i18n::card_text(text),
         Some(text) => match may_clause(text) {
             Some(clause) => i18n::card_text(&clause),
             None => i18n::card_text(text),

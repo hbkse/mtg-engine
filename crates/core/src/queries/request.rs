@@ -77,7 +77,7 @@ pub enum Asked {
     /// chosen label i, at least one.
     Several { labels: Vec<String> },
     /// One of these words: `ChooseName` with one of `names`; `labels[i]` is
-    /// `names[i]` in the reader's language.
+    /// `names[i]` as shown.
     Name {
         names: Vec<String>,
         labels: Vec<String>,

@@ -1,8 +1,7 @@
 # Why an action is refused (InvalidAction and its reasons).
 #
 # $player, $expected: a player as the engine names it ("P1"). $object: an
-# object id ("#12"). $card, $source: an object's name (a card's, in the
-# language's), or a face-down object's words (errors-face-down-*).
+# object id ("#12"). $card, $source: an object's name, or a face-down object's words (errors-face-down-*).
 # $reason: another message of this file, the reason in words.
 
 ## The refusals (crates/core/src/error.rs).

@@ -66,7 +66,7 @@
 //! - [`log`]: the last `apply` call's log in words ([`log_text`]) and the
 //!   replacement-order choices ([`replacement_choice_text`]).
 //! - [`stack`]: [`stack_view`], each spell and ability on the stack with
-//!   its card, name, text and targets in the reader's language.
+//!   its card, name, text and targets.
 //! - [`describe`]: values in words, for labels.
 //! - [`without_words`]: any of these without the words, for a caller that
 //!   reads only the rest.
@@ -410,8 +410,7 @@ pub(crate) fn each_combination(n: usize, k: usize) -> impl Iterator<Item = Vec<u
     })
 }
 
-/// An object as a label names it: its card's name (in the reader's
-/// language), for a face-down one nothing that tells what it is (rule
+/// An object as a label names it: its card's name, for a face-down one nothing that tells what it is (rule
 /// 708.5, as `GameObject::display_name`), or its id when it's
 /// gone without a trace.
 pub(crate) fn object_name(state: &GameState, id: ObjectId) -> crate::i18n::Arg {

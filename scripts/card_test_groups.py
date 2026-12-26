@@ -6,7 +6,7 @@ well under 5 GB (CI's machines have 8 GB):
 
 - `cards_checks` (root `tests/cards/main_checks.rs`): the checks over every
   card (`card_data`, `smoke_all_cards`, `queries_agreement`, `printings`,
-  `localization`), narrowed with `CARDS_SET` / `CARDS_PART`;
+  `words`), narrowed with `CARDS_SET` / `CARDS_PART`;
 - `cards_<from>_<to>` (or `cards_<from>`; root `tests/cards/main_<from>_<to>.rs`):
   the card tests `tests/cards/cards_<set>_<colour>.rs` (and `cards_<set>.rs`)
   of the sets whose code is in that range, compared on its first letters:
@@ -51,7 +51,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTS = os.path.join(ROOT, 'tests', 'cards')
 CHECKS = 'cards_checks'
 # The checks over every card: modules of cards_checks.
-CHECK_MODULES = ['card_data', 'localization', 'printings', 'queries_agreement', 'smoke_all_cards']
+CHECK_MODULES = ['card_data', 'printings', 'queries_agreement', 'smoke_all_cards', 'words']
 MOD_LINE = re.compile(r'^mod (cards_[a-z0-9_]+);$')
 
 

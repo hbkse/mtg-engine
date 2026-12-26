@@ -5,7 +5,7 @@
 - **A card file** quotes the Oracle text in a comment, then has `pub fn card() -> CardDefinition`. Copy the shape of a similar card: grep the store for the Oracle wording. `schema/engine.d.ts` lists the whole vocabulary, and builders cards share are in `helpers/src/lib.rs`.
 - **Tokens** are defined once each, in `tokens/src/defs/<constant>.rs`, and made with `token("<set>", token_ids::X)`. Fetch the set's tokens if the constant is missing. "Create an A token and a B token" is one instruction: `Effect::create_together(vec![..])`; "create an A token, then create ..." is a sequence. Only a token Scryfall doesn't have is built inline.
 - **Blocked and excluded** cards go in `src/blocked.rs` and `src/excluded.rs`. Word the same missing primitive the same way each time.
-- **A missing word never blocks a card.** A new counter kind gets its `counter-<kind>` message in `crates/core/src/i18n/en/describe.ftl` and `languages/ja/describe.ftl` (`localization::` checks both, and the card checks don't run it).
+- **A missing word never blocks a card.** A new counter kind gets its `counter-<kind>` message in `crates/core/src/i18n/en/describe.ftl` (`words::` checks it, and the card checks don't run it).
 - `MISTAKES.md` lists mistakes real cards had that no compiler or test catches: check your cards against it.
 
 ## Adding a set

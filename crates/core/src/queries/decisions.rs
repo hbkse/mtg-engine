@@ -1,8 +1,7 @@
 //! Decisions: the pending decision in words ([`pending_description`]), and
 //! labels for the options of a pending decision whose options are effects
 //! or costs rather than objects, players or words the decision lists
-//! itself. Every word is rendered in the calling thread's language
-//! (`i18n::with_language`).
+//! itself.
 
 use super::describe::{
     describe_card_option, describe_door_option, describe_option, describe_resolution_cost,
@@ -47,8 +46,8 @@ pub fn pending_description_for(
 /// answered with `ChooseName` among listed names, the names. Empty when no
 /// decision is pending or its options are objects, cards, players, numbers
 /// or targets the decision lists itself. A name listed for `ChooseName` is
-/// labelled in words (a creature type in the reader's language): answer
-/// with the name the decision lists at the same position. Built with the
+/// labelled in words: answer with the name the decision lists at the same
+/// position. Built with the
 /// decision's own words ([`pending_description`]).
 pub fn choice_labels(state: &GameState) -> Vec<String> {
     match &state.pending {

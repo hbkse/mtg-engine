@@ -4,7 +4,7 @@
 //! and delayed triggered abilities waiting for their moment (rule 603.7).
 //!
 //! Every word is a message of the catalog (`i18n`, `en/effects.ftl`); the
-//! cards' names and texts are in the reader's language (`i18n::card_name`,
+//! cards' names and texts are their own (`i18n::card_name`,
 //! `i18n::card_text`).
 
 use super::describe::{
@@ -37,8 +37,8 @@ pub enum EffectViewKind {
 }
 
 /// Something a client shows by a player's avatar because no permanent or
-/// stack entry shows it (`effects_view`). Every string is in the reader's
-/// language.
+/// stack entry shows it (`effects_view`). Every string is
+/// words to show.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct EffectView {
     pub kind: EffectViewKind,
@@ -422,8 +422,7 @@ fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
         .and_then(|o| o.card.oracle_id.clone())
 }
 
-/// The name of the object `id` was, in the reader's language: as it is or
-/// last existed, else `recorded` (its name in English when it was seen), as
+/// The name of the object `id` was: as it is or last existed, else `recorded` (its name in English when it was seen), as
 /// for a card in a hand or library, which not everyone sees (400.2).
 fn source_name(state: &GameState, id: ObjectId, recorded: &str) -> String {
     let known = match state.object(id) {
@@ -461,8 +460,7 @@ fn source_fields(
     }
 }
 
-/// The printed text of the spell or ability that made an effect, in the
-/// reader's language.
+/// The printed text of the spell or ability that made an effect.
 fn origin_text(origin: Option<&EffectOrigin>) -> Option<String> {
     origin.and_then(|g| g.text.as_deref()).map(i18n::card_text)
 }

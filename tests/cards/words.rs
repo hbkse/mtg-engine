@@ -1,19 +1,14 @@
-//! Localization (`mtg_engine::i18n`): every word a client shows comes from
-//! the message catalog, so a translation replaces all of them. The English
-//! catalog (`crates/core/src/i18n/en/`) has every message the engine
-//! asks for and no other; under the pseudo-language each string a query
-//! gives is one whole message (`common::unlocalized`); a loaded language
-//! translates what it has and leaves the rest in English.
-//!
-//! Every query, the pending decision's words, the log, refusals and the
-//! cards' display data are in the catalog; the every-card sweeps
-//! (`smoke_all_cards`, `queries_agreement`) check them under the
-//! pseudo-language too, and the language packs in `languages/` are checked
-//! against English here.
+//! The engine's words (`mtg_engine::i18n`): every word a client shows comes
+//! from the message catalog (`crates/core/src/i18n/en/`) or is a card's own.
+//! The catalog has every message the engine asks for and no other, and with
+//! those marked (`i18n::marking_words`) each string a query gives is one
+//! whole message (`common::not_from_catalog`): every query, the pending
+//! decision's words, the log and refusals. The every-card sweeps
+//! (`smoke_all_cards`, `queries_agreement`) check them too.
 
 use crate::common::*;
 use mtg_engine::cards::ids::*;
-use mtg_engine::i18n::{self, Language};
+use mtg_engine::i18n;
 use mtg_engine::queries;
 use mtg_engine::turn::ExtraTurn;
 use mtg_engine::*;
@@ -87,8 +82,6 @@ const COUNTER_KINDS_BUILT_IN: &[&str] =
 /// source to be asked for later, or (a named counter's) made from data.
 #[test]
 fn the_english_catalog_has_exactly_the_messages_the_engine_uses() {
-    let english = Language::load("en", i18n::ENGLISH).expect("the catalog parses");
-    assert!(english.missing_keys().is_empty());
     let defined = english_keys();
     let sources = core_sources();
     let asked = keys_asked_for(&sources);
@@ -171,77 +164,20 @@ fn turn_view_words(value: &serde_json::Value, at: &str, out: &mut Vec<(String, S
 /// from the catalog.
 #[test]
 fn the_turn_view_words_all_come_from_the_catalog() {
-    let pseudo = Language::pseudo();
     for (i, s) in turn_positions().iter().enumerate() {
         for viewer in [None, Some(P0), Some(P1)] {
-            let view = i18n::with_language(&pseudo, || queries::turn_view_for(s, viewer));
+            let view = i18n::marking_words(|| queries::turn_view_for(s, viewer));
             let json = serde_json::to_value(&view).unwrap();
             let mut words = vec![];
             turn_view_words(&json, "turn_view", &mut words);
             assert!(!words.is_empty());
             for (at, text) in words {
-                if let Some(why) = unlocalized(&text) {
+                if let Some(why) = not_from_catalog(&text) {
                     panic!("position {i}, viewer {viewer:?}: {at} = {text:?} {why}");
                 }
             }
         }
     }
-}
-
-/// A loaded language gives its words, with its plural forms, and English
-/// for the messages it lacks; outside `with_language` the words are
-/// English again.
-#[test]
-fn a_loaded_language_translates_and_falls_back_to_english() {
-    let german = Language::load(
-        "de",
-        "step-label-upkeep = Versorgung\n\
-         phase-label-main = Hauptphase { $number }\n\
-         turn-mark-combats = { $count ->\n    [one] +1 Kampf\n   *[other] +{ $count } Kämpfe\n}\n",
-    )
-    .expect("the catalog parses");
-    assert_eq!(german.tag(), "de");
-    assert!(german.unknown_keys().is_empty());
-    assert!(
-        german
-            .missing_keys()
-            .contains(&"step-label-draw".to_string())
-    );
-
-    let s = Scenario::new().step(Step::Upkeep).build();
-    let view = i18n::with_language(&german, || queries::turn_view(&s));
-    assert_eq!(view.step_label, "Versorgung");
-    let labels: Vec<&str> = view.phases.iter().map(|p| p.label.as_str()).collect();
-    assert_eq!(
-        labels,
-        ["Beginning", "Hauptphase 1", "Combat", "Hauptphase 2", "End"]
-    );
-    let steps: Vec<&str> = view.phases[0]
-        .steps
-        .iter()
-        .map(|s| s.label.as_str())
-        .collect();
-    assert_eq!(steps, ["Untap", "Versorgung", "Draw"]);
-
-    let mut s = Scenario::new().step(Step::PrecombatMain).build();
-    for (combats, mark) in [(1, "+1 Kampf"), (2, "+2 Kämpfe")] {
-        s.turn.extra_combat_phases = combats;
-        let view = i18n::with_language(&german, || queries::turn_view(&s));
-        assert_eq!(view.marks, [mark]);
-    }
-
-    assert_eq!(queries::turn_view(&s).marks, ["+2 combat"]);
-    assert_eq!(i18n::current().tag(), "en");
-}
-
-/// A catalog that doesn't parse, or a tag that isn't a language, is
-/// refused with what's wrong; a message English doesn't have is reported.
-#[test]
-fn a_bad_catalog_is_refused() {
-    assert!(Language::load("de", "step-label-upkeep = {").is_err());
-    assert!(Language::load("not a tag", "").is_err());
-    let typo = Language::load("de", "step-lable-upkeep = Versorgung\n").unwrap();
-    assert_eq!(typo.unknown_keys(), ["step-lable-upkeep"]);
 }
 
 /// Every named counter kind a card or token puts or names has its message
@@ -313,91 +249,6 @@ fn every_named_counter_has_a_message() {
     );
 }
 
-/// A language's catalog in the repository: its topic files
-/// (`languages/<tag>/*.ftl`) in one text.
-fn repo_catalog(tag: &str) -> String {
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("languages")
-        .join(tag);
-    let mut files: Vec<_> = std::fs::read_dir(&dir)
-        .unwrap()
-        .map(|e| e.unwrap().path())
-        .filter(|p| p.extension().is_some_and(|e| e == "ftl"))
-        .collect();
-    files.sort();
-    files
-        .iter()
-        .map(|p| std::fs::read_to_string(p).unwrap() + "\n")
-        .collect()
-}
-
-/// The Japanese catalog parses, translates every English message and only
-/// those, and each of its messages uses only values the English one is
-/// given.
-#[test]
-fn the_japanese_catalog_fits_the_english_one() {
-    let ftl = repo_catalog("ja");
-    let japanese = Language::load("ja", &ftl).expect("the Japanese catalog parses");
-    assert!(
-        japanese.unknown_keys().is_empty(),
-        "not in English: {:?}",
-        japanese.unknown_keys()
-    );
-    // Japanese is complete: no English message is shown in English.
-    assert!(
-        japanese.missing_keys().is_empty(),
-        "not translated: {:?}",
-        japanese.missing_keys()
-    );
-    let english = i18n::message_variables(i18n::ENGLISH);
-    for (key, vars) in i18n::message_variables(&ftl) {
-        let given = &english[&key];
-        let extra: Vec<_> = vars.difference(given).collect();
-        assert!(
-            extra.is_empty(),
-            "{key} uses {extra:?}, which English doesn't give"
-        );
-    }
-}
-
-/// The build's Japanese pack, with a few cards' words: a checkout has the
-/// cards' printed words only once `scripts/fetch_language.py` got them.
-fn japanese() -> Language {
-    let elves = LLANOWAR_ELVES;
-    let cards = serde_json::json!({
-        "names": { "Llanowar Elves": "ラノワールのエルフ", "Lightning Bolt": "稲妻" },
-        "text": { "Flying": "飛行" },
-        "subtypes": {
-            "Elf": "エルフ", "Goblin": "ゴブリン", "Soldier": "兵士", "Treasure": "宝物"
-        },
-        "images": { elves.as_str(): "00000000-0000-0000-0000-000000000000" },
-    });
-    mtg_engine::cards::language("ja")
-        .expect("this build has Japanese")
-        .expect("the Japanese pack loads")
-        .with_cards(&cards.to_string())
-        .unwrap()
-}
-
-/// The Japanese pack loads from the build (`cards::language`), and gives
-/// the engine's words and the cards' words in Japanese: a step's label, a
-/// card's name, a keyword line, a subtype.
-#[test]
-fn the_japanese_pack_speaks_japanese() {
-    assert!(mtg_engine::cards::languages().contains(&"ja"));
-    let japanese = japanese();
-    assert_eq!(japanese.tag(), "ja");
-    let s = Scenario::new().step(Step::Upkeep).build();
-    let view = i18n::with_language(&japanese, || queries::turn_view(&s));
-    assert_eq!(view.step_label, "アップキープ");
-    i18n::with_language(&japanese, || {
-        assert_eq!(i18n::card_name("Llanowar Elves"), "ラノワールのエルフ");
-        assert_eq!(i18n::card_text("Flying"), "飛行");
-        assert_eq!(i18n::subtype("Elf"), "エルフ");
-    });
-    assert!(mtg_engine::cards::language("xx").is_none());
-}
-
 /// The game log of a few turns of play (casting, a spell resolving,
 /// damage, a creature dying, combat, turns and steps) is all whole
 /// messages from the catalog, and reads as it should in English.
@@ -447,7 +298,7 @@ fn the_game_log_words_all_come_from_the_catalog() {
             "{line:?} not in {english:#?}"
         );
     }
-    assert_log_localized("a few turns", &s);
+    assert_log_from_catalog("a few turns", &s);
 }
 
 /// A face-down spell, a triggered ability with its text, and a choice of
@@ -470,13 +321,12 @@ fn the_log_names_and_replacement_choices_come_from_the_catalog() {
         &s,
         GameAction::cast(P0, card).payment(disguise).build(),
     ));
-    let pseudo = Language::pseudo();
-    let log = i18n::with_language(&pseudo, || queries::log_text(&s));
+    let log = i18n::marking_words(|| queries::log_text(&s));
     assert!(
         log.iter().any(|l| l == "⟦⟦a face-down spell⟧ resolves⟧"),
         "{log:#?}"
     );
-    assert_log_localized("face-down spell", &s);
+    assert_log_from_catalog("face-down spell", &s);
 
     // A trigger with its text.
     let s = Scenario::new()
@@ -490,7 +340,7 @@ fn the_log_names_and_replacement_choices_come_from_the_catalog() {
         vec![],
         Payment::from_pool(),
     ));
-    assert_log_localized("a trigger", &s);
+    assert_log_from_catalog("a trigger", &s);
 
     // Rule 616.1e: Twinflame Tyrant (older) and a prevention shield on
     // the Angel; the order is listed since the shield is used up.
@@ -536,7 +386,7 @@ fn the_log_names_and_replacement_choices_come_from_the_catalog() {
         choice.effects,
         vec!["Twinflame Tyrant", "a prevention shield"]
     );
-    assert_log_localized("a replacement choice", &s);
+    assert_log_from_catalog("a replacement choice", &s);
 }
 
 /// Positions with a pending decision of many kinds: a "you may", new
@@ -617,49 +467,16 @@ fn decision_positions() -> Vec<(&'static str, GameState)> {
 fn the_decision_words_all_come_from_the_catalog() {
     for (what, s) in decision_positions() {
         assert!(s.pending.is_some(), "{what}: a decision is pending");
-        assert_prompt_localized(what, &s);
+        assert_prompt_from_catalog(what, &s);
     }
 }
 
-/// A loaded language words the decisions: its messages, and English for
-/// the ones it lacks.
-#[test]
-fn a_loaded_language_words_the_decisions() {
-    let positions = decision_positions();
-    let position = |name: &str| {
-        positions
-            .iter()
-            .find(|(what, _)| *what == name)
-            .map(|(_, s)| s.clone())
-            .unwrap()
-    };
-    let german =
-        Language::load("de", "decision-label-yes = Ja\ndecision-label-no = Nein\n").unwrap();
-    let labels = i18n::with_language(&german, || queries::choice_labels(&position("you may")));
-    assert_eq!(labels, ["Nein", "Ja"]);
-    let german = Language::load(
-        "de",
-        "decision-copy-of = die Kopie von { $spell }\n\
-         decision-new-targets-for = Wähle neue Ziele für { $what }\n",
-    )
-    .unwrap();
-    let s = position("new targets");
-    let d = i18n::with_language(&german, || queries::pending_description(&s)).unwrap();
-    assert_eq!(d.text, "Wähle neue Ziele für die Kopie von Tweeze");
-    assert_eq!(
-        d.detail.as_deref(),
-        Some("It targets your opponent; you may keep that target.")
-    );
-}
-
-/// `action` refused in `s`, applied under the pseudo-language (so words
+/// `action` refused in `s`, applied within `i18n::marking_words` (so words
 /// rendered as the refusal is made are marked too); the refusal and its
-/// reason each show as one whole message (`common::assert_refusal_localized`).
-fn pseudo_refusal(what: &str, s: &GameState, action: GameAction) -> InvalidAction {
-    let e = i18n::with_language(&Language::pseudo(), || {
-        apply(s, action, &ApplyFlags::NONE).expect_err(what)
-    });
-    assert_refusal_localized(what, &e);
+/// reason each show as one whole message (`common::assert_refusal_from_catalog`).
+fn marked_refusal(what: &str, s: &GameState, action: GameAction) -> InvalidAction {
+    let e = i18n::marking_words(|| apply(s, action, &ApplyFlags::NONE).expect_err(what));
+    assert_refusal_from_catalog(what, &e);
     e
 }
 
@@ -677,7 +494,7 @@ fn refusals_come_from_the_catalog() {
         .build();
     let bolt = s.find_in_hand(P0, &LIGHTNING_BOLT).unwrap();
     let mountain = s.find_on_battlefield(P0, &MOUNTAIN).unwrap();
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "no mana",
         &s,
         GameAction::cast(P0, bolt)
@@ -685,7 +502,7 @@ fn refusals_come_from_the_catalog() {
             .build(),
     );
     assert!(matches!(e, InvalidAction::CannotPayCost { .. }), "{e}");
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "a land as Lightning Bolt's target",
         &s,
         GameAction::cast(P0, bolt)
@@ -694,7 +511,7 @@ fn refusals_come_from_the_catalog() {
             .build(),
     );
     assert!(matches!(e, InvalidAction::IllegalTarget { .. }), "{e}");
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "a sacrifice the cost doesn't ask for",
         &s,
         GameAction::cast(P0, bolt)
@@ -706,7 +523,7 @@ fn refusals_come_from_the_catalog() {
             .build(),
     );
     assert!(matches!(e, InvalidAction::CannotPayCost { .. }), "{e}");
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "a replacement order for no choice",
         &s,
         GameAction::pass(P0).replacement_order(vec![ReplacementOrder {
@@ -726,7 +543,7 @@ fn refusals_come_from_the_catalog() {
     )
     .unwrap();
     let forest = s2.find_in_hand(P0, &FOREST).unwrap();
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "a second land",
         &s2,
         GameAction::play_land(P0, forest).build(),
@@ -753,7 +570,7 @@ fn refusals_come_from_the_catalog() {
         .build()
     };
     for (what, id) in [("tapped", juggernaut), ("summoning sick", bear)] {
-        let e = pseudo_refusal(what, &s, attack(id));
+        let e = marked_refusal(what, &s, attack(id));
         assert!(matches!(e, InvalidAction::IllegalAttacker { .. }), "{e}");
     }
     assert_eq!(
@@ -773,7 +590,7 @@ fn refusals_come_from_the_catalog() {
     let blocker = g.bf(P1, &BEAR_CUB);
     g.attack(P0, &[angel_attacking], P1);
     g.advance_to(1, Step::DeclareBlockers);
-    let e = pseudo_refusal(
+    let e = marked_refusal(
         "a flyer blocked",
         &g.s,
         GameAction::declare_blockers(
@@ -794,10 +611,10 @@ fn refusals_come_from_the_catalog() {
 }
 
 /// Panics with every string of `value`'s text fields that isn't one whole
-/// message under the pseudo-language (`common::json_unlocalized`).
-fn assert_localized(what: &str, value: &impl serde::Serialize) {
+/// message within `i18n::marking_words` (`common::json_not_from_catalog`).
+fn assert_from_catalog(what: &str, value: &impl serde::Serialize) {
     let json = serde_json::to_value(value).unwrap();
-    let failures = json_unlocalized(what, &json);
+    let failures = json_not_from_catalog(what, &json);
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
@@ -806,26 +623,25 @@ fn assert_localized(what: &str, value: &impl serde::Serialize) {
 #[test]
 fn the_play_and_attack_words_all_come_from_the_catalog() {
     use mtg_engine::cards::ids::*;
-    let pseudo = Language::pseudo();
     let s = Scenario::new()
         .battlefield(P0, &[MOUNTAIN])
         .hand(P0, &[FOREST, ISLAND, LIGHTNING_BOLT])
         .build();
-    let playable = i18n::with_language(&pseudo, || queries::playable_cards(&s, P0));
+    let playable = i18n::marking_words(|| queries::playable_cards(&s, P0));
     assert_eq!(playable.cards.len(), 3, "the lands and the Bolt");
-    assert_localized("playable_cards", &playable);
+    assert_from_catalog("playable_cards", &playable);
     // No land play left.
     let s = play_land(&s, P0, &FOREST);
-    let playable = i18n::with_language(&pseudo, || queries::playable_cards(&s, P0));
+    let playable = i18n::marking_words(|| queries::playable_cards(&s, P0));
     assert_eq!(playable.land_plays.remaining, Some(0));
-    assert_localized("playable_cards", &playable);
+    assert_from_catalog("playable_cards", &playable);
     let s = Scenario::new()
         .step(Step::DeclareAttackers)
         .battlefield(P0, &[COALITION_SKYKNIGHT, BEAR_CUB])
         .build();
-    let attacks = i18n::with_language(&pseudo, || queries::attack_options(&s, P0));
+    let attacks = i18n::marking_words(|| queries::attack_options(&s, P0));
     assert!(attacks.iter().any(|a| a.enlist_labels.is_some()));
-    assert_localized("attack_options", &attacks);
+    assert_from_catalog("attack_options", &attacks);
 }
 
 /// The words of the special actions (rule 116.2): unlocking a Room's door
@@ -833,18 +649,17 @@ fn the_play_and_attack_words_all_come_from_the_catalog() {
 #[test]
 fn the_special_action_words_all_come_from_the_catalog() {
     use mtg_engine::cards::ids::*;
-    let pseudo = Language::pseudo();
     let s = Scenario::new()
         .battlefield(P0, &[ROARING_FURNACE_STEAMING_SAUNA])
         .unlocked(P0, &ROARING_FURNACE_STEAMING_SAUNA, &[SplitHalf::Left])
         .build();
-    let doors = i18n::with_language(&pseudo, || queries::unlock_options(&s, P0));
+    let doors = i18n::marking_words(|| queries::unlock_options(&s, P0));
     assert_eq!(doors.len(), 1, "the locked door");
-    assert_localized("unlock_options", &doors);
+    assert_from_catalog("unlock_options", &doors);
     let (s, _) = crate::queries_common::face_down_craghorn(3);
-    let ways = i18n::with_language(&pseudo, || queries::face_up_options(&s, P0));
+    let ways = i18n::marking_words(|| queries::face_up_options(&s, P0));
     assert!(!ways.is_empty());
-    assert_localized("face_up_options", &ways);
+    assert_from_catalog("face_up_options", &ways);
 }
 
 /// The words of a pending cast as an effect resolves (rule 608.2g) and of
@@ -854,7 +669,6 @@ fn the_special_action_words_all_come_from_the_catalog() {
 fn the_casting_words_all_come_from_the_catalog() {
     use crate::queries_common::*;
     use mtg_engine::cards::ids::*;
-    let pseudo = Language::pseudo();
     let s = Scenario::new()
         .battlefield(P0, &[ISLAND; 6])
         .hand(P0, &[SPELLTWINE])
@@ -877,58 +691,24 @@ fn the_casting_words_all_come_from_the_catalog() {
         panic!("expected the choice of copy, got {:?}", s.pending);
     };
     let s = choose(&s, P0, vec![candidates[0]]);
-    let pending = i18n::with_language(&pseudo, || queries::pending_cast(&s)).unwrap();
+    let pending = i18n::marking_words(|| queries::pending_cast(&s)).unwrap();
     assert!(pending.description.is_some());
-    assert_localized("pending_cast", &pending);
+    assert_from_catalog("pending_cast", &pending);
     let s = Scenario::new()
         .hand(P0, &[BATTERING_CRAGHORN])
         .mana(P0, ManaType::Colorless, 3)
         .build();
     let craghorn = in_hand(&s, "Battering Craghorn");
-    let info = i18n::with_language(&pseudo, || queries::cast_info(&s, craghorn, false)).unwrap();
+    let info = i18n::marking_words(|| queries::cast_info(&s, craghorn, false)).unwrap();
     assert!(info.keyword_costs.iter().any(|k| k.face_down));
-    assert_localized("cast_info", &info);
-}
-
-/// A loaded language gives the query labels in its words, and card names
-/// in its card text's: "Lightning Bolt" cast in German.
-#[test]
-fn a_loaded_language_translates_the_query_labels() {
-    use mtg_engine::cards::ids::*;
-    let german = Language::load(
-        "de",
-        "play-cast = { $card } wirken\nplay-land = { $card } spielen\n",
-    )
-    .unwrap()
-    .with_cards(r#"{"names": {"Lightning Bolt": "Blitzschlag", "Forest": "Wald"}}"#)
-    .unwrap();
-    let s = Scenario::new()
-        .battlefield(P0, &[MOUNTAIN])
-        .hand(P0, &[FOREST, LIGHTNING_BOLT])
-        .build();
-    let labels = |s: &GameState| -> BTreeSet<String> {
-        queries::playable_cards(s, P0)
-            .cards
-            .into_iter()
-            .map(|c| c.label)
-            .collect()
-    };
-    let german_labels = i18n::with_language(&german, || labels(&s));
-    assert_eq!(
-        german_labels,
-        BTreeSet::from(["Blitzschlag wirken".to_string(), "Wald spielen".to_string()])
-    );
-    assert_eq!(
-        labels(&s),
-        BTreeSet::from(["Cast Lightning Bolt".to_string(), "Play Forest".to_string()])
-    );
+    assert_from_catalog("cast_info", &info);
 }
 
 /// Panics unless every string in `value` (a query's answer as JSON), but
 /// the fields named in `data` (enum tags, oracle ids, the rules' own
 /// subtype names), is one whole message from the catalog or a card's own
-/// words, under the pseudo-language (`common::unlocalized`).
-pub(crate) fn assert_json_localized(what: &str, value: &serde_json::Value, data: &[&str]) {
+/// words, within `i18n::marking_words` (`common::not_from_catalog`).
+pub(crate) fn assert_json_from_catalog(what: &str, value: &serde_json::Value, data: &[&str]) {
     fn walk(v: &serde_json::Value, at: &str, data: &[&str], out: &mut Vec<(String, String)>) {
         match v {
             serde_json::Value::String(s) => out.push((at.to_string(), s.clone())),
@@ -950,7 +730,7 @@ pub(crate) fn assert_json_localized(what: &str, value: &serde_json::Value, data:
     let mut words = vec![];
     walk(value, what, data, &mut words);
     for (at, text) in words {
-        if let Some(why) = unlocalized(&text) {
+        if let Some(why) = not_from_catalog(&text) {
             panic!("{at} = {text:?} {why}");
         }
     }
@@ -1166,15 +946,14 @@ fn board_position() -> GameState {
 fn the_board_view_words_all_come_from_the_catalog() {
     let s = board_position();
     let angel = s.find_on_battlefield(P0, &SERRA_ANGEL).unwrap();
-    let pseudo = Language::pseudo();
     for viewer in [None, Some(P0), Some(P1)] {
-        let view = i18n::with_language(&pseudo, || queries::board_view_for(&s, viewer));
+        let view = i18n::marking_words(|| queries::board_view_for(&s, viewer));
         let v = &view[&angel.0];
         assert!(v.temporary.len() > 50, "{:?}", v.temporary);
         assert_eq!(v.chosen.len(), 6, "{:?}", v.chosen);
         assert_eq!(v.designations.len(), 5);
         assert!(v.attacks.is_some() && v.protector_label.is_some());
-        assert_json_localized(
+        assert_json_from_catalog(
             &format!("board_view (viewer {viewer:?})"),
             &serde_json::to_value(&view).unwrap(),
             BOARD_DATA,
@@ -1210,12 +989,11 @@ fn the_board_view_words_all_come_from_the_catalog() {
 
 /// Every word of a card's summary is from the catalog or the card's own.
 #[test]
-fn card_summaries_are_localized() {
-    let pseudo = Language::pseudo();
+fn card_summaries_come_from_the_catalog() {
     for card in [SERRA_ANGEL, RAL_CRACKLING_WIT, LIGHTNING_BOLT, BEAR_CUB] {
         let def = mtg_engine::cards::card(&card).unwrap();
-        let summary = i18n::with_language(&pseudo, || queries::card_summary(&def));
-        assert_json_localized(
+        let summary = i18n::marking_words(|| queries::card_summary(&def));
+        assert_json_from_catalog(
             "card_summary",
             &serde_json::to_value(&summary).unwrap(),
             &["oracle_id", "mana_cost", "types", "subtypes", "supertypes"],
@@ -1351,12 +1129,11 @@ fn effects_positions() -> Vec<GameState> {
 #[test]
 fn the_effects_view_words_all_come_from_the_catalog() {
     use mtg_engine::state::Duration;
-    let pseudo = Language::pseudo();
     for (i, s) in effects_positions().iter().enumerate() {
         for viewer in [None, Some(P0), Some(P1)] {
-            let view = i18n::with_language(&pseudo, || queries::effects_view(s, viewer));
+            let view = i18n::marking_words(|| queries::effects_view(s, viewer));
             assert!(!view.is_empty(), "position {i}");
-            assert_json_localized(
+            assert_json_from_catalog(
                 &format!("position {i}, viewer {viewer:?}: effects_view"),
                 &serde_json::to_value(&view).unwrap(),
                 EFFECTS_DATA,
@@ -1394,9 +1171,8 @@ fn the_effects_view_words_all_come_from_the_catalog() {
     ];
     for d in &durations {
         for viewer in [None, Some(P0), Some(P1)] {
-            let words =
-                i18n::with_language(&pseudo, || queries::effects::duration_words(&s, viewer, d));
-            if let Some(why) = unlocalized(&words) {
+            let words = i18n::marking_words(|| queries::effects::duration_words(&s, viewer, d));
+            if let Some(why) = not_from_catalog(&words) {
                 panic!("{d:?}, viewer {viewer:?}: {words:?} {why}");
             }
         }
@@ -1424,7 +1200,6 @@ fn the_effects_view_words_all_come_from_the_catalog() {
 /// triggered ability targeting a player, an activated ability.
 #[test]
 fn the_stack_view_words_all_come_from_the_catalog() {
-    let pseudo = Language::pseudo();
     let mut positions = vec![];
     let s = Scenario::new()
         .battlefield(P0, &[SCREAMING_NEMESIS, RAL_CRACKLING_WIT])
@@ -1451,173 +1226,13 @@ fn the_stack_view_words_all_come_from_the_catalog() {
     positions.push(s);
     for (i, s) in positions.iter().enumerate() {
         for viewer in [None, Some(P0), Some(P1)] {
-            let view = i18n::with_language(&pseudo, || queries::stack_view(s, viewer));
+            let view = i18n::marking_words(|| queries::stack_view(s, viewer));
             assert!(!view.is_empty(), "position {i}");
-            assert_json_localized(
+            assert_json_from_catalog(
                 &format!("position {i}, viewer {viewer:?}: stack_view"),
                 &serde_json::to_value(&view).unwrap(),
                 STACK_DATA,
             );
         }
     }
-}
-
-/// `i18n::localize_display`: the display data's names, type lines and
-/// texts in the language's words, each face's too, a field joining faces
-/// face by face when the language lacks the whole; everything else as it
-/// is; in English, the data as it is.
-#[test]
-fn display_data_is_localized() {
-    let display = serde_json::json!({
-        "sets": { "tst": "Test Set" },
-        "cards": {
-            "fire-ice": {
-                "name": "Fire // Ice",
-                "type_line": "Instant // Instant",
-                "text": "Fire deals 2 damage.\n//\nTap target permanent.",
-                "mana_value": 4.0,
-                "rarity": "uncommon",
-                "faces": [
-                    { "name": "Fire", "type_line": "Instant", "text": "Fire deals 2 damage." },
-                    { "name": "Ice", "type_line": "Instant", "text": "Tap target permanent." },
-                ],
-            },
-            "bear": {
-                "name": "Bear",
-                "type_line": "Creature — Bear",
-                "text": "",
-                "rarity": "common",
-            },
-        },
-        "tokens": {
-            "goblin": { "name": "Goblin", "type_line": "Token Creature — Goblin", "text": "" },
-        },
-    })
-    .to_string();
-    let words = |pairs: &[(&str, &str)]| {
-        pairs
-            .iter()
-            .map(|(k, v)| (k.to_string(), v.to_string()))
-            .collect()
-    };
-    let language = Language::english().with_card_text(i18n::CardText {
-        names: words(&[("Fire", "Feu"), ("Ice", "Glace"), ("Goblin", "Gobelin")]),
-        text: words(&[
-            ("Fire deals 2 damage.", "Feu inflige 2 blessures."),
-            ("Tap target permanent.", "Engagez un permanent ciblé."),
-        ]),
-        subtypes: Default::default(),
-        images: Default::default(),
-        type_lines: words(&[
-            ("Instant // Instant", "Éphémère // Éphémère"),
-            ("Instant", "Éphémère"),
-            ("Creature — Bear", "Créature — ours"),
-        ]),
-    });
-    let localized: serde_json::Value =
-        serde_json::from_str(&i18n::with_language(&language, || {
-            i18n::localize_display(&display)
-        }))
-        .unwrap();
-    let card = &localized["cards"]["fire-ice"];
-    assert_eq!(card["name"], "Feu // Glace");
-    assert_eq!(card["type_line"], "Éphémère // Éphémère");
-    assert_eq!(
-        card["text"],
-        "Feu inflige 2 blessures.\n//\nEngagez un permanent ciblé."
-    );
-    assert_eq!(card["faces"][1]["name"], "Glace");
-    assert_eq!(card["faces"][0]["type_line"], "Éphémère");
-    assert_eq!(card["faces"][0]["text"], "Feu inflige 2 blessures.");
-    assert_eq!(card["mana_value"], 4.0);
-    assert_eq!(card["rarity"], "uncommon");
-    assert_eq!(localized["cards"]["bear"]["name"], "Bear");
-    assert_eq!(localized["cards"]["bear"]["type_line"], "Créature — ours");
-    assert_eq!(localized["cards"]["bear"]["text"], "");
-    assert_eq!(localized["tokens"]["goblin"]["name"], "Gobelin");
-    assert_eq!(localized["sets"]["tst"], "Test Set");
-    assert_eq!(i18n::localize_display(&display), display);
-}
-
-/// Rule 111.4: a token named by its subtypes ("Goblin Soldier Token") reads
-/// in Japanese as those subtypes and the word for "Token"; one the language
-/// lacks a subtype of, and a card with the word in its text only, don't change.
-#[test]
-fn a_tokens_name_reads_in_japanese() {
-    let japanese = japanese();
-    let name = |english| i18n::with_language(&japanese, || i18n::card_name(english));
-    assert_eq!(name("Soldier Token"), "兵士・トークン");
-    assert_eq!(name("Goblin Soldier Token"), "ゴブリン・兵士・トークン");
-    assert_eq!(name("Nonsense Token"), "Nonsense Token");
-    assert_eq!(i18n::card_name("Soldier Token"), "Soldier Token");
-    let shown: serde_json::Value = serde_json::from_str(&i18n::with_language(&japanese, || {
-        i18n::localize_display(mtg_engine::cards::display_json())
-    }))
-    .unwrap();
-    let treasure = mtg_engine::cards::token_ids::TREASURE;
-    assert_eq!(shown["tokens"][treasure.as_str()]["name"], "宝物・トークン");
-}
-
-/// A game in Japanese: the log, a refusal and the turn read in Japanese,
-/// with the cards' names and the players' default names in Japanese too.
-#[test]
-fn a_game_reads_in_japanese() {
-    let japanese = japanese();
-    let s = Scenario::new()
-        .battlefield(P1, &[BEAR_CUB])
-        .hand(P0, &[LIGHTNING_BOLT, FOREST])
-        .mana(P0, ManaType::Red, 1)
-        .build();
-    let theirs = s.find_on_battlefield(P1, &BEAR_CUB).unwrap();
-    let s = resolve_top(&cast(
-        &s,
-        P0,
-        &LIGHTNING_BOLT,
-        vec![Target::Object(theirs)],
-        Payment::from_pool(),
-    ));
-    let log = i18n::with_language(&japanese, || queries::log_text(&s));
-    let bolt = i18n::with_language(&japanese, || i18n::card_name("Lightning Bolt"));
-    assert_eq!(bolt, "稲妻");
-    assert!(
-        log.iter()
-            .any(|l| l.contains("稲妻") && l.contains("プレイヤー1")),
-        "{log:#?}"
-    );
-    assert!(
-        log.iter()
-            .all(|l| !l.contains("casts") && !l.contains("Player")),
-        "{log:#?}"
-    );
-    // A refusal: lands are played, not cast.
-    let forest = s.find_in_hand(P0, &FOREST).unwrap();
-    let refusal = apply(&s, GameAction::cast(P0, forest).build(), &ApplyFlags::NONE)
-        .expect_err("a land isn't cast");
-    let words = i18n::with_language(&japanese, || refusal.to_string());
-    assert!(!words.is_ascii(), "{words}");
-}
-
-/// The Japanese pack shows each card's image from a Japanese printing
-/// where there is one (`CardText::images`, the display data's `scryfall`).
-#[test]
-fn japanese_display_data_shows_japanese_printings() {
-    let japanese = japanese();
-    let english: serde_json::Value =
-        serde_json::from_str(mtg_engine::cards::display_json()).unwrap();
-    let localized: serde_json::Value =
-        serde_json::from_str(&i18n::with_language(&japanese, || {
-            i18n::localize_display(mtg_engine::cards::display_json())
-        }))
-        .unwrap();
-    let elves = LLANOWAR_ELVES;
-    let id = elves.as_str();
-    assert_eq!(localized["cards"][id]["name"], "ラノワールのエルフ");
-    assert_eq!(
-        localized["cards"][id]["scryfall"], "00000000-0000-0000-0000-000000000000",
-        "a Japanese printing's image"
-    );
-    assert_ne!(
-        localized["cards"][id]["scryfall"],
-        english["cards"][id]["scryfall"]
-    );
 }

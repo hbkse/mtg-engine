@@ -1,13 +1,10 @@
-# The engine's words in English, by topic (crates/core/src/i18n/mod.rs):
-# every message a client shows, by id. A translation is the same messages
-# in another language, in files of the same names; a message it lacks is
-# shown in English.
+# The engine's words, by topic (crates/core/src/i18n/mod.rs): every message
+# a client shows, by id.
 #
 # Ids are <topic>-<what>. A message's $values are what the engine fills
-# in: numbers (which select plural forms), card names and card text (in
-# the reader's language), words already rendered, and data such as a
-# player's name or a mana cost. Each string a client shows is one whole
-# message, so a translation may order its values freely.
+# in: numbers (which select plural forms), card names and card text, words
+# already rendered, and data such as a player's name or a mana cost. Each
+# string a client shows is one whole message.
 #
 # This file: words used across topics.
 
@@ -33,8 +30,3 @@ name-face-down-land = a face-down land
 name-face-down-card = a face-down card
 name-unknown-card = Unknown card
 name-player-effects = Until end of turn
-
-## The name of a token whose effect gives it none: its subtypes plus the word
-## "Token" (rule 111.4), "Goblin Soldier Token".
-
-name-token = { $types } Token

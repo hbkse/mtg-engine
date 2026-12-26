@@ -1,14 +1,12 @@
 //! The last `apply` call's log and replacement-order choices in words:
 //! the state keeps them as messages (`GameState::log`,
-//! `GameState::replacement_choices`), rendered here in the calling
-//! thread's language.
+//! `GameState::replacement_choices`), rendered here.
 
 use crate::state::GameState;
 use serde::{Deserialize, Serialize};
 
 /// The log entries of the `apply` call that returned `state`
-/// (`GameState::log`), oldest first, in this thread's language: a client
-/// appends them to the history it shows (the state keeps no more).
+/// (`GameState::log`), oldest first: a client appends them to the history it shows (the state keeps no more).
 pub fn log_text(state: &GameState) -> Vec<String> {
     state.log.iter().map(|entry| entry.render()).collect()
 }
@@ -25,8 +23,7 @@ pub struct ReplacementChoiceText {
 }
 
 /// The replacement-order choices of the last `apply` call
-/// (`GameState::replacement_choices`), in the same order, in this thread's
-/// language.
+/// (`GameState::replacement_choices`), in the same order.
 pub fn replacement_choice_text(state: &GameState) -> Vec<ReplacementChoiceText> {
     state
         .replacement_choices

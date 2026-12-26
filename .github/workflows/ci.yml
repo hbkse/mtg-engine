@@ -82,15 +82,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: toolchain
         run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update -t wasm32-unknown-unknown
-      # With the package's features (`lang-ja`), which include the default build.
-      - name: cargo build --target wasm32-unknown-unknown --features lang-ja
-        run: cargo build --target wasm32-unknown-unknown --features lang-ja
+      - name: cargo build --target wasm32-unknown-unknown
+        run: cargo build --target wasm32-unknown-unknown
       # The same features as the build, and an explicit `--target`: cargo
       # shares host artifacts only between builds that both pass one, so the
       # card store (a build-dependency, built for the host) builds once for
       # both steps instead of twice.
-      - name: cargo test --features lang-ja --target x86_64-unknown-linux-gnu (wasm/)
-        run: cargo test --features lang-ja --target x86_64-unknown-linux-gnu
+      - name: cargo test --target x86_64-unknown-linux-gnu (wasm/)
+        run: cargo test --target x86_64-unknown-linux-gnu
+      - name: the same without the cards embedded
+        run: cargo test --no-default-features --target x86_64-unknown-linux-gnu
 
   # The card suite, as far as the changes reach (scripts/ci/card-plan.sh):
   # the test files that name a changed card, or all of them for the engine;

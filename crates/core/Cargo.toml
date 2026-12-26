@@ -22,10 +22,9 @@ linked-cards = []
 [dependencies]
 # `#[derive(Walk)]` (`walk`).
 mtg-engine-derive = { path = "../derive" }
-# Localization (`i18n`): Fluent message catalogs.
+# The message catalog (`i18n`): Fluent.
 fluent-bundle = "0.16"
-fluent-syntax = "0.12"
-unic-langid = "0.9"
+unic-langid = { version = "0.9", features = ["macros"] }
 schemars.workspace = true
 serde.workspace = true
 serde_json.workspace = true

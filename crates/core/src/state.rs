@@ -3226,8 +3226,7 @@ pub struct ReplacementChoice {
     pub affected: Target,
     /// What the event is as the choice is made (before these effects, after
     /// any applied to it earlier), for display ("3 damage from Lightning
-    /// Bolt to Player 2"), rendered in the reader's language
-    /// (`queries::replacement_choice_text`). A state saved when it was
+    /// Bolt to Player 2"): `queries::replacement_choice_text`. A state saved when it was
     /// plain text reads it as text shown as it is.
     pub event: crate::i18n::Message,
     /// The effects that could be applied at this point, in the engine's
@@ -3249,8 +3248,8 @@ pub struct ReplacementEffectRef {
     /// Which of the source's abilities (an index into
     /// `GameState::abilities_of`), when the effect is a static ability.
     pub ability: Option<usize>,
-    /// A short description, usually the source's name, rendered in the
-    /// reader's language (`queries::replacement_choice_text`).
+    /// A short description, usually the source's name
+    /// (`queries::replacement_choice_text`).
     pub description: crate::i18n::Message,
 }
 
@@ -3829,9 +3828,8 @@ pub struct GameState {
     #[doc(hidden)]
     pub before_departures: BeforeDepartures,
     /// What the `apply` call that returned this state did, oldest first
-    /// (its automatic passes included): one message per entry, rendered in
-    /// the reader's language when shown (`queries::log_text`). Emptied by
-    /// every `apply` call, so a client keeps the game's history itself,
+    /// (its automatic passes included): one message per entry
+    /// (`queries::log_text` has them in words). Emptied by every `apply` call, so a client keeps the game's history itself,
     /// appending each call's entries to what it already shows; a state
     /// built without `apply` (a new game, a `Scenario`) holds what setting
     /// it up did. The rules never read it (the history they read is
@@ -7309,9 +7307,8 @@ impl GameState {
         }
     }
 
-    /// The object's name as the log shows it (`name_of`), to render in the
-    /// reader's language: a card's name, a face-down object's words (rule
-    /// 708.2), or its id when it's unknown. A card in a hidden zone is
+    /// The object's name as the log shows it (`name_of`): a card's
+    /// name, a face-down object's words (rule 708.2), or its id when it's unknown. A card in a hidden zone is
     /// named only to the players who know it (400.2; `Arg::HiddenName`).
     pub(crate) fn name_arg(&self, id: ObjectId) -> crate::i18n::Arg {
         if let Some(o) = self.object(id) {

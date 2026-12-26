@@ -298,7 +298,7 @@ impl GameObject {
     /// What to call this object where players read it (the log, an
     /// ability's source): its name, or, face down, nothing that tells what
     /// it is (708.5): one of the engine's names, which `i18n::card_name`
-    /// shows in the reader's language.
+    /// shows.
     pub fn display_name(&self) -> &str {
         match (self.face_down, self.face_down_as, self.zone) {
             (true, Some(_), Zone::Stack) => FACE_DOWN_SPELL,
@@ -309,8 +309,8 @@ impl GameObject {
         }
     }
 
-    /// `display_name` as a message value, rendered in the reader's
-    /// language: the card's name, or face down the words for it (708.5).
+    /// `display_name` as a message value: the card's name, or face
+    /// down the words for it (708.5).
     pub(crate) fn name_arg(&self) -> Arg {
         name_arg(self.display_name())
     }

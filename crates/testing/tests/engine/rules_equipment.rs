@@ -736,7 +736,7 @@ fn choices_made_as_an_equipment_becomes_attached() {
         None,
         "before it's attached"
     );
-    assert_prompt_localized("a name", &s);
+    assert_prompt_from_catalog("a name", &s);
     let refused = GameAction::ChooseName {
         player: P0,
         name: "Shock".into(),

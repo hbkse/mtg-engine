@@ -13,9 +13,6 @@
 //!   definition lies in it, by oracle id; `BLOCKED` and `EXCLUDED` (the
 //!   registry's lists) and the JSON strings `SETS`, `TOKEN_INDEX` and
 //!   `DISPLAY` (the display data but for the cards');
-//! - `LANGUAGES` and `WORDS`: the language packs this build opts into
-//!   (features `lang-<tag>`), each language's catalog and, with
-//!   `every-card`, its card text;
 //! - the texts those include.
 //!
 //! Every JSON is what `cards::export::files` makes, so the data is the same
@@ -72,34 +69,7 @@ fn main() {
             e.reason
         );
     }
-    code.push_str("];\n\n");
-    // The language packs this build opts into (features `lang-<tag>`, which
-    // turn on the cards crate's): (tag, catalog), and with every card
-    // (tag, card text).
-    let mut words = String::new();
-    code.push_str("pub static LANGUAGES: &[(&str, &str)] = &[\n");
-    for (path, _) in cards::export::language_files().range("languages/".to_string()..) {
-        let Some(tag) = path
-            .strip_prefix("languages/")
-            .and_then(|p| p.strip_suffix(".ftl"))
-        else {
-            continue;
-        };
-        let (catalog, card_text) = cards::language_pack(tag).expect("a language of this build");
-        write(&out.join(format!("{tag}.ftl")), catalog);
-        write(&out.join(format!("{tag}.json")), card_text);
-        for (list, file) in [(&mut code, "ftl"), (&mut words, "json")] {
-            let _ = writeln!(
-                list,
-                "    ({tag:?}, include_str!(concat!(env!(\"OUT_DIR\"), \"/{tag}.{file}\"))),"
-            );
-        }
-    }
-    let _ = write!(
-        code,
-        "];\n\n#[cfg(feature = \"every-card\")]\npub static WORDS: &[(&str, &str)] = &[\n{words}];\n\n\
-         #[cfg(not(feature = \"every-card\"))]\npub static WORDS: &[(&str, &str)] = &[];\n"
-    );
+    code.push_str("];\n");
     write(&out.join("cards_data.rs"), &code);
 }
 

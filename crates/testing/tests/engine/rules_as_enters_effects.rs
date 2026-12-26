@@ -1368,7 +1368,7 @@ fn two_abilities_chosen_as_it_enters() {
         .build();
     let card = s.find_in_hand_named(P0, "Chief").unwrap();
     let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
-    assert_prompt_localized("the abilities", &s);
+    assert_prompt_from_catalog("the abilities", &s);
     let words = mtg_engine::queries::pending_description(&s).unwrap();
     assert_eq!(words.text, "Choose 2 abilities for Chief");
     assert_eq!(
@@ -1701,7 +1701,7 @@ fn rule_614_1c_you_may_have_this_enter_tapped_if_you_do() {
         .card_in_hand(P0, base());
     let s = play(&start.clone().build());
     assert_prompt_readable("the land", &s);
-    assert_prompt_localized("the land", &s);
+    assert_prompt_from_catalog("the land", &s);
     assert!(
         apply(
             &s,

@@ -343,6 +343,34 @@ fn a_card_named_for_a_choice_is_judged_by_its_definition() {
     assert!(named.is_ok(), "{named:?}");
 }
 
+/// `CardTable::asks_for_any_card`: whether a game can ask about cards it
+/// doesn't hold, by having a player name any card (rule 201.4, as a card
+/// resolves or enters) or by the names of all nonlegendary creature cards
+/// (201.2a).
+#[test]
+fn a_table_says_whether_its_cards_ask_for_any_card() {
+    let asks = |card: CardDefinition| {
+        let s = Scenario::new().card_in_hand(P0, card).build();
+        s.card_table.asks_for_any_card()
+    };
+    let spell = |effect| {
+        CardDefinition::sorcery(OracleId::new("test-asker"), "Test Asker", "{0}")
+            .spell(vec![], effect)
+    };
+    assert!(!asks(private_card()));
+    assert!(!asks(venture_card()));
+    assert!(!asks(token_maker(&LIGHTNING_BOLT)));
+    assert!(asks(spell(Effect::ChooseCardName(
+        EnterChoiceKind::CardName
+    ))));
+    assert!(asks(spell(Effect::ChooseCardName(
+        EnterChoiceKind::NonlandCardName
+    ))));
+    let entering = |kind| private_card().with_ability(Ability::as_enters_choose(kind));
+    assert!(asks(entering(EnterChoiceKind::CreatureCardName)));
+    assert!(!asks(entering(EnterChoiceKind::Opponent)));
+}
+
 /// A player's view (`GameState::view_for`) doesn't list the cards they
 /// can't see in its card table: it keeps what the cards they see can bring
 /// in.

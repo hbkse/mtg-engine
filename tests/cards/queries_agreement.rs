@@ -39,7 +39,7 @@
 //!   the pool or the lands) is refused, and so is the client's.
 //! - **The words change nothing else.** `cast_info` and `abilities` give the
 //!   same `without_words`, but for the words.
-//! - **Every word is from the catalog.** Under the pseudo-language,
+//! - **Every word is from the catalog.** With the catalog's messages marked,
 //!   `board_view`, `effects_view` and `stack_view` give only whole
 //!   messages and cards' own words, for the sandboxes, with the cast spell
 //!   or activated ability on the stack, and once it has resolved.
@@ -244,11 +244,11 @@ fn accepted(s: &GameState, action: &GameAction) -> Result<GameState, String> {
         // A refusal says why in words a player reads.
         let message = e.to_string();
         assert_readable("refusal", &message);
-        assert_refusal_localized("refusal", &e);
+        assert_refusal_from_catalog("refusal", &e);
         message
     })?;
     // A decision the action leads to is worded in whole messages.
-    assert_prompt_localized(&format!("after {action:?}"), &next);
+    assert_prompt_from_catalog(&format!("after {action:?}"), &next);
     if let Some(paid) = taken.paid {
         assert_within_reach(s, action, paid.least);
     }
@@ -308,7 +308,7 @@ fn assert_within_reach(s: &GameState, action: &GameAction, paid: u32) {
 /// for it in hand and on the battlefield, its `card_summary`, and the
 /// board's `board_view`.
 fn check_text(card: &OracleId, name: &str, out: &mut Vec<String>) {
-    let mut pseudo_failures = vec![];
+    let mut unmarked = vec![];
     let mut check = |what: String, value: serde_json::Value| {
         if let Err(e) = catch_unwind(AssertUnwindSafe(|| assert_json_readable(&what, &value))) {
             let msg = e.downcast_ref::<String>().cloned().unwrap_or_default();
@@ -330,7 +330,7 @@ fn check_text(card: &OracleId, name: &str, out: &mut Vec<String>) {
         Some(_) => vec![],
         None => vec![Place::Hand, Place::Battlefield],
     };
-    let mut views_localized = vec![];
+    let mut views_words = vec![];
     for place in places {
         let s = sandbox(card, place, true);
         let id = match place {
@@ -360,29 +360,28 @@ fn check_text(card: &OracleId, name: &str, out: &mut Vec<String>) {
             format!("board_view ({place:?})"),
             json(&queries::board_view(&s)),
         );
-        check_localized(&s, &format!("{name} ({place:?})"), &mut views_localized);
-        // The same answers under the pseudo-language: each string a client
+        check_words(&s, &format!("{name} ({place:?})"), &mut views_words);
+        // The same answers with the catalog's messages marked: each string a client
         // shows is one whole message or piece of card text.
-        let pseudo = mtg_engine::i18n::Language::pseudo();
-        mtg_engine::i18n::with_language(&pseudo, || {
-            let mut localized = |what: String, value: serde_json::Value| {
-                for failure in json_unlocalized(&what, &value) {
-                    pseudo_failures.push(format!("{name}: pseudo-language {failure}"));
+        mtg_engine::i18n::marking_words(|| {
+            let mut check = |what: String, value: serde_json::Value| {
+                for failure in json_not_from_catalog(&what, &value) {
+                    unmarked.push(format!("{name}: {failure}"));
                 }
             };
             if let Ok(info) = queries::cast_info(&s, id, false) {
-                localized(format!("cast_info ({place:?})"), json(&info));
+                check(format!("cast_info ({place:?})"), json(&info));
             }
             if let Ok(options) = queries::target_options(&s, P0, &TargetQuery::spell(id)) {
-                localized(format!("spell target_options ({place:?})"), json(&options));
+                check(format!("spell target_options ({place:?})"), json(&options));
             }
             let abilities = queries::abilities(&s, id, None);
-            localized(format!("abilities ({place:?})"), json(&abilities));
+            check(format!("abilities ({place:?})"), json(&abilities));
             for info in &abilities {
                 if let Ok(options) =
                     queries::target_options(&s, P0, &TargetQuery::ability(id, info.index))
                 {
-                    localized(
+                    check(
                         format!("ability {} target_options ({place:?})", info.index),
                         json(&options),
                     );
@@ -390,8 +389,8 @@ fn check_text(card: &OracleId, name: &str, out: &mut Vec<String>) {
             }
         });
     }
-    out.extend(pseudo_failures);
-    out.extend(views_localized);
+    out.extend(unmarked);
+    out.extend(views_words);
 }
 
 /// How many legal choices per target the client tries.
@@ -1318,11 +1317,9 @@ fn check_cast(
                     ));
                     return;
                 }
-                Ok(cast) if rich => check_localized_through_resolution(
-                    &cast,
-                    &format!("{name} ({where_}), cast"),
-                    out,
-                ),
+                Ok(cast) if rich => {
+                    check_words_through_resolution(&cast, &format!("{name} ({where_}), cast"), out)
+                }
                 Ok(_) => {}
             }
             let Some((way, plain)) = way_of(&found) else {
@@ -1529,7 +1526,7 @@ fn check_abilities(
                             out.push(format!("{what}: activation_action is refused: {e}"));
                             continue;
                         }
-                        Ok(next) if rich => check_localized_through_resolution(
+                        Ok(next) if rich => check_words_through_resolution(
                             &next,
                             &format!("{what}, activated"),
                             out,
@@ -1652,27 +1649,26 @@ shards!(
     shard_15 = 15,
 );
 
-/// Under the pseudo-language, every word `board_view`, `effects_view` and
+/// With the catalog's messages marked, every word `board_view`, `effects_view` and
 /// `stack_view` give for `s` (for each viewer) is one whole message from
-/// the catalog or a card's own words (`localization::assert_json_localized`).
-fn check_localized(s: &GameState, what: &str, out: &mut Vec<String>) {
-    use crate::localization::{BOARD_DATA, EFFECTS_DATA, STACK_DATA, assert_json_localized};
-    let pseudo = mtg_engine::i18n::Language::pseudo();
+/// the catalog or a card's own words (`words::assert_json_from_catalog`).
+fn check_words(s: &GameState, what: &str, out: &mut Vec<String>) {
+    use crate::words::{BOARD_DATA, EFFECTS_DATA, STACK_DATA, assert_json_from_catalog};
     for viewer in [None, Some(P0), Some(P1)] {
         let result = catch_unwind(AssertUnwindSafe(|| {
-            mtg_engine::i18n::with_language(&pseudo, || {
+            mtg_engine::i18n::marking_words(|| {
                 let json = |v: serde_json::Result<serde_json::Value>| v.expect("serializes");
-                assert_json_localized(
+                assert_json_from_catalog(
                     "board_view",
                     &json(serde_json::to_value(queries::board_view_for(s, viewer))),
                     BOARD_DATA,
                 );
-                assert_json_localized(
+                assert_json_from_catalog(
                     "effects_view",
                     &json(serde_json::to_value(queries::effects_view(s, viewer))),
                     EFFECTS_DATA,
                 );
-                assert_json_localized(
+                assert_json_from_catalog(
                     "stack_view",
                     &json(serde_json::to_value(queries::stack_view(s, viewer))),
                     STACK_DATA,
@@ -1690,14 +1686,14 @@ fn check_localized(s: &GameState, what: &str, out: &mut Vec<String>) {
     }
 }
 
-/// `check_localized` for `s` (a spell or ability just put on the stack)
+/// `check_words` for `s` (a spell or ability just put on the stack)
 /// and, once both players pass, for what it left (effects, the board).
-fn check_localized_through_resolution(s: &GameState, what: &str, out: &mut Vec<String>) {
-    check_localized(s, what, out);
+fn check_words_through_resolution(s: &GameState, what: &str, out: &mut Vec<String>) {
+    check_words(s, what, out);
     let resolved = apply(s, GameAction::pass(P0), &ApplyFlags::NONE)
         .and_then(|s| apply(&s, GameAction::pass(P1), &ApplyFlags::NONE));
     if let Ok(resolved) = resolved {
-        check_localized(&resolved, &format!("{what}, resolved"), out);
+        check_words(&resolved, &format!("{what}, resolved"), out);
         check_offered_options(&resolved, &format!("{what}, resolved"), out, 3);
     }
 }

@@ -14,9 +14,6 @@ default = ["every-card"]
 # the wasm has the rules and the tokens alone, a small part of the size, and
 # the client loads the cards a game needs (`load_cards`).
 every-card = []
-# Language packs to embed (`languages()`, `set_language`): `lang-<tag>`.
-# Any other language can still be loaded at runtime (`load_language`).
-lang-ja = ["mtg-engine-cards/lang-ja"]
 
 [dependencies]
 # The engine without compiled cards: the cards are embedded as data

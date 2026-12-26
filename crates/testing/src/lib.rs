@@ -1545,7 +1545,7 @@ pub fn dice_answer(
     like: impl Fn(&mtg_engine_core::mechanics::dice::RollOption) -> bool,
 ) -> GameState {
     assert_prompt_readable("dice", s);
-    assert_prompt_localized("dice", s);
+    assert_prompt_from_catalog("dice", s);
     let (player, _, options) = dice_options(s);
     let i = options.iter().position(like).expect("offered");
     option(s, player, i)
@@ -1650,13 +1650,12 @@ pub fn unreadable(text: &str) -> Option<String> {
     None
 }
 
-/// Why `text`, rendered under the pseudo-language
-/// (`i18n::Language::pseudo`, every message wrapped in `⟦…⟧`), isn't one
-/// whole message from the catalog, or `None` when it is: it must open with
+/// Why `text`, rendered within `i18n::marking_words` (every message wrapped
+/// in `⟦…⟧`), isn't one whole message from the catalog, or `None` when it is: it must open with
 /// a message and close with the same one. Words outside any message were
 /// written outside the catalog; two messages side by side were put
-/// together outside it, in an order a translation can't change.
-pub fn unlocalized(text: &str) -> Option<String> {
+/// together outside it.
+pub fn not_from_catalog(text: &str) -> Option<String> {
     if !text.starts_with('⟦') {
         return Some("starts outside a message".into());
     }
@@ -1677,12 +1676,11 @@ pub fn unlocalized(text: &str) -> Option<String> {
 }
 
 /// Panics unless the refusal `e` (`what` says where it came from) shows,
-/// under the pseudo-language, as one whole message of the catalog, its
+/// within `i18n::marking_words`, as one whole message of the catalog, its
 /// reason (if it has one) too: a message of its own, never plain text.
-pub fn assert_refusal_localized(what: &str, e: &InvalidAction) {
-    let pseudo = mtg_engine::i18n::Language::pseudo();
-    let shown = mtg_engine::i18n::with_language(&pseudo, || e.to_string());
-    if let Some(why) = unlocalized(&shown) {
+pub fn assert_refusal_from_catalog(what: &str, e: &InvalidAction) {
+    let shown = mtg_engine::i18n::marking_words(|| e.to_string());
+    if let Some(why) = not_from_catalog(&shown) {
         panic!("{what}: refusal {shown:?} {why}");
     }
     let reason = match e {
@@ -1697,8 +1695,8 @@ pub fn assert_refusal_localized(what: &str, e: &InvalidAction) {
         reason.key, "verbatim",
         "{what}: refusal {shown:?} has a plain-text reason"
     );
-    let reason = mtg_engine::i18n::with_language(&pseudo, || reason.render());
-    if let Some(why) = unlocalized(&reason) {
+    let reason = mtg_engine::i18n::marking_words(|| reason.render());
+    if let Some(why) = not_from_catalog(&reason) {
         panic!("{what}: refusal reason {reason:?} {why}");
     }
 }
@@ -1768,10 +1766,9 @@ pub fn assert_json_readable(what: &str, value: &serde_json::Value) {
 
 /// Panics unless every log entry of `s`, and every word of its
 /// replacement-order choices, is one whole message from the catalog
-/// (rendered in the pseudo-language, `unlocalized`).
-pub fn assert_log_localized(what: &str, s: &GameState) {
-    let pseudo = mtg_engine::i18n::Language::pseudo();
-    let (log, choices) = mtg_engine::i18n::with_language(&pseudo, || {
+/// (`not_from_catalog`).
+pub fn assert_log_from_catalog(what: &str, s: &GameState) {
+    let (log, choices) = mtg_engine::i18n::marking_words(|| {
         (
             mtg_engine::queries::log_text(s),
             mtg_engine::queries::replacement_choice_text(s),
@@ -1781,7 +1778,7 @@ pub fn assert_log_localized(what: &str, s: &GameState) {
         .into_iter()
         .flat_map(|c| std::iter::once(c.event).chain(c.effects));
     for line in log.into_iter().chain(choice_words) {
-        if let Some(why) = unlocalized(&line) {
+        if let Some(why) = not_from_catalog(&line) {
             panic!("{what}: log {line:?} {why}");
         }
     }
@@ -1806,8 +1803,8 @@ pub fn assert_state_readable(what: &str, s: &GameState) {
 
 /// The pending decision has its description in words
 /// (`queries::pending_description`, none without a decision), and each
-/// of its option labels (`queries::choice_labels`) reads as words. In the
-/// pseudo-language (`assert_prompt_localized`), each is one whole message.
+/// of its option labels (`queries::choice_labels`) reads as words. Each is
+/// one whole message (`assert_prompt_from_catalog`).
 pub fn assert_prompt_readable(what: &str, s: &GameState) {
     let Some(_) = &s.pending else {
         assert_eq!(mtg_engine::queries::pending_description(s), None, "{what}");
@@ -1820,28 +1817,27 @@ pub fn assert_prompt_readable(what: &str, s: &GameState) {
     for label in mtg_engine::queries::choice_labels(s) {
         assert_readable(&format!("{what}: choice label"), &label);
     }
-    assert_prompt_localized(what, s);
+    assert_prompt_from_catalog(what, s);
 }
 
-/// In the pseudo-language, the pending decision's description (for the
+/// Panics unless the pending decision's description (for the
 /// player deciding and for the other player's view) and its option labels
-/// are each one whole message from the catalog (`unlocalized`).
-pub fn assert_prompt_localized(what: &str, s: &GameState) {
+/// are each one whole message from the catalog (`not_from_catalog`).
+pub fn assert_prompt_from_catalog(what: &str, s: &GameState) {
     let Some(decision) = &s.pending else {
         return;
     };
-    let pseudo = mtg_engine::i18n::Language::pseudo();
     let other = s
         .players
         .iter()
         .map(|p| p.id)
         .find(|p| *p != decision.player());
     let check = |at: &str, text: &str| {
-        if let Some(why) = unlocalized(text) {
+        if let Some(why) = not_from_catalog(text) {
             panic!("{what}: {at} {text:?} {why} (decision {decision:?})");
         }
     };
-    mtg_engine::i18n::with_language(&pseudo, || {
+    mtg_engine::i18n::marking_words(|| {
         for viewer in [None, other] {
             let d = mtg_engine::queries::pending_description_for(s, viewer)
                 .unwrap_or_else(|| panic!("{what}: a pending decision without a description"));
@@ -1933,14 +1929,14 @@ const CAST_INFO_DATA: &[&str] = &[
 ];
 
 /// Every string of a client-facing value's text fields (as
-/// `assert_json_readable` finds them), rendered under the pseudo-language,
-/// is one whole message or piece of card text (`unlocalized`): each
+/// `assert_json_readable` finds them), rendered within `i18n::marking_words`,
+/// is one whole message or piece of card text (`not_from_catalog`): each
 /// failure, with `what` and where.
-pub fn json_unlocalized(what: &str, value: &serde_json::Value) -> Vec<String> {
+pub fn json_not_from_catalog(what: &str, value: &serde_json::Value) -> Vec<String> {
     fn strings(what: &str, value: &serde_json::Value, out: &mut Vec<String>) {
         match value {
             serde_json::Value::String(text) => {
-                if let Some(why) = unlocalized(text) {
+                if let Some(why) = not_from_catalog(text) {
                     out.push(format!("{what}: {text:?} {why}"));
                 }
             }

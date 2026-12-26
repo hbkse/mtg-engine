@@ -3,7 +3,7 @@
 //! continuous effects) and a card's summary for search.
 //!
 //! Every word is a message of the catalog (`i18n`, `en/view.ftl`); the
-//! cards' names, texts and subtypes are in the reader's language
+//! cards' names, texts and subtypes are their own
 //! (`i18n::card_name`, `i18n::card_text`, `i18n::subtype`).
 
 use super::describe::{
@@ -25,18 +25,18 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 /// A permanent as it is now (rule 613: after continuous effects), for
-/// display: the state JSON only has printed characteristics. Its words
-/// are in the reader's language.
+/// display: the state JSON only has printed characteristics. Its strings
+/// are words to show.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct PermanentView {
     pub id: ObjectId,
-    /// Its name now, in the reader's language: a flipped or transformed
+    /// Its name now: a flipped or transformed
     /// permanent's is the half or face that's up (710.2, 712.8d). Empty for
     /// one without a name (708.2a).
     #[serde(default)]
     pub name: String,
     /// Its supertypes, types and subtypes now, as a card prints them
-    /// ("Legendary Creature — Rat Wizard"), in the reader's language.
+    /// ("Legendary Creature — Rat Wizard").
     #[serde(default)]
     pub type_line: String,
     pub power: Option<i32>,
@@ -45,7 +45,7 @@ pub struct PermanentView {
     /// Its subtypes as the rules name them (English, the data's: "Elf");
     /// `subtype_names` has them in words.
     pub subtypes: Vec<String>,
-    /// Its subtypes in the reader's language, in the order of `subtypes`.
+    /// Its subtypes as shown, in the order of `subtypes`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub subtype_names: Vec<String>,
     /// Its keywords (`keyword_names` has them in words).
@@ -166,9 +166,8 @@ pub(crate) fn player_words(state: &GameState, viewer: Option<PlayerId>, p: Playe
     }
 }
 
-/// The name of the object `id` (as it is, or as it last existed) in the
-/// reader's language: its card's name, or, face down, what it is (rule
-/// 708.2a: a face-down object has no name); its id ("#12") when the state
+/// The name of the object `id` (as it is, or as it last existed): its
+/// card's name, or, face down, what it is (rule 708.2a: a face-down object has no name); its id ("#12") when the state
 /// no longer knows it.
 pub(crate) fn object_name(state: &GameState, id: ObjectId) -> String {
     let Some(o) = state
@@ -1150,18 +1149,18 @@ fn designations(o: &crate::object::GameObject) -> Vec<String> {
     out
 }
 
-/// A card as a search bar sees it, in the reader's language.
+/// A card as a search bar sees it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct CardSummary {
     pub oracle_id: String,
-    /// Its name in the reader's language.
+    /// Its name.
     pub name: String,
     pub mana_cost: String,
     pub types: Vec<CardType>,
     /// Its subtypes as the rules name them (English, the data's);
     /// `subtype_names` has them in words.
     pub subtypes: Vec<String>,
-    /// Its subtypes in the reader's language, in the order of `subtypes`.
+    /// Its subtypes as shown, in the order of `subtypes`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub subtype_names: Vec<String>,
     pub supertypes: Vec<Supertype>,
@@ -1574,8 +1573,8 @@ fn temporary_effects(state: &GameState, id: ObjectId, viewer: Option<PlayerId>) 
 }
 
 /// A player's dungeon in the command zone and their venture marker (rules
-/// 309.4, 309.4a), for display (`dungeon_view`). Its words are in the
-/// reader's language.
+/// 309.4, 309.4a), for display (`dungeon_view`). Its strings
+/// are words to show.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct DungeonView {
     /// The dungeon card's object in the command zone.

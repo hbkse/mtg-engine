@@ -345,7 +345,7 @@ fn greymond_gives_humans_the_two_abilities_chosen() {
             vec![],
             Payment::default(),
         ));
-        assert_prompt_localized("Greymond's abilities", &s);
+        assert_prompt_from_catalog("Greymond's abilities", &s);
         option(&s, P0, 2)
     };
     let has = |s: &GameState, p, card: &OracleId| {

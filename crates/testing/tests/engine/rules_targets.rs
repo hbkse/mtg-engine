@@ -4492,7 +4492,7 @@ fn any_number_of_targets_for_each_of_two_instances() {
         .permanent(P0, golem("test-golem"))
         .build();
     let s = resolve_top(&cast_it(&s, "Twice", vec![]));
-    assert_prompt_localized("two instances of any number of targets", &s);
+    assert_prompt_from_catalog("two instances of any number of targets", &s);
     let [cub, giant, ring] = [&BEAR_CUB, &HILL_GIANT, &SOL_RING].map(|c| bf(&s, P0, c));
     let golem = s.find_on_battlefield_named(P0, "Golem").unwrap();
     let object = Target::Object;

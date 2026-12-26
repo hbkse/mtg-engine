@@ -3836,7 +3836,7 @@ fn each_permanent_may_get_another_of_a_kind_it_has() {
         other => panic!("a counter kind to choose: {other:?}"),
     };
     assert_eq!(asked(&s), cub);
-    assert_prompt_localized("another counter", &s);
+    assert_prompt_from_catalog("another counter", &s);
     let labels = queries::choice_labels(&s);
     assert_eq!(labels.last().unwrap(), "No counter");
     let pick = labels.iter().position(|l| l == "oil").unwrap();

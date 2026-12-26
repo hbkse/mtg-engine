@@ -2,8 +2,7 @@
 //! definition against its Scryfall data), `smoke_all_cards` and
 //! `queries_agreement` (every card played through `apply` and the client
 //! queries; narrowed with `CARDS_SET`, split with `CARDS_PART`), `printings`
-//! (reprints) and `localization` (the language packs, the cards' words
-//! included). The card suite's other binaries, `cards_<from>_<to>`
+//! (reprints) and `words` (the engine's words, from its catalog). The card suite's other binaries, `cards_<from>_<to>`
 //! (`main_<from>_<to>.rs`), hold each card's own tests; all of them link the
 //! card store. The harness they share is `mtg_engine_testing`
 //! (`crates/testing/src/`); `scripts/card_test_groups.py` lists the
@@ -127,7 +126,7 @@ mod common {
 use mtg_engine_testing::queries_common;
 
 mod card_data;
-mod localization;
 mod printings;
 mod queries_agreement;
 mod smoke_all_cards;
+mod words;

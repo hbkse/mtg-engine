@@ -5007,7 +5007,7 @@
             "Name"
           ],
           "additionalProperties": false,
-          "description": "A card's or token's name, in English: shown in the language's\n(`card_name`)."
+          "description": "A card's or token's name (`card_name`)."
         },
         {
           "type": "object",
@@ -5020,7 +5020,7 @@
             "CardText"
           ],
           "additionalProperties": false,
-          "description": "A piece of a card's rules text, in English: shown in the\nlanguage's (`card_text`)."
+          "description": "A piece of a card's rules text (`card_text`)."
         },
         {
           "type": "object",
@@ -5033,7 +5033,7 @@
             "PlayerName"
           ],
           "additionalProperties": false,
-          "description": "A player's name: shown as it is, or, for a name the engine gave\n(\"Player 1\"), in the language's words (`player_name`)."
+          "description": "A player's name (`player_name`)."
         },
         {
           "type": "object",
@@ -5046,7 +5046,7 @@
             "Subtype"
           ],
           "additionalProperties": false,
-          "description": "A subtype (\"Elf\"), or several in a row (\"Goblin Soldier\"), in\nEnglish: shown in the language's (`subtype`)."
+          "description": "A subtype (\"Elf\"), or several in a row (\"Goblin Soldier\")\n(`subtype`)."
         },
         {
           "type": "object",
@@ -5084,7 +5084,7 @@
             "HiddenName"
           ],
           "additionalProperties": false,
-          "description": "The name, in English, of a card not every player knew when the log\nnamed it (`GameState::name_arg`): shown like `Name`, but the view of\na player who isn't in `known_to` says \"a card\" instead\n(`GameState::view_for`). `object` is what it was called then, for a\nlater reveal in the same `apply` to name it to everyone."
+          "description": "The name of a card not every player knew when the log\nnamed it (`GameState::name_arg`): shown like `Name`, but the view of\na player who isn't in `known_to` says \"a card\" instead\n(`GameState::view_for`). `object` is what it was called then, for a\nlater reveal in the same `apply` to name it to everyone."
         },
         {
           "type": "object",
@@ -5246,7 +5246,7 @@
             "Name"
           ],
           "additionalProperties": false,
-          "description": "One of these words: `ChooseName` with one of `names`; `labels[i]` is\n`names[i]` in the reader's language."
+          "description": "One of these words: `ChooseName` with one of `names`; `labels[i]` is\n`names[i]` as shown."
         },
         {
           "type": "object",
@@ -6522,7 +6522,7 @@
         },
         "name": {
           "type": "string",
-          "description": "Its name in the reader's language."
+          "description": "Its name."
         },
         "mana_cost": {
           "type": "string"
@@ -6545,7 +6545,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Its subtypes in the reader's language, in the order of `subtypes`."
+          "description": "Its subtypes as shown, in the order of `subtypes`."
         },
         "supertypes": {
           "type": "array",
@@ -6623,7 +6623,7 @@
         "supertypes",
         "abilities"
       ],
-      "description": "A card as a search bar sees it, in the reader's language."
+      "description": "A card as a search bar sees it."
     },
     "CardToPlay": {
       "anyOf": [
@@ -14010,7 +14010,7 @@
         "room",
         "rooms"
       ],
-      "description": "A player's dungeon in the command zone and their venture marker (rules\n309.4, 309.4a), for display (`dungeon_view`). Its words are in the\nreader's language."
+      "description": "A player's dungeon in the command zone and their venture marker (rules\n309.4, 309.4a), for display (`dungeon_view`). Its strings\nare words to show."
     },
     "Duration": {
       "oneOf": [
@@ -25994,7 +25994,7 @@
         "label",
         "text"
       ],
-      "description": "Something a client shows by a player's avatar because no permanent or\nstack entry shows it (`effects_view`). Every string is in the reader's\nlanguage."
+      "description": "Something a client shows by a player's avatar because no permanent or\nstack entry shows it (`effects_view`). Every string is\nwords to show."
     },
     "EffectViewKind": {
       "oneOf": [
@@ -34557,7 +34557,7 @@
           "items": {
             "$ref": "#/$defs/Message"
           },
-          "description": "What the `apply` call that returned this state did, oldest first\n(its automatic passes included): one message per entry, rendered in\nthe reader's language when shown (`queries::log_text`). Emptied by\nevery `apply` call, so a client keeps the game's history itself,\nappending each call's entries to what it already shows; a state\nbuilt without `apply` (a new game, a `Scenario`) holds what setting\nit up did. The rules never read it (the history they read is\n`history`). A state saved when the log held the whole game loads\nwith it, and the next `apply` returns only its own entries; one\nsaved when entries were plain text reads each as text shown as it\nis."
+          "description": "What the `apply` call that returned this state did, oldest first\n(its automatic passes included): one message per entry\n(`queries::log_text` has them in words). Emptied by every `apply` call, so a client keeps the game's history itself,\nappending each call's entries to what it already shows; a state\nbuilt without `apply` (a new game, a `Scenario`) holds what setting\nit up did. The rules never read it (the history they read is\n`history`). A state saved when the log held the whole game loads\nwith it, and the next `apply` returns only its own entries; one\nsaved when entries were plain text reads each as text shown as it\nis."
         },
         "card_table": {
           "type": "object",
@@ -38649,7 +38649,7 @@
       "required": [
         "key"
       ],
-      "description": "A message to keep and render when shown (a log entry, why an action was\nrefused): its id in the catalog and its values. It renders in the\nlanguage of the thread showing it."
+      "description": "A message to keep and render when shown (a log entry, why an action was\nrefused): its id in the catalog and its values."
     },
     "MulliganState": {
       "type": "object",
@@ -39794,12 +39794,12 @@
         },
         "name": {
           "type": "string",
-          "description": "Its name now, in the reader's language: a flipped or transformed\npermanent's is the half or face that's up (710.2, 712.8d). Empty for\none without a name (708.2a).",
+          "description": "Its name now: a flipped or transformed\npermanent's is the half or face that's up (710.2, 712.8d). Empty for\none without a name (708.2a).",
           "default": ""
         },
         "type_line": {
           "type": "string",
-          "description": "Its supertypes, types and subtypes now, as a card prints them\n(\"Legendary Creature — Rat Wizard\"), in the reader's language.",
+          "description": "Its supertypes, types and subtypes now, as a card prints them\n(\"Legendary Creature — Rat Wizard\").",
           "default": ""
         },
         "power": {
@@ -39834,7 +39834,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Its subtypes in the reader's language, in the order of `subtypes`."
+          "description": "Its subtypes as shown, in the order of `subtypes`."
         },
         "keywords": {
           "type": "array",
@@ -39963,7 +39963,7 @@
         "keywords",
         "temporary"
       ],
-      "description": "A permanent as it is now (rule 613: after continuous effects), for\ndisplay: the state JSON only has printed characteristics. Its words\nare in the reader's language."
+      "description": "A permanent as it is now (rule 613: after continuous effects), for\ndisplay: the state JSON only has printed characteristics. Its strings\nare words to show."
     },
     "PermissionInfo": {
       "type": "object",
@@ -44643,7 +44643,7 @@
         },
         "event": {
           "$ref": "#/$defs/Message",
-          "description": "What the event is as the choice is made (before these effects, after\nany applied to it earlier), for display (\"3 damage from Lightning\nBolt to Player 2\"), rendered in the reader's language\n(`queries::replacement_choice_text`). A state saved when it was\nplain text reads it as text shown as it is."
+          "description": "What the event is as the choice is made (before these effects, after\nany applied to it earlier), for display (\"3 damage from Lightning\nBolt to Player 2\"): `queries::replacement_choice_text`. A state saved when it was\nplain text reads it as text shown as it is."
         },
         "effects": {
           "type": "array",
@@ -44718,7 +44718,7 @@
         },
         "description": {
           "$ref": "#/$defs/Message",
-          "description": "A short description, usually the source's name, rendered in the\nreader's language (`queries::replacement_choice_text`)."
+          "description": "A short description, usually the source's name\n(`queries::replacement_choice_text`)."
         }
       },
       "required": [
@@ -48448,7 +48448,7 @@
             "string",
             "null"
           ],
-          "description": "The source's name in the reader's language (what it is, when it's\nface down); `None` for an ability with no source."
+          "description": "The source's name (what it is, when it's\nface down); `None` for an ability with no source."
         },
         "label": {
           "type": "string",
@@ -48459,7 +48459,7 @@
             "string",
             "null"
           ],
-          "description": "What the ability does, in the reader's language: its printed text,\nelse the effect in words. `None` for a spell, whose text is its\ncard's (the display data, by `card`)."
+          "description": "What the ability does: its printed text,\nelse the effect in words. `None` for a spell, whose text is its\ncard's (the display data, by `card`)."
         },
         "copy": {
           "type": "boolean",
@@ -48536,7 +48536,7 @@
         },
         "label": {
           "type": "string",
-          "description": "The object's name in the reader's language (what it is, when it's\nface down), or the player in words (\"you\", \"your opponent\", a\nname)."
+          "description": "The object's name (what it is, when it's\nface down), or the player in words (\"you\", \"your opponent\", a\nname)."
         }
       },
       "required": [

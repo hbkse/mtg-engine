@@ -29,7 +29,7 @@ fn sculptor() -> CardDefinition {
 
 fn asked(s: &GameState) -> (PlayerId, ObjectId) {
     assert_prompt_readable("sector", s);
-    assert_prompt_localized("sector", s);
+    assert_prompt_from_catalog("sector", s);
     match &s.pending {
         Some(Decision::ChooseSector { player, object, .. }) => (*player, *object),
         other => panic!("no sector asked for: {other:?}"),
@@ -96,7 +96,7 @@ fn players_without_a_sculptor_assign_first() {
     assert_eq!(sector(&s, theirs[1]), Some(Sector::Beta));
     assert_eq!(sector(&s, mine), Some(Sector::Gamma));
     assert_state_readable("sectors", &s);
-    assert_log_localized("sectors", &s);
+    assert_log_from_catalog("sectors", &s);
     // Only creatures, and only those without one, are asked about.
     let forest = bf(&s, P0, &FOREST);
     assert_eq!(sector(&s, forest), None);
@@ -139,7 +139,7 @@ fn the_sector_of_your_choice() {
     let (s, mine, theirs) = divided(Step::PrecombatMain);
     let s = resolve_top(&use_it(&s, "destroy"));
     assert_prompt_readable("sector", &s);
-    assert_prompt_localized("sector", &s);
+    assert_prompt_from_catalog("sector", &s);
     let alpha = option(&s, P0, 0);
     assert!(!there(&alpha, mine[0]) && !there(&alpha, theirs[0]));
     assert!(there(&alpha, mine[1]) && there(&alpha, theirs[1]));

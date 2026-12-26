@@ -21,11 +21,6 @@
 //! - `display.json`: what a client shows of every card and token in the
 //!   data ([`crate::display_json`]).
 //!
-//! [`language_files`] are the language packs this build has (features
-//! `lang-<tag>`): `languages/<tag>.ftl` (the engine's words, Fluent) and
-//! `languages/<tag>.json` (the cards' words, `i18n::CardText`), which a
-//! client loads into the engine (the wasm build's `load_language`).
-//!
 //! The output is deterministic: the same cards give the same bytes.
 
 use crate::Status;
@@ -113,18 +108,5 @@ pub fn files() -> BTreeMap<String, String> {
         serde_json::to_string(&token_index).unwrap() + "\n",
     );
     files.insert("display.json".into(), crate::display_json().to_string());
-    files
-}
-
-/// The language packs of this build as files, path → contents:
-/// `languages/<tag>.ftl` and `languages/<tag>.json` for each language
-/// besides English (`crate::languages`).
-pub fn language_files() -> BTreeMap<String, String> {
-    let mut files = BTreeMap::new();
-    for tag in crate::languages() {
-        let (catalog, cards) = crate::language_pack(tag).expect("a language of this build");
-        files.insert(format!("languages/{tag}.ftl"), catalog.to_string());
-        files.insert(format!("languages/{tag}.json"), cards.to_string());
-    }
     files
 }

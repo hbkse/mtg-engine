@@ -2,8 +2,7 @@
 //! `mtg-engine-cards`). [`install`] hands the registry lookups over them
 //! (`registry::install`) as the module starts.
 //!
-//! What every build embeds: the tokens' definitions, the sets, the language
-//! packs' own words. The cards come in a **card file** ([`load`]): every
+//! What every build embeds: the tokens' definitions and the sets. The cards come in a **card file** ([`load`]): every
 //! implemented card's definition, the sets' manifests and the cards' display
 //! data, as one text. A build with the `every-card` feature embeds the file
 //! with every card and loads it as it starts; one without it starts with no
@@ -70,7 +69,7 @@ struct Header {
 }
 
 /// A loaded card file.
-struct Cards {
+pub(crate) struct Cards {
     complete: bool,
     /// Each card, by oracle id.
     defs: BTreeMap<String, Card>,
@@ -95,7 +94,7 @@ impl Card {
 }
 
 impl Cards {
-    fn read(file: &'static str) -> Result<Cards, String> {
+    pub(crate) fn read(file: &'static str) -> Result<Cards, String> {
         let (header, text) = file.split_once('\n').ok_or("a card file has a header")?;
         let header: Header =
             serde_json::from_str(header).map_err(|e| format!("a card file's header: {e}"))?;
@@ -131,6 +130,56 @@ impl Cards {
             display: cut(header.display)?,
             names: header.names,
         })
+    }
+
+    /// The oracle id of a card, by its name.
+    #[cfg(all(test, not(feature = "every-card")))]
+    pub(crate) fn id_named(&self, name: &str) -> Option<&str> {
+        let (id, _) = self.defs.iter().find(|(_, c)| c.name == name)?;
+        Some(id)
+    }
+
+    /// The card file with these of its cards alone (tokens and unknown ids
+    /// are skipped).
+    pub(crate) fn file_for(&self, ids: &BTreeSet<String>) -> String {
+        let mut text = String::new();
+        let mut lengths = |key: &str, part: &str| {
+            text.push_str(part);
+            (key.to_string(), part.len())
+        };
+        let mut index = vec![];
+        let mut defs = vec![];
+        for id in ids {
+            if let Some(card) = self.defs.get(id) {
+                defs.push(lengths(id, card.json));
+                index.push(card.name.clone());
+            }
+        }
+        let mut manifests = vec![];
+        for (code, json) in &self.manifests {
+            if !ids.iter().any(|id| json.contains(id.as_str())) {
+                continue;
+            }
+            let mut manifest = Manifest::read(json);
+            manifest.entries.retain(|e| ids.contains(&e[1]));
+            let json = serde_json::to_string(&manifest).expect("a manifest serializes");
+            manifests.push(lengths(code, &json));
+        }
+        let shown = ids
+            .iter()
+            .filter_map(|id| Some((id, self.display.get(id)?)));
+        let display = shown.map(|(id, json)| lengths(id, json)).collect();
+        let names = self.names.iter().filter(|(_, id)| ids.contains(id));
+        let header = Header {
+            complete: false,
+            defs,
+            manifests,
+            display,
+            index,
+            names: names.cloned().collect(),
+        };
+        let header = serde_json::to_string(&header).expect("a header serializes");
+        format!("{header}\n{text}")
     }
 }
 
@@ -368,100 +417,11 @@ pub fn every_card() -> Option<&'static str> {
     None
 }
 
-/// The card file with these cards alone (tokens and unknown ids are
-/// skipped). Only an engine with every card can make it.
+/// The card file with these cards alone. Only an engine with every card can
+/// make it.
 pub fn file_for(ids: &BTreeSet<String>) -> Result<String, String> {
-    let loaded = loaded();
-    let Some(all) = loaded.first().filter(|c| c.complete) else {
-        return Err("only some cards are loaded".into());
-    };
-    let mut text = String::new();
-    let mut lengths = |key: &str, part: &str| {
-        text.push_str(part);
-        (key.to_string(), part.len())
-    };
-    let mut index = vec![];
-    let mut defs = vec![];
-    for id in ids {
-        if let Some(card) = all.defs.get(id) {
-            defs.push(lengths(id, card.json));
-            index.push(card.name.clone());
-        }
+    match loaded().first() {
+        Some(all) if all.complete => Ok(all.file_for(ids)),
+        _ => Err("only some cards are loaded".into()),
     }
-    let mut manifests = vec![];
-    for (code, json) in &all.manifests {
-        if !ids.iter().any(|id| json.contains(id.as_str())) {
-            continue;
-        }
-        let mut manifest = Manifest::read(json);
-        manifest.entries.retain(|e| ids.contains(&e[1]));
-        let json = serde_json::to_string(&manifest).expect("a manifest serializes");
-        manifests.push(lengths(code, &json));
-    }
-    let shown = ids.iter().filter_map(|id| Some((id, all.display.get(id)?)));
-    let display = shown.map(|(id, json)| lengths(id, json)).collect();
-    let names = all.names.iter().filter(|(_, id)| ids.contains(id));
-    let header = Header {
-        complete: false,
-        defs,
-        manifests,
-        display,
-        index,
-        names: names.cloned().collect(),
-    };
-    let header = serde_json::to_string(&header).expect("a header serializes");
-    Ok(format!("{header}\n{text}"))
-}
-
-/// The languages embedded besides English (features `lang-<tag>`), by tag.
-pub fn languages() -> Vec<&'static str> {
-    LANGUAGES.iter().map(|(tag, _)| *tag).collect()
-}
-
-/// The cards' words in the languages of this build, by tag, as loaded.
-static LOADED_WORDS: RwLock<BTreeMap<String, &'static str>> = RwLock::new(BTreeMap::new());
-
-/// The cards' words in embedded language `tag` (`CardText`), if this build
-/// embeds them or they've been loaded.
-pub fn words(tag: &str) -> Option<&'static str> {
-    let loaded = LOADED_WORDS.read().unwrap_or_else(PoisonError::into_inner);
-    let embedded = || {
-        WORDS
-            .iter()
-            .find(|(t, _)| *t == tag)
-            .map(|(_, words)| *words)
-    };
-    loaded.get(tag).copied().or_else(embedded)
-}
-
-/// Loads the cards' words in embedded language `tag`.
-pub fn load_words(tag: &str, words: String) {
-    let mut loaded = LOADED_WORDS.write().unwrap_or_else(PoisonError::into_inner);
-    loaded.insert(tag.into(), String::leak(words));
-}
-
-/// Why [`language`] has no answer.
-pub enum NoLanguage {
-    /// This build doesn't embed it.
-    Unknown,
-    /// Its cards' words aren't loaded ([`load_words`]).
-    NeedsWords,
-    Broken(String),
-}
-
-/// Embedded language `tag`, loaded (English for "en").
-pub fn language(tag: &str) -> Result<mtg_engine::i18n::Language, NoLanguage> {
-    use mtg_engine::i18n::Language;
-    if tag == "en" {
-        return Ok(Language::english());
-    }
-    let (_, catalog) = LANGUAGES
-        .iter()
-        .find(|(t, _)| *t == tag)
-        .ok_or(NoLanguage::Unknown)?;
-    let words = words(tag).ok_or(NoLanguage::NeedsWords)?;
-    Language::load(tag, catalog)
-        .map_err(|e| e.join("; "))
-        .and_then(|l| l.with_cards(words))
-        .map_err(NoLanguage::Broken)
 }

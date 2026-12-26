@@ -10,9 +10,8 @@
 //! decision. For anyone else they are written from that viewer's view of
 //! the game ([`pending_description_for`](super::pending_description_for)).
 //!
-//! Every word is a message of the catalog (`i18n`, `en/decisions.ftl`),
-//! rendered in the calling thread's language; card names, ability text and
-//! subtypes are the cards' own words (`i18n::card_name`, `card_text`,
+//! Every word is a message of the catalog (`i18n`, `en/decisions.ftl`);
+//! card names, ability text and subtypes are the cards' own words (`i18n::card_name`, `card_text`,
 //! `subtype`).
 
 use super::describe::{

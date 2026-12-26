@@ -4127,7 +4127,7 @@ fn rule_106_13_a_player_activates_each_lands_mana_ability() {
             .battlefield(P0, &[ISLAND])
             .mana(P1, ManaType::White, 1),
     );
-    assert_prompt_localized("a mana ability of each land", &s);
+    assert_prompt_from_catalog("a mana ability of each land", &s);
     let Some(Decision::EffectChoice {
         player: P1,
         choice: EffectChoice::ActivateManaAbilities { may_stop, .. },
@@ -4142,10 +4142,10 @@ fn rule_106_13_a_player_activates_each_lands_mana_ability() {
         option: 0,
     };
     let refused = apply(&s, stop, &ApplyFlags::NONE).unwrap_err();
-    assert_refusal_localized("stopping", &refused);
+    assert_refusal_from_catalog("stopping", &refused);
     let ring = s.find_on_battlefield(P1, &SOL_RING).unwrap();
     let refused = activate(&s, P1, ring, 0, vec![], Payment::default()).unwrap_err();
-    assert_refusal_localized("not a land", &refused);
+    assert_refusal_from_catalog("not a land", &refused);
     let vents = s.find_on_battlefield(P1, &STEAM_VENTS).unwrap();
     assert!(mtg_engine::queries::can_activate(&s, P1, vents, 0));
     let s = activate_for_mana(&s, P1, vents, 0, Payment::default(), ManaType::Red).unwrap();
@@ -4210,7 +4210,7 @@ fn rule_605_3a_nobody_has_to_pay_with_other_mana_abilities() {
             .battlefield(P1, &[SOL_RING]),
     );
     assert!(may_stop(&s));
-    assert_prompt_localized("a mana ability that needs mana", &s);
+    assert_prompt_from_catalog("a mana ability that needs mana", &s);
     let stopped = option(&s, P1, 0);
     assert!(stopped.pending.is_none());
     assert_eq!(stopped.player(P0).mana_pool.total(), 0);

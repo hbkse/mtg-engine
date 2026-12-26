@@ -1044,7 +1044,7 @@ fn global_ruin_keeps_one_land_of_each_basic_type() {
     );
     let forests = s.find_all_on_battlefield(P1, &FOREST);
     let s = choices_cast(&s, &GLOBAL_RUIN, vec![]);
-    assert_prompt_localized("a Plains", &s);
+    assert_prompt_from_catalog("a Plains", &s);
     let asked = mtg_engine::queries::pending_description(&s).unwrap();
     assert!(asked.text.contains("Plains"), "{}", asked.text);
     let (who, mut lands) = choices_candidates(&s);

@@ -285,24 +285,6 @@ fn target_options_read_their_arguments() {
     assert_eq!(options(Some(format!("[{}]", ray.0))), 2);
 }
 
-/// A loaded language words the answers until another is set; an embedded
-/// one is set by tag, and a language this build lacks is refused.
-#[test]
-fn a_language_words_the_answers() {
-    let s = Scenario::new().step(Step::Upkeep).build();
-    let state = json(&s);
-    let ok = value(&load_language("de", "step-label-upkeep = Versorgung\n", ""));
-    assert_eq!(ok["ok"], "de");
-    let view = value(&turn_view(&state, None));
-    assert_eq!(view["step_label"], "Versorgung");
-    assert_eq!(value(&set_language("en"))["ok"], "en");
-    assert_eq!(value(&turn_view(&state, None))["step_label"], "Upkeep");
-    assert!(value(&set_language("xx"))["error"].is_string());
-    assert!(value(&load_language("de", "broken = {", ""))["error"].is_string());
-    assert!(value(&languages()).is_array());
-    assert!(english_catalog().contains("step-label-upkeep = Upkeep"));
-}
-
 /// `apply` adds the definition of a card named for a choice from the
 /// embedded cards when the state's card table lacks it (rule 201.4a: the
 /// named card is judged by its characteristics); `add_card_definitions` adds definitions a client supplies.
@@ -336,4 +318,37 @@ fn apply_fetches_a_named_cards_definition_and_definitions_can_be_added() {
     let added = add_card_definitions(&json(&s), &serde_json::to_string(&[giant]).unwrap());
     let added: GameState = serde_json::from_str(&added).unwrap();
     assert!(added.card_table.contains(&card("Hill Giant")));
+}
+
+#[test]
+fn a_games_card_file_has_what_it_can_bring_in_and_none_when_it_asks_for_any_card() {
+    let file = |name: &str| {
+        let s = Scenario::new().hand(P0, &cards_named(&[name])).build();
+        let bears = serde_json::json!([card("Grizzly Bears")]).to_string();
+        value(&card_file(&json(&s), &bears))
+    };
+    let names = |file: serde_json::Value| {
+        let (header, _) = file.as_str().unwrap().split_once('\n').unwrap();
+        let mut names: Vec<String> =
+            serde_json::from_value(value(header)["index"].clone()).unwrap();
+        names.sort();
+        names
+    };
+    assert_eq!(
+        names(file("Lightning Bolt")),
+        ["Grizzly Bears", "Lightning Bolt"]
+    );
+    // A meld card brings in its partner and what they become (rule 713.1).
+    assert_eq!(
+        names(file("Urza, Lord Protector")),
+        [
+            "Grizzly Bears",
+            "The Mightstone and Weakstone",
+            "Urza, Lord Protector",
+            "Urza, Planeswalker",
+        ]
+    );
+    // "Choose a card name" (201.4), and every name there is (201.2a).
+    assert!(file("Pithing Needle").is_null());
+    assert!(file("Spy Kit").is_null());
 }

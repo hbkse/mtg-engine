@@ -1,12 +1,11 @@
 //! The stack as a client shows it (`stack_view`): each spell and ability
 //! on it (rule 405), with its source's card for an image, its name and
-//! text in the reader's language, and what it targets, in words. The state
+//! text, and what it targets, in words. The state
 //! itself keeps the names and texts in English (`StackEntry::text`,
 //! `StackSource::Ability::source_name`); a client reads them from here.
 //!
 //! Every word is a message of the catalog (`i18n`, `en/view.ftl`), or a
-//! card's own words in the reader's language (`i18n::card_name`,
-//! `i18n::card_text`).
+//! card's own (`i18n::card_name`, `i18n::card_text`).
 
 use super::describe::short;
 use super::view::{object_name, player_words};
@@ -35,7 +34,7 @@ pub enum StackItemKind {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct StackTargetView {
     pub target: Target,
-    /// The object's name in the reader's language (what it is, when it's
+    /// The object's name (what it is, when it's
     /// face down), or the player in words ("you", "your opponent", a
     /// name).
     pub label: String,
@@ -63,14 +62,14 @@ pub struct StackItemView {
     /// (rule 708.2: hidden).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub card: Option<OracleId>,
-    /// The source's name in the reader's language (what it is, when it's
+    /// The source's name (what it is, when it's
     /// face down); `None` for an ability with no source.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_name: Option<String>,
     /// A short title: the spell's name ("Copy of X" for a copy), "Ability
     /// of X", "Triggered ability of X".
     pub label: String,
-    /// What the ability does, in the reader's language: its printed text,
+    /// What the ability does: its printed text,
     /// else the effect in words. `None` for a spell, whose text is its
     /// card's (the display data, by `card`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -183,8 +182,7 @@ fn item(
 
 /// The stack, bottom first (the last item resolves first, rule 405.5): each
 /// spell and ability with what a client shows of it, its words about
-/// players for `viewer` (whose words "you" are), every word in the
-/// reader's language.
+/// players for `viewer` (whose words "you" are).
 pub fn stack_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<StackItemView> {
     state
         .stack

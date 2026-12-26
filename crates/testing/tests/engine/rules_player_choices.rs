@@ -1942,7 +1942,7 @@ fn every_player_separates_before_any_pile_is_chosen() {
     let (forest, island) = (at(P0, &FOREST), at(P0, &ISLAND));
     let (swamp, mountain, plains) = (at(P1, &SWAMP), at(P1, &MOUNTAIN), at(P1, &PLAINS));
     let s = cast_and_resolve(&s, card);
-    assert_prompt_localized("the first separation", &s);
+    assert_prompt_from_catalog("the first separation", &s);
     let s = choose(&s, P0, vec![forest]);
     let s = choose(&s, P1, vec![]);
     // The active player chooses first (101.4): between P1's two piles, one
@@ -2033,7 +2033,7 @@ fn players_bid_life_until_the_high_bid_stands() {
     };
     let start = Scenario::new().unknown_library(P0, 3).build();
     let s = cast_and_resolve(&start, card(vec![PlayerRef::EachPlayerStartingWithYou]));
-    assert_prompt_localized("a bid", &s);
+    assert_prompt_from_catalog("a bid", &s);
     let bid = |s: &GameState, player: PlayerId, option: usize| {
         apply(
             s,
@@ -2494,7 +2494,7 @@ fn creatures_chosen_secretly_are_revealed_together() {
     let s = begin(&[GRIZZLY_BEARS, SERRA_ANGEL, SIEGE_WURM]);
     let theirs = [GRIZZLY_BEARS, SERRA_ANGEL, SIEGE_WURM].map(|c| bf(&s, P1, &c));
     assert_eq!(s.pending.as_ref().unwrap().player(), P0);
-    assert_prompt_localized("the secret choice", &s);
+    assert_prompt_from_catalog("the secret choice", &s);
     let words = mtg_engine::queries::pending_description(&s).unwrap();
     assert_eq!(
         words.detail.as_deref(),
@@ -2790,11 +2790,11 @@ fn numbers_offered(s: &GameState, player: PlayerId) -> Vec<u32> {
 fn a_secretly_chosen_number_is_guessed() {
     let s = spring_trap(&Scenario::new().permanent(P0, trap()).build());
     assert_eq!(numbers_offered(&s, P0), [1, 2, 3]);
-    assert_prompt_localized("a secret number", &s);
+    assert_prompt_from_catalog("a secret number", &s);
     let chose = |i| option(&s, P0, i);
     let guessing = chose(1);
     assert_eq!(numbers_offered(&guessing, P1), [1, 2, 3]);
-    assert_prompt_localized("a guess", &guessing);
+    assert_prompt_from_catalog("a guess", &guessing);
     assert_eq!(
         guessing.view_for(P1),
         chose(2).view_for(P1),
@@ -2873,7 +2873,7 @@ fn objects_chosen_secretly_are_revealed_together() {
         .battlefield(P1, &[LLANOWAR_ELVES, GRAY_OGRE])
         .build();
     let s = cast_and_resolve(&start, card.clone());
-    assert_prompt_localized("a secret choice", &s);
+    assert_prompt_from_catalog("a secret choice", &s);
     let [bear, lions] = [BEAR_CUB, SAVANNAH_LIONS].map(|c| bf(&s, P0, &c));
     let [elves, ogre] = [LLANOWAR_ELVES, GRAY_OGRE].map(|c| bf(&s, P1, &c));
     let pick = |s: &GameState, player: PlayerId, objects: Vec<ObjectId>| {

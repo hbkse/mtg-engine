@@ -2,8 +2,8 @@
 //!
 //! The tables generated from the card data (`data/` at the repository root:
 //! `build.rs` has the list): every card's and token's oracle id constant,
-//! each set's printings, card names, home sets, the display data and the
-//! language packs. No card definition is here, and nothing here depends on
+//! each set's printings, card names, home sets and the display data.
+//! No card definition is here, and nothing here depends on
 //! the card store: fetching data rebuilds this crate and the aggregator
 //! (`mtg-engine-cards`, which re-exports these tables), never a shard.
 //! Use it through `mtg_engine::cards`.
@@ -71,9 +71,6 @@ include!(concat!(env!("OUT_DIR"), "/names.rs"));
 // `HOMES`.
 include!(concat!(env!("OUT_DIR"), "/homes.rs"));
 
-// `LANGUAGE_PACKS`.
-include!(concat!(env!("OUT_DIR"), "/languages.rs"));
-
 /// Every set in the data, by set code.
 pub fn sets() -> &'static [SetData] {
     SETS
@@ -102,36 +99,4 @@ pub fn home_set(id: &OracleId) -> Option<&'static str> {
 /// has the format). Display only: nothing in the engine reads it.
 pub fn display_json() -> &'static str {
     include_str!(concat!(env!("OUT_DIR"), "/display.json"))
-}
-
-/// The languages this build has packs for besides English (each one's
-/// feature, `lang-<tag>`, is on), by tag.
-pub fn languages() -> Vec<&'static str> {
-    LANGUAGE_PACKS.iter().map(|(tag, _, _)| *tag).collect()
-}
-
-/// Language `tag`'s pack as text: its catalog (Fluent, the engine's words)
-/// and its card text (JSON, `i18n::CardText`); `None` unless this build has
-/// it.
-pub fn language_pack(tag: &str) -> Option<(&'static str, &'static str)> {
-    LANGUAGE_PACKS
-        .iter()
-        .find(|(t, _, _)| *t == tag)
-        .map(|(_, catalog, cards)| (*catalog, *cards))
-}
-
-/// Language `tag`, loaded from its pack, for `i18n::with_language` or
-/// `i18n::set_language`; English for "en"; `None` unless this build has
-/// it. An error says what in the pack doesn't load.
-pub fn language(tag: &str) -> Option<Result<mtg_engine_core::i18n::Language, String>> {
-    use mtg_engine_core::i18n::Language;
-    if tag == "en" {
-        return Some(Ok(Language::english()));
-    }
-    let (catalog, cards) = language_pack(tag)?;
-    Some(
-        Language::load(tag, catalog)
-            .map_err(|e| e.join("; "))
-            .and_then(|l| l.with_cards(cards)),
-    )
 }

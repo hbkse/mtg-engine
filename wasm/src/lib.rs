@@ -13,10 +13,11 @@
 //! [oracle ids] }` (`"*"`: every card), never as if it didn't exist.
 
 mod catalog;
-#[cfg(test)]
+#[cfg(all(test, feature = "every-card"))]
 mod tests;
+#[cfg(all(test, not(feature = "every-card")))]
+mod tests_some_cards;
 
-use catalog::NoLanguage;
 use mtg_engine::queries::{self, TargetQuery};
 use mtg_engine::registry as cards;
 use mtg_engine::scenario::ScenarioSpec;
@@ -212,12 +213,10 @@ pub fn token_definition(oracle_id: &str) -> String {
 /// Scryfall id of its default image, `{ "sets": { code: name }, "cards": {
 /// oracle id: ... }, "tokens": { token oracle id: ... } }` (the format is
 /// `display_data` in `crates/cards/data/build.rs`). A state that names a
-/// printing (`CardDefinition::printing`) shows that one instead. Names,
-/// type lines and texts are in the engine's language
-/// (`i18n::localize_display`).
+/// printing (`CardDefinition::printing`) shows that one instead.
 #[wasm_bindgen]
 pub fn card_display() -> String {
-    mtg_engine::i18n::localize_display(&catalog::display())
+    catalog::display()
 }
 
 /// Builds a `GameState` from a scenario spec (`ScenarioSpec`).
@@ -780,9 +779,8 @@ pub fn effects_view(state: &str, viewer: Option<u8>) -> String {
 }
 
 /// `queries::log_text`: the log entries of the `apply` call that returned
-/// `state` (each call starts the log empty), an array of strings in the
-/// current language. The game's history is the client's: append each
-/// call's entries to what is already shown.
+/// `state` (each call starts the log empty), an array of strings.
+/// The game's history is the client's: append each call's entries to what is already shown.
 #[wasm_bindgen]
 pub fn log_text(state: &str) -> String {
     on_state(state, |state| Ok(queries::log_text(state)))
@@ -837,76 +835,4 @@ pub fn abilities(state: &str, object: u32, x: Option<u32>, player: Option<u8>) -
             None => queries::abilities(state, ObjectId(object), x),
         })
     })
-}
-
-/// The languages this build embeds besides English (features
-/// `lang-<tag>`), as a JSON array of tags; English ("en") is always there.
-#[wasm_bindgen]
-pub fn languages() -> String {
-    json(&catalog::languages())
-}
-
-/// Makes embedded language `tag` ("en", "ja") the one every answer is
-/// worded in from now on: the engine's words and the cards'. `{ "ok": tag }`
-/// or `{ "error": ... }` (a language this build doesn't embed: load it with
-/// `load_language`); with `"needs_words": tag` when the cards' words in it
-/// aren't loaded ([`load_card_words`]).
-#[wasm_bindgen]
-pub fn set_language(tag: &str) -> String {
-    match catalog::language(tag) {
-        Ok(language) => {
-            mtg_engine::i18n::set_language(language);
-            json(&serde_json::json!({ "ok": tag }))
-        }
-        Err(NoLanguage::Broken(e)) => err(e),
-        Err(NoLanguage::Unknown) => err(format!("language {tag:?} isn't in this build")),
-        Err(NoLanguage::NeedsWords) => json(&serde_json::json!({
-            "error": format!("the cards' words in {tag:?} aren't loaded"),
-            "needs_words": tag,
-        })),
-    }
-}
-
-/// The cards' words in embedded language `tag`, for a build without the
-/// `every-card` feature to load ([`load_card_words`]); `""` when this build
-/// hasn't got them.
-#[wasm_bindgen]
-pub fn card_words(tag: &str) -> String {
-    catalog::words(tag).unwrap_or_default().to_string()
-}
-
-/// Loads the cards' words in embedded language `tag` ([`card_words`]'), which
-/// `set_language` then takes.
-#[wasm_bindgen]
-pub fn load_card_words(tag: &str, words: String) {
-    catalog::load_words(tag, words);
-}
-
-/// Loads a language pack the client fetched (`export_cards` writes them:
-/// `languages/<tag>.ftl`, the engine's words, and `languages/<tag>.json`,
-/// the cards' words; either may be empty) and makes it the one every
-/// answer is worded in. `{ "ok": tag }` or `{ "error": ... }`.
-#[wasm_bindgen]
-pub fn load_language(tag: &str, catalog_ftl: &str, card_text_json: &str) -> String {
-    let language = mtg_engine::i18n::Language::load(tag, catalog_ftl).map_err(|e| e.join("; "));
-    let language = language.and_then(|l| {
-        if card_text_json.trim().is_empty() {
-            Ok(l)
-        } else {
-            l.with_cards(card_text_json)
-        }
-    });
-    match language {
-        Ok(language) => {
-            mtg_engine::i18n::set_language(language);
-            json(&serde_json::json!({ "ok": tag }))
-        }
-        Err(e) => err(e),
-    }
-}
-
-/// The English catalog (Fluent), the source a translation is made from.
-#[wasm_bindgen]
-pub fn english_catalog() -> String {
-    mtg_engine::i18n::ENGLISH.to_string()
 }

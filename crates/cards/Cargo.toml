@@ -250,9 +250,6 @@ default = [
     "set-znr",
     # shards: end
 ]
-# Language packs (`language_pack`): `lang-<tag>` includes that language's
-# pack. English is always there.
-lang-ja = ["mtg-engine-card-data/lang-ja"]
 # shards: begin
 set-10e = ["dep:mtg-engine-cards-10e"]
 set-2x2 = ["dep:mtg-engine-cards-2x2"]

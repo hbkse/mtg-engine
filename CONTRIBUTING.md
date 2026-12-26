@@ -16,7 +16,7 @@ Rust, at the version `RUSTUP_TOOLCHAIN` names in `.github/workflows/ci.yml`, and
 - The root package: a facade over core and cards, the card suite (`tests/cards/`) and the tools (`examples/`).
 - `wasm/`: JavaScript bindings, a workspace of its own. JSON in and out, no game logic. Exported names and JSON shapes don't change: clients call them.
 - `crates/solver`: an exact solver for "win this turn" puzzles.
-- `data/` is Scryfall's card data, `rules/` the numbers of the Comprehensive Rules and the ones left out on purpose, `languages/` translations of the engine's own words, `schema/` generated.
+- `data/` is Scryfall's card data, `rules/` the numbers of the Comprehensive Rules and the ones left out on purpose, `schema/` generated.
 
 ## How it works
 - `apply(&GameState, GameAction, &ApplyFlags) -> Result<GameState, InvalidAction>` is the only thing that changes a state. It never mutates its input, and it's deterministic (`state.rng` is the only randomness).
@@ -43,7 +43,7 @@ Bugs are found test-first: write the test, see it fail, fix the engine. Run what
 - **A card:** `CARDS_SET=<set> cargo test --test <binary> --test cards_checks -- cards_<set>_<colour>:: card_data:: smoke_all_cards:: queries_agreement::`, where `<binary>` is `python3 scripts/card_test_groups.py binary-of <set>`. While iterating, only the card's own test. `CARDS_SINCE=<commit>` in place of `CARDS_SET` sweeps only the cards whose files changed since then: enough when nothing else did. No engine suite, no clippy over the workspace.
 - **The engine:** `cargo test --test engine`, `cargo clippy --all-targets --workspace -- -D warnings`, `scripts/ci/rules-coverage.sh`, `cargo run --example engine_fixtures -- --check`: what CI runs. Then, when it applies:
   - a serialized type changed: `UPDATE_SCHEMA=1 cargo test --test engine -- schema::`, plus a test in `serialization.rs` that older saves still load;
-  - an enum gained a variant or a query changed: `cargo build --target wasm32-unknown-unknown` in `wasm/`, and its tests, `cargo test --features lang-ja --target x86_64-unknown-linux-gnu`;
+  - an enum gained a variant or a query changed: `cargo build --target wasm32-unknown-unknown` in `wasm/`, and its tests, `cargo test --target x86_64-unknown-linux-gnu`, and the same with `--no-default-features` (the build without the cards, which a client loads: `wasm/src/catalog.rs`);
   - cards changed too: the card line above for their sets.
 - `cargo fmt --all` before committing.
 - Never run every card's sweeps by hand (hours): a release does.
@@ -55,7 +55,7 @@ Each one's header comment has its options.
 - `cargo run --example coverage -- --list` (or `--html`): what's implemented, blocked, excluded and missing, by set.
 - `cargo run --example rules_coverage`: which rules the code cites. Its header says how to update `rules/index.txt` to a new edition.
 - `cargo run -q -p mtg-engine-card-build -- path <card | set>`: where a card's file goes, or a set's missing cards with their paths.
-- `python3 scripts/fetch_cards.py --set <code>`, `--tokens <code>`, `--index`: card data from Scryfall. `python3 scripts/fetch_language.py <lang>`: the cards' printed words in another language.
+- `python3 scripts/fetch_cards.py --set <code>`, `--tokens <code>`, `--index`: card data from Scryfall.
 - `python3 scripts/scan_missing.py [set ...]`: what the missing cards say that no card in the store says yet.
 - `python3 scripts/coverage_gaps.py <export dir>`: which mechanics the missing cards need. `python3 scripts/card_lints.py <export dir>`: which definitions look wrong. The export is `cargo run --example export_cards -- <dir>`.
 
