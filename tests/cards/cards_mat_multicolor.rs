@@ -1247,20 +1247,8 @@ fn kiora_casts_a_cheaper_spell_from_the_top_of_the_library() {
     // The top four are Forest, Bears, Dragon, Shock: Bears and Shock have a
     // mana value less than 4; the Forest is a land and the Dragon costs 6.
     let bears = find_in_library(&s, P0, &GRIZZLY_BEARS).unwrap();
-    let dragon = find_in_library(&s, P0, &SHIVAN_DRAGON).unwrap();
-    assert!(
-        apply(
-            &s,
-            GameAction::ChooseObjects {
-                player: P0,
-                objects: vec![dragon]
-            },
-            &ApplyFlags::NONE
-        )
-        .is_err(),
-        "mana value 6 isn't less than 4"
-    );
-    let s = choose(&s, P0, vec![bears]);
+    let shock = find_in_library(&s, P0, &SHOCK).unwrap();
+    assert_eq!(castable_now(&s), [bears, shock]);
     // Not casting it: all four go to the bottom.
     let declined = option(&s, P0, 0);
     let top = declined.object(declined.player(P0).library[0]).unwrap();

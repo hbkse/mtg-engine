@@ -524,8 +524,7 @@ fn cmdr_troi_copies_the_spell_or_draws() {
     // They cast Lightning Bolt at Troi's controller; the copy may be aimed
     // elsewhere, and resolves first.
     let bolt = s.find_in_hand(P1, &LIGHTNING_BOLT).unwrap();
-    let chosen = choose(&s, P1, vec![bolt]);
-    let cast = cast_from(&chosen, P1, bolt, vec![Target::Player(P0)], free()).unwrap();
+    let cast = cast_from(&s, P1, bolt, vec![Target::Player(P0)], free()).unwrap();
     let copied = choose_targets(&cast, P0, vec![Target::Player(P1)]);
     assert_eq!(copied.stack.len(), 2);
     assert_eq!(hand(&copied, P0), 1, "no card");
@@ -535,14 +534,11 @@ fn cmdr_troi_copies_the_spell_or_draws() {
     assert_eq!((life(&second, P0), life(&second, P1)), (17, 17));
     // A creature spell: your copy becomes a token.
     let angel = s.find_in_hand(P1, &SERRA_ANGEL).unwrap();
-    let cast =
-        resolve_stack(&cast_from(&choose(&s, P1, vec![angel]), P1, angel, vec![], free()).unwrap());
+    let cast = resolve_stack(&cast_from(&s, P1, angel, vec![], free()).unwrap());
     assert!(cast.find_on_battlefield(P0, &SERRA_ANGEL).is_some());
     assert!(cast.find_on_battlefield(P1, &SERRA_ANGEL).is_some());
     // They don't.
-    let declined = choose(&s, P1, vec![]);
-    assert_eq!(hand(&declined, P0), 2);
-    let declined = option(&chosen, P1, 0);
+    let declined = option(&s, P1, 0);
     assert_eq!(hand(&declined, P0), 2);
     assert!(declined.stack.is_empty());
 }

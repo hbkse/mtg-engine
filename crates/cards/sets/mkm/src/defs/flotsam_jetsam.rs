@@ -28,39 +28,20 @@ pub fn card() -> CardDefinition {
                     player: PlayerRef::EachOpponent,
                     count: Amount::Fixed(3),
                 },
-                // Rule 608.2g: for each opponent, the caster may choose a
-                // card in that player's graveyard and cast it as Jetsam
-                // resolves (lands can't be cast, 305.9; timing ignored).
+                // Rule 608.2g: for each opponent, the caster may cast a
+                // card in that player's graveyard as Jetsam resolves (lands
+                // can't be cast, 305.9; timing ignored).
                 Effect::ForEachPlayer {
                     players: PlayerRef::EachOpponent,
-                    effect: Box::new(Effect::seq(vec![
-                        Effect::ChooseObjects {
-                            chooser: PlayerRef::Controller,
-                            filter: ObjectFilter::card_in_graveyard()
-                                .controlled_by_that_player()
-                                .not_type(CardType::Land),
-                            count: Amount::Fixed(1),
-                            add_to_chosen: false,
-                            per_type: false,
-                            up_to: true,
-                            together: vec![],
-                        }
-                        .named("chosen"),
-                        Effect::CastIfAble {
-                            less: 0,
-                            what: Objects::named("chosen"),
-                            player: PlayerRef::Controller,
-                            free: true,
-                            optional: true,
-                            exiled_instead_of_graveyard: true,
-                            cost: None,
-                            any_mana: false,
-                            transformed: false,
-                            face_down: false,
-                            spell_max_mana_value: None,
-                            spells: None,
-                        },
-                    ])),
+                    effect: Box::new(
+                        Effect::may_cast(
+                            Objects::Matching(
+                                ObjectFilter::card_in_graveyard().controlled_by_that_player(),
+                            ),
+                            true,
+                        )
+                        .exiled_instead_of_graveyard(),
+                    ),
                 },
             ]),
         ),

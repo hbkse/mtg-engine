@@ -401,7 +401,6 @@ fn arcane_endeavor_draws_one_result_and_casts_by_the_other() {
     // Draw two, cast one of mana value 5 or less.
     let two = option(&s, P0, 0);
     assert_eq!(two.player(P0).hand.len(), 5);
-    let two = choose(&two, P0, vec![divination]);
     let two = resolve_stack(&cast_from(&two, P0, divination, vec![], free()).unwrap());
     assert_eq!(two.player(P0).hand.len(), 6);
 }

@@ -275,12 +275,13 @@ fn pending_resolving_cast(state: &GameState) -> Option<ResolvingCast> {
     let (cards, free, cost, lands) = match choice {
         C::CastIfAble {
             card,
+            or,
             free,
             cost,
             land,
             ..
         } => (
-            vec![*card],
+            std::iter::once(card).chain(or).copied().collect(),
             *free,
             cost.clone(),
             if *land { vec![*card] } else { vec![] },
@@ -387,7 +388,9 @@ fn is_zero(n: &u32) -> bool {
 pub struct PendingCast {
     /// The cards it lets be cast (`CastSpell` naming one).
     pub cards: Vec<ObjectId>,
-    /// Those of `cards` that can be cast now (`can_cast` for each).
+    /// Those of `cards` that can be cast now (`can_cast` for each), some
+    /// way: a creature card may be offered for its Adventure alone, and a
+    /// modal double-faced card for its back face.
     pub castable: Vec<ObjectId>,
     /// Rule 305.1: "you may play lands ... from among them": the land
     /// cards it lets be played (`PlayLand` naming one).
@@ -441,9 +444,9 @@ pub fn pending_cast(state: &GameState) -> Option<PendingCast> {
         .iter()
         .copied()
         .filter(|c| {
-            [Way::Normal, Way::Prototyped]
+            [false, true]
                 .into_iter()
-                .any(|way| castable(state, *c, way).is_some())
+                .any(|back| can_cast(state, *c, back, None))
         })
         .collect();
     let decline = GameAction::ChooseOption {

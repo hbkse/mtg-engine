@@ -147,21 +147,12 @@ fn cosmic_cube_attack() -> GameState {
 #[test]
 fn cosmic_cube_casts_a_small_spell_from_the_top_six() {
     let s = cosmic_cube_attack();
-    let Some(Decision::EffectChoice {
-        choice: EffectChoice::ChooseObjects { candidates, .. },
-        ..
-    }) = &s.pending
-    else {
-        panic!("expected a choice, got {:?}", s.pending);
-    };
     let library = s.player(P0).library.clone();
     let opt = library[2];
     let bear_card = library[4];
     // Rule 601.3: only cards that could be cast as a spell with mana value
     // 2 or less: Opt and Bear Cub, not Cancel (3) or the lands.
-    assert_eq!(candidates.len(), 2, "Opt and Bear Cub");
-    assert!(candidates.contains(&opt) && candidates.contains(&bear_card));
-    let s = choose(&s, P0, vec![opt]);
+    assert_eq!(castable_now(&s), [opt, bear_card], "Opt and Bear Cub");
     let s = cast_from(&s, P0, opt, vec![], free()).unwrap();
     assert_eq!(s.player(P0).mana_pool.total(), 0);
     let library = &s.player(P0).library;
@@ -224,7 +215,7 @@ fn cosmic_cube_judges_the_spell_not_the_card() {
 #[test]
 fn cosmic_cube_puts_all_six_on_the_bottom_if_nothing_is_cast() {
     let s = cosmic_cube_attack();
-    let s = choose(&s, P0, vec![]);
+    let s = option(&s, P0, 0);
     let library = &s.player(P0).library;
     assert_eq!(library.len(), 8);
     assert_eq!(s.object(library[0]).unwrap().card.name, "Mountain");

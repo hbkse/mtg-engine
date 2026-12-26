@@ -22,33 +22,8 @@ pub fn card() -> CardDefinition {
             vec![Cost::waterbend("{5}"), Cost::Tap],
             vec![],
             // Rule 608.2g: cast while the ability resolves.
-            Effect::seq(vec![
-                Effect::ChooseObjects { add_to_chosen: false,
-                    chooser: PlayerRef::Controller,
-                    filter: ObjectFilter::card_in_hand()
-                        .you_own()
-                        .not_type(Creature)
-                        .not_type(Land),
-                    count: mtg_engine_core::effect::Amount::Fixed(1),
-                    per_type: false,
-                    up_to: true,
-                    together: vec![],
-                }.named("chosen"),
-                Effect::CastIfAble {
-less: 0,
-                    any_mana: false,
-                    transformed: false,
-                    face_down: false,
-                    spell_max_mana_value: None,
-                    spells: None,
-                    what: Objects::named("chosen"),
-                    player: PlayerRef::Controller,
-                    free: true,
-                    optional: true,
-                    exiled_instead_of_graveyard: false,
-                    cost: None,
-                },
-            ]),
+            Effect::may_cast(Objects::Matching(ObjectFilter::card_in_hand().you_own()), true)
+                .casting_spells(ObjectFilter::spell().not_type(Creature)),
         )
         .with_text("Waterbend {5}, {T}: You may cast a noncreature spell from your hand without paying its mana cost."),
     )

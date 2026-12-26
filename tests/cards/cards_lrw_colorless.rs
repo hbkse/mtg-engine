@@ -546,15 +546,8 @@ fn twinning_glass_casts_a_copy_of_a_spell_cast_this_turn() {
         Payment::from_pool(),
     ));
     let s = resolve_top(&activate(&s, P0, glass, 0, vec![], Payment::from_pool()).unwrap());
-    let candidates = match &s.pending {
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::ChooseCards { candidates, .. },
-            ..
-        }) => candidates.clone(),
-        other => panic!("expected the choice, got {other:?}"),
-    };
+    let candidates = castable_now(&s);
     assert_eq!(candidates.len(), 1, "the other Bolt, not the Shock");
-    let s = choose(&s, P0, candidates.clone());
     // Rule 608.2g: cast as it resolves, free.
     let s = cast_from(&s, P0, candidates[0], vec![Target::Player(P1)], free()).unwrap();
     let s = settle(&s);

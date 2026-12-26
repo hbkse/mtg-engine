@@ -435,7 +435,6 @@ fn reinterpret_counters_and_casts_a_cheaper_spell() {
 fn reinterpret_uses_x_and_works_on_an_uncounterable_spell() {
     let s = reinterpret_a(&BLAZE, "{4}{R}", vec![Target::Player(P0)], 4);
     let angel = s.find_in_hand(P0, &SERRA_ANGEL).unwrap();
-    let s = choose(&s, P0, vec![angel]);
     let s = resolve_stack(&cast_from(&s, P0, angel, vec![], free()).unwrap());
     bf(&s, P0, &SERRA_ANGEL);
     assert_eq!(s.player(P0).life, 20);

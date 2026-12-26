@@ -999,6 +999,10 @@ pub enum EffectChoice {
     /// whether or not it could be cast.
     CastIfAble {
         card: ObjectId,
+        /// "You may cast a spell from your hand": the other cards it may be
+        /// instead of `card`, on the same terms. One of them all is cast.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        or: Vec<ObjectId>,
         free: bool,
         #[serde(default)]
         optional: bool,
@@ -2554,6 +2558,11 @@ pub struct PlayPermission {
     /// group's last use ends its permissions).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub one_of_each_type: Vec<crate::card::CardType>,
+    /// Rule 608.2g: the card may be cast only now, by the effect that is
+    /// resolving. While that asks, this and no other permission for the card
+    /// applies, and it ends with the answer.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub while_resolving: bool,
 }
 
 impl PlayPermission {
@@ -2614,6 +2623,7 @@ impl PlayPermission {
                 one_of_each_type: vec![],
                 library_bottom_instead_of_graveyard: false,
                 spells: None,
+                while_resolving: false,
             }
     }
 
@@ -5658,9 +5668,29 @@ impl GameState {
         card: ObjectId,
     ) -> impl Iterator<Item = &PlayPermission> {
         let named = self.named_permission(card);
-        self.play_permissions.iter().filter(move |p| {
-            p.player == player && p.card == card && (named.is_none() || p.source == named)
-        })
+        let theirs = move |p: &&PlayPermission| p.player == player && p.card == card;
+        // Rule 608.2g: offered by the resolving effect, it's cast on its terms.
+        let offered = self
+            .play_permissions
+            .iter()
+            .filter(theirs)
+            .any(|p| p.while_resolving);
+        self.play_permissions
+            .iter()
+            .filter(theirs)
+            .filter(move |p| {
+                if offered {
+                    p.while_resolving
+                } else {
+                    named.is_none() || p.source == named
+                }
+            })
+    }
+
+    /// Rule 608.2g: `cards` are no longer offered by the resolving effect.
+    pub(crate) fn end_offer(&mut self, cards: &[ObjectId]) {
+        self.play_permissions
+            .retain(|p| !(p.while_resolving && cards.contains(&p.card)));
     }
 
     /// Rules 601.3 / 305.1: a static ability of a permanent `player`

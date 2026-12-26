@@ -1020,6 +1020,7 @@ fn a_spell_cast_from_exile_triggers_from_exile_abilities() {
         source: None,
         generic_reduction: 0,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
     let forests = s.find_all_on_battlefield(P0, &FOREST);
     let s = cast_from(&s, P0, bears, vec![], Payment::tap(&forests)).unwrap();
@@ -1058,6 +1059,7 @@ fn permission(s: &mut GameState, card: ObjectId, terms: impl FnOnce(&mut PlayPer
         generic_reduction: 0,
         one_of_each_type: vec![],
         colorless_as_any_color: false,
+        while_resolving: false,
     };
     terms(&mut p);
     s.play_permissions.push(p);
@@ -5625,4 +5627,88 @@ fn a_card_cast_from_the_graveyard_by_its_own_permission() {
     let door = s.find_on_battlefield_named(P0, "Grave Door").unwrap();
     assert_eq!(power(&s, Some(card)), 3);
     assert_eq!(power(&s, Some(door)), 2);
+}
+
+/// A sorcery that lets its controller cast one spell among the cards of
+/// `zone`, for free, and exiles it instead of putting it into a graveyard.
+fn offering_one_of(zone: ObjectFilter) -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new("test-offer"), "Test Offer", "{0}").spell(
+        vec![],
+        Effect::may_cast(Objects::Matching(zone), true).exiled_instead_of_graveyard(),
+    )
+}
+fn offered(s: Scenario, zone: ObjectFilter) -> GameState {
+    let s = s.card_in_hand(P0, offering_one_of(zone)).build();
+    let offer = s.find_in_hand_named(P0, "Test Offer").unwrap();
+    resolve_top(&cast_from(&s, P0, offer, vec![], Payment::default()).unwrap())
+}
+
+/// Rule 608.2g: "you may cast a spell from your graveyard" is one choice:
+/// which one, or none. The player isn't asked which card first and whether
+/// to cast it after.
+#[test]
+fn rule_608_2g_which_spell_to_cast_and_whether_is_one_choice() {
+    let graveyard = || Scenario::new().graveyard(P0, &[BURST_LIGHTNING, LIGHTNING_BOLT, FOREST]);
+    let s = offered(graveyard(), ObjectFilter::card_in_graveyard().you_own());
+    let burst = s.find_in_graveyard(P0, &BURST_LIGHTNING).unwrap();
+    let bolt = s.find_in_graveyard(P0, &LIGHTNING_BOLT).unwrap();
+    let request = queries::request(&s).unwrap();
+    let queries::Asked::Play {
+        cards, may_decline, ..
+    } = &request.asked
+    else {
+        panic!("{request:?}")
+    };
+    assert_eq!((cards.as_slice(), may_decline), (&[burst, bolt][..], &true));
+    let words = request.words.unwrap();
+    assert_eq!(
+        words.text,
+        "Cast a spell from your graveyard without paying its mana cost"
+    );
+    let offer = queries::pending_cast(&s).unwrap();
+    assert_eq!(offer.castable, [burst, bolt]);
+    assert!(!offer.required);
+
+    for (card, other, damage) in [(burst, bolt, 2), (bolt, burst, 3)] {
+        let s = cast_from(&s, P0, card, vec![Target::Player(P1)], free()).unwrap();
+        assert!(s.pending.is_none(), "one spell and no more");
+        assert!(s.play_permissions.is_empty(), "nor may the other be later");
+        let s = resolve_top(&s);
+        assert_eq!(s.player(P1).life, 20 - damage);
+        assert!(
+            s.object(other)
+                .is_some_and(|o| o.zone == Zone::Graveyard(P0))
+        );
+        assert_eq!(s.exile.len(), 1, "the one cast is exiled");
+    }
+    let s = option(&s, P0, 0);
+    assert!(s.pending.is_none() && s.play_permissions.is_empty() && s.exile.is_empty());
+}
+
+/// Rule 601.3: declining to cast a card now leaves another effect's
+/// permission to cast it alone.
+#[test]
+fn rule_601_3_declining_a_cast_leaves_another_permission() {
+    for cards in [&[LIGHTNING_BOLT][..], &[LIGHTNING_BOLT, BURST_LIGHTNING]] {
+        let s = Scenario::new()
+            .graveyard(P0, cards)
+            .card_in_hand(
+                P0,
+                offering_one_of(ObjectFilter::card_in_graveyard().you_own()),
+            )
+            .mana(P0, ManaType::Red, 1);
+        let mut s = s.build();
+        let bolt = s.find_in_graveyard(P0, &LIGHTNING_BOLT).unwrap();
+        permission(&mut s, bolt, |p| {
+            p.until = PlayUntil::EndOfTurn;
+            p.granted_by = Some(P0);
+            p.cast_only = true;
+        });
+        let offer = s.find_in_hand_named(P0, "Test Offer").unwrap();
+        let s = resolve_top(&cast_from(&s, P0, offer, vec![], Payment::default()).unwrap());
+        let s = option(&s, P0, 0);
+        assert_eq!(s.play_permissions.len(), 1);
+        let bolted = vec![Target::Player(P1)];
+        cast_from(&s, P0, bolt, bolted, Payment::from_pool()).expect("it may still be cast");
+    }
 }

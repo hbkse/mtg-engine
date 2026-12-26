@@ -1049,9 +1049,8 @@ fn goliath_daydreamer_dreams_spells_and_recasts_them_when_attacking() {
     });
     let s = resolve_top(&attack(&s, P0, &[goliath], P1));
     // Declining casts nothing.
-    let declined = choose(&s, P0, vec![]);
+    let declined = option(&s, P0, 0);
     assert!(declined.stack.is_empty());
-    let s = choose(&s, P0, vec![bolt]);
     let s = cast_from(&s, P0, bolt, vec![Target::Player(P1)], free()).unwrap();
     assert_eq!(s.stack.len(), 1, "cast from exile: no dream trigger");
     let s = resolve_top(&s);

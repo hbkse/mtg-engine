@@ -285,18 +285,11 @@ fn herald_of_amity_casts_an_aura_from_the_top_eight() {
     let s = herald_enters();
     let bears = bf(&s, P0, &GRIZZLY_BEARS);
     let aura = exiled(&s, &HOLY_STRENGTH);
-    match &s.pending {
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::ChooseObjects { candidates, .. },
-            ..
-        }) => assert_eq!(
-            *candidates,
-            vec![exiled(&s, &PACIFISM), aura],
-            "no Glorious Anthem"
-        ),
-        other => panic!("{other:?}"),
-    }
-    let s = choose(&s, P0, vec![aura]);
+    assert_eq!(
+        castable_now(&s),
+        vec![exiled(&s, &PACIFISM), aura],
+        "no Glorious Anthem"
+    );
     let s = cast_from(&s, P0, aura, vec![Target::Object(bears)], free()).unwrap();
     let s = resolve_stack(&s);
     assert!(s.pending.is_none(), "one spell only: {:?}", s.pending);
@@ -313,7 +306,7 @@ fn herald_of_amity_casts_an_aura_from_the_top_eight() {
 
 #[test]
 fn herald_of_amity_may_decline() {
-    let s = choose(&herald_enters(), P0, vec![]);
+    let s = option(&herald_enters(), P0, 0);
     let s = resolve_stack(&s);
     assert!(s.exile.is_empty());
     assert_eq!(s.player(P0).library.len(), 9);

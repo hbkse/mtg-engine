@@ -766,6 +766,16 @@ pub fn choose(s: &GameState, player: PlayerId, objects: Vec<ObjectId>) -> GameSt
     act(s, GameAction::ChooseObjects { player, objects })
 }
 
+/// The cards the resolving effect lets a player cast now ("you may cast a
+/// spell from your graveyard", rule 608.2g): each may be cast at once, and
+/// option 0 casts none.
+pub fn castable_now(s: &GameState) -> Vec<ObjectId> {
+    match mtg_engine_core::queries::pending_cast(s) {
+        Some(offer) => offer.castable,
+        None => panic!("expected spells to cast, got {:?}", s.pending),
+    }
+}
+
 /// Answers a pending surveil or scry with no cards moved: all stay on top.
 pub fn keep_all(s: &GameState) -> GameState {
     match &s.pending {

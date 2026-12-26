@@ -929,9 +929,11 @@ fn asked_about(decision: &mut Decision, visit: &mut dyn FnMut(AskedAbout)) {
                     visit(Answers(candidates));
                     visit(Shown(looked));
                 }
-                C::TopOrBottom { card, .. }
-                | C::MutateOver { card, .. }
-                | C::CastIfAble { card, .. } => visit(Card(card)),
+                C::TopOrBottom { card, .. } | C::MutateOver { card, .. } => visit(Card(card)),
+                C::CastIfAble { card, or, .. } => {
+                    visit(Card(card));
+                    visit(Answers(or));
+                }
                 C::CastAnyOf { cards, lands, .. } => {
                     visit(Answers(cards));
                     visit(Answers(lands));

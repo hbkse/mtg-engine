@@ -218,15 +218,9 @@ fn itazura_burns_for_the_number_and_shares_the_cards() {
     assert_eq!(s.player(P1).life, 17);
     let bears = exiled(&s, &GRIZZLY_BEARS);
     let forest = exiled(&s, &FOREST);
-    let pick = |c| GameAction::ChooseObjects {
-        player: P1,
-        objects: vec![c],
-    };
-    assert!(
-        apply(&s, pick(forest), &ApplyFlags::NONE).is_err(),
-        "a spell"
-    );
-    let cast = cast_from(&act(&s, pick(bears)), P1, bears, vec![], free()).unwrap();
+    let giant = exiled(&s, &HILL_GIANT);
+    assert_eq!(castable_now(&s), [bears, giant], "a spell");
+    let cast = cast_from(&s, P1, bears, vec![], free()).unwrap();
     // The one they cast is no longer among them.
     assert!(
         apply(
@@ -247,7 +241,7 @@ fn itazura_burns_for_the_number_and_shares_the_cards() {
     assert_eq!(cast.exile.len(), 1);
 
     // They decline: any of the three.
-    let no = choose(&s, P1, vec![]);
+    let no = option(&s, P1, 0);
     let no = choose(&no, P0, vec![bears]);
     assert!(no.find_in_hand(P0, &GRIZZLY_BEARS).is_some());
     assert_eq!(no.exile.len(), 2);

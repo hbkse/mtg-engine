@@ -643,33 +643,19 @@ fn omnispell_activate(s: &GameState) -> GameState {
     resolve_top(&activate(s, P0, adept, i, vec![], Payment::from_pool()).unwrap())
 }
 
-/// Activates the Adept and picks `card` from the instants and sorceries offered (the creature
-/// card in hand isn't one of them); the cast is then offered.
-fn omnispell_pick(s: &GameState, card: &OracleId) -> GameState {
+/// Activates the Adept, which offers `card` among the instants and sorceries (the creature card in
+/// hand isn't one of them).
+fn omnispell_offers(s: &GameState, card: &OracleId) -> GameState {
     let s = omnispell_activate(s);
-    let Some(Decision::EffectChoice {
-        choice: EffectChoice::ChooseObjects { candidates, .. },
-        ..
-    }) = s.pending.clone()
-    else {
-        panic!("expected a choice, got {:?}", s.pending);
-    };
-    assert_eq!(candidates.len(), 2, "Shock and Sworn Companions only");
-    let card = s.find_in_hand(P0, card).unwrap();
-    let s = choose(&s, P0, vec![card]);
-    assert!(matches!(
-        &s.pending,
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::CastIfAble { .. },
-            ..
-        })
-    ));
+    let offered = castable_now(&s);
+    assert_eq!(offered.len(), 2, "Shock and Sworn Companions only");
+    assert!(offered.contains(&s.find_in_hand(P0, card).unwrap()));
     s
 }
 
 #[test]
 fn omnispell_adept_casts_an_instant_from_hand_for_free() {
-    let s = omnispell_pick(&omnispell_position(P0), &SHOCK);
+    let s = omnispell_offers(&omnispell_position(P0), &SHOCK);
     let shock = s.find_in_hand(P0, &SHOCK).unwrap();
     let s = cast_from(&s, P0, shock, vec![Target::Player(P1)], free()).unwrap();
     let s = settle(&s);
@@ -680,7 +666,7 @@ fn omnispell_adept_casts_an_instant_from_hand_for_free() {
 
 #[test]
 fn omnispell_adept_may_decline() {
-    let s = omnispell_pick(&omnispell_position(P0), &SHOCK);
+    let s = omnispell_offers(&omnispell_position(P0), &SHOCK);
     let s = option(&s, P0, 0);
     assert!(s.pending.is_none());
     assert!(s.find_in_hand(P0, &SHOCK).is_some());
@@ -693,10 +679,27 @@ fn omnispell_adept_casts_a_sorcery_on_the_opponents_turn() {
     let s = omnispell_position(P1);
     // P1 has priority first in their own turn.
     let s = act(&s, GameAction::pass(P1));
-    let s = omnispell_pick(&s, &SWORN_COMPANIONS);
+    let s = omnispell_offers(&s, &SWORN_COMPANIONS);
     let sworn = s.find_in_hand(P0, &SWORN_COMPANIONS).unwrap();
     let s = settle(&cast_from(&s, P0, sworn, vec![], free()).unwrap());
     assert_eq!(named(&s, P0, "Soldier Token").len(), 2);
+}
+
+/// Rule 716.3a: an Adventure is an instant or sorcery spell, though the card is a creature card.
+#[test]
+fn omnispell_adept_casts_an_adventure() {
+    let s = Scenario::new()
+        .hand(P0, &[BONECRUSHER_GIANT_STOMP])
+        .add_to(&omnispell_position(P0));
+    let giant = s.find_in_hand(P0, &BONECRUSHER_GIANT_STOMP).unwrap();
+    let s = omnispell_activate(&s);
+    assert!(castable_now(&s).contains(&giant));
+    assert!(
+        cast_from(&s, P0, giant, vec![], free()).is_err(),
+        "a creature"
+    );
+    let s = cast_adventure(&s, P0, giant, vec![Target::Player(P1)], free()).unwrap();
+    assert_eq!(settle(&s).player(P1).life, 18);
 }
 
 // ----- Passwall Adept ----------------------------------------------------------------------

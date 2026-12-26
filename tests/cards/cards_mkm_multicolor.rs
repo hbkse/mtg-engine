@@ -4224,17 +4224,16 @@ fn flotsam_mills_and_investigates_and_jetsam_casts_from_their_graveyard() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P1).graveyard.len(), 3);
     // The candidates are the opponent's nonland cards.
-    let candidates = object_candidates(&s);
+    let candidates = castable_now(&s);
     let divination = s.find_in_graveyard(P1, &DIVINATION).unwrap();
     let giant = s.find_in_graveyard(P1, &HILL_GIANT).unwrap();
     assert_eq!(candidates.len(), 2);
     assert!(candidates.contains(&divination) && candidates.contains(&giant));
     // Declining casts nothing.
-    let declined = resolve_all(&choose(&s, P0, vec![]));
+    let declined = resolve_all(&option(&s, P0, 0));
     assert!(declined.stack.is_empty());
     assert_eq!(declined.player(P1).graveyard.len(), 3);
     // Divination, cast free, draws two and is exiled.
-    let s = choose(&s, P0, vec![divination]);
     let s = cast_from(
         &s,
         P0,

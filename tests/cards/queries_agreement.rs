@@ -139,6 +139,7 @@ fn play_permission(s: &mut GameState, card: ObjectId) {
         source: None,
         generic_reduction: 0,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
 }
 

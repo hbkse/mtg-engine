@@ -261,11 +261,12 @@ pub(crate) fn pending_turned_cast(state: &GameState, id: ObjectId) -> bool {
             Some(crate::state::Decision::EffectChoice {
                 choice: crate::state::EffectChoice::CastIfAble {
                     card,
+                    or,
                     transformed: true,
                     ..
                 },
                 ..
-            }) if *card == id
+            }) if *card == id || or.contains(&id)
         )
 }
 

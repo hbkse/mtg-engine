@@ -29,12 +29,6 @@ pub fn card() -> CardDefinition {
         ]),
     )
     .with_text("When this creature dies or is put into exile, return it to its owner's hand and create a 1/1 white Spirit creature token with flying.");
-    let legendary_you_own = |zone| {
-        ObjectFilter::in_zone(zone)
-            .supertype(Supertype::Legendary)
-            .not_type(CardType::Land)
-            .owned_by(mtg_engine_core::target::ControllerFilter::You)
-    };
     CardDefinition::planeswalker(
         KAYA_THE_INEXORABLE,
         "Kaya the Inexorable",
@@ -76,26 +70,17 @@ pub fn card() -> CardDefinition {
                 abilities: vec![Ability::triggered(
                     Trigger::your_upkeep(),
                     vec![],
-                    Effect::CastIfAble {
-less: 0,
-                        what: Objects::Matching(
-                            ObjectFilter::in_zone(FilterZone::Any).any_of(vec![
-                                legendary_you_own(FilterZone::Hand),
-                                legendary_you_own(FilterZone::Graveyard),
-                                legendary_you_own(FilterZone::Exile),
-                            ]),
-                        ),
-                        player: PlayerRef::Controller,
-                        free: true,
-                        optional: true,
-                        exiled_instead_of_graveyard: false,
-                        cost: None,
-                        any_mana: false,
-                        transformed: false,
-                        face_down: false,
-                        spell_max_mana_value: None,
-                        spells: None,
-                    },
+                    // Rules 608.2g / 601.3: one choice, judged on the spell
+                    // as cast.
+                    Effect::may_cast(
+                        Objects::Matching(ObjectFilter::in_zone(FilterZone::Any).you_own().any_of(vec![
+                            ObjectFilter::in_zone(FilterZone::Hand),
+                            ObjectFilter::in_zone(FilterZone::Graveyard),
+                            ObjectFilter::in_zone(FilterZone::Exile),
+                        ])),
+                        true,
+                    )
+                    .casting_spells(ObjectFilter::spell().supertype(Supertype::Legendary)),
                 )
                 .with_text("At the beginning of your upkeep, you may cast a legendary spell from your hand, from your graveyard, or from among cards you own in exile without paying its mana cost.")],
             },

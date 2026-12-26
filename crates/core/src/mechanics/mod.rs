@@ -640,11 +640,12 @@ pub(crate) fn offered(s: &GameState, card: ObjectId) -> Option<&crate::effect::O
             choice:
                 crate::state::EffectChoice::CastIfAble {
                     card: c,
+                    or,
                     cost: Some(cost),
                     ..
                 },
             ..
-        }) if *c == card => Some(cost),
+        }) if *c == card || or.contains(&card) => Some(cost),
         _ => None,
     }
 }

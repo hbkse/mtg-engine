@@ -37,29 +37,10 @@ pub fn card() -> CardDefinition {
             Trigger::your_end_step(),
             disappear,
             vec![],
-            Effect::seq(vec![
-                Effect::choose_objects(
-                    PlayerRef::Controller,
-                    ObjectFilter::card_in_exile()
-                        .not_type(CardType::Land)
-                        .exiled_with_source(),
-                    1,
-                ).named("chosen"),
-                Effect::CastIfAble {
-less: 0,
-                    any_mana: false,
-                    transformed: false,
-                    face_down: false,
-                    spell_max_mana_value: None,
-                    spells: None,
-                    what: Objects::named("chosen"),
-                    player: PlayerRef::Controller,
-                    free: true,
-                    optional: true,
-                    exiled_instead_of_graveyard: false,
-                    cost: None,
-                },
-            ]),
+            Effect::may_cast(
+                Objects::Matching(ObjectFilter::card_in_exile().exiled_with_source()),
+                true,
+            ),
         )
         .with_text("Disappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, you may cast a card exiled with Krang & Shredder without paying its mana cost."),
     )

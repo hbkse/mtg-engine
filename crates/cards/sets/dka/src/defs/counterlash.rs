@@ -9,23 +9,15 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::spell()],
         Effect::seq(vec![
             Effect::counter(0).named("countered"),
-            Effect::CastIfAble {
-                less: 0,
-                what: Objects::Matching(ObjectFilter::card_in_hand().you_own().shares(
-                    SharedQuality::CardType,
-                    ObjectFilter::in_zone(FilterZone::Any).among(Objects::named("countered")),
-                )),
-                player: PlayerRef::Controller,
-                free: true,
-                optional: true,
-                exiled_instead_of_graveyard: false,
-                cost: None,
-                any_mana: false,
-                transformed: false,
-                face_down: false,
-                spell_max_mana_value: None,
-                spells: None,
-            },
+            // Rules 608.2g / 601.3: one choice, judged on the spell as cast.
+            Effect::may_cast(
+                Objects::Matching(ObjectFilter::card_in_hand().you_own()),
+                true,
+            )
+            .casting_spells(ObjectFilter::spell().shares(
+                SharedQuality::CardType,
+                ObjectFilter::in_zone(FilterZone::Any).among(Objects::named("countered")),
+            )),
         ]),
     )
 }

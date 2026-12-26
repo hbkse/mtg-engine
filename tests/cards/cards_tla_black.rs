@@ -176,20 +176,12 @@ fn boiling_rock_rioter_casts_an_exiled_ally() {
         matches!(
             s.pending,
             Some(Decision::EffectChoice {
-                choice: EffectChoice::ChooseObjects { .. },
+                choice: EffectChoice::CastIfAble { .. },
                 ..
             })
         )
     });
-    let Some(Decision::EffectChoice {
-        choice: EffectChoice::ChooseObjects { candidates, .. },
-        ..
-    }) = s.pending.clone()
-    else {
-        unreachable!()
-    };
-    assert_eq!(candidates, vec![flyer], "only an Ally card P0 owns");
-    let s = choose(&s, P0, vec![flyer]);
+    assert_eq!(castable_now(&s), [flyer], "only an Ally card P0 owns");
     let s = cast_from(&s, P0, flyer, vec![], Payment::tap(&islands)).unwrap();
     let s = resolve_top(&s);
     assert!(s.find_on_battlefield(P0, &FIRST_TIME_FLYER).is_some());

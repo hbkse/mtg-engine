@@ -1,8 +1,8 @@
 use crate::helpers::*;
 use crate::ids::OMNISPELL_ADEPT;
 use mtg_engine_core::ability::{Ability, Cost};
-use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Effect, Objects, PlayerRef};
+use mtg_engine_core::card::{CardDefinition, CardType};
+use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::target::ObjectFilter;
 
 // Omnispell Adept: {2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost.
@@ -19,27 +19,9 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{2}{U}"), Cost::Tap],
             vec![],
-            Effect::CastIfAble {
-less: 0,
-                what: Objects::Matching(
-                    ObjectFilter::card_in_hand()
-                        .you_own()
-                        .any_type(&[
-                            mtg_engine_core::card::CardType::Instant,
-                            mtg_engine_core::card::CardType::Sorcery,
-                        ]),
-                ),
-                player: PlayerRef::Controller,
-                free: true,
-                optional: true,
-                exiled_instead_of_graveyard: false,
-                cost: None,
-                any_mana: false,
-                transformed: false,
-                face_down: false,
-                spell_max_mana_value: None,
-                spells: None,
-            },
+            // Rules 608.2g / 601.3: one choice, judged on the spell as cast.
+            Effect::may_cast(Objects::Matching(ObjectFilter::card_in_hand().you_own()), true)
+                .casting_spells(ObjectFilter::spell().any_type(&[CardType::Instant, CardType::Sorcery])),
         )
         .with_text("{2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost."),
     )

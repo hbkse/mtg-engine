@@ -398,9 +398,9 @@ pub(crate) fn pending_face_down_cast(s: &GameState, card: ObjectId) -> bool {
     matches!(
         &s.pending,
         Some(crate::state::Decision::EffectChoice {
-            choice: crate::state::EffectChoice::CastIfAble { card: c, face_down: true, .. },
+            choice: crate::state::EffectChoice::CastIfAble { card: c, or, face_down: true, .. },
             ..
-        }) if *c == card
+        }) if *c == card || or.contains(&card)
     )
 }
 

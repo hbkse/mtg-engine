@@ -34,34 +34,14 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         // Rule 608.2g: cast while the ability resolves.
-        Ability::when_attacks(Effect::seq(vec![
-            Effect::ChooseObjects {
-                add_to_chosen: false,
-                chooser: PlayerRef::Controller,
-                filter: ObjectFilter::card_in_exile()
+        Ability::when_attacks(Effect::may_cast(
+            Objects::Matching(
+                ObjectFilter::card_in_exile()
                     .you_own()
-                    .not_type(Land)
                     .with_counter(named("dream")),
-                count: Amount::Fixed(1),
-                per_type: false,
-                up_to: true,
-                together: vec![],
-            }.named("chosen"),
-            Effect::CastIfAble {
-less: 0,
-                any_mana: false,
-                transformed: false,
-                face_down: false,
-                spell_max_mana_value: None,
-                spells: None,
-                what: Objects::named("chosen"),
-                player: PlayerRef::Controller,
-                free: true,
-                optional: true,
-                exiled_instead_of_graveyard: false,
-                cost: None,
-            },
-        ]))
+            ),
+            true,
+        ))
         .with_text("Whenever this creature attacks, you may cast a spell from among cards you own in exile with dream counters on them without paying its mana cost."),
     )
 }

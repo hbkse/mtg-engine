@@ -924,3 +924,31 @@ fn wildfire_eternal_casts_free_when_unblocked() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P1).life, 18);
 }
+
+/// Rule 716.3a: an Adventure is an instant or sorcery spell, though the card
+/// is a creature card.
+#[test]
+fn wildfire_eternal_casts_an_adventure() {
+    let s = Scenario::new()
+        .battlefield(P0, &[WILDFIRE_ETERNAL])
+        .hand(P0, &[BONECRUSHER_GIANT_STOMP])
+        .step(Step::DeclareAttackers)
+        .build();
+    let id = s.find_on_battlefield(P0, &WILDFIRE_ETERNAL).unwrap();
+    let giant = s.find_in_hand(P0, &BONECRUSHER_GIANT_STOMP).unwrap();
+    let s = attack(&s, P0, &[id], P1);
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::DeclareBlockers { .. }))
+    });
+    let s = act(&s, GameAction::declare_blockers(P1, vec![]).build());
+    let s = resolve_top(&s);
+    assert_eq!(castable_now(&s), [giant]);
+    let free = Payment {
+        alternative: Some(AlternativeCost::WithoutPayingManaCost),
+        ..Payment::default()
+    };
+    assert!(cast_from(&s, P0, giant, vec![], free.clone()).is_err());
+    let life = s.player(P1).life;
+    let s = cast_adventure(&s, P0, giant, vec![Target::Player(P1)], free).unwrap();
+    assert_eq!(resolve_top(&s).player(P1).life, life - 2);
+}

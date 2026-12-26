@@ -304,7 +304,6 @@ fn barals_expertise_returns_three_and_casts_free() {
     assert!(s.find_in_hand(P1, &ARCANE_SIGNET).is_some());
     assert!(s.find_on_battlefield(P1, &SERRA_ANGEL).is_some());
     let ring = s.find_in_hand(P0, &SOL_RING).unwrap();
-    let s = choose(&s, P0, vec![ring]);
     let s = settle(&cast_from(&s, P0, ring, vec![], free()).unwrap());
     assert!(s.find_on_battlefield(P0, &SOL_RING).is_some());
 }

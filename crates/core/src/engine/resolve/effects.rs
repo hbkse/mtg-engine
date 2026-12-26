@@ -315,17 +315,23 @@ fn land_faces_playable(s: &GameState, player: PlayerId, card: ObjectId) -> Vec<b
         .collect()
 }
 
-/// Rule 608.2g: `player` may (or must, if able) cast `card` now, on the
-/// offer's terms: the permission to cast it from where it is, and the
-/// choice (`EffectChoice::CastIfAble`).
-fn offer_cast(s: &mut GameState, card: ObjectId, player: PlayerId, offer: CastOffer) -> Progress {
+/// Rule 608.2g: `player` may (or must, if able) cast `card` now, or one of
+/// `or` instead, on the offer's terms: the permission to cast each from
+/// where it is, and the choice (`EffectChoice::CastIfAble`).
+fn offer_cast(
+    s: &mut GameState,
+    card: ObjectId,
+    or: Vec<ObjectId>,
+    player: PlayerId,
+    offer: CastOffer,
+) -> Progress {
     // Rule 118.8: an additional cost is part of the permission; an
     // alternative one (118.9) is how the spell must be cast.
     let (cost, extra_mana) = match offer.cost {
         Some(c) if c.in_addition => (None, Some(c.mana)),
         cost => (cost, None),
     };
-    s.play_permissions.push(crate::state::PlayPermission {
+    let permission = crate::state::PlayPermission {
         source: None,
         player,
         card,
@@ -354,11 +360,20 @@ fn offer_cast(s: &mut GameState, card: ObjectId, player: PlayerId, offer: CastOf
         spells: offer.spells,
         generic_reduction: offer.less,
         one_of_each_type: vec![],
-    });
+        while_resolving: true,
+    };
+    for other in &or {
+        s.play_permissions.push(crate::state::PlayPermission {
+            card: *other,
+            ..permission.clone()
+        });
+    }
+    s.play_permissions.push(permission);
     Progress::Pause {
         player,
         choice: EffectChoice::CastIfAble {
             card,
+            or,
             free: offer.free,
             optional: offer.optional,
             cost,
@@ -1380,6 +1395,7 @@ fn may_cast_copy(
         spells: None,
         generic_reduction: less,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
     Progress::Pause {
         player: caster,
@@ -9382,6 +9398,7 @@ pub(super) fn step(
                             spells: spells.clone(),
                             generic_reduction: less as u32,
                             one_of_each_type: terms.one_of_each_type.clone(),
+                            while_resolving: false,
                         });
                     }
                 }
@@ -11949,6 +11966,7 @@ pub(super) fn step(
             return offer_cast(
                 s,
                 hit,
+                vec![],
                 *player,
                 CastOffer {
                     granted_by: ctx.controller,
@@ -12467,11 +12485,12 @@ pub(super) fn step(
             ) else {
                 return Progress::Continue;
             };
-            // Rule 608.2g: "cast a legendary spell from your hand, from your
-            // graveyard, or ...": with several cards it could be, the
-            // player chooses which (none, if they may decline), then casts
-            // that one.
-            if candidates.len() > 1 {
+            // Rule 608.2g: "you may cast a spell from your hand": which one,
+            // if any, is one choice.
+            let one_choice = *optional && cost.as_ref().is_none_or(|c| c.asks_the_same_of_each());
+            // A card that must be cast is chosen first, and so is one whose
+            // cost is its own.
+            if candidates.len() > 1 && !one_choice {
                 let mut chosen = effect.clone();
                 if let Effect::CastIfAble { what, .. } = &mut chosen {
                     *what = Objects::LastChosen;
@@ -12489,9 +12508,11 @@ pub(super) fn step(
                 });
                 return Progress::Continue;
             }
+            let or = candidates[1..].to_vec();
             return offer_cast(
                 s,
                 card,
+                or,
                 p,
                 CastOffer {
                     granted_by: ctx.controller,
@@ -12544,6 +12565,7 @@ pub(super) fn step(
             return offer_cast(
                 s,
                 card,
+                vec![],
                 p,
                 CastOffer {
                     granted_by: ctx.controller,
@@ -12724,6 +12746,7 @@ pub(super) fn step(
                 return offer_cast(
                     s,
                     copy,
+                    vec![],
                     caster,
                     CastOffer {
                         granted_by: ctx.controller,
@@ -12846,6 +12869,7 @@ pub(super) fn step(
                     spells: None,
                     generic_reduction: 0,
                     one_of_each_type: vec![],
+                    while_resolving: false,
                 });
                 copies.push(copy);
             }
@@ -12925,6 +12949,7 @@ pub(super) fn step(
                     spells: None,
                     generic_reduction: 0,
                     one_of_each_type: vec![],
+                    while_resolving: false,
                 });
                 copies.push(copy);
             }
@@ -13059,7 +13084,7 @@ pub(super) fn step(
             // cards offered before and no longer can't be cast later either.
             let over = *max == Some(0);
             s.play_permissions.retain(|p| {
-                p.source.is_some()
+                !p.while_resolving
                     || !matches!(what, Objects::LastChosen)
                     || !found.contains(&p.card)
                     || (!over && cards.contains(&p.card))
@@ -13075,7 +13100,7 @@ pub(super) fn step(
                 if let Some(p) = s
                     .play_permissions
                     .iter_mut()
-                    .find(|p| p.card == *card && p.source.is_none())
+                    .find(|p| p.card == *card && p.while_resolving)
                     && (spells.is_some() || max_total.is_some())
                 {
                     p.spells = spells.clone();
@@ -13085,12 +13110,16 @@ pub(super) fn step(
                 if let Some(p) = s
                     .play_permissions
                     .iter_mut()
-                    .find(|p| p.card == *card && p.source.is_none())
+                    .find(|p| p.card == *card && p.while_resolving)
                     && *exiled_instead_of_graveyard
                 {
                     p.exiled_instead_of_graveyard = true;
                 }
-                if !s.play_permissions.iter().any(|p| p.card == *card) {
+                if !s
+                    .play_permissions
+                    .iter()
+                    .any(|p| p.card == *card && p.while_resolving)
+                {
                     s.play_permissions.push(crate::state::PlayPermission {
                         source: None,
                         player: ctx.controller,
@@ -13119,6 +13148,7 @@ pub(super) fn step(
                         spells: spells.clone(),
                         generic_reduction: 0,
                         one_of_each_type: vec![],
+                        while_resolving: true,
                     });
                 }
             }

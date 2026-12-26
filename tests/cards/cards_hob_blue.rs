@@ -1237,7 +1237,6 @@ fn bilbo_thief_in_the_night_casts_an_instant_from_the_graveyard_and_exiles_it() 
     let island = s.find_all_on_battlefield(P0, &ISLAND);
     let think = s.find_in_graveyard(P0, &THINK_TWICE).unwrap();
     let s = resolve_top(&attack(&s, P0, &[bilbo], P1));
-    let s = choose(&s, P0, vec![think]);
     // {1}{U} less {1}: one Island.
     let s = resolve_top(&cast_from(&s, P0, think, vec![], Payment::tap(&island)).unwrap());
     assert_eq!(s.player(P0).hand.len(), 1, "drew a card");
@@ -1258,7 +1257,6 @@ fn bilbo_thief_in_the_night_casts_an_artifact_from_the_graveyard() {
         .unwrap();
     let bomb = s.find_in_graveyard(P0, &GOBLIN_FIREBOMB).unwrap();
     let s = resolve_top(&attack(&s, P0, &[bilbo], P1));
-    let s = choose(&s, P0, vec![bomb]);
     let s = resolve_top(&cast_from(&s, P0, bomb, vec![], Payment::default()).unwrap());
     assert!(s.find_on_battlefield(P0, &GOBLIN_FIREBOMB).is_some());
 }
@@ -1275,9 +1273,72 @@ fn bilbo_thief_in_the_night_may_cast_nothing() {
         .find_on_battlefield(P0, &BILBO_THIEF_IN_THE_NIGHT)
         .unwrap();
     let s = resolve_top(&attack(&s, P0, &[bilbo], P1));
-    let s = choose(&s, P0, vec![]);
+    let s = option(&s, P0, 0);
     assert!(s.pending.is_none());
     assert!(s.find_in_graveyard(P0, &GOBLIN_FIREBOMB).is_some());
+}
+
+/// Rules 608.2g / 601.3: which spell, or none, is one choice, and it's the
+/// spell that has to be an artifact, instant or sorcery: a creature card's
+/// instant Adventure may be cast, and the creature may not.
+#[test]
+fn bilbo_thief_in_the_night_offers_every_spell_at_once() {
+    let s = Scenario::new()
+        .battlefield(P0, &[BILBO_THIEF_IN_THE_NIGHT])
+        .graveyard(
+            P0,
+            &[
+                SHOCK,
+                BONECRUSHER_GIANT_STOMP,
+                GRIZZLY_BEARS,
+                ISLAND,
+                GOBLIN_FIREBOMB,
+            ],
+        )
+        .mana(P0, ManaType::Red, 3)
+        .step(Step::DeclareAttackers)
+        .build();
+    let bilbo = s
+        .find_on_battlefield(P0, &BILBO_THIEF_IN_THE_NIGHT)
+        .unwrap();
+    let shock = s.find_in_graveyard(P0, &SHOCK).unwrap();
+    let giant = s.find_in_graveyard(P0, &BONECRUSHER_GIANT_STOMP).unwrap();
+    let bomb = s.find_in_graveyard(P0, &GOBLIN_FIREBOMB).unwrap();
+    let s = resolve_top(&attack(&s, P0, &[bilbo], P1));
+    assert_eq!(castable_now(&s), [shock, giant, bomb]);
+    assert!(cast_from(&s, P0, giant, vec![], Payment::from_pool()).is_err());
+    let at = vec![Target::Player(P1)];
+    let s = cast_adventure(&s, P0, giant, at, Payment::from_pool()).unwrap();
+    let s = resolve_top(&s);
+    assert_eq!(s.player(P1).life, 18);
+}
+
+/// "If an instant or sorcery spell cast this way ...": an artifact spell
+/// cast this way and countered goes to the graveyard.
+#[test]
+fn bilbo_thief_in_the_night_doesnt_exile_a_countered_artifact() {
+    for (card, in_exile) in [(GOBLIN_FIREBOMB, 0), (THINK_TWICE, 1)] {
+        let s = Scenario::new()
+            .battlefield(P0, &[BILBO_THIEF_IN_THE_NIGHT])
+            .graveyard(P0, std::slice::from_ref(&card))
+            .hand(P1, &[COUNTERSPELL])
+            .mana(P0, ManaType::Blue, 1)
+            .mana(P1, ManaType::Blue, 2)
+            .step(Step::DeclareAttackers)
+            .build();
+        let bilbo = s
+            .find_on_battlefield(P0, &BILBO_THIEF_IN_THE_NIGHT)
+            .unwrap();
+        let id = s.find_in_graveyard(P0, &card).unwrap();
+        let s = resolve_top(&attack(&s, P0, &[bilbo], P1));
+        let s = cast_from(&s, P0, id, vec![], Payment::from_pool()).unwrap();
+        let spell = Target::Object(spell_at(&s, 0));
+        let s = act(&s, GameAction::pass(P0));
+        let s = cast(&s, P1, &COUNTERSPELL, vec![spell], Payment::from_pool());
+        let s = resolve_top(&s);
+        assert_eq!(s.exile.len(), in_exile);
+        assert_eq!(s.player(P0).graveyard.len(), 1 - in_exile);
+    }
 }
 
 // ----- Thranduil's Decree ----------------------------------------------------

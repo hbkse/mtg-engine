@@ -412,7 +412,7 @@ type CastInfo = {
 type PendingCast = {
   /** The cards it lets be cast (`CastSpell` naming one). */
   cards: ObjectId[];
-  /** Those of `cards` that can be cast now (`can_cast` for each). */
+  /** Those of `cards` that can be cast now (`can_cast` for each), some way: a creature card may be offered for its Adventure alone, and a modal double-faced card for its back face. */
   castable: ObjectId[];
   /** Rule 305.1: "you may play lands ... */
   lands?: ObjectId[];
@@ -3002,6 +3002,8 @@ type EffectChoice =
   } }  // Rule 608.2g: "you may cast any number of spells from among them": cast one of `cards` (`free`: without paying its mana cost), answering with `CastSpell` naming it (the rest are offered again), or stop with `ChooseOption` 0.
   | { CastIfAble: {
     card: ObjectId;
+    /** "You may cast a spell from your hand": the other cards it may be instead of `card`, on the same terms. */
+    or?: ObjectId[];
     free: boolean;
     optional?: boolean;
     /** Rule 118.9: it may be cast only by paying this rather than its mana cost (miracle, 702.94a; "by discarding a card rather than paying its mana cost"), with its `alternative`. */
@@ -4922,6 +4924,8 @@ type PlayPermission = {
   spells?: ObjectFilter | null;
   /** "For each nonland card type, you may cast a spell of that type from among them" (rule 601.3; `PlayTerms::one_of_each_type`): the types no spell was cast as yet, shared by the permissions of its `group`. */
   one_of_each_type?: CardType[];
+  /** Rule 608.2g: the card may be cast only now, by the effect that is resolving. */
+  while_resolving?: boolean;
 };
 
 /** The rest of an effect that lets a card be played (rules 400.7h-i: it applies to the spell or permanent the card becomes). */

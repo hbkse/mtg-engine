@@ -1079,6 +1079,7 @@ fn rule_118_9_keyword_alternative_costs_are_offered_from_exile_with_a_permission
         source: None,
         generic_reduction: 0,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
     let impending = GameAction::cast(P0, overlord)
         .payment(Payment {

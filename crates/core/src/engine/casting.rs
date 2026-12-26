@@ -4996,9 +4996,9 @@ fn cast_from(
     let offered_now = matches!(
         &s.pending,
         Some(crate::state::Decision::EffectChoice {
-            choice: crate::state::EffectChoice::CastIfAble { card: c, .. },
+            choice: crate::state::EffectChoice::CastIfAble { card: c, or, .. },
             ..
-        }) if *c == card
+        }) if *c == card || or.contains(&card)
     ) || matches!(
         &s.pending,
         Some(crate::state::Decision::EffectChoice {

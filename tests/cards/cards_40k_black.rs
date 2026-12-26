@@ -86,26 +86,20 @@ fn anrakyr_casts_an_artifact_for_life() {
     let bears = s.find_in_hand(P0, &GRIZZLY_BEARS).unwrap();
     let engine = s.find_in_graveyard_named(P0, "Test Engine").unwrap();
     let s = attacks(&s, &ANRAKYR_THE_TRAVELLER);
-    let refused = |a: GameAction| apply(&s, a, &ApplyFlags::default()).is_err();
-    assert!(refused(GameAction::ChooseObjects {
-        player: P0,
-        objects: vec![bears]
-    }));
+    assert!(!castable_now(&s).contains(&bears));
     // The card in hand.
-    let t = choose(&s, P0, vec![ring]);
-    assert!(cast_from(&t, P0, ring, vec![], Payment::from_pool()).is_err());
-    let t = settle(&cast_from(&t, P0, ring, vec![], offered()).unwrap());
+    assert!(cast_from(&s, P0, ring, vec![], Payment::from_pool()).is_err());
+    let t = settle(&cast_from(&s, P0, ring, vec![], offered()).unwrap());
     assert_eq!(t.player(P0).life, 19);
     bf(&t, P0, &SOL_RING);
     // The card in the graveyard, with X = 0.
-    let t = choose(&s, P0, vec![engine]);
     let with_x = |x| GameAction::cast(P0, engine).x(x).payment(offered()).build();
-    assert!(apply(&t, with_x(1), &ApplyFlags::default()).is_err());
-    let t = settle(&act(&t, with_x(0)));
+    assert!(apply(&s, with_x(1), &ApplyFlags::default()).is_err());
+    let t = settle(&act(&s, with_x(0)));
     assert_eq!(t.player(P0).life, 18);
     assert!(t.find_on_battlefield_named(P0, "Test Engine").is_some());
     // Neither.
-    let t = choose(&s, P0, vec![]);
+    let t = option(&s, P0, 0);
     assert!(t.pending.is_none() && t.stack.is_empty());
     assert_eq!(t.player(P0).life, 20);
 }
@@ -1274,32 +1268,24 @@ fn anrakyr_pays_for_the_spell_as_it_is_cast() {
     let gorger = s.find_in_hand(P0, &PHYREXIAN_FLESHGORGER).unwrap();
     let kicker = s.find_in_hand_named(P0, "Test Kicker").unwrap();
 
-    let t = choose(&s, P0, vec![gorger]);
     let whole = GameAction::cast(P0, gorger).payment(offered());
-    let small = settle(&act(&t, whole.clone().prototyped().build()));
+    let small = settle(&act(&s, whole.clone().prototyped().build()));
     assert_eq!(small.player(P0).life, 17);
     assert_eq!(pt(&small, bf(&small, P0, &PHYREXIAN_FLESHGORGER)), (3, 3));
-    let big = settle(&act(&t, whole.build()));
+    let big = settle(&act(&s, whole.build()));
     assert_eq!(big.player(P0).life, 13);
 
-    let t = choose(&s, P0, vec![kicker]);
     let kick = Payment {
         additional: vec![AdditionalCost::Kicker { times: 1 }],
         ..offered()
     };
-    let t = settle(&cast_from(&t, P0, kicker, vec![], kick).unwrap());
+    let t = settle(&cast_from(&s, P0, kicker, vec![], kick).unwrap());
     assert_eq!(t.player(P0).life, 18);
     assert_eq!(t.player(P0).mana_pool.total(), 0);
 
     let s = build(6);
     let gorger = s.find_in_hand(P0, &PHYREXIAN_FLESHGORGER).unwrap();
-    let choice = GameAction::ChooseObjects {
-        player: P0,
-        objects: vec![gorger],
-    };
-    if let Ok(t) = apply(&s, choice, &ApplyFlags::default()) {
-        assert!(cast_from(&t, P0, gorger, vec![], offered()).is_err());
-    }
+    assert!(cast_from(&s, P0, gorger, vec![], offered()).is_err());
 }
 
 /// Biotransference: a creature enters as an artifact (ruling: "artifacts

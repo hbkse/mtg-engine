@@ -1564,19 +1564,11 @@ fn coveted_prize_free_cast_limits() {
     let s = resolve_top(&cast(&s, P0, &COVETED_PRIZE, vec![], Payment::from_pool()));
     let s = choose(&s, P0, vec![thwart]);
     let thwart = s.find_in_hand(P0, &THWART_THE_GRAVE).unwrap();
-    // Rule 608.2g: the player chooses which card to cast first; Thwart the
+    // Rule 608.2g: the player chooses which card to cast; Thwart the
     // Grave (mana value 6) can't be cast this way, so it isn't offered
     // (rule 601.3).
     assert!(
-        apply(
-            &s,
-            GameAction::ChooseObjects {
-                player: P0,
-                objects: vec![thwart],
-            },
-            &ApplyFlags::NONE,
-        )
-        .is_err(),
+        !castable_now(&s).contains(&thwart),
         "mana value 6 is too much"
     );
     assert!(cast_from(&s, P0, thwart, vec![], free()).is_err());
@@ -1585,7 +1577,6 @@ fn coveted_prize_free_cast_limits() {
         .into_iter()
         .find(|id| s.object(*id).unwrap().card.name == "Lightning Bolt")
         .unwrap();
-    let s = choose(&s, P0, vec![bolt]);
     let after = zb_settle(&cast_from(&s, P0, bolt, vec![Target::Player(P1)], free()).unwrap());
     assert_eq!(after.player(P1).life, 17);
     let other = after.find_in_hand(P0, &LIGHTNING_BOLT).unwrap();

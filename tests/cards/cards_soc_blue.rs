@@ -15,16 +15,6 @@ fn piles(s: &GameState) -> (PlayerId, Vec<Vec<ObjectId>>) {
     }
 }
 
-fn offered(s: &GameState) -> Vec<ObjectId> {
-    match &s.pending {
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::ChooseObjects { candidates, .. },
-            ..
-        }) => candidates.clone(),
-        other => panic!("expected a choice of card, got {other:?}"),
-    }
-}
-
 fn abstract_performance(library: &[OracleId]) -> GameState {
     let s = plenty(
         Scenario::new()
@@ -81,13 +71,12 @@ fn abstract_performance_opponent_bins_the_face_up_pile() {
             .unwrap()
     };
     // The spells to choose from: no land, and nothing of the other pile.
-    let mut offered = offered(&s);
+    let mut offered = castable_now(&s);
     offered.sort();
     let mut spells = [&GRIZZLY_BEARS, &DIVINATION, &LIGHTNING_BOLT].map(named);
     spells.sort();
     assert_eq!(offered, spells);
     // A creature spell, whatever its timing (ruling).
-    let s = choose(&s, P0, vec![named(&GRIZZLY_BEARS)]);
     let s = resolve_stack(&cast_from(&s, P0, named(&GRIZZLY_BEARS), vec![], free()).unwrap());
     assert!(s.pending.is_none(), "one spell only: {:?}", s.pending);
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
@@ -105,7 +94,7 @@ fn abstract_performance_opponent_bins_the_face_down_pile() {
         assert!(s.find_in_graveyard(P0, card).is_some());
     }
     // Declining the spell: all four go to the hand.
-    let s = resolve_stack(&choose(&s, P0, vec![]));
+    let s = resolve_stack(&option(&s, P0, 0));
     for card in [&SERRA_ANGEL, &ISLAND, &SWAMP, &HILL_GIANT] {
         assert!(s.find_in_hand(P0, card).is_some());
     }
@@ -127,8 +116,8 @@ fn abstract_performance_with_the_graveyard_replaced() {
         .build();
         let s = play(&s, P0, &ABSTRACT_PERFORMANCE, vec![]);
         let s = option(&s, P1, pile);
-        assert_eq!(offered(&s).len(), if pile == 0 { 2 } else { 3 });
-        let s = resolve_stack(&choose(&s, P0, vec![]));
+        assert_eq!(castable_now(&s).len(), if pile == 0 { 2 } else { 3 });
+        let s = resolve_stack(&option(&s, P0, 0));
         assert_eq!(s.player(P0).hand.len(), 4);
         assert_eq!(s.exile.len(), 5, "the pile and the sorcery");
     }
@@ -213,7 +202,6 @@ fn dirgur_focusmage_ignores_a_big_spell_from_exile() {
         .copied()
         .find(|id| s.object(*id).unwrap().card.oracle_id.as_ref() == Some(&TIDINGS))
         .unwrap();
-    let s = choose(&s, P0, vec![tidings]);
     let s = cast_from(&s, P0, tidings, vec![], free()).unwrap();
     assert_eq!(s.stack.len(), 1, "no trigger for a spell cast from exile");
 }

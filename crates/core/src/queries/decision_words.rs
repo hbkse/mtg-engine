@@ -432,6 +432,33 @@ fn destination(d: &CardDestination) -> String {
     }
 }
 
+/// "A sorcery spell from your graveyard": what one of `card` and `or` may be
+/// cast as now, and where they all are.
+fn one_of_the_spells(state: &GameState, card: ObjectId, or: &[ObjectId]) -> String {
+    let terms = state
+        .play_permissions
+        .iter()
+        .find(|p| p.card == card && p.while_resolving);
+    let any = ObjectFilter::in_zone(FilterZone::Stack);
+    let spell = terms.and_then(|p| p.spells.as_ref()).unwrap_or(&any);
+    let mut what = describe_counted(spell, HowMany::Exactly(1), true);
+    if let Some(value) = terms.and_then(|p| p.spell_max_mana_value) {
+        what = tr!("filter-mana-value-at-most", noun = what, value = value);
+    }
+    let zone = |id: &ObjectId| state.object(*id).map(|o| o.zone);
+    let first = zone(&card);
+    let player = terms.map(|p| p.player);
+    match first.filter(|_| or.iter().all(|id| zone(id) == first)) {
+        Some(Zone::Hand(p)) if Some(p) == player => {
+            tr!("decision-a-spell-from-your-hand", what = what)
+        }
+        Some(Zone::Graveyard(p)) if Some(p) == player => {
+            tr!("decision-a-spell-from-your-graveyard", what = what)
+        }
+        _ => tr!("decision-a-spell-from-among-the-cards", what = what),
+    }
+}
+
 /// Whether the resolving instruction after this one returns `card` to its
 /// owner's hand (discover, rule 701.57a: "cast it ... If you don't, put
 /// that card into your hand").
@@ -1751,6 +1778,7 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
         // Rules 608.2g / 118.9 / 712.8a.
         C::CastIfAble {
             card,
+            or,
             free,
             optional,
             transformed,
@@ -1767,7 +1795,10 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                 ),
                 _ => out.name(*card, || tr!("decision-fallback-the-card")),
             };
-            let name = if *transformed {
+            let name = if !or.is_empty() {
+                // Rule 608.2g: which one, if any, is one choice.
+                one_of_the_spells(out.state, *card, or)
+            } else if *transformed {
                 tr!("decision-card-transformed", card = name)
             } else if *face_down {
                 tr!("decision-card-face-down", card = name)
@@ -1828,7 +1859,7 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             // Discover (rule 701.57a) and the like: a card not cast is put
             // into its owner's hand by the next instruction.
             let to_hand = next_puts_into_hand(out.state, *card);
-            out.detail(if *optional {
+            let detail = if *optional {
                 if *land {
                     tr!("decision-you-may-play-it")
                 } else if to_hand {
@@ -1846,7 +1877,10 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                     None if *land => tr!("decision-must-play"),
                     None => tr!("decision-must-cast"),
                 }
-            });
+            };
+            if or.is_empty() {
+                out.detail(detail);
+            }
             out.option(
                 if !optional {
                     match cast_if_able(out.state, *card, *land, mana_from.as_ref()) {
@@ -1854,6 +1888,8 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                         IfAble::ByActivatingMana => tr!("decision-label-no-mana-for-it"),
                         _ => tr!("decision-label-cant-be-cast"),
                     }
+                } else if !or.is_empty() {
+                    tr!("decision-label-dont-cast")
                 } else if *land {
                     tr!("decision-label-dont-play")
                 } else if to_hand {

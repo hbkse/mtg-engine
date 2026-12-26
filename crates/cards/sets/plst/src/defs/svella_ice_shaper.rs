@@ -35,36 +35,32 @@ pub fn card() -> CardDefinition {
             vec![mana("{6}{R}{G}"), Cost::Tap],
             vec![],
             Effect::seq(vec![
-                Effect::SetX(Amount::Fixed(4)),
                 Effect::ChooseCards {
                     chooser: PlayerRef::Controller,
-                    from: CardSource::TopOfLibraryAmount(Amount::X),
-                    filter: ObjectFilter::card_in_library().not_type(CardType::Land),
-                    min: 0,
-                    max: 1,
+                    from: CardSource::TopOfLibrary(4),
+                    // Look at the top four (they stay on top until one is cast).
+                    filter: ObjectFilter::card_in_library(),
+                    min: u32::MAX,
+                    max: u32::MAX,
                     destination: CardDestination::Stay,
                     rest: RestDestination::Stay,
                     together: vec![],
-                }.named("taken"),
-                Effect::CastIfAble {
-less: 0,
-                    what: Objects::named("taken"),
-                    player: PlayerRef::Controller,
-                    free: true,
-                    optional: true,
-                    exiled_instead_of_graveyard: false,
-                    cost: None,
-                    any_mana: false,
-                    transformed: false,
-                    face_down: false,
-                    spell_max_mana_value: None,
-                    spells: None,
-                }.named("cast"),
+                },
+                Effect::may_cast(
+                    Objects::TopOfLibrary {
+                        of: PlayerRef::Controller,
+                        count: Box::new(Amount::Fixed(4)),
+                    },
+                    true,
+                )
+                .named("cast"),
+                // "The rest": the looked-at cards still on top of the
+                // library (the one cast, if any, left it).
                 Effect::PutIntoLibrary {
                     what: Objects::TopOfLibrary {
                         of: PlayerRef::Controller,
                         count: Box::new(Amount::Minus(
-                            Box::new(Amount::X),
+                            Box::new(Amount::Fixed(4)),
                             Box::new(Amount::named("cast")),
                         )),
                     },

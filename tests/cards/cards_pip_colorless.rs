@@ -1044,12 +1044,11 @@ fn perception_bobblehead_casts_only_one_spell() {
         .build();
     let s = resolve_top(&use_ability(&s, P0, &PERCEPTION_BOBBLEHEAD, "Look at", vec![]).unwrap());
     let library = s.player(P0).library.to_vec();
-    let forest = GameAction::ChooseObjects {
-        player: P0,
-        objects: vec![library[2]],
-    };
-    assert!(apply(&s, forest, &ApplyFlags::NONE).is_err(), "a land");
-    let s = choose(&s, P0, vec![library[0]]);
+    assert_eq!(
+        castable_now(&s),
+        &library[..2],
+        "no land, nor the fourth card"
+    );
     let s = cast_from(&s, P0, library[0], vec![], free()).unwrap();
     assert!(s.pending.is_none(), "{:?}", s.pending);
     let s = resolve_stack(&s);

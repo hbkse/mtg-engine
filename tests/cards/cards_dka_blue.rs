@@ -274,6 +274,30 @@ fn counterlash_counters_and_casts_a_spell_sharing_a_type_free() {
     assert!(s.find_in_hand(P0, &BEAR_CUB).is_some());
 }
 
+/// Rules 601.3 / 716.3a: the types of the spell as it's cast, so an Adventure
+/// that's an instant shares one with an instant, and its creature doesn't.
+#[test]
+fn counterlash_casts_an_adventure_sharing_a_type() {
+    let s = Scenario::new()
+        .active_player(P1)
+        .hand(P1, &[MURDER])
+        .mana(P1, ManaType::Black, 3)
+        .battlefield(P0, &[BEAR_CUB])
+        .hand(P0, &[COUNTERLASH, BONECRUSHER_GIANT_STOMP])
+        .mana(P0, ManaType::Blue, 6)
+        .build();
+    let cub = Target::Object(s.find_on_battlefield(P0, &BEAR_CUB).unwrap());
+    let s = cast(&s, P1, &MURDER, vec![cub], Payment::from_pool());
+    let s = act(&s, GameAction::pass(P1));
+    let murder = vec![Target::Object(spell_at(&s, 0))];
+    let s = resolve_top(&cast(&s, P0, &COUNTERLASH, murder, Payment::from_pool()));
+    let giant = s.find_in_hand(P0, &BONECRUSHER_GIANT_STOMP).unwrap();
+    assert_eq!(castable_now(&s), [giant]);
+    assert!(cast_from(&s, P0, giant, vec![], free()).is_err());
+    let s = cast_adventure(&s, P0, giant, vec![Target::Player(P1)], free()).unwrap();
+    assert_eq!(settle(&s).player(P1).life, 18);
+}
+
 /// Curse of Echoes: whenever enchanted player casts an instant or sorcery,
 /// each other player may copy it and choose new targets.
 #[test]

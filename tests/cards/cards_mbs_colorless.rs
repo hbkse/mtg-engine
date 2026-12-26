@@ -1771,43 +1771,21 @@ fn knowledge_pool_swaps_the_spell_for_another_exiled_card() {
     // The Bolt is exiled, not resolved.
     assert_eq!(c.player(P1).life, 20);
     assert!(c.find_in_graveyard(P0, &LIGHTNING_BOLT).is_none());
-    let bolt = exiled(&c, &LIGHTNING_BOLT);
     let bears = exiled(&c, &GRIZZLY_BEARS);
     let angel = exiled(&c, &SERRA_ANGEL);
     let giant = exiled(&c, &HILL_GIANT);
-    match c.pending.clone() {
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::ChooseObjects { candidates, .. },
-            ..
-        }) => {
-            let mut got = candidates.clone();
-            got.sort();
-            let mut want = vec![bears, angel, giant];
-            want.sort();
-            assert_eq!(got, want, "no lands, and not the Bolt");
-            assert!(!candidates.contains(&bolt));
-        }
-        other => panic!("expected a choice among exiled cards, got {other:?}"),
-    }
+    let mut got = castable_now(&c);
+    got.sort();
+    let mut want = vec![bears, angel, giant];
+    want.sort();
+    assert_eq!(got, want, "no lands, and not the Bolt");
     // Cast the opponent's Serra Angel for free.
-    let c = choose(&c, P0, vec![angel]);
-    let c = free_cast_offer(&c, P0);
+    let c = cast_from(&c, P0, angel, vec![], free()).unwrap();
     let c = settle(&c);
     assert!(c.find_on_battlefield(P0, &SERRA_ANGEL).is_some());
     assert_eq!(c.player(P1).life, 20);
     // Cast from exile, not from a hand: the Pool doesn't trigger again.
     assert!(c.pending.is_none() && c.stack.is_empty());
-}
-
-/// Answers a pending free-cast offer by casting the offered card.
-fn free_cast_offer(s: &GameState, player: PlayerId) -> GameState {
-    match s.pending.clone() {
-        Some(Decision::EffectChoice {
-            choice: EffectChoice::CastIfAble { card, .. },
-            ..
-        }) => cast_from(s, player, card, vec![], free()).unwrap(),
-        other => panic!("expected a cast offer, got {other:?}"),
-    }
 }
 
 /// Knowledge Pool: the caster may decline to cast anything ("may").
@@ -1826,7 +1804,7 @@ fn knowledge_pool_cast_is_optional() {
         vec![Target::Player(P1)],
         Payment::from_pool(),
     ));
-    let c = choose(&c, P0, vec![]);
+    let c = option(&c, P0, 0);
     assert!(c.pending.is_none());
     assert!(c.find_on_battlefield(P0, &GRIZZLY_BEARS).is_none());
     // The spell stays exiled.
@@ -1854,8 +1832,7 @@ fn knowledge_pool_works_for_the_opponent() {
     ));
     assert_eq!(c.player(P0).life, 20, "the Bolt was exiled");
     let giant = exiled(&c, &HILL_GIANT);
-    let c = choose(&c, P1, vec![giant]);
-    let c = settle(&free_cast_offer(&c, P1));
+    let c = settle(&cast_from(&c, P1, giant, vec![], free()).unwrap());
     assert!(c.find_on_battlefield(P1, &HILL_GIANT).is_some());
     assert!(c.find_on_battlefield(P0, &HILL_GIANT).is_none());
 }

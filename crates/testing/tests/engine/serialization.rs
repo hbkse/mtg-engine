@@ -440,6 +440,7 @@ fn saves_before_sacrifice_requirements_granters_and_lone_steps_still_load() {
         source: None,
         generic_reduction: 0,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
     let json = serde_json::to_value(&s).unwrap();
     assert!(json["play_permissions"][0].get("granted_by").is_none());
@@ -1782,6 +1783,7 @@ fn a_play_permission_saved_before_the_spell_mana_value_limit_still_loads() {
         source: None,
         generic_reduction: 0,
         one_of_each_type: vec![],
+        while_resolving: false,
     });
     let mut json = serde_json::to_value(&s).unwrap();
     assert_eq!(json["play_permissions"][0]["spell_max_mana_value"], 3);

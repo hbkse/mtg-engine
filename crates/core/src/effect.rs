@@ -9338,6 +9338,20 @@ impl OfferedCost {
         }
     }
 
+    /// Whether it's the same whichever card is cast for it, with nothing to
+    /// choose: not the card's own cost, nor one that names objects (a card
+    /// can't be discarded to cast itself, rule 601.2a).
+    pub(crate) fn asks_the_same_of_each(&self) -> bool {
+        self.its.is_none()
+            && self.by_face.is_none()
+            && self.other.iter().all(|c| {
+                matches!(
+                    c,
+                    crate::ability::Cost::PayLife(_) | crate::ability::Cost::PayLifeAmount(_)
+                )
+            })
+    }
+
     /// "You may cast it by paying [mana] in addition to its other costs"
     /// (rule 118.8).
     pub fn in_addition(mana: &str) -> OfferedCost {

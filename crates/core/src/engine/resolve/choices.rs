@@ -710,6 +710,7 @@ pub(crate) fn answer_objects(
                     spells: None,
                     generic_reduction: 0,
                     one_of_each_type: vec![],
+                    while_resolving: false,
                 });
             }
         }
@@ -1768,9 +1769,12 @@ pub(crate) fn answer_option(
         .ok_or(InvalidAction::NoDecisionPending)?;
     s.pending = None;
     match choice {
-        EffectChoice::CastIfAble { card, .. } => {
-            s.log(msg!("log-not-cast", card = s.name_arg(card)));
-            s.play_permissions.retain(|p| p.card != card);
+        EffectChoice::CastIfAble { card, or, .. } => {
+            if or.is_empty() {
+                s.log(msg!("log-not-cast", card = s.name_arg(card)));
+            }
+            s.end_offer(&[card]);
+            s.end_offer(&or);
             // Rule 707.12: a copy of a card that isn't cast ceases to exist.
             if s.object(card).is_some_and(|o| o.is_copy) {
                 zones::remove_object(s, card);
@@ -2021,7 +2025,7 @@ pub(crate) fn answer_option(
         }
         // Rule 608.2g: no more of them are cast.
         EffectChoice::CastAnyOf { cards, .. } => {
-            s.play_permissions.retain(|p| !cards.contains(&p.card));
+            s.end_offer(&cards);
             paused.ctx.last_chosen.clear();
         }
         // Rule 707.12: a copy of a card that isn't cast ceases to exist.
@@ -2744,10 +2748,16 @@ pub(crate) fn answer_cast_copy(
     );
     let (copies, originals) = match s.pending.clone() {
         Some(Decision::EffectChoice {
-            choice:
-                EffectChoice::CastCopy { copy, .. } | EffectChoice::CastIfAble { card: copy, .. },
+            choice: EffectChoice::CastCopy { copy, .. },
             ..
         }) => (vec![copy], vec![]),
+        Some(Decision::EffectChoice {
+            choice: EffectChoice::CastIfAble { card, mut or, .. },
+            ..
+        }) => {
+            or.insert(0, card);
+            (or, vec![])
+        }
         Some(Decision::EffectChoice {
             choice:
                 EffectChoice::CastOneOfCopies {
@@ -2855,6 +2865,9 @@ pub(crate) fn answer_cast_copy(
         paused.ctx.last_chosen.retain(|id| *id != card);
         if any_of {
             one_fewer_of_them(&mut paused);
+        } else {
+            // "You may cast a spell from your hand": one of them.
+            s.end_offer(&copies);
         }
         // Rules 601.2b-c / 202.3: "with total mana value N or less": the
         // spell as cast (X included, 202.3e) uses up that much of it.

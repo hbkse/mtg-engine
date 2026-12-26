@@ -338,6 +338,11 @@ decision-cast-for = Cast { $card } for { $cost }
 decision-cast-with-additional-cost = Cast { $card } by paying { $cost } in addition to its other costs
 decision-cast-for-miracle = Cast { $card } for its miracle cost, { $cost }
 decision-cast-for-madness = Cast { $card } for its madness cost, { $cost }
+# One of several cards, in the place of $card ("Cast a sorcery spell from
+# your hand without paying its mana cost"). $what: the spell ("a sorcery spell").
+decision-a-spell-from-your-hand = { $what } from your hand
+decision-a-spell-from-your-graveyard = { $what } from your graveyard
+decision-a-spell-from-among-the-cards = { $what } from among the cards
 decision-card-transformed = { $card } transformed
 decision-card-face-down = { $card } face down
 decision-you-may-cast-it-or-hand = You may cast it. If you don't, it's put into your hand.

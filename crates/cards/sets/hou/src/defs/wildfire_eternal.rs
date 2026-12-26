@@ -19,14 +19,9 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::AttacksAndIsntBlocked(ObjectFilter::attached_self()),
             vec![],
-            Effect::may_cast(
-                Objects::Matching(
-                    ObjectFilter::card_in_hand()
-                        .you_own()
-                        .any_type(&[CardType::Instant, CardType::Sorcery]),
-                ),
-                true,
-            ),
+            // Rules 608.2g / 601.3: one choice, judged on the spell as cast.
+            Effect::may_cast(Objects::Matching(ObjectFilter::card_in_hand().you_own()), true)
+                .casting_spells(ObjectFilter::spell().any_type(&[CardType::Instant, CardType::Sorcery])),
         )
         .with_text("Whenever this creature attacks and isn't blocked, you may cast an instant or sorcery spell from your hand without paying its mana cost."),
     )

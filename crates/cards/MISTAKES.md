@@ -34,6 +34,7 @@ Optional and required
 - "Discard a card. If you do, …" is mandatory: discard, then check it happened. Not `PayOrElse`.
 - "If you don't [X] this way" means X didn't happen, not the other branch of the condition that allowed it.
 - "Put all [quality] cards revealed this way into your hand" leaves nothing to choose: move them, don't offer `ChooseCards`.
+- "You may cast a [kind of] spell from [a zone]" is one decision (608.2g): `Effect::may_cast(Objects::Matching(<every card there>), free).casting_spells(<the kind>)`. A choice of card before it asks twice, and a filter on the card misses its other face, half or Adventure (601.3). When the text chooses, exiles or targets a card first and then says "you may cast it", those are two.
 - "You may draw a card. If you do, discard a card" is `may_draw_then_discard()`.
 - "Do this only once each turn": `DoneOnceThisTurn` goes in the cost's `then`, not in an `Optional` around the cost (603.2h).
 - "Untap a land" chooses among tapped ones: `.tapped(true)`. A player can't choose what would do nothing (608.2d). The engine doesn't offer a "you may" that starts by removing counters that aren't there, or milling more cards than there are.

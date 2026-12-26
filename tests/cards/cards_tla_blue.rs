@@ -1239,16 +1239,8 @@ fn yue() -> GameState {
 #[test]
 fn yue_casts_a_noncreature_spell_for_free() {
     let s = yue();
-    let Some(Decision::EffectChoice {
-        choice: EffectChoice::ChooseObjects { candidates, .. },
-        ..
-    }) = s.pending.clone()
-    else {
-        panic!("expected a choice, got {:?}", s.pending);
-    };
     let opt = s.find_in_hand(P0, &OPT).unwrap();
-    assert_eq!(candidates, vec![opt]);
-    let s = choose(&s, P0, vec![opt]);
+    assert_eq!(castable_now(&s), [opt]);
     let s = cast_from(&s, P0, opt, vec![], free()).unwrap();
     assert_eq!(s.stack.len(), 1);
     assert!(s.find_in_hand(P0, &OPT).is_none());
@@ -1257,7 +1249,7 @@ fn yue_casts_a_noncreature_spell_for_free() {
 /// "You may": choosing nothing casts nothing.
 #[test]
 fn yue_may_cast_nothing() {
-    let s = choose(&yue(), P0, vec![]);
+    let s = option(&yue(), P0, 0);
     assert!(s.stack.is_empty());
     assert!(s.find_in_hand(P0, &OPT).is_some());
 }

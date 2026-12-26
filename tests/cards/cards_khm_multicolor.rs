@@ -1929,23 +1929,8 @@ fn svella_casts_a_spell_from_the_top_four_for_free() {
         .copied()
         .find(|id| s.object(*id).unwrap().card.name == "Grizzly Bears")
         .unwrap();
-    let s = choose(&s, P0, vec![bears]);
-    // The resolving ability asks for the free cast.
-    let s = if s.pending.is_some() {
-        cast_from(
-            &s,
-            P0,
-            bears,
-            vec![],
-            Payment {
-                alternative: Some(AlternativeCost::WithoutPayingManaCost),
-                ..Payment::default()
-            },
-        )
-        .unwrap()
-    } else {
-        s
-    };
+    assert_eq!(castable_now(&s), [bears]);
+    let s = cast_from(&s, P0, bears, vec![], free()).unwrap();
     let s = resolve_top(&s);
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
 }
@@ -2222,7 +2207,6 @@ fn kaya_s_emblem_casts_a_legendary_spell_for_free_each_upkeep() {
     let koll = s.find_in_hand(P0, &KOLL_THE_FORGEMASTER).unwrap();
     // The Bears are not legendary: Koll or Kaya's own card (in the
     // graveyard) can be cast; choose Koll.
-    let s = choose(&s, P0, vec![koll]);
     let s = cast_from(
         &s,
         P0,
@@ -2265,16 +2249,8 @@ fn kaya_s_emblem_lets_you_choose_among_legendary_cards() {
         s
     };
     let sigrid = s.find_in_graveyard(P0, &SIGRID_GOD_FAVORED).unwrap();
-    let Some(Decision::EffectChoice {
-        choice: EffectChoice::ChooseObjects { candidates, .. },
-        ..
-    }) = &s.pending
-    else {
-        panic!("a choice of card: {:?}", s.pending);
-    };
     // Koll, Sigrid and Kaya's own card, in the graveyard after her -7.
-    assert_eq!(candidates.len(), 3);
-    let s = choose(&s, P0, vec![sigrid]);
+    assert_eq!(castable_now(&s).len(), 3);
     let s = cast_from(
         &s,
         P0,
@@ -2292,6 +2268,33 @@ fn kaya_s_emblem_lets_you_choose_among_legendary_cards() {
             .is_some_and(|o| o.card.name == "Sigrid, God-Favored")),
         "Sigrid is cast from the graveyard"
     );
+}
+
+/// Rules 601.3 / 716.3a: a legendary creature card's Adventure isn't a
+/// legendary spell.
+#[test]
+fn kaya_s_emblem_casts_no_adventure() {
+    let s = Scenario::new()
+        .turn(2)
+        .battlefield(P0, &[KAYA_THE_INEXORABLE])
+        .counters(P0, &KAYA_THE_INEXORABLE, CounterKind::Loyalty, 2)
+        .hand(P0, &[KELLAN_DARING_TRAVELER_JOURNEY_ON])
+        .unknown_library(P0, 6)
+        .unknown_library(P1, 6)
+        .build();
+    let kaya = s.find_on_battlefield(P0, &KAYA_THE_INEXORABLE).unwrap();
+    let i = ability_index(&s, kaya, "emblem");
+    let s = resolve_top(&activate(&s, P0, kaya, i, vec![], Payment::default()).unwrap());
+    let s = advance_until(&s, |s| {
+        s.turn.active_player == P0 && s.turn.number > 2 && !s.stack.is_empty()
+    });
+    let s = resolve_top(&s);
+    let kellan = s
+        .find_in_hand(P0, &KELLAN_DARING_TRAVELER_JOURNEY_ON)
+        .unwrap();
+    assert!(castable_now(&s).contains(&kellan));
+    assert!(cast_adventure(&s, P0, kellan, vec![], free()).is_err());
+    assert!(cast_from(&s, P0, kellan, vec![], free()).is_ok());
 }
 
 // ---------------------------------------------------------------------------
@@ -2714,22 +2717,8 @@ fn svella_puts_the_rest_on_the_bottom() {
     let i = ability_index(&s, svella, "Look at the top four");
     let s = resolve_top(&activate(&s, P0, svella, i, vec![], Payment::from_pool()).unwrap());
     let bears = find_in_library(&s, P0, &GRIZZLY_BEARS).unwrap();
-    let s = choose(&s, P0, vec![bears]);
-    let s = if s.pending.is_some() {
-        cast_from(
-            &s,
-            P0,
-            bears,
-            vec![],
-            Payment {
-                alternative: Some(AlternativeCost::WithoutPayingManaCost),
-                ..Payment::default()
-            },
-        )
-        .unwrap()
-    } else {
-        s
-    };
+    assert_eq!(castable_now(&s), [bears]);
+    let s = cast_from(&s, P0, bears, vec![], free()).unwrap();
     let s = settle(&s);
     let names: Vec<String> = s
         .player(P0)

@@ -966,8 +966,8 @@ fn press_the_enemy_casts_only_one_spell() {
     let giant = bf(&s, P1, &HILL_GIANT);
     let s = play(&s, P0, &PRESS_THE_ENEMY, vec![Target::Object(giant)]);
     let divination = s.find_in_hand(P0, &DIVINATION).unwrap();
-    let s = choose(&s, P0, vec![divination]);
-    assert_eq!(offered(&s), Some(divination));
+    let opt = s.find_in_hand(P0, &OPT).unwrap();
+    assert_eq!(castable_now(&s), [divination, opt]);
     let s = cast_from(&s, P0, divination, vec![], free()).unwrap();
     assert!(s.pending.is_none(), "{:?}", s.pending);
     let s = resolve_top(&s);

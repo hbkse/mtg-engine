@@ -733,17 +733,16 @@ fn summon_esper_valigarmanda_casts_the_exiled_cards() {
     let spike = exiled(&s, &LAVA_SPIKE);
     let divination = exiled(&s, &DIVINATION);
     assert_eq!(s.player(P0).mana_pool.total(), 2);
-    let none = choose(&s, P0, vec![]);
+    let none = option(&s, P0, 0);
     assert_eq!(none.exile.len(), 2);
     // Divination ({2}{U}) for red mana.
-    let s2 = choose(&s, P0, vec![divination]);
     let mountain = bf(&s, P0, &MOUNTAIN);
     let paying = Payment {
         mana_sources: Payment::tap(&[mountain]).mana_sources,
         ..Payment::from_pool()
     };
-    let hand = s2.player(P0).hand.len();
-    let s2 = cast_from(&s2, P0, divination, vec![], paying).unwrap();
+    let hand = s.player(P0).hand.len();
+    let s2 = cast_from(&s, P0, divination, vec![], paying).unwrap();
     let s2 = resolve_stack(&s2);
     assert_eq!(s2.player(P0).hand.len(), hand + 2);
     assert!(s2.find_in_graveyard(P0, &DIVINATION).is_some());
@@ -1167,7 +1166,6 @@ fn summon_esper_valigarmanda_gone_still_offers_the_cards() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P0).mana_pool.total(), 2);
     let spike = exiled(&s, &LAVA_SPIKE);
-    let s = choose(&s, P0, vec![spike]);
     let targets = vec![Target::Player(P1)];
     let s = cast_from(&s, P0, spike, targets, Payment::from_pool()).unwrap();
     assert_eq!(resolve_stack(&s).player(P1).life, 17);

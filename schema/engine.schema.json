@@ -23924,6 +23924,13 @@
                 "card": {
                   "$ref": "#/$defs/ObjectId"
                 },
+                "or": {
+                  "description": "\"You may cast a spell from your hand\": the other cards it may be\ninstead of `card`, on the same terms. One of them all is cast.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ObjectId"
+                  }
+                },
                 "free": {
                   "type": "boolean"
                 },
@@ -39634,7 +39641,7 @@
           "items": {
             "$ref": "#/$defs/ObjectId"
           },
-          "description": "Those of `cards` that can be cast now (`can_cast` for each)."
+          "description": "Those of `cards` that can be cast now (`can_cast` for each), some\nway: a creature card may be offered for its Adventure alone, and a\nmodal double-faced card for its back face."
         },
         "lands": {
           "type": "array",
@@ -40582,6 +40589,10 @@
             "$ref": "#/$defs/CardType"
           },
           "description": "\"For each nonland card type, you may cast a spell of that type from\namong them\" (rule 601.3; `PlayTerms::one_of_each_type`): the types no\nspell was cast as yet, shared by the permissions of its `group`. The\nspell, as proposed, counts as one of them. Empty: no such limit (the\ngroup's last use ends its permissions)."
+        },
+        "while_resolving": {
+          "type": "boolean",
+          "description": "Rule 608.2g: the card may be cast only now, by the effect that is\nresolving. While that asks, this and no other permission for the card\napplies, and it ends with the answer."
         }
       },
       "required": [

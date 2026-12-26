@@ -938,6 +938,7 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
         C::CastAnyOf { cards, lands, .. } => play(cards, lands),
         C::CastIfAble {
             card,
+            or,
             optional,
             transformed,
             land,
@@ -945,7 +946,7 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
             ..
         } => Asked::Play {
             transformed: *transformed,
-            cards: vec![*card],
+            cards: std::iter::once(card).chain(or).copied().collect(),
             lands: if *land { vec![*card] } else { vec![] },
             may_decline: *optional
                 || cast_if_able(state, *card, *land, mana_from.as_ref()) != IfAble::Must,

@@ -28,34 +28,18 @@ pub fn card() -> CardDefinition {
         .with_text("Tap an untapped Ally you control: Exile target card from a graveyard."),
     )
     .with_ability(
-        Ability::when_attacks(Effect::seq(vec![
-            Effect::ChooseObjects { add_to_chosen: false,
-                chooser: PlayerRef::Controller,
-                filter: ObjectFilter::card_in_exile()
-                    .exiled_with_source()
-                    .you_own()
-                    .subtype("Ally"),
-                count: mtg_engine_core::effect::Amount::Fixed(1),
-                per_type: false,
-                up_to: true,
-                together: vec![],
-            }.named("chosen"),
-            // Rule 608.2g: cast while the ability resolves, paying its costs.
-            Effect::CastIfAble {
-less: 0,
-                any_mana: false,
-                transformed: false,
-                face_down: false,
-                spell_max_mana_value: None,
-                spells: None,
-                what: Objects::named("chosen"),
-                player: PlayerRef::Controller,
-                free: false,
-                optional: true,
-                exiled_instead_of_graveyard: false,
-                cost: None,
-            },
-        ]))
+        // Rule 608.2g: cast while the ability resolves, paying its costs.
+        Ability::when_attacks(
+            Effect::may_cast(
+                Objects::Matching(
+                    ObjectFilter::card_in_exile()
+                        .exiled_with_source()
+                        .you_own(),
+                ),
+                false,
+            )
+            .casting_spells(ObjectFilter::spell().subtype("Ally")),
+        )
         .with_text("Whenever this creature attacks, you may cast an Ally spell from among cards you own exiled with this creature."),
     )
 }
