@@ -468,6 +468,64 @@ fn casting_any_number_of_copies_paying_their_costs() {
     assert_eq!(s.player(P1).life, 14, "Bolt and Lava Spike, 3 each");
 }
 
+/// Rules 707.12 / 608.3f / 601.2i: a copy of a card is cast, so the token it
+/// becomes was: "if you cast it" holds, and what was spent and chosen for it
+/// is known.
+#[test]
+fn a_token_that_a_cast_copy_became_was_cast() {
+    let mut tallier = CardDefinition::creature(
+        OracleId::new("test-tallier"),
+        "Tallier",
+        "{R}",
+        &["Bear"],
+        2,
+        2,
+    );
+    for (c, n) in [
+        (Condition::YouCastIt, 1),
+        (Condition::WasCast, 10),
+        (Condition::CastFromHand, 100),
+    ] {
+        tallier = tallier.with_ability(Ability::triggered_if(
+            Trigger::this_enters(),
+            c,
+            vec![],
+            Effect::gain_life(n),
+        ));
+    }
+    let copier = CardDefinition::artifact(OracleId::new("test-copier"), "Test Copier", "{3}")
+        .with_ability(Ability::activated(
+            vec![Cost::Mana(ManaCost::parse("{0}").unwrap())],
+            vec![],
+            Effect::cast_copies_paying(Objects::Matching(ObjectFilter::card_in_exile())),
+        ));
+    let s = Scenario::new()
+        .permanent(P0, copier)
+        .battlefield(P0, &[MOUNTAIN])
+        .card_in_exile(P0, tallier)
+        .build();
+    let copier = s.find_on_battlefield_named(P0, "Test Copier").unwrap();
+    let mountains = s.find_all_on_battlefield(P0, &MOUNTAIN);
+    let s = resolve_top(&activate(&s, P0, copier, 0, vec![], Payment::default()).unwrap());
+    let copies = match &s.pending {
+        Some(Decision::EffectChoice {
+            choice: EffectChoice::CastOneOfCopies { copies, .. },
+            ..
+        }) => copies.clone(),
+        other => panic!("expected CastOneOfCopies, got {other:?}"),
+    };
+
+    let s = cast_from(&s, P0, copies[0], vec![], Payment::tap(&mountains)).unwrap();
+    let s = resolve_stack(&s);
+
+    let token = s.find_on_battlefield_named(P0, "Tallier").unwrap();
+    let token = s.object(token).unwrap();
+    assert!(token.card.is_token);
+    assert_eq!(token.cast_from_zone, Some(Zone::Exile));
+    assert_eq!(token.mana_spent_to_cast, vec![ManaType::Red]);
+    assert_eq!(s.player(P0).life, 31, "cast, by its controller, from exile");
+}
+
 /// Rules 707.12 / 608.2c (Eye of the Storm: "Whenever a player casts an
 /// instant or sorcery card, exile it. Then that player copies each instant
 /// or sorcery card exiled with this enchantment. For each copy, the player

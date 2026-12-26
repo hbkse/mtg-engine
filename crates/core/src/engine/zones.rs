@@ -715,37 +715,7 @@ fn move_object_inner(
             (to == Zone::Stack && old.zone == Zone::Exile && old.foretold_turn.is_some())
                 || (old.zone == Zone::Stack && to == Zone::Battlefield && old.was_foretold);
         if old.zone == Zone::Stack && to == Zone::Battlefield {
-            // Rule 601.2i: "if you cast it" is remembered by the permanent.
-            obj.cast = old.cast;
-            obj.cast_from_hand = old.cast_from_hand;
-            obj.cast_from_graveyard = old.cast_from_graveyard;
-            obj.cast_from_zone = old.cast_from_zone;
-            obj.cast_by_its_permission = old.cast_by_its_permission;
-            obj.cast_by = old.cast_by;
-            // Rule 400.7d: the spell it was ("the second spell you cast").
-            obj.spell_it_was = old.cast.then_some(old.id);
-            // Rule 118.9: "cast for its warp cost" is remembered too.
-            obj.alternative_cost_paid = old.alternative_cost_paid;
-            obj.cast_when_sorcery_couldnt = old.cast_when_sorcery_couldnt;
-            // Rules 400.7d / 607.2d: the creature type chosen as a cost.
-            obj.chosen_creature_type = old.chosen_creature_type.clone();
-            obj.second_chosen_type = old.second_chosen_type.clone();
-            obj.held_as_cast = old.held_as_cast.clone();
-            // Rule 107.3m: "enters with X" uses the X paid for the spell.
-            obj.x = old.x;
-            // Rule 601.2h: "the mana spent to cast it" (converge) is what
-            // paid the spell it was.
-            obj.mana_spent_to_cast = old.mana_spent_to_cast.clone();
-            // Rules 702.66a / 400.7d: the cards its delve exiled.
-            obj.delved = old.delved.clone();
-            // Rules 702.138a / 400.7d: and those its escape cost did.
-            obj.exiled_to_escape = old.exiled_to_escape.clone();
-            obj.mana_spent_snow = old.mana_spent_snow.clone();
-            obj.mana_spent_on_x = old.mana_spent_on_x.clone();
-            obj.mana_spent_sources = old.mana_spent_sources.clone();
-            obj.helped_by = old.helped_by;
-            // Rules 118.9 / 400.7d: "if its [keyword] cost was paid".
-            obj.costs_paid = old.costs_paid.clone();
+            remember_the_spell(obj, &old);
             // Rule 709.5d: the half cast enters unlocked.
             obj.unlocked = crate::mechanics::room::cast_half(&old.card)
                 .into_iter()
@@ -5223,20 +5193,7 @@ fn create_token_carrying(
         .and_then(|o| crate::mechanics::room::cast_half(&o.card))
         .into_iter()
         .collect();
-    // Rules 707.10 / 107.3m / 702.33d: the copy's X and the choices for its
-    // costs (copied from the original spell) are the permanent's, as a
-    // cast spell's are: "enters with X counters", "if it was kicked".
-    let from_spell = spell.and_then(|sp| s.object(sp)).map(|o| {
-        (
-            o.x,
-            o.kicked,
-            o.kicked_with,
-            o.costs_paid.clone(),
-            o.alternative_cost_paid,
-            o.bestowed,
-            o.chosen_creature_type.clone(),
-        )
-    });
+    let from_spell = spell.and_then(|sp| s.object(sp)).cloned();
     let id = s.new_object(token.clone(), controller, Zone::Battlefield);
     // Rule 110.5b: "create a tapped token"; 122.6a: "a token that enters
     // with N counters on it".
@@ -5247,28 +5204,17 @@ fn create_token_carrying(
         // Rules 608.3f / 111.13: a spell's copy becomes a token as it's put
         // onto the battlefield from the stack; it isn't created.
         o.entered_from = spell.map(|_| Zone::Stack);
-        if let Some((
-            x,
-            kicked,
-            kicked_with,
-            costs_paid,
-            alternative_cost_paid,
-            bestowed,
-            chosen_type,
-        )) = from_spell
-        {
-            // Rules 608.3f / 111.13: put onto the battlefield from the
-            // stack, not created.
-            o.entered_from = Some(Zone::Stack);
-            o.chosen_creature_type = chosen_type;
-            o.x = x;
-            o.kicked = kicked;
-            o.kicked_with = kicked_with;
-            o.costs_paid = costs_paid;
-            o.alternative_cost_paid = alternative_cost_paid;
+        if let Some(old) = &from_spell {
+            // Rules 707.10 / 107.3m / 702.33d: the copy's X and the choices
+            // for its costs (copied from the original spell, or made as it
+            // was cast itself, 707.12) are the permanent's: "enters with X
+            // counters", "if it was kicked".
+            remember_the_spell(o, old);
+            o.kicked = old.kicked;
+            o.kicked_with = old.kicked_with;
             // Rules 702.103b-c: a copy of a bestowed Aura spell becomes a
             // bestowed Aura.
-            o.bestowed = bestowed;
+            o.bestowed = old.bestowed;
             // Rules 608.3f / 603.6a: the spell became it: it entered from
             // the stack, and wasn't created (111.13).
             o.entered_from = Some(Zone::Stack);
@@ -7658,6 +7604,42 @@ pub(crate) fn carry_to_permanent(s: &mut GameState, spell: ObjectId, permanent: 
         }
         d.outer_roles.replace(spell, permanent);
     }
+}
+
+/// What the permanent a spell becomes knows of the spell (rule 400.7d), a
+/// token that a copy of one becomes included (608.3f).
+fn remember_the_spell(obj: &mut GameObject, old: &GameObject) {
+    // Rule 601.2i: "if you cast it" is remembered by the permanent.
+    obj.cast = old.cast;
+    obj.cast_from_hand = old.cast_from_hand;
+    obj.cast_from_graveyard = old.cast_from_graveyard;
+    obj.cast_from_zone = old.cast_from_zone;
+    obj.cast_by_its_permission = old.cast_by_its_permission;
+    obj.cast_by = old.cast_by;
+    // Rule 400.7d: the spell it was ("the second spell you cast").
+    obj.spell_it_was = old.cast.then_some(old.id);
+    // Rule 118.9: "cast for its warp cost" is remembered too.
+    obj.alternative_cost_paid = old.alternative_cost_paid;
+    obj.cast_when_sorcery_couldnt = old.cast_when_sorcery_couldnt;
+    // Rules 400.7d / 607.2d: the creature type chosen as a cost.
+    obj.chosen_creature_type = old.chosen_creature_type.clone();
+    obj.second_chosen_type = old.second_chosen_type.clone();
+    obj.held_as_cast = old.held_as_cast.clone();
+    // Rule 107.3m: "enters with X" uses the X paid for the spell.
+    obj.x = old.x;
+    // Rule 601.2h: "the mana spent to cast it" (converge) is what
+    // paid the spell it was.
+    obj.mana_spent_to_cast = old.mana_spent_to_cast.clone();
+    // Rules 702.66a / 400.7d: the cards its delve exiled.
+    obj.delved = old.delved.clone();
+    // Rules 702.138a / 400.7d: and those its escape cost did.
+    obj.exiled_to_escape = old.exiled_to_escape.clone();
+    obj.mana_spent_snow = old.mana_spent_snow.clone();
+    obj.mana_spent_on_x = old.mana_spent_on_x.clone();
+    obj.mana_spent_sources = old.mana_spent_sources.clone();
+    obj.helped_by = old.helped_by;
+    // Rules 118.9 / 400.7d: "if its [keyword] cost was paid".
+    obj.costs_paid = old.costs_paid.clone();
 }
 
 /// Rule 400.7: continuous effects on an object don't follow it to a new
