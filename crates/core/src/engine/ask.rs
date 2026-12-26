@@ -11,8 +11,9 @@
 
 use crate::action::GameAction;
 use crate::error::InvalidAction;
-use crate::i18n::msg;
+use crate::i18n::{Message, msg};
 use crate::ids::ObjectId;
+use crate::shared::Shared;
 use crate::state::{ActionUnderWay, Asking, Decision, GameState};
 
 /// The game a player sees while a question is pending.
@@ -201,8 +202,17 @@ pub(super) fn rewound(start: &GameState, action: GameAction) -> Result<GameState
     }
     back.asking = Asking::default();
     back.replacement_choices.clear();
-    back.log.clear();
+    back.log = Default::default();
     Ok(back)
+}
+
+/// Takes the first `count` entries off the log.
+fn drop_first(log: &mut Shared<Vec<Message>>, count: usize) {
+    if count >= log.len() {
+        *log = Default::default();
+    } else if count > 0 {
+        log.drain(..count);
+    }
 }
 
 /// `next`, what `action` made of `start`: done, or, when it met a question,
@@ -217,7 +227,7 @@ pub(super) fn finished(
     let asking = std::mem::take(&mut next.asking);
     let Some((question, shown)) = asking.question else {
         debug_assert_eq!(asking.used, asking.answers.len(), "every answer was used");
-        next.log.drain(..asking.logged.min(next.log.len()));
+        drop_first(&mut next.log, asking.logged);
         return next;
     };
     // A question asked before the action does anything shows what the player
@@ -242,7 +252,7 @@ pub(super) fn finished(
                 ..start.clone()
             }));
             let mut asked = *shown;
-            asked.log.drain(..asking.logged.min(asked.log.len()));
+            drop_first(&mut asked.log, asking.logged);
             asked.priority = None;
             asked
         }
@@ -250,7 +260,7 @@ pub(super) fn finished(
             let mut asked = start.clone();
             if fresh {
                 asked.replacement_choices.clear();
-                asked.log.clear();
+                asked.log = Default::default();
             }
             under_way.pending = asked.pending.take();
             under_way.priority = asked.priority.take();
@@ -323,7 +333,7 @@ pub(super) fn answered(
     if under_way.from.is_some() {
         start.asking.shown = Some(Box::new(GameState {
             under_way: None,
-            log: vec![],
+            log: Default::default(),
             ..state.clone()
         }));
     }

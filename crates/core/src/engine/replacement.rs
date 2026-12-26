@@ -364,7 +364,9 @@ where
             Some(default) => outcomes.any(|o| o.as_ref() != Some(&default)),
         }
     };
-    s.log.truncate(log_len);
+    if s.log.len() > log_len {
+        s.log.truncate(log_len);
+    }
     differs
 }
 

@@ -74,7 +74,7 @@ impl Ability {
 fn condition_of(s: &GameState, id: ObjectId) -> Option<(EntryAction, ObjectFilter, u32, bool)> {
     let you = s.object(id)?.controller;
     crate::engine::zones::entry_abilities(s, id)
-        .into_iter()
+        .iter()
         .find_map(|a| match a {
             Ability::Static(StaticAbility::EntersOnlyIf {
                 action,
@@ -83,8 +83,8 @@ fn condition_of(s: &GameState, id: ObjectId) -> Option<(EntryAction, ObjectFilte
                 optional,
             }) => {
                 // Rule 107.3m: X is the spell's.
-                let count = s.evaluate_amount(&count, you, Some(id)).max(0) as u32;
-                Some((action, filter, count, optional))
+                let count = s.evaluate_amount(count, you, Some(id)).max(0) as u32;
+                Some((*action, filter.clone(), count, *optional))
             }
             _ => None,
         })

@@ -46,7 +46,7 @@ use crate::object::{AbilityIdentity, CounterKind, times_listed};
 use crate::stack::{StackEntry, StackSource, TargetedBy};
 use crate::state::PendingTrigger;
 use crate::state::{
-    ActiveStatics, AllowedCost, Decision, GameState, ResolutionContext, StaticPlay,
+    AbilitiesAsCast, ActiveStatics, AllowedCost, Decision, GameState, ResolutionContext, StaticPlay,
 };
 use crate::target::{ObjectFilter, Target, TargetSpec};
 use crate::zone::Zone;
@@ -294,15 +294,17 @@ fn mana_still_needed(s: &GameState, player: PlayerId, purpose: PaymentPurpose) -
     let abilities = s
         .permanents()
         .filter(|o| o.controller == player)
-        .flat_map(|o| s.ability_list(o.id))
-        .filter_map(|a| match a {
-            Ability::Activated(a) => Some(a.costs),
-            _ => None,
-        })
-        .flatten()
-        .filter_map(|c| match c {
-            Cost::Mana(m) => Some(m),
-            _ => None,
+        .flat_map(|o| {
+            let abilities = s.ability_list(o.id);
+            let costs = abilities.iter().filter_map(|a| match a {
+                Ability::Activated(a) => Some(&a.costs),
+                _ => None,
+            });
+            let mana = costs.flatten().filter_map(|c| match c {
+                Cost::Mana(m) => Some(m.clone()),
+                _ => None,
+            });
+            mana.collect::<Vec<_>>()
         });
     let mut keep = [0; 6];
     for cost in spells.chain(abilities) {
@@ -3027,11 +3029,13 @@ pub(crate) fn abilities_as_cast(
     def: &CardDefinition,
     card: ObjectId,
     player: PlayerId,
-) -> Vec<Ability> {
-    s.ability_list(card)
-        .into_iter()
-        .chain(granted_to_spell(s, def, card, player))
-        .collect()
+) -> AbilitiesAsCast {
+    let own = s.ability_list(card);
+    let granted = granted_to_spell(s, def, card, player);
+    if granted.is_empty() {
+        return AbilitiesAsCast::Own(own);
+    }
+    AbilitiesAsCast::With(own.iter().cloned().chain(granted).collect())
 }
 
 /// Rule 610.5: the abilities statics give `spell`, a spell `player` just

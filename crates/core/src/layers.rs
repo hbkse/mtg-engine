@@ -744,10 +744,30 @@ fn ready(s: &GameState) {
 fn known<R>(
     s: &GameState,
     id: ObjectId,
-    now: impl FnOnce(&Now) -> R,
-    done: impl FnOnce(&Done) -> R,
-    otherwise: impl FnOnce(&Arc<CardDefinition>) -> R,
+    now: impl Fn(&Now) -> R,
+    done: impl Fn(&Done) -> R,
+    otherwise: impl Fn(&Arc<CardDefinition>) -> R,
 ) -> Option<R> {
+    // Mostly the session is open and the object worked out already.
+    let worked_out = SESSIONS.with(|v| {
+        let sessions = v.borrow();
+        let t = sessions.last().filter(|t| t.state == address(s))?;
+        #[cfg(debug_assertions)]
+        if t.unchecked {
+            return None;
+        }
+        match (&t.now, &t.board) {
+            (Some(objects), _) => objects.get(&id).map(&now),
+            (None, Some(b)) if b.missing.is_empty() => {
+                let on_board = b.done.get(&id).map(&done);
+                on_board.or_else(|| t.plain.get(&id).map(&otherwise))
+            }
+            _ => None,
+        }
+    });
+    if worked_out.is_some() {
+        return worked_out;
+    }
     let obj = s.object(id)?;
     let _session = session(s);
     ready(s);

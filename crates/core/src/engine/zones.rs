@@ -2754,7 +2754,7 @@ pub(crate) fn counter_choices_left(
     let mut wanted = 0usize;
     let mut may_repeat = false;
     let mut options: Vec<crate::object::CounterKind> = vec![];
-    for a in entry_abilities(s, id) {
+    for a in &entry_abilities(s, id) {
         if let Ability::Static(StaticAbility::EntersWithCounterChoice {
             options: o,
             count,
@@ -2762,11 +2762,11 @@ pub(crate) fn counter_choices_left(
         }) = a
         {
             let you = s.object(id).map_or(PlayerId(0), |o| o.controller);
-            wanted += s.evaluate_amount(&count, you, Some(id)).max(0) as usize;
+            wanted += s.evaluate_amount(count, you, Some(id)).max(0) as usize;
             may_repeat |= repeats;
             for k in o {
-                if !options.contains(&k) {
-                    options.push(k);
+                if !options.contains(k) {
+                    options.push(k.clone());
                 }
             }
         }
@@ -5034,9 +5034,9 @@ fn goes_instead(
         Some(_) => s.clone(),
         None => entering_probe(s, id, controller),
     };
-    let own = has_own
-        .then(|| entry_abilities(&probe, id))
-        .into_iter()
+    let abilities = has_own.then(|| entry_abilities(&probe, id));
+    let own = abilities
+        .iter()
         .flatten()
         .enumerate()
         .filter(|(_, ability)| {

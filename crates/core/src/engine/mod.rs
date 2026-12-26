@@ -198,7 +198,7 @@ fn run_action(
         // (`replacement::apply_all`). The log, too, is this call's
         // (`GameState::log`): the client keeps the game's history.
         next.replacement_choices.clear();
-        next.log.clear();
+        next.log = Default::default();
     }
     let logged = next.log.len();
     let inner = match action.clone() {

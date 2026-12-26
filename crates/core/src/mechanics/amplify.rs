@@ -32,9 +32,9 @@ impl Ability {
 /// The N of each amplify ability the entering permanent has (702.38b).
 pub(crate) fn instances(s: &GameState, id: ObjectId) -> Vec<u32> {
     crate::engine::zones::entry_abilities(s, id)
-        .into_iter()
+        .iter()
         .filter_map(|a| match a {
-            Ability::Static(StaticAbility::Amplify(n)) => Some(n),
+            Ability::Static(StaticAbility::Amplify(n)) => Some(*n),
             _ => None,
         })
         .collect()

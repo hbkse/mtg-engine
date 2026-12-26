@@ -2956,7 +2956,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     // Flashback, printed or granted (613.1f), with "equal to its mana
     // cost" resolved; several are offered by `keyword_cost_options`.
     if flashbacks == 1 {
-        for a in state.ability_list(id) {
+        for a in &state.ability_list(id) {
             if let Ability::Flashback(c) = a {
                 info.flashback = c.for_card(card).map(|c| c.to_string());
             }
@@ -3656,7 +3656,7 @@ fn keyword_cost_rest(
 ) -> Option<Vec<Cost>> {
     state
         .abilities_as_cast(id, caster(state, id))
-        .into_iter()
+        .iter()
         .filter_map(|a| match (alt, a) {
             (AlternativeCost::Warp, Ability::Warp { additional, .. })
             | (AlternativeCost::Blitz, Ability::Blitz { additional, .. })
@@ -3666,6 +3666,7 @@ fn keyword_cost_rest(
             _ => None,
         })
         .nth(instance.unwrap_or(0))
+        .cloned()
 }
 
 /// The instances after the first of an alternative cost `player` may cast

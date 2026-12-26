@@ -77,9 +77,9 @@ pub(crate) fn discard_into_exile(
         return None;
     }
     let owner = obj.owner;
-    let mut abilities = s
-        .ability_list(card)
-        .into_iter()
+    let abilities = s.ability_list(card);
+    let mut abilities = abilities
+        .iter()
         .skip_while(|a| !matches!(a, Ability::Madness(_)));
     let Some(Ability::Madness(cost)) = abilities.next() else {
         return None;
@@ -88,7 +88,7 @@ pub(crate) fn discard_into_exile(
     let other: Vec<Cost> = abilities
         .take_while(|a| !matches!(a, Ability::Madness(_)))
         .filter_map(|a| match a {
-            Ability::MadnessAdditionalCost(c) => Some(c),
+            Ability::MadnessAdditionalCost(c) => Some(c.clone()),
             _ => None,
         })
         .collect();

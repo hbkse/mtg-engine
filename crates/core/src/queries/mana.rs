@@ -2018,14 +2018,16 @@ fn spend_only_mana_from(
     else {
         return None;
     };
-    let abilities = match card {
-        crate::action::CardToPlay::Object(id) => state.abilities_as_cast(*id, *player),
-        _ => super::named_card(state, *player, *card)?.abilities.to_vec(),
-    };
-    crate::ability::spend_only_mana_from(
-        &abilities,
-        payment.alternative == Some(crate::action::AlternativeCost::Printed),
-    )
+    let printed = payment.alternative == Some(crate::action::AlternativeCost::Printed);
+    match card {
+        crate::action::CardToPlay::Object(id) => {
+            crate::ability::spend_only_mana_from(&state.abilities_as_cast(*id, *player), printed)
+        }
+        _ => crate::ability::spend_only_mana_from(
+            &super::named_card(state, *player, *card)?.abilities,
+            printed,
+        ),
+    }
 }
 
 /// How many more times than once `m` could be activated for one payment:

@@ -3924,7 +3924,7 @@ pub struct GameState {
     /// with it, and the next `apply` returns only its own entries; one
     /// saved when entries were plain text reads each as text shown as it
     /// is.
-    pub log: Vec<crate::i18n::Message>,
+    pub log: crate::shared::Shared<Vec<crate::i18n::Message>>,
     /// The card table (`crate::card_table`): every card and token
     /// definition the game may need, by oracle id — the game's cards and
     /// what they can bring in (tokens, a named card, a meld pair's back
@@ -4336,7 +4336,7 @@ impl GameState {
             static_prevented: vec![],
             prevented_at_once: vec![],
             before_departures: BeforeDepartures::default(),
-            log: vec![],
+            log: Default::default(),
             card_table: Default::default(),
             missing_cards: vec![],
         }
@@ -4844,9 +4844,9 @@ impl GameState {
     /// The abilities the card `id` would have as `player` casts it: its
     /// current ones and those "[spells] you cast have ..." statics give it
     /// (rule 610.5), e.g. a granted casualty.
-    pub fn abilities_as_cast(&self, id: ObjectId, player: PlayerId) -> Vec<Ability> {
+    pub fn abilities_as_cast(&self, id: ObjectId, player: PlayerId) -> AbilitiesAsCast {
         let Some(def) = self.characteristics_arc(id) else {
-            return vec![];
+            return AbilitiesAsCast::Own(AbilityList::default());
         };
         crate::engine::casting::abilities_as_cast(self, &def, id, player)
     }
@@ -4859,8 +4859,7 @@ impl GameState {
     }
 
     /// [`abilities_of`](Self::abilities_of), shared instead of copied: the
-    /// current characteristics, read as the list of abilities (by
-    /// reference, or one copy at a time when iterated by value).
+    /// current characteristics, read as the list of abilities.
     pub fn ability_list(&self, id: ObjectId) -> AbilityList {
         AbilityList(self.characteristics_arc(id))
     }
@@ -7449,7 +7448,7 @@ impl GameState {
 
 /// An object's abilities as its current characteristics list them
 /// (`GameState::ability_list`): shared with the layer system's memo, read
-/// as a slice; iterating it by value copies one ability at a time.
+/// as a slice.
 #[derive(Clone, Debug, Default)]
 pub struct AbilityList(Option<Arc<CardDefinition>>);
 
@@ -7470,14 +7469,31 @@ impl std::ops::Deref for AbilityList {
     }
 }
 
-impl IntoIterator for AbilityList {
-    type Item = Ability;
-    type IntoIter = AbilityListIter;
-    fn into_iter(self) -> AbilityListIter {
-        AbilityListIter {
-            list: self,
-            next: 0,
+/// The abilities an object has as a player casts it
+/// (`GameState::abilities_as_cast`), read as a slice.
+#[derive(Clone, Debug)]
+pub enum AbilitiesAsCast {
+    /// Its own.
+    Own(AbilityList),
+    /// Those and the ones it's given.
+    With(Vec<Ability>),
+}
+
+impl std::ops::Deref for AbilitiesAsCast {
+    type Target = [Ability];
+    fn deref(&self) -> &[Ability] {
+        match self {
+            AbilitiesAsCast::Own(list) => list,
+            AbilitiesAsCast::With(all) => all,
         }
+    }
+}
+
+impl<'a> IntoIterator for &'a AbilitiesAsCast {
+    type Item = &'a Ability;
+    type IntoIter = std::slice::Iter<'a, Ability>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
     }
 }
 
@@ -7488,27 +7504,6 @@ impl<'a> IntoIterator for &'a AbilityList {
         self.iter()
     }
 }
-
-/// [`AbilityList`] iterated by value.
-pub struct AbilityListIter {
-    list: AbilityList,
-    next: usize,
-}
-
-impl Iterator for AbilityListIter {
-    type Item = Ability;
-    fn next(&mut self) -> Option<Ability> {
-        let a = self.list.get(self.next)?.clone();
-        self.next += 1;
-        Some(a)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let n = self.list.len().saturating_sub(self.next);
-        (n, Some(n))
-    }
-}
-
-impl ExactSizeIterator for AbilityListIter {}
 
 /// The types `ManaProduce::ChoiceOrChosenColor` offers: those it names and
 /// the color its source's player chose, each once.

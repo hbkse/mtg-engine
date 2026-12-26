@@ -67,9 +67,9 @@ impl Condition {
 /// "Mayhem [cost]", `None` for "Mayhem" without one.
 fn mayhem_abilities(s: &GameState, card: &GameObject) -> Vec<Option<KeywordCost>> {
     s.ability_list(card.id)
-        .into_iter()
+        .iter()
         .filter_map(|a| match a {
-            Ability::Mayhem(cost) => Some(cost),
+            Ability::Mayhem(cost) => Some(cost.clone()),
             _ => None,
         })
         .collect()

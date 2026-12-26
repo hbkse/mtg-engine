@@ -61,11 +61,11 @@ struct Sacrifices {
 /// has one.
 fn sacrifices_of(s: &GameState, id: ObjectId) -> Option<Sacrifices> {
     crate::engine::zones::entry_abilities(s, id)
-        .into_iter()
+        .iter()
         .find_map(|a| match a {
             Ability::Static(StaticAbility::Devour { filter, per }) => Some(Sacrifices {
-                filter,
-                counters_each: per,
+                filter: filter.clone(),
+                counters_each: *per,
                 becomes_their_total: false,
                 devour: true,
             }),
@@ -74,9 +74,9 @@ fn sacrifices_of(s: &GameState, id: ObjectId) -> Option<Sacrifices> {
                 counters_each,
                 becomes_their_total,
             }) => Some(Sacrifices {
-                filter,
-                counters_each,
-                becomes_their_total,
+                filter: filter.clone(),
+                counters_each: *counters_each,
+                becomes_their_total: *becomes_their_total,
                 devour: false,
             }),
             _ => None,

@@ -1680,8 +1680,8 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
         && obj.zone == Zone::Stack
     {
         let (name, controller) = (obj.card.name.clone(), obj.controller);
-        for (i, ability) in s.ability_list(*spell).into_iter().enumerate() {
-            if let Ability::Triggered(t) = &ability
+        for (i, ability) in s.ability_list(*spell).iter().enumerate() {
+            if let Ability::Triggered(t) = ability
                 && t.trigger.is_cast_this_spell()
                 && let Some(hits) = trigger_hits(s, *spell, controller, t, &t.trigger, event)
             {
@@ -2800,7 +2800,7 @@ pub(crate) fn check_state_triggers(s: &mut GameState) -> bool {
         for &id in &s.battlefield {
             let Some(obj) = s.object(id) else { continue };
             let (controller, kicked) = (obj.controller, obj.kicked);
-            for (i, ability) in s.ability_list(id).into_iter().enumerate() {
+            for (i, ability) in s.ability_list(id).iter().enumerate() {
                 let Ability::Triggered(t) = ability else {
                     continue;
                 };
@@ -2835,7 +2835,8 @@ pub(crate) fn check_state_triggers(s: &mut GameState) -> bool {
                                 kicked,
                             )
                         {
-                            found.push((id, obj.card.name.clone(), controller, t, i, None));
+                            let name = obj.card.name.clone();
+                            found.push((id, name, controller, t.clone(), i, None));
                         }
                     }
                     Trigger::StateOfEach(filter) => {
