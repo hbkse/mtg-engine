@@ -12,22 +12,29 @@ pub fn card() -> CardDefinition {
             ObjectFilter::permanent().not_type(CardType::Land),
         )],
         Effect::seq(vec![
-            // Its owner chooses the top (and is dealt 2 damage) or the
-            // bottom.
-            Effect::PutIntoLibrary {
-                what: Objects::Target(0),
-                position: LibraryPosition::OwnerChooses,
+            Effect::ForEachPlayer {
+                players: PlayerRef::OwnerOfTarget(0),
+                effect: Box::new(Effect::Optional {
+                    effect: Box::new(Effect::PutIntoLibrary {
+                        what: Objects::Target(0),
+                        position: LibraryPosition::Top,
+                    }),
+                }),
             }
-            .named("put away"),
-            Effect::when(
-                Condition::Matches {
-                    what: Objects::named("put away"),
-                    filter: ObjectFilter::card_in_library().top_of_library(),
+            .named("put on top"),
+            Effect::if_else(
+                Condition::AmountAtLeast {
+                    amount: Amount::named("put on top"),
+                    n: 1,
                 },
                 Effect::DealDamage {
                     from: Objects::This,
                     to: DamageTo::Players(PlayerRef::OwnerOfTarget(0)),
                     amount: Amount::Fixed(2),
+                },
+                Effect::PutIntoLibrary {
+                    what: Objects::Target(0),
+                    position: LibraryPosition::Bottom,
                 },
             ),
         ]),

@@ -329,40 +329,44 @@ fn charge_the_sanctum_pumps_the_team_or_one_creature() {
 }
 
 #[test]
-fn clash_of_elements_owner_chooses_top_for_damage_or_bottom() {
+fn clash_of_elements_owner_may_put_it_on_top_for_damage() {
     // "Choose target nonland permanent. Its owner may put it on top of their
     // library. If they do, Clash of Elements deals 2 damage to them. If they
     // didn't put the card on top of their library, they put it on the
     // bottom."
-    let setup = || {
-        Scenario::new()
-            .battlefield(P1, &[BEAR_CUB])
+    let after = |permanent: CardDefinition, on_top: bool| {
+        let name = permanent.name.clone();
+        let s = Scenario::new()
+            .permanent(P1, permanent)
             .library(P1, &[FOREST, FOREST])
             .hand(P0, &[CLASH_OF_ELEMENTS])
             .mana(P0, ManaType::Blue, 1)
             .mana(P0, ManaType::Red, 1)
             .mana(P0, ManaType::Colorless, 1)
-            .build()
+            .build();
+        let it = s.find_on_battlefield_named(P1, &name).unwrap();
+        let s = resolve_top(&cast(&s, P0, &CLASH_OF_ELEMENTS, vec![obj(it)], pool()));
+        assert!(matches!(
+            s.pending,
+            Some(Decision::EffectChoice { player: P1, .. })
+        ));
+        let s = option(&s, P1, usize::from(on_top));
+        assert!(s.find_on_battlefield_named(P1, &name).is_none());
+        let library = &s.player(P1).library;
+        let place = library
+            .iter()
+            .position(|id| s.object(*id).unwrap().card.name == name);
+        (s.player(P1).life, place)
     };
-    let s = setup();
-    let bear = bf(&s, P1, &BEAR_CUB);
-    let s = resolve_top(&cast(&s, P0, &CLASH_OF_ELEMENTS, vec![obj(bear)], pool()));
-    assert!(matches!(
-        s.pending,
-        Some(Decision::EffectChoice { player: P1, .. })
-    ));
-    let top = option(&s, P1, 0);
-    let first = top.player(P1).library[0];
-    assert_eq!(top.object(first).unwrap().card.oracle_id, Some(BEAR_CUB));
-    assert_eq!(top.player(P1).life, 18);
+    let bear = mtg_engine::cards::card(&BEAR_CUB).unwrap();
+    assert_eq!(after(bear.clone(), true), (18, Some(0)));
+    assert_eq!(after(bear, false), (20, Some(2)));
 
-    let s = setup();
-    let bear = bf(&s, P1, &BEAR_CUB);
-    let s = resolve_top(&cast(&s, P0, &CLASH_OF_ELEMENTS, vec![obj(bear)], pool()));
-    let bottom = option(&s, P1, 1);
-    let last = *bottom.player(P1).library.last().unwrap();
-    assert_eq!(bottom.object(last).unwrap().card.oracle_id, Some(BEAR_CUB));
-    assert_eq!(bottom.player(P1).life, 20);
+    // Rules 111.7, 704.5d: a token is put there too, and is gone the next
+    // time state-based actions are checked.
+    let cat = CardDefinition::creature_token("Cat", &[Color::White], &["Cat"], 1, 1);
+    assert_eq!(after(cat.clone(), true), (18, None));
+    assert_eq!(after(cat, false), (20, None));
 }
 
 #[test]
