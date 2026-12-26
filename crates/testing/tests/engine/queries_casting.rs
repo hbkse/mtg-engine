@@ -1467,6 +1467,25 @@ fn mana_turned_into_another_color_once_each_turn_pays() {
     }
 }
 
+/// Rule 605.1b: a trigger on a mana ability that makes no mana isn't one, so
+/// Tyvar giving creatures such a trigger leaves the search for a payment
+/// knowing what each land makes, and it ends.
+#[test]
+fn a_payment_is_found_beside_a_given_trigger_on_mana_abilities() {
+    use crate::cards::ids::*;
+    let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", "{13}")
+        .spell(vec![], Effect::draw(1));
+    let lands = [PLAINS, ISLAND, SWAMP, MOUNTAIN, FOREST];
+    let lands = [&lands[..]; 4].concat();
+    let s = Scenario::new()
+        .battlefield(P0, &[TYVAR_THE_BELLICOSE, GRIZZLY_BEARS])
+        .battlefield(P0, &lands)
+        .card_in_hand(P0, spell)
+        .build();
+    let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+    assert!(queries::can_cast(&s, id, false, None));
+}
+
 /// Rule 118.3: a payment is found for the lands left when a cost already
 /// taps others like them, or takes one of two Treasures.
 #[test]

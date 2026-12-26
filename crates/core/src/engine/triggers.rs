@@ -3164,6 +3164,23 @@ pub(crate) struct AddsToTapping {
     most: Option<Vec<Option<ManaType>>>,
 }
 
+/// Whether `ability` could add to the mana of another object's mana ability
+/// while something is paid for: what a spell or ability that uses the stack
+/// makes happen hasn't happened then (605.3b, 605.4a: only mana abilities
+/// resolve). One that gives another ability could if that one could.
+fn could_add_mana(ability: &Ability) -> bool {
+    use crate::card_table::mana_said;
+    let (adds, produces) = mana_said(ability);
+    adds && match ability {
+        Ability::Triggered(t) => produces && mana_said(&t.trigger).0,
+        Ability::Activated(a) => mana_said(&a.effect).1,
+        Ability::Static(StaticAbility::GrantAbility { filter, ability }) => {
+            mana_said(filter).0 || could_add_mana(ability)
+        }
+        _ => true,
+    }
+}
+
 /// All that could add to the mana of a mana ability as things stand, apart
 /// from the replacement effects `replacement::mana_changes` finds (106.12b);
 /// `None` when something could in another way than more mana for a tapped
@@ -3174,16 +3191,10 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
     let mut out = vec![];
     for o in s.static_sources() {
         for ability in s.ability_list(o.id).iter() {
-            let (adds, produces) = mana_said(ability);
-            if !adds {
+            if !could_add_mana(ability) {
                 continue;
             }
-            // What a spell or ability that uses the stack makes happen
-            // hasn't happened (605.3b, 605.4a: only mana abilities resolve
-            // while something is paid for).
             let t = match ability {
-                Ability::Triggered(t) if !produces || !mana_said(&t.trigger).0 => continue,
-                Ability::Activated(a) if !mana_said(&a.effect).1 => continue,
                 Ability::Triggered(t) => t,
                 Ability::Static(StaticAbility::Replace {
                     event:
