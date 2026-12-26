@@ -21,7 +21,7 @@ use mtg_engine::card::{CardDefinition, OracleId, Printing};
 use mtg_engine::registry::{self, Blocked, CompiledCards, Excluded, Exclusion};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::sync::{Mutex, OnceLock, PoisonError, RwLock};
+use std::sync::{Mutex, Once, OnceLock, PoisonError, RwLock};
 
 /// Several JSON files in one text: each key (an oracle id) with the byte
 /// range of its file, by key.
@@ -403,10 +403,12 @@ fn oracle_text(id: &OracleId) -> Option<&'static str> {
 /// Makes the loaded cards the registry's, and loads those this build embeds
 /// (once; later calls do nothing).
 pub fn install() {
-    if registry::install(&SOURCE) {
+    static INSTALLED: Once = Once::new();
+    INSTALLED.call_once(|| {
+        registry::install(&SOURCE);
         #[cfg(feature = "every-card")]
         load(EVERY_CARD).expect("the embedded cards");
-    }
+    });
 }
 
 /// The card file with every card, if they're embedded.
