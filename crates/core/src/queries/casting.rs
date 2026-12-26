@@ -10,8 +10,8 @@
 //! candidate with `apply`. So "castable" means `apply` accepts a cast.
 
 use super::costs::{
-    CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x, first_payment,
-    harmonize_candidates,
+    Attempt, CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x, first_payment,
+    harmonize_candidates, makes_mana,
 };
 use super::describe::{
     and_list, comma_list, costs_list, describe_ability, describe_cost, describe_filter_plural,
@@ -829,24 +829,28 @@ enum Way {
 /// Adventure or Omen, as a modal double-faced card's back face, as that
 /// half of a split card (rule 709.3), or prototyped (719.3).
 fn castable(state: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
+    let each = |state: &GameState| Attempt::each(|attempt| castable_as_is(state, id, way, attempt));
     let any = || {
-        castable_as_is(state, id, way).or_else(|| {
+        each(state).or_else(|| {
             // Rule 601.3: by another permission than the one it's cast by with
             // none named (one that makes it cost less).
             let player = caster(state, id);
             super::permissions_to_name(state, player, id, way == Way::BackFace)
                 .into_iter()
-                .find_map(|source| {
-                    castable_as_is(&super::played_by(state, player, id, source), id, way)
-                })
+                .find_map(|source| each(&super::played_by(state, player, id, source)))
         })
     };
     crate::i18n::without_words(any)
 }
 
 /// [`castable`] by the permission the state names, if any, else the one the
-/// engine picks.
-fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
+/// engine picks, with this `attempt` at its costs.
+fn castable_as_is(
+    original: &GameState,
+    id: ObjectId,
+    way: Way,
+    attempt: &Attempt,
+) -> Option<GameAction> {
     let back_face = way == Way::BackFace;
     let adventure = way == Way::Adventure;
     let prototyped = way == Way::Prototyped;
@@ -978,6 +982,7 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
             state,
             player,
             cost_choices_with_x(state, player, id, costs, x),
+            attempt,
         )
     };
     let in_graveyard = matches!(obj.zone, Zone::Graveyard(_));
@@ -1079,19 +1084,24 @@ fn castable_as_is(original: &GameState, id: ObjectId, way: Way) -> Option<GameAc
             }
         }
         // Rule 702.180a: harmonize, tapping the creature with the greatest
-        // power (the greatest reduction).
+        // power (the greatest reduction), or of those that make no mana, or
+        // none.
         if in_graveyard
             && state
                 .ability_list(id)
                 .iter()
                 .any(|a| matches!(a, Ability::Harmonize(_)))
-            && let Some(strongest) = harmonize_candidates(state, player)
-                .into_iter()
-                .max_by_key(|c| state.power(*c).unwrap_or(0))
         {
-            let mut extra = additional.clone();
-            extra.push(AdditionalCost::Harmonize(strongest));
-            alternatives.push((Some(AlternativeCost::Harmonize), None, extra));
+            let creatures = harmonize_candidates(state, player);
+            let power = |c: &ObjectId| state.power(*c).unwrap_or(0);
+            let strongest = creatures.iter().copied().max_by_key(power);
+            let idle = creatures.into_iter().filter(|c| !makes_mana(state, *c));
+            let idle = idle.max_by_key(power).filter(|c| Some(*c) != strongest);
+            for tapped in strongest.into_iter().chain(idle) {
+                let mut extra = additional.clone();
+                extra.push(AdditionalCost::Harmonize(tapped));
+                alternatives.push((Some(AlternativeCost::Harmonize), None, extra));
+            }
             alternatives.push((Some(AlternativeCost::Harmonize), None, additional.clone()));
         }
         // Rule 702.119a: emerge, each instance (118.9a), sacrificing the

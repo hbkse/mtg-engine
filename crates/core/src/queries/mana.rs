@@ -3,7 +3,7 @@
 //! which tries each candidate payment with `apply` itself.
 
 use super::abilities::{ManaOptionsPaidWith, mana_options_paid_with};
-use super::costs::{CostChoice, CostChoiceKind, cost_choices, first_payment};
+use super::costs::{Attempt, CostChoice, CostChoiceKind, cost_choices, first_payment};
 use super::describe::describe_mana_ability;
 use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment};
@@ -764,7 +764,7 @@ fn sources_naming_objects(
                         .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
                 }
             }
-            let Some(costs) = first_payment(state, player, choices) else {
+            let Some(costs) = first_payment(state, player, choices, &Attempt::first()) else {
                 break;
             };
             let paid: Vec<ObjectId> = costs.iter().flat_map(objects_paid).collect();
@@ -840,6 +840,33 @@ impl KeywordPayer {
     fn same_kind(self, other: KeywordPayer) -> bool {
         std::mem::discriminant(&self) == std::mem::discriminant(&other)
     }
+}
+
+/// The objects these costs tap, and those they take from where they are
+/// (sacrificed, exiled, discarded, returned): neither pays twice (rule 118.3).
+/// What's only revealed, chosen or untapped is in neither.
+fn tapped_and_taken(costs: &[AdditionalCost]) -> (Vec<ObjectId>, Vec<ObjectId>) {
+    use AdditionalCost as A;
+    let (mut tapped, mut taken) = (vec![], vec![]);
+    for cost in costs {
+        match cost {
+            A::Tap(_)
+            | A::Convoke(_)
+            | A::Improvise(_)
+            | A::Waterbend(_)
+            | A::Teamwork(_)
+            | A::Conspire(_)
+            | A::Harmonize(_) => tapped.extend(objects_paid(cost)),
+            A::Untap(_)
+            | A::Reveal(_)
+            | A::Behold(_)
+            | A::Choose(_)
+            | A::Blight(_)
+            | A::Unattach(_) => {}
+            _ => taken.extend(objects_paid(cost)),
+        }
+    }
+    (tapped, taken)
 }
 
 /// What may pay part of `action`'s cost in place of mana, of each kind the
@@ -1001,13 +1028,33 @@ fn find_counted_payment(
     } else {
         unpaid = None;
     }
-    let payers = if keywords {
+    // Rule 118.3: what a cost already taps or takes away can't be tapped or
+    // sacrificed for mana too.
+    let (tapped, taken) = tapped_and_taken(&payment.additional);
+    let mut payers = if keywords {
         keyword_payers(state, action)
     } else {
         vec![]
     };
+    payers.retain(|p| match p {
+        KeywordPayer::Delve(card) => !taken.contains(card),
+        p => !tapped.contains(&p.object()),
+    });
     let mut sources = mana_sources(state, player);
     sources.retain(|m| !m.names_objects());
+    if !(tapped.is_empty() && taken.is_empty()) {
+        sources.retain(|m| {
+            let abilities = state.ability_list(m.object);
+            let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+                return true;
+            };
+            let clashes = |cost: &Cost| match cost {
+                Cost::Tap => tapped.contains(&m.object),
+                cost => cost.is_paid_by_its_source() && taken.contains(&m.object),
+            };
+            !a.costs.iter().any(clashes)
+        });
+    }
     // The permanent whose ability is being activated pays for it with its own
     // mana only where that takes nothing the ability needs ({T}, itself): a
     // land that becomes a creature may tap for that.
@@ -1543,7 +1590,19 @@ fn find_counted_payment(
                 // under your control this turn, 302.6).
                 Err(_) => {}
             }
-            None
+            // Which mana pays for a source that costs mana goes by which is
+            // there as it's activated (605.3a).
+            let costs: Vec<(usize, (usize, usize))> = combo
+                .iter()
+                .zip(choices)
+                .filter(|&(&i, _)| payer(i).is_none())
+                .map(|(&i, &c)| (takes[i], (class[i], c)))
+                .collect();
+            sources_reordered(candidate, &costs).find_map(|candidate| {
+                tried += 1;
+                let paid = crate::apply(state, candidate.clone(), &ApplyFlags::NONE);
+                paid.is_ok().then_some(Ok(candidate))
+            })
         })
     };
     for k in 1..=n {
@@ -1567,6 +1626,43 @@ fn find_counted_payment(
         false => NoPayment::NoneFound,
     };
     Err(none(last_error.to_string()))
+}
+
+/// `action` with its mana sources in other orders: those that take mana each
+/// right after others that could pay for it, beginning with each different
+/// one of the others in turn. None when none takes any. `costs` has the mana
+/// each source takes, and what's equal for sources that are alike.
+fn sources_reordered(
+    action: GameAction,
+    costs: &[(usize, (usize, usize))],
+) -> impl Iterator<Item = GameAction> {
+    let sources = payment_mut(&mut action.clone()).map_or(vec![], |p| p.mana_sources.clone());
+    let with_costs = || sources.iter().zip(costs.iter().copied());
+    let (free, kinds): (Vec<ManaSource>, Vec<(usize, usize)>) = with_costs()
+        .filter(|(_, (cost, _))| *cost == 0)
+        .map(|(m, (_, kind))| (m.clone(), kind))
+        .unzip();
+    let paid_for: Vec<(ManaSource, usize)> = with_costs()
+        .filter(|(_, (cost, _))| *cost > 0)
+        .map(|(m, (cost, _))| (m.clone(), cost))
+        .collect();
+    let starts: Vec<usize> = (0..free.len())
+        .filter(|&i| !paid_for.is_empty() && !kinds[..i].contains(&kinds[i]))
+        .collect();
+    starts.into_iter().map(move |start| {
+        let mut others = free[start..].iter().chain(&free[..start]).cloned();
+        let mut order = vec![];
+        for (source, cost) in &paid_for {
+            order.extend(others.by_ref().take(*cost));
+            order.push(source.clone());
+        }
+        order.extend(others);
+        let mut action = action.clone();
+        if let Some(payment) = payment_mut(&mut action) {
+            payment.mana_sources = order;
+        }
+        action
+    })
 }
 
 /// What `visit` first finds among the ways to choose a number for each

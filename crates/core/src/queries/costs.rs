@@ -1599,12 +1599,14 @@ pub(crate) fn harmonize_candidates(state: &GameState, player: PlayerId) -> Vec<O
 /// first candidates that work, as a client would by taking each choice's
 /// first candidates: each cost takes objects the costs before it didn't
 /// (rules 601.2b / 118.3), an optional one is left unpaid, and "or pay
-/// [mana]" pays the mana when there's nothing to name. `None` when one of
-/// them can't be paid.
+/// [mana]" pays the mana when there's nothing to name. Where what's named
+/// decides which mana is left, `attempt` says which of the ways it is. `None`
+/// when one of them can't be paid.
 pub(crate) fn first_payment(
     state: &GameState,
     player: PlayerId,
     choices: Vec<CostChoice>,
+    attempt: &Attempt,
 ) -> Option<Vec<AdditionalCost>> {
     let mut additional: Vec<AdditionalCost> = vec![];
     for mut choice in choices {
@@ -1628,18 +1630,25 @@ pub(crate) fn first_payment(
         use CostChoiceKind as K;
         match choice.kind {
             K::Sacrifice if choice.candidates.is_empty() => return None,
-            // "Sacrifice one or more": the fewest allowed.
-            K::SacrificeAny => additional.extend(
-                first_set(state, player, &choice, choice.count..=most)?
+            // "Sacrifice one or more": the fewest allowed; then the most, for
+            // a cost that each of them reduces (601.2f).
+            K::SacrificeAny => {
+                let sizes = choice.count..=most;
+                let sacrificed = if attempt.nth == 0 {
+                    attempt.more.set(attempt.more.get() || most > choice.count);
+                    first_set(state, player, &choice, sizes)
+                } else {
+                    first_set(state, player, &choice, sizes.rev())
+                };
+                additional.extend(sacrificed?.into_iter().map(AdditionalCost::Sacrifice));
+            }
+            // "Or pay": with nothing to sacrifice, the mana is paid instead.
+            K::Sacrifice | K::SacrificeOrPay if choice.candidates.is_empty() => {}
+            K::Sacrifice | K::SacrificeOrPay => additional.extend(
+                sparing_mana(state, player, choice, 1, attempt)?
                     .into_iter()
                     .map(AdditionalCost::Sacrifice),
             ),
-            // "Or pay": with nothing to sacrifice, the mana is paid instead.
-            K::Sacrifice | K::SacrificeOrPay => {
-                if let Some(c) = choice.candidates.first() {
-                    additional.push(AdditionalCost::Sacrifice(*c))
-                }
-            }
             // Rule 701.4a: with nothing to behold, the mana is paid instead.
             K::BeholdOrPay => {
                 if let Some(c) = choice.candidates.first() {
@@ -1660,17 +1669,16 @@ pub(crate) fn first_payment(
                     for c in &mut choices {
                         c.keep(|o| !used.contains(&o));
                     }
-                    first_payment(state, player, choices).map(|rest| (i, rest))
+                    first_payment(state, player, choices, attempt).map(|rest| (i, rest))
                 })?;
                 additional.push(AdditionalCost::OneOf(i));
                 additional.extend(rest);
             }
-            K::Tap => additional.push(AdditionalCost::Tap(first_set(
-                state,
-                player,
-                &choice,
-                choice.count..=choice.count,
-            )?)),
+            K::Tap => {
+                let count = choice.count;
+                let tapped = sparing_mana(state, player, choice, count, attempt)?;
+                additional.push(AdditionalCost::Tap(tapped));
+            }
             // Every candidate that adds to the total: one with negative power
             // (107.1b) takes from it.
             K::Crew => {
@@ -1683,11 +1691,10 @@ pub(crate) fn first_payment(
             K::TapAny if choice.candidates.is_empty() => {}
             K::TapAny => additional.push(AdditionalCost::Tap(choice.candidates.clone())),
             // With nothing to tap, the mana is paid instead.
-            K::TapOrPay => {
-                if let Some(c) = choice.candidates.first() {
-                    additional.push(AdditionalCost::Tap(vec![*c]))
-                }
-            }
+            K::TapOrPay if choice.candidates.is_empty() => {}
+            K::TapOrPay => additional.push(AdditionalCost::Tap(sparing_mana(
+                state, player, choice, 1, attempt,
+            )?)),
             // X = 0: nothing to tap or discard.
             K::TapX | K::DiscardX | K::SacrificeX | K::ExileX | K::ReturnX | K::RemoveCountersX => {
             }
@@ -1862,6 +1869,96 @@ pub(crate) fn first_payment(
     Some(additional)
 }
 
+/// Which of the ways to pay costs that name objects [`first_payment`] takes,
+/// where that decides which mana is left to pay with, or how much is needed.
+pub(crate) struct Attempt {
+    nth: usize,
+    /// There may be another way after this one.
+    more: std::cell::Cell<bool>,
+}
+
+/// How many ways [`Attempt::each`] tries.
+const MAX_ATTEMPTS: usize = 40;
+
+impl Attempt {
+    fn nth(nth: usize) -> Attempt {
+        Attempt {
+            nth,
+            more: std::cell::Cell::new(false),
+        }
+    }
+
+    /// The way that spares the most mana sources.
+    pub(crate) fn first() -> Attempt {
+        Attempt::nth(0)
+    }
+
+    /// What `try_it` finds with the first way that works.
+    pub(crate) fn each<R>(mut try_it: impl FnMut(&Attempt) -> Option<R>) -> Option<R> {
+        for nth in 0..MAX_ATTEMPTS {
+            let attempt = Attempt::nth(nth);
+            let found = try_it(&attempt);
+            if found.is_some() || !attempt.more.get() {
+                return found;
+            }
+        }
+        None
+    }
+}
+
+/// `count` of `choice`'s candidates that pay it together, those that make
+/// mana only if it takes them: what's tapped or sacrificed for the cost can't
+/// be tapped or sacrificed for mana too (rules 118.3, 601.2g-h). When it does
+/// take some, which ones may matter: each set that differs is an `attempt`.
+fn sparing_mana(
+    state: &GameState,
+    player: PlayerId,
+    mut choice: CostChoice,
+    count: usize,
+    attempt: &Attempt,
+) -> Option<Vec<ObjectId>> {
+    let _layers = state.layer_session();
+    if choice.candidates.len() > count {
+        choice
+            .candidates
+            .sort_by_cached_key(|c| makes_mana(state, *c));
+    }
+    let first = first_set(state, player, &choice, count..=count)?;
+    if choice.candidates.len() == count || !first.iter().any(|c| makes_mana(state, *c)) {
+        return Some(first);
+    }
+    // Objects with the same characteristics and as much attached to them make
+    // the same mana.
+    let attached = |id| {
+        let to_it = state.permanents().filter(|a| a.attached_to == Some(id));
+        to_it.count()
+    };
+    let kinds: Vec<_> = choice
+        .candidates
+        .iter()
+        .map(|c| (state.characteristics_arc(*c), attached(*c)))
+        .collect();
+    let kind = |i: usize| kinds.iter().position(|k| *k == kinds[i]);
+    let mut seen = std::collections::BTreeSet::new();
+    let differs = |set: &Vec<usize>| {
+        let mut key: Vec<_> = set.iter().map(|i| kind(*i)).collect();
+        key.sort_unstable();
+        seen.insert(key)
+    };
+    let nth = super::each_combination(choice.candidates.len(), count)
+        .take(MAX_SETS)
+        .filter(differs)
+        .map(|set| {
+            set.into_iter()
+                .map(|i| choice.candidates[i])
+                .collect::<Vec<_>>()
+        })
+        .filter(|set| pays_together(state, player, &choice, set))
+        .nth(attempt.nth);
+    attempt.more.set(attempt.more.get() || nth.is_some());
+    nth.or(Some(first))
+}
+
 /// How many sets of candidates [`first_set`] judges for one cost.
 const MAX_SETS: usize = 5_000;
 
@@ -1875,24 +1972,36 @@ fn first_set(
     sizes: impl DoubleEndedIterator<Item = usize>,
 ) -> Option<Vec<ObjectId>> {
     let n = choice.candidates.len();
-    let holds = |set: &Vec<ObjectId>| {
-        choice.together.as_ref().is_none_or(|(source, together)| {
-            let ctx = crate::state::ResolutionContext::new(player, *source);
-            let holds = |t| crate::engine::targets::together_holds(state, t, set, &ctx);
-            together.iter().all(holds)
-        })
-    };
     let _layers = state.layer_session();
     sizes
         .flat_map(|size| super::each_combination(n, size))
-        .map(|set| set.into_iter().map(|i| choice.candidates[i]).collect())
+        .map(|set| {
+            set.into_iter()
+                .map(|i| choice.candidates[i])
+                .collect::<Vec<_>>()
+        })
         .take(MAX_SETS)
-        .find(holds)
+        .find(|set| pays_together(state, player, choice, set))
+}
+
+/// Whether `set` of `choice`'s candidates is what it asks for of them
+/// together.
+fn pays_together(
+    state: &GameState,
+    player: PlayerId,
+    choice: &CostChoice,
+    set: &[ObjectId],
+) -> bool {
+    choice.together.as_ref().is_none_or(|(source, together)| {
+        let ctx = crate::state::ResolutionContext::new(player, *source);
+        let holds = |t| crate::engine::targets::together_holds(state, t, set, &ctx);
+        together.iter().all(holds)
+    })
 }
 
 /// Whether a permanent has a mana ability (so tapping it to help pay would
 /// cost that mana).
-fn makes_mana(state: &GameState, id: ObjectId) -> bool {
+pub(super) fn makes_mana(state: &GameState, id: ObjectId) -> bool {
     state
         .ability_list(id)
         .iter()

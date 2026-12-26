@@ -2,7 +2,7 @@
 //! 613), with what activating each asks the client for.
 
 use super::activated_form_of;
-use super::costs::{CostChoice, cost_choices_with_x, first_payment};
+use super::costs::{Attempt, CostChoice, cost_choices_with_x, first_payment};
 use super::describe::{costs_list, describe_ability, short};
 use super::mana::find_payment_with_keyword_payers;
 use super::mana::{combination_count, combination_counts, combination_options};
@@ -492,7 +492,9 @@ pub fn activation_action(
     object: ObjectId,
     ability: usize,
 ) -> Option<GameAction> {
-    i18n::without_words(|| activation(state, player, object, ability))
+    i18n::without_words(|| {
+        Attempt::each(|attempt| activation(state, player, object, ability, attempt))
+    })
 }
 
 fn activation(
@@ -500,6 +502,7 @@ fn activation(
     player: PlayerId,
     id: ObjectId,
     ability: usize,
+    attempt: &Attempt,
 ) -> Option<GameAction> {
     let abilities = state.ability_list(id);
     let form = activated_form_of(state, id, abilities.get(ability))?;
@@ -547,7 +550,7 @@ fn activation(
                 state, &form, player, id,
             ));
             let choices = cost_choices_with_x(state, player, id, &costs, Some(x));
-            let Some(additional) = first_payment(state, player, choices) else {
+            let Some(additional) = first_payment(state, player, choices, attempt) else {
                 continue;
             };
             let mut payment = Payment {

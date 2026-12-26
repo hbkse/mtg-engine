@@ -1308,3 +1308,207 @@ fn rule_702_146a_can_cast_counts_disturb() {
     let found = queries::cast_action(&s, card, false, None).expect("can_cast finds a cast");
     apply(&s, found, &ApplyFlags::NONE).expect("which apply accepts");
 }
+
+/// Rule 702.180a: tapping a creature is a choice: with none to tap, a card
+/// with harmonize is castable from the graveyard for the whole cost.
+#[test]
+fn a_harmonize_card_is_castable_without_a_creature_to_tap() {
+    use crate::cards::ids::*;
+    let card = CardDefinition::sorcery(OracleId::new("test-harmonize"), "Test Harmonize", "{U}")
+        .spell(vec![], Effect::draw(1))
+        .with_ability(Ability::harmonize("{3}{U}"));
+    let with = |islands: usize| {
+        let s = Scenario::new()
+            .battlefield(P0, &vec![ISLAND; islands])
+            .card_in_graveyard(P0, card.clone())
+            .build();
+        let listed = queries::playable_cards(&s, P0).cards;
+        listed.iter().any(|c| c.kind == queries::PlayKind::Spell)
+    };
+    assert!(with(4));
+    assert!(!with(3));
+}
+
+/// Rules 601.2b / 601.2f: "you may sacrifice any number of creatures; this
+/// spell costs {2} less for each" is castable by sacrificing them.
+#[test]
+fn a_spell_that_costs_less_for_each_creature_sacrificed_is_castable() {
+    use crate::cards::ids::*;
+    let card = CardDefinition::creature(OracleId::new("test-big"), "Test Big", "{6}{U}", &[], 7, 6)
+        .with_ability(Ability::AdditionalCost(Cost::sacrifice_any_number(
+            ObjectFilter::creature().you_control(),
+            0,
+        )))
+        .with_ability(Ability::CostsLessBy(Amount::Scaled(
+            Box::new(Amount::Aggregate {
+                over: Objects::PaidForCost,
+                what: Aggregate::Count,
+            }),
+            2,
+        )));
+    let with = |creatures: usize| {
+        let s = Scenario::new()
+            .battlefield(P0, &[ISLAND, ISLAND, ISLAND])
+            .battlefield(P0, &vec![GRIZZLY_BEARS; creatures])
+            .card_in_hand(P0, card.clone())
+            .build();
+        let spell = s.find_in_hand_named(P0, "Test Big").unwrap();
+        queries::can_cast(&s, spell, false, None)
+    };
+    assert!(with(2));
+    assert!(!with(1));
+}
+
+/// Rules 118.3 / 601.2g-h: what's tapped or sacrificed for a cost can't pay
+/// mana too, so what makes no mana goes first, and of what does, any that
+/// leaves enough.
+#[test]
+fn additional_costs_leave_the_mana_a_spell_needs() {
+    use crate::cards::ids::*;
+    let tap_two = Cost::tap_matching(ObjectFilter::permanent().you_control().tapped(false), 2);
+    let sacrifice = Cost::SacrificeMatching(
+        ObjectFilter::permanent()
+            .with(Predicate::Type(vec![
+                CardType::Artifact,
+                CardType::Creature,
+            ]))
+            .you_control(),
+    );
+    let spell = |cost: &Cost| {
+        CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", "{1}{U}")
+            .spell(vec![], Effect::draw(1))
+            .with_ability(Ability::AdditionalCost(cost.clone()))
+    };
+    let with_these = |before: Scenario, cost: &Cost, permanents: &[OracleId]| {
+        let s = before
+            .battlefield(P0, permanents)
+            .card_in_hand(P0, spell(cost))
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    let with = |cost: &Cost, permanents: &[OracleId]| with_these(Scenario::new(), cost, permanents);
+    // The creatures, not the lands, which come first.
+    let bears = [ISLAND, FOREST, GRIZZLY_BEARS, GRIZZLY_BEARS];
+    assert!(with(&tap_two, &bears));
+    // Two of the lands, but not the only Island.
+    assert!(with(&tap_two, &[ISLAND, FOREST, FOREST, FOREST]));
+    assert!(with(&tap_two, &[FOREST, FOREST, FOREST, ISLAND]));
+    assert!(!with(&tap_two, &[FOREST, FOREST, FOREST, FOREST]));
+    assert!(!with(&tap_two, &[ISLAND, FOREST, FOREST]));
+    // The Bears, when the Treasure has to pay.
+    let with_treasure = |permanents: &[OracleId]| {
+        let treasure = Scenario::new().permanent(P0, treasure());
+        with_these(treasure, &sacrifice, permanents)
+    };
+    assert!(with_treasure(&[ISLAND, GRIZZLY_BEARS]));
+    assert!(!with_treasure(&[ISLAND]));
+
+    // So too for an activated ability.
+    let machine = CardDefinition::artifact(OracleId::new("test-machine"), "Test Machine", "{1}")
+        .with_ability(Ability::activated(
+            vec![Cost::Mana(ManaCost::parse("{1}{U}").unwrap()), tap_two],
+            vec![],
+            Effect::draw(1),
+        ));
+    let can_activate = |lands: &[OracleId]| {
+        let s = Scenario::new()
+            .battlefield(P0, lands)
+            .permanent(P0, machine.clone())
+            .build();
+        let id = s.find_on_battlefield_named(P0, "Test Machine").unwrap();
+        queries::can_activate(&s, P0, id, 0)
+    };
+    assert!(can_activate(&[ISLAND, FOREST, FOREST]));
+    assert!(!can_activate(&[ISLAND, FOREST]));
+}
+
+/// Rule 605.3a: mana that pays for a mana ability of another permanent, one
+/// that taps nothing, once each turn.
+#[test]
+fn mana_turned_into_another_color_once_each_turn_pays() {
+    use crate::cards::ids::*;
+    let mut turning = ActivatedAbility::new(
+        vec![Cost::Mana(ManaCost::parse("{1}").unwrap())],
+        vec![],
+        Effect::produce(ManaProduce::Choice {
+            options: ManaType::ALL[..5].to_vec(),
+            count: 1,
+        }),
+    );
+    turning.mana_ability = true;
+    turning.once_per_turn = true;
+    let mascot = CardDefinition::creature(
+        OracleId::new("test-mascot"),
+        "Test Mascot",
+        "{2}",
+        &[],
+        2,
+        1,
+    )
+    .with_ability(Ability::Activated(turning));
+    let with = |cost: &str, lands: [OracleId; 3]| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let s = Scenario::new()
+            .permanent(P0, mascot.clone())
+            .battlefield(P0, &lands)
+            .card_in_hand(P0, spell)
+            .hand(P0, &[SHIVAN_DRAGON])
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    // The Swamp's mana isn't what the ability is paid with, whichever order
+    // the lands are in and whatever else is in hand.
+    for lands in [[SWAMP, MOUNTAIN, MOUNTAIN], [MOUNTAIN, MOUNTAIN, SWAMP]] {
+        assert!(with("{1}{B}{B}", lands.clone()));
+        assert!(!with("{B}{B}{B}", lands));
+    }
+}
+
+/// Rule 118.3: a payment is found for the lands left when a cost already
+/// taps others like them, or takes one of two Treasures.
+#[test]
+fn what_a_cost_already_takes_is_left_out_of_the_payment() {
+    use crate::cards::ids::*;
+    let spell = |cost: Cost| {
+        CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", "{1}{G}")
+            .spell(vec![], Effect::draw(1))
+            .with_ability(Ability::AdditionalCost(cost))
+    };
+    let paid = |s: &GameState, additional: Vec<AdditionalCost>| {
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        let payment = Payment {
+            additional,
+            ..Payment::default()
+        };
+        let action = GameAction::cast(P0, id).payment(payment).build();
+        auto_paid(s, action).is_ok()
+    };
+    let tap = Cost::tap_matching(ObjectFilter::permanent().you_control().tapped(false), 2);
+    let s = Scenario::new()
+        .battlefield(P0, &[FOREST; 4])
+        .card_in_hand(P0, spell(tap))
+        .build();
+    let lands = s.battlefield.clone();
+    for two in [[0, 1], [1, 2], [2, 3]] {
+        let two = two.map(|i| lands[i]).to_vec();
+        assert!(paid(&s, vec![AdditionalCost::Tap(two)]));
+    }
+    let sacrifice = Cost::SacrificeMatching(
+        ObjectFilter::permanent()
+            .with_type(CardType::Artifact)
+            .you_control(),
+    );
+    let s = Scenario::new()
+        .permanent(P0, treasure())
+        .permanent(P0, treasure())
+        .battlefield(P0, &[FOREST])
+        .card_in_hand(P0, spell(sacrifice))
+        .build();
+    for i in 0..2 {
+        let one = AdditionalCost::Sacrifice(s.battlefield[i]);
+        assert!(paid(&s, vec![one]));
+    }
+}
