@@ -1032,13 +1032,10 @@ fn an_alternative_cost_payable_only_with_mana_from_treasures() {
 
     // The client is told, and auto-payment taps the Treasures, not lands.
     let info = mtg_engine::queries::cast_info(&s, rhino, false).unwrap();
-    assert_eq!(
-        info.alternative_mana_from.as_deref(),
-        Some("Treasure permanents")
-    );
+    assert_eq!(info.alternative_mana_from.as_deref(), Some("Treasures"));
     assert_eq!(
         info.labels.alternative.as_deref(),
-        Some("Pay {R}{G} instead of its mana cost, with mana from Treasure permanents only")
+        Some("Pay {R}{G} instead of its mana cost, with mana from Treasures only")
     );
     let action = GameAction::cast(P0, rhino)
         .payment(Payment {

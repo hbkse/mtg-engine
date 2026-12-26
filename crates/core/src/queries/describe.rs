@@ -169,7 +169,7 @@ pub fn describe_resolution_cost(cost: &crate::effect::ResolutionCost) -> String 
             sacrifice = describe_filter_a(sacrifice),
             discard = describe_filter_a(discard)
         ),
-        C::Behold { filter } => tr!("resolution-behold", what = describe_filter_a(filter)),
+        C::Behold { filter } => tr!("resolution-behold", what = describe_quality_a(filter)),
         C::ManaAmount { .. } => tr!("resolution-pay-mana-any"),
         C::ManaAnyNumberOfTimes(mana) => tr!(
             "resolution-pay-any-number-of-times",
@@ -455,7 +455,7 @@ pub fn describe_filter_plural(f: &ObjectFilter) -> String {
     with_another(another, true, words)
 }
 
-/// What a cost to discard names: `f` without its zone, as cards are
+/// What a cost to discard, or to reveal from the hand, names: `f` without its zone, as cards are
 /// discarded only from a hand (rule 701.9a): "a creature card", or
 /// "creature cards" when `plural`.
 pub(crate) fn describe_discarded(f: &ObjectFilter, plural: bool) -> String {
@@ -471,6 +471,90 @@ pub(crate) fn describe_discarded(f: &ObjectFilter, plural: bool) -> String {
         with_another(another, plural, words)
     } else {
         with_article(&words)
+    }
+}
+
+/// The quality `f` names, whatever the zone: "a Dragon", "an artifact"
+/// (rule 701.4a, a card in hand or a permanent alike).
+pub(crate) fn describe_quality_a(f: &ObjectFilter) -> String {
+    describe_qualities(f, 1)
+}
+
+/// `count` of `describe_quality_a`: "2 Elves".
+pub(crate) fn describe_qualities(f: &ObjectFilter, count: u32) -> String {
+    let plural = count != 1;
+    let (another, words) = filter_phrase(
+        f,
+        Phrase {
+            plural,
+            without_zone: true,
+            alternative: true,
+            ..Phrase::default()
+        },
+    );
+    if plural {
+        tr!(
+            "decision-count-wanted",
+            count = count,
+            what = with_another(another, true, words)
+        )
+    } else if another {
+        with_another(true, false, words)
+    } else {
+        with_article(&words)
+    }
+}
+
+/// How many objects a question asks for, for its words.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum HowMany {
+    /// "A creature", "2 creatures".
+    Exactly(usize),
+    /// After "up to": "one creature", "2 creatures".
+    UpTo(usize),
+    /// "1 to 3 creatures".
+    Between(usize, usize),
+    /// "Any number of creatures".
+    AnyNumber,
+    /// After "any number of", or with the number said apart: "creatures".
+    Several,
+}
+
+/// `n` of what `f` describes ("a creature", "2 other creatures"), without
+/// its zone ("2 creature cards") when `without_zone`.
+pub(crate) fn describe_counted(f: &ObjectFilter, n: HowMany, without_zone: bool) -> String {
+    let plural = !matches!(n, HowMany::Exactly(1) | HowMany::UpTo(1));
+    let how = Phrase {
+        plural,
+        without_zone,
+        ..Phrase::default()
+    };
+    let (another, words) = filter_phrase(f, how);
+    match n {
+        HowMany::Several => with_another(another, true, words),
+        HowMany::AnyNumber => tr!(
+            "decision-count-any-number",
+            what = with_another(another, true, words)
+        ),
+        HowMany::Exactly(1) if another => with_another(true, false, words),
+        HowMany::Exactly(1) if determined(f) => words,
+        HowMany::Exactly(1) => with_article(&words),
+        // "Up to one other creature".
+        HowMany::UpTo(1) => tr!(
+            "decision-count-one",
+            what = with_another(another, true, words)
+        ),
+        HowMany::Exactly(count) | HowMany::UpTo(count) => tr!(
+            "decision-count-wanted",
+            count = count,
+            what = with_another(another, true, words)
+        ),
+        HowMany::Between(min, max) => tr!(
+            "decision-count-range",
+            min = min,
+            max = max,
+            what = with_another(another, true, words)
+        ),
     }
 }
 
@@ -600,9 +684,30 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
     let mut without_kw: Vec<Box<dyn Fn(String) -> String>> = vec![];
     let mut status: Vec<Box<dyn Fn(String) -> String>> = vec![];
     let mut controller: Vec<Box<dyn Fn(String) -> String>> = vec![];
+    // Rule 109.4: cards in a graveyard, a library or a hand are said by whose
+    // it is; an owner elsewhere, next to the noun ("a card you own in
+    // exile").
+    let zone_owner = match f.zone {
+        FilterZone::Graveyard | FilterZone::Library | FilterZone::Hand => {
+            f.all.iter().find_map(|p| match p {
+                P::Owner(whose) | P::Controller(whose) if *whose != ControllerFilter::Any => {
+                    Some(whose)
+                }
+                _ => None,
+            })
+        }
+        _ => None,
+    };
+    let mut owner: Option<&'static str> = None;
     // Rule 111.1: "token" follows the noun ("creature token"); "X or Y"
     // alternatives (`AnyOf`) stand for the noun when no type does.
-    let (mut token, mut alternatives, mut another) = (false, vec![], false);
+    let (mut token, mut another) = (false, false);
+    // Their words, and whether they're types alone, before the noun ("an
+    // artifact or Saga card"), or each has its own ("a legendary card or
+    // artifact card").
+    let mut alternatives: Option<(Vec<String>, bool)> = None;
+    // Of a permanent type (rule 110.4: "a permanent card").
+    let mut permanent = false;
     // Combat and tapped status, read before the noun ("unblocked attacking
     // creature", "untapped land").
     let mut states: Vec<&'static str> = vec![];
@@ -632,12 +737,15 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                 },
                 _ => p.clone(),
             },
+            P::AnyOf(alternatives) => as_one_list(f, alternatives),
             _ => p.clone(),
         })
         .collect();
     unsaid |= excepted_unsaid;
     for p in &predicates {
         match p {
+            // Said by the zone's words ("in your graveyard").
+            P::Owner(_) | P::Controller(_) if zone_owner.is_some() => {}
             P::Not(inner) => match &**inner {
                 P::Source(SourceRelation::Itself) => another = true,
                 P::Type(ts) => not_types.push(ts.iter().map(|t| card_type_name(*t, 1)).collect()),
@@ -650,6 +758,10 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                         tr!("filter-without", noun = noun, keyword = k.clone())
                     }))
                 }
+                // "Another target creature".
+                P::IsTarget(_) => another = true,
+                P::Attacking => states.push("filter-nonattacking"),
+                P::FaceDown => other.push(Modifier::Message("filter-face-up")),
                 P::Tapped if !how.without_untapped => states.push("filter-untapped"),
                 P::Token => other.push(Modifier::Message("filter-nontoken")),
                 P::Color(cs) => colors.push(Modifier::NonColor(
@@ -658,6 +770,9 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                 P::Subtype(ss) => not_subtypes.push(Modifier::NonSubtype(ss.clone())),
                 P::Controller(ControllerFilter::You) => {
                     controller.push(Box::new(|noun| tr!("filter-you-dont-control", noun = noun)))
+                }
+                P::Owner(ControllerFilter::You) => {
+                    status.push(Box::new(|noun| tr!("filter-you-dont-own", noun = noun)))
                 }
                 P::DeclaredThisCombat(_) => status.push(Box::new(|noun| {
                     tr!("filter-not-declared-this-combat", noun = noun)
@@ -695,18 +810,37 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                 _ => unsaid = true,
             },
             P::Token => token = true,
-            P::AnyOf(filters) => alternatives.extend(filters.iter().map(|alt| {
-                let (_, words, said) = filter_phrase_said(
-                    alt,
-                    Phrase {
-                        plural,
+            P::AnyOf(filters) => {
+                let bare = plain_alternatives(f, filters);
+                let mut words = vec![];
+                // Whether one of them says nothing of its own ("a card or a
+                // card"): then none is said.
+                let mut empty = false;
+                for alt in filters {
+                    let mut alt = alt.clone();
+                    if bare {
+                        alt.zone = FilterZone::Any;
+                    } else if alt.zone == FilterZone::Any {
+                        alt.zone = f.zone;
+                    }
+                    let how = Phrase {
+                        plural: plural && !bare,
+                        without_zone: how.without_zone || alt.zone == f.zone,
                         alternative: true,
                         ..Phrase::default()
-                    },
-                );
-                unsaid |= !said;
-                words
-            })),
+                    };
+                    let (_, phrase, said) = filter_phrase_said(&alt, how);
+                    if !said {
+                        unsaid = true;
+                        let nothing = ObjectFilter::in_zone(alt.zone);
+                        empty |= phrase == filter_phrase(&nothing, how).1;
+                    }
+                    words.push(phrase);
+                }
+                if !empty {
+                    alternatives = Some((words, bare));
+                }
+            }
             P::Supertype(ss) => supertypes.push(Modifier::Supertype(
                 ss.iter().map(|s| supertype_name(*s)).collect(),
             )),
@@ -714,6 +848,21 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                 colors.push(Modifier::Color(cs.iter().map(|c| c.to_string()).collect()))
             }
             P::Subtype(ss) => subtypes.push(ss.clone()),
+            // Rule 110.4: a permanent, said by the noun on the battlefield.
+            P::Type(ts) if CardType::PERMANENT_TYPES.iter().all(|t| ts.contains(t)) => {
+                permanent = true;
+            }
+            P::Type(ts)
+                if CardType::PERMANENT_TYPES
+                    .iter()
+                    .all(|t| ts.contains(t) != (*t == CardType::Land)) =>
+            {
+                permanent = true;
+                let land = vec![card_type_name(CardType::Land, 1)];
+                if !not_types.contains(&land) {
+                    not_types.push(land);
+                }
+            }
             P::Type(ts) => types.push(ts.clone()),
             P::Keyword(k) => {
                 let k = keyword_name(k);
@@ -744,22 +893,30 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             P::DeclaredThisCombat(_) => status.push(Box::new(|noun| {
                 tr!("filter-declared-this-combat", noun = noun)
             })),
-            P::ManaValue {
-                min: Some(lo),
-                max: Some(hi),
-            } if lo == hi => {
-                let v = *lo;
-                status.push(Box::new(move |noun| {
-                    tr!("filter-mana-value", noun = noun, value = v)
-                }))
+            P::ManaValue { min, max } => status.push(within(MANA_VALUE, number(min), number(max))),
+            P::ManaValueAmount { min, max } => {
+                status.push(within(MANA_VALUE, computed(min), computed(max)))
             }
-            P::ManaValue {
-                min: Some(lo),
-                max: Some(hi),
-            } => {
-                let (lo, hi) = (*lo, *hi);
+            P::Power { min, max } => status.push(within(POWER, number(min), number(max))),
+            P::PowerAmount { min, max } => status.push(within(POWER, computed(min), computed(max))),
+            P::Toughness { min, max } => status.push(within(TOUGHNESS, number(min), number(max))),
+            P::ToughnessAmount { min, max } => {
+                status.push(within(TOUGHNESS, computed(min), computed(max)))
+            }
+            // Rule 208.1.
+            P::GreatestPowerAmongItsControllers => status.push(Box::new(move |noun| {
+                tr!("filter-greatest-power", noun = noun, count = n)
+            })),
+            // Rule 202.3.
+            P::GreatestManaValueAmong(among) => {
+                let among = describe_filter_plural(among);
                 status.push(Box::new(move |noun| {
-                    tr!("filter-mana-value-range", noun = noun, min = lo, max = hi)
+                    tr!(
+                        "filter-greatest-mana-value",
+                        noun = noun,
+                        among = among.clone(),
+                        count = n
+                    )
                 }))
             }
             P::ManaValueParity(odd) => {
@@ -772,43 +929,6 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                     crate::i18n::message(word, &[("noun", noun.into())])
                 }))
             }
-            P::ManaValue { max: Some(mv), .. } => {
-                let v = *mv;
-                status.push(Box::new(move |noun| {
-                    tr!("filter-mana-value-at-most", noun = noun, value = v)
-                }))
-            }
-            P::ManaValue { min: Some(mv), .. } => {
-                let v = *mv;
-                status.push(Box::new(move |noun| {
-                    tr!("filter-mana-value-at-least", noun = noun, value = v)
-                }))
-            }
-            // "With mana value X" (rule 202.3), X computed as it's used.
-            P::ManaValueAmount { min, max } => {
-                let (min, max) = (
-                    min.as_deref().map(describe_amount),
-                    max.as_deref().map(describe_amount),
-                );
-                status.push(Box::new(move |noun| match (&min, &max) {
-                    (Some(lo), Some(hi)) if lo == hi => {
-                        tr!("filter-mana-value", noun = noun, value = lo.clone())
-                    }
-                    (Some(lo), Some(hi)) => tr!(
-                        "filter-mana-value-range",
-                        noun = noun,
-                        min = lo.clone(),
-                        max = hi.clone()
-                    ),
-                    (None, Some(v)) => {
-                        tr!("filter-mana-value-at-most", noun = noun, value = v.clone())
-                    }
-                    (Some(v), None) => {
-                        tr!("filter-mana-value-at-least", noun = noun, value = v.clone())
-                    }
-                    (None, None) => noun,
-                }))
-            }
             // "Aura that's attached to a permanent" (rule 303.4).
             P::AttachedToPermanent => status.push(Box::new(|noun| {
                 tr!("filter-attached-to-permanent", noun = noun)
@@ -817,17 +937,71 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             P::Source(SourceRelation::ExiledWithIt) => {
                 status.push(Box::new(|noun| tr!("filter-exiled-with-it", noun = noun)))
             }
-            P::Power { min: Some(p), .. } => {
-                let v = *p;
-                status.push(Box::new(move |noun| {
-                    tr!("filter-power-at-least", noun = noun, value = v)
-                }))
-            }
             P::Controller(ControllerFilter::You) => {
                 controller.push(Box::new(|noun| tr!("filter-you-control", noun = noun)))
             }
             P::Controller(ControllerFilter::Opponent) => controller.push(Box::new(move |noun| {
                 tr!("filter-opponent-controls", noun = noun, count = n)
+            })),
+            // Rule 109.4: said, as whoever it is: "target creature that
+            // player controls".
+            P::Controller(
+                ControllerFilter::ThatPlayer
+                | ControllerFilter::TriggeringPlayer
+                | ControllerFilter::TargetPlayer(_)
+                | ControllerFilter::Specific(_),
+            ) => controller.push(Box::new(|noun| {
+                tr!("filter-that-player-controls", noun = noun)
+            })),
+            P::Controller(ControllerFilter::DefendingPlayer) => controller.push(Box::new(|noun| {
+                tr!("filter-defending-player-controls", noun = noun)
+            })),
+            P::Controller(ControllerFilter::Any) | P::Owner(ControllerFilter::Any) => {}
+            P::Owner(ControllerFilter::You) => {
+                owner = Some("filter-you-own");
+            }
+            P::Owner(ControllerFilter::Opponent) => {
+                owner = Some("filter-opponent-owns");
+            }
+            // Rule 105.2.
+            P::Multicolored => other.push(Modifier::Message("filter-multicolored")),
+            P::ColorCount { max: Some(0), .. } => {
+                other.push(Modifier::Message("filter-colorless"));
+            }
+            P::ColorCount {
+                min: Some(1),
+                max: Some(1),
+            } => other.push(Modifier::Message("filter-monocolored")),
+            P::ColorCount {
+                min: Some(min),
+                max: Some(max),
+            } if min == max => {
+                let colors = *min;
+                status.push(Box::new(move |noun| {
+                    tr!(
+                        "filter-exactly-colors",
+                        noun = noun,
+                        colors = colors,
+                        count = n
+                    )
+                }))
+            }
+            P::FaceDown => other.push(Modifier::Message("filter-face-down")),
+            // Rule 903.3.
+            P::Commander => status.push(Box::new(move |noun| {
+                tr!("filter-commander", noun = noun, count = n)
+            })),
+            // Rule 609.7a: said by the noun ("a red source").
+            P::ChoosableDamageSource if f.zone == FilterZone::Any => {}
+            // Rule 201.2.
+            P::SameNameAsTarget(_) | P::SameNameAs(_) | P::Source(SourceRelation::ChosenName) => {
+                status.push(Box::new(|noun| tr!("filter-with-that-name", noun = noun)))
+            }
+            P::Source(SourceRelation::ChosenColor) => status.push(Box::new(|noun| {
+                tr!("filter-of-the-chosen-color", noun = noun)
+            })),
+            P::Source(SourceRelation::ChosenType) => status.push(Box::new(|noun| {
+                tr!("filter-of-the-chosen-type", noun = noun)
             })),
             // Rule 122.1: "with a counter on it".
             P::AnyCounter => status.push(Box::new(move |noun| {
@@ -865,22 +1039,12 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                     tr!("filter-named", noun = noun, name = Arg::Name(name.clone()))
                 }))
             }
-            // Said by the zone's words ("in your graveyard").
-            P::Owner(ControllerFilter::You)
-                if matches!(
-                    f.zone,
-                    FilterZone::Graveyard | FilterZone::Library | FilterZone::Hand
-                ) => {}
             // Said as the whole phrase (above), or trivially true.
             P::Source(
                 SourceRelation::Itself
                 | SourceRelation::EnchantedOrEquipped
                 | SourceRelation::EnchantedOrEquippedThen(_),
-            )
-            | P::ManaValue {
-                min: None,
-                max: None,
-            } => {}
+            ) => {}
             _ => unsaid = true,
         }
     }
@@ -892,36 +1056,71 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             "filter-unblocked",
             "filter-blocked",
             "filter-attacking",
+            "filter-nonattacking",
         ]
         .iter()
         .position(|w| w == s)
     });
-    let no_types = types.is_empty() && alternatives.is_empty();
-    // "A card in your hand": the zone of the cards you own.
-    let yours = f.has(&P::Owner(crate::target::ControllerFilter::You));
+    let no_types = types.is_empty() && alternatives.is_none();
     // The noun, and the zone said after it.
     // An alternative's subtype stands for its noun ("Vehicles"); without
-    // one it keeps the generic noun ("spell or permanent").
-    let generic = no_types && !token && !(how.alternative && !subtypes.is_empty());
+    // one it keeps the generic noun ("spell or permanent"). So does a
+    // permanent's (rule 109.2: "a Goblin", not "a Goblin permanent").
+    let named_by_subtype = how.alternative || f.zone == FilterZone::Battlefield;
+    let generic = no_types && !token && !(named_by_subtype && !subtypes.is_empty());
+    // Whose graveyard, library or hand.
+    let whose = |yours, opponents, that_players, any| match zone_owner {
+        Some(ControllerFilter::You) => yours,
+        Some(ControllerFilter::Opponent) => opponents,
+        Some(_) => that_players,
+        None => any,
+    };
     let (noun, zone): (Option<&str>, Option<&str>) = match f.zone {
         FilterZone::Battlefield if generic => (Some("noun-permanent"), None),
         FilterZone::Battlefield => (None, None),
         FilterZone::Stack => (Some("noun-spell"), None),
-        FilterZone::Graveyard if yours => (Some("noun-card"), Some("filter-in-your-graveyard")),
-        FilterZone::Library if yours => (Some("noun-card"), Some("filter-in-your-library")),
-        FilterZone::Hand if yours => (Some("noun-card"), Some("filter-in-your-hand")),
-        FilterZone::Graveyard => (Some("noun-card"), Some("filter-in-a-graveyard")),
-        FilterZone::Library => (Some("noun-card"), Some("filter-in-a-library")),
-        FilterZone::Hand => (Some("noun-card"), Some("filter-in-a-hand")),
+        FilterZone::Graveyard => (
+            Some("noun-card"),
+            Some(whose(
+                "filter-in-your-graveyard",
+                "filter-in-an-opponents-graveyard",
+                "filter-in-that-players-graveyard",
+                "filter-in-a-graveyard",
+            )),
+        ),
+        FilterZone::Library => (
+            Some("noun-card"),
+            Some(whose(
+                "filter-in-your-library",
+                "filter-in-an-opponents-library",
+                "filter-in-that-players-library",
+                "filter-in-a-library",
+            )),
+        ),
+        FilterZone::Hand => (
+            Some("noun-card"),
+            Some(whose(
+                "filter-in-your-hand",
+                "filter-in-an-opponents-hand",
+                "filter-in-that-players-hand",
+                "filter-in-a-hand",
+            )),
+        ),
         FilterZone::Exile => (Some("noun-card"), Some("filter-in-exile")),
         FilterZone::Command => (Some("noun-card"), Some("filter-in-the-command-zone")),
         FilterZone::Outside => (Some("noun-card"), Some("filter-outside-the-game")),
+        FilterZone::Any if f.has(&P::ChoosableDamageSource) => (Some("noun-source"), None),
+        FilterZone::Any if generic && permanent => (Some("noun-permanent"), None),
         FilterZone::Any if generic => (Some("noun-object"), None),
         FilterZone::Any => (None, None),
     };
     // "Exiled with this permanent" says the zone already.
     let zone =
         zone.filter(|_| !how.without_zone && !f.has(&P::Source(SourceRelation::ExiledWithIt)));
+    // Alternatives with nouns of their own need no other.
+    let noun = noun.filter(|_| {
+        !(types.is_empty() && !token && matches!(&alternatives, Some((_, bare)) if !bare))
+    });
     // The noun, else "token", else the types; the word that takes the
     // plural (the types when nothing follows them: each of "artifacts or
     // creatures", the last group of "artifact creatures"). Several objects
@@ -946,12 +1145,17 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
         })
     });
     let last = types.len().saturating_sub(1);
-    let either = |first: String, last: String| {
-        if plural {
-            tr!("list-and-or", first = first, last = last)
-        } else {
-            tr!("list-or", first = first, last = last)
+    // "Artifact, creature or land"; several are "artifacts, creatures
+    // and/or lands".
+    let either = |mut words: Vec<String>| match words.pop() {
+        Some(last) if plural && !words.is_empty() => {
+            tr!("list-and-or", first = comma_list(words), last = last)
         }
+        Some(last) => {
+            words.push(last);
+            or_list(&words)
+        }
+        None => String::new(),
     };
     let type_words: Option<String> = types
         .iter()
@@ -959,21 +1163,22 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
         .map(|(i, group)| {
             let c = if types_head && i == last { n } else { 1 };
             let words: Vec<String> = group.iter().map(|t| card_type_name(*t, c)).collect();
-            words
-                .into_iter()
-                .reduce(|a, b| {
-                    if group.len() > 1 && i == last {
-                        either(a, b)
-                    } else {
-                        tr!("list-or", first = a, last = b)
-                    }
-                })
-                .unwrap_or_default()
+            if i == last {
+                either(words)
+            } else {
+                or_list(&words)
+            }
         })
         .reduce(|a, b| tr!("filter-types", first = a, second = b));
-    let alternatives_words = alternatives.into_iter().reduce(&either);
+    // With types too, the alternatives are said after everything else
+    // ("creature card that's a card with power 6 or greater").
+    let (alternatives_words, narrowed) = match alternatives {
+        Some((words, _)) if type_words.is_some() => (None, Some(words)),
+        Some((words, _)) => (Some(either(words)), None),
+        None => (None, None),
+    };
     // The subtype standing for the noun of an alternative ("Vehicles").
-    let subtype_head = if how.alternative && type_words.is_none() && !token && noun.is_none() {
+    let subtype_head = if named_by_subtype && type_words.is_none() && !token && noun.is_none() {
         subtypes.pop().map(|s| {
             let words: Vec<String> = s
                 .iter()
@@ -990,6 +1195,8 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
     } else {
         None
     };
+    // "A permanent card", "a permanent spell".
+    let says_permanent = matches!(noun, Some("noun-card" | "noun-spell"));
     let zone_noun = noun.map(|key| i18n::message(key, &[("count", Arg::from(n))]));
     let mut phrase = match (type_words.or(alternatives_words), head_noun.or(zone_noun)) {
         (Some(t), Some(noun)) => tr!("filter-typed-noun", types = t, noun = noun),
@@ -1005,9 +1212,19 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
         .chain(not_subtypes)
         .chain(colors)
         .chain(subtypes.into_iter().map(Modifier::Subtype))
+        .chain((permanent && says_permanent).then_some(Modifier::Message("filter-permanent")))
         .collect();
     for m in pre.iter().rev() {
         phrase = m.apply(phrase);
+    }
+    // Said, like the zone, by the words around it ("you own from outside the
+    // game").
+    let said_around = how.without_zone && f.zone != FilterZone::Battlefield;
+    if let Some(owner) = owner.filter(|_| !said_around) {
+        phrase = i18n::message(
+            owner,
+            &[("noun", Arg::Text(phrase)), ("count", Arg::from(n))],
+        );
     }
     if let Some(zone) = zone {
         phrase = i18n::message(
@@ -1015,13 +1232,26 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             &[("noun", Arg::Text(phrase)), ("count", Arg::from(n))],
         );
     }
-    for m in after
+    // "A creature you control with flying".
+    for m in controller
         .iter()
+        .chain(&after)
         .chain(&without_kw)
         .chain(&status)
-        .chain(&controller)
     {
         phrase = m(phrase);
+    }
+    if let Some(words) = narrowed {
+        let words: Vec<String> = match plural {
+            true => words,
+            false => words.iter().map(|w| with_article(w)).collect(),
+        };
+        phrase = tr!(
+            "filter-that-is",
+            noun = phrase,
+            what = or_list(&words),
+            count = n
+        );
     }
     for what in excepted {
         phrase = tr!("filter-except", noun = phrase, what = what, count = n);
@@ -1030,6 +1260,121 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
         phrase = tr!("filter-except-unsaid", noun = phrase);
     }
     (another, phrase, !unsaid)
+}
+
+/// A number the text says something is within ("with power 2 or less"):
+/// the messages for exactly it, a range, at most and at least.
+type Within = [&'static str; 4];
+const MANA_VALUE: Within = [
+    "filter-mana-value",
+    "filter-mana-value-range",
+    "filter-mana-value-at-most",
+    "filter-mana-value-at-least",
+];
+const POWER: Within = [
+    "filter-power",
+    "filter-power-range",
+    "filter-power-at-most",
+    "filter-power-at-least",
+];
+const TOUGHNESS: Within = [
+    "filter-toughness",
+    "filter-toughness-range",
+    "filter-toughness-at-most",
+    "filter-toughness-at-least",
+];
+
+/// A printed bound in words.
+fn number(bound: &Option<impl ToString>) -> Option<String> {
+    bound.as_ref().map(ToString::to_string)
+}
+
+/// A bound computed as it's used, in words ("X").
+fn computed(bound: &Option<Box<Amount>>) -> Option<String> {
+    bound.as_deref().map(describe_amount)
+}
+
+/// The modifier saying a number is from `min` to `max`.
+fn within(
+    [exactly, range, at_most, at_least]: Within,
+    min: Option<String>,
+    max: Option<String>,
+) -> Box<dyn Fn(String) -> String> {
+    let one = |key, noun, value: &String| {
+        i18n::message(
+            key,
+            &[("noun", Arg::Text(noun)), ("value", value.clone().into())],
+        )
+    };
+    Box::new(move |noun| match (&min, &max) {
+        (Some(min), Some(max)) if min == max => one(exactly, noun, min),
+        (Some(min), Some(max)) => i18n::message(
+            range,
+            &[
+                ("noun", Arg::Text(noun)),
+                ("min", min.clone().into()),
+                ("max", max.clone().into()),
+            ],
+        ),
+        (None, Some(max)) => one(at_most, noun, max),
+        (Some(min), None) => one(at_least, noun, min),
+        (None, None) => noun,
+    })
+}
+
+/// `f`'s alternatives, without what `f` says of all of them; as one list of
+/// types or subtypes when that's all they are ("a Cleric, Rogue or Wizard
+/// creature").
+fn as_one_list(f: &ObjectFilter, alternatives: &[ObjectFilter]) -> Predicate {
+    use crate::target::Predicate as P;
+    let alternatives: Vec<ObjectFilter> = alternatives
+        .iter()
+        .map(|alt| ObjectFilter {
+            zone: alt.zone,
+            all: alt
+                .all
+                .iter()
+                .filter(|p| !f.all.contains(p))
+                .cloned()
+                .collect(),
+        })
+        .collect();
+    let same_zone = |alt: &ObjectFilter| alt.zone == FilterZone::Any || alt.zone == f.zone;
+    if alternatives.iter().all(same_zone) {
+        let types: Option<Vec<Vec<CardType>>> = alternatives
+            .iter()
+            .map(|alt| match alt.all.as_slice() {
+                [P::Type(types)] => Some(types.clone()),
+                _ => None,
+            })
+            .collect();
+        let subtypes: Option<Vec<Vec<String>>> = alternatives
+            .iter()
+            .map(|alt| match alt.all.as_slice() {
+                [P::Subtype(subtypes)] => Some(subtypes.clone()),
+                _ => None,
+            })
+            .collect();
+        match (types, subtypes) {
+            (Some(types), _) => return P::Type(types.concat()),
+            (_, Some(subtypes)) => return P::Subtype(subtypes.concat()),
+            _ => {}
+        }
+    }
+    P::AnyOf(alternatives)
+}
+
+/// Whether the alternatives are only types, said before `f`'s own noun
+/// ("artifact or Saga card").
+fn plain_alternatives(f: &ObjectFilter, alternatives: &[ObjectFilter]) -> bool {
+    !matches!(f.zone, FilterZone::Battlefield | FilterZone::Any)
+        && alternatives.iter().all(|alt| {
+            (alt.zone == FilterZone::Any || alt.zone == f.zone)
+                && alt
+                    .all
+                    .iter()
+                    .all(|p| matches!(p, Predicate::Type(_) | Predicate::Subtype(_)))
+        })
 }
 
 /// What `f` excepts with `.except(alt)`, in words ("a basic land",
@@ -1085,6 +1430,7 @@ fn excepted_quality(f: &ObjectFilter, alts: &[ObjectFilter]) -> Option<Predicate
             | P::Keyword(_)
             | P::Source(SourceRelation::Itself)
             | P::Controller(ControllerFilter::You)
+            | P::Owner(ControllerFilter::You)
             | P::AnyCounter
             | P::Counter(_)
             | P::Name(_)

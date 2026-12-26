@@ -118,7 +118,7 @@ pub(crate) fn answer_objects(
                 return Err(bad(crate::i18n::msg!("errors-choose-among-looked-at")));
             }
         }
-        EffectChoice::TapAnyNumber { candidates } => {
+        EffectChoice::TapAnyNumber { candidates, .. } => {
             if !unique(&objects) || !subset(&objects, candidates) {
                 return Err(bad(crate::i18n::msg!("errors-choose-any-candidates")));
             }
@@ -153,7 +153,9 @@ pub(crate) fn answer_objects(
                 )));
             }
         }
-        EffectChoice::Untap { candidates, max } => {
+        EffectChoice::Untap {
+            candidates, max, ..
+        } => {
             if objects.len() > *max || !unique(&objects) || !subset(&objects, candidates) {
                 return Err(bad(crate::i18n::msg!(
                     "errors-choose-up-to-candidates",
@@ -883,6 +885,7 @@ pub(crate) fn answer_pay_cost(
         discard,
         x_color,
         any_number_of_times,
+        wanted: _,
     } = choice
     else {
         return Err(InvalidAction::DecisionPending {
@@ -2147,6 +2150,7 @@ pub(crate) fn answer_option(
             to,
             objects,
             remaining,
+            wanted,
         } => {
             // Rule 406.3: a card chosen in exile moves there from exile.
             if let Some(&id) = option
@@ -2220,6 +2224,7 @@ pub(crate) fn answer_option(
                             to,
                             objects,
                             remaining: remaining - 1,
+                            wanted,
                         },
                     });
                     return Ok(());
@@ -2291,6 +2296,7 @@ pub(crate) fn answer_option(
             different_names,
             chooser,
             to_hand,
+            wanted,
         } => {
             // Rule 701.23b: finding nothing; a searched library is still
             // shuffled.
@@ -2372,6 +2378,7 @@ pub(crate) fn answer_option(
                             different_names,
                             chooser,
                             to_hand,
+                            wanted,
                         },
                     )
                 } else if to_hand < found.len() && to_hand > 0 {

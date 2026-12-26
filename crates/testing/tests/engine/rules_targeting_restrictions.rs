@@ -509,7 +509,7 @@ fn a_spell_must_target_a_flagbearer_if_able() {
     assert!(legal.contains(&theirs) && legal.contains(&ours));
     assert_eq!(
         options[0].must_include_label.as_deref(),
-        Some("at least one Flagbearer permanent")
+        Some("at least one Flagbearer")
     );
     assert!(queries::can_cast(&s, card, false, None));
 

@@ -5153,7 +5153,7 @@ fn devout_invocation_makes_an_angel_per_creature_tapped() {
         Payment::from_pool(),
     ));
     let Some(Decision::EffectChoice {
-        choice: EffectChoice::TapAnyNumber { candidates },
+        choice: EffectChoice::TapAnyNumber { candidates, .. },
         ..
     }) = &s.pending
     else {
@@ -10956,7 +10956,7 @@ fn siege_striker_grows_for_each_creature_tapped() {
     assert!(s.has_keyword(striker, Keyword::DoubleStrike));
     let s = resolve_top(&attack_with(&s, &[striker]));
     let Some(Decision::EffectChoice {
-        choice: EffectChoice::TapAnyNumber { candidates },
+        choice: EffectChoice::TapAnyNumber { candidates, .. },
         ..
     }) = &s.pending
     else {

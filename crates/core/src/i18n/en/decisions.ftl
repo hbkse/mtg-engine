@@ -6,7 +6,7 @@
 # name (or, when the reader can't see it, one of the decision-fallback-
 # messages). $player is a player in words (player-you,
 # player-your-opponent, or a name); $whose is the same as a possessive
-# (decision-whose-*). $cards, $permanents, $objects are counted nouns
+# (decision-whose-*). $cards are counted nouns
 # (decision-count-*).
 
 ## Counted nouns, inside a decision's text.
@@ -15,17 +15,15 @@ decision-count-cards = { $count ->
     [one] a card
    *[other] { $count } cards
 }
-decision-count-permanents = { $count ->
-    [one] a permanent
-   *[other] { $count } permanents
-}
-decision-count-objects = { $count ->
-    [one] an object
-   *[other] { $count } objects
-}
+# What a spell or ability says to choose, by its number, for a decision to
+# say ("2 creatures", "3 basic land cards"); one alone is article-a.
+decision-count-wanted = { $count } { $what }
+# After "up to": "one creature".
+decision-count-one = one { $what }
+decision-count-any-number = any number of { $what }
+decision-count-range = { $min } to { $max } { $what }
 # "up to 2 cards" in a range of cards to choose.
 decision-count-up-to = up to { $cards }
-decision-count-cards-range = { $min } to { $max } cards
 # Chosen objects with a requirement on them together: "2 cards with total
 # mana value 6 or less" ($requirement is a together- message of describe).
 decision-objects-with = { $objects } with { $requirement }
@@ -112,9 +110,11 @@ decision-spell-targets = Choose targets for { $spell }
 decision-trigger-mode = Choose a mode for the ability of { $source }
 decision-label-no-more-modes = No more modes
 decision-look-at-hand-first = Look at your opponent's hand first.
-decision-enter-as-copy = Choose what { $permanent } enters as a copy of
+# $what in the messages below: what to choose, as its text has it ("a
+# creature", "2 lands you control", "creature cards in your graveyard").
+decision-enter-as-copy = Choose { $what } for { $permanent } to enter as a copy of
 decision-enter-as-copy-detail = You may choose nothing; then it enters as itself.
-decision-face-up-as-copy = Choose what { $permanent } becomes a copy of as it's turned face up
+decision-face-up-as-copy = Choose { $what } for { $permanent } to become a copy of as it's turned face up
 decision-face-up-as-copy-detail = You may choose nothing; then it stays itself.
 # $step: the step or phase (step- messages of turn).
 decision-may-skip-step = Choose whether to skip your { $step }
@@ -126,34 +126,24 @@ decision-untap-step-limit = An effect lets you untap no more than { $count ->
     [one] 1 permanent
    *[other] { $count } permanents
 } of them.
-decision-enter-choose-object = Choose an object for { $permanent } as it enters
-decision-attach-choose-object = Choose an object for { $permanent } as it becomes attached
-decision-enter-choose-objects = Choose { $count } objects for { $permanent } as it enters
-decision-enter-choose-any-number = Choose any number of objects for { $permanent } as it enters
+decision-enter-choose-object = Choose { $what } for { $permanent } as it enters
+decision-attach-choose-object = Choose { $what } for { $permanent } as it becomes attached
+decision-enter-choose-any-number = Choose any number of { $what } for { $permanent } as it enters
 decision-enter-choose-object-optional = You may choose none.
-decision-enter-exiling = Choose cards to exile as { $permanent } enters
+decision-enter-exiling = Choose { $what } to exile as { $permanent } enters
 decision-enter-exiling-up-to = Up to { $count }, or none.
 decision-enter-exiling-any = Any number, or none.
 decision-enter-exiling-at-least = { $count ->
     [one] At least one.
    *[other] At least { $count }.
 }
-decision-enter-sacrificing = Choose permanents to sacrifice as { $permanent } enters
+decision-enter-sacrificing = Choose { $what } to sacrifice as { $permanent } enters
 decision-enter-sacrificing-detail = Any number, or none.
-decision-enter-revealing = Choose cards to reveal as { $permanent } enters
+decision-enter-revealing = Choose cards that share a creature type with { $permanent } to reveal as it enters
 decision-enter-revealing-detail = Any number, or none.
-decision-enter-only-if-sacrifice = Choose { $count ->
-    [one] a permanent
-   *[other] { $count } permanents
-} to sacrifice for { $permanent } to enter
-decision-enter-only-if-discard = Choose { $count ->
-    [one] a card
-   *[other] { $count } cards
-} to discard for { $permanent } to enter
-decision-enter-only-if-exile = Choose { $count ->
-    [one] a card
-   *[other] { $count } cards
-} in your graveyard to exile for { $permanent } to enter
+decision-enter-only-if-sacrifice = Choose { $what } to sacrifice for { $permanent } to enter
+decision-enter-only-if-discard = Choose { $what } to discard for { $permanent } to enter
+decision-enter-only-if-exile = Choose { $what } in your graveyard to exile for { $permanent } to enter
 decision-enter-only-if-optional = If you choose none, it's put into its owner's graveyard.
 decision-choose-protector = Choose { $permanent }'s protector
 decision-choose-player-for = Choose a player for { $permanent }
@@ -299,13 +289,11 @@ decision-words-joined = { $first } { $rest }
 ## Choices an effect asks for as it resolves (rule 608.2d).
 
 decision-discard-to-library = Choose discarded cards to put on top of your library instead
-decision-sacrifice-or-discard = Sacrifice a permanent or discard a card
-decision-behold = Choose a card to behold
 decision-behold-detail = Reveal it from your hand or choose it among your permanents.
 # $counters: "2 -1/-1 counters".
 decision-blight = Choose a creature you control to put { $counters } on
 decision-blight-detail = Blight { $count }.
-# $what: the counted permanents, cards or objects.
+# $what: what to choose, as its text has it ("a creature", "2 lands").
 decision-sacrifice = Sacrifice { $what }
 # $position: decision-position-*; $whose: whose library.
 decision-top-or-bottom = Put the card { $position } or on the bottom of { $whose } library
@@ -319,7 +307,7 @@ decision-label-on-the-bottom = On the bottom
 decision-mutate-over = Mutate { $card } over or under { $creature }
 decision-label-over = Over
 decision-label-under = Under
-decision-tap-any-number = Choose any number of permanents to tap
+decision-tap-any-number = Choose any number of { $what } to tap
 decision-cast-copy = Cast the copy of { $card }
 decision-cast-copy-free = Cast the copy of { $card } without paying its mana cost
 decision-you-may-cast-it = You may cast it.
@@ -328,7 +316,8 @@ decision-label-dont-cast-it = Don't cast it
 decision-cast-one-of-copies = Cast one of the copies
 decision-without-paying-its-mana-cost = Without paying its mana cost.
 decision-label-dont-cast = Don't cast
-decision-cast-any-of = Cast any number of the cards
+decision-cast-any-of = Cast any number of { $what } from among the cards
+decision-cast-up-to = Cast up to { $what } from among the cards
 decision-without-paying-their-mana-costs = Without paying their mana costs.
 decision-label-stop-casting = Stop casting
 decision-play-and-cast-any-of = Play lands and cast spells from among the cards
@@ -359,7 +348,7 @@ decision-must-play-with-mana-from = It must be played if able. Only mana abiliti
 decision-label-no-mana-for-it = Don't activate mana abilities for it
 decision-label-cant-be-cast = It can't be cast
 decision-label-put-into-hand = Put it into your hand
-decision-untap-up-to = Untap up to { $permanents }
+decision-untap-up-to = Untap up to { $what }
 decision-separate-piles = Separate the cards into two piles
 # Rule 700.3: more than two piles, made one at a time; $pile is the one being made.
 decision-separate-into-piles = Separate the cards into { $count } piles: choose the cards for pile { $pile }
@@ -442,14 +431,14 @@ decision-rest-graveyard = The rest go into the graveyard.
 decision-rest-exile = The rest are exiled.
 decision-rest-hand = The rest go into their owner's hand.
 decision-rest-bottom-any = The rest go on the bottom of the library in any order.
-decision-from-outside-game = Choose a card you own from outside the game to put into your hand
+decision-from-outside-game = Choose { $card } you own from outside the game to put into your hand
 decision-from-outside-game-up-to = { $count ->
     [one] You may bring in one more card.
    *[other] You may bring in up to { $count } more cards, one at a time.
 }
-decision-from-outside-game-to-top = Choose a card you own from outside the game to put on top of your library
-decision-from-outside-game-or-objects = Choose a card you own from outside the game, or one of the listed cards, to put into your hand
-decision-from-outside-game-or-objects-to-top = Choose a card you own from outside the game, or one of the listed cards, to put on top of your library
+decision-from-outside-game-to-top = Choose { $card } you own from outside the game to put on top of your library
+decision-from-outside-game-or-objects = Choose { $card } you own from outside the game, or one of the listed cards, to put into your hand
+decision-from-outside-game-or-objects-to-top = Choose { $card } you own from outside the game, or one of the listed cards, to put on top of your library
 decision-label-choose-none = Choose none
 decision-reveal-from-outside-game = Reveal up to { $cards } you own from outside the game with different names
 # $player: who chooses (the sentence's first word).
@@ -536,8 +525,8 @@ decision-land-type = Choose a land type
 decision-planeswalker-type = Choose a planeswalker type
 decision-nonbasic-land-type = Choose a nonbasic land type
 decision-divide-damage = Divide { $source }'s { $amount } damage
-decision-divide-damage-detail = Among any number of the creatures, planeswalkers and battles offered.
-decision-distribute-counters = Distribute { $counters } among any number of the permanents offered
+decision-divide-damage-detail = Among any number of { $what }.
+decision-distribute-counters = Distribute { $counters } among any number of { $what }
 decision-hybrid-mana = Choose the type of mana to add
 # $mana: a kind of mana ("red").
 decision-label-mana = { $mana } mana
@@ -598,10 +587,6 @@ decision-pay-part-and-life = { $life } life
 decision-pay-part-exile-from-graveyard = exile { $cards } from your graveyard
 decision-pay-part-collect-evidence = collect evidence { $amount }
 decision-pay-part-sacrifice = sacrifice { $permanent }
-decision-pay-part-sacrifice-some-of = sacrifice { $count ->
-    [one] one
-   *[other] { $count }
-} of { $permanents }
 decision-pay-part-discard = discard { $cards }
 decision-pay-part-exile = exile { $cards }
 decision-pay-or-countered = Otherwise { $item } is countered.

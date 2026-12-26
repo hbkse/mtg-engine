@@ -563,6 +563,7 @@ fn brilliant_ultimatum_plays_a_pile() {
                 lands,
                 cards,
                 free: is_free,
+                ..
             },
         ..
     }) = s3.pending.clone()

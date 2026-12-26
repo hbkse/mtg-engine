@@ -505,7 +505,7 @@ fn choosing_a_material_as_it_becomes_attached() {
     };
     assert_eq!(
         queries::pending_description(&s).unwrap().text,
-        "Choose an object for Headdress as it becomes attached"
+        "Choose a creature card in exile for Headdress as it becomes attached"
     );
     let s = choose(&s, P0, vec![named(&s, "Five")]);
     assert_eq!(

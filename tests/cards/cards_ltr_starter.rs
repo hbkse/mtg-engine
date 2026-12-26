@@ -630,7 +630,7 @@ fn minas_tirith_garrison_draws_for_each_human_tapped() {
     let s = resolve_top(&attack(&s, P0, &[garrison], P1));
     match &s.pending {
         Some(Decision::EffectChoice {
-            choice: EffectChoice::TapAnyNumber { candidates },
+            choice: EffectChoice::TapAnyNumber { candidates, .. },
             ..
         }) => assert_eq!(candidates, &vec![vanguard]),
         other => panic!("{other:?}"),

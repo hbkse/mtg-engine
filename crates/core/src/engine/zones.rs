@@ -2789,6 +2789,20 @@ pub(crate) fn finish_entering(s: &mut GameState) {
     }
 }
 
+/// What the entering (or becoming attached) permanent `id` calls what
+/// `player` chooses for it, for the question's words; X is the spell's
+/// (rule 107.3m).
+pub(crate) fn wanted_for(
+    s: &GameState,
+    id: ObjectId,
+    player: PlayerId,
+    filter: &ObjectFilter,
+) -> Option<crate::state::Wanted> {
+    let mut ctx = crate::state::ResolutionContext::new(player, id);
+    ctx.x = s.object(id).map_or(0, |o| o.x);
+    ctx.wanted(s, filter, player)
+}
+
 /// Rule 614.12a: if a permanent is waiting on an "as this enters" choice,
 /// makes that decision pending (or, first, which opponent's hand to look
 /// at). Returns whether a decision was set.
@@ -2827,6 +2841,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                     player,
                     object: entering.object,
                     candidates,
+                    wanted: wanted_for(s, entering.object, player, &of),
                 });
                 return true;
             }
@@ -2950,6 +2965,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                     count,
                     any_number,
                     becoming_attached: false,
+                    wanted: wanted_for(s, entering.object, player, &filter),
                 });
                 return true;
             }
@@ -2995,6 +3011,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                     candidates,
                     max,
                     min,
+                    wanted: wanted_for(s, entering.object, player, &filter),
                 });
                 return true;
             }
@@ -3053,6 +3070,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                 player,
                 object: entering.object,
                 candidates,
+                wanted: crate::mechanics::devour::wanted(s, entering.object),
             });
             return true;
         }
@@ -3486,6 +3504,7 @@ fn ask_face_up_choice(s: &mut GameState, entering: &EnteringChoice, by: PlayerId
                     player,
                     object: id,
                     candidates,
+                    wanted: wanted_for(s, id, player, &of),
                 });
                 return true;
             }
@@ -6128,6 +6147,7 @@ fn choose_object_as_attached(s: &mut GameState, what: ObjectId, to: ObjectId) ->
                     count: 1,
                     any_number: false,
                     becoming_attached: true,
+                    wanted: wanted_for(s, what, player, &filter),
                 };
                 let answer = ask(s, question, Shown::Now, |_, answer| match answer {
                     GameAction::ChooseObjects { objects, .. } => match objects.as_slice() {

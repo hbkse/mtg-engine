@@ -83,6 +83,12 @@ fn sacrifices_of(s: &GameState, id: ObjectId) -> Option<Sacrifices> {
         })
 }
 
+/// What the entering permanent `id` says it sacrifices ("creatures").
+pub(crate) fn wanted(s: &GameState, id: ObjectId) -> Option<crate::state::Wanted> {
+    let filter = sacrifices_of(s, id)?.filter;
+    crate::engine::zones::wanted_for(s, id, s.object(id)?.controller, &filter)
+}
+
 /// Rule 702.82a: what the entering permanent `id` could sacrifice to its
 /// devour ability (permanents its controller controls with the quality,
 /// other than itself), or `None` if it has no devour ability. Rule 614.12:

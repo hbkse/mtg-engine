@@ -222,7 +222,7 @@ fn target_descriptions_say_every_quality() {
                 .subtype("Aura")
                 .attached_to_permanent()
         ),
-        "target Aura permanent attached to a permanent"
+        "target Aura attached to a permanent"
     );
     assert_eq!(
         target(
@@ -288,7 +288,7 @@ fn target_descriptions_say_what_a_filter_excepts() {
                     .with_keyword(Keyword::Flying)
             )
         ),
-        "creatures that aren't creatures with flying you control"
+        "creatures that aren't creatures you control with flying"
     );
     // Counters and names have words (Heartless Act, Ebondeath).
     assert_eq!(

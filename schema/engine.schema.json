@@ -12132,6 +12132,17 @@
                   "items": {
                     "$ref": "#/$defs/ObjectId"
                   }
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -12282,6 +12293,17 @@
                 "becoming_attached": {
                   "description": "\"As this becomes attached to a creature, choose a [object]\"\n(rule 701.3a), not as it enters.",
                   "type": "boolean"
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -12328,6 +12350,17 @@
                   "type": "integer",
                   "format": "uint32",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -12360,6 +12393,17 @@
                   "items": {
                     "$ref": "#/$defs/ObjectId"
                   }
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -12435,6 +12479,17 @@
                 },
                 "optional": {
                   "type": "boolean"
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -23430,6 +23485,28 @@
                       "type": "null"
                     }
                   ]
+                },
+                "sacrifice": {
+                  "description": "What the text calls the permanents that may be sacrificed, if any\nmay, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "discard": {
+                  "description": "What it calls the cards that may be discarded, if any may.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -23469,6 +23546,17 @@
                   "anyOf": [
                     {
                       "$ref": "#/$defs/Effect"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
                     },
                     {
                       "type": "null"
@@ -23581,6 +23669,17 @@
                       "type": "null"
                     }
                   ]
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -23666,6 +23765,17 @@
                   "items": {
                     "$ref": "#/$defs/ObjectId"
                   }
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -23757,6 +23867,33 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/$defs/ObjectId"
+                  }
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max": {
+                  "description": "How many more may be cast (\"up to two\"); none: any number.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "together": {
+                  "description": "\"With total mana value N or less\": of those still to be cast.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Together"
                   }
                 }
               },
@@ -23851,6 +23988,17 @@
                   "type": "integer",
                   "format": "uint",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -24046,6 +24194,17 @@
                 },
                 "cast_only": {
                   "type": "boolean"
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -24116,6 +24275,17 @@
                 "chosen_for": {
                   "description": "What it's chosen for, when the question says so.",
                   "$ref": "#/$defs/ChosenFor"
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -24257,6 +24427,17 @@
                 "reveals": {
                   "description": "The chosen cards are revealed to every player (rule 701.20a)\nbefore they go to `destination`.",
                   "type": "boolean"
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -24307,6 +24488,17 @@
                   "type": "integer",
                   "format": "uint32",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -24454,6 +24646,17 @@
                   "type": "integer",
                   "format": "uint",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -25235,6 +25438,17 @@
                   "type": "integer",
                   "format": "uint32",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -25269,6 +25483,17 @@
                   "type": "integer",
                   "format": "uint32",
                   "minimum": 0
+                },
+                "wanted": {
+                  "description": "What the text calls the candidates, for the question's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -25725,6 +25950,17 @@
                 "any_number_of_times": {
                   "description": "Rule 118.12: the cost may be paid any number of times; the payment\nsays how many (`Payment::times`, at least one: declining is no\npayment), and that many is X for what follows.",
                   "type": "boolean"
+                },
+                "wanted": {
+                  "description": "What the text calls the permanents of `sacrifice`, for the\nquestion's words.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Wanted"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -55799,6 +56035,27 @@
         }
       ],
       "description": "What an amount counts the votes for."
+    },
+    "Wanted": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "$ref": "#/$defs/ObjectFilter"
+        },
+        "you": {
+          "$ref": "#/$defs/PlayerId",
+          "description": "Who \"you\" is in it (rule 109.5), who may not be the player choosing."
+        },
+        "any_number": {
+          "type": "boolean",
+          "description": "\"Any number of\" them (rule 107.1c), where the question's own number\nis as many as there are."
+        }
+      },
+      "required": [
+        "filter",
+        "you"
+      ],
+      "description": "What a spell's, ability's or cost's text calls the objects a question\nchooses among (\"a creature\", \"basic land cards\"). The question lists the\nones there are, which doesn't say it: with only creatures to sacrifice\nfor \"sacrifice a permanent\", or the other way around, the words would be\nwrong. Only for the words (`queries::pending_description`): the\ncandidates are the legal answers."
     },
     "WhichAbilities": {
       "oneOf": [

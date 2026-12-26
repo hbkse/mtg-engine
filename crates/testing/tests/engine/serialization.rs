@@ -1670,6 +1670,7 @@ fn cost_shapes_saved_before_collect_evidence_still_load() {
         exile: vec![],
         sacrifice: vec![],
         sacrifice_count: 1,
+        wanted: None,
         perform: vec![],
         discard: 0,
         x_color: None,
@@ -2854,6 +2855,7 @@ fn outside_the_game_saved_before_destinations_still_load() {
             to: mtg_engine::effect::CardDestination::Hand,
             objects: vec![],
             remaining: 1,
+            wanted: None,
         }
     );
 }

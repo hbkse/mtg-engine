@@ -4495,7 +4495,7 @@ fn a_cost_sacrifices_several_and_has_an_opponent_draw() {
         )
     };
     let words = queries::pending_description(&s).unwrap().text;
-    assert!(words.contains("sacrifice 2 of"), "{words}");
+    assert!(words.contains("sacrifice 2 creatures"), "{words}");
     assert!(words.contains("draws 3 cards"), "{words}");
     assert!(paying(&bears[..1]).is_err(), "one isn't two");
     assert!(paying(&[bears[0], bears[0]]).is_err(), "nor twice the same");

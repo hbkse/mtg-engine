@@ -2221,6 +2221,67 @@ pub(super) fn creature_types(card: &crate::card::CardDefinition) -> Vec<&'static
     types
 }
 
+impl ResolutionContext {
+    /// What a question asked while following these instructions calls the
+    /// objects it chooses among: `filter`, in which `you` is "you", with
+    /// its numbers as they are now (rule 608.2h). The objects it names by
+    /// id have no words, and the player asked may not know them.
+    pub(crate) fn wanted(
+        &self,
+        s: &GameState,
+        filter: &ObjectFilter,
+        you: PlayerId,
+    ) -> Option<crate::state::Wanted> {
+        struct NoIds;
+        impl crate::walk::Visitor for NoIds {
+            fn filter(&mut self, f: &mut ObjectFilter) -> bool {
+                f.all.retain(|p| match p {
+                    Predicate::ObjectIn(_) => false,
+                    Predicate::Not(p) => !matches!(**p, Predicate::ObjectIn(_)),
+                    _ => true,
+                });
+                true
+            }
+        }
+        let mut filter = self.capture(s, filter);
+        crate::walk::Walk::walk(&mut filter, &mut NoIds);
+        Some(crate::state::Wanted {
+            filter,
+            you,
+            any_number: false,
+        })
+    }
+
+    /// `wanted` for "any number of" what `filter` describes, when
+    /// `any_number`.
+    pub(crate) fn wanted_number(
+        &self,
+        s: &GameState,
+        filter: &ObjectFilter,
+        you: PlayerId,
+        any_number: bool,
+    ) -> Option<crate::state::Wanted> {
+        self.wanted(s, filter, you)
+            .map(|wanted| crate::state::Wanted {
+                any_number,
+                ..wanted
+            })
+    }
+
+    /// `wanted` for the objects an instruction names, when it describes
+    /// them.
+    pub(crate) fn wanted_among(
+        &self,
+        s: &GameState,
+        what: &Objects,
+    ) -> Option<crate::state::Wanted> {
+        match what {
+            Objects::Matching(filter) => self.wanted(s, filter, self.controller),
+            _ => None,
+        }
+    }
+}
+
 pub(super) fn matching(
     s: &GameState,
     ctx: &ResolutionContext,

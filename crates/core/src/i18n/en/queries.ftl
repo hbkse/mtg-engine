@@ -181,10 +181,6 @@ cost-choice-exile-any-number = exile any number of { $what }
 cost-choice-with-condition = { $cost } { $condition }
 cost-choice-with-total-mana-value = { $cost } with total mana value { $value }
 cost-choice-sacrifice = sacrifice { $what }
-cost-choice-sacrifice-some-of-these = sacrifice { $count ->
-    [one] one
-   *[other] { $count }
-} of these permanents
 cost-choice-sacrifice-exactly = sacrifice { $count } { $what }
 cost-choice-sacrifice-at-least = sacrifice { $count } or more { $what }
 cost-choice-sacrifice-or-pay = sacrifice { $what } or pay { $mana }
@@ -218,12 +214,12 @@ cost-choice-reveal = reveal { $what } from your hand
 cost-choice-reveal-count = reveal { $count } { $what } from your hand
 cost-choice-reveal-count-sharing-a-color = reveal { $count } { $what } from your hand that share a color
 cost-choice-exile = exile { $what }
-cost-choice-exile-or-pay = exile { $count } × { $what } or pay { $mana }
+cost-choice-exile-or-pay = exile { $what } or pay { $mana }
 cost-choice-discard-or-pay = discard { $what } or pay { $mana }
 cost-choice-discard-or-life = discard { $what } or pay { $life } life
 cost-choice-sacrifice-or-discard = sacrifice { $sacrifice } or discard { $discard }
-cost-choice-behold = behold { $count } { $what }
-cost-choice-behold-and-exile = behold { $count } { $what } and exile it
+cost-choice-behold = behold { $what }
+cost-choice-behold-and-exile = behold { $what } and exile it
 cost-choice-forage = forage: exile three cards from your graveyard or sacrifice a Food
 cost-choice-forage-or-pay = forage (exile three cards from your graveyard or sacrifice a Food) or pay { $mana }
 cost-choice-collect-evidence = collect evidence { $count }: exile cards with total mana value { $count } or more from your graveyard

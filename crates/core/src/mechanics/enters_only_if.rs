@@ -128,6 +128,7 @@ pub(crate) fn ask(s: &mut GameState, entering: &EnteringChoice) -> Entry {
     let Some(player) = s.object(id).map(|o| o.controller) else {
         return Entry::TurnedAway;
     };
+    let wanted = zones::wanted_for(s, id, player, &filter);
     let candidates: Vec<ObjectId> = match action {
         // Rules 701.21a / 101.2: permanents they control that can be.
         EntryAction::Sacrifice => crate::engine::targets::matching_objects(
@@ -187,6 +188,7 @@ pub(crate) fn ask(s: &mut GameState, entering: &EnteringChoice) -> Entry {
             candidates,
             count,
             optional,
+            wanted,
         });
         return Entry::Asked;
     }

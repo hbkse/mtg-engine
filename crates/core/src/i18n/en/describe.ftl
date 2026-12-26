@@ -150,6 +150,11 @@ noun-object = { $count ->
     [one] object
    *[other] objects
 }
+# Rule 609.7a: a source of damage ("a red source").
+noun-source = { $count ->
+    [one] source
+   *[other] sources
+}
 noun-token = { $count ->
     [one] token
    *[other] tokens
@@ -158,7 +163,60 @@ noun-token = { $count ->
 # and/or Vehicles").
 noun-subtype = { $count ->
     [one] { $subtype }
-   *[other] { $subtype }s
+   *[other] { $subtype ->
+        [Ally] Allies
+        [Army] Armies
+        [Astartes] Astartes
+        [Aurochs] Aurochs
+        [Class] Classes
+        [Custodes] Custodes
+        [Cyberman] Cybermen
+        [Cyclops] Cyclopes
+        [Dauthi] Dauthi
+        [Dwarf] Dwarves
+        [Eldrazi] Eldrazi
+        [Elf] Elves
+        [Elk] Elk
+        [Equipment] Equipment
+        [Ferengi] Ferengi
+        [Fish] Fish
+        [Fox] Foxes
+        [Fungus] Fungi
+        [Harpy] Harpies
+        [Hero] Heroes
+        [Homunculus] Homunculi
+        [Jellyfish] Jellyfish
+        [Kavu] Kavu
+        [Kithkin] Kithkin
+        [Kor] Kor
+        [Leech] Leeches
+        [Locus] Loci
+        [Mercenary] Mercenaries
+        [Merfolk] Merfolk
+        [Moonfolk] Moonfolk
+        [Mouse] Mice
+        [Myr] Myr
+        [Nautilus] Nautiluses
+        [Octopus] Octopuses
+        [Ox] Oxen
+        [Phoenix] Phoenixes
+        [Plains] Plains
+        [Platypus] Platypuses
+        [Samurai] Samurai
+        [Sheep] Sheep
+        [Soltari] Soltari
+        [Sphinx] Sphinxes
+        [Spy] Spies
+        [Starfish] Starfish
+        [Thalakos] Thalakos
+        [Treefolk] Treefolk
+        [Vedalken] Vedalken
+        [Walrus] Walruses
+        [Werewolf] Werewolves
+        [Wolf] Wolves
+        [Xindi] Xindi
+       *[other] { $subtype }s
+    }
 }
 # Card types before the noun ("creature card", "artifact creature token").
 filter-typed-noun = { $types } { $noun }
@@ -173,6 +231,17 @@ filter-tapped = tapped { $noun }
 filter-unblocked = unblocked { $noun }
 filter-blocked = blocked { $noun }
 filter-attacking = attacking { $noun }
+filter-nonattacking = nonattacking { $noun }
+# Rule 110.4: a card or spell of a permanent type ("permanent card").
+filter-permanent = permanent { $noun }
+filter-face-down = face-down { $noun }
+filter-face-up = face-up { $noun }
+filter-multicolored = multicolored { $noun }
+filter-monocolored = monocolored { $noun }
+filter-exactly-colors = { $count ->
+    [one] { $noun } that's exactly { $colors } colors
+   *[other] { $noun } that are exactly { $colors } colors
+}
 # $kind is a card type, singular ("noncreature").
 non-type = non{ $kind }
 non-color = non{ $color }
@@ -202,7 +271,36 @@ filter-mana-value-even = { $noun } with even mana value
 filter-mana-value-range = { $noun } with mana value { $min } to { $max }
 filter-mana-value-at-most = { $noun } with mana value { $value } or less
 filter-mana-value-at-least = { $noun } with mana value { $value } or greater
+filter-power = { $noun } with power { $value }
+filter-power-range = { $noun } with power { $min } to { $max }
+filter-power-at-most = { $noun } with power { $value } or less
 filter-power-at-least = { $noun } with power { $value } or greater
+filter-toughness = { $noun } with toughness { $value }
+filter-toughness-range = { $noun } with toughness { $min } to { $max }
+filter-toughness-at-most = { $noun } with toughness { $value } or less
+filter-toughness-at-least = { $noun } with toughness { $value } or greater
+filter-greatest-power = { $count ->
+    [one] { $noun } with the greatest power among creatures its controller controls
+   *[other] { $noun } with the greatest power among creatures their controllers control
+}
+# $among: a filter in the plural ("creatures").
+filter-greatest-mana-value = { $count ->
+    [one] { $noun } with the greatest mana value among { $among } its controller controls
+   *[other] { $noun } with the greatest mana value among { $among } their controllers control
+}
+filter-commander = { $count ->
+    [one] { $noun } that's a commander
+   *[other] { $noun } that are commanders
+}
+filter-with-that-name = { $noun } with that name
+filter-of-the-chosen-color = { $noun } of the chosen color
+filter-of-the-chosen-type = { $noun } of the chosen type
+filter-that-player-controls = { $noun } that player controls
+filter-defending-player-controls = { $noun } defending player controls
+# After who controls it ("a land you control that you don't own").
+filter-you-dont-own = { $noun } that you don't own
+filter-you-own = { $noun } you own
+filter-opponent-owns = { $noun } an opponent owns
 filter-you-control = { $noun } you control
 filter-you-dont-control = { $noun } you don't control
 # What a filter leaves out ("permanent that isn't a basic land",
@@ -211,6 +309,12 @@ filter-you-dont-control = { $noun } you don't control
 filter-except = { $count ->
     [one] { $noun } that isn't { $what }
    *[other] { $noun } that aren't { $what }
+}
+# One of several qualities besides its types ("creature card that's a card
+# with power 6 or greater or a card with toughness 6 or greater").
+filter-that-is = { $count ->
+    [one] { $noun } that's { $what }
+   *[other] { $noun } that are { $what }
 }
 # An exception whose quality has no words yet: only said to be there.
 filter-except-unsaid = { $noun } (with exceptions)
@@ -245,6 +349,12 @@ filter-opponent-controls = { $count ->
 filter-in-your-graveyard = { $noun } in your graveyard
 filter-in-your-library = { $noun } in your library
 filter-in-your-hand = { $noun } in your hand
+filter-in-an-opponents-graveyard = { $noun } in an opponent's graveyard
+filter-in-an-opponents-library = { $noun } in an opponent's library
+filter-in-an-opponents-hand = { $noun } in an opponent's hand
+filter-in-that-players-graveyard = { $noun } in that player's graveyard
+filter-in-that-players-library = { $noun } in that player's library
+filter-in-that-players-hand = { $noun } in that player's hand
 filter-in-a-graveyard = { $count ->
     [one] { $noun } in a graveyard
    *[other] { $noun } in graveyards

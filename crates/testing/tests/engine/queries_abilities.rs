@@ -121,7 +121,7 @@ fn a_tap_cost_beside_tap_symbol_does_not_list_the_source() {
     let tap = &activated(&list).costs[0];
     assert_eq!(tap.candidates.len(), 10);
     assert!(!tap.candidates.contains(&lathril));
-    assert_eq!(tap.description, "tap 10 untapped Elf permanent you control");
+    assert_eq!(tap.description, "tap 10 untapped Elves you control");
 }
 
 #[test]

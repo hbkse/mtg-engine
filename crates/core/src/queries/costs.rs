@@ -3,7 +3,8 @@
 //! entries in `Payment.additional`.
 
 use super::describe::{
-    describe_filter, describe_filter_a, describe_filter_plural, describe_together, untapped_filter,
+    HowMany, describe_counted, describe_filter, describe_filter_a, describe_filter_plural,
+    describe_qualities, describe_quality_a, describe_together, untapped_filter,
     untapped_filter_plural,
 };
 use crate::ability::{Ability, Cost, TapCost};
@@ -874,7 +875,7 @@ fn listed_cost_choices(
             .candidates(mine_on_battlefield(matching(filter), false)),
             Cost::BeholdOrPay { filter, mana } => CostChoice::new(
                 K::BeholdOrPay,
-                tr!("cost-choice-behold-or-pay", what = describe_filter_a(filter), mana = mana.to_string()),
+                tr!("cost-choice-behold-or-pay", what = describe_quality_a(filter), mana = mana.to_string()),
             )
             .count(1)
             .mana(mana)
@@ -946,10 +947,12 @@ fn listed_cost_choices(
                     tr!(
                         "cost-choice-tap-sharing-a-creature-type",
                         count = *count,
-                        what = untapped_filter(filter)
+                        what = untapped_filter_plural(filter)
                     )
+                } else if *count == 1 {
+                    tr!("cost-choice-tap", count = 1, what = untapped_filter(filter))
                 } else {
-                    tr!("cost-choice-tap", count = *count, what = untapped_filter(filter))
+                    tr!("cost-choice-tap", count = *count, what = untapped_filter_plural(filter))
                 },
             )
             .count(*count)
@@ -1112,7 +1115,7 @@ fn listed_cost_choices(
             }
             Cost::TapXMatching(filter) => CostChoice::new(
                 K::TapX,
-                tr!("cost-choice-tap-x", what = untapped_filter(filter)),
+                tr!("cost-choice-tap-x", what = untapped_filter_plural(filter)),
             )
             .candidates(mine_on_battlefield(matching(filter), true)),
             // Rules 118.3 / 601.2b: "tap any number of untapped [filter]".
@@ -1235,8 +1238,7 @@ fn listed_cost_choices(
                 K::ExileOrPay,
                 tr!(
                     "cost-choice-exile-or-pay",
-                    count = *count,
-                    what = describe_filter(filter),
+                    what = describe_counted(filter, HowMany::Exactly(*count as usize), false),
                     mana = mana.to_string()
                 ),
             )
@@ -1292,9 +1294,9 @@ fn listed_cost_choices(
             } => CostChoice::new(
                 K::Behold,
                 if *exile {
-                    tr!("cost-choice-behold-and-exile", count = *count, what = describe_filter(filter))
+                    tr!("cost-choice-behold-and-exile", what = describe_qualities(filter, *count))
                 } else {
-                    tr!("cost-choice-behold", count = *count, what = describe_filter(filter))
+                    tr!("cost-choice-behold", what = describe_qualities(filter, *count))
                 },
             )
             .count(*count as usize)

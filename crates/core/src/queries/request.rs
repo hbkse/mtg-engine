@@ -932,7 +932,7 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
             optional,
             ..
         } => exactly(candidates, *count).or_none(*optional),
-        C::TapAnyNumber { candidates } => any_number(candidates),
+        C::TapAnyNumber { candidates, .. } => any_number(candidates),
         C::CastCopy { copy, .. } => play(&[*copy], &[]),
         C::CastOneOfCopies { copies, .. } => play(copies, &[]),
         C::CastAnyOf { cards, lands, .. } => play(cards, lands),
@@ -950,7 +950,9 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
             may_decline: *optional
                 || cast_if_able(state, *card, *land, mana_from.as_ref()) != IfAble::Must,
         },
-        C::Untap { candidates, max } => between(candidates, 0, *max),
+        C::Untap {
+            candidates, max, ..
+        } => between(candidates, 0, *max),
         C::NewTargets {
             specs,
             current,
@@ -1166,6 +1168,7 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
             sacrifice_count,
             discard,
             any_number_of_times,
+            wanted,
             ..
         } => {
             use CostChoiceKind as K;
@@ -1191,13 +1194,12 @@ fn asked_by_effect(state: &GameState, player: PlayerId, choice: &EffectChoice) -
                 );
             }
             if !sacrifice.is_empty() {
-                let words = tr!(
-                    "cost-choice-sacrifice-some-of-these",
-                    count = *sacrifice_count
-                );
+                let count = *sacrifice_count as usize;
+                let what = super::decision_words::to_sacrifice(state, player, wanted, count);
+                let words = tr!("decision-pay-part-sacrifice", permanent = what);
                 costs.push(
                     CostChoice::new(K::Sacrifice, words)
-                        .count(*sacrifice_count as usize)
+                        .count(count)
                         .candidates(sacrifice.clone()),
                 );
             }

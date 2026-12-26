@@ -432,6 +432,7 @@ pub(crate) fn step(
                             counter: None,
                             counter_removed: false,
                             chosen_for: ChosenFor::Vote { voter: p, secretly },
+                            wanted: None,
                         },
                     ));
                 }

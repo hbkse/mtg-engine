@@ -3006,6 +3006,7 @@ fn choose_for_replacement(
         counter: None,
         counter_removed: false,
         chosen_for: crate::state::ChosenFor::Nothing,
+        wanted: ctx.wanted(s, among, player),
     };
     ask(
         s,
@@ -4367,6 +4368,7 @@ pub(super) fn step(
                                     counter: None,
                                     counter_removed: false,
                                     chosen_for: crate::state::ChosenFor::Secretly,
+                                    wanted: bound.wanted(s, filter, bound.controller),
                                 },
                             };
                             let answer = ask(s, question, Shown::Now, |_, answer| match answer {
@@ -4536,6 +4538,7 @@ pub(super) fn step(
                             source,
                             candidates,
                             amount: n,
+                            wanted: ctx.wanted_among(s, among),
                         },
                     };
                 }
@@ -4563,6 +4566,7 @@ pub(super) fn step(
                             candidates,
                             counter: counter.clone(),
                             count: n,
+                            wanted: ctx.wanted(s, among, ctx.controller),
                         },
                     };
                 }
@@ -5065,6 +5069,7 @@ pub(super) fn step(
                         optional: false,
                         then: None,
                         otherwise: None,
+                        wanted: ctx.wanted(s, filter, p),
                     },
                 };
             }
@@ -5228,6 +5233,7 @@ pub(super) fn step(
                         to: *to,
                         objects,
                         remaining: (*count).max(1),
+                        wanted: ctx.wanted(s, filter, player),
                     },
                 };
             }
@@ -5719,6 +5725,7 @@ pub(super) fn step(
                 choice: EffectChoice::Untap {
                     candidates,
                     max: *max as usize,
+                    wanted: ctx.wanted(s, filter, ctx.controller),
                 },
             };
         }
@@ -7881,6 +7888,8 @@ pub(super) fn step(
                 .min()
                 .unwrap_or(usize::MAX);
             let all = *min == u32::MAX;
+            // Rule 107.1c.
+            let any_number = *min == 0 && *max == u32::MAX && cap == usize::MAX;
             // Rules 608.2d / 609.3 / 101.4: "a [card] and a [card]": no more
             // than can meet the descriptions together (a largest matching),
             // so there is always an answer.
@@ -7946,6 +7955,7 @@ pub(super) fn step(
                     together,
                     shuffles,
                     reveals,
+                    wanted: ctx.wanted_number(s, filter, chooser, any_number),
                 },
             };
         }
@@ -7959,7 +7969,10 @@ pub(super) fn step(
             // Rule 701.23a: the searching player looks at their whole
             // library; rule 608.2h: "up to N" is computed now.
             let chooser = ctx.that_player.unwrap_or(ctx.controller);
-            let max = amount(s, ctx, max).max(0) as usize;
+            let max = amount(s, ctx, max);
+            // Rule 107.1c.
+            let any_number = max == i32::MAX;
+            let max = max.max(0) as usize;
             // Rule 701.24a: "then shuffle", unless the card shuffles once
             // after several searches.
             let rest = if *shuffle {
@@ -8032,6 +8045,7 @@ pub(super) fn step(
                     together: together.clone(),
                     shuffles: None,
                     reveals: reveals_chosen(destination, filter, together),
+                    wanted: ctx.wanted_number(s, filter, chooser, any_number),
                 },
             };
         }
@@ -8110,6 +8124,7 @@ pub(super) fn step(
                         together: fixed_together(s, ctx, &choice.together),
                         shuffles: None,
                         reveals: false,
+                        wanted: ctx.wanted_number(s, &choice.filter, p, true),
                     },
                 };
             }
@@ -8251,7 +8266,12 @@ pub(super) fn step(
                 return Progress::Continue;
             };
             // Rule 608.2d: a number the text defines, computed now.
-            let count = &(amount(s, ctx, count).max(0) as u32);
+            let count = amount(s, ctx, count);
+            // Rule 107.1c, unless something else says how many.
+            let any_number = *up_to
+                && count == i32::MAX
+                && !together.iter().any(|t| matches!(t, Together::AtMost(_)));
+            let count = &(count.max(0) as u32);
             let mut candidates = matching(s, ctx, filter);
             // Rules 608.2d / 701.21a: chosen to be sacrificed ("sacrifice any
             // number of permanents"), so not one that can't be.
@@ -8334,6 +8354,7 @@ pub(super) fn step(
                     counter: None,
                     counter_removed: false,
                     chosen_for: crate::state::ChosenFor::Nothing,
+                    wanted: ctx.wanted_number(s, filter, ctx.controller, any_number),
                 },
             };
         }
@@ -8359,6 +8380,7 @@ pub(super) fn step(
                     counter: None,
                     counter_removed: false,
                     chosen_for: crate::state::ChosenFor::Nothing,
+                    wanted: ctx.wanted_among(s, what),
                 },
             };
         }
@@ -8479,6 +8501,7 @@ pub(super) fn step(
                             counter: Some(counter.clone()),
                             counter_removed: false,
                             chosen_for: crate::state::ChosenFor::Nothing,
+                            wanted: None,
                         },
                     };
                 }
@@ -8693,6 +8716,7 @@ pub(super) fn step(
                     discard: 0,
                     x_color: None,
                     any_number_of_times: false,
+                    wanted: None,
                 },
                 // Rules 107.1c / 107.3: an X paid only with this color.
                 ResolutionCost::AnyAmountOf(color) => EffectChoice::PayCost {
@@ -8712,6 +8736,7 @@ pub(super) fn step(
                     discard: 0,
                     x_color: Some(*color),
                     any_number_of_times: false,
+                    wanted: None,
                 },
                 // Rule 118.12: the cost, as many times as the payer says.
                 ResolutionCost::ManaAnyNumberOfTimes(mana) => EffectChoice::PayCost {
@@ -8729,6 +8754,7 @@ pub(super) fn step(
                     discard: 0,
                     x_color: None,
                     any_number_of_times: true,
+                    wanted: None,
                 },
                 // Rules 118.12 / 118.3: mana and cards from the graveyard,
                 // paid together; too few cards there can't pay it.
@@ -8754,6 +8780,7 @@ pub(super) fn step(
                         discard: 0,
                         x_color: None,
                         any_number_of_times: false,
+                        wanted: None,
                     }
                 }
                 // Rules 118.12 / 118.3 / 701.21a: mana and a permanent the
@@ -8789,6 +8816,7 @@ pub(super) fn step(
                         discard: 0,
                         x_color: None,
                         any_number_of_times: false,
+                        wanted: ctx.wanted(s, f, ctx.controller),
                     }
                 }
                 // Rule 118.12: generic mana computed now (608.2h).
@@ -8815,6 +8843,7 @@ pub(super) fn step(
                         discard: 0,
                         x_color: None,
                         any_number_of_times: false,
+                        wanted: None,
                     }
                 }
                 // Rules 118.12 / 202.1: an object's mana cost, reduced by
@@ -8867,6 +8896,7 @@ pub(super) fn step(
                         discard: 0,
                         x_color: None,
                         any_number_of_times: false,
+                        wanted: None,
                     }
                 }
                 // Rules 118.12 / 701.9a: a matching card in hand, if any.
@@ -8890,6 +8920,8 @@ pub(super) fn step(
                         candidates,
                         then: then.clone(),
                         otherwise: otherwise.clone(),
+                        sacrifice: None,
+                        discard: ctx.wanted(s, f, p),
                     }
                 }
                 // Rule 119.4: life equal to an amount computed now.
@@ -8908,6 +8940,7 @@ pub(super) fn step(
                     discard: 0,
                     x_color: None,
                     any_number_of_times: false,
+                    wanted: None,
                 },
                 // Rules 701.9b / 118.3: a random discard needs the cards.
                 ResolutionCost::DiscardAtRandom { count }
@@ -9075,6 +9108,7 @@ pub(super) fn step(
                     discard: 0,
                     x_color: None,
                     any_number_of_times: false,
+                    wanted: None,
                 },
                 ResolutionCost::Discard { count } => {
                     if s.player(p).hand.len() < *count as usize {
@@ -9115,6 +9149,8 @@ pub(super) fn step(
                         candidates,
                         then: then.clone(),
                         otherwise: otherwise.clone(),
+                        sacrifice: ctx.wanted(s, sacrifice, ctx.controller),
+                        discard: ctx.wanted(s, discard, p),
                     }
                 }
                 // Rule 701.4a: with nothing to behold, it can't be done.
@@ -9130,6 +9166,7 @@ pub(super) fn step(
                         candidates,
                         then: then.clone(),
                         otherwise: otherwise.clone(),
+                        wanted: ctx.wanted(s, f, p),
                     }
                 }
                 // Rules 701.61a / 118.12a / 118.3: the ways the payer can
@@ -9207,6 +9244,7 @@ pub(super) fn step(
                         discard: 0,
                         x_color: None,
                         any_number_of_times: false,
+                        wanted: None,
                     }
                 }
                 ResolutionCost::Sacrifice { filter: f }
@@ -9234,6 +9272,7 @@ pub(super) fn step(
                         optional: true,
                         then: then.clone(),
                         otherwise: otherwise.clone(),
+                        wanted: ctx.wanted(s, f, ctx.controller),
                     }
                 }
             };
@@ -9279,6 +9318,7 @@ pub(super) fn step(
                             until: *until,
                             free: *free,
                             cast_only: *cast_only,
+                            wanted: ctx.wanted_among(s, what),
                         },
                     };
                 }
@@ -10487,6 +10527,7 @@ pub(super) fn step(
                     counter: Some(counter.clone()),
                     counter_removed: *remove,
                     chosen_for: crate::state::ChosenFor::Nothing,
+                    wanted: ctx.wanted_number(s, filter, ctx.controller, true),
                 },
             };
         }
@@ -11615,6 +11656,7 @@ pub(super) fn step(
                         counter_removed: false,
                         chosen_for: crate::state::ChosenFor::Nothing,
                         counter: None,
+                        wanted: None,
                     },
                 };
                 let chosen = ask(s, question, Shown::Now, |_, answer| match answer {
@@ -12225,6 +12267,7 @@ pub(super) fn step(
                     counter: None,
                     counter_removed: false,
                     chosen_for: crate::state::ChosenFor::RingBearer,
+                    wanted: None,
                 },
             };
         }
@@ -12358,7 +12401,10 @@ pub(super) fn step(
             if !candidates.is_empty() {
                 return Progress::Pause {
                     player: ctx.controller,
-                    choice: EffectChoice::TapAnyNumber { candidates },
+                    choice: EffectChoice::TapAnyNumber {
+                        candidates,
+                        wanted: ctx.wanted(s, filter, ctx.controller),
+                    },
                 };
             }
         }
@@ -12607,6 +12653,9 @@ pub(super) fn step(
                         cards: vec![],
                         free: false,
                         lands: vec![card],
+                        wanted: None,
+                        max: None,
+                        together: vec![],
                     },
                 };
             }
@@ -12646,6 +12695,7 @@ pub(super) fn step(
                         counter: None,
                         counter_removed: false,
                         chosen_for: crate::state::ChosenFor::Nothing,
+                        wanted: ctx.wanted_among(s, what),
                     },
                 };
             }
@@ -13079,6 +13129,11 @@ pub(super) fn step(
                 .copied()
                 .filter(|id| cards.contains(id) || lands.contains(id))
                 .collect();
+            let wanted = spells
+                .as_ref()
+                .and_then(|f| ctx.wanted(s, f, ctx.controller));
+            let total = max_total
+                .map(|n| crate::target::Together::TotalManaValueAtMost(Amount::Fixed(n as i32)));
             queue.push_front(Effect::CastAnyNumber {
                 what: Objects::LastChosen,
                 free: *free,
@@ -13094,6 +13149,9 @@ pub(super) fn step(
                     cards,
                     free: *free,
                     lands,
+                    wanted,
+                    max: *max,
+                    together: total.into_iter().collect(),
                 },
             };
         }
@@ -14280,6 +14338,7 @@ fn search_with_outside_game(
                 different_names,
                 chooser,
                 to_hand,
+                wanted: ctx.wanted(s, filter, player),
             },
         },
         _ => {
@@ -14484,6 +14543,7 @@ fn all_parts(
     let mut discard = 0;
     let mut sacrifice: Option<Vec<ObjectId>> = None;
     let mut sacrifice_count = 1;
+    let mut wanted = None;
     let mut perform = vec![];
     // The payer is "that player" to the whole cost.
     let mut payer_ctx = ctx.clone();
@@ -14513,11 +14573,13 @@ fn all_parts(
             ResolutionCost::Discard { count } => discard += *count,
             ResolutionCost::Sacrifice { filter } if sacrifice.is_none() => {
                 sacrifice = Some(to_sacrifice(filter));
+                wanted = ctx.wanted(s, filter, ctx.controller);
             }
             // Rule 701.21a: that many different permanents.
             ResolutionCost::SacrificeSeveral { filter, count } if sacrifice.is_none() => {
                 if *count > 0 {
                     sacrifice = Some(to_sacrifice(filter));
+                    wanted = ctx.wanted(s, filter, ctx.controller);
                     sacrifice_count = *count;
                 }
             }
@@ -14556,6 +14618,7 @@ fn all_parts(
         discard,
         x_color: None,
         any_number_of_times: false,
+        wanted,
     })
 }
 

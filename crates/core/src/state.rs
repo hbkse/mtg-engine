@@ -215,6 +215,9 @@ pub enum Decision {
         player: PlayerId,
         object: ObjectId,
         candidates: Vec<ObjectId>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rules 614.10 / 614.10b: `player` may skip `step` (which is about to
     /// begin) because of `source`'s ability: answer `ChooseOption` 1 to
@@ -267,6 +270,9 @@ pub enum Decision {
         /// (rule 701.3a), not as it enters.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         becoming_attached: bool,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 614.13: "as this enters, exile any number of ...": answer with
     /// `ChooseObjects` naming any of `candidates` (none included), at most
@@ -281,6 +287,9 @@ pub enum Decision {
         /// more than there are candidates, 609.3).
         #[serde(default, skip_serializing_if = "is_zero_u32")]
         min: u32,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rules 614.1c / 614.13 / 702.82a: "as this enters, sacrifice any
     /// number of [permanents]" and devour: answer with `ChooseObjects`
@@ -289,6 +298,9 @@ pub enum Decision {
         player: PlayerId,
         object: ObjectId,
         candidates: Vec<ObjectId>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 702.38a: amplify: "as this enters, reveal any number of cards
     /// from your hand that share a creature type with it": answer with
@@ -311,6 +323,9 @@ pub enum Decision {
         count: u32,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         optional: bool,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 614.12a: choose one of `candidates` for an entering permanent:
     /// with `chosen_player`, its "chosen player" ("as this enters, choose a
@@ -816,6 +831,23 @@ pub struct ObjectNote {
     pub text: String,
 }
 
+/// What a spell's, ability's or cost's text calls the objects a question
+/// chooses among ("a creature", "basic land cards"). The question lists the
+/// ones there are, which doesn't say it: with only creatures to sacrifice
+/// for "sacrifice a permanent", or the other way around, the words would be
+/// wrong. Only for the words (`queries::pending_description`): the
+/// candidates are the legal answers.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct Wanted {
+    pub filter: crate::target::ObjectFilter,
+    /// Who "you" is in it (rule 109.5), who may not be the player choosing.
+    pub you: PlayerId,
+    /// "Any number of" them (rule 107.1c), where the question's own number
+    /// is as many as there are.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub any_number: bool,
+}
+
 /// What a player is being asked while an effect resolves.
 #[allow(clippy::large_enum_variant)]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
@@ -849,6 +881,13 @@ pub enum EffectChoice {
         candidates: Vec<ObjectId>,
         then: Option<Box<Effect>>,
         otherwise: Option<Box<Effect>>,
+        /// What the text calls the permanents that may be sacrificed, if any
+        /// may, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sacrifice: Option<Wanted>,
+        /// What it calls the cards that may be discarded, if any may.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        discard: Option<Wanted>,
     },
     /// Rule 701.4a: behold one of `candidates` (matching cards in the
     /// player's hand, matching permanents they control), or none to
@@ -858,6 +897,9 @@ pub enum EffectChoice {
         candidates: Vec<ObjectId>,
         then: Option<Box<Effect>>,
         otherwise: Option<Box<Effect>>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rules 701.68a-b: blight `counters`: choose one of `candidates` (the
     /// creatures the player controls that can have the counters) to put
@@ -882,6 +924,9 @@ pub enum EffectChoice {
         then: Option<Box<Effect>>,
         /// Runs if the (optional) sacrifice is declined.
         otherwise: Option<Box<Effect>>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// The card's owner puts it on the top (option 0) or bottom (option 1)
     /// of their library. Answer with `ChooseOption`.
@@ -903,7 +948,12 @@ pub enum EffectChoice {
     MutateOver { card: ObjectId, creature: ObjectId },
     /// Choose any number of `candidates` to tap (rule 107.3f: the number is
     /// X). Answer with `ChooseObjects`.
-    TapAnyNumber { candidates: Vec<ObjectId> },
+    TapAnyNumber {
+        candidates: Vec<ObjectId>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
+    },
     /// Rules 707.12 / 112.1b: cast `copy` (a copy of a card, in the card's
     /// zone) now, answering with `CastSpell` naming it (`free`: without
     /// paying its mana cost), or decline with `ChooseOption` 0.
@@ -931,6 +981,15 @@ pub enum EffectChoice {
         free: bool,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         lands: Vec<ObjectId>,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
+        /// How many more may be cast ("up to two"); none: any number.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<u32>,
+        /// "With total mana value N or less": of those still to be cast.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        together: Vec<crate::target::Together>,
     },
     /// "[Player] casts it [without paying its mana cost] if able": cast
     /// `card` now with `CastSpell` (608.2g), or answer `ChooseOption` 0 if
@@ -974,6 +1033,9 @@ pub enum EffectChoice {
     Untap {
         candidates: Vec<ObjectId>,
         max: usize,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Choose new targets for the spell or ability at stack index `entry`
     /// (rule 115.7 for "change the target", 707.10c for a copy). Answer with
@@ -1060,6 +1122,9 @@ pub enum EffectChoice {
         until: crate::effect::PlayUntil,
         free: bool,
         cast_only: bool,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Choose exactly `count` of `candidates` (or `count` of each permanent
     /// type present, with `per_type`: one with several types is chosen for any
@@ -1091,6 +1156,9 @@ pub enum EffectChoice {
         /// What it's chosen for, when the question says so.
         #[serde(default, skip_serializing_if = "ChosenFor::is_nothing")]
         chosen_for: ChosenFor,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Scry: `looked` are the top cards; choose which go to the bottom, in
     /// order (701.22a): any number of them (107.1c), zero included. The rest stay on top in their current order.
@@ -1125,6 +1193,9 @@ pub enum EffectChoice {
         /// before they go to `destination`.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         reveals: bool,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 400.11b: choose one of the cards `player` owns outside the game
     /// (indexes into their `sideboard`) to put into their hand, or on top
@@ -1143,6 +1214,9 @@ pub enum EffectChoice {
         /// included (1 when only one card comes in).
         #[serde(default = "one_play", skip_serializing_if = "is_one_play")]
         remaining: u32,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 400.11b: `player` may reveal `count` cards they own from outside
     /// the game with different names, one at a time: answer `ChooseOption`
@@ -1186,6 +1260,9 @@ pub enum EffectChoice {
         different_names: bool,
         chooser: PlayerId,
         to_hand: usize,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 608.2d: choose, one at a time, `count` more of the cards
     /// `player` found (`SearchWithOutsideGame`): answer `ChooseOption` with
@@ -1414,6 +1491,9 @@ pub enum EffectChoice {
         source: ObjectId,
         candidates: Vec<ObjectId>,
         amount: u32,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 608.2d: distribute `count` `counter` counters among any number
     /// of `candidates`: answer `ChooseObjects` listing an object once for
@@ -1423,6 +1503,9 @@ pub enum EffectChoice {
         candidates: Vec<ObjectId>,
         counter: crate::object::CounterKind,
         count: u32,
+        /// What the text calls the candidates, for the question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
     /// Rule 106.8: choose which half of a hybrid mana symbol to add, or
     /// (106.1a) which type of mana "one mana of any color" a resolving
@@ -1568,6 +1651,10 @@ pub enum EffectChoice {
         /// payment), and that many is X for what follows.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         any_number_of_times: bool,
+        /// What the text calls the permanents of `sacrifice`, for the
+        /// question's words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        wanted: Option<Wanted>,
     },
 }
 

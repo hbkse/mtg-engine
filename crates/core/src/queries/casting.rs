@@ -291,7 +291,9 @@ fn pending_resolving_cast(state: &GameState) -> Option<ResolvingCast> {
             paying_costs,
             ..
         } => (copies.clone(), !paying_costs, None, vec![]),
-        C::CastAnyOf { cards, free, lands } => (cards.clone(), *free, None, lands.clone()),
+        C::CastAnyOf {
+            cards, free, lands, ..
+        } => (cards.clone(), *free, None, lands.clone()),
         // Every other choice is listed (no `_` arm), so a new one fails to
         // compile here until someone decides whether it lets cards be cast.
         C::Discard { .. }

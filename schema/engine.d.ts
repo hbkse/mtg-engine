@@ -2097,7 +2097,7 @@ type Decision =
     /** The names that may be answered, when the choice is among a list (a card type, a basic land type, or the types an ability lists); empty when any name of the kind may be. */
     options?: string[];
   } }  // Rule 614.12a: "as this enters, choose a ...".
-  | { EnterAsCopy: { player: PlayerId, object: ObjectId, candidates: ObjectId[] } }  // Rules 614.1c / 707.5: "you may have this enter as a copy of ...": answer with `ChooseObjects` naming one of `candidates`, or none to decline.
+  | { EnterAsCopy: { player: PlayerId, object: ObjectId, candidates: ObjectId[], wanted?: Wanted | null } }  // Rules 614.1c / 707.5: "you may have this enter as a copy of ...": answer with `ChooseObjects` naming one of `candidates`, or none to decline.
   | { MaySkipStep: { player: PlayerId, step: Step, source: ObjectId } }  // Rules 614.10 / 614.10b: `player` may skip `step` (which is about to begin) because of `source`'s ability: answer `ChooseOption` 1 to skip it, 0 not to.
   | { UntapStep: {
     player: PlayerId;
@@ -2116,9 +2116,20 @@ type Decision =
     any_number?: boolean;
     /** "As this becomes attached to a creature, choose a [object]" (rule 701.3a), not as it enters. */
     becoming_attached?: boolean;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Rule 614.12a: "as this enters, choose a [object]": answer with `ChooseObjects` naming one of `candidates` (`count` different ones when it's more than 1).
-  | { EnterExiling: { player: PlayerId, object: ObjectId, candidates: ObjectId[], max?: u32 | null, min?: u32 } }  // Rule 614.13: "as this enters, exile any number of ...": answer with `ChooseObjects` naming any of `candidates` (none included), at most `max` of them when it says "up to X".
-  | { EnterSacrificing: { player: PlayerId, object: ObjectId, candidates: ObjectId[] } }  // Rules 614.1c / 614.13 / 702.82a: "as this enters, sacrifice any number of [permanents]" and devour: answer with `ChooseObjects` naming any of `candidates` (none included).
+  | { EnterExiling: {
+    player: PlayerId;
+    object: ObjectId;
+    candidates: ObjectId[];
+    max?: u32 | null;
+    /** At least this many ("exile an instant or sorcery card"; never more than there are candidates, 609.3). */
+    min?: u32;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
+  } }  // Rule 614.13: "as this enters, exile any number of ...": answer with `ChooseObjects` naming any of `candidates` (none included), at most `max` of them when it says "up to X".
+  | { EnterSacrificing: { player: PlayerId, object: ObjectId, candidates: ObjectId[], wanted?: Wanted | null } }  // Rules 614.1c / 614.13 / 702.82a: "as this enters, sacrifice any number of [permanents]" and devour: answer with `ChooseObjects` naming any of `candidates` (none included).
   | { EnterRevealing: { player: PlayerId, object: ObjectId, candidates: ObjectId[] } }  // Rule 702.38a: amplify: "as this enters, reveal any number of cards from your hand that share a creature type with it": answer with `ChooseObjects` naming any of `candidates` (none included).
   | { EnterOnlyIf: {
     player: PlayerId;
@@ -2127,6 +2138,8 @@ type Decision =
     candidates: ObjectId[];
     count: u32;
     optional?: boolean;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Rule 614.1a: "if this would enter, [sacrifice / you may discard] [something] instead.
   | { ChoosePlayer: {
     player: PlayerId;
@@ -2938,8 +2951,22 @@ type EffectChoice =
     otherwise?: Effect | null;
   } }  // Choose exactly `count` cards from your hand to discard (701.9b); with `optional`, choosing none declines ("you may discard").
   | { DiscardToLibrary: { discarded: ObjectId[], then?: Effect | null, otherwise?: Effect | null } }  // Of the cards being discarded (`discarded`), choose those put on top of the library instead of into the graveyard ("you may put it on top of your library instead").
-  | { SacrificeOrDiscard: { candidates: ObjectId[], then?: Effect | null, otherwise?: Effect | null } }  // Rules 701.21a / 701.9a: sacrifice one of `candidates` that's a permanent or discard one that's a card in hand, or choose none to decline; `then` runs if they did, `otherwise` if not.
-  | { Behold: { candidates: ObjectId[], then?: Effect | null, otherwise?: Effect | null } }  // Rule 701.4a: behold one of `candidates` (matching cards in the player's hand, matching permanents they control), or none to decline; `then` runs if they beheld, `otherwise` if not.
+  | { SacrificeOrDiscard: {
+    candidates: ObjectId[];
+    then?: Effect | null;
+    otherwise?: Effect | null;
+    /** What the text calls the permanents that may be sacrificed, if any may, for the question's words. */
+    sacrifice?: Wanted | null;
+    /** What it calls the cards that may be discarded, if any may. */
+    discard?: Wanted | null;
+  } }  // Rules 701.21a / 701.9a: sacrifice one of `candidates` that's a permanent or discard one that's a card in hand, or choose none to decline; `then` runs if they did, `otherwise` if not.
+  | { Behold: {
+    candidates: ObjectId[];
+    then?: Effect | null;
+    otherwise?: Effect | null;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
+  } }  // Rule 701.4a: behold one of `candidates` (matching cards in the player's hand, matching permanents they control), or none to decline; `then` runs if they beheld, `otherwise` if not.
   | { Blight: {
     counters: u32;
     candidates: ObjectId[];
@@ -2954,13 +2981,25 @@ type EffectChoice =
     then?: Effect | null;
     /** Runs if the (optional) sacrifice is declined. */
     otherwise?: Effect | null;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Choose exactly `count` of `candidates` to sacrifice (701.21a); with `optional`, choosing none declines ("you may sacrifice").
   | { TopOrBottom: { card: ObjectId, from_top?: u32 | null, clash?: boolean } }  // The card's owner puts it on the top (option 0) or bottom (option 1) of their library.
   | { MutateOver: { card: ObjectId, creature: ObjectId } }  // Rule 702.140c: the resolving mutating creature spell `card` merges with `creature`: over it (option 0) or under it (option 1).
-  | { TapAnyNumber: { candidates: ObjectId[] } }  // Choose any number of `candidates` to tap (rule 107.3f: the number is X).
+  | { TapAnyNumber: { candidates: ObjectId[], wanted?: Wanted | null } }  // Choose any number of `candidates` to tap (rule 107.3f: the number is X).
   | { CastCopy: { copy: ObjectId, free: boolean } }  // Rules 707.12 / 112.1b: cast `copy` (a copy of a card, in the card's zone) now, answering with `CastSpell` naming it (`free`: without paying its mana cost), or decline with `ChooseOption` 0.
   | { CastOneOfCopies: { copies: ObjectId[], originals: ObjectId[], paying_costs?: boolean } }  // Rule 707.12: cast one of `copies` (copies of `originals`, in the same order) without paying its mana cost (with `paying_costs`, paying its costs, 601.2f-h), answering with `CastSpell` naming it, or stop with `ChooseOption` 0.
-  | { CastAnyOf: { cards: ObjectId[], free: boolean, lands?: ObjectId[] } }  // Rule 608.2g: "you may cast any number of spells from among them": cast one of `cards` (`free`: without paying its mana cost), answering with `CastSpell` naming it (the rest are offered again), or stop with `ChooseOption` 0.
+  | { CastAnyOf: {
+    cards: ObjectId[];
+    free: boolean;
+    lands?: ObjectId[];
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
+    /** How many more may be cast ("up to two"); none: any number. */
+    max?: u32 | null;
+    /** "With total mana value N or less": of those still to be cast. */
+    together?: Together[];
+  } }  // Rule 608.2g: "you may cast any number of spells from among them": cast one of `cards` (`free`: without paying its mana cost), answering with `CastSpell` naming it (the rest are offered again), or stop with `ChooseOption` 0.
   | { CastIfAble: {
     card: ObjectId;
     free: boolean;
@@ -2976,7 +3015,7 @@ type EffectChoice =
     /** Rule 708.4: it's cast face down (the engine turns it so). */
     face_down?: boolean;
   } }  // "[Player] casts it [without paying its mana cost] if able": cast `card` now with `CastSpell` (608.2g), or answer `ChooseOption` 0 if they can't — or, rule 118.8c, if its mandatory additional cost involves cards with a stated quality in a hidden zone.
-  | { Untap: { candidates: ObjectId[], max: usize } }  // Choose up to `max` of `candidates` to untap.
+  | { Untap: { candidates: ObjectId[], max: usize, wanted?: Wanted | null } }  // Choose up to `max` of `candidates` to untap.
   | { NewTargets: { entry: usize, specs: TargetSpec[], current?: Target[], must_change?: boolean, copy?: boolean } }  // Choose new targets for the spell or ability at stack index `entry` (rule 115.7 for "change the target", 707.10c for a copy).
   | { SeparatePiles: {
     cards: ObjectId[];
@@ -2999,7 +3038,15 @@ type EffectChoice =
     choose_later?: boolean;
   } }  // Separate `cards` into piles (rule 700.3): answer with `ChooseObjects` naming the cards in the next pile (pile `made.len() + 1` of `piles`); once one pile is left to make, the rest form it, so each card is in exactly one pile (700.3a) and any may be empty (700.3d).
   | { ChoosePile: { piles: ObjectId[][], chosen: CardDestination, other: CardDestination, add_to_chosen?: boolean } }  // Choose a pile (rule 608.2d): answer with `ChooseOption`, the index of the pile.
-  | { GrantPlay: { candidates: ObjectId[], max: usize, until: PlayUntil, free: boolean, cast_only: boolean } }  // Choose which of the exiled `candidates` you may play.
+  | { GrantPlay: {
+    candidates: ObjectId[];
+    max: usize;
+    until: PlayUntil;
+    free: boolean;
+    cast_only: boolean;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
+  } }  // Choose which of the exiled `candidates` you may play.
   | { ChooseObjects: {
     candidates: ObjectId[];
     count: usize;
@@ -3016,6 +3063,8 @@ type EffectChoice =
     counter_removed?: boolean;
     /** What it's chosen for, when the question says so. */
     chosen_for?: ChosenFor;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Choose exactly `count` of `candidates` (or `count` of each permanent type present, with `per_type`: one with several types is chosen for any of them, or for all).
   | { Scry: { looked: ObjectId[] } }  // Scry: `looked` are the top cards; choose which go to the bottom, in order (701.22a): any number of them (107.1c), zero included.
   | { Fateseal: { looked: ObjectId[] } }  // Fateseal (701.29a): as `Scry`, on the library of the cards' owner, another player; no "whenever you scry" (701.22d).
@@ -3033,6 +3082,8 @@ type EffectChoice =
     shuffles?: PlayerId[] | null;
     /** The chosen cards are revealed to every player (rule 701.20a) before they go to `destination`. */
     reveals?: boolean;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Choose between `min` and `max` of `candidates`; chosen cards go to `destination`, the rest of `looked` to `rest`.
   | { FromOutsideGame: {
     player: PlayerId;
@@ -3041,6 +3092,8 @@ type EffectChoice =
     objects?: ObjectId[];
     /** "Up to N cards": how many may still be chosen, this one included (1 when only one card comes in). */
     remaining?: u32;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Rule 400.11b: choose one of the cards `player` owns outside the game (indexes into their `sideboard`) to put into their hand, or on top of their library (`to`), or one of `objects` ("or choose a face-up artifact card you own in exile", 406.3).
   | { RevealFromOutsideGame: { player: PlayerId, candidates: usize[], revealed: usize[], count: usize, chooser: PlayerId } }  // Rule 400.11b: `player` may reveal `count` cards they own from outside the game with different names, one at a time: answer `ChooseOption` with an index into `candidates` (indexes into their `sideboard`), or, before revealing any, `candidates.len()` to reveal none.
   | { ChooseRevealedFromOutsideGame: { player: PlayerId, revealed: usize[] } }  // Rule 400.11b: choose which of the cards `player` revealed from outside the game (indexes into their `sideboard`) they put into their hand: answer `ChooseOption` with an index into `revealed`.
@@ -3056,6 +3109,8 @@ type EffectChoice =
     different_names: boolean;
     chooser: PlayerId;
     to_hand: usize;
+    /** What the text calls the candidates, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Rules 701.23a / 400.11b: `player` searches their library and/or outside the game (and their graveyard) for `count` cards, one at a time: answer `ChooseOption` with an index into `library` followed by `outside` (indexes into their `sideboard`) followed by `graveyard`, or, before finding any, `library.len() + outside.len() + graveyard.len()` to find none.
   | { ChooseFoundCards: { player: PlayerId, found: FoundCard[], picked: FoundCard[], count: usize, shuffle?: boolean } }  // Rule 608.2d: choose, one at a time, `count` more of the cards `player` found (`SearchWithOutsideGame`): answer `ChooseOption` with an index into `found` (those not chosen yet).
   | { RemoveCounters: { from: Target, options: (([CounterKind, u32])[])[], onto?: ObjectId | null } }  // Rule 122.1: which counters to remove from `from`, a permanent or a player (whose counters are poison counters, 122.1f) ("remove up to N counters"): answer `ChooseOption` with an index into `options`, each a number of counters of each kind (the first removes none).
@@ -3094,8 +3149,8 @@ type EffectChoice =
   | "PlaneswalkerType"  // "Choose a planeswalker type" (rule 205.3j): answer `ChooseName` with one ("Ajani", "Jace", ...).
   | "NonbasicLandType"  // "Choose a nonbasic land type" (rule 205.3i): `LandType`, but for the basic ones (305.6).
   | "SecondBasicLandType"  // The basic land type of "choose a land type and a basic land type": answer `ChooseName`.
-  | { DivideDamage: { source: ObjectId, candidates: ObjectId[], amount: u32 } }  // Rules 608.2d / 120.3: divide `amount` damage from `source` among any number of `candidates`: answer `ChooseObjects` listing an object once for each point of damage it's dealt (exactly `amount` entries).
-  | { DistributeCounters: { candidates: ObjectId[], counter: CounterKind, count: u32 } }  // Rule 608.2d: distribute `count` `counter` counters among any number of `candidates`: answer `ChooseObjects` listing an object once for each counter it gets (exactly `count` entries, or as many as it takes if there are fewer; each listed object gets at least one).
+  | { DivideDamage: { source: ObjectId, candidates: ObjectId[], amount: u32, wanted?: Wanted | null } }  // Rules 608.2d / 120.3: divide `amount` damage from `source` among any number of `candidates`: answer `ChooseObjects` listing an object once for each point of damage it's dealt (exactly `amount` entries).
+  | { DistributeCounters: { candidates: ObjectId[], counter: CounterKind, count: u32, wanted?: Wanted | null } }  // Rule 608.2d: distribute `count` `counter` counters among any number of `candidates`: answer `ChooseObjects` listing an object once for each counter it gets (exactly `count` entries, or as many as it takes if there are fewer; each listed object gets at least one).
   | { HybridMana: { options: ManaType[], then: Effect[] } }  // Rule 106.8: choose which half of a hybrid mana symbol to add, or (106.1a) which type of mana "one mana of any color" a resolving spell or ability adds: answer `ChooseOption` with an index into `options`; `then[i]` is what that choice adds (with any symbols still to come).
   | { OrderTimestamps: { objects: ObjectId[], then: ([PlayerId, ObjectId[]])[] } }  // Rule 613.7m: these permanents of the deciding player entered at the same time; answer `ChooseObjects` with all of them, earliest timestamp first.
   | { OrderCards: { cards: ObjectId[], bottom: boolean } }  // Rule 401.4: put `cards` on top (`bottom`: on the bottom) of their owners' libraries in the order the player chooses: answer `ChooseObjects` with all of them, the one to end up on top first.
@@ -3132,6 +3187,8 @@ type EffectChoice =
     x_color?: Color | null;
     /** Rule 118.12: the cost may be paid any number of times; the payment says how many (`Payment::times`, at least one: declining is no payment), and that many is X for what follows. */
     any_number_of_times?: boolean;
+    /** What the text calls the permanents of `sacrifice`, for the question's words. */
+    wanted?: Wanted | null;
   } }  // Pay a cost or decline (rule 118.12): answer with `PayCost`.
 
 /** Identifies one replacement or prevention effect, so that it applies to an event at most once (rule 614.5). */
@@ -6624,6 +6681,9 @@ type VotesFor =
   | { Player: PlayerRef }  // These players (in all).
   | { Objects: Objects }  // These objects (in all).
   | "Most"  // Whatever got the most (0 without votes).
+
+/** What a spell's, ability's or cost's text calls the objects a question chooses among ("a creature", "basic land cards"). */
+type Wanted = { filter: ObjectFilter, you: PlayerId, any_number?: boolean };
 
 /** Which activated abilities an effect on "activated abilities" covers, by their kind: whether they're mana abilities (rule 605.1a) or loyalty abilities (606.3). */
 type WhichAbilities =

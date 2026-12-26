@@ -790,6 +790,7 @@ fn answer_asked(
                 candidates,
                 count,
                 optional,
+                ..
             },
             GameAction::ChooseObjects { objects, .. },
         ) => crate::mechanics::enters_only_if::answer(

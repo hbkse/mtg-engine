@@ -15,7 +15,8 @@
 //! `subtype`).
 
 use super::describe::{
-    and_list, capitalized, counters_in_words, describe_resolution_cost, or_list, with_article,
+    HowMany, and_list, capitalized, counters_in_words, describe_counted, describe_quality_a,
+    describe_resolution_cost, or_list, with_article,
 };
 use crate::ability::Keyword;
 use crate::effect::{CardDestination, PlayUntil, RestDestination};
@@ -23,8 +24,9 @@ use crate::engine::resolve::choices::{IfAble, cast_if_able};
 use crate::i18n::{self, Arg, tr};
 use crate::ids::{ObjectId, PlayerId};
 use crate::stack::StackSource;
-use crate::state::{Decision, DecisionDescription, EffectChoice, GameState, ObjectNote};
-use crate::target::Target;
+use crate::state::{Decision, DecisionDescription, EffectChoice, GameState, ObjectNote, Wanted};
+use crate::target::{ControllerFilter, FilterZone, ObjectFilter, Predicate, Target};
+use crate::walk::{Visitor, Walk};
 use crate::zone::Zone;
 
 /// The pending decision in words, for the player making it; `None` when no
@@ -244,21 +246,75 @@ impl<'a> Prompt<'a> {
         }
     }
 
-    /// `count` of what `candidates` are, for "choose N ...": permanents,
-    /// cards or objects.
-    fn counted(&self, candidates: &[ObjectId], count: usize) -> String {
-        let on_battlefield = |id: &ObjectId| {
-            self.state
-                .object(*id)
-                .is_some_and(|o| o.zone == Zone::Battlefield)
+    /// `n` of what the text calls the `candidates` ("a creature", "2 basic
+    /// land cards in your graveyard"), to the player deciding; when it
+    /// isn't known, of what they are ("a permanent", "2 cards").
+    fn counted(&self, wanted: &Option<Wanted>, candidates: &[ObjectId], n: HowMany) -> String {
+        let (filter, cards) = self.addressed(wanted, candidates);
+        describe_counted(&filter, n, cards)
+    }
+
+    /// `counted` for cards whose zone the words around it say, or needn't
+    /// ("a basic land card" of a library searched).
+    fn counted_cards(&self, wanted: &Option<Wanted>, n: HowMany) -> String {
+        describe_counted(&self.addressed(wanted, &[]).0, n, true)
+    }
+
+    /// `counted` for permanents to sacrifice, which the player controls,
+    /// whether the text says so or not (rule 701.21a).
+    fn counted_to_sacrifice(&self, wanted: &Option<Wanted>, n: HowMany) -> String {
+        let (mut filter, _) = self.addressed(wanted, &[]);
+        filter.zone = FilterZone::Battlefield;
+        filter
+            .all
+            .retain(|p| *p != Predicate::Controller(ControllerFilter::You));
+        describe_counted(&filter, n, false)
+    }
+
+    /// What the text calls what it asks for, with "you" the player deciding
+    /// (rule 109.5).
+    fn said(&self, wanted: &Option<Wanted>) -> ObjectFilter {
+        let Some(wanted) = wanted else {
+            return ObjectFilter::in_zone(FilterZone::Any);
         };
-        if !candidates.is_empty() && candidates.iter().all(on_battlefield) {
-            tr!("decision-count-permanents", count = count)
-        } else if !candidates.iter().any(on_battlefield) {
-            cards(count)
-        } else {
-            tr!("decision-count-objects", count = count)
+        let mut filter = wanted.filter.clone();
+        filter.walk(&mut Addressed {
+            you: wanted.you,
+            to: self.player,
+        });
+        filter
+    }
+
+    /// `said`, and, when it doesn't say what kind of object they are,
+    /// as what they are. Whether that's cards, whose zone it doesn't say
+    /// either.
+    fn addressed(&self, wanted: &Option<Wanted>, candidates: &[ObjectId]) -> (ObjectFilter, bool) {
+        let mut filter = self.said(wanted);
+        // Alternatives each say their own ("permanents you control and/or
+        // cards in exile").
+        let said_by_each = filter.all.iter().any(|p| {
+            matches!(p, Predicate::AnyOf(each) if each.iter().all(|f| f.zone != FilterZone::Any))
+                // Rule 609.7a: "a source".
+                || *p == Predicate::ChoosableDamageSource
+        });
+        if filter.zone != FilterZone::Any || said_by_each {
+            return (filter, false);
         }
+        let zones: Vec<Option<Zone>> = candidates
+            .iter()
+            .map(|id| self.state.object(*id).map(|o| o.zone))
+            .collect();
+        let all_in = |zone| !zones.is_empty() && zones.iter().all(|z| *z == Some(zone));
+        let any_in = |zone| zones.contains(&Some(zone));
+        if all_in(Zone::Battlefield) {
+            filter.zone = FilterZone::Battlefield;
+        } else if all_in(Zone::Stack) {
+            filter.zone = FilterZone::Stack;
+        } else if !any_in(Zone::Battlefield) && !any_in(Zone::Stack) {
+            filter.zone = FilterZone::Exile;
+            return (filter, true);
+        }
+        (filter, false)
     }
 
     /// The resolving spell or ability's source, as the decision's source.
@@ -269,14 +325,46 @@ impl<'a> Prompt<'a> {
     }
 }
 
+/// Rule 109.5: a description written for one player ("a creature you
+/// control"), put to another ("a creature an opponent controls").
+struct Addressed {
+    /// "You" as it's written.
+    you: PlayerId,
+    /// The player reading it.
+    to: PlayerId,
+}
+
+impl Visitor for Addressed {
+    fn whose(&mut self, whose: &mut ControllerFilter) -> bool {
+        let is_reader = match whose {
+            ControllerFilter::You => self.you == self.to,
+            ControllerFilter::Opponent => self.you != self.to,
+            ControllerFilter::Specific(player) => *player == self.to,
+            _ => return false,
+        };
+        *whose = if is_reader {
+            ControllerFilter::You
+        } else {
+            ControllerFilter::Opponent
+        };
+        false
+    }
+}
+
+/// What a cost paid as an effect resolves asks to be sacrificed, in words
+/// ("a creature", "2 lands").
+pub(super) fn to_sacrifice(
+    state: &GameState,
+    player: PlayerId,
+    wanted: &Option<Wanted>,
+    count: usize,
+) -> String {
+    Prompt::new(state, player).counted_to_sacrifice(wanted, HowMany::Exactly(count))
+}
+
 /// "a card", "2 cards".
 pub(super) fn cards(count: usize) -> String {
     tr!("decision-count-cards", count = count)
-}
-
-/// "a permanent", "2 permanents".
-fn permanents(count: usize) -> String {
-    tr!("decision-count-permanents", count = count)
 }
 
 /// Rule 608.2d: `objects` with the requirements on the chosen objects as a
@@ -713,7 +801,13 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
             }
         }
         // Rules 614.1c / 707.5. Choosing nothing declines.
-        D::EnterAsCopy { object, .. } => {
+        D::EnterAsCopy {
+            object,
+            candidates,
+            wanted,
+            ..
+        } => {
+            let what = out.counted(wanted, candidates, HowMany::Exactly(1));
             let name = out.name(*object, || tr!("decision-fallback-the-permanent"));
             out.source = Some(name.clone());
             // Rule 708.11: the choice made as it's turned face up.
@@ -723,10 +817,14 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
                 .iter()
                 .any(|e| e.object == *object && e.turning_face_up.is_some());
             if turning {
-                out.ask(tr!("decision-face-up-as-copy", permanent = name));
+                out.ask(tr!(
+                    "decision-face-up-as-copy",
+                    what = what,
+                    permanent = name
+                ));
                 out.detail(tr!("decision-face-up-as-copy-detail"));
             } else {
-                out.ask(tr!("decision-enter-as-copy", permanent = name));
+                out.ask(tr!("decision-enter-as-copy", what = what, permanent = name));
                 out.detail(tr!("decision-enter-as-copy-detail"));
             }
         }
@@ -762,23 +860,37 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
             count,
             any_number,
             becoming_attached,
+            candidates,
+            wanted,
             ..
         } => {
             let name = out.name(*object, || tr!("decision-fallback-the-permanent"));
             out.source = Some(name.clone());
             // Rules 701.3a / 107.1c.
+            let how_many = if *any_number {
+                HowMany::Several
+            } else {
+                HowMany::Exactly(*count as usize)
+            };
+            let what = out.counted(wanted, candidates, how_many);
             out.ask(if *becoming_attached {
-                tr!("decision-attach-choose-object", permanent = name)
-            } else if *any_number {
-                tr!("decision-enter-choose-any-number", permanent = name)
-            } else if *count > 1 {
                 tr!(
-                    "decision-enter-choose-objects",
-                    permanent = name,
-                    count = *count
+                    "decision-attach-choose-object",
+                    what = what,
+                    permanent = name
+                )
+            } else if *any_number {
+                tr!(
+                    "decision-enter-choose-any-number",
+                    what = what,
+                    permanent = name
                 )
             } else {
-                tr!("decision-enter-choose-object", permanent = name)
+                tr!(
+                    "decision-enter-choose-object",
+                    what = what,
+                    permanent = name
+                )
             });
             if *optional {
                 out.detail(tr!("decision-enter-choose-object-optional"));
@@ -786,11 +898,17 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
         }
         // Rule 614.13. Choosing nothing exiles nothing.
         D::EnterExiling {
-            object, max, min, ..
+            object,
+            max,
+            min,
+            candidates,
+            wanted,
+            ..
         } => {
             let name = out.name(*object, || tr!("decision-fallback-the-permanent"));
             out.source = Some(name.clone());
-            out.ask(tr!("decision-enter-exiling", permanent = name));
+            let what = out.counted(wanted, candidates, HowMany::Several);
+            out.ask(tr!("decision-enter-exiling", what = what, permanent = name));
             out.detail(match max {
                 _ if *min > 0 => tr!("decision-enter-exiling-at-least", count = *min),
                 Some(n) => tr!("decision-enter-exiling-up-to", count = *n),
@@ -811,25 +929,27 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
             action,
             count,
             optional,
+            wanted,
             ..
         } => {
             let name = out.name(*object, || tr!("decision-fallback-the-permanent"));
             out.source = Some(name.clone());
+            let n = HowMany::Exactly(*count as usize);
             out.ask(match action {
                 crate::ability::EntryAction::Sacrifice => tr!(
                     "decision-enter-only-if-sacrifice",
                     permanent = name,
-                    count = *count
+                    what = out.counted_to_sacrifice(wanted, n)
                 ),
                 crate::ability::EntryAction::Discard => tr!(
                     "decision-enter-only-if-discard",
                     permanent = name,
-                    count = *count
+                    what = out.counted_cards(wanted, n)
                 ),
                 crate::ability::EntryAction::ExileFromGraveyard => tr!(
                     "decision-enter-only-if-exile",
                     permanent = name,
-                    count = *count
+                    what = out.counted_cards(wanted, n)
                 ),
             });
             if *optional {
@@ -837,10 +957,15 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
             }
         }
         // Rules 614.13 / 702.82a. Choosing nothing sacrifices nothing.
-        D::EnterSacrificing { object, .. } => {
+        D::EnterSacrificing { object, wanted, .. } => {
             let name = out.name(*object, || tr!("decision-fallback-the-permanent"));
             out.source = Some(name.clone());
-            out.ask(tr!("decision-enter-sacrificing", permanent = name));
+            let what = out.counted_to_sacrifice(wanted, HowMany::Several);
+            out.ask(tr!(
+                "decision-enter-sacrificing",
+                what = what,
+                permanent = name
+            ));
             out.detail(tr!("decision-enter-sacrificing-detail"));
         }
         // Rules 614.12a / 310.9a.
@@ -1354,14 +1479,14 @@ fn enter_choice_words(
             if let Some(f) = filter.filter(|f| crate::mechanics::behold::from_hand_only(f)) {
                 out.ask(tr!(
                     "decision-enter-reveal-or-tapped",
-                    quality = super::describe::describe_filter(f),
+                    quality = super::describe::describe_discarded(f, false),
                     permanent = name
                 ));
                 out.option(tr!("decision-label-reveal"), 1);
                 out.option(tr!("decision-label-enter-tapped"), 0);
                 return;
             }
-            let quality = filter.map(super::describe::describe_filter);
+            let quality = filter.map(describe_quality_a);
             out.ask(match quality {
                 Some(q) => tr!(
                     "decision-enter-behold-or-tapped",
@@ -1476,10 +1601,29 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
         // Rule 614.1a.
         C::DiscardToLibrary { .. } => out.ask(tr!("decision-discard-to-library")),
         // Rules 701.21a / 701.9a.
-        C::SacrificeOrDiscard { .. } => out.ask(tr!("decision-sacrifice-or-discard")),
+        C::SacrificeOrDiscard {
+            sacrifice, discard, ..
+        } => {
+            let one = HowMany::Exactly(1);
+            let sacrificed = out.counted_to_sacrifice(sacrifice, one);
+            let discarded = out.counted_cards(discard, one);
+            out.ask(if sacrifice.is_none() && discard.is_some() {
+                tr!("resolution-discard-matching", what = discarded)
+            } else {
+                tr!(
+                    "resolution-sacrifice-or-discard",
+                    sacrifice = sacrificed,
+                    discard = discarded
+                )
+            });
+        }
         // Rule 701.4a.
-        C::Behold { .. } => {
-            out.ask(tr!("decision-behold"));
+        C::Behold { wanted, .. } => {
+            let quality = out.said(wanted);
+            out.ask(tr!(
+                "resolution-behold",
+                what = describe_quality_a(&quality)
+            ));
             out.detail(tr!("decision-behold-detail"));
         }
         // Rule 701.68a.
@@ -1492,12 +1636,10 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             out.detail(tr!("decision-blight-detail", count = *counters));
         }
         // Rule 701.21a.
-        C::Sacrifice {
-            count, candidates, ..
-        } => {
+        C::Sacrifice { count, wanted, .. } => {
             out.ask(tr!(
                 "decision-sacrifice",
-                what = out.counted(candidates, *count)
+                what = out.counted_to_sacrifice(wanted, HowMany::Exactly(*count))
             ));
         }
         // Rule 401.7.
@@ -1539,7 +1681,10 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             out.option(tr!("decision-label-under"), 1);
         }
         // Rule 107.3f.
-        C::TapAnyNumber { .. } => out.ask(tr!("decision-tap-any-number")),
+        C::TapAnyNumber { candidates, wanted } => {
+            let what = out.counted(wanted, candidates, HowMany::Several);
+            out.ask(tr!("decision-tap-any-number", what = what));
+        }
         // Rules 707.12 / 112.1b.
         C::CastCopy { copy, free } => {
             let name = out.name(*copy, || tr!("decision-fallback-copy"));
@@ -1560,7 +1705,14 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             out.option(tr!("decision-label-dont-cast"), 0);
         }
         // Rule 608.2g.
-        C::CastAnyOf { cards, free, lands } => {
+        C::CastAnyOf {
+            cards,
+            free,
+            lands,
+            wanted,
+            max,
+            together,
+        } => {
             if let ([], [land]) = (cards.as_slice(), lands.as_slice()) {
                 // Rule 712.9: an effect plays a modal double-faced card
                 // whose faces are both lands; its player chooses the face.
@@ -1568,7 +1720,19 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                 out.ask(tr!("decision-play-land-face", card = name));
                 out.option(tr!("decision-label-dont-play"), 0);
             } else if lands.is_empty() {
-                out.ask(tr!("decision-cast-any-of"));
+                // The spells the cards can be cast as, or any.
+                let how_many = max.map_or(HowMany::Several, |n| HowMany::UpTo(n as usize));
+                let what = match wanted {
+                    Some(_) => out.counted(wanted, &[], how_many),
+                    None => {
+                        describe_counted(&ObjectFilter::in_zone(FilterZone::Stack), how_many, false)
+                    }
+                };
+                let what = with_together(what, together);
+                out.ask(match max {
+                    Some(_) => tr!("decision-cast-up-to", what = what),
+                    None => tr!("decision-cast-any-of", what = what),
+                });
                 if *free {
                     out.detail(tr!("decision-without-paying-their-mana-costs"));
                 }
@@ -1700,8 +1864,13 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                 0,
             );
         }
-        C::Untap { max, .. } => {
-            out.ask(tr!("decision-untap-up-to", permanents = permanents(*max)));
+        C::Untap {
+            max,
+            candidates,
+            wanted,
+        } => {
+            let what = out.counted(wanted, candidates, HowMany::UpTo(*max));
+            out.ask(tr!("decision-untap-up-to", what = what));
         }
         // Rules 115.7 / 115.7a / 115.7d / 707.10c.
         C::NewTargets {
@@ -1795,18 +1964,20 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             until,
             free,
             cast_only,
-            ..
+            candidates,
+            wanted,
         } => {
+            let what = out.counted(wanted, candidates, HowMany::UpTo(*max));
             out.ask(if *cast_only {
                 tr!(
                     "decision-grant-cast",
-                    cards = cards(*max),
+                    cards = what,
                     until = play_until(until)
                 )
             } else {
                 tr!(
                     "decision-grant-play",
-                    cards = cards(*max),
+                    cards = what,
                     until = play_until(until)
                 )
             });
@@ -1824,9 +1995,20 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             counter,
             counter_removed,
             chosen_for,
+            wanted,
             ..
         } => {
-            let what = out.counted(candidates, *count);
+            let any_number = wanted.as_ref().is_some_and(|w| w.any_number);
+            // Then the words say the number themselves.
+            let up_to = &(*up_to && !any_number);
+            let how_many = if any_number {
+                HowMany::AnyNumber
+            } else if *up_to {
+                HowMany::UpTo(*count)
+            } else {
+                HowMany::Exactly(*count)
+            };
+            let what = out.counted(wanted, candidates, how_many);
             if let crate::state::ChosenFor::Vote { voter, secretly } = chosen_for {
                 // Rule 701.38a.
                 vote_words(out, player, *voter, *secretly);
@@ -1906,16 +2088,22 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             destination: to,
             rest,
             together,
+            wanted,
             ..
         } => {
-            // Rule 107.1c: "any number of" is as many as there are.
+            // No more than there are.
             let max = &(*max).min(candidates.len());
-            let range = if min == max {
-                cards(*max)
+            let range = if wanted.as_ref().is_some_and(|w| w.any_number) {
+                out.counted_cards(wanted, HowMany::AnyNumber)
+            } else if min == max {
+                out.counted_cards(wanted, HowMany::Exactly(*max))
             } else if *min == 0 {
-                tr!("decision-count-up-to", cards = cards(*max))
+                tr!(
+                    "decision-count-up-to",
+                    cards = out.counted_cards(wanted, HowMany::UpTo(*max))
+                )
             } else {
-                tr!("decision-count-cards-range", min = *min, max = *max)
+                out.counted_cards(wanted, HowMany::Between(*min, *max))
             };
             out.ask(tr!(
                 "decision-choose-cards",
@@ -1938,14 +2126,16 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             to,
             objects,
             remaining,
+            wanted,
             ..
         } => {
+            let card = out.counted_cards(wanted, HowMany::Exactly(1));
             let top = *to == crate::effect::CardDestination::TopOfLibrary;
             out.ask(match (top, objects.is_empty()) {
-                (true, true) => tr!("decision-from-outside-game-to-top"),
-                (false, true) => tr!("decision-from-outside-game"),
-                (true, false) => tr!("decision-from-outside-game-or-objects-to-top"),
-                (false, false) => tr!("decision-from-outside-game-or-objects"),
+                (true, true) => tr!("decision-from-outside-game-to-top", card = card),
+                (false, true) => tr!("decision-from-outside-game", card = card),
+                (true, false) => tr!("decision-from-outside-game-or-objects-to-top", card = card),
+                (false, false) => tr!("decision-from-outside-game-or-objects", card = card),
             });
             // Rule 400.11b: "up to N cards".
             if *remaining > 1 {
@@ -1990,9 +2180,11 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             found,
             count,
             different_names,
+            wanted,
             ..
         } => {
-            out.ask(tr!("decision-search", cards = cards(*count)));
+            let what = out.counted_cards(wanted, HowMany::Exactly(*count));
+            out.ask(tr!("decision-search", cards = what));
             out.detail(if *different_names {
                 tr!("decision-search-detail-different-names")
             } else {
@@ -2357,19 +2549,32 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             }
         }
         // Rules 608.2d / 120.3.
-        C::DivideDamage { source, amount, .. } => {
+        C::DivideDamage {
+            source,
+            amount,
+            candidates,
+            wanted,
+        } => {
             let name = out.name(*source, || tr!("decision-fallback-source"));
             out.ask(tr!(
                 "decision-divide-damage",
                 source = name,
                 amount = *amount
             ));
-            out.detail(tr!("decision-divide-damage-detail"));
+            let what = out.counted(wanted, candidates, HowMany::Several);
+            out.detail(tr!("decision-divide-damage-detail", what = what));
         }
-        C::DistributeCounters { counter, count, .. } => {
+        C::DistributeCounters {
+            counter,
+            count,
+            candidates,
+            wanted,
+        } => {
+            let what = out.counted(wanted, candidates, HowMany::Several);
             out.ask(tr!(
                 "decision-distribute-counters",
-                counters = counters_in_words(*count, counter)
+                counters = counters_in_words(*count, counter),
+                what = what
             ));
         }
         // Rules 106.8 / 106.1a.
@@ -2507,6 +2712,7 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             x_color,
             otherwise,
             any_number_of_times,
+            wanted,
             ..
         } => {
             let mut parts = vec![];
@@ -2546,20 +2752,13 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             if let Some(n) = collect_evidence {
                 parts.push(tr!("decision-pay-part-collect-evidence", amount = *n));
             }
-            // Rule 118.12: "and sacrifice a [permanent]", one of these.
+            // Rule 118.12: "and sacrifice a [permanent]".
             if !sacrifice.is_empty() {
-                let names: Vec<String> = sacrifice
-                    .iter()
-                    .map(|id| out.name(*id, || tr!("decision-fallback-permanent")))
-                    .collect();
-                parts.push(match names.as_slice() {
-                    [one] => tr!("decision-pay-part-sacrifice", permanent = one.clone()),
-                    _ => tr!(
-                        "decision-pay-part-sacrifice-some-of",
-                        count = *sacrifice_count,
-                        permanents = and_list(&names)
-                    ),
-                });
+                parts.push(tr!(
+                    "decision-pay-part-sacrifice",
+                    permanent = out
+                        .counted_to_sacrifice(wanted, HowMany::Exactly(*sacrifice_count as usize))
+                ));
             }
             // Rule 118.12: "and discard a card".
             if *discard > 0 {

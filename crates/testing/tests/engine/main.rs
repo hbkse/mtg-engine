@@ -33,6 +33,7 @@ use mtg_engine_testing::queries_common;
 mod attachments;
 mod card_table;
 mod casting;
+mod choice_words;
 mod choices;
 mod client_text;
 mod combat;

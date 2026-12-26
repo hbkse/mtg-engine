@@ -1498,7 +1498,7 @@ fn rule_401_4_several_found_cards_go_on_top_in_the_chosen_order() {
     let words = queries::pending_description(&s).unwrap();
     assert_eq!(
         words.text,
-        "Choose up to 2 cards to put on top of the library"
+        "Choose any number of basic land cards to put on top of the library"
     );
     let detail = words.detail.unwrap();
     assert!(

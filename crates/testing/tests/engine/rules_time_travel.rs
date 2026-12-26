@@ -79,13 +79,16 @@ fn rule_701_56a_a_counter_is_put_on_one_and_removed_from_another() {
     let mut expected = vec![bears, beast];
     expected.sort();
     assert_eq!(among, expected);
-    assert_eq!(asked(&s), "Choose up to 2 objects to put a time counter on");
+    assert_eq!(
+        asked(&s),
+        "Choose any number of permanents you control with time counters on them and/or cards you own in exile with time counters on them to put a time counter on"
+    );
     let s = choose(&s, P0, vec![bears]);
     // Only the others may lose one, and nothing changes before both choices
     // are made.
     assert_eq!(
         asked(&s),
-        "Choose up to a card to remove a time counter from"
+        "Choose any number of permanents you control with time counters on them and/or cards you own in exile with time counters on them to remove a time counter from"
     );
     let again = GameAction::ChooseObjects {
         player: P0,

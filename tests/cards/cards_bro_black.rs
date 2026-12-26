@@ -207,7 +207,9 @@ fn gix_discards_x_and_plays_the_exiled_cards() {
     let bears = exiled(&s, &GRIZZLY_BEARS);
     match &s.pending {
         Some(Decision::EffectChoice {
-            choice: EffectChoice::CastAnyOf { cards, lands, free },
+            choice: EffectChoice::CastAnyOf {
+                cards, lands, free, ..
+            },
             ..
         }) => {
             assert_eq!(cards, &vec![bears]);
