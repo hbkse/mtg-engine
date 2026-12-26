@@ -4,7 +4,13 @@
 //! cargo run --release -p mtg-engine-solver --example solve -- <puzzle.json>... [options]
 //!   --secs N      time limit per puzzle (default 60)
 //!   --nodes N     node limit per puzzle
-//!   --first       stop at the first win (only "is there a win")
+//!   --first       stop at the first win (only "is there a win"): half of
+//!                 the time each worker hunts for one, by playing game after
+//!                 game; with --no-hunters all of it goes to a proof
+//!   --hunt        only hunt, until the first win: finds more in positions
+//!                 too big to search, and proves nothing
+//!   --seed N      hunt by other games (default 0): what one run misses
+//!                 another may find
 //!   --replay      only replay each stored solution by the replay rule
 //!   --check-queries  check each stored step is offered by the client queries
 //!                 (`offered::not_offered`: all a client offers)
@@ -18,6 +24,7 @@
 //!   --lines N     winning lines (signatures) to print per puzzle (default 10)
 //!   --threads N   worker threads sharing the search (default 1); of
 //!                 several, every third from the second hunts for wins
+//!                 first
 //!   --without T   leave out every move whose words contain T (may be given
 //!                 more than once): no win, exhaustively, proves that every
 //!                 win makes such a move
@@ -282,7 +289,8 @@ fn main() {
     let secs: f64 = arg(&args, "--secs").map_or(60.0, |s| s.parse().expect("--secs N"));
     let nodes: u64 = arg(&args, "--nodes").map_or(u64::MAX, |s| s.parse().expect("--nodes N"));
     let lines: usize = arg(&args, "--lines").map_or(10, |s| s.parse().expect("--lines N"));
-    let first = args.iter().any(|a| a == "--first");
+    let hunt = args.iter().any(|a| a == "--hunt");
+    let first = hunt || args.iter().any(|a| a == "--first");
     let threads: usize = arg(&args, "--threads").map_or(1, |s| s.parse().expect("--threads N"));
     let without: Vec<String> = args
         .windows(2)
@@ -564,6 +572,8 @@ fn main() {
             first_win: first,
             threads,
             hunters: !args.iter().any(|a| a == "--no-hunters"),
+            only_hunt: hunt,
+            seed: arg(&args, "--seed").map_or(0, |v| v.parse().expect("--seed N")),
             inline,
             table_bytes: table_bytes(&args),
             without: without.clone(),

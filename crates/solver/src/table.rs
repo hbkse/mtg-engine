@@ -102,6 +102,16 @@ pub struct Entry {
 }
 
 impl Entry {
+    /// A state that's won.
+    pub fn won_here() -> Entry {
+        Entry {
+            win: true,
+            complete: true,
+            won_here: true,
+            ..Entry::default()
+        }
+    }
+
     fn edge_bytes(&self) -> usize {
         self.edges.capacity() * std::mem::size_of::<Edge>()
             + self.edges.iter().map(Edge::bytes).sum::<usize>()

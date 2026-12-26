@@ -917,6 +917,48 @@ fn threads_share_a_search() {
     }
 }
 
+/// A win the exhaustive search comes to last (every spell here only helps the
+/// opponent, so the one thing to do is to attack at once) is found sooner by
+/// a hunt, alone or in turns with the search.
+#[test]
+fn a_hunt_finds_a_win_far_from_the_first_lines() {
+    let mut s = Scenario::new()
+        .permanent(P0, body("Attacker", 1, 1))
+        .life(P1, 1);
+    for i in 0..3 {
+        let gains = Effect::GainLife {
+            player: PlayerRef::EachOpponent,
+            amount: 1.into(),
+        };
+        s = s.card_in_hand(P0, free_sorcery(&format!("Gift {i}"), gains));
+    }
+    let s = s.build();
+    let searched = |hunters: bool, only_hunt: bool, seed: u64| {
+        let options = Options {
+            first_win: true,
+            max_nodes: 100,
+            time_limit: std::time::Duration::from_secs(600),
+            hunters,
+            only_hunt,
+            seed,
+            ..Options::default()
+        };
+        Search::new(s.clone(), options).run()
+    };
+    assert!(!searched(false, false, 0).win);
+    for only_hunt in [true, false] {
+        let won = |seed: &u64| searched(true, only_hunt, *seed).win;
+        let seed = (0..10).find(won).expect("a win");
+        let found = searched(true, only_hunt, seed);
+        // The same seed plays the same games.
+        assert!(found.win && !found.exhaustive, "seed {seed}");
+        let [(cards, _)] = &found.signatures[..] else {
+            panic!("{:?}", found.signatures);
+        };
+        assert_eq!(cards.len(), 1, "{cards:?}");
+    }
+}
+
 /// A caller that goes through the positions itself, and starts over as the
 /// keys turn out to leave out something, meets each position once and finds
 /// what the search does. How many it met, whether one is won, and how often

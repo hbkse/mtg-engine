@@ -11,6 +11,8 @@
 //! again). The search ends when the start's entry is written (or at the
 //! limits).
 
+mod hunt;
+
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Mutex;
@@ -27,9 +29,9 @@ use crate::play::apply;
 use crate::canon::Key;
 use crate::describe::{cards_named, describe, signature_words};
 use crate::gaps::{Gaps, factorial, permutations, permutations_capped, product, product_iter};
-use crate::moves::{Context, Move, moves};
+use crate::moves::{Context, Move, moves_with};
 use crate::play::{
-    After, LineStep, OrderTriggers, Outcome, Refused, YOU, flags, hold_at_deadline,
+    After, LineStep, OPP, OrderTriggers, Outcome, Refused, YOU, flags, hold_at_deadline,
     order_triggers_in, outcome, past_deadline, resolve_order, settle, trigger_groups,
 };
 use crate::position::{LeftOut, Position};
@@ -45,11 +47,17 @@ pub struct Options {
     pub max_signatures: usize,
     /// Worker threads.
     pub threads: usize,
-    /// Of several worker threads, every third from the second on hunts
-    /// for wins (by deepening, `Worker::deepen`, or random lines,
-    /// `Worker::hunt`, alternately) before it searches exhaustively, until
-    /// one is found or for a while (`HUNT_FOR`).
+    /// Hunters play other games with another seed.
+    pub seed: u64,
+    /// Workers hunt for wins too (`hunt`). In a search for the first win
+    /// every worker takes turns, hunting and searching exhaustively. In one
+    /// for every win, every third worker from the second on hunts first,
+    /// until one is found or for a while (`HUNT_FOR`).
     pub hunters: bool,
+    /// Only hunt, every worker and all the time: the best way to find a win
+    /// in a position too big to search, but no way to show there's none.
+    /// (If every game was played, it still searches exhaustively.)
+    pub only_hunt: bool,
     /// One worker on the calling thread, spawning none (`threads` is then
     /// ignored): for a build without threads, such as wasm, with a node
     /// budget (`max_nodes`) and no time limit (`Duration::MAX`: no clock
@@ -142,7 +150,9 @@ impl Default for Options {
             first_win: false,
             max_signatures: 64,
             threads: 1,
+            seed: 0,
             hunters: true,
+            only_hunt: false,
             inline: false,
             table_bytes: 1 << 30,
             max_depth: MAX_DEPTH,
@@ -199,6 +209,8 @@ struct Shared {
     /// The states the workers are searching below now, by how many do, when
     /// there are several (`Worker::visit`).
     under_way: Vec<Mutex<HashMap<Key, u32>>>,
+    /// What each worker's hunter learned, for when the search starts over.
+    learned: Mutex<HashMap<usize, hunt::Learned>>,
 }
 
 /// Of each of `STEPS_TOLD`, the steps told from it (`Lookups::not_as_in`)
@@ -265,8 +277,13 @@ impl Shared {
 
     /// The player's moves in `s`, but those `Options::without` leaves out.
     fn moves(&self, s: &GameState, watch: &Watch, gaps: &mut Gaps) -> Vec<Move> {
+        self.moves_with(s, watch, gaps, true)
+    }
+
+    /// `moves`, with mana abilities activated on their own or without.
+    fn moves_with(&self, s: &GameState, watch: &Watch, gaps: &mut Gaps, floats: bool) -> Vec<Move> {
         Lookups::watch(watch);
-        let mut found = moves(s, &self.ctx, gaps);
+        let mut found = moves_with(s, &self.ctx, gaps, floats);
         if !self.opts.without.is_empty() {
             found.retain(|m| {
                 describe(s, &m.action)
@@ -504,6 +521,7 @@ impl Search {
                 first_met: Mutex::new(HashMap::new()),
                 merges: Mutex::new(Merges::default()),
                 under_way: (0..64).map(|_| Mutex::default()).collect(),
+                learned: Mutex::default(),
             },
         }
     }
@@ -633,25 +651,35 @@ impl Search {
         let work = move |id: usize, start: GameState| {
             Lookups::begin();
             let mut w = Worker::new(shared, id);
-            if w.hunter {
-                if w.deepens {
-                    w.deepen(&start, root);
+            let first_win = shared.opts.first_win;
+            let only_hunt = shared.opts.only_hunt;
+            if only_hunt || shared.opts.hunters && (first_win || id % 3 == 1) {
+                let learned = shared.learned.lock().expect("learned").remove(&id);
+                let mut hunter = hunt::Hunter::new(
+                    shared,
+                    learned.unwrap_or_else(|| hunt::Learned::new(shared.opts.seed, id)),
+                );
+                if only_hunt {
+                    w.hunt(&mut hunter, |_, _| false);
+                    hunter.stop(shared, id);
+                } else if first_win {
+                    // It takes turns with the search.
+                    w.next_turn = hunt::TURN;
+                    w.hunter = Some(hunter);
                 } else {
-                    w.hunt(&start, root);
+                    w.hunt(&mut hunter, |w, _| w.hunted());
+                    hunter.stop(shared, id);
                 }
-                // A win is known, or was hunted long enough: what's left is
-                // to search every line, which the hunter joins.
-                if !shared.stop.load(Ordering::Relaxed) {
-                    w.hunter = false;
-                    w.path.clear();
-                    w.on_path.clear();
-                    w.search(start, root);
-                    shared.stop.store(true, Ordering::Relaxed);
-                }
-            } else {
+            }
+            // A win is known, or was hunted long enough: what's left is to
+            // search every line.
+            if !shared.stop.load(Ordering::Relaxed) {
                 w.search(start, root);
                 // The start is settled: the others can stop.
                 shared.stop.store(true, Ordering::Relaxed);
+            }
+            if let Some(hunter) = w.hunter {
+                hunter.stop(shared, id);
             }
         };
         if shared.opts.inline {
@@ -798,31 +826,19 @@ struct Worker<'a> {
     /// That depth (`Found::cut_at`), and what else was found.
     unsettled_at: HashMap<Key, Found>,
     rng: u64,
-    /// A hunting worker (`hunt`): it plays random lines from the start
-    /// instead of searching exhaustively.
-    hunter: bool,
+    /// Hunts for wins by playing game after game (`hunt`): before the worker
+    /// searches exhaustively, or in turns with that (`Options::hunters`).
+    hunter: Option<hunt::Hunter>,
+    /// How many states the worker has expanded when the hunter's next turn
+    /// comes.
+    next_turn: u64,
     /// The line so far: the steps from the start.
     path: Vec<Vec<LineStep>>,
-    /// A hunter's memo of the states it expanded (most are near the start,
-    /// where every line passes), each one's children.
-    expanded: HashMap<Key, Rc<Vec<Expanded>>>,
     /// States this worker has expanded (`Entry::work`).
     expansions: u64,
-    /// Children the hunter's memo (`expanded`) holds.
-    expanded_children: usize,
     /// Applied states the moves along the worker's line hold
     /// (`HELD_STATES`).
     held: usize,
-    /// A hunter that searches by deepening (`deepen`) instead of playing
-    /// random lines.
-    deepens: bool,
-    /// How readily a random hunter's current line passes with the stack
-    /// empty (`pick_any`): passing weighs as one other move (0), a quarter
-    /// of them (1) or half of them (2).
-    pass_bias: u32,
-    /// A deepening hunter's memo: the largest budget each state was
-    /// searched with and didn't win (`deepen`).
-    failed: HashMap<Key, u32>,
 }
 
 /// What the search found from a state.
@@ -920,6 +936,14 @@ pub struct Child {
 }
 
 impl Child {
+    /// `state`, not copied if there's no order to put in.
+    fn shared_state(&self) -> Option<Rc<GameState>> {
+        match self.orders.is_empty() {
+            true => Some(self.base.clone()),
+            false => self.state().map(Rc::new),
+        }
+    }
+
     /// The child state (`None` if an order can't be put in).
     pub fn state(&self) -> Option<GameState> {
         let mut st = (*self.base).clone();
@@ -930,36 +954,6 @@ impl Child {
     }
 }
 
-/// A child in a hunter's memo: its key and its [`threat`].
-struct Expanded {
-    child: Child,
-    key: Key,
-    threat: i32,
-}
-
-/// The most actions a deepening hunter's lines take by choice (the longest
-/// stored solution takes 15).
-const DEEPEN_MAX: u32 = 24;
-
-/// At most this many states a deepening hunter remembers having failed.
-const DEEPEN_MEMO: usize = 1 << 20;
-
-/// What a move costs a deepening hunter (`Worker::deepen`): an action the
-/// player takes by choice (casting, activating, playing a land, a special
-/// action, attacking with something) is 1; passing and answering a
-/// decision (targets, choices, costs, blocks' damage, no attack) are free.
-fn budget_cost(s: &GameState, a: &GameAction) -> u32 {
-    match a {
-        GameAction::PassPriority { .. } => 0,
-        GameAction::DeclareAttackers { attackers, .. } => u32::from(!attackers.is_empty()),
-        _ if s.pending.is_some() => 0,
-        _ => 1,
-    }
-}
-
-/// At most this many children of expanded states a hunter remembers.
-const HUNT_MEMO: usize = 2000;
-
 impl<'a> Worker<'a> {
     fn new(shared: &'a Shared, id: usize) -> Self {
         Worker {
@@ -969,299 +963,12 @@ impl<'a> Worker<'a> {
             unsettled: vec![],
             unsettled_at: HashMap::new(),
             rng: 0x9E37_79B9_7F4A_7C15 ^ (id as u64).wrapping_mul(0xD1B5_4A32_D192_ED03),
-            // Of several workers, every third from the second on hunts:
-            // the first, third, ... of them by deepening, the others by
-            // random lines.
-            hunter: shared.opts.hunters && id % 3 == 1,
-            deepens: (id / 3).is_multiple_of(2),
-            failed: HashMap::new(),
-            pass_bias: 0,
+            hunter: None,
+            next_turn: u64::MAX,
             path: vec![],
-            expanded: HashMap::new(),
             expansions: 0,
-            expanded_children: 0,
             held: 0,
         }
-    }
-
-    /// A hunter's search: random lines from the start, one after another,
-    /// until the search ends or some hunter has found a win (the hunter
-    /// then searches exhaustively like the others). At each state it picks
-    /// one move at random: with the stack empty, passing (moving on) as
-    /// likely as any one other move, or as a quarter or half of them (each
-    /// line drawing one of the three: lines of every length); with spells
-    /// or abilities on it, letting the top resolve as likely as all the
-    /// others together. A line that wins is recorded
-    /// (`found`); one that reaches a state the table has settled stops
-    /// there. A hunter never writes the table but for the leaves it
-    /// reaches (won or lost: settled by the rules), since it searches no
-    /// state fully.
-    fn hunt(&mut self, start: &GameState, root: Key) {
-        while !self.stopped() {
-            if self.hunted() {
-                return;
-            }
-            let mut s = start.clone();
-            let mut k = root;
-            self.path.clear();
-            // How readily this line passes with the stack empty (`pick_any`):
-            // lines of every length, solutions of a few actions among them.
-            self.pass_bias = (self.next_rand() % 3) as u32;
-            for _ in 0..1000 {
-                if self.stopped() {
-                    return;
-                }
-                match outcome(&self.shared.start, &s) {
-                    Outcome::Won => {
-                        self.shared.put(
-                            k,
-                            Entry {
-                                win: true,
-                                complete: true,
-                                won_here: true,
-                                ..Entry::default()
-                            },
-                        );
-                        self.found(k);
-                        self.won();
-                        break;
-                    }
-                    Outcome::Lost => break,
-                    Outcome::Playing => {}
-                }
-                if let Some((win, complete, _)) = self.shared.get(k) {
-                    if win {
-                        self.found(k);
-                    }
-                    if win || complete {
-                        break;
-                    }
-                }
-                let children = self.expand(&s, k);
-                if children.is_empty() {
-                    break;
-                }
-                let i = self.pick(&s, &children);
-                let e = &children[i];
-                let Some(next) = e.child.state() else { break };
-                self.path.push(e.child.steps.clone());
-                s = next;
-                k = e.key;
-            }
-        }
-    }
-
-    /// A deepening hunter's search: every line with at most 1, then 2, 3,
-    /// ... actions taken by choice (`budget_cost`: casting, activating,
-    /// playing a land, attacking with something; passing and answering a
-    /// decision are free), depth first, until the search ends or some
-    /// hunter has found a win. A solution of a few actions is found in
-    /// the time it takes to try every line of that many actions, however
-    /// large the rest of the tree is. Like `hunt`, it writes the table only
-    /// for the won leaves it reaches, and records each winning line.
-    /// (A state that failed only because a line went back to a state on
-    /// it may be remembered as failed: a hunter needn't find every win.)
-    fn deepen(&mut self, start: &GameState, root: Key) {
-        for budget in 1..=DEEPEN_MAX {
-            if self.stopped() || self.hunted() {
-                return;
-            }
-            // `failed` is kept: a state that failed with a budget fails
-            // with any smaller one, in this round as in the last.
-            self.path.clear();
-            self.on_path.clear();
-            let found = self.deepen_from(start.clone(), root, budget);
-            if found {
-                return;
-            }
-        }
-    }
-
-    /// `deepen` below `s` (keyed `k`) with `budget` actions left: whether
-    /// it found a win.
-    fn deepen_from(&mut self, s: GameState, k: Key, budget: u32) -> bool {
-        if self.stopped() || self.hunted() {
-            return false;
-        }
-        match outcome(&self.shared.start, &s) {
-            Outcome::Won => {
-                self.shared.put(
-                    k,
-                    Entry {
-                        win: true,
-                        complete: true,
-                        won_here: true,
-                        ..Entry::default()
-                    },
-                );
-                self.found(k);
-                self.won();
-                return true;
-            }
-            Outcome::Lost => return false,
-            Outcome::Playing => {}
-        }
-        if let Some((win, complete, _)) = self.shared.get(k) {
-            if win {
-                self.found(k);
-                return true;
-            }
-            if complete {
-                return false;
-            }
-        }
-        if self.failed.get(&k).is_some_and(|b| *b >= budget)
-            || self.on_path.contains_key(&k)
-            || self.on_path.len() >= self.shared.opts.max_depth
-        {
-            return false;
-        }
-        self.shared.nodes.fetch_add(1, Ordering::Relaxed);
-        // No action left to take by choice, and nothing to decide: the only
-        // move is to pass (the rest needn't be generated).
-        let watch = self.shared.watch(&s);
-        let candidates = if budget == 0 && s.pending.is_none() {
-            if s.priority != Some(YOU) {
-                return false;
-            }
-            vec![Move::pass()]
-        } else {
-            let mut gaps = Gaps::default();
-            let mut c = self.shared.moves(&s, &watch, &mut gaps);
-            // Each deepening hunter in its own order.
-            for i in (1..c.len()).rev() {
-                let j = (self.next_rand() % (i as u64 + 1)) as usize;
-                c.swap(i, j);
-            }
-            order_moves(&s, &mut c);
-            c
-        };
-        self.on_path.insert(k, self.on_path.len());
-        let mut seen: BTreeSet<Key> = BTreeSet::new();
-        let mut won = false;
-        // The children within the budget, the most damage dealt and
-        // threatened first (`threat`; ties in the moves' order).
-        let mut children: Vec<(Child, Key, i32, u32)> = vec![];
-        for m in candidates {
-            let cost = budget_cost(&s, &m.action);
-            if cost > budget || self.repeats(&m) {
-                continue;
-            }
-            let mut complete = true;
-            for c in self.children(&s, &watch, m, &mut complete) {
-                let Some(child) = c.state() else { continue };
-                let (ck, _) = self.shared.next_key(&watch, &child);
-                if seen.insert(ck) {
-                    let t = threat(&self.shared.start, &child);
-                    children.push((c, ck, t, cost));
-                }
-            }
-        }
-        children.sort_by_key(|c| std::cmp::Reverse(c.2));
-        for (c, ck, _, cost) in children {
-            let Some(child) = c.state() else { continue };
-            self.path.push(c.steps);
-            let w = self.deepen_from(child, ck, budget - cost);
-            self.path.pop();
-            if w {
-                won = true;
-                break;
-            }
-            if self.stopped() {
-                break;
-            }
-        }
-        self.on_path.remove(&k);
-        if !won && !self.stopped() {
-            if self.failed.len() >= DEEPEN_MEMO {
-                self.failed.clear();
-            }
-            let b = self.failed.entry(k).or_insert(0);
-            *b = (*b).max(budget);
-        }
-        won
-    }
-
-    /// The children of `s` (keyed `k`), remembered.
-    fn expand(&mut self, s: &GameState, k: Key) -> Rc<Vec<Expanded>> {
-        if let Some(c) = self.expanded.get(&k) {
-            return c.clone();
-        }
-        self.shared.nodes.fetch_add(1, Ordering::Relaxed);
-        let mut gaps = Gaps::default();
-        let watch = self.shared.watch(s);
-        let candidates = self.shared.moves(s, &watch, &mut gaps);
-        let mut complete = true;
-        let mut seen: BTreeSet<Key> = BTreeSet::new();
-        let mut out = vec![];
-        for m in candidates {
-            for child in self.children(s, &watch, m, &mut complete) {
-                let Some(state) = child.state() else { continue };
-                let (ck, _) = self.shared.next_key(&watch, &state);
-                if seen.insert(ck) {
-                    let threat = threat(&self.shared.start, &state);
-                    out.push(Expanded {
-                        child,
-                        key: ck,
-                        threat,
-                    });
-                }
-            }
-        }
-        let out = Rc::new(out);
-        if self.expanded_children + out.len() > HUNT_MEMO {
-            self.expanded.clear();
-            self.expanded_children = 0;
-        }
-        self.expanded_children += out.len();
-        self.expanded.insert(k, out.clone());
-        out
-    }
-
-    /// A random child: half the time one of those with the most damage
-    /// dealt and to deal ([`threat`]), else any, passing weighted as
-    /// `hunt` says.
-    fn pick(&mut self, s: &GameState, children: &[Expanded]) -> usize {
-        if self.next_rand().is_multiple_of(2) {
-            let best = children.iter().map(|c| c.threat).max().unwrap_or(0);
-            let top: Vec<usize> = (0..children.len())
-                .filter(|&i| children[i].threat == best)
-                .collect();
-            return top[(self.next_rand() % top.len() as u64) as usize];
-        }
-        self.pick_any(s, children)
-    }
-
-    /// A random child, passing weighted as `hunt` says.
-    fn pick_any(&mut self, s: &GameState, children: &[Expanded]) -> usize {
-        let is_pass = |c: &Expanded| {
-            matches!(
-                c.child.steps.first(),
-                Some(LineStep::Action(GameAction::PassPriority { .. }))
-            )
-        };
-        let n = children.len() as u64;
-        let others = children.iter().filter(|c| !is_pass(c)).count() as u64;
-        let pass_weight = if s.stack.is_empty() {
-            match self.pass_bias {
-                0 => 1,
-                1 => (others / 4).max(1),
-                _ => (others / 2).max(1),
-            }
-        } else {
-            others.max(1)
-        };
-        let weight = |c: &Expanded| if is_pass(c) { pass_weight } else { 1 };
-        let total: u64 = children.iter().map(weight).sum();
-        let mut r = self.next_rand() % total.max(1);
-        for (i, c) in children.iter().enumerate() {
-            let w = weight(c);
-            if r < w {
-                return i;
-            }
-            r -= w;
-        }
-        (n - 1) as usize
     }
 
     /// Whether it's a free activation done `FREE_REPEATS` times on the line.
@@ -1301,19 +1008,17 @@ impl<'a> Worker<'a> {
             .get_or_insert_with(|| self.path.iter().flatten().cloned().collect());
     }
 
-    /// A hunter reached a state known to win: the line there is a win.
+    /// The hunter reached a state known to win: the line there is a win.
     fn found(&self, k: Key) {
-        if self.hunter {
-            let line: Vec<LineStep> = self.path.iter().flatten().cloned().collect();
-            let mut found = self.shared.found.lock().expect("found");
-            // A few hundred lines are plenty to report from.
-            if found.len() < 256 && !found.iter().any(|(l, _)| *l == line) {
-                found.push((line, k));
-            }
-            drop(found);
-            if self.shared.opts.first_win {
-                self.shared.stop.store(true, Ordering::Relaxed);
-            }
+        let line: Vec<LineStep> = self.path.iter().flatten().cloned().collect();
+        let mut found = self.shared.found.lock().expect("found");
+        // A few hundred lines are plenty to report from.
+        if found.len() < 256 && !found.iter().any(|(l, _)| *l == line) {
+            found.push((line, k));
+        }
+        drop(found);
+        if self.shared.opts.first_win {
+            self.shared.stop.store(true, Ordering::Relaxed);
         }
     }
 
@@ -1387,9 +1092,6 @@ impl<'a> Worker<'a> {
         // order of the same actions, or by another worker) has the same
         // lines ahead.
         if let Some((win, complete, unlike)) = self.shared.get(k) {
-            if win {
-                self.found(k);
-            }
             if self.shared.opts.check_merges > 0 {
                 self.check_merge(&s, k);
             }
@@ -1412,19 +1114,10 @@ impl<'a> Worker<'a> {
         }
         match outcome(&self.shared.start, &s) {
             Outcome::Won => {
-                self.shared.put(
-                    k,
-                    Entry {
-                        win: true,
-                        complete: true,
-                        won_here: true,
-                        ..Entry::default()
-                    },
-                );
+                self.shared.put(k, Entry::won_here());
                 if self.shared.opts.first_win {
                     self.shared.stop.store(true, Ordering::Relaxed);
                 }
-                self.found(k);
                 self.won();
                 return Found {
                     win: true,
@@ -1444,6 +1137,12 @@ impl<'a> Worker<'a> {
                 self.shared.opts.max_depth
             ));
             return Found::NOTHING;
+        }
+        if self.expansions >= self.next_turn {
+            self.take_turn();
+            if self.stopped() {
+                return Found::NOTHING;
+            }
         }
         self.shared.nodes.fetch_add(1, Ordering::Relaxed);
         self.expansions += 1;
@@ -1962,49 +1661,6 @@ impl<'a> Worker<'a> {
         }
         out
     }
-}
-
-/// How much damage the opponent has taken since `start`, and how much
-/// the player's creatures threaten this turn: before attackers are
-/// declared, the power of each creature that can still attack (untapped,
-/// not summoning sick or with haste), twice for double strike; in combat,
-/// of each attacker. Only a hunter's guide (`Worker::pick`), not a bound.
-fn threat(start: &GameState, s: &GameState) -> i32 {
-    use mtg_engine_core::Keyword;
-    use mtg_engine_core::turn::Step;
-    let dealt = start.player(crate::play::OPP).life - s.player(crate::play::OPP).life;
-    let before_attacks = crate::play::step_index(s.turn.step)
-        < crate::play::step_index(Step::DeclareAttackers)
-        || (s.turn.step == Step::DeclareAttackers && s.pending.is_some());
-    let in_combat = !before_attacks
-        && crate::play::step_index(s.turn.step) <= crate::play::step_index(Step::CombatDamage);
-    if !before_attacks && !in_combat {
-        return dealt * 2;
-    }
-    let threat: i32 = s.with_layers(|| {
-        s.battlefield
-            .iter()
-            .filter_map(|id| s.object(*id))
-            .filter(|o| o.controller == YOU)
-            .filter(|o| {
-                if in_combat {
-                    o.attacking.is_some()
-                } else {
-                    !o.tapped && (!o.summoning_sick || s.has_keyword(o.id, Keyword::Haste))
-                }
-            })
-            .filter(|o| s.characteristics_arc(o.id).is_some_and(|c| c.is_creature()))
-            .map(|o| {
-                let power = s.power(o.id).unwrap_or(0).max(0);
-                if s.has_keyword(o.id, Keyword::DoubleStrike) {
-                    2 * power
-                } else {
-                    power
-                }
-            })
-            .sum()
-    });
-    dealt * 2 + threat
 }
 
 /// The order moves are searched in, to find wins sooner (the order never

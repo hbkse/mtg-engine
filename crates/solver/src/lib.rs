@@ -186,9 +186,10 @@
 //! - The moves found after each line searched are kept for when the search
 //!   starts over (it goes down the same lines first): at most 200,000
 //!   (`search::PLAYED_MOVES`).
-//! - A hunter's memo of expanded states keeps at most 2000 children; the
-//!   report's signature memo at most a quarter of the table's budget (past
-//!   it, `signatures_truncated`).
+//! - All hunters together keep states they met in about as much memory again
+//!   as the table's budget, letting go of those not met for the longest
+//!   (`hunt::Hunter::let_go`); the report's signature memo takes at most a
+//!   quarter of the table's budget (past it, `signatures_truncated`).
 //!
 //! # Order, and the hunting workers
 //!
@@ -199,28 +200,23 @@
 //! the top resolve) comes first; declarations of attackers with the most
 //! attackers first (`search::order_moves`).
 //!
-//! Of several worker threads, every third from the second on *hunts*
-//! (`Options::hunters`), in one of two ways, alternately (the first, third,
-//! ... hunter deepens; the second, fourth, ... plays random lines):
+//! That finds what's near the first lines, and a depth-first search can
+//! spend its whole time limit inside the first move's subtree. So workers
+//! also *hunt* (`Options::hunters`, `search::hunt`): a hunter plays game
+//! after game from the start, learns from the best ones which moves to try,
+//! and changes a move or two of the best one, again and again. In a search
+//! for the first win (`Options::first_win`) every worker takes turns, half
+//! of the time hunting and half searching exhaustively. In a search for
+//! every win, every third worker from the second on hunts first, until a win
+//! is found or for a while (a quarter of the time limit, a minute at most),
+//! and then searches exhaustively like the others.
 //!
-//! - **Deepening** (`Worker::deepen`): every line with at most 1, then 2,
-//!   3, ... actions taken by choice (casting, activating, playing a land,
-//!   attacking with something; passing and answering decisions are free),
-//!   depth first, each hunter in its own order, remembering the states that
-//!   failed with each budget. A solution of a few actions is found once
-//!   every line of that many actions has been tried, however large the
-//!   rest of the tree is (a depth-first search can spend its whole time
-//!   limit inside the first move's subtree).
-//! - **Random lines** (`Worker::hunt`): lines from the start, one after
-//!   another, half the time towards the most damage dealt and threatened,
-//!   else at random, each line passing more or less readily.
-//!
-//! Hunters settle nothing in the shared table but the won and lost leaves
-//! they reach, so they never make a search exhaustive, nor stop one being
-//! so; their wins are real (each line is played by the replay rule) and
-//! are reported with the others. Once a win is found, or after a while
-//! (a quarter of the time limit, a minute at most), the hunters join the
-//! exhaustive search.
+//! Hunters settle nothing in the shared table but the won leaves they
+//! reach, so they never make a search exhaustive, nor stop one being so;
+//! their wins are real (each line is played by the replay rule) and are
+//! reported with the others. A hunter leaves out some moves that seldom
+//! matter (`hunt::Learned::floats`) and takes a step to offer nothing new
+//! sooner than the search does.
 //!
 //! The others share the exhaustive search through the table: each goes down
 //! the same tree in its own order, and leaves a state that another is

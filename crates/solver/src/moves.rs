@@ -357,14 +357,20 @@ fn names_object(c: &AdditionalCost, id: ObjectId) -> bool {
 
 /// Every move of the player in `s`.
 pub fn moves(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
+    moves_with(s, ctx, gaps, true)
+}
+
+/// `moves`, with the mana abilities activated on their own that matter
+/// (`Gen::floats`), or without any.
+pub fn moves_with(s: &GameState, ctx: &Context, gaps: &mut Gaps, floats: bool) -> Vec<Move> {
     // Every query asks about `s`, which nothing changes meanwhile (`apply`
     // works on copies): one layer session for all of them, so they share
     // the characteristics worked out once, instead of each query opening
     // its own and comparing the state with the last one's.
-    s.with_layers(|| moves_in(s, ctx, gaps))
+    s.with_layers(|| moves_in(s, ctx, gaps, floats))
 }
 
-fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
+fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps, floats: bool) -> Vec<Move> {
     if let Some(d) = &s.pending {
         if d.player() != YOU {
             return vec![];
@@ -389,7 +395,7 @@ fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
         let _t = crate::prof::time(2);
         g.activations();
     }
-    {
+    if floats {
         let _t = crate::prof::time(3);
         g.floats(ctx);
     }
