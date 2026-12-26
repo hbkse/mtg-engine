@@ -550,7 +550,7 @@ fn activation(
                 state, &form, player, id,
             ));
             let choices = cost_choices_with_x(state, player, id, &costs, Some(x));
-            let Some(additional) = first_payment(state, player, choices, attempt) else {
+            let Some(additional) = first_payment(state, player, choices, x, attempt) else {
                 continue;
             };
             let mut payment = Payment {

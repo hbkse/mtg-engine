@@ -1283,6 +1283,12 @@ impl UnpaidMana {
         }
     }
 
+    /// Everything it asks for: mana that differs in nothing else pays for it
+    /// alike.
+    pub fn asks(&self) -> MaySpend {
+        self.ways.iter().flatten().fold(0, |all, need| all | need)
+    }
+
     /// The fewest mana that would pay it, whatever their types.
     pub fn fewest(&self) -> usize {
         self.numbers().min().unwrap_or(0)
@@ -1315,6 +1321,12 @@ impl UnpaidMana {
         let bits = (0..6).filter(|i| types[*i]).map(|i| 1 << i);
         let snow = if snow { FOR_SNOW } else { 0 };
         bits.sum::<MaySpend>() | snow | FOR_GENERIC | FOR_SOURCES
+    }
+
+    /// What a mana of this type pays for, with no effect that lets it be
+    /// spent as another.
+    pub(crate) fn only_as(kind: ManaType) -> MaySpend {
+        1 << kind.index() | FOR_GENERIC
     }
 
     /// Mana that may pay for anything.

@@ -1531,3 +1531,428 @@ fn what_a_cost_already_takes_is_left_out_of_the_payment() {
         assert!(paid(&s, vec![one]));
     }
 }
+
+/// Rules 107.3a / 601.2b / 602.2b: "sacrifice X", "tap X", "return X",
+/// "discard X" and "exile X": when X has to be more than 0, a card or an ability with such a
+/// cost is offered if there are as many as it takes, and paid for with them.
+#[test]
+fn a_cost_of_x_objects_is_paid_with_the_x_needed() {
+    use crate::cards::ids::*;
+    let bears = || {
+        ObjectFilter::creature()
+            .named("Grizzly Bears")
+            .you_control()
+    };
+    let costs = [
+        Cost::SacrificeX(bears()),
+        Cost::TapXMatching(bears()),
+        Cost::ReturnX(bears()),
+        Cost::DiscardX,
+        Cost::DiscardXMatching(ObjectFilter::card_in_hand().with_type(CardType::Creature)),
+        Cost::ExileAnyNumber {
+            filter: ObjectFilter::card_in_graveyard().you_control(),
+            together: vec![Together::AtLeast(Amount::X), Together::AtMost(Amount::X)],
+        },
+    ];
+    let position = |have: usize| {
+        Scenario::new()
+            .battlefield(P0, &vec![GRIZZLY_BEARS; have])
+            .hand(P0, &vec![GRIZZLY_BEARS; have])
+            .graveyard(P0, &vec![GRIZZLY_BEARS; have])
+            .battlefield(P1, &[HILL_GIANT])
+    };
+    // The Hill Giant, the only one to target, has power 3.
+    let theirs = || {
+        let filter = ObjectFilter::creature().opponent_controls();
+        TargetSpec::object(filter.max_power_amount(Amount::X))
+    };
+    for cost in costs {
+        let source = CardDefinition::artifact(OracleId::new("test-machine"), "Test Machine", "{1}")
+            .with_ability(Ability::activated(
+                vec![cost.clone()],
+                vec![theirs()],
+                Effect::Destroy(Objects::Target(0)),
+            ));
+        let activated = |have: usize| {
+            let s = position(have).permanent(P0, source.clone()).build();
+            let id = s.find_on_battlefield_named(P0, "Test Machine").unwrap();
+            let action = queries::activation_action(&s, P0, id, 0)?;
+            Some(apply(&s, action, &ApplyFlags::NONE).unwrap())
+        };
+        assert!(activated(3).is_some(), "{cost:?}");
+        assert!(activated(2).is_none(), "{cost:?}");
+
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", "{0}")
+            .spell(vec![theirs()], Effect::Destroy(Objects::Target(0)))
+            .with_ability(Ability::AdditionalCost(cost.clone()));
+        let castable = |have: usize| {
+            let s = position(have).card_in_hand(P0, spell.clone()).build();
+            let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+            queries::can_cast(&s, id, false, None)
+        };
+        assert!(castable(3), "{cost:?}");
+        assert!(!castable(2), "{cost:?}");
+    }
+}
+
+/// Rule 118.3: of the artifacts X counts, the one left is one that can still
+/// pay the mana.
+#[test]
+fn sacrificing_x_artifacts_leaves_the_mana_the_ability_needs() {
+    use crate::cards::ids::*;
+    let artifacts = ObjectFilter::permanent()
+        .with_type(CardType::Artifact)
+        .you_control();
+    let machine = CardDefinition::creature(
+        OracleId::new("test-machine"),
+        "Test Machine",
+        "{1}",
+        &[],
+        1,
+        1,
+    )
+    .with_ability(
+        Ability::activated(
+            vec![
+                Cost::Mana(ManaCost::parse("{B}").unwrap()),
+                Cost::SacrificeX(artifacts),
+            ],
+            vec![],
+            Effect::draw(1),
+        )
+        .x_at_least(2),
+    );
+    let relic = CardDefinition::artifact(OracleId::new("test-relic"), "Test Relic", "{1}");
+    let with = |treasures: usize| {
+        let mut s = Scenario::new().permanent(P0, machine.clone());
+        for _ in 0..treasures {
+            s = s.permanent(P0, treasure());
+        }
+        let s = s
+            .permanent(P0, relic.clone())
+            .battlefield(P0, &[FOREST])
+            .build();
+        let id = s.find_on_battlefield_named(P0, "Test Machine").unwrap();
+        queries::can_activate(&s, P0, id, 0)
+    };
+    assert!(with(2));
+    assert!(!with(1));
+}
+
+/// Rule 602.5b: a mana ability that can be activated once each turn makes
+/// its mana once, however many counters are left to pay for more.
+#[test]
+fn a_mana_ability_used_once_each_turn_is_tried_once() {
+    let mut making = ActivatedAbility::new(
+        vec![Cost::RemoveCounters {
+            counter: CounterKind::Named("charge".into()),
+            count: 1,
+        }],
+        vec![],
+        Effect::produce(ManaProduce::Choice {
+            options: ManaType::ALL[..5].to_vec(),
+            count: 1,
+        }),
+    );
+    making.mana_ability = true;
+    making.once_per_turn = true;
+    let bloom = CardDefinition::enchantment(OracleId::new("test-bloom"), "Test Bloom", "{G}")
+        .with_ability(Ability::Activated(making));
+    let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", "{5}{U}")
+        .spell(vec![], Effect::draw(1));
+    let castable = |treasures: usize| {
+        let mut s = Scenario::new()
+            .permanent(P0, bloom.clone())
+            .card_in_hand(P0, spell.clone());
+        for _ in 0..treasures {
+            s = s.permanent(P0, treasure());
+        }
+        let mut s = s.build();
+        let source = s.find_on_battlefield_named(P0, "Test Bloom").unwrap();
+        let counters = &mut s.object_mut(source).unwrap().counters;
+        counters.insert(CounterKind::Named("charge".into()), 9);
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    // A generous cap: trying it nine times over takes many seconds.
+    let started = std::time::Instant::now();
+    assert!(castable(5));
+    assert!(!castable(4));
+    let took = started.elapsed();
+    assert!(took < std::time::Duration::from_secs(3), "{took:?}");
+}
+
+/// A land with `counters` storage counters and the mana ability "[cost],
+/// Remove X storage counters from this land: Add [mana]".
+fn storage_land(name: &str, cost: Cost, mana: ManaProduce) -> CardDefinition {
+    let mut storing = ActivatedAbility::new(
+        vec![
+            cost,
+            Cost::RemoveXCounters(CounterKind::Named("storage".into())),
+        ],
+        vec![],
+        Effect::produce(mana),
+    );
+    storing.mana_ability = true;
+    CardDefinition::land(OracleId::new("test-storage"), name)
+        .with_ability(Ability::Activated(storing))
+}
+
+/// Whether P0 can cast a spell for `cost` with `lands` and `storage`, which
+/// has as many counters as said; if so, how many are left after a payment
+/// found for it.
+fn counters_left(
+    cost: &str,
+    lands: &[OracleId],
+    storage: &CardDefinition,
+    counters: u32,
+) -> Option<u32> {
+    let kind = CounterKind::Named("storage".into());
+    let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+        .spell(vec![], Effect::draw(1));
+    let mut s = Scenario::new()
+        .permanent(P0, storage.clone())
+        .battlefield(P0, lands)
+        .card_in_hand(P0, spell)
+        .build();
+    let land = s.find_on_battlefield_named(P0, &storage.name).unwrap();
+    let has = &mut s.object_mut(land).unwrap().counters;
+    has.insert(kind.clone(), counters);
+    let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+    let paid = auto_paid(&s, GameAction::cast(P0, id).build());
+    assert_eq!(queries::can_cast(&s, id, false, None), paid.is_ok());
+    let s = paid.ok()?;
+    Some(s.object(land).unwrap().counter(&kind))
+}
+
+/// Rules 107.3a / 605.3a: "{T}, Remove any number of storage counters from
+/// this land: Add {U} for each" pays with as many as it takes.
+#[test]
+fn a_storage_land_pays_with_the_counters_needed() {
+    use crate::cards::ids::*;
+    let blue = |count: Amount| ManaProduce::ChoiceCounted {
+        options: vec![ManaType::Blue],
+        count,
+    };
+    let silos = storage_land("Test Silos", Cost::Tap, blue(Amount::X));
+    assert_eq!(counters_left("{1}{U}", &[], &silos, 3), Some(1));
+    assert_eq!(counters_left("{2}{U}", &[], &silos, 3), Some(0));
+    assert_eq!(counters_left("{3}{U}", &[], &silos, 3), None);
+    assert_eq!(counters_left("{3}{U}", &[FOREST], &silos, 3), Some(0));
+    assert_eq!(counters_left("{1}{G}", &[FOREST], &silos, 3), Some(2));
+    // "Add {U}, then an additional {U} for each".
+    let battery = storage_land(
+        "Test Battery",
+        Cost::Tap,
+        blue(Amount::Plus(Box::new(Amount::X), 1)),
+    );
+    assert_eq!(counters_left("{1}{U}", &[], &battery, 3), Some(2));
+    assert_eq!(counters_left("{U}", &[], &battery, 0), Some(0));
+    assert_eq!(counters_left("{4}{U}", &[], &battery, 3), None);
+}
+
+/// Rules 106.1a / 107.3a: "{1}, Remove X storage counters from this land:
+/// Add X mana in any combination of {B} and/or {R}".
+#[test]
+fn a_storage_land_pays_in_a_combination_of_its_colors() {
+    use crate::cards::ids::*;
+    let either = vec![ManaType::Black, ManaType::Red];
+    let slagheap = storage_land(
+        "Test Slagheap",
+        Cost::Mana(ManaCost::parse("{1}").unwrap()),
+        ManaProduce::any_combination_of(Amount::X, either),
+    );
+    let left = |cost, lands: &[OracleId], n| counters_left(cost, lands, &slagheap, n);
+    assert_eq!(left("{B}{R}", &[FOREST], 3), Some(1));
+    assert_eq!(left("{1}{B}{B}{R}", &[FOREST], 4), Some(0));
+    assert_eq!(left("{1}{B}{B}{R}", &[FOREST], 3), None);
+    assert_eq!(left("{B}{R}", &[], 3), None);
+    // Lands that pay by themselves do, whatever else could be tried.
+    let seven = [PLAINS, ISLAND, SWAMP, MOUNTAIN, FOREST, PLAINS, ISLAND];
+    let started = std::time::Instant::now();
+    assert_eq!(left("{5}{U}", &seven, 0), Some(0));
+    assert_eq!(left("{5}{U}", &seven, 5), Some(5));
+    assert_eq!(left("{7}{U}", &seven, 0), None);
+    let took = started.elapsed();
+    assert!(took < std::time::Duration::from_secs(3), "{took:?}");
+}
+
+/// Rule 106.1a: "Add five mana in any combination of colors" pays for a
+/// cost of several colors.
+#[test]
+fn mana_in_any_combination_pays_for_several_colors() {
+    use crate::cards::ids::*;
+    let mut five = ActivatedAbility::new(
+        vec![Cost::Mana(ManaCost::parse("{1}").unwrap()), Cost::Tap],
+        vec![],
+        Effect::produce(ManaProduce::any_combination(Amount::Fixed(3))),
+    );
+    five.mana_ability = true;
+    let cataracts = CardDefinition::land(OracleId::new("test-land"), "Test Cataracts")
+        .with_ability(Ability::Activated(five));
+    for (cost, pays) in [
+        ("{W}{U}{B}", true),
+        ("{G}{G}{R}", true),
+        ("{W}{W}{W}", true),
+        ("{W}{U}{B}{R}", false),
+    ] {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let s = Scenario::new()
+            .permanent(P0, cataracts.clone())
+            .battlefield(P0, &[FOREST])
+            .card_in_hand(P0, spell)
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        assert_eq!(queries::can_cast(&s, id, false, None), pays, "{cost}");
+    }
+}
+
+/// Rules 605.3a / 602.2b: a mana ability that costs {4} takes four mana made
+/// before it, so sets of sources that make less aren't tried with it.
+#[test]
+fn a_mana_ability_that_costs_mana_pays_once_enough_is_made_for_it() {
+    use crate::cards::ids::*;
+    let mut four = ActivatedAbility::new(
+        vec![Cost::Mana(ManaCost::parse("{4}").unwrap()), Cost::Tap],
+        vec![],
+        Effect::produce(ManaProduce::any_combination(Amount::Fixed(4))),
+    );
+    four.mana_ability = true;
+    let building = CardDefinition::land(OracleId::new("test-land"), "Test Building")
+        .with_ability(Ability::tap_for_mana(ManaType::Colorless))
+        .with_ability(Ability::Activated(four));
+    let castable = |cost: &str, lands: &[OracleId]| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let s = Scenario::new()
+            .battlefield(P0, lands)
+            .permanent(P0, building.clone())
+            .permanent(P0, building.clone())
+            .card_in_hand(P0, spell)
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    let started = std::time::Instant::now();
+    let five = [PLAINS, ISLAND, SWAMP, MOUNTAIN, FOREST];
+    assert!(castable("{1}{W}{W}", &five));
+    assert!(castable("{W}{W}{U}{U}{B}", &five));
+    // One Building's mana, and the other's {C}, and the land left over.
+    assert!(!castable("{4}{W}{W}{W}", &five));
+    assert!(castable("{W}{W}", &five[..3]));
+    assert!(!castable("{W}{W}", &five[..2]));
+    let took = started.elapsed();
+    assert!(took < std::time::Duration::from_secs(5), "{took:?}");
+}
+
+/// Rules 107.14 / 118.3: a mana ability that costs more energy than its
+/// player has pays for nothing, and doesn't keep the other sources from
+/// being tried.
+#[test]
+fn a_mana_ability_that_costs_energy_waits_for_the_energy() {
+    use crate::cards::ids::*;
+    let mut three = ActivatedAbility::new(
+        vec![Cost::Tap, Cost::PayEnergy(3)],
+        vec![],
+        Effect::produce(ManaProduce::any_combination(Amount::Fixed(3))),
+    );
+    three.mana_ability = true;
+    let apparatus = CardDefinition::artifact(OracleId::new("test-rock"), "Test Apparatus", "{3}")
+        .with_ability(Ability::tap_for_mana(ManaType::Colorless))
+        .with_ability(Ability::Activated(three));
+    let storage = storage_land(
+        "Test Storage",
+        Cost::Mana(ManaCost::parse("{1}").unwrap()),
+        ManaProduce::any_combination_of(Amount::X, vec![ManaType::Blue, ManaType::Black]),
+    );
+    let castable = |cost: &str, energy: u32| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let mut s = Scenario::new()
+            .battlefield(P0, &[PLAINS, SWAMP, MOUNTAIN, FOREST])
+            .permanent(P0, apparatus.clone())
+            .permanent(P0, storage.clone())
+            .card_in_hand(P0, spell)
+            .build();
+        s.player_mut(P0).set_energy(energy);
+        let land = s.find_on_battlefield_named(P0, "Test Storage").unwrap();
+        let has = &mut s.object_mut(land).unwrap().counters;
+        has.insert(CounterKind::Named("storage".into()), 1);
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    // The lands' four mana, {1} of it for the stored {U}, and {C}.
+    assert!(castable("{4}{U}", 0));
+    assert!(!castable("{4}{U}{U}", 2));
+    assert!(castable("{4}{U}{U}", 3));
+}
+
+/// Rules 701.67a / 107.3a: "Waterbend {X}: ... X can't be 0" can be paid by
+/// tapping artifacts and creatures alone, as many as X.
+#[test]
+fn waterbend_x_is_paid_by_tapping_alone() {
+    use crate::cards::ids::*;
+    let bender = CardDefinition::enchantment(OracleId::new("test-bender"), "Test Bender", "{U}")
+        .with_ability(
+            Ability::activated(vec![Cost::waterbend("{X}")], vec![], Effect::draw(1)).x_at_least(2),
+        );
+    let usable = |creatures: &[OracleId]| {
+        let s = Scenario::new()
+            .permanent(P0, bender.clone())
+            .battlefield(P0, creatures)
+            .build();
+        let id = s.find_on_battlefield_named(P0, "Test Bender").unwrap();
+        queries::can_activate(&s, P0, id, 0)
+    };
+    assert!(usable(&[BEAR_CUB, BEAR_CUB]));
+    assert!(usable(&[BEAR_CUB, BEAR_CUB, BEAR_CUB]));
+    assert!(usable(&[BEAR_CUB, FOREST]));
+    assert!(!usable(&[BEAR_CUB]));
+}
+
+/// Rules 106.1a / 106.6: colors neither the cost nor another source asks for
+/// pay alike, so "two mana in any combination of colors" doesn't make too
+/// many ways to try, one of them able to pay only for others here.
+#[test]
+fn colors_the_cost_does_not_ask_for_are_tried_once() {
+    use crate::cards::ids::*;
+    let two = |name: &str, costs: Vec<Cost>, restriction| {
+        let mut two = ActivatedAbility::new(
+            costs,
+            vec![],
+            Effect::ProduceMana {
+                mana: ManaProduce::any_combination(Amount::Fixed(2)),
+                restriction,
+                rider: None,
+                persistent: false,
+            },
+        );
+        two.mana_ability = true;
+        CardDefinition::artifact(OracleId::new(name), name, "{1}")
+            .with_ability(Ability::Activated(two))
+    };
+    let cost = Cost::Mana(ManaCost::parse("{2}").unwrap());
+    let filter = two("Test Filter", vec![cost, Cost::Tap], None);
+    let only = mtg_engine::mana::ManaRestriction {
+        spells: Some(ObjectFilter::spell().subtype("Elemental")),
+        ..Default::default()
+    };
+    let elemental = two("Test Rock", vec![Cost::Tap], Some(only));
+    let lands = [ISLAND, SWAMP, MOUNTAIN, FOREST, PLAINS, ISLAND, SWAMP];
+    let castable = |cost: &str| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let s = Scenario::new()
+            .battlefield(P0, &lands)
+            .permanent(P0, elemental.clone())
+            .permanent(P0, filter.clone())
+            .card_in_hand(P0, spell)
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    assert!(castable("{3}{R}{R}"));
+    assert!(castable("{4}{W}{G}{G}"));
+    assert!(!castable("{5}{U}{U}{U}"));
+}

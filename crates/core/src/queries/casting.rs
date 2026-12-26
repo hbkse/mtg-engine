@@ -984,6 +984,7 @@ fn castable_as_is(
             state,
             player,
             cost_choices_with_x(state, player, id, costs, x),
+            x.unwrap_or(0),
             attempt,
         )
     };
@@ -1277,9 +1278,10 @@ fn castable_as_is(
         Some(alternatives)
     };
     // Rules 107.3a / 601.2b: X is announced before the costs are paid, so
-    // a cost naming X is tried with each X (below): an additional cost, or
-    // part of an alternative one (118.9: "you may exile a green card with
-    // mana value X from your hand rather than pay this spell's mana cost").
+    // a cost with an X besides the mana's is tried with each X (below): an
+    // additional cost, or part of an alternative one (118.9: "you may exile
+    // a green card with mana value X from your hand rather than pay this
+    // spell's mana cost").
     let x_in_costs = std::iter::once(None)
         .chain(
             ALTERNATIVE_COSTS
@@ -1287,7 +1289,7 @@ fn castable_as_is(
                 .filter(|a| could_be_offered(original, id, *a))
                 .map(Some),
         )
-        .any(|a| costs_of(a).iter().any(Cost::names_x));
+        .any(|a| costs_of(a).iter().any(|c| c.has_x() && !c.has_x_symbol()));
     let plain_alternatives = if x_in_costs {
         None
     } else {

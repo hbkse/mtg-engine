@@ -457,6 +457,111 @@ pub fn with_triggered_mana(
         .collect()
 }
 
+/// What paying with `m` tries: each type it offers; for a combination of
+/// colors (rule 106.1a), each combination; for the counters it removes any
+/// number of (107.3a), each number, the fewest first; and with each, the
+/// triggered mana abilities' colors.
+fn ways_of(state: &GameState, player: PlayerId, m: &ManaSourceOption) -> Vec<ManaWay> {
+    let abilities = state.ability_list(m.object);
+    let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+        return vec![];
+    };
+    let produced = only_mana_produced(&a.effect);
+    let counters = a.costs.iter().find_map(|c| match c {
+        Cost::RemoveXCounters(counter) => Some(state.object(m.object)?.counter(counter)),
+        _ => None,
+    });
+    // With each X, how many mana of a combination.
+    let ways: Vec<(u32, u32)> = match counters {
+        None => vec![(0, m.combination)],
+        Some(most) => (0..=most)
+            .filter_map(|x| {
+                let made = produced.and_then(|mana| made_with_x(mana, x));
+                let combined = matches!(produced, Some(ManaProduce::AnyCombination { .. }));
+                (made != Some(0)).then(|| (x, made.filter(|_| combined).unwrap_or(0)))
+            })
+            .collect(),
+    };
+    let mut out = vec![];
+    for (x, combination) in ways {
+        let announced = (x > 0).then_some(AdditionalCost::ManaAbilityX {
+            source: m.object,
+            ability: m.ability,
+            x,
+        });
+        let chosen: Vec<(Option<ManaType>, Vec<ManaType>)> = match combination {
+            0 if m.options.is_empty() => vec![(None, vec![])],
+            0 => m.options.iter().map(|o| (Some(*o), vec![])).collect(),
+            n => {
+                let all = match m.combination_counts.is_empty() {
+                    true => free_combinations(&m.options, n as usize),
+                    false => m.different_colors(),
+                };
+                all.into_iter()
+                    .map(|mana| (mana.first().copied(), mana))
+                    .collect()
+            }
+        };
+        for (mana_choice, mana) in chosen {
+            let combined = (!mana.is_empty()).then(|| AdditionalCost::ManaCombination {
+                source: m.object,
+                ability: m.ability,
+                mana: mana.clone(),
+            });
+            let named = announced.iter().cloned().chain(combined).collect();
+            let way = ManaWay { mana_choice, named };
+            out.extend(with_triggered_mana(state, player, m, &mana, way));
+        }
+    }
+    out
+}
+
+/// How many mixed combinations of colors paying tries for one source.
+const MAX_COMBINATIONS: usize = 300;
+
+/// Rule 106.1a: `n` mana in any combination of `options`: all of one type,
+/// then the mixed ones, if they aren't too many.
+fn free_combinations(options: &[ManaType], n: usize) -> Vec<Vec<ManaType>> {
+    let mut out: Vec<Vec<ManaType>> = options.iter().map(|o| vec![*o; n]).collect();
+    if n < 2 {
+        return out;
+    }
+    // Where each type's share ends, among `n` mana and the ends.
+    let ends = options.len().saturating_sub(1);
+    let mixed: Vec<Vec<ManaType>> = super::each_combination(n + ends, ends)
+        .map(|ends| {
+            let mut mana = vec![];
+            for (i, o) in options.iter().enumerate() {
+                let to = ends.get(i).map_or(n, |end| end - i);
+                mana.resize(to, *o);
+            }
+            mana
+        })
+        .filter(|mana| mana.iter().any(|m| *m != mana[0]))
+        .take(MAX_COMBINATIONS + 1)
+        .collect();
+    if mixed.len() <= MAX_COMBINATIONS {
+        out.extend(mixed);
+    }
+    out
+}
+
+/// Rule 107.3a: how much mana `mana` is with this X announced for its cost,
+/// if that's what says how much.
+fn made_with_x(mana: &ManaProduce, x: u32) -> Option<u32> {
+    let (ManaProduce::ChoiceCounted { count, .. }
+    | ManaProduce::AnyCombination { count, .. }
+    | ManaProduce::ChosenColor { count }) = mana
+    else {
+        return None;
+    };
+    match count {
+        Amount::X => Some(x),
+        Amount::Plus(more, n) if **more == Amount::X => Some(x.saturating_add_signed(*n)),
+        _ => None,
+    }
+}
+
 /// How many candidate payments `auto_payment` tries before giving up.
 pub(crate) const AUTO_PAY_BUDGET: usize = 20_000;
 
@@ -764,7 +869,7 @@ fn sources_naming_objects(
                         .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
                 }
             }
-            let Some(costs) = first_payment(state, player, choices, &Attempt::first()) else {
+            let Some(costs) = first_payment(state, player, choices, 0, &Attempt::first()) else {
                 break;
             };
             let paid: Vec<ObjectId> = costs.iter().flat_map(objects_paid).collect();
@@ -1042,6 +1147,7 @@ fn find_counted_payment(
     });
     let mut sources = mana_sources(state, player);
     sources.retain(|m| !m.names_objects());
+    retain_affordable(state, player, &mut sources);
     if !(tapped.is_empty() && taken.is_empty()) {
         sources.retain(|m| {
             let abilities = state.ability_list(m.object);
@@ -1094,11 +1200,11 @@ fn find_counted_payment(
             .object(m.object)
             .is_some_and(|o| o.card.types.contains(&CardType::Land))
     };
-    // Sources that cost life (Fiery Islet) or energy (Aether Hub) come
-    // after those that don't.
+    // Sources that cost life (Fiery Islet), energy (Aether Hub) or the
+    // counters stored on them come after those that don't.
     let costs_life = |m: &ManaSourceOption| {
         state.ability_list(m.object).get(m.ability).is_some_and(|a| {
-            matches!(a, Ability::Activated(x) if x.costs.iter().any(|c| matches!(c, Cost::PayLife(_) | Cost::PayEnergy(_) | Cost::PayEnergyAmount(_))))
+            matches!(a, Ability::Activated(x) if x.costs.iter().any(|c| matches!(c, Cost::PayLife(_) | Cost::PayEnergy(_) | Cost::PayEnergyAmount(_) | Cost::RemoveXCounters(_))))
         })
     };
     // A card in hand spent for mana (Simian Spirit Guide) comes last.
@@ -1134,6 +1240,11 @@ fn find_counted_payment(
             // being activated, are kept).
             payment.additional.retain(|c| match c {
                 AdditionalCost::ManaCombination {
+                    source, ability, ..
+                } => !sources
+                    .iter()
+                    .any(|m| m.object == *source && m.ability == *ability),
+                AdditionalCost::ManaAbilityX {
                     source, ability, ..
                 } => !sources
                     .iter()
@@ -1268,98 +1379,7 @@ fn find_counted_payment(
                 .unwrap_or(a)
         })
         .collect();
-    // What each source tries: each type it offers; for a combination of
-    // colors (rule 106.1a), all its mana in one color, or each way when
-    // they're to differ; and with each, the triggered mana abilities' colors.
-    let ways: Vec<Vec<ManaWay>> = sources
-        .iter()
-        .map(|m| {
-            let combinations = match (m.combination, m.combination_counts.is_empty()) {
-                (0, _) => {
-                    let types = match m.options.is_empty() {
-                        true => vec![None],
-                        false => m.options.iter().copied().map(Some).collect(),
-                    };
-                    return types
-                        .into_iter()
-                        .flat_map(|mana_choice| {
-                            let named = vec![];
-                            let way = ManaWay { mana_choice, named };
-                            with_triggered_mana(state, player, m, &[], way)
-                        })
-                        .collect();
-                }
-                (n, true) => m.options.iter().map(|o| vec![*o; n as usize]).collect(),
-                (_, false) => m.different_colors(),
-            };
-            combinations
-                .into_iter()
-                .flat_map(|mana: Vec<ManaType>| {
-                    let way = ManaWay {
-                        mana_choice: mana.first().copied(),
-                        named: vec![AdditionalCost::ManaCombination {
-                            source: m.object,
-                            ability: m.ability,
-                            mana: mana.clone(),
-                        }],
-                    };
-                    with_triggered_mana(state, player, m, &mana, way)
-                })
-                .collect()
-        })
-        .collect();
-    let plain_way = ManaWay {
-        mana_choice: None,
-        named: vec![],
-    };
-    // (A combination with no color to name is tried as it is.)
-    let way = |i: usize, c: usize| ways[i].get(c).unwrap_or(&plain_way);
-    let options = |i: usize| match payer(i) {
-        None => ways[i].len().max(1),
-        Some(_) => 1,
-    };
-    // The action paid with these candidates, each in the way chosen.
-    let paying = |combo: &[usize], choices: &[usize]| {
-        let chosen: Vec<ManaSource> = combo
-            .iter()
-            .zip(choices)
-            .filter(|(i, _)| payer(**i).is_none())
-            .map(|(&i, &c)| {
-                ManaSource::new(sources[i].object, sources[i].ability, way(i, c).mana_choice)
-                    .paying(i.checked_sub(plain).map_or(vec![], |n| naming[n].1.clone()))
-            })
-            .collect();
-        let mut combos: Vec<AdditionalCost> = combo
-            .iter()
-            .zip(choices)
-            .filter(|(i, _)| payer(**i).is_none())
-            .flat_map(|(&i, &c)| way(i, c).named.clone())
-            .collect();
-        // The keyword payers chosen, one cost per keyword.
-        let paying: Vec<KeywordPayer> = combo.iter().filter_map(|&i| payer(i)).collect();
-        for (kind, cost) in [
-            (
-                KeywordPayer::Convoke(ObjectId(0)),
-                AdditionalCost::Convoke as fn(Vec<ObjectId>) -> AdditionalCost,
-            ),
-            (
-                KeywordPayer::Improvise(ObjectId(0)),
-                AdditionalCost::Improvise,
-            ),
-            (KeywordPayer::Delve(ObjectId(0)), AdditionalCost::Delve),
-            (KeywordPayer::TapForMana(ObjectId(0)), AdditionalCost::Tap),
-        ] {
-            let ids: Vec<ObjectId> = paying
-                .iter()
-                .filter(|p| p.same_kind(kind))
-                .map(|p| p.object())
-                .collect();
-            if !ids.is_empty() {
-                combos.push(cost(ids));
-            }
-        }
-        with_sources(chosen, combos).expect("checked above")
-    };
+    let mut ways: Vec<Vec<ManaWay>> = sources.iter().map(|m| ways_of(state, player, m)).collect();
     // A spell's or ability's cost is determined before the mana abilities are
     // activated (rules 601.2f-g / 602.2b), so sources whose mana can't pay it
     // aren't tried. For each candidate, the mana each of its ways makes, if
@@ -1423,6 +1443,97 @@ fn find_counted_payment(
         false => &[],
     };
     let counted = CountedMana::new(state, counting, &payers, &adds);
+    // Of a source's ways, one of those that pay alike: which color its mana
+    // is doesn't matter where neither the cost nor another source's asks for
+    // that color.
+    if let Some(cost) = &cost
+        && adds.is_empty()
+    {
+        let asked = asked_by_sources(state, player, &sources);
+        for (i, m) in sources
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| changes[*i].is_empty())
+        {
+            let asked_of = match of_sources[i] {
+                UnpaidMana::UNUSABLE => 0,
+                _ => cost.asks(),
+            };
+            let mut seen = vec![];
+            ways[i].retain(|way| {
+                let pays = mana_made(state, m, way, &[], None)
+                    .and_then(|kinds| kinds.into_iter().collect::<Option<Vec<ManaType>>>());
+                let triggered =
+                    |c: &AdditionalCost| matches!(c, AdditionalCost::TriggeredManaChoice { .. });
+                let Some(kinds) = pays.filter(|_| !way.named.iter().any(triggered)) else {
+                    return true;
+                };
+                let mut pays: Vec<(MaySpend, MaySpend)> = kinds
+                    .into_iter()
+                    .map(|kind| {
+                        let itself = UnpaidMana::only_as(kind);
+                        (cost.may_spend(kind, m.snow) & asked_of, itself & asked)
+                    })
+                    .collect();
+                pays.sort_unstable();
+                let new = !seen.contains(&pays);
+                seen.push(pays);
+                new
+            });
+        }
+    }
+    let plain_way = ManaWay {
+        mana_choice: None,
+        named: vec![],
+    };
+    // (A combination with no color to name is tried as it is.)
+    let way = |i: usize, c: usize| ways[i].get(c).unwrap_or(&plain_way);
+    let options = |i: usize| match payer(i) {
+        None => ways[i].len().max(1),
+        Some(_) => 1,
+    };
+    // The action paid with these candidates, each in the way chosen.
+    let paying = |combo: &[usize], choices: &[usize]| {
+        let chosen: Vec<ManaSource> = combo
+            .iter()
+            .zip(choices)
+            .filter(|(i, _)| payer(**i).is_none())
+            .map(|(&i, &c)| {
+                ManaSource::new(sources[i].object, sources[i].ability, way(i, c).mana_choice)
+                    .paying(i.checked_sub(plain).map_or(vec![], |n| naming[n].1.clone()))
+            })
+            .collect();
+        let mut combos: Vec<AdditionalCost> = combo
+            .iter()
+            .zip(choices)
+            .filter(|(i, _)| payer(**i).is_none())
+            .flat_map(|(&i, &c)| way(i, c).named.clone())
+            .collect();
+        // The keyword payers chosen, one cost per keyword.
+        let paying: Vec<KeywordPayer> = combo.iter().filter_map(|&i| payer(i)).collect();
+        for (kind, cost) in [
+            (
+                KeywordPayer::Convoke(ObjectId(0)),
+                AdditionalCost::Convoke as fn(Vec<ObjectId>) -> AdditionalCost,
+            ),
+            (
+                KeywordPayer::Improvise(ObjectId(0)),
+                AdditionalCost::Improvise,
+            ),
+            (KeywordPayer::Delve(ObjectId(0)), AdditionalCost::Delve),
+            (KeywordPayer::TapForMana(ObjectId(0)), AdditionalCost::Tap),
+        ] {
+            let ids: Vec<ObjectId> = paying
+                .iter()
+                .filter(|p| p.same_kind(kind))
+                .map(|p| p.object())
+                .collect();
+            if !ids.is_empty() {
+                combos.push(cost(ids));
+            }
+        }
+        with_sources(chosen, combos).expect("checked above")
+    };
     let makes: Vec<Vec<Option<Vec<MaySpend>>>> = (0..n)
         .map(|i| {
             (0..options(i))
@@ -1483,20 +1594,40 @@ fn find_counted_payment(
             return true;
         };
         let mut mana = floating.clone();
+        let mut made_and_taken = vec![];
         for (p, (&i, &c)) in combo.iter().zip(choices).enumerate() {
             let made = if p < chosen {
                 &could_make[i]
             } else {
                 &makes[i][c]
             };
-            match made {
-                Some(made) => mana.extend(made),
-                None => return true,
+            let Some(made) = made else {
+                return true;
+            };
+            mana.extend(made);
+            if payer(i).is_none() {
+                made_and_taken.push((made.len(), takes[i]));
             }
         }
         let first = combo.iter().map(|&i| takes[i]).sum();
-        cost.could_be_paid_with(&mana, &[], 0, first)
+        activated_in_turn(floating.len(), made_and_taken)
+            && cost.could_be_paid_with(&mana, &[], 0, first)
     };
+    // What pays only when nothing else does: counters stored for it, and
+    // sources whose text doesn't say how much they make, since those would be
+    // tried with every set of others before a larger set that pays alone.
+    let last_resort: Vec<bool> = (0..n)
+        .map(|i| {
+            let stored = sources.get(i).is_some_and(|m| {
+                let abilities = state.ability_list(m.object);
+                matches!(abilities.get(m.ability), Some(Ability::Activated(a))
+                    if a.costs.iter().any(|c| matches!(c, Cost::RemoveXCounters(_))))
+            });
+            stored || (cost.is_some() && could_make[i].is_none())
+        })
+        .collect();
+    let with_last_resort = std::cell::Cell::new(false);
+    let out_of_reach = |i: usize| last_resort[i] && !with_last_resort.get();
     // Whether these candidates could with `more` of those after the last.
     let could_be_enough = |combo: &[usize], more: usize| {
         let Some(cost) = &cost else {
@@ -1513,6 +1644,9 @@ fn find_counted_payment(
         // What each of the others could make, a permanent tapped once.
         let mut others: Vec<(Option<ObjectId>, Vec<MaySpend>)> = vec![];
         for i in combo.last().map_or(0, |last| last + 1)..n {
+            if out_of_reach(i) {
+                continue;
+            }
             if taps[i].is_some() && combo.iter().any(|&j| taps[j] == taps[i]) {
                 continue;
             }
@@ -1537,6 +1671,9 @@ fn find_counted_payment(
         let Some((&last, before)) = combo.split_last() else {
             return could_be_enough(combo, more);
         };
+        if out_of_reach(last) {
+            return false;
+        }
         // A class's later members only with all its earlier ones.
         if (0..last).any(|m| class[m] == class[last] && !before.contains(&m)) {
             return false;
@@ -1564,6 +1701,9 @@ fn find_counted_payment(
     let mut tried = 1;
     let mut last_error = None;
     let mut try_ways = |combo: &[usize]| {
+        if with_last_resort.get() && !combo.iter().any(|&i| last_resort[i]) {
+            return None;
+        }
         // Every assignment of colors to the "any color" sources in `combo`,
         // the first one's changing first; within a class, each source's at
         // least the next one's.
@@ -1605,9 +1745,15 @@ fn find_counted_payment(
             })
         })
     };
-    for k in 1..=n {
-        if let Some(found) = first_combination(n, k, &goes_on, &mut try_ways) {
-            return found;
+    for with_them in [false, true] {
+        if with_them && !last_resort.contains(&true) {
+            break;
+        }
+        with_last_resort.set(with_them);
+        for k in 1..=n {
+            if let Some(found) = first_combination(n, k, &goes_on, &mut try_ways) {
+                return found;
+            }
         }
     }
     // The reason to give is that of everything at once: each source, a
@@ -1626,6 +1772,23 @@ fn find_counted_payment(
         false => NoPayment::NoneFound,
     };
     Err(none(last_error.to_string()))
+}
+
+/// Rules 605.3a / 602.2b: whether there's an order in which each source, with
+/// how much mana it makes and takes, finds what it takes already in the pool,
+/// which has `pool` to begin with.
+fn activated_in_turn(mut pool: usize, mut made_and_taken: Vec<(usize, usize)>) -> bool {
+    // Those that make as much as they take, the least taken first; then the
+    // others, the most made first.
+    made_and_taken.sort_by_key(|&(made, taken)| match made >= taken {
+        true => (false, taken),
+        false => (true, usize::MAX - made),
+    });
+    made_and_taken.into_iter().all(|(made, taken)| {
+        let enough = pool >= taken;
+        pool = pool.saturating_sub(taken) + made;
+        enough
+    })
 }
 
 /// `action` with its mana sources in other orders: those that take mana each
@@ -1916,6 +2079,16 @@ fn mana_made(
         _ => None,
     });
     let produced = only_mana_produced(&a.effect);
+    // None announced is 0 (107.3a).
+    let x = way.named.iter().find_map(|c| match c {
+        AdditionalCost::ManaAbilityX { source, ability, x }
+            if (*source, *ability) == (m.object, m.ability) =>
+        {
+            Some(*x)
+        }
+        _ => None,
+    });
+    let with_x = produced.and_then(|mana| made_with_x(mana, x.unwrap_or(0)));
     // Rule 106.12b: the type chosen is then the one produced instead.
     let own_choice = way
         .mana_choice
@@ -1923,6 +2096,7 @@ fn mana_made(
     // (In a sequence it could count what an earlier instruction found.)
     let counted = counted.filter(|_| matches!(a.effect, Effect::ProduceMana { .. }));
     let most = |kind: ManaType| match (most_mana_added(&a.effect), produced, counted) {
+        _ if with_x.is_some() => with_x.map(|n| n as usize),
         (Some(mana), ..) => Some(mana.len()),
         (None, Some(mana), Some(counted)) => counted.amount(m, mana, kind),
         _ => None,
@@ -2039,6 +2213,14 @@ fn extra_activations(state: &GameState, m: &ManaSourceOption) -> usize {
     else {
         return 0;
     };
+    // Rule 602.5b.
+    let identity = state.ability_identity(m.object, m.ability);
+    let allowed =
+        crate::engine::casting::activations_left(state, a, m.object, m.ability, &identity)
+            .map_or(usize::MAX, |n| n as usize);
+    if a.once_ever || allowed <= 1 {
+        return 0;
+    }
     let times = |c: &Cost| match c {
         Cost::RemoveCounters { counter, count } if *count > 0 => {
             Some((o.counter(counter) / count) as usize)
@@ -2048,7 +2230,58 @@ fn extra_activations(state: &GameState, m: &ManaSourceOption) -> usize {
     // Any other cost ({T}, a sacrifice, mana) could be payable only once.
     let each: Option<Vec<usize>> = a.costs.iter().map(times).collect();
     each.and_then(|t| t.into_iter().min())
-        .map_or(0, |n| n.saturating_sub(1))
+        .map_or(0, |n| n.min(allowed).saturating_sub(1))
+}
+
+/// The colors, among others, that the mana costs of these sources ask for
+/// (rule 602.2b).
+fn asked_by_sources(state: &GameState, player: PlayerId, sources: &[ManaSourceOption]) -> MaySpend {
+    let mut all = 0;
+    for m in sources {
+        let abilities = state.ability_list(m.object);
+        let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+            continue;
+        };
+        let added = crate::engine::casting::costs_added_to_activation(state, a, player, m.object);
+        for cost in a.costs.iter().chain(&added) {
+            if let Cost::Mana(mana) = cost {
+                all |= UnpaidMana::new(mana, 0, vec![], vec![]).asks();
+            }
+        }
+    }
+    all
+}
+
+/// Rule 118.3: leaves out the sources that cost more life, energy or counters
+/// than there are, unless a source gives more of them as it makes mana.
+fn retain_affordable(state: &GameState, player: PlayerId, sources: &mut Vec<ManaSourceOption>) {
+    let ability_of = |m: &ManaSourceOption| match state.ability_list(m.object).get(m.ability) {
+        Some(Ability::Activated(a)) => Some(a.clone()),
+        _ => None,
+    };
+    let only_makes_mana = |m: &ManaSourceOption| {
+        ability_of(m).is_some_and(|a| {
+            matches!(a.effect, Effect::ProduceMana { .. })
+                && !a.costs.iter().any(|c| matches!(c, Cost::PutCounter { .. }))
+        })
+    };
+    if !sources.iter().all(only_makes_mana) {
+        return;
+    }
+    let owner = state.player(player);
+    sources.retain(|m| {
+        let of = state.object(m.object);
+        ability_of(m).is_some_and(|a| {
+            a.costs.iter().all(|cost| match cost {
+                Cost::PayLife(n) => i64::from(*n) <= i64::from(owner.life),
+                Cost::PayEnergy(n) => *n <= owner.energy(),
+                Cost::RemoveCounters { counter, count } => {
+                    of.is_some_and(|o| *count <= o.counter(counter))
+                }
+                _ => true,
+            })
+        })
+    });
 }
 
 /// Whether paying with `a` or with `b` makes no difference: the same mana

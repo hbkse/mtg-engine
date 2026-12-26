@@ -1602,12 +1602,13 @@ pub(crate) fn harmonize_candidates(state: &GameState, player: PlayerId) -> Vec<O
 /// first candidates: each cost takes objects the costs before it didn't
 /// (rules 601.2b / 118.3), an optional one is left unpaid, and "or pay
 /// [mana]" pays the mana when there's nothing to name. Where what's named
-/// decides which mana is left, `attempt` says which of the ways it is. `None`
-/// when one of them can't be paid.
+/// decides which mana is left, `attempt` says which of the ways it is. `x` is
+/// the X announced (107.3a). `None` when one of them can't be paid.
 pub(crate) fn first_payment(
     state: &GameState,
     player: PlayerId,
     choices: Vec<CostChoice>,
+    x: u32,
     attempt: &Attempt,
 ) -> Option<Vec<AdditionalCost>> {
     let mut additional: Vec<AdditionalCost> = vec![];
@@ -1671,7 +1672,7 @@ pub(crate) fn first_payment(
                     for c in &mut choices {
                         c.keep(|o| !used.contains(&o));
                     }
-                    first_payment(state, player, choices, attempt).map(|rest| (i, rest))
+                    first_payment(state, player, choices, x, attempt).map(|rest| (i, rest))
                 })?;
                 additional.push(AdditionalCost::OneOf(i));
                 additional.extend(rest);
@@ -1697,9 +1698,25 @@ pub(crate) fn first_payment(
             K::TapOrPay => additional.push(AdditionalCost::Tap(sparing_mana(
                 state, player, choice, 1, attempt,
             )?)),
-            // X = 0: nothing to tap or discard.
-            K::TapX | K::DiscardX | K::SacrificeX | K::ExileX | K::ReturnX | K::RemoveCountersX => {
+            // Rule 107.3a: as many as the X announced.
+            K::TapX | K::SacrificeX | K::ReturnX => {
+                let kind = choice.kind;
+                let named = sparing_mana(state, player, choice, x as usize, attempt)?;
+                match kind {
+                    K::TapX if named.is_empty() => {}
+                    K::TapX => additional.push(AdditionalCost::Tap(named)),
+                    K::SacrificeX => {
+                        additional.extend(named.into_iter().map(AdditionalCost::Sacrifice));
+                    }
+                    _ => additional.extend(named.into_iter().map(AdditionalCost::Return)),
+                }
             }
+            K::DiscardX if choice.candidates.len() < x as usize => return None,
+            K::DiscardX => {
+                additional.extend(first(x as usize).into_iter().map(AdditionalCost::Discard))
+            }
+            // With X announced they ask for a number (`cost_choices_with_x`).
+            K::ExileX | K::RemoveCountersX => {}
             // Rule 107.3a: "reveal X cards" with X = 0 reveals none.
             K::Reveal => additional.extend(
                 first_set(state, player, &choice, choice.count..=choice.count)?
@@ -1853,14 +1870,19 @@ pub(crate) fn first_payment(
             }
             // Optional ways to pay part of the cost: mana is tried instead.
             K::Convoke | K::Delve | K::TapForMana | K::Improvise | K::Teamwork => {}
-            // A waterbend cost: its permanents that make no mana help.
+            // A waterbend cost: its permanents that make no mana help, up to
+            // the X announced where it's {X}.
             K::Waterbend => {
                 let helpers: Vec<ObjectId> = choice
                     .candidates
                     .iter()
                     .copied()
                     .filter(|c| !makes_mana(state, *c))
-                    .take(choice.count)
+                    .take(if choice.count == 0 {
+                        x as usize
+                    } else {
+                        choice.count
+                    })
                     .collect();
                 if !helpers.is_empty() {
                     additional.push(AdditionalCost::Waterbend(helpers));

@@ -2748,12 +2748,7 @@ fn check_once_per_turn(
     index: usize,
     identity: &AbilityIdentity,
 ) -> Result<(), InvalidAction> {
-    if ability.once_per_turn
-        && s.object(source).is_some_and(|o| {
-            times_listed(&o.abilities_activated_this_turn, identity, index) as u32
-                >= times_each_turn(s, ability, source, index)
-        })
-    {
+    if activations_left(s, ability, source, index, identity) == Some(0) {
         return Err(InvalidAction::InvalidChoice {
             reason: crate::i18n::msg!(
                 "errors-ability-once-per-turn",
@@ -2763,6 +2758,20 @@ fn check_once_per_turn(
         });
     }
     Ok(())
+}
+
+/// Rule 602.5b: how many more times `source`'s ability may be activated this
+/// turn, if it's one that says "activate only once each turn".
+pub(crate) fn activations_left(
+    s: &GameState,
+    ability: &ActivatedAbility,
+    source: ObjectId,
+    index: usize,
+    identity: &AbilityIdentity,
+) -> Option<u32> {
+    let obj = s.object(source).filter(|_| ability.once_per_turn)?;
+    let so_far = times_listed(&obj.abilities_activated_this_turn, identity, index) as u32;
+    Some(times_each_turn(s, ability, source, index).saturating_sub(so_far))
 }
 
 /// Rule 602.5b: how many times an "only once each turn" ability of
