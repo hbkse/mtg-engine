@@ -92,6 +92,7 @@ fn about_to_resolve(s: &GameState, spell: ObjectId) -> Option<GameState> {
         resolving: None,
         paused_resolution: None,
         pending_triggers: Default::default(),
+        held_triggers: Default::default(),
         priority: Some(s.turn.active_player),
         consecutive_passes: s.players_in_game().count() - 1,
         ..s.clone()

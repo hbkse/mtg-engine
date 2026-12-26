@@ -35044,6 +35044,16 @@
                   "type": "integer",
                   "format": "int32"
                 },
+                "triggering_related": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Target"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "doubled_by": {
                   "description": "Rule 603.2d: what makes it trigger an additional time\n(`PendingTrigger::doubled_by`).",
                   "type": "array",
@@ -35148,6 +35158,23 @@
           },
           "description": "The permanents whose static would stop it."
         },
+        "permanent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The permanent it's an ability of, if it's one's."
+        },
+        "place": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "How many abilities had triggered before it and were waiting\n(`GameState::pending_triggers`): its place among them."
+        },
         "event": {
           "$ref": "#/$defs/GameEvent",
           "description": "The event that caused it."
@@ -35161,7 +35188,7 @@
         "event",
         "held"
       ],
-      "description": "Rules 700.4 / 603.2: a triggered ability a creature dying caused that\ndoesn't look back in time (\"put into a graveyard from anywhere\"), while\na \"creatures dying don't cause abilities to trigger\" static\n(`StaticAbility::DyingDoesntTrigger`) of `unless` was on the\nbattlefield. Whether it triggers is decided once its group of\nsimultaneous events (603.2c) is over: only if none of `unless` is on\nthe battlefield then (it left at the same time as the creature)."
+      "description": "Rule 603.10: a triggered ability that doesn't look back in time (\"put\ninto a graveyard from anywhere\"), whose event has happened. Whether it\ntriggers is decided once the group of simultaneous events (603.2c) is\nover, by what's on the battlefield then: the permanent it's an ability\nof, and no \"creatures dying don't cause abilities to trigger\" static\n(700.4, `StaticAbility::DyingDoesntTrigger`)."
     },
     "History": {
       "type": "object",

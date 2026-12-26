@@ -3047,6 +3047,38 @@ fn a_state_saved_before_held_triggers_still_loads() {
     assert_eq!(loaded, s);
 }
 
+/// A held ability saved when only "creatures dying don't cause abilities to
+/// trigger" held one loads with no permanent it needs.
+#[test]
+fn a_held_trigger_saved_before_its_permanent_still_loads() {
+    let ability = Ability::triggered(
+        Trigger::dies(ObjectFilter::creature()),
+        vec![],
+        Effect::draw(1),
+    );
+    let Ability::Triggered(ability) = ability else {
+        unreachable!()
+    };
+    let old = serde_json::json!({
+        "unless": [7],
+        "event": { "StepBegan": { "step": "Upkeep", "player": 0 } },
+        "held": { "Ability": {
+            "source": 5,
+            "source_name": "Watcher",
+            "controller": 0,
+            "ability": ability,
+            "index": 0,
+            "triggering": null,
+            "triggering_player": null,
+            "event_amount": 0,
+        } },
+    });
+    let loaded: mtg_engine::state::HeldTrigger =
+        serde_json::from_value(old.clone()).expect("old save loads");
+    assert_eq!((loaded.permanent, loaded.place), (None, 0));
+    assert_eq!(serde_json::to_value(&loaded).unwrap(), old);
+}
+
 /// Rule 601.2i: `Player::spells_cast_this_game` came later; a player saved
 /// without it loads with 0, and a count round-trips.
 #[test]

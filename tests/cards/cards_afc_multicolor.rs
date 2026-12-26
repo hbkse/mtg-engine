@@ -743,11 +743,22 @@ fn sefris_ventures_once_each_turn() {
     let t = resolve_top(&cast_named(&s, P0, "Test Sorcery", vec![]));
     assert!(t.stack.is_empty());
     // Not for Sefris itself dying, even with others.
-    let s = build(sorcery(
-        vec![],
-        Effect::Destroy(Objects::Matching(ObjectFilter::creature())),
-    ));
+    let wrath = || {
+        sorcery(
+            vec![],
+            Effect::Destroy(Objects::Matching(ObjectFilter::creature())),
+        )
+    };
+    let s = build(wrath());
     let t = resolve_top(&cast_named(&s, P0, "Test Sorcery", vec![]));
+    assert!(t.stack.is_empty() && t.pending.is_none());
+    // Whichever entered first.
+    let s = Scenario::new()
+        .battlefield(P0, &[GRIZZLY_BEARS, SEFRIS_OF_THE_HIDDEN_WAYS])
+        .card_in_hand(P0, wrath())
+        .build();
+    let t = resolve_top(&cast_named(&s, P0, "Test Sorcery", vec![]));
+    assert!(t.find_in_graveyard(P0, &GRIZZLY_BEARS).is_some());
     assert!(t.stack.is_empty() && t.pending.is_none());
 }
 

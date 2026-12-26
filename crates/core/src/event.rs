@@ -2768,16 +2768,17 @@ impl EventFilter {
     }
 
     /// Rule 603.10a: a zone-change trigger condition that looks back in
-    /// time: a leaves-the-battlefield one, or one about cards being put into
-    /// a hand or library ("whenever one or more cards are put into a library
-    /// from anywhere").
+    /// time: a leaves-the-battlefield one, one about cards leaving a
+    /// graveyard, or one about cards being put into a hand or library
+    /// ("whenever one or more cards are put into a library from anywhere").
     pub fn looks_back(&self) -> bool {
         self.is_leaves_the_battlefield()
             || (self.kind == EventKind::ZoneChange
                 && self.when.iter().any(|p| {
                     matches!(
                         p,
-                        EventPredicate::To(FilterZone::Hand | FilterZone::Library)
+                        EventPredicate::From(FilterZone::Graveyard)
+                            | EventPredicate::To(FilterZone::Hand | FilterZone::Library)
                     )
                 }))
     }

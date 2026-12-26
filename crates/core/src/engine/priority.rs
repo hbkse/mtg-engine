@@ -60,6 +60,8 @@ pub(crate) fn give_priority(s: &mut GameState, player: PlayerId) {
         // Rule 603.8: state triggers are checked along with state-based
         // actions.
         changed |= triggers::check_state_triggers(s);
+        // Rule 603.10: what the last events triggered is settled now.
+        triggers::release_held(s);
         if !s.pending_triggers.is_empty() {
             triggers::put_on_stack(s);
             changed = true;

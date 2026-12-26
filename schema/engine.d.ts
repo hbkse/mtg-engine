@@ -4166,6 +4166,7 @@ type HeldAbility =
     triggering?: Target | null;
     triggering_player?: PlayerId | null;
     event_amount: i32;
+    triggering_related?: Target | null;
     /** Rule 603.2d: what makes it trigger an additional time (`PendingTrigger::doubled_by`). */
     doubled_by?: ([ObjectId, u32])[];
   } }  // An ability of an object (rule 603.2).
@@ -4177,8 +4178,18 @@ type HeldAbility =
     triggering_related?: Target | null;
   } }  // A delayed triggered ability (rule 603.7), with what the event was about (the object, the player, the amount, the related object).
 
-/** Rules 700.4 / 603.2: a triggered ability a creature dying caused that doesn't look back in time ("put into a graveyard from anywhere"), while a "creatures dying don't cause abilities to trigger" static (`StaticAbility::DyingDoesntTrigger`) of `unless` was on the battlefield. */
-type HeldTrigger = { unless: ObjectId[], event: GameEvent, held: HeldAbility };
+/** Rule 603.10: a triggered ability that doesn't look back in time ("put into a graveyard from anywhere"), whose event has happened. */
+type HeldTrigger = {
+  /** The permanents whose static would stop it. */
+  unless: ObjectId[];
+  /** The permanent it's an ability of, if it's one's. */
+  permanent?: ObjectId | null;
+  /** How many abilities had triggered before it and were waiting (`GameState::pending_triggers`): its place among them. */
+  place?: u32;
+  /** The event that caused it. */
+  event: GameEvent;
+  held: HeldAbility;
+};
 
 /** Rule 700.1: the events of this turn and the previous one, oldest first. */
 type History = {

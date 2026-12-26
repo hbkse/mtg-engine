@@ -2322,17 +2322,23 @@ impl SpecialActionGrant {
     }
 }
 
-/// Rules 700.4 / 603.2: a triggered ability a creature dying caused that
-/// doesn't look back in time ("put into a graveyard from anywhere"), while
-/// a "creatures dying don't cause abilities to trigger" static
-/// (`StaticAbility::DyingDoesntTrigger`) of `unless` was on the
-/// battlefield. Whether it triggers is decided once its group of
-/// simultaneous events (603.2c) is over: only if none of `unless` is on
-/// the battlefield then (it left at the same time as the creature).
+/// Rule 603.10: a triggered ability that doesn't look back in time ("put
+/// into a graveyard from anywhere"), whose event has happened. Whether it
+/// triggers is decided once the group of simultaneous events (603.2c) is
+/// over, by what's on the battlefield then: the permanent it's an ability
+/// of, and no "creatures dying don't cause abilities to trigger" static
+/// (700.4, `StaticAbility::DyingDoesntTrigger`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct HeldTrigger {
     /// The permanents whose static would stop it.
     pub unless: Vec<ObjectId>,
+    /// The permanent it's an ability of, if it's one's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub permanent: Option<ObjectId>,
+    /// How many abilities had triggered before it and were waiting
+    /// (`GameState::pending_triggers`): its place among them.
+    #[serde(default, skip_serializing_if = "is_zero_u32")]
+    pub place: u32,
     /// The event that caused it.
     pub event: crate::event::GameEvent,
     pub held: HeldAbility,
@@ -2352,6 +2358,8 @@ pub enum HeldAbility {
         triggering: Option<Target>,
         triggering_player: Option<PlayerId>,
         event_amount: i32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        triggering_related: Option<Target>,
         /// Rule 603.2d: what makes it trigger an additional time
         /// (`PendingTrigger::doubled_by`).
         #[serde(default, skip_serializing_if = "Vec::is_empty")]

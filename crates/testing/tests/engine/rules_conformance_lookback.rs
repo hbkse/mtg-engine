@@ -1332,6 +1332,122 @@ fn a_from_anywhere_ability_doesnt_look_back() {
     assert_eq!(s.player(P0).life, 40);
 }
 
+/// Rule 603.10: an ability that doesn't look back triggers only if its
+/// permanent is still on the battlefield once the simultaneous events are
+/// over, whichever of the permanents is moved first; the abilities that do
+/// trigger keep the order they'd have.
+#[test]
+fn a_from_anywhere_ability_goes_with_its_permanent_whichever_moves_first() {
+    let trigger = |one_or_more: bool, n| {
+        let event = EventFilter::new(EventKind::ZoneChange)
+            .to(FilterZone::Graveyard)
+            .object(ObjectFilter::card_in_graveyard().you_own());
+        let trigger = match one_or_more {
+            true => Trigger::OneOrMore(event),
+            false => Trigger::On(event),
+        };
+        Ability::triggered(trigger, vec![], Effect::gain_life(n))
+    };
+    let shrine = |name: &str, ability| {
+        CardDefinition::enchantment(id(name), name, "{0}").with_ability(ability)
+    };
+    for one_or_more in [false, true] {
+        let s = Scenario::new()
+            .permanent(P0, creature("Ox", 2, 2))
+            .permanent(
+                P0,
+                creature("Gravewatcher", 1, 1).with_ability(trigger(one_or_more, 1)),
+            )
+            .permanent(P0, creature("Goat", 2, 2))
+            .permanent(P0, shrine("Shrine", trigger(true, 10)))
+            .hand(P0, &[DAY_OF_JUDGMENT])
+            .mana(P0, ManaType::White, 4)
+            .build();
+        // The three creatures at once; the sorcery itself comes after, so
+        // the Shrine sees two events.
+        let day = cast(&s, P0, &DAY_OF_JUDGMENT, vec![], Payment::from_pool());
+        let s = resolve_top(&day);
+        assert_eq!(s.stack.len(), 2, "one or more: {one_or_more}");
+        let s = resolve_all(&s);
+        assert_eq!(s.player(P0).life, 40, "one or more: {one_or_more}");
+    }
+    // Lethal damage to both, found by one check of state-based actions.
+    let mut s = Scenario::new()
+        .permanent(P0, creature("Ox", 2, 2))
+        .permanent(
+            P0,
+            creature("Gravewatcher", 1, 1).with_ability(trigger(false, 1)),
+        )
+        .build();
+    for name in ["Ox", "Gravewatcher"] {
+        let o = bf(&s, P0, name);
+        s.object_mut(o).unwrap().damage = 2;
+    }
+    let s = apply(&s, GameAction::pass(P0), &ApplyFlags::default()).unwrap();
+    assert!(s.find_in_graveyard_named(P0, "Gravewatcher").is_some());
+    assert!(s.stack.is_empty());
+}
+
+/// Rule 603.10a: "whenever a card leaves your graveyard" looks back in time,
+/// so a permanent exiled together with the card sees it leave, whichever is
+/// moved first.
+#[test]
+fn a_leaves_your_graveyard_ability_looks_back() {
+    let watcher = |n| {
+        creature(
+            if n == 1 {
+                "Crypt Keeper"
+            } else {
+                "Other Keeper"
+            },
+            1,
+            1,
+        )
+        .with_ability(Ability::triggered(
+            Trigger::On(
+                EventFilter::new(EventKind::ZoneChange)
+                    .from(FilterZone::Graveyard)
+                    .object(ObjectFilter::in_zone(FilterZone::Any).you_own()),
+            ),
+            vec![],
+            Effect::gain_life(n),
+        ))
+    };
+    for permanent_first in [true, false] {
+        let mut both = vec![
+            TargetSpec::object(ObjectFilter::permanent()),
+            TargetSpec::object(ObjectFilter::card_in_graveyard()),
+        ];
+        if !permanent_first {
+            both.reverse();
+        }
+        let exile_both = CardDefinition::sorcery(id("Take Both"), "Take Both", "{0}")
+            .spell(both, Effect::exile(Objects::EachTarget));
+        let s = Scenario::new()
+            .permanent(P0, watcher(1))
+            .permanent(P0, watcher(10))
+            .graveyard(P0, &[FOREST])
+            .card_in_hand(P0, exile_both)
+            .build();
+        let keeper = Target::Object(bf(&s, P0, "Crypt Keeper"));
+        let card = Target::Object(s.player(P0).graveyard[0]);
+        let targets = match permanent_first {
+            true => vec![keeper, card],
+            false => vec![card, keeper],
+        };
+        let spell = s.find_in_hand_named(P0, "Take Both").unwrap();
+        let s = apply(
+            &s,
+            GameAction::cast(P0, spell).targets(targets).build(),
+            &ApplyFlags::default(),
+        )
+        .unwrap();
+        let s = resolve_all(&s);
+        assert_eq!(s.exile.len(), 2);
+        assert_eq!(s.player(P0).life, 31, "{permanent_first}");
+    }
+}
+
 /// Rules 603.10a / 506.4: "whenever an attacking creature dies": the
 /// creature left combat as it left the battlefield, but it was attacking
 /// as it last existed, so the ability triggers.

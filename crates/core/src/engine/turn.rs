@@ -1728,6 +1728,7 @@ fn finish_cleanup(s: &mut GameState) -> Flow {
     );
     triggers::queue_delayed(s, crate::state::DelayedAt::NextCleanup);
     let changed = sba::run(s);
+    triggers::release_held(s);
     if changed || s.pending.is_some() || !s.pending_triggers.is_empty() {
         s.turn.repeat_cleanup = true;
         if s.pending.is_none() {

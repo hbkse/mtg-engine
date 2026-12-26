@@ -1202,6 +1202,7 @@ fn concede(s: &mut GameState, player: PlayerId) -> Result<(), InvalidAction> {
     if s.pending.as_ref().is_some_and(|d| d.player() == player) {
         s.pending = None;
         s.pending_triggers.clear();
+        s.held_triggers.clear();
         priority::give_priority(s, s.next_player_in_game(player));
     } else if s.priority == Some(player) {
         priority::give_priority(s, s.next_player_in_game(player));

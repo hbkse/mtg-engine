@@ -1757,8 +1757,9 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
             // Rule 708.5: a face-down source isn't named.
             let source = (id, obj.display_name(), obj.controller);
             // Rule 603.10a: leaves-the-battlefield abilities, and those
-            // about cards put into a hand or library, look back in time: those it had just before permanents began leaving in
-            // this group of events ("as long as you control a Cleric" with
+            // about cards leaving a graveyard or put into a hand or library,
+            // look back in time: those it had just before permanents began
+            // leaving in this group of events ("as long as you control a Cleric" with
             // the Cleric gone), the rest as it is now.
             match event
                 .left_battlefield()
@@ -1848,8 +1849,16 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
         // Rule 603.10a: a permanent that left the battlefield earlier in
         // the same group of simultaneous events looks back in time: its
         // leaves-the-battlefield abilities see the others leave ("whenever
-        // another creature you control dies" when they die together).
-        if event.left_battlefield() {
+        // another creature you control dies" when they die together). So do
+        // its abilities about a card leaving a graveyard.
+        let left_graveyard = matches!(
+            event,
+            GameEvent::ZoneChange {
+                from: Zone::Graveyard(_),
+                ..
+            }
+        );
+        if event.left_battlefield() || left_graveyard {
             let this_one = event.objects().first().copied();
             for (id, lk) in history::departed_with(s, this_one) {
                 let source = (id, lk.card.name.as_str(), lk.controller);
@@ -1864,7 +1873,10 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
                 );
                 // Rule 603.6c: "put into a graveyard from anywhere" isn't a
                 // leaves-the-battlefield ability, so it doesn't look back.
-                found.retain(|h| !doesnt_look_back(&h.ability.trigger));
+                found.retain(|h| match left_graveyard {
+                    true => h.ability.trigger.looks_back(),
+                    false => !doesnt_look_back(&h.ability.trigger),
+                });
                 hits.extend(found);
             }
         }
@@ -2005,6 +2017,7 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
         });
         let (held, mut hits): (Vec<Hit>, Vec<Hit>) = hits.into_iter().partition(|h| {
             dying_verdict(&dying, &h.ability.trigger, h.source) == DyingVerdict::Held
+                || permanent_must_stay(s, h, event)
         });
         // Rule 603.2d: how many times each triggers.
         for h in &mut hits {
@@ -2013,7 +2026,12 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
         let held: Vec<HeldTrigger> = held
             .into_iter()
             .map(|h| HeldTrigger {
-                unless: dying.as_ref().map(|d| d.now.clone()).unwrap_or_default(),
+                unless: match dying_verdict(&dying, &h.ability.trigger, h.source) {
+                    DyingVerdict::Held => dying.as_ref().map(|d| d.now.clone()).unwrap_or_default(),
+                    _ => vec![],
+                },
+                permanent: permanent_must_stay(s, &h, event).then_some(h.source),
+                place: s.pending_triggers.len() as u32,
                 event: event.clone(),
                 held: HeldAbility::Ability {
                     doubled_by: doublers(s, h.source, Some(event), None),
@@ -2025,6 +2043,7 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
                     triggering: h.triggering,
                     triggering_player: h.player,
                     event_amount: h.amount,
+                    triggering_related: h.related,
                 },
             })
             .collect();
@@ -2044,6 +2063,8 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
         if hold {
             s.held_triggers.push(HeldTrigger {
                 unless: unless.clone(),
+                permanent: None,
+                place: s.pending_triggers.len() as u32,
                 event: event.clone(),
                 held: HeldAbility::Delayed {
                     trigger: Box::new(d),
@@ -2150,6 +2171,8 @@ pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
             let (triggering, triggering_player, event_amount, triggering_related) = riders;
             s.held_triggers.push(HeldTrigger {
                 unless: unless.clone(),
+                permanent: None,
+                place: s.pending_triggers.len() as u32,
                 event: event.clone(),
                 held: HeldAbility::Delayed {
                     trigger: Box::new(d),
@@ -2546,21 +2569,30 @@ fn dying_verdict(
     }
 }
 
-/// Rules 700.4 / 603.2c: the end of a group of simultaneous events: each
-/// `HeldTrigger` triggers if none of its statics' sources is on the
-/// battlefield any more (they left at the same time as the creature), and
-/// is gone otherwise.
+/// Rule 603.10: whether `h`, an ability of a permanent that doesn't look
+/// back in time, triggers only if that permanent is still on the
+/// battlefield once the events simultaneous with `event` are over.
+fn permanent_must_stay(s: &GameState, h: &Hit, event: &GameEvent) -> bool {
+    matches!(event, GameEvent::ZoneChange { .. })
+        && doesnt_look_back(&h.ability.trigger)
+        && s.object(h.source).is_some_and(|o| o.is_on_battlefield())
+}
+
+/// Rules 603.10 / 603.2c: the end of a group of simultaneous events: each
+/// `HeldTrigger` triggers, in the place it had among those waiting, if its
+/// permanent is still on the battlefield and none of its statics' sources
+/// is (they left at the same time as the creature), and is gone otherwise.
 pub(crate) fn release_held(s: &mut GameState) {
     if s.held_triggers.is_empty() {
         return;
     }
+    let mut released = 0;
     for h in std::mem::take(&mut s.held_triggers) {
-        if h.unless
-            .iter()
-            .any(|id| s.object(*id).is_some_and(|o| o.is_on_battlefield()))
-        {
+        let there = |id: &ObjectId| s.object(*id).is_some_and(|o| o.is_on_battlefield());
+        if h.unless.iter().any(there) || !h.permanent.iter().all(there) {
             continue;
         }
+        let waiting = s.pending_triggers.len();
         match h.held {
             HeldAbility::Ability {
                 source,
@@ -2571,6 +2603,7 @@ pub(crate) fn release_held(s: &mut GameState) {
                 triggering,
                 triggering_player,
                 event_amount,
+                triggering_related,
                 doubled_by,
             } => queue(
                 s,
@@ -2582,7 +2615,7 @@ pub(crate) fn release_held(s: &mut GameState) {
                 triggering,
                 triggering_player,
                 event_amount,
-                None,
+                triggering_related,
                 Some(&h.event),
                 doubled_by,
             ),
@@ -2612,6 +2645,12 @@ pub(crate) fn release_held(s: &mut GameState) {
                 );
             }
         }
+        let place = h.place as usize + released;
+        let more = s.pending_triggers.len().saturating_sub(waiting);
+        if more > 0 && place < waiting {
+            s.pending_triggers[place..].rotate_right(more);
+        }
+        released += more;
     }
 }
 
