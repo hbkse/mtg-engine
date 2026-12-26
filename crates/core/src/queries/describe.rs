@@ -1566,22 +1566,101 @@ fn target_count(a: &Amount) -> String {
 
 /// A target spec as rules text puts it: "target creature", "another target
 /// creature", "up to one target player", "up to X other target creatures",
-/// "3 divided among any number of targets".
-pub fn describe_spec(spec: &TargetSpec) -> String {
-    spec_phrase(spec, None)
+/// "3 damage divided among any number of targets" (`divided`: what is, when
+/// the spec divides something).
+pub fn describe_spec(spec: &TargetSpec, divided: Option<&Divided>) -> String {
+    spec_phrase(spec, divided, None)
+}
+
+/// What an effect divides or distributes among its targets (rule 601.2d).
+/// The spec has only how much; this is what the effect does with it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Divided {
+    Damage,
+    /// "Prevent the next 5 damage ..., divided as you choose".
+    Prevention,
+    Counters(CounterKind),
+}
+
+impl Divided {
+    /// What `effect` gives each target its share of (`Amount::Listings`): the
+    /// first instruction that does, as a later one can only undo it.
+    pub fn by(effect: &Effect) -> Option<Divided> {
+        struct Shares(Option<Divided>);
+        impl crate::walk::Visitor for Shares {
+            fn effect(&mut self, e: &mut Effect) -> bool {
+                if self.0.is_none() {
+                    self.0 = match e {
+                        Effect::DealDamage { amount, .. } => {
+                            is_share(amount).then_some(Divided::Damage)
+                        }
+                        Effect::PutCounters { counter, count, .. } => {
+                            is_share(count).then(|| Divided::Counters(counter.clone()))
+                        }
+                        Effect::DamageShield(shield) => {
+                            is_share(shield).then_some(Divided::Prevention)
+                        }
+                        _ => None,
+                    };
+                }
+                self.0.is_none()
+            }
+        }
+        fn is_share(part: &(impl crate::walk::Walk + Clone)) -> bool {
+            let mut found = false;
+            crate::walk::each_amount(&mut part.clone(), &mut |a| {
+                found |= *a == Amount::Listings;
+            });
+            found
+        }
+        let mut shares = Shares(None);
+        crate::walk::Walk::walk(&mut effect.clone(), &mut shares);
+        shares.0
+    }
+
+    /// So much of it: "3 damage", "X +1/+1 counters".
+    fn of(&self, total: &Amount) -> String {
+        match self {
+            Divided::Damage => tr!("target-divided-damage", amount = describe_amount(total)),
+            Divided::Prevention => {
+                tr!("target-divided-prevention", amount = describe_amount(total))
+            }
+            Divided::Counters(kind) => i18n::message(
+                "counters",
+                &[
+                    ("count", amount_arg(total)),
+                    ("counter", Arg::Text(counter_name(kind))),
+                ],
+            ),
+        }
+    }
 }
 
 /// A target spec as a prompt to choose it puts it (rule 601.2c): as
 /// [`describe_spec`], with the number of targets as it's known now
 /// (`count`; "X" while it's the X still to be announced) and "any target"
-/// as "a target".
-pub fn describe_spec_prompt(spec: &TargetSpec, count: Option<u32>) -> String {
-    spec_phrase(spec, Some(count))
+/// as "a target". `divided`: what it divides, and how much when that's known.
+pub fn describe_spec_prompt(
+    spec: &TargetSpec,
+    count: Option<u32>,
+    divided: (Option<&Divided>, Option<u32>),
+) -> String {
+    let (what, total) = divided;
+    let target = spec_phrase(spec, what, Some((count, total)));
+    match (spec.divided_total(), what) {
+        (Some(_), Some(Divided::Counters(_))) => tr!("targets-prompt-distribute", target = target),
+        (Some(_), Some(_)) => tr!("targets-prompt-divide", target = target),
+        _ => tr!("targets-prompt", target = target),
+    }
 }
 
-/// [`describe_spec`], or with `prompt` [`describe_spec_prompt`] with that
-/// count.
-fn spec_phrase(spec: &TargetSpec, prompt: Option<Option<u32>>) -> String {
+/// [`describe_spec`], or with `prompt` what [`describe_spec_prompt`] asks
+/// for, with that count and that total to divide.
+fn spec_phrase(
+    spec: &TargetSpec,
+    what_divided: Option<&Divided>,
+    prompt: Option<(Option<u32>, Option<u32>)>,
+) -> String {
     if i18n::wordless() {
         return String::new();
     }
@@ -1593,8 +1672,8 @@ fn spec_phrase(spec: &TargetSpec, prompt: Option<Option<u32>>) -> String {
     };
     let target_count = |a: &Amount| match (a, prompt) {
         (Amount::Fixed(_) | Amount::X, _) | (_, None) => target_count(a),
-        (_, Some(Some(n))) => n.to_string(),
-        (_, Some(None)) => "X".to_string(),
+        (_, Some((Some(n), _))) => n.to_string(),
+        (_, Some((None, _))) => "X".to_string(),
     };
     let target = match &spec.filter {
         TargetFilter::AnyTarget => what,
@@ -1606,18 +1685,38 @@ fn spec_phrase(spec: &TargetSpec, prompt: Option<Option<u32>>) -> String {
         (true, true) => tr!("target-other", target = target),
     };
     let mut s = if let Some(total) = divided {
-        let mut amount = describe_amount(&total);
+        // The total, or in a prompt what it's known to be now.
+        let total = match prompt {
+            Some((_, Some(known))) => Amount::Fixed(known as i32),
+            _ => total,
+        };
+        let mut amount = match what_divided {
+            Some(what) => what.of(&total),
+            None => describe_amount(&total),
+        };
         if spec.divide_up_to {
             amount = tr!("target-divided-at-most", amount = amount);
         }
+        // "Divide 3 damage among ...", but "3 damage divided among ...".
+        let how = match (what_divided, prompt) {
+            (Some(_), Some(_)) => "asked",
+            (Some(Divided::Counters(_)), None) => "distributed",
+            _ => "divided",
+        };
         match &spec.max_count {
             Some(n) => tr!(
                 "target-divided-up-to",
+                how = how,
                 amount = amount,
                 count = target_count(n),
                 target = target
             ),
-            None => tr!("target-divided-any", amount = amount, target = target),
+            None => tr!(
+                "target-divided-any",
+                how = how,
+                amount = amount,
+                target = target
+            ),
         }
     } else if let Some(n) = &spec.max_count {
         let n = target_count(n);

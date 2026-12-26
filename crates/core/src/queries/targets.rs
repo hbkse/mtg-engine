@@ -2,7 +2,7 @@
 //! player is about to do, each with its legal choices now, and the search
 //! for a legal choice of them all together.
 
-use super::describe::describe_spec;
+use super::describe::{Divided, describe_spec};
 use super::{activated_form_of, as_adventure, as_half, back_face_up, each_combination};
 use crate::card::{CardDefinition, SplitHalf};
 use crate::effect::Amount;
@@ -379,6 +379,63 @@ fn divides_by_cost(spec: &TargetSpec) -> bool {
     paid.0
 }
 
+/// Rule 601.2d: what the spell or ability whose targets `query` asks for
+/// divides among them, by its effect.
+fn what_is_divided(
+    state: &GameState,
+    query: &TargetQuery,
+    source: Option<ObjectId>,
+) -> Option<Divided> {
+    let of_spell = |id: ObjectId, modes: &[usize]| {
+        let card = crate::engine::text::as_cast(state, &state.object(id)?.card);
+        let spell = card.spell_ability()?;
+        modes
+            .iter()
+            .filter_map(|m| spell.modes.get(*m))
+            .map(|mode| &mode.effect)
+            .chain([&spell.effect])
+            .find_map(Divided::by)
+    };
+    let modes: Vec<usize> = query.mode.into_iter().chain(query.modes.clone()).collect();
+    if let Some(id) = query.source {
+        let Some(i) = query.ability else {
+            return of_spell(id, &modes);
+        };
+        let form = activated_form_of(state, id, state.ability_list(id).get(i))?;
+        return modes
+            .iter()
+            .filter_map(|m| form.modes.get(*m))
+            .map(|mode| &mode.effect)
+            .chain([&form.effect])
+            .find_map(Divided::by);
+    }
+    match state.pending.as_ref()? {
+        // A spell whose mode was just chosen for its caster is on the stack.
+        Decision::TriggerTargets { spell: Some(_), .. } => {
+            let id = source?;
+            let modes: Vec<usize> =
+                (0..state.object(id)?.card.spell_ability()?.modes.len()).collect();
+            of_spell(id, &modes)
+        }
+        Decision::TriggerTargets { .. } => Divided::by(&state.pending_triggers.first()?.effect),
+        Decision::EffectChoice {
+            choice: EffectChoice::NewTargets { entry, .. },
+            ..
+        } => {
+            let entry = state.stack.get(*entry)?;
+            match &entry.source {
+                crate::stack::StackSource::Spell(id) => {
+                    let modes: Vec<usize> =
+                        entry.mode.into_iter().chain(entry.modes.clone()).collect();
+                    of_spell(*id, &modes)
+                }
+                crate::stack::StackSource::Ability { effect, .. } => Divided::by(effect),
+            }
+        }
+        _ => None,
+    }
+}
+
 /// Rule 601.2d: each total that depends on what pays the cost of
 /// `source`'s ability, known for `payment`.
 pub(crate) fn fix_totals_paid(
@@ -659,6 +716,10 @@ pub fn target_options(
         (Some(id), None) => state.object(id).map(|o| o.card.clone()),
         _ => None,
     };
+    let what_divided = match specs.iter().any(|spec| spec.divided_total().is_some()) {
+        true => what_is_divided(state, query, src),
+        false => None,
+    };
     let mut word = 0;
     let mut options: Vec<TargetOptions> = specs
         .iter()
@@ -720,11 +781,6 @@ pub fn target_options(
                     false,
                 ),
             };
-            let description = describe_spec(spec);
-            let prompt = tr!(
-                "targets-prompt",
-                target = super::describe::describe_spec_prompt(spec, max_count)
-            );
             let divide_paid_with = match divides_by_cost(spec) {
                 true => could_pay.clone(),
                 false => vec![],
@@ -733,6 +789,12 @@ pub fn target_options(
                 true => divided_units(state, spec, chooser, src, x),
                 false => None,
             };
+            let description = describe_spec(spec, what_divided.as_ref());
+            let prompt = super::describe::describe_spec_prompt(
+                spec,
+                max_count,
+                (what_divided.as_ref(), divided),
+            );
             let none_label = (spec.optional || spec.any_number).then(|| {
                 if spec.any_number && max_count != Some(1) {
                     tr!("targets-none-several")

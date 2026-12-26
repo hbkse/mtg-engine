@@ -1,0 +1,76 @@
+{
+  "oracle_id": "af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04",
+  "name": "Jaws of Stone",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Aggregate": {
+                "over": {
+                  "Matching": {
+                    "zone": "Battlefield",
+                    "all": [
+                      {
+                        "Subtype": [
+                          "Mountain"
+                        ]
+                      },
+                      {
+                        "Controller": "You"
+                      }
+                    ]
+                  }
+                },
+                "what": "Count"
+              }
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DealDamage": {
+            "from": "This",
+            "to": "EachTarget",
+            "amount": "Listings"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

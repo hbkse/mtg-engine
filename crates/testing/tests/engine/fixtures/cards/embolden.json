@@ -1,0 +1,74 @@
+{
+  "oracle_id": "9904873c-7669-4485-b380-f28ff529b45c",
+  "name": "Embolden",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": "AnyTarget",
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 4
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "DamageShield": {
+            "to": "EachTarget",
+            "next_only": false,
+            "amount": "Listings",
+            "action": "Prevent"
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    },
+    {
+      "Flashback": {
+        "Mana": {
+          "symbols": [
+            {
+              "Generic": 1
+            },
+            {
+              "Colored": "White"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

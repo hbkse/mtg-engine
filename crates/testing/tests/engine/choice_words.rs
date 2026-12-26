@@ -4,6 +4,7 @@
 
 use crate::cards::ids::*;
 use crate::common::*;
+use crate::queries_common::*;
 use mtg_engine::ability::StaticAbility;
 use mtg_engine::effect::{CardDestination, PlayerRef, ResolutionCost};
 use mtg_engine::mana::ManaCost;
@@ -411,4 +412,76 @@ fn every_choice_among_candidates_knows_what_it_asks_for() {
         }
     }
     assert_eq!(without, says_it_itself);
+}
+
+/// What the targets `query` asks for are asked for as, and described as.
+fn target_words(s: &GameState, query: &queries::TargetQuery) -> Vec<(String, String)> {
+    queries::target_options(s, P0, query)
+        .expect("targets")
+        .into_iter()
+        .map(|o| (o.prompt, o.description))
+        .collect()
+}
+
+/// Rule 601.2d: a prompt to divide something says what.
+#[test]
+fn what_is_divided_is_named() {
+    let spell = |name: &str, x: Option<u32>| {
+        let s = Scenario::new()
+            .hand(P0, &named_all(&[name]))
+            .battlefield(P0, &[BEAR_CUB, FOREST])
+            .build();
+        let card = in_hand(&s, name);
+        target_words(&s, &queries::TargetQuery::spell(card).x(x)).remove(0)
+    };
+    let said = |prompt: &str, description: &str| (prompt.to_string(), description.to_string());
+    // "Arc Lightning deals 3 damage divided as you choose among one, two, or
+    // three targets."
+    assert_eq!(
+        spell("Arc Lightning", None),
+        said(
+            "Divide 3 damage among up to 3 targets",
+            "3 damage divided among up to 3 targets"
+        )
+    );
+    // "Hail of Arrows deals X damage divided as you choose among any number of
+    // target attacking creatures."
+    assert_eq!(
+        spell("Hail of Arrows", None).0,
+        "Divide X damage among any number of target attacking creatures"
+    );
+    assert_eq!(
+        spell("Hail of Arrows", Some(3)).0,
+        "Divide 3 damage among any number of target attacking creatures"
+    );
+    // "Prevent the next 4 damage that would be dealt this turn to any number of
+    // targets, divided as you choose."
+    assert_eq!(
+        spell("Embolden", None),
+        said(
+            "Divide the next 4 damage to prevent among any number of targets",
+            "the next 4 damage to prevent divided among any number of targets"
+        )
+    );
+    // "Distribute three +1/+1 counters among one, two, or three target
+    // creatures. For each +1/+1 counter you put on a creature this way, remove
+    // a +1/+1 counter from that creature at the beginning of the next cleanup
+    // step."
+    assert_eq!(
+        spell("Bounty of the Hunt", None),
+        said(
+            "Distribute 3 +1/+1 counters among up to 3 target creatures",
+            "3 +1/+1 counters distributed among up to 3 target creatures"
+        )
+    );
+    // "Jaws of Stone deals X damage divided as you choose among any number of
+    // targets, where X is the number of Mountains you control as you cast this
+    // spell."
+    assert_eq!(
+        spell("Jaws of Stone", None),
+        said(
+            "Divide 0 damage among any number of targets",
+            "X damage divided among any number of targets"
+        )
+    );
 }

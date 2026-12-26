@@ -437,8 +437,20 @@ target-word = target { $what }
 target-another = another { $target }
 target-other = other { $target }
 target-divided-at-most = up to { $amount }
-target-divided-up-to = { $amount } divided among up to { $count } { $target }
-target-divided-any = { $amount } divided among any number of { $target }
+# $amount: what is divided ("3 damage", "X +1/+1 counters"); $how: "asked" in
+# a prompt that opens with the verb ("Divide 3 damage among ...").
+target-divided-up-to = { $how ->
+    [asked] { $amount } among up to { $count } { $target }
+    [distributed] { $amount } distributed among up to { $count } { $target }
+   *[divided] { $amount } divided among up to { $count } { $target }
+}
+target-divided-any = { $how ->
+    [asked] { $amount } among any number of { $target }
+    [distributed] { $amount } distributed among any number of { $target }
+   *[divided] { $amount } divided among any number of { $target }
+}
+target-divided-damage = { $amount } damage
+target-divided-prevention = the next { $amount } damage to prevent
 target-exactly = exactly { $count } { $target }
 target-up-to = up to { $count } { $target }
 target-any-number = any number of { $target }

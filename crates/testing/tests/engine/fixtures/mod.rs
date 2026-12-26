@@ -48,6 +48,7 @@ pub mod ids {
     pub const ARCHANGEL_OF_TITHES: OracleId = OracleId::from_static("ff5caed4-0276-476d-8fae-edae2536df7f");
     pub const ARCHETYPE_OF_FINALITY: OracleId = OracleId::from_static("eb4e9ce9-1917-46b1-b01c-645f5920ef9c");
     pub const ARCHMAGE_OF_RUNES: OracleId = OracleId::from_static("28045b32-4c1a-40e5-a15d-524d0f8fe6ec");
+    pub const ARC_LIGHTNING: OracleId = OracleId::from_static("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982");
     pub const ARENA: OracleId = OracleId::from_static("12326d23-1fb5-4084-a23a-d6e2c90ea36c");
     pub const ARGOTH_SANCTUM_OF_NATURE: OracleId = OracleId::from_static("62648946-1708-48f4-ba40-c057563ab11b");
     pub const ARID_MESA: OracleId = OracleId::from_static("c5acf2a5-40f4-433d-a74d-1cb56c521464");
@@ -116,6 +117,7 @@ pub mod ids {
     pub const BOLT_BEND: OracleId = OracleId::from_static("c20a96f7-aa5a-4c15-b8b1-806685c99b27");
     pub const BOROS_CHARM: OracleId = OracleId::from_static("2679d0dd-ba30-4a1c-b6a0-b3ac6c790496");
     pub const BOROS_GUILDGATE: OracleId = OracleId::from_static("73c423b7-cab8-4e69-8070-9edbf96a6c2c");
+    pub const BOUNTY_OF_THE_HUNT: OracleId = OracleId::from_static("77a43c24-398f-42c6-a0d3-b28b33a0ce12");
     pub const BRAINSTORM: OracleId = OracleId::from_static("36cd2364-d113-47d1-b2c4-b088d9eb88dd");
     pub const BRANCH_OF_VITU_GHAZI: OracleId = OracleId::from_static("7a30316b-dcd5-4a4b-b959-eecde7ca92e7");
     pub const BRAVE_BRAWLER: OracleId = OracleId::from_static("a1a791be-71e6-4c1f-8717-08ca62d40de2");
@@ -276,6 +278,7 @@ pub mod ids {
     pub const ELFSWORN_GIANT: OracleId = OracleId::from_static("f6abdf34-cfdc-465c-b067-cdebb659406e");
     pub const ELVISH_ARCHDRUID: OracleId = OracleId::from_static("6e2c2423-d854-4478-99e6-64f29851f026");
     pub const ELVISH_VISIONARY: OracleId = OracleId::from_static("c6a3a882-a127-4590-93d7-679ef4313efe");
+    pub const EMBOLDEN: OracleId = OracleId::from_static("9904873c-7669-4485-b380-f28ff529b45c");
     pub const EMERGENCY_PHYTOMEDIC_SEED_SUTURE: OracleId = OracleId::from_static("7737ccdc-49f2-463e-8ffd-43ab98d11f45");
     pub const EMPEROR_CROCODILE: OracleId = OracleId::from_static("26eb7ee3-c0b6-4be0-bc80-92952f55a6f9");
     pub const ENDEMIC_PLAGUE: OracleId = OracleId::from_static("db982577-1c75-4bc9-ab15-1888ea0be16d");
@@ -483,6 +486,7 @@ pub mod ids {
     pub const ISOCHRON_SCEPTER: OracleId = OracleId::from_static("ddd649f4-dbaf-48ec-8ff7-95581257772d");
     pub const IVORY_MASK: OracleId = OracleId::from_static("028bc726-0e86-4c53-9648-625153ae4b01");
     pub const IZZET_GUILDGATE: OracleId = OracleId::from_static("bf75a3d1-f184-4b48-a913-21caee1db084");
+    pub const JAWS_OF_STONE: OracleId = OracleId::from_static("af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04");
     pub const JAZAL_GOLDMANE: OracleId = OracleId::from_static("609d13dc-c850-4877-8ad3-e84171b58069");
     pub const JETMIRS_FIXER: OracleId = OracleId::from_static("f87df7d4-99e2-4340-9d0a-b96c397555db");
     pub const JETMIR_NEXUS_OF_REVELS: OracleId = OracleId::from_static("da72a4bc-ce6f-4b72-bc66-2ee33cfa87df");
@@ -1556,6 +1560,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("59e7f2ae-4535-4191-98be-3e65b6b2befa", include_str!("cards/doom_blade.json")),
     ("5a074b0a-3a4d-4c6f-b161-5d1281f6136d", include_str!("cards/silhouette.json")),
     ("5a0cd4dd-2212-4408-819e-0cb7c150418b", include_str!("cards/true_believer.json")),
+    ("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982", include_str!("cards/arc_lightning.json")),
     ("5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f", include_str!("cards/elesh_norn_mother_of_machines.json")),
     ("5af2689d-c45c-4d45-b6a9-f32e8410b336", include_str!("cards/illusion_reality.json")),
     ("5b2364d7-a811-4595-a1b4-224c70555ffa", include_str!("cards/raise_the_alarm.json")),
@@ -1676,6 +1681,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("771f5e29-b4d1-4466-8510-ce3f89ad7173", include_str!("cards/chimeric_staff.json")),
     ("7737ccdc-49f2-463e-8ffd-43ab98d11f45", include_str!("cards/emergency_phytomedic_seed_suture.json")),
     ("774dce79-67e0-4820-8013-c7a7347993ce", include_str!("cards/cathar_commando.json")),
+    ("77a43c24-398f-42c6-a0d3-b28b33a0ce12", include_str!("cards/bounty_of_the_hunt.json")),
     ("77b6c3bb-bd05-4547-8f3e-9c50879973f1", include_str!("cards/wilt.json")),
     ("77b7277d-90a1-4774-a998-8c35c3f94e4a", include_str!("cards/aspect_of_wolf.json")),
     ("77e319da-d782-4258-bf0e-626755e5adc9", include_str!("cards/kalastria_highborn.json")),
@@ -1797,6 +1803,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("98423a34-f044-4811-b288-56981d604b6e", include_str!("cards/holy_day.json")),
     ("98709d61-4da4-4d3a-a654-bb2a7a0edb6b", include_str!("cards/amulet_of_safekeeping.json")),
     ("989b93fe-cad0-4890-a228-8a20ca666f10", include_str!("cards/uneasy_alliance.json")),
+    ("9904873c-7669-4485-b380-f28ff529b45c", include_str!("cards/embolden.json")),
     ("9938d178-0ce6-45c0-b317-fd5c54231579", include_str!("cards/curator_of_destinies.json")),
     ("9971697b-2acc-4bc2-a44e-074d03a51df7", include_str!("cards/archangel.json")),
     ("99bc739e-c745-47d8-8401-2f34b6becd85", include_str!("cards/war_horn.json")),
@@ -1892,6 +1899,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("aeb9a2e6-ad11-4e2c-81d0-caf279d31ece", include_str!("cards/turtle_van.json")),
     ("aee473c7-c659-421c-96b5-05f57ca2ed97", include_str!("cards/hinata_dawn_crowned.json")),
     ("af32757c-9d3c-4f6c-a6fa-d5729a440382", include_str!("cards/spreading_seas.json")),
+    ("af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04", include_str!("cards/jaws_of_stone.json")),
     ("b0b6be0c-41cf-4757-9f0e-87227b6ba6b3", include_str!("cards/ghalta_primal_hunger.json")),
     ("b1631e9c-a993-4d44-b009-b2624d79560c", include_str!("cards/voice_of_all.json")),
     ("b17ea905-0696-4e58-b564-557e87236e27", include_str!("cards/fumigate.json")),
@@ -2389,6 +2397,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Apothecary Stomper", "6a381121-9134-489c-8c7e-44be1936b0e2"),
     ("Appeal to Eirdu", "cea09261-41a2-43e5-bf43-c4097e6615c6"),
     ("Arahbo, the First Fang", "dfec65a0-6fb6-463d-aa62-e84a427db217"),
+    ("Arc Lightning", "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982"),
     ("Arcane Epiphany", "fe1556cc-32d0-4e51-bb15-f3fce669a5e1"),
     ("Archangel", "9971697b-2acc-4bc2-a44e-074d03a51df7"),
     ("Archangel of Tithes", "ff5caed4-0276-476d-8fae-edae2536df7f"),
@@ -2469,6 +2478,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Boltwave", "bb8cccc8-e56f-42fa-a0d7-fc889b5e1c7b"),
     ("Boros Charm", "2679d0dd-ba30-4a1c-b6a0-b3ac6c790496"),
     ("Boros Guildgate", "73c423b7-cab8-4e69-8070-9edbf96a6c2c"),
+    ("Bounty of the Hunt", "77a43c24-398f-42c6-a0d3-b28b33a0ce12"),
     ("Brainstorm", "36cd2364-d113-47d1-b2c4-b088d9eb88dd"),
     ("Branch of Vitu-Ghazi", "7a30316b-dcd5-4a4b-b959-eecde7ca92e7"),
     ("Brave Brawler", "a1a791be-71e6-4c1f-8717-08ca62d40de2"),
@@ -2651,6 +2661,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Elfsworn Giant", "f6abdf34-cfdc-465c-b067-cdebb659406e"),
     ("Elvish Archdruid", "6e2c2423-d854-4478-99e6-64f29851f026"),
     ("Elvish Visionary", "c6a3a882-a127-4590-93d7-679ef4313efe"),
+    ("Embolden", "9904873c-7669-4485-b380-f28ff529b45c"),
     ("Emergency Phytomedic", "7737ccdc-49f2-463e-8ffd-43ab98d11f45"),
     ("Emergency Phytomedic // Seed Suture", "7737ccdc-49f2-463e-8ffd-43ab98d11f45"),
     ("Emperor Crocodile", "26eb7ee3-c0b6-4be0-bc80-92952f55a6f9"),
@@ -2886,6 +2897,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Isochron Scepter", "ddd649f4-dbaf-48ec-8ff7-95581257772d"),
     ("Ivory Mask", "028bc726-0e86-4c53-9648-625153ae4b01"),
     ("Izzet Guildgate", "bf75a3d1-f184-4b48-a913-21caee1db084"),
+    ("Jaws of Stone", "af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04"),
     ("Jazal Goldmane", "609d13dc-c850-4877-8ad3-e84171b58069"),
     ("Jetmir's Fixer", "f87df7d4-99e2-4340-9d0a-b96c397555db"),
     ("Jetmir, Nexus of Revels", "da72a4bc-ce6f-4b72-bc66-2ee33cfa87df"),
@@ -3959,6 +3971,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("59e7f2ae-4535-4191-98be-3e65b6b2befa", "Destroy target nonblack creature."),
     ("5a074b0a-3a4d-4c6f-b161-5d1281f6136d", "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent that damage."),
     ("5a0cd4dd-2212-4408-819e-0cb7c150418b", "You have shroud. (You can't be the target of spells or abilities.)"),
+    ("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982", "Arc Lightning deals 3 damage divided as you choose among one, two, or three targets."),
     ("5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f", "Vigilance\nIf a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nPermanents entering don't cause abilities of permanents your opponents control to trigger."),
     ("5ae6251d-cef9-4fb7-bdcd-e870a062f042", ""),
     ("5af2689d-c45c-4d45-b6a9-f32e8410b336", "Target spell or permanent becomes the color of your choice until end of turn.\n//\nDestroy target artifact."),
@@ -4097,6 +4110,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("772080c8-5769-5400-8894-a0327a438306", "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature attacks, scry 1.\""),
     ("7737ccdc-49f2-463e-8ffd-43ab98d11f45", "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)\n//\nPut a +1/+1 counter on target creature. You gain 1 life."),
     ("774dce79-67e0-4820-8013-c7a7347993ce", "Flash\n{1}, Sacrifice this creature: Destroy target artifact or enchantment."),
+    ("77a43c24-398f-42c6-a0d3-b28b33a0ce12", "You may exile a green card from your hand rather than pay this spell's mana cost.\nDistribute three +1/+1 counters among one, two, or three target creatures. For each +1/+1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next cleanup step."),
     ("77b6c3bb-bd05-4547-8f3e-9c50879973f1", "Destroy target artifact or enchantment.\nCycling {2} ({2}, Discard this card: Draw a card.)"),
     ("77b7277d-90a1-4774-a998-8c35c3f94e4a", "Enchant creature\nEnchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up."),
     ("77e319da-d782-4258-bf0e-626755e5adc9", "Whenever this creature or another Vampire you control dies, you may pay {B}. If you do, target player loses 2 life and you gain 2 life."),
@@ -4228,6 +4242,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("98423a34-f044-4811-b288-56981d604b6e", "Prevent all combat damage that would be dealt this turn."),
     ("98709d61-4da4-4d3a-a654-bb2a7a0edb6b", "Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.\nCreature tokens get -1/-0."),
     ("989b93fe-cad0-4890-a228-8a20ca666f10", "Enchant creature\nEnchanted creature can't attack or block.\n{5}, Sacrifice this Aura: Exile enchanted creature. You create a 1/1 black Ninja creature token. Activate only as a sorcery."),
+    ("9904873c-7669-4485-b380-f28ff529b45c", "Prevent the next 4 damage that would be dealt this turn to any number of targets, divided as you choose.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"),
     ("9938d178-0ce6-45c0-b317-fd5c54231579", "This spell can't be countered.\nFlying\nWhen this creature enters, look at the top five cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard."),
     ("9971697b-2acc-4bc2-a44e-074d03a51df7", "Flying, vigilance"),
     ("99bc739e-c745-47d8-8401-2f34b6becd85", "Attacking creatures you control get +1/+0."),
@@ -4330,6 +4345,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("aeb9a2e6-ad11-4e2c-81d0-caf279d31ece", "Whenever this Vehicle attacks, put a +1/+1 counter on target creature that crewed it this turn. Then if that creature is a Mutant, Ninja, or Turtle, double the number of +1/+1 counters on it.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)"),
     ("aee473c7-c659-421c-96b5-05f57ca2ed97", "Flying, trample\nSpells you cast cost {1} less to cast for each target.\nSpells your opponents cast cost {1} more to cast for each target."),
     ("af32757c-9d3c-4f6c-a6fa-d5729a440382", "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land is an Island."),
+    ("af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04", "Jaws of Stone deals X damage divided as you choose among any number of targets, where X is the number of Mountains you control as you cast this spell."),
     ("b0b6be0c-41cf-4757-9f0e-87227b6ba6b3", "This spell costs {X} less to cast, where X is the total power of creatures you control.\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)"),
     ("b1631e9c-a993-4d44-b009-b2624d79560c", "Flying\nAs this creature enters, choose a color.\nThis creature has protection from the chosen color."),
     ("b17ea905-0696-4e58-b564-557e87236e27", "Destroy all creatures. You gain 1 life for each creature destroyed this way."),
@@ -4969,6 +4985,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("17039058-822d-409f-938c-b727a366ba63", "rtr", "247"),
     ("17039058-822d-409f-938c-b727a366ba63", "sld", "129"),
     ("17039058-822d-409f-938c-b727a366ba63", "trk", "298"),
+    ("17039058-822d-409f-938c-b727a366ba63", "unf", "283"),
     ("17042684-7af4-43a6-88c7-885032cfb27c", "fdn", "249"),
     ("17042684-7af4-43a6-88c7-885032cfb27c", "j22", "751"),
     ("17042684-7af4-43a6-88c7-885032cfb27c", "zen", "195"),
@@ -6053,6 +6070,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "tmt", "317"),
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "trk", "321"),
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "tsp", "290"),
+    ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "unf", "237"),
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "usg", "339"),
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "vow", "400"),
     ("56719f6a-1a6c-4c0a-8d21-18f7d7350b68", "war", "256"),
@@ -6151,6 +6169,8 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("5a074b0a-3a4d-4c6f-b161-5d1281f6136d", "leg", "77"),
     ("5a0cd4dd-2212-4408-819e-0cb7c150418b", "10e", "53"),
     ("5a0cd4dd-2212-4408-819e-0cb7c150418b", "ons", "57"),
+    ("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982", "ktk", "97"),
+    ("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982", "usg", "174"),
     ("5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f", "one", "10"),
     ("5af2689d-c45c-4d45-b6a9-f32e8410b336", "apc", "129"),
     ("5b2364d7-a811-4595-a1b4-224c70555ffa", "cmr", "41"),
@@ -6595,6 +6615,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "rna", "248"),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "sld", "128"),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "trk", "285"),
+    ("73864fcc-1bde-4bc0-831e-2b93e546e417", "unf", "282"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c13", "280"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c15", "280"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c17", "240"),
@@ -6661,6 +6682,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("774dce79-67e0-4820-8013-c7a7347993ce", "mb2", "5"),
     ("774dce79-67e0-4820-8013-c7a7347993ce", "mid", "10"),
     ("774dce79-67e0-4820-8013-c7a7347993ce", "sld", "7132"),
+    ("77a43c24-398f-42c6-a0d3-b28b33a0ce12", "all", "85"),
     ("77b6c3bb-bd05-4547-8f3e-9c50879973f1", "iko", "176"),
     ("77b7277d-90a1-4774-a998-8c35c3f94e4a", "2ed", "185"),
     ("77b7277d-90a1-4774-a998-8c35c3f94e4a", "3ed", "186"),
@@ -7106,6 +7128,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("98423a34-f044-4811-b288-56981d604b6e", "leg", "20"),
     ("98709d61-4da4-4d3a-a654-bb2a7a0edb6b", "m19", "226"),
     ("989b93fe-cad0-4890-a228-8a20ca666f10", "tmt", "28"),
+    ("9904873c-7669-4485-b380-f28ff529b45c", "ody", "22"),
     ("9938d178-0ce6-45c0-b317-fd5c54231579", "fdn", "34"),
     ("9971697b-2acc-4bc2-a44e-074d03a51df7", "6ed", "2"),
     ("9971697b-2acc-4bc2-a44e-074d03a51df7", "avr", "5"),
@@ -7410,6 +7433,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "tmt", "318"),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "trk", "323"),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "tsp", "294"),
+    ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "unf", "238"),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "usg", "343"),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "vow", "401"),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "war", "259"),
@@ -7646,6 +7670,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("aeb9a2e6-ad11-4e2c-81d0-caf279d31ece", "tmt", "181"),
     ("aee473c7-c659-421c-96b5-05f57ca2ed97", "neo", "222"),
     ("af32757c-9d3c-4f6c-a6fa-d5729a440382", "zen", "70"),
+    ("af6a8149-a849-4e6a-bf9d-e6b4bb9b1a04", "shm", "97"),
     ("b0b6be0c-41cf-4757-9f0e-87227b6ba6b3", "blc", "220"),
     ("b0b6be0c-41cf-4757-9f0e-87227b6ba6b3", "cmm", "292"),
     ("b0b6be0c-41cf-4757-9f0e-87227b6ba6b3", "fdn", "222"),
@@ -7804,6 +7829,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "tmt", "316"),
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "trk", "319"),
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "tsp", "286"),
+    ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "unf", "236"),
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "usg", "335"),
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "vow", "399"),
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "war", "253"),
@@ -7937,6 +7963,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "tmt", "319"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "trk", "325"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "tsp", "298"),
+    ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "unf", "239"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "usg", "347"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "vow", "402"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "war", "262"),
@@ -8171,6 +8198,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "tmt", "315"),
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "trk", "317"),
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "tsp", "282"),
+    ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "unf", "235"),
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "usg", "331"),
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "vow", "398"),
     ("bc71ebf6-2056-41f7-be35-b2e5c34afa99", "war", "250"),

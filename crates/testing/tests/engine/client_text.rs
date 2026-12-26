@@ -158,7 +158,7 @@ fn up_to_x_other_targets_read_as_english() {
         })
         .unwrap();
     assert_eq!(
-        mtg_engine::queries::describe::describe_spec(&spec),
+        mtg_engine::queries::describe::describe_spec(&spec, None),
         "up to X other target creatures and/or creature cards in graveyards"
     );
 }
@@ -169,14 +169,17 @@ fn up_to_x_other_targets_read_as_english() {
 fn target_descriptions_read_as_english() {
     use mtg_engine::queries::describe::describe_spec;
     let one = TargetSpec::object(ObjectFilter::creature().other());
-    assert_eq!(describe_spec(&one), "another target creature");
+    assert_eq!(describe_spec(&one, None), "another target creature");
     let two = TargetSpec::object(ObjectFilter::creature().you_control()).up_to(Amount::Fixed(2));
-    assert_eq!(describe_spec(&two), "up to 2 target creatures you control");
+    assert_eq!(
+        describe_spec(&two, None),
+        "up to 2 target creatures you control"
+    );
     let sorceries =
         TargetSpec::object(ObjectFilter::card_in_graveyard().with_type(CardType::Sorcery))
             .up_to(Amount::Fixed(3));
     assert_eq!(
-        describe_spec(&sorceries),
+        describe_spec(&sorceries, None),
         "up to 3 target sorcery cards in graveyards"
     );
 }
@@ -188,7 +191,7 @@ fn target_descriptions_read_as_english() {
 #[test]
 fn target_descriptions_say_every_quality() {
     use mtg_engine::queries::describe::describe_spec;
-    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f));
+    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f), None);
     assert_eq!(
         target(
             ObjectFilter::permanent()
@@ -249,7 +252,7 @@ fn target_descriptions_say_every_quality() {
 #[test]
 fn target_descriptions_say_what_a_filter_excepts() {
     use mtg_engine::queries::describe::{describe_filter_plural, describe_spec};
-    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f));
+    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f), None);
     let any = || ObjectFilter::in_zone(FilterZone::Any);
     assert_eq!(
         target(ObjectFilter::creature().except(ObjectFilter::creature().subtype("Elemental"))),
@@ -351,7 +354,7 @@ fn the_guard_tells_debug_output_from_words() {
 #[test]
 fn negated_characteristic_lists_say_non_for_each_item() {
     use mtg_engine::queries::describe::describe_spec;
-    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f));
+    let target = |f: ObjectFilter| describe_spec(&TargetSpec::object(f), None);
     let all = vec![
         Color::White,
         Color::Blue,

@@ -10,6 +10,7 @@ use crate::common::*;
 use mtg_engine::cards::ids::*;
 use mtg_engine::i18n;
 use mtg_engine::queries;
+use mtg_engine::queries::describe::Divided;
 use mtg_engine::turn::ExtraTurn;
 use mtg_engine::*;
 use std::collections::BTreeSet;
@@ -1235,4 +1236,43 @@ fn the_stack_view_words_all_come_from_the_catalog() {
             );
         }
     }
+}
+
+/// The same of every card that divides something, wherever its words are: a
+/// spell, a mode, an activated or a triggered ability.
+#[test]
+fn every_card_that_divides_says_what() {
+    let mut dividing = 0;
+    let mut unnamed = vec![];
+    let mut check = |card: &str, targets: &[TargetSpec], effect: &Effect| {
+        if targets.iter().any(|spec| spec.divided_total().is_some()) {
+            dividing += 1;
+            if Divided::by(effect).is_none() {
+                unnamed.push(card.to_string());
+            }
+        }
+    };
+    for (id, name) in &cards::implemented() {
+        let card = cards::card(id).unwrap_or_else(|| panic!("{name}"));
+        for ability in &card.abilities {
+            match ability {
+                Ability::Spell(a) => {
+                    check(&card.name, &a.targets, &a.effect);
+                    for m in &a.modes {
+                        check(&card.name, &m.targets, &m.effect);
+                    }
+                }
+                Ability::Activated(a) => {
+                    check(&card.name, &a.targets, &a.effect);
+                    for m in &a.modes {
+                        check(&card.name, &m.targets, &m.effect);
+                    }
+                }
+                Ability::Triggered(a) => check(&card.name, &a.targets, &a.effect),
+                _ => {}
+            }
+        }
+    }
+    assert!(dividing > 50, "only {dividing} found");
+    assert!(unnamed.is_empty(), "divide something unnamed: {unnamed:?}");
 }

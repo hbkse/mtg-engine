@@ -269,6 +269,9 @@ cost-choice-pay-with-mana = Pay with mana
 
 # $target is the target in words, with its number.
 targets-prompt = Choose { $target }
+# $target: "3 damage among up to 3 targets", "2 +1/+1 counters among ...".
+targets-prompt-divide = Divide { $target }
+targets-prompt-distribute = Distribute { $target }
 # "Any target" in a prompt to choose one.
 targets-a-target = a target
 targets-none-one = No target

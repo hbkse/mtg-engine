@@ -1,0 +1,141 @@
+{
+  "oracle_id": "77a43c24-398f-42c6-a0d3-b28b33a0ce12",
+  "name": "Bounty of the Hunt",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 3
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "AlternativeCost": {
+        "cost": {
+          "symbols": []
+        },
+        "condition": null,
+        "additional": [
+          {
+            "ExileAnyNumber": {
+              "filter": {
+                "zone": "Hand",
+                "all": [
+                  {
+                    "Owner": "You"
+                  },
+                  {
+                    "Color": [
+                      "Green"
+                    ]
+                  }
+                ]
+              },
+              "together": [
+                {
+                  "AtLeast": {
+                    "Fixed": 1
+                  }
+                },
+                {
+                  "AtMost": {
+                    "Fixed": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": true,
+            "divide_total": {
+              "Fixed": 3
+            },
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 3
+            }
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "PutCounters": {
+                    "on": "EachTarget",
+                    "counter": "PlusOnePlusOne",
+                    "count": "Listings"
+                  }
+                },
+                {
+                  "Name": "hunting"
+                }
+              ]
+            },
+            {
+              "Delayed": {
+                "at": "NextCleanup",
+                "effect": {
+                  "RemoveCounters": {
+                    "from": {
+                      "Called": "hunting"
+                    },
+                    "counter": "PlusOnePlusOne",
+                    "count": "Listings"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}
