@@ -930,3 +930,23 @@ fn zinnia_may_leave_before_the_creature_enters() {
     let abilities = s.abilities_of(token.id);
     assert!(!abilities.iter().any(|a| matches!(a, Ability::Offspring(_))));
 }
+
+/// Rule 107.3a: as many tokens as a spell needs mana, found by the payment.
+#[test]
+fn hazel_of_the_rootbloom_pays_for_a_spell() {
+    let token = || CardDefinition::creature_token("Squirrel", &[Color::Green], &["Squirrel"], 1, 1);
+    let s = Scenario::new()
+        .battlefield(P0, &[HAZEL_OF_THE_ROOTBLOOM])
+        .permanent(P0, token())
+        .permanent(P0, token())
+        .permanent(P0, token())
+        .permanent(P0, token())
+        .hand(P0, &[RHOX_WAR_MONK])
+        .build();
+    let spell = s.find_in_hand(P0, &RHOX_WAR_MONK).unwrap();
+    let cast = queries::auto_payment(&s, &GameAction::cast(P0, spell).build()).unwrap();
+    let s = apply(&s, cast, &ApplyFlags::NONE).unwrap();
+    assert_eq!(s.stack.len(), 1);
+    assert_eq!(s.player(P0).life, 18);
+    assert_eq!(s.permanents().filter(|o| o.tapped).count(), 4);
+}

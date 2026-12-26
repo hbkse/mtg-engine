@@ -3,7 +3,9 @@
 //! which tries each candidate payment with `apply` itself.
 
 use super::abilities::{ManaOptionsPaidWith, mana_options_paid_with};
-use super::costs::{Attempt, CostChoice, CostChoiceKind, cost_choices, first_payment};
+use super::costs::{
+    Attempt, CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x, first_payment,
+};
 use super::describe::describe_mana_ability;
 use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment};
@@ -460,8 +462,9 @@ pub fn with_triggered_mana(
 /// What paying with `m` tries: each type it offers; for a combination of
 /// colors (rule 106.1a), each combination; for the counters it removes any
 /// number of (107.3a), each number, the fewest first; and with each, the
-/// triggered mana abilities' colors.
-fn ways_of(state: &GameState, player: PlayerId, m: &ManaSourceOption) -> Vec<ManaWay> {
+/// triggered mana abilities' colors. `x` is the X announced for another cost
+/// of its own, or 0.
+fn ways_of(state: &GameState, player: PlayerId, m: &ManaSourceOption, x: u32) -> Vec<ManaWay> {
     let abilities = state.ability_list(m.object);
     let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
         return vec![];
@@ -472,15 +475,15 @@ fn ways_of(state: &GameState, player: PlayerId, m: &ManaSourceOption) -> Vec<Man
         _ => None,
     });
     // With each X, how many mana of a combination.
+    let with_x = |x| {
+        let made = produced.and_then(|mana| made_with_x(mana, x));
+        let combined = matches!(produced, Some(ManaProduce::AnyCombination { .. }));
+        (made != Some(0)).then(|| (x, made.filter(|_| combined).unwrap_or(0)))
+    };
     let ways: Vec<(u32, u32)> = match counters {
+        _ if x > 0 => with_x(x).into_iter().collect(),
         None => vec![(0, m.combination)],
-        Some(most) => (0..=most)
-            .filter_map(|x| {
-                let made = produced.and_then(|mana| made_with_x(mana, x));
-                let combined = matches!(produced, Some(ManaProduce::AnyCombination { .. }));
-                (made != Some(0)).then(|| (x, made.filter(|_| combined).unwrap_or(0)))
-            })
-            .collect(),
+        Some(most) => (0..=most).filter_map(with_x).collect(),
     };
     let mut out = vec![];
     for (x, combination) in ways {
@@ -801,8 +804,14 @@ enum NoPayment {
     NoneAsCounted(String),
 }
 
-/// A mana ability with what its own costs name (`ManaSource::costs`).
-type NamingSource = (ManaSourceOption, Vec<AdditionalCost>);
+/// A mana ability with what its own costs name.
+struct NamingSource {
+    option: ManaSourceOption,
+    /// The objects (`ManaSource::costs`).
+    costs: Vec<AdditionalCost>,
+    /// Rule 107.3a: the X announced for them (`AdditionalCost::ManaAbilityX`).
+    x: u32,
+}
 
 /// How many ways of paying for one mana ability that names objects are
 /// tried.
@@ -810,9 +819,10 @@ const MAX_NAMING: usize = 10;
 
 /// Rules 602.2b / 605.3a: the mana abilities whose costs name objects, each
 /// once for every set of objects that could pay for it, none in two sets
-/// nor used by the action itself (its targets last). With `giving_up`, also
-/// those whose cost gives the objects up rather than taps, untaps or
-/// reveals them.
+/// nor used by the action itself (its targets last); and those whose cost
+/// has an X that says how much mana they make (107.3a), with each X. With
+/// `giving_up`, also those whose cost gives the objects up rather than taps,
+/// untaps or reveals them.
 fn sources_naming_objects(
     state: &GameState,
     action: &GameAction,
@@ -842,25 +852,43 @@ fn sources_naming_objects(
         let gives_up = |c: &CostChoice| {
             !matches!(
                 c.kind,
-                CostChoiceKind::Tap | CostChoiceKind::Untap | CostChoiceKind::Reveal
+                CostChoiceKind::Tap
+                    | CostChoiceKind::TapX
+                    | CostChoiceKind::Untap
+                    | CostChoiceKind::Reveal
             )
         };
-        if !option.names_objects()
+        let abilities = state.ability_list(option.object);
+        let Some(Ability::Activated(ability)) = abilities.get(option.ability) else {
+            continue;
+        };
+        let counts_x = own_x_says_how_much(ability);
+        if !(option.names_objects() || counts_x)
             || taken.contains(&option.object)
             || (!giving_up && option.costs.iter().any(gives_up))
         {
             continue;
         }
-        let abilities = state.ability_list(option.object);
-        let Some(Ability::Activated(ability)) = abilities.get(option.ability) else {
-            continue;
-        };
         let mut taken = taken.clone();
         if ability.costs.contains(&Cost::Tap) {
             taken.push(option.object);
         }
-        for _ in 0..MAX_NAMING {
-            let mut choices = option.costs.clone();
+        // With an X, the same objects may pay for each X.
+        let mut costs = ability.costs.clone();
+        if counts_x {
+            costs.extend(crate::engine::casting::costs_added_to_activation(
+                state,
+                ability,
+                player,
+                option.object,
+            ));
+        }
+        for i in 0..MAX_NAMING {
+            let x = if counts_x { i as u32 + 1 } else { 0 };
+            let mut choices = match counts_x {
+                true => cost_choices_with_x(state, player, option.object, &costs, Some(x)),
+                false => option.costs.clone(),
+            };
             for c in &mut choices {
                 c.keep(|id| !taken.contains(&id));
                 // (Those with a value each are all used.)
@@ -869,7 +897,7 @@ fn sources_naming_objects(
                         .sort_by_key(|id| targets.contains(&crate::target::Target::Object(*id)));
                 }
             }
-            let Some(costs) = first_payment(state, player, choices, 0, &Attempt::first()) else {
+            let Some(costs) = first_payment(state, player, choices, x, &Attempt::first()) else {
                 break;
             };
             let paid: Vec<ObjectId> = costs.iter().flat_map(objects_paid).collect();
@@ -877,7 +905,10 @@ fn sources_naming_objects(
             if !option.options_paid_with.is_empty() {
                 option.options = state.mana_choices_for(player, option.object, ability, &paid);
             }
-            out.push((option, costs));
+            out.push(NamingSource { option, costs, x });
+            if counts_x {
+                continue;
+            }
             if paid.is_empty() {
                 break;
             }
@@ -885,6 +916,15 @@ fn sources_naming_objects(
         }
     }
     out
+}
+
+/// Rule 107.3a: whether an X announced for `ability`'s own cost, other than
+/// a number of counters, says how much mana it makes ("{T}, Sacrifice X
+/// Goats: Add X mana of any one color").
+fn own_x_says_how_much(ability: &ActivatedAbility) -> bool {
+    let announced = |c: &Cost| c.has_x() && !matches!(c, Cost::RemoveXCounters(_));
+    ability.costs.iter().any(announced)
+        && only_mana_produced(&ability.effect).is_some_and(|mana| made_with_x(mana, 1).is_some())
 }
 
 /// [`search_payment`] with the mana abilities that name nothing and those of
@@ -1228,7 +1268,11 @@ fn find_counted_payment(
     sources.extend(again);
     // Last, those whose costs name objects, with the objects.
     let plain = sources.len();
-    sources.extend(naming.iter().map(|(m, _)| m.clone()));
+    sources.extend(naming.iter().map(|n| n.option.clone()));
+    let own_x = |i: usize| {
+        i.checked_sub(plain)
+            .map_or(0, |n| naming.get(n).map_or(0, |n| n.x))
+    };
 
     let with_sources =
         |chosen: Vec<ManaSource>, combos: Vec<AdditionalCost>| -> Option<GameAction> {
@@ -1342,7 +1386,10 @@ fn find_counted_payment(
                 .find(|&j| {
                     !shares_tap(j)
                         && match (payer(i), payer(j)) {
-                            (None, None) => interchangeable(state, &sources[i], &sources[j]),
+                            (None, None) => {
+                                own_x(i) == own_x(j)
+                                    && interchangeable(state, &sources[i], &sources[j])
+                            }
                             (Some(a), Some(b)) => payers_interchangeable(state, a, b),
                             _ => false,
                         }
@@ -1367,7 +1414,9 @@ fn find_counted_payment(
     let alike = |a: &[usize], b: &[usize]| {
         a.len() == b.len()
             && a.iter().zip(b).all(|(&i, &j)| match (payer(i), payer(j)) {
-                (None, None) => interchangeable(state, &sources[i], &sources[j]),
+                (None, None) => {
+                    own_x(i) == own_x(j) && interchangeable(state, &sources[i], &sources[j])
+                }
                 (Some(x), Some(y)) => payers_interchangeable(state, x, y),
                 _ => false,
             })
@@ -1379,7 +1428,11 @@ fn find_counted_payment(
                 .unwrap_or(a)
         })
         .collect();
-    let mut ways: Vec<Vec<ManaWay>> = sources.iter().map(|m| ways_of(state, player, m)).collect();
+    let mut ways: Vec<Vec<ManaWay>> = sources
+        .iter()
+        .enumerate()
+        .map(|(i, m)| ways_of(state, player, m, own_x(i)))
+        .collect();
     // A spell's or ability's cost is determined before the mana abilities are
     // activated (rules 601.2f-g / 602.2b), so sources whose mana can't pay it
     // aren't tried. For each candidate, the mana each of its ways makes, if
@@ -1500,7 +1553,10 @@ fn find_counted_payment(
             .filter(|(i, _)| payer(**i).is_none())
             .map(|(&i, &c)| {
                 ManaSource::new(sources[i].object, sources[i].ability, way(i, c).mana_choice)
-                    .paying(i.checked_sub(plain).map_or(vec![], |n| naming[n].1.clone()))
+                    .paying(
+                        i.checked_sub(plain)
+                            .map_or(vec![], |n| naming[n].costs.clone()),
+                    )
             })
             .collect();
         let mut combos: Vec<AdditionalCost> = combo
@@ -1583,7 +1639,13 @@ fn find_counted_payment(
             let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
                 return None;
             };
-            Some(least_mana_to_activate(state, player, m.object, a))
+            // Rule 107.3a: and the X announced.
+            let xs = |c: &Cost| match c {
+                Cost::Mana(mana) => mana.x_count() * own_x(i),
+                _ => 0,
+            };
+            let x: u32 = a.costs.iter().map(xs).sum();
+            Some(least_mana_to_activate(state, player, m.object, a) + x as usize)
         })
         .map(Option::unwrap_or_default)
         .collect();

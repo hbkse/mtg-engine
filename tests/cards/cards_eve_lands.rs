@@ -199,3 +199,25 @@ fn ability_index_of_mana(s: &GameState, p: ObjectId) -> usize {
         .position(|a| matches!(a, Ability::Activated(a) if a.mana_ability && a.costs.len() == 2))
         .unwrap()
 }
+
+/// Rule 107.3a: as many Goats as a spell needs mana; only the player gives
+/// them up, so paying by itself leaves them.
+#[test]
+fn springjack_pasture_pays_for_a_spell() {
+    let goat = || CardDefinition::creature_token("Goat", &[Color::White], &["Goat"], 0, 1);
+    let s = Scenario::new()
+        .battlefield(P0, &[SPRINGJACK_PASTURE])
+        .permanent(P0, goat())
+        .permanent(P0, goat())
+        .permanent(P0, goat())
+        .permanent(P0, goat())
+        .hand(P0, &[DIVINATION])
+        .build();
+    let spell = s.find_in_hand(P0, &DIVINATION).unwrap();
+    assert!(queries::auto_payment(&s, &GameAction::cast(P0, spell).build()).is_err());
+    let cast = queries::cast_action(&s, spell, false, None).unwrap();
+    let s = apply(&s, cast, &ApplyFlags::NONE).unwrap();
+    assert_eq!(s.stack.len(), 1);
+    assert_eq!(s.player(P0).life, 23);
+    assert_eq!(s.permanents().count(), 2);
+}

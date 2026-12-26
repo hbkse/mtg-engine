@@ -750,3 +750,18 @@ fn wizards_rockets_turn_mana_into_colors_and_draw() {
     let s = resolve_stack(&play(&s, P0, &SHATTER, vec![obj(rockets)]));
     assert!(s.find_in_hand(P0, &FOREST).is_some());
 }
+
+/// Rule 107.3a: the X a spell's colors need, found by the payment.
+#[test]
+fn wizards_rockets_pay_for_a_spells_colors() {
+    let s = Scenario::new()
+        .battlefield(P0, &[WIZARDS_ROCKETS, FOREST, FOREST, FOREST])
+        .library(P0, &[FOREST])
+        .hand(P0, &[RHOX_WAR_MONK])
+        .build();
+    let spell = s.find_in_hand(P0, &RHOX_WAR_MONK).unwrap();
+    let cast = queries::auto_payment(&s, &GameAction::cast(P0, spell).build()).unwrap();
+    let s = apply(&s, cast, &ApplyFlags::NONE).unwrap();
+    assert!(s.find_on_battlefield(P0, &WIZARDS_ROCKETS).is_none());
+    assert!(s.permanents().all(|o| o.tapped));
+}

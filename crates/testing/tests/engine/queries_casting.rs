@@ -1956,3 +1956,49 @@ fn colors_the_cost_does_not_ask_for_are_tried_once() {
     assert!(castable("{4}{W}{G}{G}"));
     assert!(!castable("{5}{U}{U}{U}"));
 }
+
+/// Rules 107.3a / 605.3a: a mana ability whose cost has an X of its own
+/// (objects tapped or sacrificed, or mana) pays with the X that's needed.
+#[test]
+fn a_mana_ability_pays_with_the_x_its_own_cost_needs() {
+    use crate::cards::ids::*;
+    let source = |costs: Vec<Cost>, mana| {
+        let mut ability = ActivatedAbility::new(costs, vec![], Effect::produce(mana));
+        ability.mana_ability = true;
+        CardDefinition::artifact(OracleId::new("test-source"), "Test Source", "{1}")
+            .with_ability(Ability::Activated(ability))
+    };
+    let one_color = ManaProduce::ChoiceCounted {
+        options: vec![ManaType::Blue, ManaType::Red],
+        count: Amount::X,
+    };
+    let bears = || ObjectFilter::creature().you_control();
+    let pasture = source(vec![Cost::Tap, Cost::SacrificeX(bears())], one_color);
+    let any = || ManaProduce::any_combination(Amount::X);
+    let druid = source(vec![Cost::Tap, Cost::TapXMatching(bears())], any());
+    let x = Cost::Mana(ManaCost::parse("{X}").unwrap());
+    let rockets = source(vec![x, Cost::Tap, Cost::SacrificeThis], any());
+    let castable = |cost: &str, source: &CardDefinition, others: &[OracleId]| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-spell"), "Test Spell", cost)
+            .spell(vec![], Effect::draw(1));
+        let s = Scenario::new()
+            .permanent(P0, source.clone())
+            .battlefield(P0, others)
+            .card_in_hand(P0, spell)
+            .build();
+        let id = s.find_in_hand_named(P0, "Test Spell").unwrap();
+        queries::can_cast(&s, id, false, None)
+    };
+    let three = [BEAR_CUB, BEAR_CUB, BEAR_CUB];
+    assert!(castable("{2}{U}", &pasture, &three));
+    assert!(!castable("{3}{U}", &pasture, &three));
+    assert!(!castable("{U}{R}", &pasture, &three));
+    let with_land = [BEAR_CUB, BEAR_CUB, FOREST];
+    assert!(castable("{G}{U}{U}", &pasture, &with_land));
+    assert!(castable("{W}{U}{B}", &druid, &three));
+    assert!(!castable("{W}{U}{B}{R}", &druid, &three));
+    let lands = [FOREST, FOREST, FOREST, FOREST];
+    assert!(castable("{W}{U}", &rockets, &lands));
+    assert!(castable("{G}{W}{U}{B}", &rockets, &lands));
+    assert!(!castable("{G}{G}{W}{U}{B}", &rockets, &lands));
+}
