@@ -1,7 +1,7 @@
 //! Solves lethal puzzles exactly (`mtg_engine_solver`):
 //!
 //! ```text
-//! cargo run --release -p mtg-engine-solver --example solve -- <puzzle.json>... [options]
+//! cargo run --release -p mtg-engine-solver --features jemalloc --example solve -- <puzzle.json>... [options]
 //!   --secs N      time limit per puzzle (default 60)
 //!   --nodes N     node limit per puzzle
 //!   --first       stop at the first win (only "is there a win"): half of

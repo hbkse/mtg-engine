@@ -13,7 +13,7 @@
 //! # Use
 //!
 //! ```text
-//! cargo run --release -p mtg-engine-solver --example solve -- <puzzle.json>... [--secs 60] [--threads 8] [--table-mb 1024]
+//! cargo run --release -p mtg-engine-solver --features jemalloc --example solve -- <puzzle.json>... [--secs 60] [--threads 8] [--table-mb 1024]
 //! ```
 //!
 //! prints, per puzzle, whether it has a win, whether the search was
@@ -243,6 +243,10 @@
 //! (attacks: every subset of attackers and what each attacks, exert,
 //! enlist, bands; damage assignment: every division; objects, targets, options,
 //! piles, orders, ...). Each is checked with `apply`.
+
+#[cfg(feature = "jemalloc")]
+#[global_allocator]
+static ALLOCATOR: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
 
 pub mod blocking;
 pub mod canon;

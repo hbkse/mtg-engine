@@ -12,6 +12,11 @@ path = "src/lib.rs"
 test = false
 doctest = false
 
+[features]
+# The programs allocate with jemalloc: they make and drop states all the
+# time, on several threads. Native builds only.
+jemalloc = ["dep:tikv-jemallocator"]
+
 [dependencies]
 # On core alone (like crates/testing), so it builds for wasm too; the
 # program supplies the cards (the `solve` example links the card store
@@ -19,6 +24,7 @@ doctest = false
 mtg-engine-core = { path = "../core" }
 serde.workspace = true
 serde_json.workspace = true
+tikv-jemallocator = { version = "0.6", optional = true }
 
 [dev-dependencies]
 # The facade: links the card store, so saved puzzles load.
