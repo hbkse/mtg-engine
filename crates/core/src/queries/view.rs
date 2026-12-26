@@ -8,7 +8,7 @@
 
 use super::describe::{
     and_list, capitalized, card_type_name, counter_name, describe_ability, describe_filter_a,
-    describe_filter_plural, keyword_name,
+    describe_filter_plural, keyword_name, supertype_name,
 };
 use super::effects::{person, possessive};
 use crate::ability::{Ability, Keyword, Restriction, StaticAbility, TapCost, Who};
@@ -53,6 +53,14 @@ pub struct PermanentView {
     /// Effects on it that end this turn (rule 514.2), for display:
     /// "+2/+0", "double strike", "can't block".
     pub temporary: Vec<String>,
+    /// What it is or has now that its card doesn't show, in words, beside
+    /// what ends this turn (`temporary`): a supertype, card type, subtype,
+    /// color or keyword it has gained ("legendary", "creature", "Food",
+    /// "blue", "haste"),
+    /// "not legendary" (a copy that isn't), "no abilities". Empty while it's
+    /// face down.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub gained: Vec<String>,
     /// Rule 310.4c: a battle's defense (its defense counters); `None` for
     /// anything that isn't a battle.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -297,15 +305,17 @@ pub fn board_view_for(state: &GameState, viewer: Option<PlayerId>) -> BTreeMap<u
                     _ => None,
                 })
                 .collect();
-            let keyword_names = keywords
-                .iter()
-                .map(keyword_name)
-                .chain(chars.abilities.iter().filter_map(|a| match a {
-                    Ability::Landwalk(_) | Ability::BandsWithOther(_) => Some(describe_ability(a)),
-                    _ => None,
-                }))
-                .collect();
+            let keyword_names = keyword_names(&chars);
             let obj = state.object(id);
+            let mut temporary = temporary_effects(state, id, viewer);
+            let gained = obj
+                .filter(|o| !o.face_down)
+                .map(|o| gained(state, o, &chars, &temporary))
+                .unwrap_or_default();
+            // What has changed is said there.
+            if !gained.is_empty() {
+                temporary.retain(|t| *t != tr!("view-temporary-characteristics"));
+            }
             let banded_with = crate::mechanics::banding::band_mates(state, id);
             let band_label = bands.iter().position(|b| b.contains(&id)).map(|i| {
                 if bands.len() == 1 {
@@ -331,7 +341,8 @@ pub fn board_view_for(state: &GameState, viewer: Option<PlayerId>) -> BTreeMap<u
                     subtypes: chars.subtypes.clone(),
                     subtype_names: chars.subtypes.iter().map(|t| i18n::subtype(t)).collect(),
                     keywords,
-                    temporary: temporary_effects(state, id, viewer),
+                    temporary,
+                    gained,
                     defense: chars
                         .has_type(CardType::Battle)
                         .then(|| crate::mechanics::battle::defense(state, id)),
@@ -1103,6 +1114,83 @@ fn chosen(o: &crate::object::GameObject) -> Vec<String> {
     }
     if let Some(d) = o.chosen_direction {
         out.push(tr!("view-chosen-direction", direction = d.key()));
+    }
+    out
+}
+
+/// A card's or permanent's keywords in words
+/// (`PermanentView::keyword_names`).
+fn keyword_names(chars: &CardDefinition) -> Vec<String> {
+    let plain = chars.abilities.iter().filter_map(|a| match a {
+        Ability::Keyword(k) => Some(keyword_name(k)),
+        _ => None,
+    });
+    let of_a_quality = chars.abilities.iter().filter_map(|a| match a {
+        Ability::Landwalk(_) | Ability::BandsWithOther(_) => Some(describe_ability(a)),
+        _ => None,
+    });
+    plain.chain(of_a_quality).collect()
+}
+
+/// What `o` is or has now that its card doesn't show
+/// (`PermanentView::gained`): `chars` against the card as it's printed.
+fn gained(
+    state: &GameState,
+    o: &crate::object::GameObject,
+    chars: &CardDefinition,
+    temporary: &[String],
+) -> Vec<String> {
+    // A copy may be copied with changes ("except it isn't legendary"), which
+    // the picture of what it copies doesn't show either. The table has a
+    // card's front face alone.
+    let printed = (o.card.oracle_id.as_ref())
+        .and_then(|id| state.card_table.get(id))
+        .filter(|c| c.name == o.card.name)
+        .map_or(&*o.card, |c| &**c);
+    let mut out: Vec<String> = vec![];
+    for t in &chars.supertypes {
+        if !printed.supertypes.contains(t) {
+            out.push(supertype_name(*t));
+        }
+    }
+    // The only one whose loss changes how it's played by itself (704.5j).
+    if printed.supertypes.contains(&Supertype::Legendary)
+        && !chars.supertypes.contains(&Supertype::Legendary)
+    {
+        out.push(tr!("view-gained-not-legendary"));
+    }
+    for t in &chars.types {
+        if !printed.types.contains(t) {
+            out.push(card_type_name(*t, 1));
+        }
+    }
+    let changeling = |c: &CardDefinition| {
+        c.all_creature_types || c.abilities.contains(&Ability::Keyword(Keyword::Changeling))
+    };
+    if changeling(chars) && !changeling(printed) {
+        out.push(tr!("view-gained-every-creature-type"));
+    }
+    for t in &chars.subtypes {
+        if !printed.subtypes.contains(t) {
+            out.push(i18n::subtype(t));
+        }
+    }
+    for c in &chars.colors {
+        if !printed.colors.contains(c) {
+            out.push(c.to_string());
+        }
+    }
+    if chars.colors.is_empty() && !printed.colors.is_empty() {
+        out.push(tr!("color-colorless"));
+    }
+    if chars.abilities.is_empty() && !printed.abilities.is_empty() {
+        out.push(tr!("view-gained-no-abilities"));
+    }
+    let had = keyword_names(printed);
+    for k in keyword_names(chars) {
+        if !had.contains(&k) && !temporary.contains(&k) && !out.contains(&k) {
+            out.push(k);
+        }
     }
     out
 }

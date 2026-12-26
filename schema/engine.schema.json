@@ -26183,15 +26183,46 @@
         },
         "player": {
           "$ref": "#/$defs/PlayerId",
-          "description": "The player it concerns: an emblem's owner, the player an effect\napplies to, a delayed trigger's controller."
+          "description": "The player it concerns: an emblem's owner, the player an effect\napplies to, a delayed trigger's controller, the player with the\ndesignation or the counters."
         },
         "label": {
           "type": "string",
-          "description": "A short title (\"Emblem\", \"Can't gain life\", \"Delayed trigger\")."
+          "description": "A short title (\"The Ring\", \"Emblem\", \"Can't gain life\", \"Delayed\ntrigger\", \"The monarch\", \"energy\")."
         },
         "text": {
           "type": "string",
-          "description": "What it does, in words: the text of the ability that created it\nwhen there is one (a hover's body), else the engine's description."
+          "description": "What it does, in words: what the emblem named The Ring says so far\n(rule 701.54c), a line for each ability; the text of the ability that\ncreated it when there is one (a hover's body), else the engine's\ndescription. Empty for what does nothing by itself (energy), and\nwhere only its source's card (`source_card`) has the words."
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0,
+          "description": "How many counters there are."
+        },
+        "card": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OracleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The card printed to stand for it, for an image (a token's oracle id in\nthe display data): The Ring, The Monarch, Energy Reserve."
+        },
+        "other_face": {
+          "type": "boolean",
+          "description": "It's that card's other face: The Initiative is on the back of\nUndercity, and Max Speed of Start Your Engines!"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectId"
+          },
+          "description": "The permanents it's about: the Ring-bearer, the creature a delayed\ntrigger waits for (\"when it dies\")."
         },
         "duration": {
           "type": [
@@ -26261,6 +26292,16 @@
           "type": "string",
           "const": "DelayedTrigger",
           "description": "Rule 603.7: a delayed triggered ability that hasn't triggered yet\n(\"at the beginning of the next end step, sacrifice it\")."
+        },
+        {
+          "type": "string",
+          "const": "Designation",
+          "description": "A designation a player has: the monarch (rule 726), the initiative\n(727), the city's blessing (702.131c), an enduring story (702.195b),\ntheir speed (702.179)."
+        },
+        {
+          "type": "string",
+          "const": "Counters",
+          "description": "Rule 122.1: a kind of counter a player has, `EffectView::count` of\nthem."
         }
       ],
       "description": "What kind of thing an `EffectView` is."
@@ -40125,6 +40166,13 @@
             "type": "string"
           },
           "description": "Effects on it that end this turn (rule 514.2), for display:\n\"+2/+0\", \"double strike\", \"can't block\"."
+        },
+        "gained": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What it is or has now that its card doesn't show, in words, beside\nwhat ends this turn (`temporary`): a supertype, card type, subtype,\ncolor or keyword it has gained (\"legendary\", \"creature\", \"Food\",\n\"blue\", \"haste\"),\n\"not legendary\" (a copy that isn't), \"no abilities\". Empty while it's\nface down."
         },
         "defense": {
           "type": [

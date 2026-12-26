@@ -21,6 +21,13 @@ view-designation-harnessed = harnessed
 view-designation-saddled = saddled
 view-designation-prepared = prepared
 
+## What a permanent is or has that its card doesn't show, beside the names of
+## the types, colors and keywords it has gained.
+
+view-gained-not-legendary = not legendary
+view-gained-every-creature-type = every creature type
+view-gained-no-abilities = no abilities
+
 ## Choices made for a permanent (rules 614.12a, 607.2d).
 
 # $kind is the creature type; $secretly is "yes" when it was chosen in

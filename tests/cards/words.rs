@@ -712,6 +712,8 @@ fn the_casting_words_all_come_from_the_catalog() {
 pub(crate) fn assert_json_from_catalog(what: &str, value: &serde_json::Value, data: &[&str]) {
     fn walk(v: &serde_json::Value, at: &str, data: &[&str], out: &mut Vec<(String, String)>) {
         match v {
+            // Nothing said.
+            serde_json::Value::String(s) if s.is_empty() => {}
             serde_json::Value::String(s) => out.push((at.to_string(), s.clone())),
             serde_json::Value::Array(items) => {
                 for (i, item) in items.iter().enumerate() {
@@ -741,7 +743,7 @@ pub(crate) fn assert_json_from_catalog(what: &str, value: &serde_json::Value, da
 pub(crate) const BOARD_DATA: &[&str] = &["types", "subtypes", "keywords", "melded"];
 
 /// The fields of an `EffectView` that are data, not words.
-pub(crate) const EFFECTS_DATA: &[&str] = &["kind", "source_card"];
+pub(crate) const EFFECTS_DATA: &[&str] = &["kind", "card", "source_card"];
 
 /// The fields of a `StackItemView` that are data, not words.
 pub(crate) const STACK_DATA: &[&str] = &["kind", "card", "target"];
@@ -914,7 +916,15 @@ fn board_position() -> GameState {
         },
         K::GainAbility(Box::new(Ability::Keyword(Keyword::DoubleStrike))),
         K::ControlChange { player: P1 },
-        K::Characteristics(Default::default()),
+        K::Characteristics(mtg_engine::effect::CharacteristicChanges {
+            add_supertypes: vec![Supertype::Legendary],
+            add_types: vec![CardType::Artifact],
+            add_subtypes: vec!["Food".into()],
+            add_colors: vec![Color::Blue],
+            all_creature_types: true,
+            add_abilities: vec![Ability::Keyword(Keyword::Haste)],
+            ..Default::default()
+        }),
         K::SwitchPowerToughness,
         K::RegenerationShield,
         K::ChangeText {
@@ -953,6 +963,7 @@ fn the_board_view_words_all_come_from_the_catalog() {
         assert!(v.temporary.len() > 50, "{:?}", v.temporary);
         assert_eq!(v.chosen.len(), 6, "{:?}", v.chosen);
         assert_eq!(v.designations.len(), 5);
+        assert!(v.gained.len() >= 5, "{:?}", v.gained);
         assert!(v.attacks.is_some() && v.protector_label.is_some());
         assert_json_from_catalog(
             &format!("board_view (viewer {viewer:?})"),
@@ -1120,6 +1131,41 @@ fn effects_positions() -> Vec<GameState> {
         p.turns_to_skip = i as u32 + 1;
         p.combat_phases_to_skip = 2 - i as u32;
         p.skip_next = vec![Step::Upkeep];
+    }
+    out.push(s);
+    // What players have.
+    let mut s = Scenario::new()
+        .monarch(P0)
+        .initiative(P1)
+        .speed(P0, 2)
+        .build();
+    let p = s.player_mut(P0);
+    p.citys_blessing = true;
+    p.enduring_story = true;
+    for kind in [
+        CounterKind::poison(),
+        CounterKind::energy(),
+        CounterKind::experience(),
+        CounterKind::rad(),
+    ] {
+        p.counters.insert(kind, 2);
+    }
+    out.push(s);
+    // The Ring, which has tempted a player twice.
+    let mut s = Scenario::new()
+        .hand(P0, &[BIRTHDAY_ESCAPE, BIRTHDAY_ESCAPE])
+        .battlefield(P0, &[BEAR_CUB])
+        .mana(P0, ManaType::Blue, 2)
+        .unknown_library(P0, 2)
+        .build();
+    for _ in 0..2 {
+        s = resolve_top(&cast(
+            &s,
+            P0,
+            &BIRTHDAY_ESCAPE,
+            vec![],
+            Payment::from_pool(),
+        ));
     }
     out.push(s);
     out

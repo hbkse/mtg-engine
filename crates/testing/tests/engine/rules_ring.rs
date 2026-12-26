@@ -251,3 +251,64 @@ fn rule_701_54a_a_stolen_ring_bearer_isnt_one() {
     assert!(bearers(&s).is_empty());
     assert_eq!(emblems(&s).len(), 1);
 }
+
+/// Rule 701.54c: what a client shows of it. The emblem stands by its owner
+/// under its own name and as its own card, says the abilities it has so far
+/// and which creature it's about, which is said to be legendary now.
+#[test]
+fn the_ring_is_shown_with_what_it_does_so_far() {
+    use mtg_engine::queries::{self, EffectViewKind};
+    let s = Scenario::new()
+        .permanent(P0, test_ring())
+        .battlefield(P0, &[GRIZZLY_BEARS, SAVANNAH_LIONS])
+        .library(P0, &[FOREST, FOREST])
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let lions = s.find_on_battlefield(P0, &SAVANNAH_LIONS).unwrap();
+    let shown = |s: &GameState| {
+        let mut effects = queries::effects_view(s, Some(P0));
+        assert_eq!(effects.len(), 1, "{effects:?}");
+        effects.remove(0)
+    };
+    let view = |s: &GameState, id: ObjectId| queries::board_view(s).remove(&id.0).unwrap();
+    let first =
+        "Your Ring-bearer is legendary and can't be blocked by creatures with greater power.";
+    let s = tempt(&s, Some(bears));
+    let e = shown(&s);
+    assert_eq!((e.kind, e.player), (EffectViewKind::Emblem, P0));
+    assert_eq!(e.label, "The Ring");
+    assert_eq!(e.text, first);
+    assert_eq!(
+        e.card.as_ref().map(|c| c.as_str()),
+        Some("98737456-ac2a-420d-aa0e-778ba3a22cec")
+    );
+    assert_eq!(e.about, vec![bears]);
+    assert_eq!(view(&s, bears).gained, ["legendary"]);
+    assert_eq!(view(&s, bears).designations, ["Ring-bearer"]);
+    assert_eq!(view(&s, lions).gained, [] as [&str; 0]);
+
+    let s = tempt(&s, Some(lions));
+    let e = shown(&s);
+    assert_eq!(e.text.lines().count(), 2, "{}", e.text);
+    assert_eq!(e.text.lines().next(), Some(first));
+    assert_eq!(
+        e.text.lines().nth(1),
+        Some("Whenever your Ring-bearer attacks, draw a card, then discard a card.")
+    );
+    assert_eq!(e.about, vec![lions]);
+    assert_eq!(view(&s, bears).gained, [] as [&str; 0]);
+    assert_eq!(view(&s, lions).gained, ["legendary"]);
+
+    let s = tempted(s, 3, lions);
+    assert_eq!(shown(&s).text.lines().count(), 4, "four abilities at most");
+
+    // Rule 113.7a: the emblem's ability on the stack is shown as its card.
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::DeclareAttackers { .. }))
+    });
+    let s = attack(&s, P0, &[lions], P1);
+    let stack = queries::stack_view(&s, Some(P0));
+    let cards: Vec<_> = stack.iter().map(|i| i.card.clone()).collect();
+    assert_eq!(cards, vec![e.card; stack.len()], "{stack:?}");
+    assert!(!stack.is_empty());
+}

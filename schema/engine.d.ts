@@ -666,6 +666,8 @@ type PermanentView = {
   keywords: Keyword[];
   /** Effects on it that end this turn (rule 514.2), for display: "+2/+0", "double strike", "can't block". */
   temporary: string[];
+  /** What it is or has now that its card doesn't show, in words, beside what ends this turn (`temporary`): a supertype, card type, subtype, color or keyword it has gained ("legendary", "creature", "Food", "blue", "haste"), "not legendary" (a copy that isn't), "no abilities". */
+  gained?: string[];
   /** Rule 310.4c: a battle's defense (its defense counters); `None` for anything that isn't a battle. */
   defense?: u32 | null;
   /** Rules 310.9 / 310.9e: the player who protects this battle. */
@@ -768,12 +770,20 @@ type DungeonView = { dungeon: ObjectId, oracle_id?: OracleId | null, name: strin
 /** Something a client shows by a player's avatar because no permanent or stack entry shows it (`effects_view`). */
 type EffectView = {
   kind: EffectViewKind;
-  /** The player it concerns: an emblem's owner, the player an effect applies to, a delayed trigger's controller. */
+  /** The player it concerns: an emblem's owner, the player an effect applies to, a delayed trigger's controller, the player with the designation or the counters. */
   player: PlayerId;
-  /** A short title ("Emblem", "Can't gain life", "Delayed trigger"). */
+  /** A short title ("The Ring", "Emblem", "Can't gain life", "Delayed trigger", "The monarch", "energy"). */
   label: string;
-  /** What it does, in words: the text of the ability that created it when there is one (a hover's body), else the engine's description. */
+  /** What it does, in words: what the emblem named The Ring says so far (rule 701.54c), a line for each ability; the text of the ability that created it when there is one (a hover's body), else the engine's description. */
   text: string;
+  /** How many counters there are. */
+  count?: u32 | null;
+  /** The card printed to stand for it, for an image (a token's oracle id in the display data): The Ring, The Monarch, Energy Reserve. */
+  card?: OracleId | null;
+  /** It's that card's other face: The Initiative is on the back of Undercity, and Max Speed of Start Your Engines! */
+  other_face?: boolean;
+  /** The permanents it's about: the Ring-bearer, the creature a delayed trigger waits for ("when it dies"). */
+  about?: ObjectId[];
   /** How long it lasts, in words ("for the rest of the game", "until end of turn", "until your next turn"); `None` when it lasts until it has done its work (a delayed trigger that triggers once). */
   duration?: string | null;
   /** When it happens, for a delayed trigger ("At the beginning of the next end step"). */
@@ -3213,6 +3223,8 @@ type EffectViewKind =
   | "Emblem"  // Rule 114: an emblem in the command zone.
   | "Effect"  // Rules 113.1b / 611.2: a continuous effect on a player or on the game ("can't gain life for the rest of the game", "no maximum hand size", "skips their next turn").
   | "DelayedTrigger"  // Rule 603.7: a delayed triggered ability that hasn't triggered yet ("at the beginning of the next end step, sacrifice it").
+  | "Designation"  // A designation a player has: the monarch (rule 726), the initiative (727), the city's blessing (702.131c), an enduring story (702.195b), their speed (702.179).
+  | "Counters"  // Rule 122.1: a kind of counter a player has, `EffectView::count` of them.
 
 /** Rules 702.154a-c / 508.1g: as `attacker` attacks, it enlists `creature`: the optional cost of one of its enlist abilities, tapping an untapped creature its controller controls that isn't attacking (and isn't `attacker`), with haste or under their control continuously since the turn began. */
 type EnlistDeclaration = { attacker: ObjectId, creature: ObjectId };

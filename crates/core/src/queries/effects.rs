@@ -1,22 +1,25 @@
-//! The effects a client shows by the players rather than on a permanent or
-//! the stack (`effects_view`): emblems (rule 114), effects that give a
-//! player an ability or change the rules for them (rules 113.1b, 611.2),
-//! and delayed triggered abilities waiting for their moment (rule 603.7).
+//! What a client shows by the players rather than on a permanent or the
+//! stack (`effects_view`): emblems (rule 114), effects that give a player an
+//! ability or change the rules for them (rules 113.1b, 611.2), delayed
+//! triggered abilities waiting for their moment (rule 603.7), and the
+//! designations and counters players have (the monarch, 726; energy, 122.1).
 //!
 //! Every word is a message of the catalog (`i18n`, `en/effects.ftl`); the
 //! cards' names and texts are their own (`i18n::card_name`,
 //! `i18n::card_text`).
 
 use super::describe::{
-    capitalized, comma_list, describe_ability, describe_cost, describe_effect, describe_filter,
-    describe_filter_a, uncapitalized,
+    capitalized, comma_list, counter_name, describe_ability, describe_cost, describe_effect,
+    describe_filter, describe_filter_a, uncapitalized,
 };
 use super::view::{object_name, player_words};
 use crate::ability::{Ability, ProposedEvent, StaticAbility, Who};
 use crate::card::{CardType, OracleId};
+use crate::engine::triggers::waits_for;
 use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
-
+use crate::mechanics::ring;
+use crate::player::Player;
 use crate::state::{DelayedAt, DelayedTrigger, Duration, EffectOrigin, GameState};
 use crate::target::ControllerFilter;
 use schemars::JsonSchema;
@@ -34,6 +37,13 @@ pub enum EffectViewKind {
     /// Rule 603.7: a delayed triggered ability that hasn't triggered yet
     /// ("at the beginning of the next end step, sacrifice it").
     DelayedTrigger,
+    /// A designation a player has: the monarch (rule 726), the initiative
+    /// (727), the city's blessing (702.131c), an enduring story (702.195b),
+    /// their speed (702.179).
+    Designation,
+    /// Rule 122.1: a kind of counter a player has, `EffectView::count` of
+    /// them.
+    Counters,
 }
 
 /// Something a client shows by a player's avatar because no permanent or
@@ -43,13 +53,33 @@ pub enum EffectViewKind {
 pub struct EffectView {
     pub kind: EffectViewKind,
     /// The player it concerns: an emblem's owner, the player an effect
-    /// applies to, a delayed trigger's controller.
+    /// applies to, a delayed trigger's controller, the player with the
+    /// designation or the counters.
     pub player: PlayerId,
-    /// A short title ("Emblem", "Can't gain life", "Delayed trigger").
+    /// A short title ("The Ring", "Emblem", "Can't gain life", "Delayed
+    /// trigger", "The monarch", "energy").
     pub label: String,
-    /// What it does, in words: the text of the ability that created it
-    /// when there is one (a hover's body), else the engine's description.
+    /// What it does, in words: what the emblem named The Ring says so far
+    /// (rule 701.54c), a line for each ability; the text of the ability that
+    /// created it when there is one (a hover's body), else the engine's
+    /// description. Empty for what does nothing by itself (energy), and
+    /// where only its source's card (`source_card`) has the words.
     pub text: String,
+    /// How many counters there are.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub count: Option<u32>,
+    /// The card printed to stand for it, for an image (a token's oracle id in
+    /// the display data): The Ring, The Monarch, Energy Reserve.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub card: Option<OracleId>,
+    /// It's that card's other face: The Initiative is on the back of
+    /// Undercity, and Max Speed of Start Your Engines!
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub other_face: bool,
+    /// The permanents it's about: the Ring-bearer, the creature a delayed
+    /// trigger waits for ("when it dies").
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub about: Vec<ObjectId>,
     /// How long it lasts, in words ("for the rest of the game", "until end
     /// of turn", "until your next turn"); `None` when it lasts until it
     /// has done its work (a delayed trigger that triggers once).
@@ -70,6 +100,109 @@ pub struct EffectView {
     /// oracle id); `None` for a token without one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_card: Option<OracleId>,
+}
+
+impl EffectView {
+    /// An entry with nothing more to say of it.
+    fn new(kind: EffectViewKind, player: PlayerId, label: String, text: String) -> EffectView {
+        EffectView {
+            kind,
+            player,
+            label,
+            text,
+            count: None,
+            card: None,
+            other_face: false,
+            about: vec![],
+            duration: None,
+            when: None,
+            source_name: None,
+            source: None,
+            source_card: None,
+        }
+    }
+}
+
+/// The cards printed to stand for a designation or a kind of counter.
+const THE_MONARCH: &str = "7c934091-1bc7-4458-acef-fdac62ec3df1";
+const THE_INITIATIVE: &str = "36b61021-72f0-4c22-a41d-9b2f093d7ca8";
+const CITYS_BLESSING: &str = "73d60ab9-1c38-4592-a5b5-ab84788bcc84";
+const ENDURING_STORY: &str = "4f8c2b5a-0d07-42c7-812c-f3ee931784f2";
+const START_YOUR_ENGINES: &str = "a0ddfd98-17ca-4327-b4db-8188af39f0f8";
+const POISON_COUNTER: &str = "60acebe2-e1e5-478a-ab88-6a9c1409bca5";
+const ENERGY_RESERVE: &str = "a91a6a32-3a82-4da0-8c80-1fe1ddebe915";
+const RADIATION: &str = "7926aa44-a2f1-416a-a4b7-1a6991c15879";
+const EXPERIENCE: &str = "36403fd7-dad1-4c98-b52b-1150d9d566e5";
+
+/// The designations and the counters `p` has.
+fn has(state: &GameState, p: &Player) -> Vec<EffectView> {
+    let designation = |label: String, text: String, card| EffectView {
+        card: Some(OracleId::from_static(card)),
+        ..EffectView::new(EffectViewKind::Designation, p.id, label, text)
+    };
+    let mut out = vec![];
+    // Rule 726.2.
+    if state.monarch == Some(p.id) {
+        out.push(designation(
+            tr!("turn-monarch"),
+            tr!("effects-monarch"),
+            THE_MONARCH,
+        ));
+    }
+    // Rule 727.2.
+    if state.initiative == Some(p.id) {
+        out.push(EffectView {
+            other_face: true,
+            ..designation(
+                tr!("turn-initiative"),
+                tr!("effects-initiative"),
+                THE_INITIATIVE,
+            )
+        });
+    }
+    // Rules 702.131c / 702.195b: only cards say what they're for.
+    if p.citys_blessing {
+        out.push(designation(
+            tr!("turn-citys-blessing"),
+            String::new(),
+            CITYS_BLESSING,
+        ));
+    }
+    if p.enduring_story {
+        out.push(designation(
+            tr!("turn-enduring-story"),
+            String::new(),
+            ENDURING_STORY,
+        ));
+    }
+    // Rule 702.179d.
+    if let Some(speed) = p.speed {
+        out.push(EffectView {
+            other_face: speed == 4,
+            ..designation(
+                tr!("effects-label-speed", speed = speed),
+                tr!("effects-speed"),
+                START_YOUR_ENGINES,
+            )
+        });
+    }
+    for (kind, n) in p.counters.iter().filter(|(_, n)| **n > 0) {
+        let (text, card) = match kind.key() {
+            // Rule 704.5c.
+            "poison" => (tr!("effects-poison"), Some(POISON_COUNTER)),
+            // Rule 729.1.
+            "rad" => (tr!("effects-rad"), Some(RADIATION)),
+            "energy" => (String::new(), Some(ENERGY_RESERVE)),
+            "experience" => (String::new(), Some(EXPERIENCE)),
+            _ => (String::new(), None),
+        };
+        out.push(EffectView {
+            count: Some(*n),
+            card: card.map(OracleId::from_static),
+            ..EffectView::new(EffectViewKind::Counters, p.id, counter_name(kind), text)
+        });
+    }
+    out
 }
 
 /// "you" when `p` is `viewer`, else "other": the `$person` of a message,
@@ -481,8 +614,9 @@ fn lines(items: Vec<String>) -> String {
 /// each continuous effect that gives a player an ability (rules 113.1b,
 /// 611.2: "can't gain life for the rest of the game"), the turns,
 /// steps and combat phases a player skips (500.11), the effects waiting
-/// for a player's next spell (611.2f), and each delayed triggered ability that
-/// hasn't triggered yet (603.7). Effects on permanents are in
+/// for a player's next spell (611.2f), each delayed triggered ability that
+/// hasn't triggered yet (603.7), and each designation and kind of counter a
+/// player has. Effects on permanents are in
 /// `board_view` (`PermanentView::temporary`), and spells and abilities on
 /// the stack in `stack_view`. In order: by player, then as created.
 pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectView> {
@@ -496,7 +630,11 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
         if o.is_card_in_command_zone() || o.card.has_type(CardType::Dungeon) {
             continue;
         }
-        let abilities: Vec<String> = o.card.abilities.iter().map(describe_ability).collect();
+        // A static ability has no words but its card's.
+        let abilities: Vec<String> = (o.card.abilities.iter())
+            .filter(|a| !matches!(a, Ability::Static(_)))
+            .map(describe_ability)
+            .collect();
         let (source_name, source, source_card) = source_fields(state, o.origin.as_ref(), None);
         let view = if o.gives_player_abilities {
             let Some(effect) = state
@@ -529,9 +667,30 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
                 label: of_the_player("other")
                     .map(|what| capitalized(&what))
                     .or_else(|| abilities.first().cloned())
+                    .or_else(|| source_name.clone())
                     .unwrap_or_else(|| tr!("effects-label-until-end-of-turn")),
                 text,
+                count: None,
+                card: None,
+                other_face: false,
+                about: vec![],
                 duration: Some(duration),
+                when: None,
+                source_name,
+                source,
+                source_card,
+            }
+        } else if ring::is_the_ring(o) {
+            EffectView {
+                kind: EffectViewKind::Emblem,
+                player: o.owner,
+                label: i18n::card_name(&o.card.name),
+                text: lines(ring::lines(state, o.owner).map(i18n::card_text).collect()),
+                count: None,
+                card: Some(ring::THE_RING_CARD),
+                other_face: false,
+                about: ring::bearers(state, o.owner),
+                duration: None,
                 when: None,
                 source_name,
                 source,
@@ -545,7 +704,11 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
                     Some(n) => tr!("effects-label-emblem-from", source = n),
                     None => tr!("effects-label-emblem"),
                 },
-                text: origin_text(o.origin.as_ref()).unwrap_or_else(|| lines(abilities.clone())),
+                text: origin_text(o.origin.as_ref()).unwrap_or_else(|| lines(abilities)),
+                count: None,
+                card: None,
+                other_face: false,
+                about: vec![],
                 duration: None,
                 when: None,
                 source_name,
@@ -565,15 +728,13 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             gains = next_spell_words(ability)
         );
         out.push(EffectView {
-            kind: EffectViewKind::Effect,
-            player: *player,
-            label: tr!("effects-label-next-spell"),
-            text,
             duration: Some(tr!("effects-duration-this-turn")),
-            when: None,
-            source_name: None,
-            source: None,
-            source_card: None,
+            ..EffectView::new(
+                EffectViewKind::Effect,
+                *player,
+                tr!("effects-label-next-spell"),
+                text,
+            )
         });
     }
     // Rules 402.2 / 500.11: rule changes kept on the player.
@@ -644,15 +805,8 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
         }
         for (label, text, duration) in flags {
             out.push(EffectView {
-                kind: EffectViewKind::Effect,
-                player: p.id,
-                label,
-                text,
                 duration,
-                when: None,
-                source_name: None,
-                source: None,
-                source_card: None,
+                ..EffectView::new(EffectViewKind::Effect, p.id, label, text)
             });
         }
     }
@@ -671,11 +825,20 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
                 effect = describe_effect(&d.effect)
             )
         });
+        let about = match &d.at {
+            DelayedAt::LeavesBattlefield { target, .. } => waits_for(d, target),
+            _ => None,
+        };
+        let about = about.into_iter().collect();
         out.push(EffectView {
             kind: EffectViewKind::DelayedTrigger,
             player: d.controller,
             label: tr!("effects-label-delayed-trigger"),
             text,
+            count: None,
+            card: None,
+            other_face: false,
+            about,
             duration: delayed_duration(state, viewer, d),
             when: Some(when),
             source_name,
@@ -683,6 +846,7 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             source_card,
         });
     }
+    out.extend(state.players.iter().flat_map(|p| has(state, p)));
     // A stable sort: by player, each player's in the order above.
     out.sort_by_key(|v| v.player);
     out

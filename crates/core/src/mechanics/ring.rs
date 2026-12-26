@@ -25,18 +25,31 @@
 use std::sync::Arc;
 
 use crate::ability::{Ability, DamageRecipient, Restriction, StaticAbility, Trigger, Who};
-use crate::card::Supertype;
+use crate::card::{OracleId, Supertype};
 use crate::effect::{
     Aggregate, Amount, CharacteristicChanges, Condition, Effect, Objects, PlayerRef,
 };
 use crate::event::{EventFilter, EventKind, GameEvent};
 use crate::i18n::msg;
 use crate::ids::{ObjectId, PlayerId};
+use crate::object::GameObject;
 use crate::state::{DelayedAt, GameState};
 use crate::target::ObjectFilter;
 
 /// Rule 701.54c: the emblem's name.
 const THE_RING: &str = "The Ring";
+
+/// The Ring's card (LTR's tokens), which a client shows the emblem as.
+pub const THE_RING_CARD: OracleId = OracleId::from_static("98737456-ac2a-420d-aa0e-778ba3a22cec");
+
+/// What the emblem says once the Ring has tempted its owner once, twice, three
+/// times and four, a line each.
+const LINES: [&str; 4] = [
+    "Your Ring-bearer is legendary and can't be blocked by creatures with greater power.",
+    "Whenever your Ring-bearer attacks, draw a card, then discard a card.",
+    "Whenever your Ring-bearer becomes blocked by a creature, the blocking creature's controller sacrifices it at end of combat.",
+    "Whenever your Ring-bearer deals combat damage to a player, each opponent loses 3 life.",
+];
 
 impl Effect {
     /// "The Ring tempts you" (rule 701.54a).
@@ -125,7 +138,7 @@ fn abilities_gained(times: u32) -> Vec<Ability> {
                     },
                 ]),
             )
-            .with_text("Whenever your Ring-bearer attacks, draw a card, then discard a card."),
+            .with_text(LINES[1]),
         ],
         3 => vec![
             Ability::triggered(
@@ -140,7 +153,7 @@ fn abilities_gained(times: u32) -> Vec<Ability> {
                     Effect::its_controller_sacrifices(Objects::Triggering),
                 ),
             )
-            .with_text("Whenever your Ring-bearer becomes blocked by a creature, the blocking creature's controller sacrifices it at end of combat."),
+            .with_text(LINES[2]),
         ],
         4 => vec![
             Ability::triggered(
@@ -151,19 +164,28 @@ fn abilities_gained(times: u32) -> Vec<Ability> {
                     amount: Amount::Fixed(3),
                 },
             )
-            .with_text("Whenever your Ring-bearer deals combat damage to a player, each opponent loses 3 life."),
+            .with_text(LINES[3]),
         ],
         _ => vec![],
     }
 }
 
+/// Whether `o`, in the command zone, is an emblem named The Ring.
+pub(crate) fn is_the_ring(o: &GameObject) -> bool {
+    !o.gives_player_abilities && !o.is_card_in_command_zone() && o.card.name == THE_RING
+}
+
 /// The player's emblem named The Ring.
 fn emblem_of(s: &GameState, player: PlayerId) -> Option<ObjectId> {
-    s.command.iter().copied().find(|id| {
-        s.object(*id).is_some_and(|o| {
-            o.owner == player && !o.gives_player_abilities && o.card.name == THE_RING
-        })
-    })
+    (s.command.iter().copied())
+        .find(|id| (s.object(*id)).is_some_and(|o| o.owner == player && is_the_ring(o)))
+}
+
+/// What `player`'s emblem says so far, a line for each time the Ring has
+/// tempted them, up to four.
+pub(crate) fn lines(s: &GameState, player: PlayerId) -> impl Iterator<Item = &'static str> {
+    let times = s.player(player).ring_tempted;
+    LINES.into_iter().take(times as usize)
 }
 
 /// Rules 701.54a, 701.54c: the Ring tempts `player` once more: they get the
@@ -215,7 +237,7 @@ pub(crate) fn tempted(s: &mut GameState, player: PlayerId, bearer: Option<Object
 
 /// The permanents that are `player`'s Ring-bearer (at most one), phased out
 /// ones included (702.26d: phasing keeps the designation).
-fn bearers(s: &GameState, player: PlayerId) -> Vec<ObjectId> {
+pub(crate) fn bearers(s: &GameState, player: PlayerId) -> Vec<ObjectId> {
     s.objects
         .iter()
         .filter(|(_, o)| o.ring_bearer_of == Some(player))

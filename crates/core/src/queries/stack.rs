@@ -12,9 +12,11 @@ use super::view::{object_name, player_words};
 use crate::card::OracleId;
 use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
+use crate::mechanics::ring;
 use crate::stack::{StackEntry, StackSource};
 use crate::state::GameState;
 use crate::target::Target;
+use crate::zone::Zone;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -84,13 +86,17 @@ pub struct StackItemView {
 }
 
 /// The card of the object `id` (as it is or last existed), unless it's
-/// face down.
+/// face down: an emblem's is the card it's shown as, or the one that made it.
 fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
     state
         .object(id)
         .or_else(|| state.last_known.get(&id).map(|o| &**o))
         .filter(|o| !o.face_down)
-        .and_then(|o| o.card.oracle_id.clone())
+        .and_then(|o| match &o.card.oracle_id {
+            None if o.zone == Zone::Command && ring::is_the_ring(o) => Some(ring::THE_RING_CARD),
+            None if o.zone == Zone::Command => o.origin.as_ref()?.oracle_id.clone(),
+            card => card.clone(),
+        })
 }
 
 /// Whether the state knows the object `id`, as it is or as it last existed.

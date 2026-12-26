@@ -115,6 +115,8 @@ effects-label-emblem = Emblem
 # Rule 114: $source is the name of what created the emblem.
 effects-label-emblem-from = Emblem ({ $source })
 effects-label-delayed-trigger = Delayed trigger
+# Rule 702.179: a player's speed, 1 to 4.
+effects-label-speed = Speed { $speed }
 # An object's abilities, one per line: $first is the first, $rest the
 # others (themselves an effects-ability-lines message).
 effects-ability-lines =
@@ -200,3 +202,20 @@ effects-at-next-end-step-of-that-player = At the beginning of that player's next
 # A delayed trigger without printed text: $when is an effects-at-*
 # message, $effect what it does in words.
 effects-delayed-text = { $when }, { $effect }.
+
+## What the designations and counters players have do.
+
+# Rule 726.2.
+effects-monarch =
+    At the beginning of the monarch's end step, that player draws a card.
+    Whenever a creature deals combat damage to the monarch, its controller becomes the monarch.
+# Rule 727.2.
+effects-initiative =
+    Whenever a player takes the initiative and at the beginning of their upkeep, they venture into Undercity.
+    Whenever one or more creatures a player controls deal combat damage to the player who has the initiative, their controller takes the initiative.
+# Rule 702.179d.
+effects-speed = Whenever one or more opponents lose life during your turn, if your speed is less than 4, your speed increases by 1. This happens only once each turn.
+# Rule 704.5c.
+effects-poison = A player with ten or more poison counters loses the game.
+# Rule 729.1.
+effects-rad = At the beginning of that player's precombat main phase, they mill a card for each rad counter they have. For each nonland card milled this way, they lose 1 life and a rad counter.

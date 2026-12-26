@@ -1585,7 +1585,7 @@ fn fire_delayed(s: &mut GameState, event: &GameEvent) {
 /// The object a `DelayedAt::LeavesBattlefield` waits for, fixed as the
 /// delayed ability was created (rule 603.7c). A game saved before it was
 /// fixed by its id has one of the ability's targets instead.
-fn waits_for(
+pub(crate) fn waits_for(
     d: &crate::state::DelayedTrigger,
     target: &crate::effect::Objects,
 ) -> Option<ObjectId> {

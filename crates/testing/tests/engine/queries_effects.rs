@@ -144,3 +144,165 @@ fn effects_view_shows_an_effect_on_the_next_spell() {
         "The next instant or sorcery spell you cast this turn can't be countered."
     );
 }
+
+/// Rules 726.2, 727.2, 702.131c, 702.179d, 122.1: what a player has is shown
+/// by them with the card printed for it, and what it does if it does
+/// anything.
+#[test]
+fn effects_view_shows_what_players_have() {
+    let mut s = Scenario::new()
+        .monarch(P0)
+        .initiative(P1)
+        .speed(P0, 2)
+        .build();
+    s.player_mut(P0).citys_blessing = true;
+    s.player_mut(P0).counters.insert(CounterKind::energy(), 3);
+    s.player_mut(P1).counters.insert(CounterKind::poison(), 9);
+    s.player_mut(P1)
+        .counters
+        .insert(CounterKind::experience(), 0);
+    let effects = queries::effects_view(&s, Some(P0));
+    let shown: Vec<_> = effects
+        .iter()
+        .map(|e| (e.player, e.label.as_str(), e.count))
+        .collect();
+    assert_eq!(
+        shown,
+        [
+            (P0, "The monarch", None),
+            (P0, "City's blessing", None),
+            (P0, "Speed 2", None),
+            (P0, "energy", Some(3)),
+            (P1, "The initiative", None),
+            (P1, "poison", Some(9)),
+        ]
+    );
+    for e in &effects {
+        let card = e.card.as_ref().expect(&e.label);
+        assert_eq!(e.count.is_some(), e.kind == EffectViewKind::Counters);
+        assert_eq!(card.as_str().len(), 36, "{}", e.label);
+        assert_eq!(e.other_face, e.label == "The initiative", "{}", e.label);
+        if !e.text.is_empty() {
+            assert_readable("what a player has", &e.text);
+        }
+    }
+    let text = |label: &str| {
+        let e = effects.iter().find(|e| e.label == label).unwrap();
+        e.text.as_str()
+    };
+    assert_eq!(
+        text("poison"),
+        "A player with ten or more poison counters loses the game."
+    );
+    assert!(text("The monarch").contains("end step, that player draws a card"));
+    assert_eq!(text("City's blessing"), "");
+}
+
+/// What a permanent is or has that its card doesn't show is said in words,
+/// for as long as it lasts.
+#[test]
+fn board_view_says_what_a_permanent_has_gained() {
+    let enchantment = |name: &str, ability| {
+        CardDefinition::enchantment(OracleId::new(name), name, "{0}").with_ability(ability)
+    };
+    let s = Scenario::new()
+        .battlefield(P0, &[GRIZZLY_BEARS, HUMILITY])
+        .build();
+    let gained = |s: &GameState, card: &OracleId| {
+        let id = s.find_on_battlefield(P0, card).unwrap();
+        queries::board_view(s)[&id.0].gained.clone()
+    };
+    assert_eq!(gained(&s, &HUMILITY), [] as [&str; 0]);
+    // The Bears have no abilities to lose.
+    assert_eq!(gained(&s, &GRIZZLY_BEARS), [] as [&str; 0]);
+
+    let s = Scenario::new()
+        .battlefield(P0, &[GIANT_SPIDER, GRIZZLY_BEARS])
+        .permanent(
+            P0,
+            enchantment(
+                "Test Haste",
+                Ability::grant(ObjectFilter::creature().you_control(), Keyword::Haste),
+            ),
+        )
+        .build();
+    assert_eq!(gained(&s, &GRIZZLY_BEARS), ["haste"]);
+    assert_eq!(gained(&s, &GIANT_SPIDER), ["haste"]);
+
+    let s = Scenario::new()
+        .battlefield(P0, &[GIANT_SPIDER, HUMILITY, OPALESCENCE])
+        .build();
+    assert_eq!(gained(&s, &GIANT_SPIDER), ["no abilities"]);
+}
+
+/// Rule 113.1b: an ability a resolving spell gives a player, which only the
+/// spell's card has words for, is named after the card and says nothing in
+/// place of them.
+#[test]
+fn effects_view_names_an_effect_without_words_after_its_card() {
+    let spell = CardDefinition::instant(OracleId::new("test-stop"), "Test Stop", "{0}").spell(
+        vec![],
+        Effect::grant_player_abilities(vec![Ability::grant(
+            ObjectFilter::creature(),
+            Keyword::Haste,
+        )]),
+    );
+    let s = Scenario::new().card_in_hand(P0, spell).build();
+    let card = s.find_in_hand_named(P0, "Test Stop").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::from_pool()).unwrap());
+    let effects = queries::effects_view(&s, Some(P0));
+    assert_eq!(effects.len(), 1, "{effects:?}");
+    assert_eq!(effects[0].label, "Test Stop");
+    assert_eq!(effects[0].text, "");
+}
+
+/// The same of everything an effect may change: types, colors, and what a
+/// card that is printed legendary no longer is.
+#[test]
+fn board_view_says_every_kind_of_change() {
+    use mtg_engine::effect::CharacteristicChanges;
+    use mtg_engine::state::{ContinuousEffect, ContinuousEffectKind, Duration};
+    let mut s = Scenario::new()
+        .battlefield(P0, &[GIANT_SPIDER, ADELBERT_STEINER])
+        .build();
+    let spider = s.find_on_battlefield(P0, &GIANT_SPIDER).unwrap();
+    let steiner = s.find_on_battlefield(P0, &ADELBERT_STEINER).unwrap();
+    let change = |id, changes| ContinuousEffect {
+        kind: ContinuousEffectKind::Characteristics(changes),
+        affected: vec![id],
+        duration: Duration::UntilEndOfTurn,
+        timestamp: 1000,
+        origin: None,
+        key: None,
+    };
+    let of_the_spider = CharacteristicChanges {
+        add_supertypes: vec![Supertype::Legendary],
+        add_types: vec![CardType::Artifact],
+        add_subtypes: vec!["Food".into()],
+        set_colors: Some(vec![Color::Blue]),
+        all_creature_types: true,
+        ..Default::default()
+    };
+    let of_steiner = CharacteristicChanges {
+        lose_supertypes: vec![Supertype::Legendary],
+        set_colors: Some(vec![]),
+        ..Default::default()
+    };
+    s.continuous_effects.push(change(spider, of_the_spider));
+    s.continuous_effects.push(change(steiner, of_steiner));
+    let view = queries::board_view(&s);
+    let v = &view[&spider.0];
+    assert_eq!(
+        v.gained,
+        [
+            "legendary",
+            "artifact",
+            "every creature type",
+            "Food",
+            "blue"
+        ]
+    );
+    assert_eq!(v.temporary, [] as [&str; 0], "what changed is said above");
+    let v = &view[&steiner.0];
+    assert_eq!(v.gained, ["not legendary", "colorless"]);
+}
