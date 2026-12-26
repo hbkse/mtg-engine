@@ -47,6 +47,10 @@ pub struct CompiledCards {
     pub blocked: fn() -> &'static [Blocked],
     /// Every excluded card.
     pub excluded: fn() -> &'static [Excluded],
+    /// Whether it has every card, or for now only some (a client that
+    /// loads the cards a game needs): what's worked out from all of them is
+    /// kept only then.
+    pub complete: fn() -> bool,
     /// A token's definition, by its token oracle id.
     pub token: fn(&OracleId) -> Option<CardDefinition>,
     /// A card's printing in a set (set code), if that set prints it.
@@ -271,7 +275,7 @@ pub fn card_name(name: &str) -> Option<String> {
 /// Whether `name` is the name of a nonlegendary creature card in the Oracle
 /// card reference (rules 108.1, 201.2a), a double-faced card's back face
 /// included, judged by that face; a token's name alone isn't one. The
-/// compiled cards' names are collected once.
+/// compiled cards' names are collected once, when all of them are there.
 pub fn is_nonlegendary_creature_name(name: &str) -> bool {
     fn names(card: &CardDefinition) -> impl Iterator<Item = &str> {
         card.named_faces()
@@ -280,7 +284,7 @@ pub fn is_nonlegendary_creature_name(name: &str) -> bool {
     }
     static COMPILED: std::sync::OnceLock<std::collections::HashSet<String>> =
         std::sync::OnceLock::new();
-    let compiled = COMPILED.get_or_init(|| {
+    let collect = || {
         compiled()
             .map(|c| (c.all)())
             .unwrap_or_default()
@@ -288,7 +292,15 @@ pub fn is_nonlegendary_creature_name(name: &str) -> bool {
             .flat_map(names)
             .map(String::from)
             .collect()
-    });
+    };
+    let some;
+    let compiled = match compiled().is_none_or(|c| (c.complete)()) {
+        true => COMPILED.get_or_init(collect),
+        false => {
+            some = collect();
+            &some
+        }
+    };
     compiled.contains(name) || registered().values().any(|c| names(c).any(|n| n == name))
 }
 

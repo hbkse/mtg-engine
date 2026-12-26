@@ -84,6 +84,7 @@ mod source {
         all,
         blocked: || fixtures::BLOCKED,
         excluded: || fixtures::EXCLUDED,
+        complete: || true,
         token,
         printing_in,
         oracle_text,

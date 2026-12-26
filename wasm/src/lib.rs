@@ -6,12 +6,17 @@
 //!
 //! Every card is embedded as data (`catalog`): the engine knows every
 //! implemented card and token from the start, and the client reads the
-//! index, the sets' manifests and the display data from here too.
+//! index, the sets' manifests and the display data from here too. A build
+//! without the `every-card` feature has the same functions and no card: the
+//! client loads those a game needs ([`load_cards`], [`card_file`]), and a
+//! call that turns out to need another answers `{ "error", "needs_cards":
+//! [oracle ids] }` (`"*"`: every card), never as if it didn't exist.
 
 mod catalog;
 #[cfg(test)]
 mod tests;
 
+use catalog::NoLanguage;
 use mtg_engine::queries::{self, TargetQuery};
 use mtg_engine::registry as cards;
 use mtg_engine::scenario::ScenarioSpec;
@@ -24,9 +29,22 @@ use wasm_bindgen::prelude::*;
 /// characteristics; what it sends back loads the same. [`save_state`] gives
 /// the saved form.
 fn json<T: Serialize>(value: &T) -> String {
-    mtg_engine::saved_cards::with_definitions_inline(|| {
+    settled(mtg_engine::saved_cards::with_definitions_inline(|| {
         serde_json::to_string(value).expect("serializable")
-    })
+    }))
+}
+
+/// `answer`, unless a card that isn't loaded was looked up to make it: then
+/// which.
+fn settled(answer: String) -> String {
+    match catalog::take_missing() {
+        missing if missing.is_empty() => answer,
+        missing => serde_json::json!({
+            "error": format!("cards not loaded: {}", missing.join(", ")),
+            "needs_cards": missing,
+        })
+        .to_string(),
+    }
 }
 
 fn err(message: impl std::fmt::Display) -> String {
@@ -61,10 +79,53 @@ fn half_named(half: Option<&str>) -> Result<Option<SplitHalf>, String> {
 }
 
 /// Runs as the module is instantiated: puts the embedded cards in the
-/// registry, so every implemented card and token is known from the start.
+/// registry, so every implemented card and token is known from the start
+/// (without the `every-card` feature, the tokens).
 #[wasm_bindgen(start)]
 pub fn start() {
     catalog::install();
+}
+
+/// Loads a card file (UTF-8 text: [`card_file`]'s, or [`every_card`]'s),
+/// beside those loaded before: from now on the engine has its cards.
+/// `{ "ok": true }` or `{ "error": ... }`.
+#[wasm_bindgen]
+pub fn load_cards(file: Vec<u8>) -> String {
+    let loaded = String::from_utf8(file)
+        .map_err(|e| format!("a card file is UTF-8: {e}"))
+        .and_then(catalog::load);
+    answer(loaded.map(|()| serde_json::json!({ "ok": true })))
+}
+
+/// Whether the engine has every card (or only those loaded).
+#[wasm_bindgen]
+pub fn has_every_card() -> bool {
+    catalog::complete()
+}
+
+/// The card file with every card, as UTF-8 text, for an engine built
+/// without them; empty in such a build.
+#[wasm_bindgen]
+pub fn every_card() -> Vec<u8> {
+    catalog::every_card().unwrap_or_default().into()
+}
+
+/// The card file with what the game of `state` needs: every card in its
+/// card table (`GameState::card_table`: the game's cards and all they can
+/// bring in) and those of `also` (a JSON list of oracle ids). `null` when
+/// that isn't enough: something in the game asks about any card there is
+/// (`CardTable::asks_for_any_card`), so it needs every card. Only an engine
+/// with every card answers.
+#[wasm_bindgen]
+pub fn card_file(state: &str, also: &str) -> String {
+    on_state(state, |state| {
+        let also: Vec<String> = parse(also, "oracle ids")?;
+        if state.card_table.asks_for_any_card() {
+            return Ok(None);
+        }
+        let ids = state.card_table.iter().map(|(id, _)| id.to_string());
+        catalog::file_for(&ids.chain(also).collect()).map(Some)
+    })
 }
 
 /// Every implemented card's summary (`queries::CardSummary`), sorted by
@@ -124,8 +185,8 @@ pub fn card_sets() -> String {
 /// `missing`).
 #[wasm_bindgen]
 pub fn set_manifest(code: &str) -> String {
-    match catalog::MANIFESTS.get(code) {
-        Some(manifest) => manifest.to_string(),
+    match catalog::manifest(code) {
+        Some(manifest) => manifest,
         None => err(format!("no set {code:?}")),
     }
 }
@@ -156,7 +217,7 @@ pub fn token_definition(oracle_id: &str) -> String {
 /// (`i18n::localize_display`).
 #[wasm_bindgen]
 pub fn card_display() -> String {
-    mtg_engine::i18n::localize_display(catalog::DISPLAY)
+    mtg_engine::i18n::localize_display(&catalog::display())
 }
 
 /// Builds a `GameState` from a scenario spec (`ScenarioSpec`).
@@ -260,7 +321,7 @@ pub fn add_card_definitions(state: &str, definitions: &str) -> String {
 #[wasm_bindgen]
 pub fn save_state(state: &str) -> String {
     match parse::<GameState>(state, "state") {
-        Ok(s) => serde_json::to_string(&s).expect("serializable"),
+        Ok(s) => settled(serde_json::to_string(&s).expect("serializable")),
         Err(e) => err(e),
     }
 }
@@ -788,17 +849,37 @@ pub fn languages() -> String {
 /// Makes embedded language `tag` ("en", "ja") the one every answer is
 /// worded in from now on: the engine's words and the cards'. `{ "ok": tag }`
 /// or `{ "error": ... }` (a language this build doesn't embed: load it with
-/// `load_language`).
+/// `load_language`); with `"needs_words": tag` when the cards' words in it
+/// aren't loaded ([`load_card_words`]).
 #[wasm_bindgen]
 pub fn set_language(tag: &str) -> String {
     match catalog::language(tag) {
-        Some(Ok(language)) => {
+        Ok(language) => {
             mtg_engine::i18n::set_language(language);
             json(&serde_json::json!({ "ok": tag }))
         }
-        Some(Err(e)) => err(e),
-        None => err(format!("language {tag:?} isn't in this build")),
+        Err(NoLanguage::Broken(e)) => err(e),
+        Err(NoLanguage::Unknown) => err(format!("language {tag:?} isn't in this build")),
+        Err(NoLanguage::NeedsWords) => json(&serde_json::json!({
+            "error": format!("the cards' words in {tag:?} aren't loaded"),
+            "needs_words": tag,
+        })),
     }
+}
+
+/// The cards' words in embedded language `tag`, for a build without the
+/// `every-card` feature to load ([`load_card_words`]); `""` when this build
+/// hasn't got them.
+#[wasm_bindgen]
+pub fn card_words(tag: &str) -> String {
+    catalog::words(tag).unwrap_or_default().to_string()
+}
+
+/// Loads the cards' words in embedded language `tag` ([`card_words`]'), which
+/// `set_language` then takes.
+#[wasm_bindgen]
+pub fn load_card_words(tag: &str, words: String) {
+    catalog::load_words(tag, words);
 }
 
 /// Loads a language pack the client fetched (`export_cards` writes them:

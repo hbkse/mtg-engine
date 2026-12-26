@@ -204,6 +204,7 @@ pub static COMPILED: CompiledCards = CompiledCards {
     all,
     blocked: || blocked::BLOCKED,
     excluded: || excluded::EXCLUDED,
+    complete: || true,
     token: tokens::token,
     printing_in,
     oracle_text,

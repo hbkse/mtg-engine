@@ -175,6 +175,18 @@ impl CardTable {
         all.contains(ability)
     }
 
+    /// Whether any of the definitions asks about cards outside the table: has
+    /// a player name any card there is (rule 201.4), or looks at the names
+    /// of all nonlegendary creature cards (201.2a). Only then can a game
+    /// need a card the table doesn't hold.
+    pub fn asks_for_any_card(&self) -> bool {
+        self.0.by_id.values().any(|card| {
+            let mut walk = Walk::default();
+            let _ = card.serialize(&mut walk);
+            walk.asks_for_any_card
+        })
+    }
+
     /// Whether both share one table (then they're equal without looking).
     pub fn ptr_eq(a: &Self, b: &Self) -> bool {
         Shared::ptr_eq(&a.0, &b.0)
@@ -442,6 +454,7 @@ struct Walk {
     /// mana later (`DelayedAt::TapsForManaThisTurn`).
     adds_to_mana_itself: bool,
     produces_mana: bool,
+    asks_for_any_card: bool,
     abilities: BTreeSet<&'static str>,
 }
 
@@ -454,6 +467,8 @@ impl Walk {
         self.asks_this_game |= name == "Window" && variant == "ThisGame";
         self.asks_damage |= name == "EventKind" && variant == "DamageDealt";
         self.asks_steps |= name == "EventKind" && variant == "StepBegan";
+        self.asks_for_any_card |= name == "EnterChoiceKind" && variant.ends_with("CardName")
+            || variant == "NonlegendaryCreatureName";
         if name == "Ability" {
             self.abilities.insert(variant);
         }
@@ -670,7 +685,9 @@ impl ser::SerializeMap for &mut Walk {
 impl ser::SerializeStruct for &mut Walk {
     type Ok = ();
     type Error = Stop;
-    fn serialize_field<T: ?Sized + Serialize>(&mut self, _: &'static str, value: &T) -> Done {
+    fn serialize_field<T: ?Sized + Serialize>(&mut self, name: &'static str, value: &T) -> Done {
+        // Written only when it's set.
+        self.asks_for_any_card |= name == "all_nonlegendary_creature_names";
         value.serialize(&mut **self)
     }
     fn end(self) -> Done {
