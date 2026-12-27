@@ -6,6 +6,7 @@ use crate::cards::ids::{LIGHTNING_BOLT, MOUNTAIN};
 use crate::common::*;
 use crate::queries_common::*;
 use mtg_engine::mana::{ManaRestriction, ManaUnit};
+use mtg_engine::mechanics::station::charge;
 use mtg_engine::queries::{self, CostChoiceKind, FaceUpKind, TargetQuery};
 use mtg_engine::*;
 
@@ -1748,4 +1749,118 @@ fn an_answer_without_its_words() {
     let query = TargetQuery::spell(bolt);
     check_without_words("targets", || queries::target_options(&s, P0, &query)).unwrap();
     assert_eq!(queries::abilities(&s, sidisi, None), with);
+}
+
+/// The mana abilities of the only permanent, as a menu lists them: each
+/// one's label and the types it offers.
+fn mana_menu(name: &str) -> Vec<(String, Vec<ManaType>)> {
+    let s = Scenario::new().battlefield(P0, &[named(name)]).build();
+    let id = on_battlefield(&s, name);
+    queries::abilities_for(&s, id, P0, None)
+        .into_iter()
+        .filter(|a| a.mana_ability)
+        .map(|a| (a.label, a.mana_options))
+        .collect()
+}
+
+/// A mana ability is called by its own line of the card's oracle text, so
+/// two of one card never read the same.
+#[test]
+fn a_mana_ability_is_called_by_its_line_of_the_card() {
+    use ManaType::{Black, White};
+    let any = vec![White, ManaType::Blue, Black, ManaType::Red, ManaType::Green];
+    let line = |text: &str, options: &[ManaType]| (text.to_string(), options.to_vec());
+    assert_eq!(
+        mana_menu("Arbor Adherent"),
+        [
+            line("{T}: Add one mana of any color.", &any),
+            line(
+                "{T}: Add X mana of any one color, where X is the greatest toughness among \
+                 other creatures you control.",
+                &any
+            ),
+        ]
+    );
+    assert_eq!(
+        mana_menu("Sunken Citadel"),
+        [
+            line("{T}: Add one mana of the chosen color.", &[]),
+            line(
+                "{T}: Add two mana of the chosen color. Spend this mana only to activate \
+                 abilities of land sources.",
+                &[]
+            ),
+        ]
+    );
+    // What it does besides is said too, in the card's words.
+    assert_eq!(
+        mana_menu("Talisman of Hierarchy"),
+        [
+            line("{T}: Add {C}.", &[]),
+            line(
+                "{T}: Add {W} or {B}. This artifact deals 1 damage to you.",
+                &[White, Black]
+            ),
+        ]
+    );
+}
+
+/// An ability something else gave isn't on the card: it's described.
+#[test]
+fn a_mana_ability_given_to_a_permanent_isnt_a_line_of_its_card() {
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Arbor Adherent", "Cryptolith Rite"]))
+        .build();
+    let list = queries::abilities_for(&s, on_battlefield(&s, "Arbor Adherent"), P0, None);
+    let labels: Vec<&str> = list.iter().map(|a| a.label.as_str()).collect();
+    assert_eq!(labels.len(), 3, "{labels:?}");
+    assert!(labels[1].starts_with("{T}: Add X mana"), "{labels:?}");
+    assert_eq!(list[2].text, None, "{labels:?}");
+}
+
+/// Rule 305.6: "({T}: Add {U} or {R}.)" on an Island Mountain is its two
+/// intrinsic mana abilities, not one beside them; a land type it's given has
+/// its own.
+#[test]
+fn a_land_with_two_basic_types_has_its_mana_once() {
+    use ManaType::{Blue, Red};
+    assert_eq!(
+        mana_menu("Steam Vents"),
+        [("{T}: Add {U} or {R}.".to_string(), vec![Blue, Red])]
+    );
+    let s = Scenario::new()
+        .battlefield(P0, &named_all(&["Steam Vents", "Urborg, Tomb of Yawgmoth"]))
+        .build();
+    let vents = on_battlefield(&s, "Steam Vents");
+    let labels: Vec<String> = queries::abilities_for(&s, vents, P0, None)
+        .into_iter()
+        .filter(|a| a.mana_ability)
+        .map(|a| a.label)
+        .collect();
+    assert_eq!(labels, ["{T}: Add {U} or {R}.", "{T}: Add {B}"]);
+}
+
+/// Rule 722.2: a mana ability at a station symbol is called by what
+/// follows the symbol.
+#[test]
+fn a_mana_ability_at_a_station_symbol_is_called_by_its_line() {
+    let name = "The Eternity Elevator";
+    let s = Scenario::new()
+        .battlefield(P0, &[named(name)])
+        .counters(P0, &named(name), charge(), 20)
+        .build();
+    let id = on_battlefield(&s, name);
+    let labels: Vec<String> = queries::abilities_for(&s, id, P0, None)
+        .into_iter()
+        .filter(|a| a.mana_ability)
+        .map(|a| a.label)
+        .collect();
+    assert_eq!(
+        labels,
+        [
+            "{T}: Add {C}{C}{C}.",
+            "{T}: Add X mana of any one color, where X is the number of charge counters on \
+             The Eternity Elevator.",
+        ]
+    );
 }

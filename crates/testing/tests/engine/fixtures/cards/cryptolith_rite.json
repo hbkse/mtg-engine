@@ -1,0 +1,82 @@
+{
+  "oracle_id": "043f869d-b11c-4c0d-9591-2bf0df7bde55",
+  "name": "Cryptolith Rite",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 1
+      },
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "GrantAbility": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "ability": {
+            "Activated": {
+              "costs": [
+                "Tap"
+              ],
+              "targets": [],
+              "effect": {
+                "ProduceMana": {
+                  "mana": {
+                    "Choice": {
+                      "options": [
+                        "White",
+                        "Blue",
+                        "Black",
+                        "Red",
+                        "Green"
+                      ],
+                      "count": 1
+                    }
+                  },
+                  "restriction": null,
+                  "rider": null,
+                  "persistent": false
+                }
+              },
+              "mana_ability": true,
+              "sorcery_speed": false,
+              "once_per_turn": false,
+              "from_graveyard": false,
+              "condition": null,
+              "text": null,
+              "once_ever": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

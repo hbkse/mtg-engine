@@ -8430,6 +8430,20 @@ impl Ability {
         })
     }
 
+    /// The types to choose among when it's exactly "{T}: Add {A} or {B}."
+    /// ([`Ability::tap_for_mana_of_choice`]), with nothing else to it.
+    pub(crate) fn tap_mana_choice(&self) -> Option<&[ManaType]> {
+        let Ability::Activated(a) = self else {
+            return None;
+        };
+        let Some(crate::effect::ManaProduce::Choice { options, count: 1 }) =
+            a.effect.mana_produced()
+        else {
+            return None;
+        };
+        (*self == Ability::tap_for_mana_of_choice(options)).then_some(options)
+    }
+
     pub fn activated(costs: Vec<Cost>, targets: Vec<TargetSpec>, effect: Effect) -> Ability {
         Ability::Activated(ActivatedAbility::new(costs, targets, effect))
     }

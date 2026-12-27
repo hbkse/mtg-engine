@@ -1,0 +1,97 @@
+{
+  "oracle_id": "b693c3de-2eaf-4850-b405-e79d00adefda",
+  "name": "Talisman of Hierarchy",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "ProduceMana": {
+                "mana": {
+                  "Choice": {
+                    "options": [
+                      "White",
+                      "Black"
+                    ],
+                    "count": 1
+                  }
+                },
+                "restriction": null,
+                "rider": null,
+                "persistent": false
+              }
+            },
+            {
+              "DealDamage": {
+                "from": "This",
+                "to": {
+                  "Players": "Controller"
+                },
+                "amount": {
+                  "Fixed": 1
+                }
+              }
+            }
+          ]
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

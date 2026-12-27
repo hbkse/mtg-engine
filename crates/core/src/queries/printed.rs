@@ -10,12 +10,13 @@
 
 use std::borrow::Cow;
 
+use super::abilities::{english_text, without_reminder};
 use super::describe::{
     self, capitalized, describe_effect, describe_resolution_cost, may_clause, optional_description,
     short,
 };
-use crate::ability::Ability;
-use crate::card::OracleId;
+use crate::ability::{Ability, Cost};
+use crate::card::{CardDefinition, OracleId};
 use crate::effect::{Effect, ResolutionCost};
 use crate::engine::resolve::resolving;
 use crate::i18n::{self, tr};
@@ -467,6 +468,93 @@ pub(crate) fn instead_of_words(
     let card = &state.object(id)?.card;
     let text = faces_of(card.oracle_id.as_ref()?, &card.name);
     text.first().copied().filter(|_| card.abilities.contains(a))
+}
+
+/// A mana ability's line of its card's oracle text, which its definition
+/// doesn't carry: the card's lines that are mana abilities, in order, are
+/// its mana abilities without a text of their own. `None` when it isn't the
+/// card's own ability, or the lines and the abilities don't pair up.
+pub(crate) fn mana_ability(state: &GameState, id: ObjectId, index: usize) -> Option<String> {
+    if i18n::wordless() {
+        return None;
+    }
+    if crate::layers::given_by_itself(state, id, index) {
+        // The one mana ability at a station symbol.
+        let card = &state.object(id)?.card;
+        let mut lines = face_text(card)?.lines().filter_map(at_station_symbol);
+        let line = lines.next()?;
+        return match lines.next() {
+            None => mana_ability_line(line).map(str::to_string),
+            Some(_) => None,
+        };
+    }
+    let (card, own) = crate::layers::printed_on(state, id, index)?;
+    let without_text = |a: &Ability| match a {
+        Ability::Activated(x) if x.mana_ability && x.text.is_none() => {
+            Some(x.costs.contains(&Cost::Tap))
+        }
+        _ => None,
+    };
+    without_text(card.abilities.get(own)?)?;
+    let lines: Vec<&str> = face_text(&card)?
+        .lines()
+        .filter(|line| at_station_symbol(line).is_none())
+        .filter_map(mana_ability_line)
+        .filter(|line| {
+            !card
+                .abilities
+                .iter()
+                .any(|a| english_text(a) == Some(*line))
+        })
+        .collect();
+    let abilities: Vec<(usize, bool)> = card
+        .abilities
+        .iter()
+        .enumerate()
+        .filter_map(|(i, a)| Some((i, without_text(a)?)))
+        .collect();
+    let taps = |line: &str| {
+        line.split_once(": ")
+            .is_some_and(|(cost, _)| cost.contains("{T}"))
+    };
+    let paired = lines.len() == abilities.len()
+        && std::iter::zip(&lines, &abilities).all(|(line, (_, tap))| taps(line) == *tap);
+    let nth = abilities.iter().position(|(i, _)| *i == own)?;
+    paired.then(|| lines[nth].to_string())
+}
+
+/// The oracle text of the face of its card that `card` is.
+fn face_text(card: &CardDefinition) -> Option<&'static str> {
+    faces_of(card.oracle_id.as_ref()?, &card.name)
+        .first()
+        .copied()
+}
+
+/// What a line of a card's oracle text gives it at a station symbol
+/// ("12+ | {G}, {T}: Add {G} for each creature you control.", 722.2).
+fn at_station_symbol(line: &str) -> Option<&str> {
+    let (symbol, given) = line.split_once(" | ")?;
+    let charge = symbol.strip_suffix('+')?;
+    charge.parse::<u32>().is_ok().then_some(given)
+}
+
+/// `line` of a card's oracle text when it's a mana ability ("[Cost]: Add
+/// [mana].", or "[Cost]: Double the amount of ... mana you have."), out of
+/// its parentheses if it's all reminder text ("({T}: Add {W} or {U}.)",
+/// 305.6).
+fn mana_ability_line(line: &str) -> Option<&str> {
+    let line = line.trim();
+    let line = line
+        .strip_prefix('(')
+        .and_then(|l| l.strip_suffix(')'))
+        .unwrap_or(line);
+    // Not an ability it gives something else, which is in quotes.
+    let own = line.split('"').next().unwrap_or(line);
+    let (_, effect) = own.split_once(": ")?;
+    let effect = without_reminder(effect).to_lowercase();
+    let words: Vec<&str> = effect.split(|c: char| !c.is_alphanumeric()).collect();
+    let says = |word: &str| words.contains(&word);
+    (says("add") || says("adds") || says("double") && says("mana")).then_some(line)
 }
 
 /// The spell or ability whose instructions ask the pending decision (rule

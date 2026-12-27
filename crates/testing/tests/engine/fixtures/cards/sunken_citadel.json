@@ -1,0 +1,113 @@
+{
+  "oracle_id": "508189e1-9cef-4f9c-8ff1-078c99a0f603",
+  "name": "Sunken Citadel",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Cave"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersTapped": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Static": {
+        "AsEntersChoose": {
+          "kind": "Color",
+          "look_at_opponents_hand": false
+        }
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "ChosenColor": {
+                "count": {
+                  "Fixed": 1
+                }
+              }
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "ChosenColor": {
+                "count": {
+                  "Fixed": 2
+                }
+              }
+            },
+            "restriction": {
+              "spells": null,
+              "abilities_of": {
+                "zone": "Any",
+                "all": [
+                  {
+                    "Type": [
+                      "Land"
+                    ]
+                  }
+                ]
+              },
+              "other_costs": false
+            },
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -8,8 +8,9 @@
 
 use mtg_engine::cards;
 
-use mtg_engine::{CardType, DoubleFacedKind, SplitHalf, Supertype};
+use mtg_engine::{CardType, DoubleFacedKind, Scenario, SplitHalf, Supertype, queries};
 
+use crate::common::*;
 use std::collections::BTreeMap;
 
 /// Every card data file, `data/sets/<set>.json`.
@@ -688,6 +689,44 @@ fn abilities_carry_their_oracle_text() {
             );
         }
     }
+}
+
+/// A mana ability has its line of the card's oracle text too, found when a
+/// client asks for it (`queries::abilities`), so a menu of several tells
+/// them apart in the card's words.
+#[test]
+fn mana_abilities_are_called_by_their_oracle_text() {
+    // One line that's two abilities ("Add {U} or {C}{U}"), and one that's
+    // quoted in a line of reminder text.
+    const NO_LINE_OF_THEIR_OWN: [&str; 2] = ["Adarkar Unicorn", "Dryad Arbor"];
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let def = cards::card(&id).unwrap();
+        let of_mana = |a: &mtg_engine::Ability| matches!(a, mtg_engine::Ability::Activated(a) if a.mana_ability);
+        if NO_LINE_OF_THEIR_OWN.contains(&name.as_str())
+            || !def.is_permanent_card()
+            || def.split.is_some()
+            || !def.abilities.iter().any(of_mana)
+        {
+            continue;
+        }
+        let s = Scenario::new()
+            .battlefield(P0, std::slice::from_ref(&id))
+            .build();
+        let Some(on) = s
+            .battlefield
+            .iter()
+            .find(|o| s.objects[*o].card.name == name)
+        else {
+            continue;
+        };
+        for a in queries::abilities(&s, *on, None) {
+            if a.index < def.abilities.len() && a.mana_ability && a.text.is_none() {
+                wrong.push(format!("{name}: {}", a.label));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 /// The text of every triggered and activated ability in `v` (a card as

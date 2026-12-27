@@ -307,6 +307,10 @@ fn listed(
                 (None, _) => (AbilityKind::Other, 0, false),
             };
             let mana_ability = form.as_ref().is_some_and(|x| x.mana_ability);
+            let text = match english_text(a) {
+                None if mana_ability => super::printed::mana_ability(state, id, index),
+                text => text.map(str::to_string),
+            };
             let mana_combination = match &form {
                 Some(x) if x.mana_ability => combination_count(state, controller, id, x, announced),
                 _ => 0,
@@ -398,7 +402,7 @@ fn listed(
                     })
                     .unwrap_or_default(),
                 // The oracle text the card carries for the ability.
-                text: english_text(a).map(i18n::card_text),
+                text: text.as_deref().map(i18n::card_text),
                 label: String::new(),
                 cost_label: None,
                 modes_prompt: None,
@@ -406,7 +410,7 @@ fn listed(
                 mana_prompt: None,
             }
             .labelled(
-                english_text(a).or(printed),
+                text.as_deref().or(printed),
                 match a {
                     Ability::Activated(x) => &x.costs,
                     _ => &[],

@@ -1,0 +1,134 @@
+{
+  "oracle_id": "11323af4-b8b8-4ca9-932f-377c7fd77dea",
+  "name": "The Eternity Elevator",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      }
+    ]
+  },
+  "colors": [],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Artifact"
+  ],
+  "subtypes": [
+    "Spacecraft"
+  ],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless",
+                "Colorless",
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    "Station",
+    {
+      "Static": {
+        "Conditional": {
+          "condition": {
+            "AmountAtLeast": {
+              "amount": {
+                "Quantity": {
+                  "of": "This",
+                  "what": {
+                    "Counters": {
+                      "Named": "charge"
+                    }
+                  }
+                }
+              },
+              "n": 20
+            }
+          },
+          "ability": {
+            "GrantAbility": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              },
+              "ability": {
+                "Activated": {
+                  "costs": [
+                    "Tap"
+                  ],
+                  "targets": [],
+                  "effect": {
+                    "ProduceMana": {
+                      "mana": {
+                        "ChoiceCounted": {
+                          "options": [
+                            "White",
+                            "Blue",
+                            "Black",
+                            "Red",
+                            "Green"
+                          ],
+                          "count": {
+                            "Quantity": {
+                              "of": "This",
+                              "what": {
+                                "Counters": {
+                                  "Named": "charge"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "restriction": null,
+                      "rider": null,
+                      "persistent": false
+                    }
+                  },
+                  "mana_ability": true,
+                  "sorcery_speed": false,
+                  "once_per_turn": false,
+                  "from_graveyard": false,
+                  "condition": null,
+                  "text": null,
+                  "once_ever": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

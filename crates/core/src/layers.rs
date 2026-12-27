@@ -866,6 +866,28 @@ fn own_ability(s: &GameState, obj: &GameObject, index: usize) -> (String, usize)
     (card.name.clone(), index)
 }
 
+/// The card (or face) the ability numbered `index` among those the object
+/// has now is printed on, with its index there, when it's the object's own:
+/// not one it was given, nor one of a merged permanent or of a Room's half.
+pub(crate) fn printed_on(
+    s: &GameState,
+    id: ObjectId,
+    index: usize,
+) -> Option<(Arc<CardDefinition>, usize)> {
+    let obj = s.object(id)?;
+    let Origin::Own(own) = origin(s, id, index)? else {
+        return None;
+    };
+    let card = starting(s, obj).card;
+    (obj.merged.is_none() && card.split.is_none()).then_some((card, own))
+}
+
+/// Whether the ability numbered `index` among those the object has now is
+/// given to it by an ability of its own ("12+ | [Abilities]", 722.2).
+pub(crate) fn given_by_itself(s: &GameState, id: ObjectId, index: usize) -> bool {
+    matches!(origin(s, id, index), Some(Origin::From(from)) if from.0 == id)
+}
+
 /// Rule 613: the object's current characteristics.
 pub(crate) fn characteristics(s: &GameState, id: ObjectId) -> Option<Arc<CardDefinition>> {
     known(
@@ -3030,7 +3052,9 @@ fn modify_power_toughness(card: &mut CardDefinition, dp: i32, dt: i32) {
     }
 }
 
-/// Rule 305.6: the intrinsic mana ability of each basic land type.
+/// Rule 305.6: the intrinsic mana ability of each basic land type. A land
+/// printed with "({T}: Add {U} or {R}.)" has them written as that one
+/// ability, which isn't added a second time.
 fn intrinsic_mana_abilities(p: &mut Partial) {
     if !p.card.is_land() {
         return;
@@ -3065,7 +3089,12 @@ fn intrinsic_mana_abilities(p: &mut Partial) {
     let mut added = 0;
     for mana in types {
         let ability = Ability::tap_for_mana(mana);
-        if !p.card.abilities.contains(&ability) {
+        let has_it = |a: &Ability| {
+            *a == ability
+                || a.tap_mana_choice()
+                    .is_some_and(|options| options.contains(&mana))
+        };
+        if !p.card.abilities.iter().any(has_it) {
             p.add_by_rule(ability);
             added += 1;
         }

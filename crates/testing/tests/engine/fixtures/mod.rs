@@ -43,6 +43,7 @@ pub mod ids {
     pub const APOTHECARY_STOMPER: OracleId = OracleId::from_static("6a381121-9134-489c-8c7e-44be1936b0e2");
     pub const APPEAL_TO_EIRDU: OracleId = OracleId::from_static("cea09261-41a2-43e5-bf43-c4097e6615c6");
     pub const ARAHBO_THE_FIRST_FANG: OracleId = OracleId::from_static("dfec65a0-6fb6-463d-aa62-e84a427db217");
+    pub const ARBOR_ADHERENT: OracleId = OracleId::from_static("9640225a-8f31-495f-b9de-53ed348ff24b");
     pub const ARCANE_EPIPHANY: OracleId = OracleId::from_static("fe1556cc-32d0-4e51-bb15-f3fce669a5e1");
     pub const ARCHANGEL: OracleId = OracleId::from_static("9971697b-2acc-4bc2-a44e-074d03a51df7");
     pub const ARCHANGEL_OF_TITHES: OracleId = OracleId::from_static("ff5caed4-0276-476d-8fae-edae2536df7f");
@@ -201,6 +202,7 @@ pub mod ids {
     pub const CRUEL_ALLIANCE: OracleId = OracleId::from_static("6897f9e0-f654-4c0a-9fda-2ad4e264bf9a");
     pub const CRUSADE: OracleId = OracleId::from_static("4692740f-be90-459f-8d90-c4ae71771595");
     pub const CRUSADER_OF_ODRIC: OracleId = OracleId::from_static("ea384b0d-3091-4d50-b15f-1f6763647b7c");
+    pub const CRYPTOLITH_RITE: OracleId = OracleId::from_static("043f869d-b11c-4c0d-9591-2bf0df7bde55");
     pub const CRYSTAL_BARRICADE: OracleId = OracleId::from_static("291c7abf-9d64-4ba0-ae21-e3459edc9a95");
     pub const CULTIVATORS_CARAVAN: OracleId = OracleId::from_static("c1eb530c-dd36-40ae-8617-6bb6969565e1");
     pub const CURATOR_OF_DESTINIES: OracleId = OracleId::from_static("9938d178-0ce6-45c0-b317-fd5c54231579");
@@ -920,6 +922,7 @@ pub mod ids {
     pub const STUN: OracleId = OracleId::from_static("d3491972-44c5-4962-a680-42b79357a189");
     pub const SUBLIME_ARCHANGEL: OracleId = OracleId::from_static("b5479c97-df19-49c7-b305-7a0336fd1cb3");
     pub const SUNCLEANSER: OracleId = OracleId::from_static("437661f7-a32f-45c9-a006-05a1e38ee8d9");
+    pub const SUNKEN_CITADEL: OracleId = OracleId::from_static("508189e1-9cef-4f9c-8ff1-078c99a0f603");
     pub const SUN_BLESSED_HEALER: OracleId = OracleId::from_static("1729c6f2-2452-4fbc-a1bc-3e625f2ad8e1");
     pub const SUPERIOR_SPIDER_MAN: OracleId = OracleId::from_static("636cc915-9d1b-4ffe-9e74-795b78663911");
     pub const SUPER_INTELLIGENCE: OracleId = OracleId::from_static("d82929f2-57ad-45be-a834-984437046026");
@@ -937,6 +940,7 @@ pub mod ids {
     pub const SYPHON_SLIVER: OracleId = OracleId::from_static("61f18560-8f26-4d7b-a6f8-ec388766123b");
     pub const TAINTED_REMEDY: OracleId = OracleId::from_static("51b114cd-c174-4d74-a854-07c68b41fc9d");
     pub const TAJURU_PATHWARDEN: OracleId = OracleId::from_static("d8c7cd66-d8bf-4a99-add5-1d5651d4e025");
+    pub const TALISMAN_OF_HIERARCHY: OracleId = OracleId::from_static("b693c3de-2eaf-4850-b405-e79d00adefda");
     pub const TALLOWISP: OracleId = OracleId::from_static("25187c05-ed6a-4690-b92b-89c532fdb780");
     pub const TARFIRE: OracleId = OracleId::from_static("f07b821c-bbc1-4def-b009-6c03689478d0");
     pub const TARMOGOYF: OracleId = OracleId::from_static("45900b2f-f6a9-4c42-9642-008f3c1cf6dd");
@@ -956,6 +960,7 @@ pub mod ids {
     pub const THE_DARKNESS_CRYSTAL: OracleId = OracleId::from_static("660f370a-b25b-4ea5-b765-7abf96899c1c");
     pub const THE_EIGHTH_DOCTOR: OracleId = OracleId::from_static("0956bc16-ff04-4e96-8059-ef62afa2405f");
     pub const THE_ETERNAL_WANDERER: OracleId = OracleId::from_static("20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e");
+    pub const THE_ETERNITY_ELEVATOR: OracleId = OracleId::from_static("11323af4-b8b8-4ca9-932f-377c7fd77dea");
     pub const THE_FALL_OF_KROOG: OracleId = OracleId::from_static("bfd8d447-7253-40d0-a153-78e9700045d7");
     pub const THE_NINTH_DOCTOR: OracleId = OracleId::from_static("c99f59c0-5cce-41a4-908f-d34e2c697419");
     pub const THE_SCARLET_WITCH: OracleId = OracleId::from_static("d8ae8c38-501e-44ea-9faf-cf9d11ba6616");
@@ -1209,6 +1214,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("03e356ae-f1e8-4730-8d2b-b9e2f32db915", include_str!("cards/mind_spiral.json")),
     ("03f5946b-e000-4b39-a49f-1c31668b51bd", include_str!("cards/autumns_veil.json")),
     ("043370fd-9cfe-47ce-8019-e915cee1ae95", include_str!("cards/breaking_entering.json")),
+    ("043f869d-b11c-4c0d-9591-2bf0df7bde55", include_str!("cards/cryptolith_rite.json")),
     ("0440f85f-8128-4399-9a3d-51f39e196c96", include_str!("cards/illuminated_folio.json")),
     ("04477339-7ed5-4770-9e5c-6e481ffcc858", include_str!("cards/spell_blast.json")),
     ("04ac8b2c-95e9-40e9-8cc0-af9b075a94c0", include_str!("cards/fang_fearless_lcie.json")),
@@ -1254,6 +1260,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("10d33e95-3e5d-447e-ba4a-acd3c33b4045", include_str!("cards/torch_the_tower.json")),
     ("10e0b563-4dfc-4530-a010-0ba40bdf02ac", include_str!("cards/pinnacle_starcage.json")),
     ("112f2b3f-32e7-40b1-b80e-0b99184a840c", include_str!("cards/electroduplicate.json")),
+    ("11323af4-b8b8-4ca9-932f-377c7fd77dea", include_str!("cards/the_eternity_elevator.json")),
     ("12326d23-1fb5-4084-a23a-d6e2c90ea36c", include_str!("cards/arena.json")),
     ("128170ed-c86a-4f02-9244-28197be90c10", include_str!("cards/frost_bite.json")),
     ("12f252b1-d3da-43af-ab31-0c8a6807c3c4", include_str!("cards/integrity_intervention.json")),
@@ -1517,6 +1524,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("505cb78d-b292-4d16-b3f2-110164b4cc93", include_str!("cards/panoptic_mirror.json")),
     ("50608184-90d3-43d2-a221-deb186c78323", include_str!("cards/goblin_piker.json")),
     ("5063703b-ddb3-4680-8b16-4cd342dc7d0c", include_str!("cards/shang_chi_and_the_ten_rings.json")),
+    ("508189e1-9cef-4f9c-8ff1-078c99a0f603", include_str!("cards/sunken_citadel.json")),
     ("508248d1-09a4-4e41-a4c9-286618e5061e", include_str!("cards/bog_wraith.json")),
     ("5097f4e6-50af-4641-909f-db44abf0ce32", include_str!("cards/rite_of_the_dragoncaller.json")),
     ("50c53ae0-51ba-4046-ac74-87c65e688032", include_str!("cards/fork.json")),
@@ -1799,6 +1807,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("958d81c2-ca09-4275-890e-3bb595317325", include_str!("cards/iron_man_armor.json")),
     ("95ce305f-34bc-4d6d-b7ba-ffd4b2a25336", include_str!("cards/maelstrom_pulse.json")),
     ("95e94dea-5ac0-4d6f-adec-ca147aee861f", include_str!("cards/ajanis_pridemate.json")),
+    ("9640225a-8f31-495f-b9de-53ed348ff24b", include_str!("cards/arbor_adherent.json")),
     ("970dc070-3668-4584-9904-2897b27bb806", include_str!("cards/twin_bolt.json")),
     ("978e0d87-3ff2-4a73-916c-ff0dc0ab2797", include_str!("cards/urzas_ruinous_blast.json")),
     ("97b97728-bfe6-483a-a323-c758f41ff9dc", include_str!("cards/fossil_find.json")),
@@ -1919,6 +1928,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("b5ba87f5-3589-4a8b-ad65-2ae2523e98e8", include_str!("cards/thornweald_archer.json")),
     ("b5d64271-4478-4c55-8c71-ba8f02b47fac", include_str!("cards/fiendish_panda.json")),
     ("b5f20a6d-8c3e-452f-9d98-4886f0fa052a", include_str!("cards/vivien_reid.json")),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", include_str!("cards/talisman_of_hierarchy.json")),
     ("b6c0ee14-2028-4e8b-9acd-ff78821bca9b", include_str!("cards/bruce_banner_the_incredible_hulk.json")),
     ("b6fb79c3-cd32-4045-8177-e52841eea65b", include_str!("cards/dragonmaster_outcast.json")),
     ("b753d7dd-4c6b-4472-a009-671572f927eb", include_str!("cards/vampire_interloper.json")),
@@ -2399,6 +2409,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Apothecary Stomper", "6a381121-9134-489c-8c7e-44be1936b0e2"),
     ("Appeal to Eirdu", "cea09261-41a2-43e5-bf43-c4097e6615c6"),
     ("Arahbo, the First Fang", "dfec65a0-6fb6-463d-aa62-e84a427db217"),
+    ("Arbor Adherent", "9640225a-8f31-495f-b9de-53ed348ff24b"),
     ("Arc Lightning", "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982"),
     ("Arcane Epiphany", "fe1556cc-32d0-4e51-bb15-f3fce669a5e1"),
     ("Archangel", "9971697b-2acc-4bc2-a44e-074d03a51df7"),
@@ -2575,6 +2586,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Cruel Alliance", "6897f9e0-f654-4c0a-9fda-2ad4e264bf9a"),
     ("Crusade", "4692740f-be90-459f-8d90-c4ae71771595"),
     ("Crusader of Odric", "ea384b0d-3091-4d50-b15f-1f6763647b7c"),
+    ("Cryptolith Rite", "043f869d-b11c-4c0d-9591-2bf0df7bde55"),
     ("Crystal Barricade", "291c7abf-9d64-4ba0-ae21-e3459edc9a95"),
     ("Cultivator's Caravan", "c1eb530c-dd36-40ae-8617-6bb6969565e1"),
     ("Curator of Destinies", "9938d178-0ce6-45c0-b317-fd5c54231579"),
@@ -3387,6 +3399,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Suffering", "433fcba3-06b8-4f1a-a709-300838251439"),
     ("Sun-Blessed Healer", "1729c6f2-2452-4fbc-a1bc-3e625f2ad8e1"),
     ("Suncleanser", "437661f7-a32f-45c9-a006-05a1e38ee8d9"),
+    ("Sunken Citadel", "508189e1-9cef-4f9c-8ff1-078c99a0f603"),
     ("Super Intelligence", "d82929f2-57ad-45be-a834-984437046026"),
     ("Superior Spider-Man", "636cc915-9d1b-4ffe-9e74-795b78663911"),
     ("Surgical Suite", "68bb76af-f933-430a-a66a-fe4a7d6be4e0"),
@@ -3407,6 +3420,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Tajuru Pathwarden", "d8c7cd66-d8bf-4a99-add5-1d5651d4e025"),
     ("Take", "67a82d5e-a9dc-4e8c-9d23-c6d6aa1e57d1"),
     ("Take a Glance", "fa85f9e6-69ff-4669-b70a-440aa7b16c97"),
+    ("Talisman of Hierarchy", "b693c3de-2eaf-4850-b405-e79d00adefda"),
     ("Tallowisp", "25187c05-ed6a-4690-b92b-89c532fdb780"),
     ("Tarfire", "f07b821c-bbc1-4def-b009-6c03689478d0"),
     ("Tarmogoyf", "45900b2f-f6a9-4c42-9642-008f3c1cf6dd"),
@@ -3427,6 +3441,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("The Darkness Crystal", "660f370a-b25b-4ea5-b765-7abf96899c1c"),
     ("The Eighth Doctor", "0956bc16-ff04-4e96-8059-ef62afa2405f"),
     ("The Eternal Wanderer", "20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e"),
+    ("The Eternity Elevator", "11323af4-b8b8-4ca9-932f-377c7fd77dea"),
     ("The Fall of Kroog", "bfd8d447-7253-40d0-a153-78e9700045d7"),
     ("The Incredible Hulk", "b6c0ee14-2028-4e8b-9acd-ff78821bca9b"),
     ("The Ninth Doctor", "c99f59c0-5cce-41a4-908f-d34e2c697419"),
@@ -3595,6 +3610,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("03f5946b-e000-4b39-a49f-1c31668b51bd", "Spells you control can't be countered by blue or black spells this turn, and creatures you control can't be the targets of blue or black spells this turn."),
     ("03fc0cae-a6d3-4fae-995d-038eb32c48ac", "Flying"),
     ("043370fd-9cfe-47ce-8019-e915cee1ae95", "Target player mills eight cards.\nFuse (You may cast one or both halves of this card from your hand.)\n//\nPut a creature card from a graveyard onto the battlefield under your control. It gains haste until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)"),
+    ("043f869d-b11c-4c0d-9591-2bf0df7bde55", "Creatures you control have \"{T}: Add one mana of any color.\""),
     ("0440f85f-8128-4399-9a3d-51f39e196c96", "{1}, {T}, Reveal two cards from your hand that share a color: Draw a card."),
     ("04477339-7ed5-4770-9e5c-6e481ffcc858", "Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)"),
     ("04ac8b2c-95e9-40e9-8cc0-af9b075a94c0", "Whenever one or more cards leave your graveyard, you draw a card and you lose 1 life. This ability triggers only once each turn.\n(Melds with Vanille, Cheerful l'Cie.)"),
@@ -3643,6 +3659,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("10d33e95-3e5d-447e-ba4a-acd3c33b4045", "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nTorch the Tower deals 2 damage to target creature or planeswalker. If this spell was bargained, instead it deals 3 damage to that permanent and you scry 1.\nIf a permanent dealt damage by Torch the Tower would die this turn, exile it instead."),
     ("10e0b563-4dfc-4530-a010-0ba40bdf02ac", "When this artifact enters, exile all artifacts and creatures with mana value 2 or less until this artifact leaves the battlefield.\n{6}{W}{W}: Put each card exiled with this artifact into its owner's graveyard, then create a 2/2 colorless Robot artifact creature token for each card put into a graveyard this way. Sacrifice this artifact."),
     ("112f2b3f-32e7-40b1-b80e-0b99184a840c", "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"\nFlashback {2}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"),
+    ("11323af4-b8b8-4ca9-932f-377c7fd77dea", "{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator."),
     ("12326d23-1fb5-4084-a23a-d6e2c90ea36c", "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)"),
     ("128170ed-c86a-4f02-9244-28197be90c10", "Frost Bite deals 2 damage to target creature or planeswalker. If you control three or more snow permanents, it deals 3 damage instead."),
     ("12f252b1-d3da-43af-ab31-0c8a6807c3c4", "Target creature gets +2/+2 until end of turn.\n//\nIntervention deals 3 damage to any target and you gain 3 life."),
@@ -3928,6 +3945,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("505cb78d-b292-4d16-b3f2-110164b4cc93", "Imprint — {X}, {T}: You may exile an instant or sorcery card with mana value X from your hand.\nAt the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost."),
     ("50608184-90d3-43d2-a221-deb186c78323", ""),
     ("5063703b-ddb3-4680-8b16-4cd342dc7d0c", "First strike\nWhenever you draw a card, put a +1/+1 counter on Shang-Chi.\nWhen the tenth +1/+1 counter is put on Shang-Chi, you draw five cards and gain 5 life."),
+    ("508189e1-9cef-4f9c-8ff1-078c99a0f603", "This land enters tapped. As it enters, choose a color.\n{T}: Add one mana of the chosen color.\n{T}: Add two mana of the chosen color. Spend this mana only to activate abilities of land sources."),
     ("508248d1-09a4-4e41-a4c9-286618e5061e", "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)"),
     ("5097f4e6-50af-4641-909f-db44abf0ce32", "Whenever you cast an instant or sorcery spell, create a 5/5 red Dragon creature token with flying."),
     ("50c53ae0-51ba-4046-ac74-87c65e688032", "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy."),
@@ -4240,6 +4258,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("958d81c2-ca09-4275-890e-3bb595317325", "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+1 and has flying.\n{2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.\nEquip {2}"),
     ("95ce305f-34bc-4d6d-b7ba-ffd4b2a25336", "Destroy target nonland permanent and all other permanents with the same name as that permanent."),
     ("95e94dea-5ac0-4d6f-adec-ca147aee861f", "Whenever you gain life, put a +1/+1 counter on this creature."),
+    ("9640225a-8f31-495f-b9de-53ed348ff24b", "{T}: Add one mana of any color.\n{T}: Add X mana of any one color, where X is the greatest toughness among other creatures you control."),
     ("970dc070-3668-4584-9904-2897b27bb806", "Twin Bolt deals 2 damage divided as you choose among one or two targets."),
     ("978e0d87-3ff2-4a73-916c-ff0dc0ab2797", "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nExile all nonland permanents that aren't legendary."),
     ("97b97728-bfe6-483a-a323-c758f41ff9dc", "Return a card at random from your graveyard to your hand, then reorder your graveyard as you choose."),
@@ -4373,6 +4392,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("b5f20a6d-8c3e-452f-9d98-4886f0fa052a", "+1: Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n−3: Destroy target artifact, enchantment, or creature with flying.\n−8: You get an emblem with \"Creatures you control get +2/+2 and have vigilance, trample, and indestructible.\""),
     ("b667447a-96d8-4908-a34d-309666e2180a", "When this creature becomes the target of a spell, sacrifice it."),
     ("b68394ee-e6d7-4db9-8b1e-d8f1fa71ea47", "{T}: Add {C}.\n{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land."),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "{T}: Add {C}.\n{T}: Add {W} or {B}. This artifact deals 1 damage to you."),
     ("b6c0ee14-2028-4e8b-9acd-ff78821bca9b", "{X}{X}, {T}: Draw X cards. Activate only as a sorcery.\n{2}{R}{R}{G}{G}: Transform Bruce Banner. Activate only as a sorcery.\n//\nReach, trample\nEnrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase."),
     ("b6ca7bd1-d72e-4260-8b52-997ee1377279", ""),
     ("b6fb79c3-cd32-4045-8177-e52841eea65b", "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying."),
@@ -4807,6 +4827,8 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("03f5946b-e000-4b39-a49f-1c31668b51bd", "m11", "162"),
     ("03f5946b-e000-4b39-a49f-1c31668b51bd", "m12", "164"),
     ("043370fd-9cfe-47ce-8019-e915cee1ae95", "dgm", "124"),
+    ("043f869d-b11c-4c0d-9591-2bf0df7bde55", "sld", "2293"),
+    ("043f869d-b11c-4c0d-9591-2bf0df7bde55", "soi", "200"),
     ("0440f85f-8128-4399-9a3d-51f39e196c96", "shm", "254"),
     ("04477339-7ed5-4770-9e5c-6e481ffcc858", "2ed", "80"),
     ("04477339-7ed5-4770-9e5c-6e481ffcc858", "3ed", "82"),
@@ -4932,6 +4954,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("10d33e95-3e5d-447e-ba4a-acd3c33b4045", "woe", "153"),
     ("10e0b563-4dfc-4530-a010-0ba40bdf02ac", "eoe", "27"),
     ("112f2b3f-32e7-40b1-b80e-0b99184a840c", "fdn", "85"),
+    ("11323af4-b8b8-4ca9-932f-377c7fd77dea", "eoe", "241"),
     ("12326d23-1fb5-4084-a23a-d6e2c90ea36c", "mb2", "239"),
     ("12326d23-1fb5-4084-a23a-d6e2c90ea36c", "phpr", "1"),
     ("12326d23-1fb5-4084-a23a-d6e2c90ea36c", "tsb", "117"),
@@ -5874,6 +5897,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("50608184-90d3-43d2-a221-deb186c78323", "m12", "141"),
     ("50608184-90d3-43d2-a221-deb186c78323", "p02", "102"),
     ("5063703b-ddb3-4680-8b16-4cd342dc7d0c", "msc", "94"),
+    ("508189e1-9cef-4f9c-8ff1-078c99a0f603", "lci", "285"),
     ("508248d1-09a4-4e41-a4c9-286618e5061e", "10e", "130"),
     ("508248d1-09a4-4e41-a4c9-286618e5061e", "2ed", "96"),
     ("508248d1-09a4-4e41-a4c9-286618e5061e", "3ed", "96"),
@@ -7138,6 +7162,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("95e94dea-5ac0-4d6f-adec-ca147aee861f", "m15", "2"),
     ("95e94dea-5ac0-4d6f-adec-ca147aee861f", "m19", "5"),
     ("95e94dea-5ac0-4d6f-adec-ca147aee861f", "war", "4"),
+    ("9640225a-8f31-495f-b9de-53ed348ff24b", "tdc", "42"),
     ("970dc070-3668-4584-9904-2897b27bb806", "cn2", "173"),
     ("970dc070-3668-4584-9904-2897b27bb806", "dtk", "164"),
     ("970dc070-3668-4584-9904-2897b27bb806", "tdm", "128"),
@@ -8015,6 +8040,18 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("b5f20a6d-8c3e-452f-9d98-4886f0fa052a", "fdn", "234"),
     ("b5f20a6d-8c3e-452f-9d98-4886f0fa052a", "m19", "208"),
     ("b5f20a6d-8c3e-452f-9d98-4886f0fa052a", "m3c", "252"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "40k", "256"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "clb", "878"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "drc", "142"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "fic", "365"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "lcc", "315"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "mh1", "233"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "moc", "385"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "pip", "247"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "sld", "1057"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "soc", "358"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "tdc", "331"),
+    ("b693c3de-2eaf-4850-b405-e79d00adefda", "trc", "506"),
     ("b6c0ee14-2028-4e8b-9acd-ff78821bca9b", "msh", "49"),
     ("b6fb79c3-cd32-4045-8177-e52841eea65b", "afc", "124"),
     ("b6fb79c3-cd32-4045-8177-e52841eea65b", "bfz", "144"),
