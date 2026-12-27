@@ -601,6 +601,20 @@ fn phyrexian_symbols_in_an_activation_cost_may_be_paid_with_life() {
     assert!(!queries::can_activate(&s, P0, id, 0));
 }
 
+/// A legendary instant's text opens with a line of nothing but reminder text
+/// (rule 207.2a): its label is the first line after it.
+#[test]
+fn a_label_passes_over_a_line_of_reminder_text() {
+    let s = Scenario::new()
+        .hand(P0, &named_all(&["Isildur's Fateful Strike"]))
+        .build();
+    let id = s
+        .find_in_hand_named(P0, "Isildur's Fateful Strike")
+        .unwrap();
+    let label = &queries::abilities(&s, id, None)[0].label;
+    assert!(label.starts_with("Destroy target creature."), "{label:?}");
+}
+
 /// An ability's label drops its reminder text (rule 207.2a: it has no
 /// rules meaning) without leaving a gap before the punctuation after it.
 #[test]

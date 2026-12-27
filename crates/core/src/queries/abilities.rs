@@ -164,6 +164,16 @@ pub(crate) fn without_reminder(text: &str) -> String {
         .replace(" ,", ",")
 }
 
+/// The first line of `text` that says more than reminder text: some cards
+/// open with a line of nothing else ("(You may cast a legendary instant only
+/// if ...)"). The first line when none does.
+fn first_line(text: &str) -> &str {
+    text.lines()
+        .find(|line| !without_reminder(line).is_empty())
+        .or_else(|| text.lines().next())
+        .unwrap_or_default()
+}
+
 impl AbilityInfo {
     /// Fills the labels from the rest (`label`, `cost_label`, ...);
     /// `english_text` is the card's oracle text for it (`text` is that, as
@@ -178,7 +188,7 @@ impl AbilityInfo {
             Some(full) => {
                 // A modal ability's text carries its mode lines: the menu
                 // shows the first.
-                let first = full.lines().next().unwrap_or_default();
+                let first = first_line(full);
                 self.label = without_reminder(&i18n::card_text(first));
                 self.cost_label = without_reminder(first)
                     .split_once(':')
@@ -188,7 +198,7 @@ impl AbilityInfo {
                     .map(i18n::card_text);
             }
             None => {
-                let first = self.description.lines().next().unwrap_or_default();
+                let first = first_line(&self.description);
                 self.label = without_reminder(first);
                 self.cost_label = (!costs.is_empty())
                     .then(|| tr!("abilities-cost-label", costs = costs_list(costs)));

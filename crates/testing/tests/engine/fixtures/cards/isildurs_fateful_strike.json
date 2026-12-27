@@ -1,0 +1,158 @@
+{
+  "oracle_id": "a43e98d1-684a-4198-bc7e-877b9f6d5357",
+  "name": "Isildur's Fateful Strike",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Black"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "Destroy": {
+                "Target": 0
+              }
+            },
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "ForEachPlayer": {
+                    "players": {
+                      "ControllerOfTarget": 0
+                    },
+                    "effect": {
+                      "If": {
+                        "condition": {
+                          "AmountAtLeast": {
+                            "amount": {
+                              "Aggregate": {
+                                "over": {
+                                  "Matching": {
+                                    "zone": "Hand",
+                                    "all": [
+                                      {
+                                        "Controller": "ThatPlayer"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "what": "Count"
+                              }
+                            },
+                            "n": 5
+                          }
+                        },
+                        "then": {
+                          "ChooseObjects": {
+                            "chooser": "ThatPlayer",
+                            "filter": {
+                              "zone": "Hand",
+                              "all": [
+                                {
+                                  "Controller": "ThatPlayer"
+                                }
+                              ]
+                            },
+                            "count": {
+                              "Minus": [
+                                {
+                                  "Aggregate": {
+                                    "over": {
+                                      "Matching": {
+                                        "zone": "Hand",
+                                        "all": [
+                                          {
+                                            "Controller": "ThatPlayer"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "what": "Count"
+                                  }
+                                },
+                                {
+                                  "Fixed": 4
+                                }
+                              ]
+                            },
+                            "per_type": false
+                          }
+                        },
+                        "otherwise": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "chosen"
+                }
+              ]
+            },
+            {
+              "Exile": {
+                "what": {
+                  "Called": "chosen"
+                },
+                "until_source_leaves": false
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

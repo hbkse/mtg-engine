@@ -485,6 +485,7 @@ pub mod ids {
     pub const IRON_MAN_ARMOR: OracleId = OracleId::from_static("958d81c2-ca09-4275-890e-3bb595317325");
     pub const ISARETH_THE_AWAKENER: OracleId = OracleId::from_static("7af0e2da-9163-42d9-bf69-439cc61cd28d");
     pub const ISHGARD_THE_HOLY_SEE_FAITH_GRIEF: OracleId = OracleId::from_static("4f4358cb-59df-46d9-be27-69929f5a615c");
+    pub const ISILDURS_FATEFUL_STRIKE: OracleId = OracleId::from_static("a43e98d1-684a-4198-bc7e-877b9f6d5357");
     pub const ISLAND: OracleId = OracleId::from_static("b2c6aa39-2d2a-459c-a555-fb48ba993373");
     pub const ISOCHRON_SCEPTER: OracleId = OracleId::from_static("ddd649f4-dbaf-48ec-8ff7-95581257772d");
     pub const IVORY_MASK: OracleId = OracleId::from_static("028bc726-0e86-4c53-9648-625153ae4b01");
@@ -1863,6 +1864,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba", include_str!("cards/ornithopter.json")),
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", include_str!("cards/mountain.json")),
     ("a40bebe3-6f00-4754-9f70-351055e3b524", include_str!("cards/trial_error.json")),
+    ("a43e98d1-684a-4198-bc7e-877b9f6d5357", include_str!("cards/isildurs_fateful_strike.json")),
     ("a46f9f5c-775c-470d-8935-9556e1bbb23d", include_str!("cards/maarika_brutal_gladiator.json")),
     ("a4ffe297-5e82-43f9-91a4-7aa3d8dd3b4a", include_str!("cards/crow_of_dark_tidings.json")),
     ("a5424e33-ff4e-4c82-8aa9-9d25ced7830a", include_str!("cards/photon_blast_barrage.json")),
@@ -2908,6 +2910,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Isareth the Awakener", "7af0e2da-9163-42d9-bf69-439cc61cd28d"),
     ("Ishgard, the Holy See", "4f4358cb-59df-46d9-be27-69929f5a615c"),
     ("Ishgard, the Holy See // Faith & Grief", "4f4358cb-59df-46d9-be27-69929f5a615c"),
+    ("Isildur's Fateful Strike", "a43e98d1-684a-4198-bc7e-877b9f6d5357"),
     ("Island", "b2c6aa39-2d2a-459c-a555-fb48ba993373"),
     ("Isochron Scepter", "ddd649f4-dbaf-48ec-8ff7-95581257772d"),
     ("Ivory Mask", "028bc726-0e86-4c53-9648-625153ae4b01"),
@@ -4317,6 +4320,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "({T}: Add {R}.)"),
     ("a4095286-d51b-4527-b6ce-23aa539fc23a", ""),
     ("a40bebe3-6f00-4754-9f70-351055e3b524", "Return all creatures blocking or blocked by target creature to their owner's hand.\n//\nCounter target multicolored spell."),
+    ("a43e98d1-684a-4198-bc7e-877b9f6d5357", "(You may cast a legendary instant only if you control a legendary creature or planeswalker.)\nDestroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference."),
     ("a468338f-635e-4206-89d6-72d723071d45", "{2}, {T}, Sacrifice this token: You gain 3 life."),
     ("a46f9f5c-775c-470d-8935-9556e1bbb23d", "Maarika, Brutal Gladiator must be blocked if able.\nAs long as it's your turn, Maarika has indestructible.\nWhenever Maarika deals damage to a creature, if that creature was dealt excess damage this turn, that creature's controller sacrifices a noncreature, nonland permanent."),
     ("a4fecf0a-a7b3-49e4-bbb2-9690dff5a8f4", "Mechtitan is all colors.\nFlying, vigilance, trample, lifelink, haste"),
@@ -7494,6 +7498,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("a3fb7228-e76b-4e96-a40e-20b5fed75685", "znr", "383"),
     ("a40bebe3-6f00-4754-9f70-351055e3b524", "c16", "239"),
     ("a40bebe3-6f00-4754-9f70-351055e3b524", "dis", "158"),
+    ("a43e98d1-684a-4198-bc7e-877b9f6d5357", "ltr", "91"),
     ("a46f9f5c-775c-470d-8935-9556e1bbb23d", "sld", "435"),
     ("a4ffe297-5e82-43f9-91a4-7aa3d8dd3b4a", "cmr", "115"),
     ("a4ffe297-5e82-43f9-91a4-7aa3d8dd3b4a", "fdn", "519"),
