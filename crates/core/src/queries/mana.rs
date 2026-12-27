@@ -596,7 +596,7 @@ pub fn auto_payment(state: &GameState, action: &GameAction) -> Result<GameAction
 }
 
 /// The payment an action carries, if it has one.
-fn payment_mut(a: &mut GameAction) -> Option<&mut Payment> {
+pub(super) fn payment_mut(a: &mut GameAction) -> Option<&mut Payment> {
     match a {
         GameAction::CastSpell { payment, .. }
         | GameAction::ActivateAbility { payment, .. }

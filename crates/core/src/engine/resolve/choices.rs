@@ -1093,6 +1093,13 @@ pub(crate) fn answer_pay_cost(
                 .cloned()
                 .collect(),
         };
+        if has_x && payment.pool.as_deref() == Some(crate::engine::casting::WHICH_MANA) {
+            crate::engine::casting::note_choice(crate::engine::casting::PoolChoice {
+                units: s.player(player).mana_pool.units.clone(),
+                cost: mana.clone(),
+                pays: None,
+            });
+        }
         // Rule 106.4: with units named, only those pay, and all of them do: the
         // rest is set aside.
         let set_aside = match payment.pool.as_deref() {

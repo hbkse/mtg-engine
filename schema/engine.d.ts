@@ -768,6 +768,12 @@ type TurnView = {
 /** How much of a cost may be paid with life (`life_payable`). */
 type LifePayable = { count: u32, label?: string | null };
 
+/** The ways to pay a cost from the pool ([`mana_choice`]). */
+type ManaChoice = { prompt: string, action: GameAction, mana: ManaView[], alike: usize[], ways: usize[][] };
+
+/** One mana in a pool, for a client to show. */
+type ManaView = { kind: ManaType, symbol: string, restricted: boolean, bonus: boolean, text?: string | null };
+
 /** A player's dungeon in the command zone and their venture marker (rules 309.4, 309.4a), for display (`dungeon_view`). */
 type DungeonView = { dungeon: ObjectId, oracle_id?: OracleId | null, name: string, room: u32, rooms: RoomView[] };
 

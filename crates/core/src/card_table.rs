@@ -58,6 +58,8 @@ struct Definitions {
     asks_upkeeps_this_game: OnceLock<bool>,
     /// `CardTable::adds_to_mana`, likewise.
     adds_to_mana: OnceLock<bool>,
+    /// `CardTable::asks_what_made_mana`, likewise.
+    asks_what_made_mana: OnceLock<bool>,
     /// `CardTable::says`, likewise.
     abilities: OnceLock<BTreeSet<&'static str>>,
 }
@@ -104,6 +106,7 @@ impl CardTable {
             table.asks_damage_this_game = OnceLock::new();
             table.asks_upkeeps_this_game = OnceLock::new();
             table.adds_to_mana = OnceLock::new();
+            table.asks_what_made_mana = OnceLock::new();
             table.abilities = OnceLock::new();
         }
     }
@@ -158,6 +161,19 @@ impl CardTable {
                 let mut walk = Walk::default();
                 let _ = card.serialize(&mut walk);
                 walk.adds_to_mana
+            })
+        })
+    }
+
+    /// Whether any of the definitions looks at what produced the mana spent
+    /// ("if mana from a Treasure was spent to cast it"), or lets only mana
+    /// from some sources be spent (rule 106.3).
+    pub(crate) fn asks_what_made_mana(&self) -> bool {
+        *self.0.asks_what_made_mana.get_or_init(|| {
+            self.0.by_id.values().any(|card| {
+                let mut walk = Walk::default();
+                let _ = card.serialize(&mut walk);
+                walk.asks_what_made_mana
             })
         })
     }
@@ -454,6 +470,7 @@ struct Walk {
     /// mana later (`DelayedAt::TapsForManaThisTurn`).
     adds_to_mana_itself: bool,
     produces_mana: bool,
+    asks_what_made_mana: bool,
     asks_for_any_card: bool,
     abilities: BTreeSet<&'static str>,
 }
@@ -469,6 +486,8 @@ impl Walk {
         self.asks_steps |= name == "EventKind" && variant == "StepBegan";
         self.asks_for_any_card |= name == "EnterChoiceKind" && variant.ends_with("CardName")
             || variant == "NonlegendaryCreatureName";
+        self.asks_what_made_mana |= matches!(variant, "ManaSpentFrom" | "SpendOnlyManaFrom")
+            || name == "ManaSpent" && variant == "FromSources";
         if name == "Ability" {
             self.abilities.insert(variant);
         }
@@ -698,7 +717,9 @@ impl ser::SerializeStruct for &mut Walk {
 impl ser::SerializeStructVariant for &mut Walk {
     type Ok = ();
     type Error = Stop;
-    fn serialize_field<T: ?Sized + Serialize>(&mut self, _: &'static str, value: &T) -> Done {
+    fn serialize_field<T: ?Sized + Serialize>(&mut self, name: &'static str, value: &T) -> Done {
+        self.asks_what_made_mana |= matches!(name, "spend_only_mana_from" | "mana_from")
+            && serde_json::to_value(value).is_ok_and(|v| !v.is_null());
         value.serialize(&mut **self)
     }
     fn end(self) -> Done {

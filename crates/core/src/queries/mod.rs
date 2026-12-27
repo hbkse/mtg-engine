@@ -60,6 +60,8 @@
 //!   ([`pending_description`], [`pending_description_for`] a viewer),
 //!   labels for a pending choice's options ([`choice_labels`]) and the
 //!   order to show them in ([`choice_order`]).
+//! - [`mana_choice`]: which mana in the pool pays, where that's a choice
+//!   ([`mana_choice()`]), and the pool to show ([`mana_view`]).
 //! - [`view`]: [`board_view`] (permanents after continuous effects) and
 //!   [`card_summary`]; `GameState::view_for` is the hidden-information view.
 //! - [`effects`]: [`effects_view`], what a client shows by the players
@@ -88,6 +90,7 @@ pub mod effects;
 pub mod elsewhere;
 pub mod log;
 pub mod mana;
+pub mod mana_choice;
 pub mod playable;
 pub(crate) mod printed;
 pub mod reach;
@@ -127,6 +130,7 @@ pub use mana::{
     auto_payment, life_payable, life_payable_symbols, mana_sources, mana_taken, paying_life_for,
     triggered_mana_asked, with_triggered_mana,
 };
+pub use mana_choice::{ManaChoice, ManaView, mana_choice, mana_view};
 pub use playable::{
     LandPermission, LandPermissions, LandPlays, PlayKind, PlayableCard, PlayableCards, land_plays,
     playable_cards, playable_lands,

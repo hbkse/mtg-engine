@@ -3,6 +3,7 @@
 
 use crate::cards::ids::*;
 use crate::common::*;
+use mtg_engine::mana::{ManaRestriction, ManaRider};
 use mtg_engine::*;
 
 #[test]
@@ -669,4 +670,291 @@ fn rule_106_6_an_effect_when_that_mana_is_spent() {
             .spell(vec![], Effect::gain_life(3)),
     );
     assert_eq!(s.stack.len(), 1);
+}
+
+// Which of the mana in the pool pays, asked of the player (`mana_choice`).
+
+/// The ways to pay, as the mana each takes: "BR", the automatic one first.
+fn mana_ways(s: &GameState, action: &GameAction) -> Option<Vec<String>> {
+    let choice = queries::mana_choice(s, action)?;
+    // Each is accepted as it's given, and spends just that mana.
+    let had = s.player(action.player()).mana_pool.total() as usize;
+    let mut left = vec![];
+    for way in &choice.ways {
+        let mut a = choice.action.clone();
+        let payment = match &mut a {
+            GameAction::CastSpell { payment, .. }
+            | GameAction::ActivateAbility { payment, .. }
+            | GameAction::PayCost {
+                payment: Some(payment),
+                ..
+            } => payment,
+            _ => unreachable!(),
+        };
+        payment.pool = Some(way.clone());
+        let after = apply(s, a, &ApplyFlags::NONE).unwrap();
+        let pool = &after.player(P0).mana_pool.units;
+        assert_eq!(pool.len(), choice.mana.len() - way.len());
+        assert!(choice.mana.len() >= had);
+        assert!(!left.contains(pool), "two ways leave the same mana");
+        left.push(pool.clone());
+    }
+    let auto = apply(s, choice.action.clone(), &ApplyFlags::NONE).unwrap();
+    assert_eq!(
+        auto.player(P0).mana_pool.units,
+        left[0],
+        "the first way is what's paid when none is named"
+    );
+    let letters = |way: &Vec<usize>| {
+        way.iter()
+            .map(|i| choice.mana[*i].symbol.trim_matches(['{', '}']))
+            .collect()
+    };
+    Some(choice.ways.iter().map(letters).collect())
+}
+
+fn sorted(mut ways: Vec<String>) -> Vec<String> {
+    ways.sort();
+    ways
+}
+
+#[test]
+fn which_mana_pays_is_asked_when_it_changes_whats_left() {
+    // Rules 106.4 / 601.2g-h. Hungry Ghoul costs {1}{B}.
+    let cast = |mana: &[(ManaType, u32)]| {
+        let s = mana
+            .iter()
+            .fold(Scenario::new().hand(P0, &[HUNGRY_GHOUL]), |s, (kind, n)| {
+                s.mana(P0, *kind, *n)
+            })
+            .build();
+        let card = s.find_in_hand(P0, &HUNGRY_GHOUL).unwrap();
+        mana_ways(&s, &GameAction::cast(P0, card).build())
+    };
+    use ManaType::*;
+    let ways = cast(&[(Black, 2), (Red, 1)]).unwrap();
+    assert_eq!(sorted(ways), ["BB", "BR"]);
+    let ways = cast(&[(Black, 1), (Red, 2), (Green, 1)]).unwrap();
+    assert_eq!(sorted(ways), ["BG", "BR"]);
+    // All of it pays, what's left is the same, or it can't be paid.
+    assert_eq!(cast(&[(Black, 1), (Red, 1)]), None);
+    assert_eq!(cast(&[(Black, 1), (Red, 3)]), None);
+    assert_eq!(cast(&[(Black, 3)]), None);
+    assert_eq!(cast(&[(Red, 3)]), None);
+}
+
+/// A permanent with "[cost]: You gain 1 life" and `lands`' mana abilities.
+fn sink(cost: &str) -> CardDefinition {
+    CardDefinition::land(OracleId::new("test-sink"), "Sink").with_ability(Ability::activated(
+        vec![Cost::Mana(ManaCost::parse(cost).unwrap())],
+        vec![],
+        Effect::gain_life(1),
+    ))
+}
+
+/// A land with "{T}: Add [mana]", and what's said of that mana.
+fn land_adding(
+    mana: &[ManaType],
+    restriction: Option<ManaRestriction>,
+    rider: Option<ManaRider>,
+) -> CardDefinition {
+    CardDefinition::land(OracleId::new("test-land"), "Land").with_ability(Ability::mana_ability(
+        vec![Cost::Tap],
+        Effect::ProduceMana {
+            mana: ManaProduce::Fixed(mana.to_vec()),
+            restriction,
+            rider,
+            persistent: false,
+        },
+    ))
+}
+
+/// The ways to pay for the ability of `sink(cost)` with `floating`, and
+/// with the mana of `land`, tapped for it already or not.
+fn sink_ways(
+    cost: &str,
+    floating: &[(ManaType, u32)],
+    land: Option<(CardDefinition, bool)>,
+) -> Option<Vec<String>> {
+    let mut s = Scenario::new().permanent(P0, sink(cost));
+    for (kind, n) in floating {
+        s = s.mana(P0, *kind, *n);
+    }
+    let tapped = land.as_ref().is_some_and(|(_, tapped)| *tapped);
+    if let Some((land, _)) = land {
+        s = s.permanent(P0, land);
+    }
+    let mut s = s.build();
+    if tapped {
+        let land = s.find_on_battlefield_named(P0, "Land").unwrap();
+        s = act(&s, GameAction::activate(P0, land, 0).build());
+    }
+    let sink = s.find_on_battlefield_named(P0, "Sink").unwrap();
+    mana_ways(&s, &GameAction::activate(P0, sink, 0).build())
+}
+
+#[test]
+fn which_mana_pays_is_asked_for_any_cost() {
+    use ManaType::*;
+    let ways = |cost, floating: &[(ManaType, u32)]| sink_ways(cost, floating, None).map(sorted);
+    let some = |ways: &[&str]| Some(ways.iter().map(|w| w.to_string()).collect::<Vec<_>>());
+    assert_eq!(ways("{1}", &[(Black, 2), (Red, 1)]), some(&["B", "R"]));
+    // Rule 107.4e: a hybrid symbol takes either half; one with a number in
+    // it one mana or two.
+    let three = [(Black, 1), (Red, 1), (Green, 1)];
+    assert_eq!(ways("{B/R}", &three), some(&["B", "R"]));
+    let s = Scenario::new()
+        .permanent(P0, sink("{1}"))
+        .mana(P0, Red, 1)
+        .mana(P0, Black, 2)
+        .mana(P0, Red, 1)
+        .build();
+    let id = s.find_on_battlefield_named(P0, "Sink").unwrap();
+    let choice = queries::mana_choice(&s, &GameAction::activate(P0, id, 0).build()).unwrap();
+    assert_eq!(choice.alike, [0, 1, 1, 0]);
+    assert_eq!(ways("{2/B}", &three), some(&["B", "BG", "BR", "RG"]));
+    // Rule 107.4c: {C} takes only colorless mana.
+    assert_eq!(ways("{C}", &[(Colorless, 1), (Red, 2)]), None);
+}
+
+#[test]
+fn which_mana_pays_counts_what_the_lands_tapped_for_it_add() {
+    // One red floating and a land that adds {C}{C}: for {2}, one of the
+    // three is left over.
+    use ManaType::*;
+    let land = || land_adding(&[Colorless, Colorless], None, None);
+    let ways = sink_ways("{2}", &[(Red, 1)], Some((land(), false))).unwrap();
+    assert_eq!(sorted(ways), ["CC", "RC"]);
+    // The same once it's been tapped, by hand.
+    let ways = sink_ways("{2}", &[(Red, 1)], Some((land(), true))).unwrap();
+    assert_eq!(sorted(ways), ["CC", "RC"]);
+    assert_eq!(sink_ways("{3}", &[(Red, 1)], Some((land(), false))), None);
+}
+
+#[test]
+fn which_mana_pays_tells_mana_with_more_to_it_apart() {
+    // Rule 106.6: mana that gives a creature haste isn't like other mana of
+    // its type; mana that can't be spent on this isn't offered.
+    use ManaType::*;
+    let creature = || ObjectFilter::spell().with_type(CardType::Creature);
+    let haste = ManaRider::SpellGainsKeyword {
+        spells: creature(),
+        keyword: Keyword::Haste,
+        lasts: false,
+    };
+    let only = ManaRestriction {
+        spells: Some(creature()),
+        ..ManaRestriction::default()
+    };
+    let bonus = land_adding(&[Red], None, Some(haste));
+    let ways = sink_ways("{1}", &[(Red, 1)], Some((bonus, true)));
+    assert_eq!(ways.unwrap(), ["R", "R"]);
+    let restricted = land_adding(&[Red], Some(only), None);
+    assert_eq!(
+        sink_ways("{1}", &[(Red, 1)], Some((restricted.clone(), true))),
+        None
+    );
+    let s = Scenario::new().permanent(P0, restricted).build();
+    let land = s.find_on_battlefield_named(P0, "Land").unwrap();
+    let s = act(&s, GameAction::activate(P0, land, 0).build());
+    let [view] = &queries::mana_view(&s, P0)[..] else {
+        panic!("one mana")
+    };
+    assert!(view.restricted && !view.bonus);
+    assert_eq!((view.kind, view.symbol.as_str()), (Red, "{R}"));
+}
+
+#[test]
+fn mana_with_more_to_it_says_so_in_its_cards_words() {
+    // Rule 106.6. The words are the source's, or those of what gave it the
+    // ability; plain mana has none.
+    let text = |s: &GameState| {
+        let views = queries::mana_view(s, P0);
+        views.into_iter().map(|v| v.text).collect::<Vec<_>>()
+    };
+    let tapped = |card: OracleId, ability: usize| {
+        let s = Scenario::new()
+            .battlefield(P0, std::slice::from_ref(&card))
+            .mana(P0, ManaType::Red, 1)
+            .build();
+        let id = s.find_on_battlefield(P0, &card).unwrap();
+        act(&s, GameAction::activate(P0, id, ability).build())
+    };
+    let orb = tapped(CARNELIAN_ORB_OF_DRAGONKIND, 0);
+    let haste =
+        "If that mana is spent on a Dragon creature spell, it gains haste until end of turn.";
+    assert_eq!(text(&orb), [None, Some(haste.to_string())]);
+    let hall = tapped(HALL_OF_THE_BANDIT_LORD, 1);
+    let haste = "If that mana is spent on a creature spell, it gains haste.";
+    assert_eq!(text(&hall), [None, Some(haste.to_string())]);
+    // Mana that's kept, in the words of the ability that makes it (rule
+    // 702.189a).
+    let king = CardDefinition::creature(OracleId::new("test-king"), "King", "{R}", &[], 1, 1)
+        .with_ability(Ability::firebending(1));
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .permanent(P0, king)
+        .build();
+    let king = s.find_on_battlefield_named(P0, "King").unwrap();
+    let s = resolve_top(&attack(&s, P0, &[king], P1));
+    let kept = "This mana lasts until end of combat.".to_string();
+    assert_eq!(text(&s), [Some(kept)]);
+}
+
+#[test]
+fn which_mana_pays_an_x_is_asked() {
+    // Rule 107.3a: with X chosen as it's cast, what it comes to is what the
+    // question names.
+    let spell = CardDefinition::sorcery(OracleId::new("test-blaze"), "Blaze", "{X}{1}{R}")
+        .spell(vec![], Effect::gain_life(1));
+    let s = Scenario::new()
+        .card_in_hand(P0, spell)
+        .mana(P0, ManaType::Red, 2)
+        .mana(P0, ManaType::Blue, 3)
+        .build();
+    let card = s.find_in_hand_named(P0, "Blaze").unwrap();
+    let action = GameAction::cast(P0, card).x(2).build();
+    let ways = mana_ways(&s, &action).unwrap();
+    assert_eq!(sorted(ways), ["RRUU", "RUUU"]);
+    let choice = queries::mana_choice(&s, &action).unwrap();
+    assert_eq!(choice.prompt, "Pay {3}{R}");
+}
+
+#[test]
+fn which_mana_pays_an_x_decided_by_the_mana_is_asked() {
+    // Rules 107.3f / 118.12: "you may pay {X}{R}" as an effect resolves: the
+    // mana paid says how much X is, all of it unless some is kept.
+    let spell = CardDefinition::sorcery(OracleId::new("test-tithe"), "Tithe", "{0}").spell(
+        vec![],
+        Effect::PayOrElse {
+            payer: PlayerRef::Controller,
+            cost: ResolutionCost::Mana {
+                mana: ManaCost::parse("{X}{R}").unwrap(),
+                life: 0,
+            },
+            then: Some(Box::new(Effect::gain_life(1))),
+            otherwise: None,
+        },
+    );
+    let s = Scenario::new()
+        .card_in_hand(P0, spell)
+        .mana(P0, ManaType::Blue, 1)
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let card = s.find_in_hand_named(P0, "Tithe").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+    let pay = GameAction::PayCost {
+        player: P0,
+        payment: Some(Payment::from_pool()),
+    };
+    assert_eq!(mana_ways(&s, &pay).unwrap(), ["UR", "R"]);
+    assert_eq!(queries::mana_choice(&s, &pay).unwrap().prompt, "Pay {X}{R}");
+}
+
+#[test]
+fn which_mana_pays_a_big_cost_is_found_among_much_mana() {
+    // Six kinds of mana, four of each, for {5}: every way there is.
+    let floating = ManaType::ALL.map(|kind| (kind, 4));
+    let ways = sink_ways("{5}", &floating, None).unwrap();
+    assert_eq!(ways.len(), 246);
 }

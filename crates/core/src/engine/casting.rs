@@ -519,6 +519,23 @@ pub(crate) fn pay_from_pool_from(
     // for a hybrid symbol, the chosen mana is the half chosen, also for a
     // cost paid while a spell or ability resolves (118.13b).
     if let Some(chosen) = chosen {
+        if chosen == WHICH_MANA {
+            let mut paid = s.clone();
+            let itself =
+                pay_from_pool_from(&mut paid, player, cost, has_x, x, purpose, None, only_from);
+            note_choice(PoolChoice {
+                units: s.player(player).mana_pool.units.clone(),
+                cost: cost.clone(),
+                pays: Some(PoolPays {
+                    x,
+                    usable: usable.clone(),
+                    as_though: as_though.clone(),
+                    leaving: itself
+                        .ok()
+                        .map(|_| paid.player(player).mana_pool.units.clone()),
+                }),
+            });
+        }
         return s
             .player_mut(player)
             .mana_pool
@@ -592,6 +609,70 @@ pub(crate) fn with_unpaid<R>(
     let tried = try_it();
     ASKS_UNPAID.replace(asked);
     (tried, UNPAID.replace(before))
+}
+
+/// `Payment::pool` that names no mana there is: the payment is refused, once
+/// the pool it would be paid from is known (`choices_of_mana`).
+pub(crate) const WHICH_MANA: &[usize] = &[usize::MAX];
+
+/// A cost a payment's `pool` says which mana pays, as it was to be paid.
+#[derive(Clone, Debug)]
+pub(crate) struct PoolChoice {
+    /// The mana in the pool then, in the order `Payment::pool` counts it: the
+    /// payment's mana abilities have been activated.
+    pub units: Vec<ManaUnit>,
+    pub cost: ManaCost,
+    /// `None` where the mana paid decides the X (rule 107.3f).
+    pub pays: Option<PoolPays>,
+}
+
+/// How a pool may pay a cost.
+#[derive(Clone, Debug)]
+pub(crate) struct PoolPays {
+    pub x: u32,
+    /// For each unit, whether it may be spent on the cost, and the types it
+    /// may be spent as.
+    pub usable: Vec<bool>,
+    pub as_though: Vec<[bool; 6]>,
+    /// What's left when the payment names no units; `None` if the pool
+    /// can't pay.
+    pub leaving: Option<Vec<ManaUnit>>,
+}
+
+impl PoolPays {
+    /// Whether exactly the units at these positions pay `cost` (rules
+    /// 601.2g-h).
+    pub fn with(&self, units: &[ManaUnit], cost: &ManaCost, chosen: &[usize]) -> bool {
+        let mut pool = crate::mana::ManaPool {
+            units: units.to_vec(),
+        };
+        pool.pay_chosen(cost, self.x, &self.usable, &self.as_though, chosen)
+            .is_ok()
+    }
+}
+
+thread_local! {
+    /// The costs whose payment named `WHICH_MANA`, while `choices_of_mana`
+    /// asks for them.
+    static CHOICES: std::cell::RefCell<Option<Vec<PoolChoice>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Keeps `choice` for `choices_of_mana`.
+pub(crate) fn note_choice(choice: PoolChoice) {
+    CHOICES.with_borrow_mut(|noted| {
+        if let Some(noted) = noted {
+            noted.push(choice);
+        }
+    });
+}
+
+/// `try_it`, which applies an action whose payment names `WHICH_MANA`, and
+/// the costs that mana was to pay: several when one couldn't be paid as it
+/// is and then may be another way (609.4b).
+pub(crate) fn choices_of_mana<R>(try_it: impl FnOnce() -> R) -> (R, Vec<PoolChoice>) {
+    let before = CHOICES.replace(Some(vec![]));
+    let tried = try_it();
+    (tried, CHOICES.replace(before).unwrap_or_default())
 }
 
 /// How much mana pays a cost.

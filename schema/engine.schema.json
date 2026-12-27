@@ -60,6 +60,22 @@
             }
           ]
         },
+        "mana_choice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ManaChoice"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mana_view": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManaView"
+          }
+        },
         "abilities": {
           "type": "array",
           "items": {
@@ -37789,6 +37805,55 @@
       },
       "description": "Rule 607.2d: the choices of a permanent (\"as this enters, choose a\ncreature type\") that its abilities linked to them refer to. Set aside while\nit's a copy of something else (607.5a)."
     },
+    "ManaChoice": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "\"Pay {1}{R}\"."
+        },
+        "action": {
+          "$ref": "#/$defs/GameAction",
+          "description": "The action, its mana abilities chosen (`auto_payment`): what's sent,\nwith one of `ways` as its payment's `pool`."
+        },
+        "mana": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManaView"
+          },
+          "description": "The mana in the pool once those are activated, in the order\n`Payment::pool` counts it."
+        },
+        "alike": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "description": "For each of `mana`, the first one that's alike, itself if none before\nit is: whichever of those is spent, the same is left."
+        },
+        "ways": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "description": "Which of `mana` may pay, each way that leaves the player with other\nmana, once: positions in `mana`, in order. Of mana that's alike, the\nfirst ones are named. The first way is the one `auto_payment` takes."
+        }
+      },
+      "required": [
+        "prompt",
+        "action",
+        "mana",
+        "alike",
+        "ways"
+      ],
+      "description": "The ways to pay a cost from the pool ([`mana_choice`])."
+    },
     "ManaCost": {
       "type": "object",
       "properties": {
@@ -38882,6 +38947,40 @@
         "persistent"
       ],
       "description": "One mana in a pool (rule 106.4), with anything its producer attached to\nit (rule 106.6)."
+    },
+    "ManaView": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ManaType"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Its symbol (\"{G}\")."
+        },
+        "restricted": {
+          "type": "boolean",
+          "description": "Rule 106.6: it may be spent only on some costs."
+        },
+        "bonus": {
+          "type": "boolean",
+          "description": "Rule 106.6: something happens when it's spent on some spells."
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What makes it differ from other mana of its type, in the words of the\ncard that made it (\"Spend this mana only to cast creature spells.\"),\nor that card's name when only what made it matters (rule 106.3)."
+        }
+      },
+      "required": [
+        "kind",
+        "symbol",
+        "restricted",
+        "bonus"
+      ],
+      "description": "One mana in a pool, for a client to show."
     },
     "Meld": {
       "oneOf": [

@@ -513,6 +513,22 @@ impl ManaCost {
         left.next().is_none().then_some(cost)
     }
 
+    /// This cost as it's paid with this X: the number in place of the {X},
+    /// one number for all its generic mana.
+    pub fn with_x(&self, x: u32) -> ManaCost {
+        let numbers = |s: &ManaSymbol| match s {
+            ManaSymbol::X => Some(x),
+            ManaSymbol::Generic(n) => Some(*n),
+            _ => None,
+        };
+        let generic: u32 = self.symbols.iter().filter_map(numbers).sum();
+        let rest = self.symbols.iter().filter(|s| numbers(s).is_none());
+        let number = (generic > 0).then_some(ManaSymbol::Generic(generic));
+        ManaCost {
+            symbols: number.into_iter().chain(rest.copied()).collect(),
+        }
+    }
+
     /// Rules 106.6 / 107.3: whether it contains {X}, also once the value
     /// chosen has replaced it.
     pub fn contains_x(&self) -> bool {

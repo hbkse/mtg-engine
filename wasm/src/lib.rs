@@ -650,6 +650,23 @@ pub fn auto_payment(state: &str, action: &str) -> String {
     })
 }
 
+/// `queries::mana_choice`: the ways `action` (a JSON `GameAction` with a
+/// payment, everything but its mana chosen) can be paid from the pool, or
+/// `null` when they all leave the same mana, or none pays.
+#[wasm_bindgen]
+pub fn mana_choice(state: &str, action: &str) -> String {
+    on_state(state, |state| {
+        let action: GameAction = parse(action, "action")?;
+        Ok(queries::mana_choice(state, &action))
+    })
+}
+
+/// `queries::mana_view`: the mana in `player`'s pool, in its order.
+#[wasm_bindgen]
+pub fn mana_view(state: &str, player: u8) -> String {
+    on_state(state, |state| Ok(queries::mana_view(state, PlayerId(player))))
+}
+
 /// `queries::life_payable`: how many symbols of the cost `action` pays may
 /// be paid with life, and the words that offer it; `null` when that can't be
 /// told yet.

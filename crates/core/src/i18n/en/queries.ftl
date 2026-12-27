@@ -74,6 +74,8 @@ cast-flash-surcharge = Pay { $cost } more to cast it as though it had flash
 cast-own-flash = Cast it as though it had flash by its own ability, not by another effect
 cast-flashback = Casting with flashback { $cost }
 cast-plotted = Casting a plotted card without paying its mana cost
+# Which of the mana already made pays this cost.
+pay-with-mana = Pay { $cost }
 cast-phyrexian-one = Pay 2 life for { $symbol }
 cast-phyrexian-several = Phyrexian mana paid with 2 life each
 cast-life-for-mana-several = Mana symbols paid with 2 life each
