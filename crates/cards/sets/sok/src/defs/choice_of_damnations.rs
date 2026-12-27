@@ -24,7 +24,8 @@ pub fn card() -> CardDefinition {
                     Effect::LoseLife {
                         player: PlayerRef::Target(0),
                         amount: Amount::ChosenNumber,
-                    },
+                    }
+                    .worded("That player loses that much life"),
                     Effect::seq(vec![
                         Effect::ChooseObjects {
                             chooser: PlayerRef::Target(0),
@@ -39,7 +40,8 @@ pub fn card() -> CardDefinition {
                         Effect::its_controller_sacrifices(Objects::Matching(
                             theirs().other_than(Objects::named("kept")),
                         )),
-                    ]),
+                    ])
+                    .worded("That player sacrifices all but that many permanents of their choice"),
                 ]),
             ]),
         )

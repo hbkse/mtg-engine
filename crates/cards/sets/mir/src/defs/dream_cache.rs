@@ -24,8 +24,9 @@ pub fn card() -> CardDefinition {
             }
             .named("chosen"),
             Effect::ChoiceOf(vec![
-                put(LibraryPosition::TopArrangedByOwner),
-                put(LibraryPosition::BottomArrangedByOwner),
+                put(LibraryPosition::TopArrangedByOwner).worded("Both on top of your library"),
+                put(LibraryPosition::BottomArrangedByOwner)
+                    .worded("Both on the bottom of your library"),
             ]),
         ]),
     )

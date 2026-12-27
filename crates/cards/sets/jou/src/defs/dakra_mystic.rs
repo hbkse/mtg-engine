@@ -34,11 +34,11 @@ pub fn card() -> CardDefinition {
                     Effect::PutIntoGraveyard(Objects::TopOfLibrary {
                         of: PlayerRef::EachPlayer,
                         count: Box::new(Amount::Fixed(1)),
-                    }),
+                    }).worded("Put the revealed cards into their owners' graveyards"),
                     each_player(Effect::DrawCards {
                         player: PlayerRef::ThatPlayer,
                         count: Amount::Fixed(1),
-                    }),
+                    }).worded("Each player draws a card"),
                 ]),
             ]),
         )

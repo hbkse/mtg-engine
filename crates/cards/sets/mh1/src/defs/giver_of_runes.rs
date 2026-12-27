@@ -29,8 +29,8 @@ pub fn card() -> CardDefinition {
                             max: Some(0),
                         },
                     )),
-                ),
-                gains_protection_from_chosen_color(Objects::Target(0)),
+                ).worded("Protection from colorless"),
+                gains_protection_from_chosen_color(Objects::Target(0)).worded("Protection from the color of your choice"),
             ]),
         )
         .with_text("{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn."),

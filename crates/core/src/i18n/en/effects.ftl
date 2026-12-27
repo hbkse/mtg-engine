@@ -115,6 +115,9 @@ effects-label-emblem = Emblem
 # Rule 114: $source is the name of what created the emblem.
 effects-label-emblem-from = Emblem ({ $source })
 effects-label-delayed-trigger = Delayed trigger
+effects-label-waiting-trigger = Triggered ability
+# Rule 603.3.
+effects-when-triggered = Waiting to go on the stack
 # Rule 702.179: a player's speed, 1 to 4.
 effects-label-speed = Speed { $speed }
 # An object's abilities, one per line: $first is the first, $rest the

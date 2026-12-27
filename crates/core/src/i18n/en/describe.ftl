@@ -1007,6 +1007,7 @@ ability-spend-only-color-on-x = Spend only colored mana on X
 ability-spend-only-mana-from = Spend only mana produced by { $sources } to cast this spell
 ability-cant-spend-mana = You can't spend mana to cast this spell
 ability-protection-from = Protection
+ability-protection-from-quality = Protection from { $quality }
 ability-protection-keeping-auras = Protection
 ability-cast-from-graveyard-with-costs = Cast from your graveyard
 ability-cast-from-graveyard-if = Cast from your graveyard

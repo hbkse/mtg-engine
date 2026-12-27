@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
                     // "You may get {E}{E}. If you don't, you may play that
                     // card": one or the other.
                     Effect::ChoiceOf(vec![
-                        Effect::energy(PlayerRef::Controller, 2),
+                        Effect::energy(PlayerRef::Controller, 2).worded("Get {E}{E}"),
                         Effect::MayPlay {
                             what: Objects::named("exiled"),
                             choose: None,
@@ -33,7 +33,7 @@ pub fn card() -> CardDefinition {
                             free: false,
                             cast_only: false,
                             terms: Default::default(),
-                        },
+                        }.worded("You may play that card this turn"),
                     ]),
                 ]),
             )

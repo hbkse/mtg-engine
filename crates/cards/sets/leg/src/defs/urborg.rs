@@ -25,7 +25,10 @@ pub fn card() -> CardDefinition {
             Ability::activated(
                 vec![Cost::Tap],
                 vec![TargetSpec::creature()],
-                Effect::ChoiceOf(vec![loses(Keyword::FirstStrike), loses(Keyword::Swampwalk)]),
+                Effect::ChoiceOf(vec![
+                    loses(Keyword::FirstStrike).worded("First strike"),
+                    loses(Keyword::Swampwalk).worded("Swampwalk"),
+                ]),
             )
             .with_text("{T}: Target creature loses first strike or swampwalk until end of turn."),
         )

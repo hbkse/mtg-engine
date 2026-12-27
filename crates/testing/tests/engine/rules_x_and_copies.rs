@@ -2486,7 +2486,8 @@ fn recaller() -> CardDefinition {
                 until_end_of_turn: true,
             },
         ]),
-    ))
+    )
+    .with_text("Whenever one or more cards leave your graveyard, this creature becomes a copy of an artifact or creature card from among them until end of turn."))
     .with_ability(free_ability(
         Effect::put_onto_battlefield(Objects::Target(0)),
         vec![TargetSpec::object(yours())],

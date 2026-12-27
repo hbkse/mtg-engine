@@ -44,7 +44,7 @@ pub fn card() -> CardDefinition {
         Ability::loyalty(
             -3,
             vec![TargetSpec::creature()],
-            Effect::ChoiceOf(vec![pump(1), pump(-1)]),
+            Effect::ChoiceOf(vec![pump(1).worded("+X/+X"), pump(-1).worded("-X/-X")]),
         )
         .with_text("−3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control."),
     )

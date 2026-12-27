@@ -22,11 +22,13 @@ pub fn card() -> CardDefinition {
                     },
                     Effect::Untap(Objects::named("chosen")),
                     Effect::gain_keyword(Objects::named("chosen"), Keyword::Haste),
-                ]),
+                ])
+                .worded("Fame"),
                 Effect::seq(vec![
                     Effect::draw(1),
                     Effect::create_tokens(token("ncc", token_ids::TREASURE), 1),
-                ]),
+                ])
+                .worded("Fortune"),
             ])),
         },
     )

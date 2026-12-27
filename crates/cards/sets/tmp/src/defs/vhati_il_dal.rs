@@ -30,11 +30,13 @@ pub fn card() -> CardDefinition {
                 base(CharacteristicChanges {
                     set_base_power: Some(1),
                     ..Default::default()
-                }),
+                })
+                .worded("Base power 1"),
                 base(CharacteristicChanges {
                     set_base_toughness: Some(1),
                     ..Default::default()
-                }),
+                })
+                .worded("Base toughness 1"),
             ]),
         )
         .with_text("{T}: Until end of turn, target creature has base power 1 or base toughness 1."),

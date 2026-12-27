@@ -113,10 +113,8 @@ fn effects_view_shows_a_delayed_trigger_until_it_triggers() {
         e.when.as_deref(),
         Some("At the beginning of the next end step")
     );
-    assert_eq!(
-        e.text,
-        "{T}: Draw a card at the beginning of the next end step."
-    );
+    // The ability's sentence about it, without the cost of what made it.
+    assert_eq!(e.text, "Draw a card at the beginning of the next end step.");
     assert_eq!(e.source_name.as_deref(), Some("Test Delayed Drawer"));
     assert_eq!(e.duration, None);
     g.advance_to(2, Step::Upkeep);

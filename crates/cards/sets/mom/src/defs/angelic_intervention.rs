@@ -20,7 +20,8 @@ pub fn card() -> CardDefinition {
                             max: Some(0),
                         },
                     )),
-                ),
+                )
+                .worded("Protection from colorless"),
                 Effect::seq(vec![
                     Effect::ChooseColor,
                     Effect::gain_ability(
@@ -29,7 +30,8 @@ pub fn card() -> CardDefinition {
                             ObjectFilter::in_zone(FilterZone::Any).chosen_color(),
                         ),
                     ),
-                ]),
+                ])
+                .worded("Protection from the color of your choice"),
             ]),
             Effect::when(
                 mtg_engine_core::effect::Condition::Matches {

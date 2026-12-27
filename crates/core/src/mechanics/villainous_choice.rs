@@ -22,10 +22,7 @@ impl Effect {
             players,
             options: options
                 .into_iter()
-                .map(|(text, effect)| Effect::Worded {
-                    text: text.to_string(),
-                    effect: Box::new(effect),
-                })
+                .map(|(text, effect)| effect.worded(text))
                 .collect(),
         }
     }

@@ -6266,3 +6266,25 @@ fn an_extra_die_saved_as_ignoring_the_lowest_still_loads() {
         );
     }
 }
+
+/// What created a triggered ability (rule 603.7) and what asks the pending
+/// decision are written only when there's one, so older saves load as they
+/// were; an origin without its card or text has no words.
+#[test]
+fn what_created_or_asks_is_saved_only_when_there_is_one() {
+    let s = Scenario::new()
+        .battlefield(P0, &[FOREST])
+        .hand(P0, &[LIGHTNING_BOLT])
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let json = serde_json::to_string(&s).unwrap();
+    for new in ["\"created_by\"", "\"asked_by\""] {
+        assert!(
+            !json.contains(new),
+            "{new} is written only when there's one"
+        );
+    }
+    let old = r#"{"origin":{"source":1,"name":"Some Card"},"when":"Reflexive"}"#;
+    let by: mtg_engine::state::CreatedBy = serde_json::from_str(old).expect("loads");
+    assert_eq!(queries::created_ability_text(&by, false), None);
+}

@@ -14,11 +14,13 @@ pub fn card() -> CardDefinition {
             Effect::if_else(
                 Condition::won_clash(),
                 Effect::ChoiceOf(vec![
-                    Effect::ReturnToHand(Objects::Target(0)),
+                    Effect::ReturnToHand(Objects::Target(0))
+                        .worded("Return it to its owner's hand"),
                     Effect::PutIntoLibrary {
                         what: Objects::Target(0),
                         position: LibraryPosition::Top,
-                    },
+                    }
+                    .worded("Put it on top of its owner's library"),
                 ]),
                 Effect::ReturnToHand(Objects::Target(0)),
             ),

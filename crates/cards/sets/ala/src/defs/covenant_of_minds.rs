@@ -17,8 +17,8 @@ pub fn card() -> CardDefinition {
             Effect::ChosenBy {
                 chooser: PlayerRef::Target(0),
                 effect: Box::new(Effect::ChoiceOf(vec![
-                    Effect::ReturnToHand(top_three()),
-                    Effect::seq(vec![Effect::PutIntoGraveyard(top_three()), Effect::draw(5)]),
+                    Effect::ReturnToHand(top_three()).worded("Put those cards into that player's hand"),
+                    Effect::seq(vec![Effect::PutIntoGraveyard(top_three()), Effect::draw(5)]).worded("Put those cards into that player's graveyard, and that player draws five cards"),
                 ])),
             },
         ]),

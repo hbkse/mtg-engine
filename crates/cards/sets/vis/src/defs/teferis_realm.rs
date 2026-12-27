@@ -18,12 +18,12 @@ pub fn card() -> CardDefinition {
                 Effect::ChosenBy {
                     chooser: PlayerRef::ActivePlayer,
                     effect: Box::new(Effect::ChoiceOf(vec![
-                        out(nontoken().with_type(CardType::Artifact)),
-                        out(nontoken().with_type(CardType::Creature)),
-                        out(nontoken().with_type(CardType::Land)),
+                        out(nontoken().with_type(CardType::Artifact)).worded("Artifact"),
+                        out(nontoken().with_type(CardType::Creature)).worded("Creature"),
+                        out(nontoken().with_type(CardType::Land)).worded("Land"),
                         out(nontoken()
                             .with_type(CardType::Enchantment)
-                            .not_subtype("Aura")),
+                            .not_subtype("Aura")).worded("Non-Aura enchantment"),
                     ])),
                 },
             )

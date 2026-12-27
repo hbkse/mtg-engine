@@ -8,13 +8,14 @@
 //! card's own (`i18n::card_name`, `i18n::card_text`).
 
 use super::describe::short;
+use super::printed;
 use super::view::{object_name, player_words};
 use crate::card::OracleId;
 use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
 use crate::mechanics::ring;
 use crate::stack::{StackEntry, StackSource};
-use crate::state::GameState;
+use crate::state::{Decision, GameState, PendingTrigger};
 use crate::target::Target;
 use crate::zone::Zone;
 use schemars::JsonSchema;
@@ -71,8 +72,9 @@ pub struct StackItemView {
     /// A short title: the spell's name ("Copy of X" for a copy), "Ability
     /// of X", "Triggered ability of X".
     pub label: String,
-    /// What the ability does: its printed text,
-    /// else the effect in words. `None` for a spell, whose text is its
+    /// What the ability does: its printed text (a delayed or reflexive
+    /// triggered ability's is in the text that created it), else the effect
+    /// in words. `None` for a spell, whose text is its
     /// card's (the display data, by `card`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
@@ -104,15 +106,13 @@ fn known(state: &GameState, id: ObjectId) -> bool {
     state.object(id).is_some() || state.last_known.contains_key(&id)
 }
 
-fn item(
+/// Each chosen target with its name.
+fn targets_in_words<'a>(
     state: &GameState,
     viewer: Option<PlayerId>,
-    index: usize,
-    e: &StackEntry,
-) -> StackItemView {
-    let targets = e
-        .targets
-        .iter()
+    targets: impl Iterator<Item = &'a Target>,
+) -> Vec<StackTargetView> {
+    targets
         .filter_map(|t| {
             let label = match t {
                 Target::Object(id) => object_name(state, *id),
@@ -121,68 +121,113 @@ fn item(
             };
             Some(StackTargetView { target: *t, label })
         })
-        .collect();
-    match &e.source {
-        StackSource::Spell(id) => {
-            let name = object_name(state, *id);
-            let copy = state.object(*id).is_some_and(|o| o.is_copy);
-            StackItemView {
-                index,
-                kind: StackItemKind::Spell,
-                object: Some(*id),
-                controller: e.controller,
-                source: Some(*id),
-                card: card_of(state, *id),
-                source_name: Some(name.clone()),
-                label: if copy {
-                    tr!("view-stack-spell-copy", name = name)
-                } else {
-                    tr!("view-stack-spell", name = name)
-                },
-                text: None,
-                copy,
-                targets,
+        .collect()
+}
+
+/// The spell `id`, `index` its place on the stack.
+fn spell(
+    state: &GameState,
+    index: usize,
+    controller: PlayerId,
+    id: ObjectId,
+    targets: Vec<StackTargetView>,
+) -> StackItemView {
+    let name = object_name(state, id);
+    let copy = state.object(id).is_some_and(|o| o.is_copy);
+    StackItemView {
+        index,
+        kind: StackItemKind::Spell,
+        object: Some(id),
+        controller,
+        source: Some(id),
+        card: card_of(state, id),
+        source_name: Some(name.clone()),
+        label: if copy {
+            tr!("view-stack-spell-copy", name = name)
+        } else {
+            tr!("view-stack-spell", name = name)
+        },
+        text: None,
+        copy,
+        targets,
+    }
+}
+
+/// What's shown of an activated or triggered ability.
+struct AbilityShown<'a> {
+    triggered: bool,
+    object: Option<ObjectId>,
+    controller: PlayerId,
+    source: ObjectId,
+    source_name: &'a str,
+    text: Option<String>,
+}
+
+impl AbilityShown<'_> {
+    /// `index`: its place on the stack.
+    fn view(self, state: &GameState, index: usize, targets: Vec<StackTargetView>) -> StackItemView {
+        let has_source = self.source != ObjectId::NONE;
+        let name = has_source.then(|| {
+            if known(state, self.source) {
+                object_name(state, self.source)
+            } else {
+                i18n::card_name(self.source_name)
             }
+        });
+        let label = match (&name, self.triggered) {
+            (Some(n), false) => tr!("view-stack-activated", source = n.clone()),
+            (Some(n), true) => tr!("view-stack-triggered", source = n.clone()),
+            (None, _) => tr!("view-stack-ability"),
+        };
+        StackItemView {
+            index,
+            kind: if self.triggered {
+                StackItemKind::TriggeredAbility
+            } else {
+                StackItemKind::ActivatedAbility
+            },
+            object: self.object,
+            controller: self.controller,
+            source: has_source.then_some(self.source),
+            card: has_source.then(|| card_of(state, self.source)).flatten(),
+            source_name: name,
+            label,
+            text: self.text,
+            copy: false,
+            targets,
         }
+    }
+}
+
+fn item(
+    state: &GameState,
+    viewer: Option<PlayerId>,
+    index: usize,
+    e: &StackEntry,
+) -> StackItemView {
+    let targets = targets_in_words(state, viewer, e.targets.iter());
+    match &e.source {
+        StackSource::Spell(id) => spell(state, index, e.controller, *id, targets),
         StackSource::Ability {
             source,
             source_name,
             effect,
-        } => {
-            let has_source = *source != ObjectId::NONE;
-            let name = has_source.then(|| {
-                if known(state, *source) {
-                    object_name(state, *source)
-                } else {
-                    i18n::card_name(source_name)
-                }
-            });
-            let label = match (&name, e.triggered) {
-                (Some(n), false) => tr!("view-stack-activated", source = n.clone()),
-                (Some(n), true) => tr!("view-stack-triggered", source = n.clone()),
-                (None, _) => tr!("view-stack-ability"),
-            };
-            StackItemView {
-                index,
-                kind: if e.triggered {
-                    StackItemKind::TriggeredAbility
-                } else {
-                    StackItemKind::ActivatedAbility
-                },
-                object: e.ability_id,
-                controller: e.controller,
-                source: has_source.then_some(*source),
-                card: has_source.then(|| card_of(state, *source)).flatten(),
-                source_name: name,
-                label,
-                text: Some(match &e.text {
-                    Some(text) => i18n::card_text(text),
-                    None => short(effect),
-                }),
-                copy: false,
-                targets,
-            }
+        } => AbilityShown {
+            triggered: e.triggered,
+            object: e.ability_id,
+            controller: e.controller,
+            source: *source,
+            source_name,
+            text: Some(
+                printed::ability(
+                    e.text.as_deref(),
+                    e.created_by.as_deref(),
+                    !e.target_specs.is_empty(),
+                )
+                .unwrap_or_else(|| short(effect)),
+            ),
         }
+        .view(state, index, targets),
     }
 }
 
@@ -196,4 +241,53 @@ pub fn stack_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<StackItemV
         .enumerate()
         .map(|(i, e)| item(state, viewer, i, e))
         .collect()
+}
+
+/// The spell or ability that asks the pending decision, when that's not one
+/// on the stack: the triggered ability being put there (rule 603.3), its
+/// modes or targets to choose, or what's resolving and has left it (608.2n).
+/// It's shown on top of the stack.
+pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<StackItemView> {
+    let index = state.stack.len();
+    match state.pending.as_ref()? {
+        Decision::TriggerTargets { spell: None, .. } | Decision::TriggerMode { .. } => {
+            let t = state.pending_triggers.first()?;
+            let shown = AbilityShown {
+                triggered: true,
+                object: None,
+                controller: t.controller,
+                source: t.source,
+                source_name: &t.source_name,
+                text: Some(trigger_text(t)),
+            };
+            Some(shown.view(state, index, vec![]))
+        }
+        Decision::EffectChoice { .. } | Decision::DiceRolled { .. } => {
+            let asks = printed::what_asks(state)?;
+            let targets = targets_in_words(state, viewer, asks.targets.iter());
+            if asks.spell {
+                return Some(spell(state, index, asks.controller, asks.source, targets));
+            }
+            let shown = AbilityShown {
+                triggered: asks.triggered,
+                object: None,
+                controller: asks.controller,
+                source: asks.source,
+                source_name: &state.name_of(asks.source),
+                text: printed::words_of(state, &asks).map(|text| i18n::card_text(&text)),
+            };
+            Some(shown.view(state, index, targets))
+        }
+        _ => None,
+    }
+}
+
+/// What a triggered ability about to go on the stack does.
+pub(super) fn trigger_text(t: &PendingTrigger) -> String {
+    printed::ability(
+        t.text.as_deref(),
+        t.created_by.as_deref(),
+        !t.targets.is_empty(),
+    )
+    .unwrap_or_else(|| short(&t.effect))
 }

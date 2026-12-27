@@ -1516,6 +1516,7 @@ fn copy_spell(
         source_found: None,
         granted_by: None,
         text: None,
+        created_by: None,
         trigger_batch: None,
         controller: copier,
         source: StackSource::Spell(copy),
@@ -3946,6 +3947,10 @@ pub(super) fn step(
             // An option that's impossible can't be chosen: counters that
             // can't be removed, a draw by a player who can't draw (121.3a).
             let barred = |e: &Effect| {
+                let e = match e {
+                    Effect::Worded { effect, .. } => effect,
+                    e => e,
+                };
                 let Effect::RemoveCounters { from, counter, .. } = e else {
                     return false;
                 };
@@ -14816,6 +14821,7 @@ fn impossible(s: &GameState, ctx: &ResolutionContext, effect: &Effect) -> bool {
             .is_some_and(|e| impossible(s, ctx, e)),
         // Rule 101.4: chosen now, done once all have chosen.
         Effect::OnceAllHaveChosen(later) => impossible(s, ctx, later),
+        Effect::Worded { effect, .. } => impossible(s, ctx, effect),
         // Impossible for every one of them.
         Effect::ForEachPlayer {
             players: each,

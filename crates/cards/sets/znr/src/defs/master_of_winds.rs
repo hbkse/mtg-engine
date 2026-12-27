@@ -45,13 +45,13 @@ pub fn card() -> CardDefinition {
                         Amount::Fixed(4),
                         Amount::Fixed(1),
                         true,
-                    ),
+                    ).worded("4/1"),
                     Effect::set_base_power_toughness(
                         Objects::This,
                         Amount::Fixed(1),
                         Amount::Fixed(4),
                         true,
-                    ),
+                    ).worded("1/4"),
                 ])),
             },
         )

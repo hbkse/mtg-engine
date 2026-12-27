@@ -29,12 +29,12 @@ pub fn card() -> CardDefinition {
     CardDefinition::sorcery(RITE_OF_RUIN, "Rite of Ruin", "{5}{R}{R}").spell(
         vec![],
         Effect::ChoiceOf(vec![
-            order(A, C, L),
-            order(A, L, C),
-            order(C, A, L),
-            order(C, L, A),
-            order(L, A, C),
-            order(L, C, A),
+            order(A, C, L).worded("Artifacts, then creatures, then lands"),
+            order(A, L, C).worded("Artifacts, then lands, then creatures"),
+            order(C, A, L).worded("Creatures, then artifacts, then lands"),
+            order(C, L, A).worded("Creatures, then lands, then artifacts"),
+            order(L, A, C).worded("Lands, then artifacts, then creatures"),
+            order(L, C, A).worded("Lands, then creatures, then artifacts"),
         ]),
     )
 }

@@ -16,8 +16,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::sorcery(ABUNDANT_HARVEST, "Abundant Harvest", "{G}").spell(
         vec![],
         Effect::ChoiceOf(vec![
-            reveal_until(ObjectFilter::card_in_library().with_type(CardType::Land)),
-            reveal_until(ObjectFilter::card_in_library().not_type(CardType::Land)),
+            reveal_until(ObjectFilter::card_in_library().with_type(CardType::Land)).worded("Land"),
+            reveal_until(ObjectFilter::card_in_library().not_type(CardType::Land))
+                .worded("Nonland"),
         ]),
     )
 }

@@ -11406,6 +11406,22 @@
       ],
       "description": "A craft ability's materials and cost (rule 702.167a)."
     },
+    "CreatedBy": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/EffectOrigin"
+        },
+        "when": {
+          "$ref": "#/$defs/TriggersWhen"
+        }
+      },
+      "required": [
+        "origin",
+        "when"
+      ],
+      "description": "Rules 603.7 / 603.12 / 106.6: what created a delayed or reflexive\ntriggered ability, and when that one triggers: its words are its\ncreator's about it (`queries::printed`). For display."
+    },
     "CreatureType": {
       "type": "string"
     },
@@ -26302,6 +26318,11 @@
         },
         {
           "type": "string",
+          "const": "WaitingTrigger",
+          "description": "Rule 603.3: a triggered ability that has triggered and waits to be\nput on the stack, while another before it asks its modes or targets\nor a spell or ability is still resolving."
+        },
+        {
+          "type": "string",
           "const": "Designation",
           "description": "A designation a player has: the monarch (rule 726), the initiative\n(727), the city's blessing (702.131c), an enduring story (702.195b),\ntheir speed (702.179)."
         },
@@ -34842,6 +34863,17 @@
           ],
           "description": "The action that asks the pending decision, if it happens again with\nthe answer (`engine::ask`); `None` for a decision the game goes on\nfrom, or with none pending."
         },
+        "asked_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resolving"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The spell or ability whose instructions ask the pending decision, if\nthe action under way happens again with the answer (`paused_resolution`\nhas the one waiting there otherwise): for display."
+        },
         "static_preventions": {
           "type": "array",
           "items": {
@@ -39951,6 +39983,17 @@
           ],
           "description": "The ability's oracle text, carried onto the stack for display.",
           "default": null
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CreatedBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a delayed or reflexive one, which has no text of its own: what\ncreated it, carried onto the stack for display."
         },
         "modes": {
           "type": "array",
@@ -45160,6 +45203,17 @@
           },
           "description": "What it's about, to show with it: the permanent entering, the card\nput on the top or bottom, the source of the effect or ability that\nasks. Empty when it's about nothing in particular."
         },
+        "asker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StackItemView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The spell or ability that asks it, when it isn't on the stack: the\ntriggered ability being put there (rule 603.3), or what's resolving\n(608.2). Its `index` is the place above every one that's there. What\nit's from may be in another zone by now, or nowhere (603.7d): its\ncard and its words are here."
+        },
         "looked": {
           "type": "array",
           "items": {
@@ -45888,6 +45942,17 @@
             "null"
           ],
           "description": "The resolving ability's oracle text (`StackEntry::text`), for the\nwords a choice it asks is described in (\"you may search your\nlibrary ...\"); `None` for a spell or an ability without text."
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CreatedBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What created the resolving ability (`StackEntry::created_by`)."
         }
       },
       "required": [
@@ -46441,6 +46506,80 @@
         }
       ],
       "description": "A cost a player may pay as an effect resolves (rule 118.12: \"you may\npay ... if you do\" / \"unless ... pays\")."
+    },
+    "Resolving": {
+      "type": "object",
+      "properties": {
+        "controller": {
+          "$ref": "#/$defs/PlayerId",
+          "description": "Its controller (rule 603.2: what caused an event)."
+        },
+        "source": {
+          "$ref": "#/$defs/ObjectId",
+          "description": "The spell, or the ability's source."
+        },
+        "spell": {
+          "type": "boolean",
+          "description": "It's a spell, not an ability (rule 112.1)."
+        },
+        "triggered": {
+          "type": "boolean",
+          "description": "It's a triggered ability (rule 603), delayed and reflexive ones\nincluded."
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "description": "Rule 115.1: its targets as they were chosen: off the stack while it\nresolves (608.1), it still targets them."
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The ability's oracle text (`StackEntry::text`), for what it creates\n(`EffectOrigin::text`)."
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CreatedBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What created the ability (`StackEntry::created_by`)."
+        },
+        "ability_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint",
+          "minimum": 0,
+          "description": "Which of the source's abilities it is (`ResolutionContext::\nability_index`): what kind of ability causes an event (702.29a)."
+        },
+        "triggered_keyword": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KeywordAbility"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The keyword it's a triggered ability of (`Condition::\nResolvingTriggeredAbilityOf`), where a card asks for it."
+        }
+      },
+      "required": [
+        "controller",
+        "source",
+        "spell",
+        "triggered",
+        "targets"
+      ],
+      "description": "The spell or ability whose instructions are being followed (rule\n608.2), while they are (`GameState::resolving`), or the one whose\ninstructions ask the pending decision (`GameState::asked_by`)."
     },
     "RestDestination": {
       "oneOf": [
@@ -48587,6 +48726,17 @@
           "description": "The ability's oracle text (\"Prowess (Whenever you cast ...)\"), for\ndisplay. `None` for spells and for abilities without printed text\n(delayed triggers, tokens' abilities).",
           "default": null
         },
+        "created_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CreatedBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a delayed or reflexive triggered ability: what created it, whose\nwords say what it does (`queries::printed`)."
+        },
         "granted_by": {
           "anyOf": [
             {
@@ -48794,7 +48944,7 @@
             "string",
             "null"
           ],
-          "description": "What the ability does: its printed text,\nelse the effect in words. `None` for a spell, whose text is its\ncard's (the display data, by `card`)."
+          "description": "What the ability does: its printed text (a delayed or reflexive\ntriggered ability's is in the text that created it), else the effect\nin words. `None` for a spell, whose text is its\ncard's (the display data, by `card`)."
         },
         "copy": {
           "type": "boolean",
@@ -55488,6 +55638,34 @@
         "options"
       ],
       "description": "The color or type of one mana that a triggered mana ability adds as a\npermanent is tapped for mana ([`triggered_mana_asked`])."
+    },
+    "TriggersWhen": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "Delayed": {
+              "$ref": "#/$defs/DelayedAt"
+            }
+          },
+          "required": [
+            "Delayed"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 603.7: at a later moment."
+        },
+        {
+          "type": "string",
+          "const": "Reflexive",
+          "description": "Rule 603.12: \"when you do\", as it's created."
+        },
+        {
+          "type": "string",
+          "const": "ManaSpent",
+          "description": "Rule 106.6: as the mana its creator made is spent."
+        }
+      ],
+      "description": "When a triggered ability that a spell or ability created triggers."
     },
     "TurnState": {
       "type": "object",

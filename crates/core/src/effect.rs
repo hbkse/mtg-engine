@@ -7165,6 +7165,15 @@ impl Effect {
         Effect::Sequence(effects)
     }
 
+    /// This, as an option of a choice, in the card's words for it (rule
+    /// 608.2d: "Land", "Nonland").
+    pub fn worded(self, text: &str) -> Effect {
+        Effect::Worded {
+            text: text.to_string(),
+            effect: Box::new(self),
+        }
+    }
+
     /// "Sacrifice [these]" (rule 701.21a): the controller of the spell or
     /// ability sacrifices the ones they control.
     pub fn sacrifice(what: Objects) -> Effect {

@@ -29,8 +29,8 @@ pub fn card() -> CardDefinition {
                         },
                         // Rule 608.2n: it goes there as it resolves, never to the graveyard.
                         Effect::ReturnToHand(Objects::This),
-                    ]),
-                    Effect::draw(3),
+                    ]).worded("Put those cards on the bottom of your library in any order and return Petals of Insight to its owner's hand"),
+                    Effect::draw(3).worded("Draw three cards"),
                 ]),
             ]),
         )

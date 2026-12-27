@@ -246,3 +246,6 @@ view-stack-activated = Ability of { $source }
 view-stack-triggered = Triggered ability of { $source }
 # An ability with no source (rule 702.179d: a player's speed ability).
 view-stack-ability = Ability
+
+# Rule 701.66a: what earthbending makes, on a card that doesn't spell it out.
+printed-earthbend-return = When it dies or is exiled, return it to the battlefield tapped.

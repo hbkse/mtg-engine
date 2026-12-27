@@ -16,7 +16,7 @@
 
 use super::describe::{
     HowMany, and_list, capitalized, counters_in_words, describe_counted, describe_quality_a,
-    describe_resolution_cost, or_list, with_article,
+    or_list, with_article,
 };
 use crate::ability::Keyword;
 use crate::effect::{CardDestination, PlayUntil, RestDestination};
@@ -767,13 +767,8 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
                 "decision-trigger-targets",
                 source = Arg::name(source_name)
             ));
-            if let Some(text) = out
-                .state
-                .pending_triggers
-                .first()
-                .and_then(|t| t.text.as_deref())
-            {
-                out.detail(i18n::card_text(text));
+            if let Some(t) = out.state.pending_triggers.first() {
+                out.detail(super::stack::trigger_text(t));
             }
         }
         // Rules 700.2 / 700.2b / 603.3c.
@@ -788,13 +783,8 @@ fn decision_words(out: &mut Prompt, decision: &Decision) {
                 "decision-trigger-mode",
                 source = Arg::name(source_name)
             ));
-            if let Some(text) = out
-                .state
-                .pending_triggers
-                .first()
-                .and_then(|t| t.text.as_deref())
-            {
-                out.detail(i18n::card_text(text));
+            if let Some(t) = out.state.pending_triggers.first() {
+                out.detail(super::stack::trigger_text(t));
             }
             if let Some(t) = out.state.pending_triggers.first() {
                 let labels =
@@ -2706,10 +2696,7 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             out.yes_no(tr!("decision-label-yes"), tr!("decision-label-no"));
         }
         C::Optional { text, effect } => {
-            out.ask(super::describe::optional_description(
-                text.as_deref(),
-                effect,
-            ));
+            out.ask(super::printed::optional(out.state, text.as_deref(), effect));
             out.yes_no(tr!("decision-label-yes"), tr!("decision-label-no"));
         }
         // Rule 701.34a. Answered with `ChooseTargets`; none is an answer.
@@ -2719,7 +2706,10 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
         }
         // Rules 118.12 / 118.12a.
         C::ChooseCost { options, .. } => {
-            let costs: Vec<String> = options.iter().map(describe_resolution_cost).collect();
+            let costs: Vec<String> = options
+                .iter()
+                .map(|cost| super::printed::cost(out.state, cost))
+                .collect();
             out.ask(match costs.as_slice() {
                 [one] => one.clone(),
                 _ => tr!("decision-choose-cost"),
@@ -2805,9 +2795,9 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             }
             // Rule 118.1: what the payer does as part of the cost.
             for effect in perform {
-                parts.push(super::describe::uncapitalized(
-                    &super::describe::describe_effect(effect),
-                ));
+                parts.push(super::describe::uncapitalized(&super::printed::performed(
+                    out.state, effect,
+                )));
             }
             // Objects the cost exiles with nothing to choose.
             if !exile.is_empty() {
@@ -2871,14 +2861,11 @@ fn describe_instead(instead: &crate::ability::Instead) -> String {
         I::PutOnBottomOfLibrary => tr!("decision-instead-bottom-of-library"),
         I::ReturnToHand => tr!("decision-instead-to-hand"),
         I::EntersUnderYourControl => tr!("decision-instead-your-control"),
-        I::Effect(effect) => {
-            let words = super::describe::uncapitalized(&super::describe::describe_effect(effect));
-            // One without words of its own.
-            match words.contains(&tr!("effect-other")) {
-                true => tr!("decision-instead-apply"),
-                false => words,
-            }
-        }
+        I::Effect(effect) => super::describe::in_full(|| super::describe::describe_effect(effect))
+            .map_or_else(
+                || tr!("decision-instead-apply"),
+                |words| super::describe::uncapitalized(&words),
+            ),
         // Rule 701.20a: revealed, then as the inner replacement says.
         I::Reveal(inner) => describe_instead(inner),
         // Replacements of other events: worded generally.

@@ -21,14 +21,16 @@ pub fn card() -> CardDefinition {
                 Ability::ProtectionFrom(
                     ObjectFilter::in_zone(FilterZone::Any).with_type(CardType::Artifact),
                 ),
-            ),
+            )
+            .worded("Protection from artifacts"),
             Effect::seq(vec![
                 Effect::ChooseColor,
                 Effect::gain_ability(
                     Objects::Target(0),
                     Ability::ProtectionFrom(ObjectFilter::in_zone(FilterZone::Any).chosen_color()),
                 ),
-            ]),
+            ])
+            .worded("Protection from the color of your choice"),
         ]),
     )
 }

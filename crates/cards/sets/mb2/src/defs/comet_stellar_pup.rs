@@ -87,7 +87,8 @@ pub fn card() -> CardDefinition {
                             // Rule 608.2d: chosen as it resolves, not a
                             // target.
                             Effect::ChoiceOf(vec![
-                                damage(DamageTo::Players(PlayerRef::EachOpponent)),
+                                damage(DamageTo::Players(PlayerRef::EachOpponent))
+                                    .worded("Your opponent"),
                                 Effect::seq(vec![
                                     Effect::choose_objects(
                                         PlayerRef::Controller,
@@ -98,8 +99,9 @@ pub fn card() -> CardDefinition {
                                     damage(DamageTo::Each(
                                         ObjectFilter::creature().among(Objects::named("creature")),
                                     )),
-                                ]),
-                                damage(DamageTo::Players(PlayerRef::Controller)),
+                                ])
+                                .worded("A creature"),
+                                damage(DamageTo::Players(PlayerRef::Controller)).worded("You"),
                             ]),
                             minus(2),
                         ]),

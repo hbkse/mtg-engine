@@ -89,6 +89,7 @@ pub mod elsewhere;
 pub mod log;
 pub mod mana;
 pub mod playable;
+pub(crate) mod printed;
 pub mod reach;
 pub mod request;
 pub mod special;
@@ -130,6 +131,7 @@ pub use playable::{
     LandPermission, LandPermissions, LandPlays, PlayKind, PlayableCard, PlayableCards, land_plays,
     playable_cards, playable_lands,
 };
+pub use printed::created_ability_text;
 pub use reach::{Least, Reach};
 pub use request::{Asked, DivisionAnswer, Limit, Request, Shown, asked, request, request_for};
 pub use special::{

@@ -102,7 +102,14 @@ impl Effect {
         Effect::ChoiceOf(
             Sector::ALL
                 .into_iter()
-                .map(|sector| to(ObjectFilter::creature().in_sector(sector)))
+                .map(|sector| {
+                    let name = match sector {
+                        Sector::Alpha => "Alpha",
+                        Sector::Beta => "Beta",
+                        Sector::Gamma => "Gamma",
+                    };
+                    to(ObjectFilter::creature().in_sector(sector)).worded(name)
+                })
                 .collect(),
         )
     }

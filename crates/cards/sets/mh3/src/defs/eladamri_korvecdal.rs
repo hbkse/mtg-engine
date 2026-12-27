@@ -56,7 +56,7 @@ pub fn card() -> CardDefinition {
                     control_at_least(from_hand(), 1),
                     Effect::if_else(
                         control_at_least(from_library(), 1),
-                        Effect::ChoiceOf(vec![reveal_from_hand(), reveal_top()]),
+                        Effect::ChoiceOf(vec![reveal_from_hand().worded("A card from your hand"), reveal_top().worded("The top card of your library")]),
                         reveal_from_hand(),
                     ),
                     reveal_top(),

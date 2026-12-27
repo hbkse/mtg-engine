@@ -22,14 +22,15 @@ pub fn card() -> CardDefinition {
             },
             // The other card stays on top, or goes to the bottom.
             Effect::ChoiceOf(vec![
-                Effect::seq(vec![]),
+                Effect::seq(vec![]).worded("Top of your library"),
                 Effect::PutIntoLibrary {
                     what: Objects::TopOfLibrary {
                         of: PlayerRef::Controller,
                         count: Box::new(Amount::Fixed(1)),
                     },
                     position: LibraryPosition::Bottom,
-                },
+                }
+                .worded("Bottom of your library"),
             ]),
         ]),
     )

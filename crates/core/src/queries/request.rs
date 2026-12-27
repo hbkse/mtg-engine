@@ -6,6 +6,7 @@
 use super::costs::{CostChoice, CostChoiceKind, tappable_artifacts_and_creatures};
 use super::decision_words::cards;
 use super::decisions::{choice_labels, choice_order, pending_description};
+use super::stack::{StackItemView, asking};
 use crate::ability::EnterChoiceKind;
 use crate::action::{BlockDeclaration, GameAction};
 use crate::card::CardType;
@@ -36,6 +37,13 @@ pub struct Request {
     /// asks. Empty when it's about nothing in particular.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub about: Vec<ObjectId>,
+    /// The spell or ability that asks it, when it isn't on the stack: the
+    /// triggered ability being put there (rule 603.3), or what's resolving
+    /// (608.2). Its `index` is the place above every one that's there. What
+    /// it's from may be in another zone by now, or nowhere (603.7d): its
+    /// card and its words are here.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asker: Option<StackItemView>,
     /// Cards the player is looking at that aren't among the answers.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub looked: Vec<ObjectId>,
@@ -386,6 +394,7 @@ pub fn request(state: &GameState) -> Option<Request> {
         decided_by: Some(state.decides_for(decision.player())).filter(|p| *p != decision.player()),
         words: pending_description(state),
         about: about(state, decision),
+        asker: asking(state, Some(decision.player())),
         looked: looked(decision),
         so_far: so_far(decision),
         asked: asked_by(state, decision),
@@ -398,8 +407,8 @@ fn about(state: &GameState, decision: &Decision) -> Vec<ObjectId> {
     use EffectChoice as C;
     // What the resolving spell or ability is from.
     let resolving = || {
-        let paused = state.paused_resolution.as_ref();
-        paused.map(|p| p.ctx.source).into_iter().collect()
+        let asks = super::printed::what_asks(state);
+        asks.map(|a| a.source).into_iter().collect()
     };
     let objects: Vec<ObjectId> = match decision {
         D::Mulligan { .. }

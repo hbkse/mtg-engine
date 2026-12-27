@@ -3,9 +3,7 @@
 //! or costs rather than objects, players or words the decision lists
 //! itself.
 
-use super::describe::{
-    describe_card_option, describe_door_option, describe_option, describe_resolution_cost,
-};
+use super::describe::{describe_card_option, describe_door_option, describe_option};
 use crate::i18n::tr;
 use crate::ids::PlayerId;
 use crate::state::{Decision, DecisionDescription, EffectChoice, GameState};
@@ -105,7 +103,7 @@ fn effect_choice_labels(state: &GameState, choice: &EffectChoice) -> Vec<String>
         // Rule 118.12a: one label per cost, then declining.
         C::ChooseCost { options, .. } => options
             .iter()
-            .map(describe_resolution_cost)
+            .map(|cost| super::printed::cost(state, cost))
             .chain(std::iter::once(tr!("decision-label-dont-pay")))
             .collect(),
         C::NumberAmong { among, .. } => among

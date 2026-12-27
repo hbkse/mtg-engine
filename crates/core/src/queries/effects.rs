@@ -12,6 +12,7 @@ use super::describe::{
     capitalized, comma_list, counter_name, describe_ability, describe_cost, describe_effect,
     describe_filter, describe_filter_a, uncapitalized,
 };
+use super::printed;
 use super::view::{object_name, player_words};
 use crate::ability::{Ability, ProposedEvent, StaticAbility, Who};
 use crate::card::{CardType, OracleId};
@@ -20,7 +21,7 @@ use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
 use crate::mechanics::ring;
 use crate::player::Player;
-use crate::state::{DelayedAt, DelayedTrigger, Duration, EffectOrigin, GameState};
+use crate::state::{Decision, DelayedAt, DelayedTrigger, Duration, EffectOrigin, GameState};
 use crate::target::ControllerFilter;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -37,6 +38,10 @@ pub enum EffectViewKind {
     /// Rule 603.7: a delayed triggered ability that hasn't triggered yet
     /// ("at the beginning of the next end step, sacrifice it").
     DelayedTrigger,
+    /// Rule 603.3: a triggered ability that has triggered and waits to be
+    /// put on the stack, while another before it asks its modes or targets
+    /// or a spell or ability is still resolving.
+    WaitingTrigger,
     /// A designation a player has: the monarch (rule 726), the initiative
     /// (727), the city's blessing (702.131c), an enduring story (702.195b),
     /// their speed (702.179).
@@ -818,7 +823,7 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             d.origin.as_ref(),
             (d.source != ObjectId::NONE).then_some((d.source, d.source_name.as_str())),
         );
-        let text = origin_text(d.origin.as_ref()).unwrap_or_else(|| {
+        let text = printed::waiting(d).unwrap_or_else(|| {
             tr!(
                 "effects-delayed-text",
                 when = when.clone(),
@@ -844,6 +849,29 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             source_name,
             source,
             source_card,
+        });
+    }
+    // Rule 603.3: those that have, waiting to go on the stack, in the order
+    // they will; not the one that's being put there (`Request::asker`).
+    let being_put = matches!(
+        state.pending,
+        Some(Decision::TriggerTargets { spell: None, .. } | Decision::TriggerMode { .. })
+    );
+    for t in state.pending_triggers.iter().skip(being_put.into()) {
+        let source = (t.source != ObjectId::NONE).then_some((t.source, t.source_name.as_str()));
+        let origin = t.created_by.as_ref().map(|by| &by.origin);
+        let (source_name, source, source_card) = source_fields(state, origin, source);
+        out.push(EffectView {
+            when: Some(tr!("effects-when-triggered")),
+            source_name,
+            source,
+            source_card,
+            ..EffectView::new(
+                EffectViewKind::WaitingTrigger,
+                t.controller,
+                tr!("effects-label-waiting-trigger"),
+                super::stack::trigger_text(t),
+            )
         });
     }
     out.extend(state.players.iter().flat_map(|p| has(state, p)));

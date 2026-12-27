@@ -13,14 +13,16 @@ pub fn card() -> CardDefinition {
     CardDefinition::instant(RAZOR_BARRIER, "Razor Barrier", "{1}{W}").spell(
         vec![TargetSpec::permanent().you_control()],
         Effect::ChoiceOf(vec![
-            Effect::gain_ability(Objects::Target(0), protection_from_artifacts()),
+            Effect::gain_ability(Objects::Target(0), protection_from_artifacts())
+                .worded("Protection from artifacts"),
             Effect::seq(vec![
                 Effect::ChooseColor,
                 Effect::gain_ability(
                     Objects::Target(0),
                     Ability::ProtectionFrom(ObjectFilter::in_zone(FilterZone::Any).chosen_color()),
                 ),
-            ]),
+            ])
+            .worded("Protection from the color of your choice"),
         ]),
     )
 }

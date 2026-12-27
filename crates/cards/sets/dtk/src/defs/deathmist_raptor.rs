@@ -19,13 +19,13 @@ pub fn card() -> CardDefinition {
             vec![],
             Effect::Optional {
                 effect: Box::new(Effect::ChoiceOf(vec![
-                    Effect::put_onto_battlefield(Objects::This),
+                    Effect::put_onto_battlefield(Objects::This).worded("Face up"),
                     Effect::PutOntoBattlefieldFaceDown {
                         what: Objects::This,
                         face_down: FaceDown::Morph,
                         under: Some(PlayerRef::Controller),
                         tapped: false,
-                    },
+                    }.worded("Face down"),
                 ])),
             },
         )

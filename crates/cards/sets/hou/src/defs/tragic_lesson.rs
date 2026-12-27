@@ -23,8 +23,9 @@ pub fn card() -> CardDefinition {
                         )
                         .named("chosen"),
                         Effect::ReturnToHand(Objects::named("chosen")),
-                    ]),
-                    discard(1),
+                    ])
+                    .worded("Return a land you control to its owner's hand"),
+                    discard(1).worded("Discard a card"),
                 ]),
                 discard(1),
             ),

@@ -3927,6 +3927,13 @@ pub(crate) fn answer_enter_as_copy(
             if let Some(effect) = then {
                 let controller = obj.controller;
                 let source_name = obj.card.name.clone();
+                // Its own card says so, not the one it's now a copy of.
+                let own_card = obj.original_card.clone();
+                let mut origin = s.origin_of(object, None);
+                if let Some(own) = own_card {
+                    origin.name = own.name.clone();
+                    origin.oracle_id = own.oracle_id.clone();
+                }
                 s.log(msg!(
                     "log-reflexive-triggers",
                     source = Arg::name(source_name.clone())
@@ -3956,6 +3963,10 @@ pub(crate) fn answer_enter_as_copy(
                     ability_index: None,
                     ability_identity: None,
                     text: None,
+                    created_by: Some(Box::new(crate::state::CreatedBy {
+                        origin,
+                        when: crate::state::TriggersWhen::Reflexive,
+                    })),
                     modes: vec![],
                     modes_once: false,
                     modes_choose: 0,

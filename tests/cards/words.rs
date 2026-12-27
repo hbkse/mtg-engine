@@ -1322,3 +1322,235 @@ fn every_card_that_divides_says_what() {
     assert!(dividing > 50, "only {dividing} found");
     assert!(unnamed.is_empty(), "divide something unnamed: {unnamed:?}");
 }
+
+/// Rules 603.7 / 603.12: a delayed or reflexive triggered ability is told in
+/// its creator's sentence about it wherever a client shows it: waiting for
+/// its moment, waiting to go on the stack, asking its target and on the
+/// stack, with its creator's card, though that has left the stack.
+#[test]
+fn a_delayed_trigger_is_told_in_its_creators_words() {
+    use mtg_engine::queries::EffectViewKind as Kind;
+    const FISSURE: &str = "When that creature dies this turn, you earthbend 4.";
+    let s = Scenario::new()
+        .battlefield(P0, &[BEIFONGS_BOUNTY_HUNTERS, GRIZZLY_BEARS, SWAMP])
+        .hand(P0, &[FATAL_FISSURE, LIGHTNING_BOLT])
+        .mana(P0, ManaType::Black, 2)
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let swamp = s.find_on_battlefield(P0, &SWAMP).unwrap();
+    let bears = Target::Object(s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap());
+    let shown = |s: &GameState, kind: Kind| {
+        let view = queries::effects_view(s, Some(P0));
+        let found = view.into_iter().find(|v| v.kind == kind);
+        found.map(|v| (v.text, v.source_card))
+    };
+    let fissure = || Some((FISSURE.to_string(), Some(FATAL_FISSURE)));
+
+    let paid = Payment::from_pool;
+    let s = resolve_top(&cast(&s, P0, &FATAL_FISSURE, vec![bears], paid()));
+    assert_eq!(shown(&s, Kind::DelayedTrigger), fissure());
+
+    // Both abilities trigger as the creature dies, each asking its target.
+    let mut s = resolve_top(&cast(&s, P0, &LIGHTNING_BOLT, vec![bears], paid()));
+    let mut asked = vec![];
+    while let Some(request) = queries::request(&s) {
+        let asker = request.asker.expect("what asks is shown");
+        assert_eq!(asker.index, s.stack.len(), "on top of the stack");
+        let words = request.words.expect("the question");
+        assert_eq!(words.detail, asker.text, "the question has its words");
+        let other = shown(&s, Kind::WaitingTrigger);
+        // The other one is in sight until it's asked itself.
+        assert_eq!(other.is_some(), asked.is_empty());
+        if asker.card == Some(BEIFONGS_BOUNTY_HUNTERS) && asked.is_empty() {
+            assert_eq!(other, fissure());
+        }
+        if asker.card == Some(FATAL_FISSURE) {
+            assert_eq!(asker.text.as_deref(), Some(FISSURE));
+        }
+        asked.push(asker.card);
+        s = choose_targets(&s, P0, vec![Target::Object(swamp)]);
+    }
+    asked.sort();
+    let mut both = vec![Some(FATAL_FISSURE), Some(BEIFONGS_BOUNTY_HUNTERS)];
+    both.sort();
+    assert_eq!(asked, both);
+    let texts = queries::stack_view(&s, Some(P0)).into_iter();
+    assert!(texts.clone().any(|i| i.text.as_deref() == Some(FISSURE)));
+    assert_eq!(texts.count(), 2);
+
+    // A save has the words too.
+    let again: GameState = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+    assert_eq!(
+        queries::stack_view(&again, Some(P0)),
+        queries::stack_view(&s, Some(P0))
+    );
+}
+
+/// Rules 101.4 / 608.2: a question a spell asks each player in turn, before
+/// it does anything more, comes with the spell, and with its words for what
+/// one may do, for either player's view.
+#[test]
+fn a_question_asked_in_the_middle_comes_with_what_asks_it() {
+    let s = Scenario::new()
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .hand(P0, &[TURTLES_IN_TIME])
+        .mana(P0, ManaType::Blue, 7)
+        .build();
+    let mut s = resolve_top(&cast(
+        &s,
+        P0,
+        &TURTLES_IN_TIME,
+        vec![],
+        Payment::from_pool(),
+    ));
+    for player in [P0, P1] {
+        for viewer in [P0, P1] {
+            let request = queries::request_for(&s, Some(viewer)).expect("a question");
+            assert_eq!(request.player, player);
+            let asker = request.asker.expect("what asks it");
+            assert_eq!(asker.card, Some(TURTLES_IN_TIME));
+            let words = request.words.expect("its words").text;
+            assert_eq!(
+                words,
+                "Shuffle their hand and graveyard into their library, then each player who \
+                 does draws seven cards."
+            );
+        }
+        s = option(&s, player, 0);
+    }
+    assert_eq!(s.pending, None);
+    assert_eq!(s.asked_by, None, "nothing asks any more");
+}
+
+/// A part of a card's definition, by its key in the JSON, with the name of
+/// the card or face and the text of the ability it's in.
+struct Part {
+    key: String,
+    face: String,
+    text: Option<String>,
+    value: serde_json::Value,
+}
+
+/// The parts of `v` with one of these keys, however deep.
+fn parts(v: &serde_json::Value, keys: &[&str], face: &str, text: Option<&str>) -> Vec<Part> {
+    use serde_json::Value;
+    let mut out = vec![];
+    match v {
+        Value::Object(fields) => {
+            // A face, or a token's own definition.
+            let own = |key: &str| fields.get(key).and_then(Value::as_str);
+            let is_card = fields.contains_key("oracle_id");
+            let face = own("name").filter(|_| is_card).unwrap_or(face);
+            let text = own("text").or(text.filter(|_| !is_card));
+            for (key, value) in fields {
+                if keys.contains(&key.as_str()) {
+                    out.push(Part {
+                        key: key.clone(),
+                        face: face.to_string(),
+                        text: text.map(String::from),
+                        value: value.clone(),
+                    });
+                }
+                out.extend(parts(value, keys, face, text));
+            }
+        }
+        Value::Array(all) => out.extend(all.iter().flat_map(|v| parts(v, keys, face, text))),
+        _ => {}
+    }
+    out
+}
+
+/// Every card's definition as JSON, with its id and name.
+fn every_definition() -> impl Iterator<Item = (OracleId, String, serde_json::Value)> {
+    cards::implemented().into_iter().map(|(id, name)| {
+        let def = cards::card(&id).expect("an implemented card");
+        let json = definition_json(&def);
+        (id, name, json)
+    })
+}
+
+/// Rule 608.2d: each option of every "your choice of" on every card has
+/// words of its own, and no two of one choice the same.
+#[test]
+fn every_option_of_a_choice_has_its_own_words() {
+    use mtg_engine::queries::describe::{describe_option, in_full};
+    let mut wrong = vec![];
+    for (_, name, json) in every_definition() {
+        for choice in parts(&json, &["ChoiceOf"], &name, None) {
+            let options: Vec<Effect> = serde_json::from_value(choice.value).expect("options");
+            let labels: Vec<Option<String>> = options
+                .iter()
+                .map(|option| in_full(|| describe_option(option)))
+                .collect();
+            let distinct: BTreeSet<_> = labels.iter().collect();
+            if labels.contains(&None) || distinct.len() < labels.len() {
+                wrong.push(format!("{name}: {labels:?}"));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Rules 603.7 / 603.12 / 106.6: every triggered ability a spell or ability
+/// on any card creates has its creator's printed words
+/// (`queries::created_ability_text`), never the engine's for its steps.
+#[test]
+fn every_created_triggered_ability_has_printed_words() {
+    use mtg_engine::state::{CreatedBy, EffectOrigin, TriggersWhen};
+    let created = ["Delayed", "ReflexiveTrigger", "ReflexiveModalTrigger"];
+    let (mut checked, mut wrong) = (0, vec![]);
+    for (id, name, json) in every_definition() {
+        for part in parts(&json, &created, &name, None) {
+            let when = match part.key.as_str() {
+                "Delayed" => {
+                    let at = serde_json::from_value(part.value["at"].clone());
+                    TriggersWhen::Delayed(at.expect("when it triggers"))
+                }
+                _ => TriggersWhen::Reflexive,
+            };
+            let own_targets = part.value["targets"].as_array();
+            let by = CreatedBy {
+                origin: EffectOrigin {
+                    source: ObjectId::NONE,
+                    name: part.face,
+                    oracle_id: Some(id.clone()),
+                    text: part.text,
+                },
+                when,
+            };
+            checked += 1;
+            if queries::created_ability_text(&by, own_targets.is_some_and(|t| !t.is_empty()))
+                .is_none_or(|text| unreadable(&text).is_some())
+            {
+                wrong.push(format!("{name}: {:?}", by.when));
+            }
+        }
+    }
+    assert!(checked > 1000, "only {checked} found");
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Every ability of every card is told in full (`queries::abilities`): in
+/// the engine's words, or its card's where the engine has none.
+#[test]
+fn every_ability_of_every_card_is_told_in_full() {
+    // The combined back face of a meld pair is never in a hand (713.1b).
+    let all: Vec<OracleId> = cards::implemented()
+        .into_iter()
+        .map(|(id, _)| id)
+        .filter(|id| !cards::card(id).is_some_and(|c| c.is_meld_back_face()))
+        .collect();
+    let mut wrong = vec![];
+    for some in all.chunks(200) {
+        let s = Scenario::new().hand(P0, some).build();
+        for id in &s.player(P0).hand {
+            for ability in queries::abilities(&s, *id, None) {
+                if let Some(why) = unreadable(&ability.description) {
+                    let name = &s.object(*id).unwrap().card.name;
+                    wrong.push(format!("{name}: {:?} {why}", ability.description));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

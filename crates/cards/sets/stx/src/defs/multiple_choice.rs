@@ -44,8 +44,8 @@ pub fn card() -> CardDefinition {
                 Condition::Any(vec![x_is(2), x_four()]),
                 Effect::Optional {
                     effect: Box::new(Effect::ChoiceOf(vec![
-                        bounce(PlayerRef::Controller),
-                        bounce(PlayerRef::EachOpponent),
+                        bounce(PlayerRef::Controller).worded("You"),
+                        bounce(PlayerRef::EachOpponent).worded("Your opponent"),
                     ])),
                 },
             ),

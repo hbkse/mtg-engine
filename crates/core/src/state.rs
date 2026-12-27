@@ -1676,8 +1676,9 @@ fn is_one_play(n: &u32) -> bool {
 }
 
 /// The spell or ability whose instructions are being followed (rule
-/// 608.2), while they are: never part of a saved state.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// 608.2), while they are (`GameState::resolving`), or the one whose
+/// instructions ask the pending decision (`GameState::asked_by`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct Resolving {
     /// Its controller (rule 603.2: what caused an event).
     pub controller: PlayerId,
@@ -1693,12 +1694,18 @@ pub struct Resolving {
     pub targets: Vec<Target>,
     /// The ability's oracle text (`StackEntry::text`), for what it creates
     /// (`EffectOrigin::text`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
+    /// What created the ability (`StackEntry::created_by`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<Box<CreatedBy>>,
     /// Which of the source's abilities it is (`ResolutionContext::
     /// ability_index`): what kind of ability causes an event (702.29a).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ability_index: Option<usize>,
     /// The keyword it's a triggered ability of (`Condition::
     /// ResolvingTriggeredAbilityOf`), where a card asks for it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub triggered_keyword: Option<crate::ability::KeywordAbility>,
 }
 
@@ -2221,6 +2228,9 @@ pub struct ResolutionContext {
     /// library ..."); `None` for a spell or an ability without text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
+    /// What created the resolving ability (`StackEntry::created_by`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<Box<CreatedBy>>,
 }
 
 /// Rule 118.9: an alternative cost a static ability allows for a particular
@@ -3395,6 +3405,26 @@ pub struct EffectOrigin {
     pub text: Option<String>,
 }
 
+/// Rules 603.7 / 603.12 / 106.6: what created a delayed or reflexive
+/// triggered ability, and when that one triggers: its words are its
+/// creator's about it (`queries::printed`). For display.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct CreatedBy {
+    pub origin: EffectOrigin,
+    pub when: TriggersWhen,
+}
+
+/// When a triggered ability that a spell or ability created triggers.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub enum TriggersWhen {
+    /// Rule 603.7: at a later moment.
+    Delayed(DelayedAt),
+    /// Rule 603.12: "when you do", as it's created.
+    Reflexive,
+    /// Rule 106.6: as the mana its creator made is spent.
+    ManaSpent,
+}
+
 /// A triggered ability that has triggered but has not been put on the stack
 /// yet (rule 603.3).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
@@ -3470,6 +3500,10 @@ pub struct PendingTrigger {
     /// The ability's oracle text, carried onto the stack for display.
     #[serde(default)]
     pub text: Option<String>,
+    /// For a delayed or reflexive one, which has no text of its own: what
+    /// created it, carried onto the stack for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<Box<CreatedBy>>,
     /// Modes of a modal triggered ability; the chosen one replaces `effect`
     /// and `targets` as it is put on the stack.
     pub modes: Vec<crate::ability::SpellMode>,
@@ -3882,6 +3916,11 @@ pub struct GameState {
     /// from, or with none pending.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub under_way: Option<Box<ActionUnderWay>>,
+    /// The spell or ability whose instructions ask the pending decision, if
+    /// the action under way happens again with the answer (`paused_resolution`
+    /// has the one waiting there otherwise): for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asked_by: Option<Box<Resolving>>,
     /// Only while an `apply` call runs.
     #[serde(skip)]
     #[schemars(skip)]
@@ -4348,6 +4387,7 @@ impl GameState {
             surveilling: None,
             shield_divisions: vec![],
             under_way: None,
+            asked_by: None,
             asking: Asking::default(),
             arrivals: vec![],
             static_preventions: vec![],
@@ -7465,15 +7505,26 @@ impl GameState {
     /// creates (`EffectOrigin`); `None` outside a resolution.
     pub(crate) fn resolving_origin(&self) -> Option<EffectOrigin> {
         let r = self.resolving.as_ref()?;
+        // What a delayed or reflexive ability creates is in the words of
+        // what created it.
+        if let Some(by) = &r.created_by {
+            return Some(by.origin.clone());
+        }
+        Some(self.origin_of(r.source, r.text.clone()))
+    }
+
+    /// The object `id`, as it is or last existed, as the origin of what an
+    /// ability of it with this text creates (`None`: the card itself does).
+    pub(crate) fn origin_of(&self, id: ObjectId, text: Option<String>) -> EffectOrigin {
         let o = self
-            .object(r.source)
-            .or_else(|| self.last_known.get(&r.source).map(|o| &**o));
-        Some(EffectOrigin {
-            source: r.source,
-            name: o.map_or_else(|| self.name_of(r.source), |o| o.display_name().to_string()),
+            .object(id)
+            .or_else(|| self.last_known.get(&id).map(|o| &**o));
+        EffectOrigin {
+            source: id,
+            name: o.map_or_else(|| self.name_of(id), |o| o.display_name().to_string()),
             oracle_id: o.and_then(|o| o.card.oracle_id.clone()),
-            text: r.text.clone(),
-        })
+            text,
+        }
     }
 
     pub(crate) fn name_of(&self, id: ObjectId) -> String {

@@ -23,7 +23,8 @@ pub fn card() -> CardDefinition {
                         of: Objects::named("exiled"),
                         what: Quantity::ManaValue,
                     },
-                },
+                }
+                .worded("Deal damage to that creature equal to the exiled card's mana value"),
                 Effect::MayPlay {
                     what: Objects::named("exiled"),
                     choose: None,
@@ -31,7 +32,8 @@ pub fn card() -> CardDefinition {
                     free: false,
                     cast_only: false,
                     terms: Default::default(),
-                },
+                }
+                .worded("You may play that card until end of turn"),
             ]),
         ]),
     )

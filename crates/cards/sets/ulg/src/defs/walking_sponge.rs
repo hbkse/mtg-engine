@@ -18,5 +18,5 @@ pub fn card() -> CardDefinition {
     };
     CardDefinition::creature(WALKING_SPONGE, "Walking Sponge", "{1}{U}", &["Sponge"], 1, 1)
 // Rule 608.2d: chosen as it resolves.
-.with_ability(Ability::activated(vec![Cost::Tap], vec![TargetSpec::creature()], Effect::ChoiceOf(vec![loses(Keyword::Flying), loses(Keyword::FirstStrike), loses(Keyword::Trample)])).with_text("{T}: Target creature loses your choice of flying, first strike, or trample until end of turn."))
+.with_ability(Ability::activated(vec![Cost::Tap], vec![TargetSpec::creature()], Effect::ChoiceOf(vec![loses(Keyword::Flying).worded("Flying"), loses(Keyword::FirstStrike).worded("First strike"), loses(Keyword::Trample).worded("Trample")])).with_text("{T}: Target creature loses your choice of flying, first strike, or trample until end of turn."))
 }

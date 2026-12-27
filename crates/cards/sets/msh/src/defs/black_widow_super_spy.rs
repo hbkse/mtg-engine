@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
                     until: ExileUntil::Matching(ObjectFilter::card_in_exile().not_type(CardType::Land)),
                 }.named("exiled"),
                 Effect::ChoiceOf(vec![
-                    Effect::plus_one_counters_on_self(1),
+                    Effect::plus_one_counters_on_self(1).worded("Put a +1/+1 counter on Black Widow"),
                     Effect::MayPlay {
                         what: Objects::Matching(
                             ObjectFilter::card_in_exile()
@@ -43,7 +43,7 @@ pub fn card() -> CardDefinition {
                             any_mana: true,
                             ..Default::default()
                         },
-                    },
+                    }.worded("You may cast the exiled nonland card until end of turn"),
                 ]),
             ]),
         )

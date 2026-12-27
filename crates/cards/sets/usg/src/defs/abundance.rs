@@ -24,7 +24,10 @@ pub fn card() -> CardDefinition {
                 already_drawn: 0,
             },
             instead: Instead::Optional(Box::new(Instead::Effect(Box::new(Effect::ChoiceOf(
-                vec![reveal_until(lands), reveal_until(nonlands)],
+                vec![
+                    reveal_until(lands).worded("Land"),
+                    reveal_until(nonlands).worded("Nonland"),
+                ],
             ))))),
         },
     ))

@@ -14,7 +14,8 @@ pub fn card() -> CardDefinition {
             Effect::DiscardAtRandom {
                 player: PlayerRef::Target(0),
                 count: Amount::Fixed(2),
-            },
+            }
+            .worded("Discard two cards at random"),
         ),
     )
 }

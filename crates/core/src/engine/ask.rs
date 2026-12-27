@@ -73,6 +73,7 @@ pub(crate) fn ask<T>(
 fn as_shown(s: &GameState) -> GameState {
     GameState {
         asking: Asking::default(),
+        asked_by: s.resolving.clone().map(Box::new),
         resolving: None,
         casting_targets: None,
         playing_by: None,
@@ -325,6 +326,7 @@ pub(super) fn answered(
             pending: under_way.pending.clone(),
             priority: under_way.priority,
             under_way: None,
+            asked_by: None,
             ..state.clone()
         },
     };

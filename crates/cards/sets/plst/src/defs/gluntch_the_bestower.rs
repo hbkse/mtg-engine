@@ -43,8 +43,8 @@ pub fn card() -> CardDefinition {
                 Trigger::your_end_step(),
                 vec![],
                 Effect::ChoiceOf(vec![
-                    first_then(PlayerRef::Controller, PlayerRef::EachOpponent),
-                    first_then(PlayerRef::EachOpponent, PlayerRef::Controller),
+                    first_then(PlayerRef::Controller, PlayerRef::EachOpponent).worded("You put the +1/+1 counters, and your opponent draws a card"),
+                    first_then(PlayerRef::EachOpponent, PlayerRef::Controller).worded("Your opponent puts the +1/+1 counters, and you draw a card"),
                 ]),
             )
             .with_text("At the beginning of your end step, choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third player to create two Treasure tokens."),

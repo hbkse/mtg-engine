@@ -1552,6 +1552,7 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
         shield_divisions,
         // The question is `pending`.
         under_way: _,
+        asked_by: _,
         asking: _,
         arrivals,
         static_preventions,

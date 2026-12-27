@@ -65,8 +65,8 @@ use crate::name::Name;
 use crate::object::{AbilityIdentity, AttackTarget, GameObject, times_listed};
 use crate::stack::{StackEntry, StackSource, TargetedBy};
 use crate::state::{
-    Decision, DelayedAt, DelayedTrigger, GameState, HeldAbility, HeldTrigger, Outcome,
-    PendingTrigger, ResolutionContext, Roles,
+    CreatedBy, Decision, DelayedAt, DelayedTrigger, GameState, HeldAbility, HeldTrigger, Outcome,
+    PendingTrigger, ResolutionContext, Roles, TriggersWhen,
 };
 use crate::target::{ObjectFilter, Predicate, SourceRelation, Target, TargetFilter, TargetSpec};
 use crate::zone::Zone;
@@ -572,6 +572,7 @@ fn queue(
         modes_choose_amount: t.choose_amount.clone(),
         modes_chosen: vec![],
         text: t.text.clone(),
+        created_by: None,
         batch: None,
         x,
         group: group.or(each),
@@ -985,6 +986,12 @@ fn queue_delayed_trigger(s: &mut GameState, d: DelayedTrigger, riders: Riders) {
         target_chooser: None,
         source_transformations: d.source_transformations,
         text: None,
+        created_by: d.origin.map(|origin| {
+            Box::new(CreatedBy {
+                origin,
+                when: TriggersWhen::Delayed(d.at),
+            })
+        }),
         controller: d.controller,
         source: d.source,
         source_name: d.source_name,
@@ -1054,6 +1061,7 @@ fn queue_sourceless(
         target_chooser: None,
         source_transformations: None,
         text: Some(text.to_string()),
+        created_by: None,
         controller,
         source: ObjectId::NONE,
         source_name: name.to_string(),
@@ -1167,6 +1175,12 @@ pub(crate) fn queue_reflexive(
         target_chooser: None,
         source_transformations: None,
         text: None,
+        created_by: s.resolving_origin().map(|origin| {
+            Box::new(CreatedBy {
+                origin,
+                when: TriggersWhen::Reflexive,
+            })
+        }),
         controller: ctx.controller,
         source: ctx.source,
         source_name,
@@ -4141,6 +4155,7 @@ fn push(
         ability_index: trigger.ability_index,
         ability_identity: trigger.ability_identity,
         text: trigger.text,
+        created_by: trigger.created_by,
         trigger_batch: trigger.batch,
         ability_id: Some(ability_id),
         triggered: true,

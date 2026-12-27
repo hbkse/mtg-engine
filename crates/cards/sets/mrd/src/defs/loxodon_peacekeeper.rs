@@ -26,6 +26,6 @@ pub fn card() -> CardDefinition {
     give(PlayerRef::Controller),
     Effect::if_else(lower(PlayerRef::Controller, PlayerRef::EachOpponent), give(PlayerRef::EachOpponent),
         // Tied: you choose one of the two.
-        Effect::ChoiceOf(vec![give(PlayerRef::Controller), give(PlayerRef::EachOpponent)])),
+        Effect::ChoiceOf(vec![give(PlayerRef::Controller).worded("You gain control of this creature"), give(PlayerRef::EachOpponent).worded("Your opponent gains control of this creature")])),
 )).with_text("At the beginning of your upkeep, the player with the lowest life total gains control of this creature. If two or more players are tied for lowest life total, you choose one of them, and that player gains control of this creature."))
 }

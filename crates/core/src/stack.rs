@@ -98,6 +98,10 @@ pub struct StackEntry {
     /// (delayed triggers, tokens' abilities).
     #[serde(default)]
     pub text: Option<String>,
+    /// For a delayed or reflexive triggered ability: what created it, whose
+    /// words say what it does (`queries::printed`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<Box<crate::state::CreatedBy>>,
     /// Rule 201.5a: for an ability another object granted, that object.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub granted_by: Option<ObjectId>,

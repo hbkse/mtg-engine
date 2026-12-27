@@ -7,6 +7,8 @@
 //! filter is built from the inside out: its noun, then each modifier as a
 //! message wrapped around what's inside; `$count` (1 or 2) picks plural forms.
 
+use std::cell::Cell;
+
 use crate::ability::{Ability, ActivatedAbility, Cost, Keyword, Restriction, StaticAbility};
 use crate::card::{CardType, Supertype};
 use crate::effect::{
@@ -127,7 +129,10 @@ pub(crate) fn energy_symbols(n: u32) -> String {
 }
 
 /// A cost paid as an effect resolves, in words ("Get 5 poison counters").
-pub fn describe_resolution_cost(cost: &crate::effect::ResolutionCost) -> String {
+pub fn describe_resolution_cost(
+    cost: &crate::effect::ResolutionCost,
+    perform: &dyn Fn(&Effect) -> String,
+) -> String {
     if i18n::wordless() {
         return String::new();
     }
@@ -219,17 +224,20 @@ pub fn describe_resolution_cost(cost: &crate::effect::ResolutionCost) -> String 
         ),
         C::OneOf(options) => options
             .iter()
-            .map(describe_resolution_cost)
+            .map(|cost| describe_resolution_cost(cost, perform))
             .reduce(|first, second| tr!("resolution-either", first = first, second = second))
             .unwrap_or_default(),
         // Rule 702.24a: the cost, once for each.
-        C::Times { cost, .. } => tr!("resolution-times", cost = describe_resolution_cost(cost)),
+        C::Times { cost, .. } => tr!(
+            "resolution-times",
+            cost = describe_resolution_cost(cost, perform)
+        ),
         // Rule 118.1: the action.
-        C::Perform { effect, .. } => describe_effect(effect),
+        C::Perform { effect, .. } => perform(effect),
         // Rule 118.12: every part.
         C::All(parts) => parts
             .iter()
-            .map(describe_resolution_cost)
+            .map(|cost| describe_resolution_cost(cost, perform))
             .reduce(|first, second| tr!("resolution-both", first = first, second = second))
             .unwrap_or_default(),
     }
@@ -307,7 +315,7 @@ pub fn describe_option(e: &Effect) -> String {
             tr!("option-search", zones = comma_list(zones))
         }
         // "You may pay ... [up to N times]": the cost, or nothing.
-        Effect::PayOrElse { cost, .. } => describe_resolution_cost(cost),
+        Effect::PayOrElse { cost, .. } => describe_resolution_cost(cost, &describe_effect),
         Effect::Sequence(v) if v.is_empty() => tr!("option-nothing"),
         other => short(other),
     }
@@ -2011,7 +2019,14 @@ pub fn describe_ability(a: &Ability) -> String {
             "ability-spend-only-mana-from",
             sources = describe_filter_plural(f)
         ),
-        Ability::ProtectionFrom(_) => tr!("ability-protection-from"),
+        // Rule 702.16a: from what, where that has words.
+        Ability::ProtectionFrom(f) => match f.all.as_slice() {
+            [Predicate::Color(colors)] if colors.len() == 1 => tr!(
+                "ability-protection-from-quality",
+                quality = colors[0].to_string()
+            ),
+            _ => tr!("ability-protection-from"),
+        },
         Ability::ProtectionKeepingAuras { .. } | Ability::ProtectionKeepingAttached { .. } => {
             tr!("ability-protection-keeping-auras")
         }
@@ -3010,8 +3025,27 @@ pub fn describe_effect(e: &Effect) -> String {
                 }
             }
         }
-        _ => tr!("effect-other"),
+        _ => {
+            UNWORDED.set(true);
+            tr!("effect-other")
+        }
     }
+}
+
+thread_local! {
+    /// Whether an instruction [`describe_effect`] has no words for was
+    /// described since [`in_full`] began.
+    static UNWORDED: Cell<bool> = const { Cell::new(false) };
+}
+
+/// What `describe` puts in words, if it has words for every instruction in
+/// it. Otherwise the card's printed words say it (`queries::printed`), or
+/// the card gives them itself (`Effect::Worded`).
+pub fn in_full(describe: impl FnOnce() -> String) -> Option<String> {
+    let before = UNWORDED.replace(false);
+    let words = describe();
+    let unworded = UNWORDED.replace(before);
+    (!unworded).then_some(words)
 }
 
 /// "A Soldier token", "2 Soldier tokens".
@@ -3242,18 +3276,12 @@ pub fn options_list(options: &[usize]) -> String {
 }
 
 /// What "you may" asks (rules 603.5 / 608.2d), from the resolving
-/// ability's oracle text when it has one: the clause after its one "may"
-/// ("Search your library for a basic land card, reveal it, then shuffle and
-/// put that card on top."), or the whole text when it says "may" more than
-/// once or not at all; with no text, the effect in words ("Draw a card").
-pub fn optional_description(text: Option<&str>, effect: &Effect) -> String {
-    match text {
-        Some(text) => match may_clause(text) {
-            Some(clause) => i18n::card_text(&clause),
-            None => i18n::card_text(text),
-        },
-        None => short(effect),
-    }
+/// ability's oracle text: the clause after its one "may" ("Search your
+/// library for a basic land card, reveal it, then shuffle and put that card
+/// on top."), or the whole text when it says "may" more than once or not at
+/// all.
+pub fn optional_description(text: &str) -> String {
+    i18n::card_text(&may_clause(text).unwrap_or_else(|| text.to_string()))
 }
 
 /// The clause after the one "may" in `text` (reminder text in parentheses
@@ -3278,6 +3306,7 @@ pub fn may_clause(text: &str) -> Option<String> {
         return None;
     }
     let rest = &plain[at + " may ".len()..];
+    let rest = rest.lines().next().unwrap_or_default();
     let end = rest.find(". ").map_or(rest.len(), |i| i + 1);
     let clause = rest[..end].trim();
     let clause = if clause.ends_with('.') {
@@ -3305,10 +3334,16 @@ pub fn describe_decision(d: &crate::state::Decision) -> String {
         D::LegendRule { name, .. } => tr!("decision-named-legend-rule", name = Arg::name(name)),
         D::EffectChoice { choice, .. } | D::ReplacementEffectChoice { choice, .. } => {
             match choice {
-                C::Optional { text, effect } => tr!(
-                    "decision-named-choose-whether",
-                    what = optional_description(text.as_deref(), effect)
-                ),
+                C::Optional { text, effect } => {
+                    let what = match text {
+                        Some(text) => Some(optional_description(text)),
+                        None => in_full(|| short(effect)),
+                    };
+                    what.map_or_else(
+                        || tr!("decision-named-choose"),
+                        |what| tr!("decision-named-choose-whether", what = what),
+                    )
+                }
                 _ => tr!("decision-named-choose"),
             }
         }

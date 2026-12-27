@@ -398,6 +398,7 @@ impl ResolutionContext {
             this_found: entry.source_found,
             chosen_targets: entry.targets.clone(),
             text: entry.text.clone(),
+            created_by: entry.created_by.clone(),
             triggering_targets: entry.triggering_targets.clone(),
             ..ResolutionContext::new(entry.controller, source)
         }
@@ -466,7 +467,8 @@ fn run(
     }
 }
 
-fn resolving(ctx: &ResolutionContext) -> crate::state::Resolving {
+/// What `ctx` resolves.
+pub(crate) fn resolving(ctx: &ResolutionContext) -> crate::state::Resolving {
     crate::state::Resolving {
         controller: ctx.controller,
         source: ctx.source,
@@ -474,6 +476,7 @@ fn resolving(ctx: &ResolutionContext) -> crate::state::Resolving {
         triggered: ctx.triggered,
         targets: ctx.chosen_targets.clone(),
         text: ctx.text.clone(),
+        created_by: ctx.created_by.clone(),
         ability_index: ctx.ability_index,
         triggered_keyword: ctx.triggered_keyword,
     }

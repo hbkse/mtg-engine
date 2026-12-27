@@ -22,8 +22,9 @@ pub fn card() -> CardDefinition {
                     n: 1,
                 },
                 Effect::ChoiceOf(vec![
-                    Effect::ReturnToHand(Objects::named("found")),
-                    Effect::PutIntoGraveyard(Objects::named("found")),
+                    Effect::ReturnToHand(Objects::named("found")).worded("Put it into your hand"),
+                    Effect::PutIntoGraveyard(Objects::named("found"))
+                        .worded("Put it into your graveyard"),
                 ]),
             ),
         ]),

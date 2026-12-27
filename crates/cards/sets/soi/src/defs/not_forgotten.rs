@@ -15,11 +15,13 @@ pub fn card() -> CardDefinition {
                 Effect::PutIntoLibrary {
                     what: Objects::Target(0),
                     position: LibraryPosition::Top,
-                },
+                }
+                .worded("Top of its owner's library"),
                 Effect::PutIntoLibrary {
                     what: Objects::Target(0),
                     position: LibraryPosition::Bottom,
-                },
+                }
+                .worded("Bottom of its owner's library"),
             ]),
             Effect::create_tokens(token("soi", token_ids::SPIRIT_1_1_WHITE_FLYING), 1),
         ]),

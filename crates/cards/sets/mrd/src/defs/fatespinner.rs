@@ -34,9 +34,9 @@ pub fn card() -> CardDefinition {
     Effect::ChosenBy {
         chooser: PlayerRef::Triggering,
         effect: Box::new(Effect::ChoiceOf(vec![
-            skips(&[Step::Draw]),
-            skips(&[Step::PrecombatMain, Step::PostcombatMain]),
-            Effect::player_gets(PlayerRef::Triggering, StaticAbility::SkipCombatPhases { who: Who::You }),
+            skips(&[Step::Draw]).worded("Draw step"),
+            skips(&[Step::PrecombatMain, Step::PostcombatMain]).worded("Main phase"),
+            Effect::player_gets(PlayerRef::Triggering, StaticAbility::SkipCombatPhases { who: Who::You }).worded("Combat phase"),
         ])),
     },
 ).with_text("At the beginning of each opponent's upkeep, that player chooses draw step, main phase, or combat phase. The player skips each instance of the chosen step or phase this turn."))

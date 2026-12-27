@@ -164,6 +164,7 @@ impl ResolutionContext {
             process_from: None,
             process: None,
             text: None,
+            created_by: None,
         }
     }
 

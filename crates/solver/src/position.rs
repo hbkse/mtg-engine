@@ -816,7 +816,8 @@ fn may_be_creature(s: &GameState, o: &GameObject) -> bool {
 
 /// Fields of `GameState` left out of the main part: per-`apply` inputs and
 /// outputs, counters, and what `Builder` writes apart.
-const SKIPPED: [&str; 18] = [
+const SKIPPED: [&str; 19] = [
+    "asked_by",
     "log",
     "replacement_choices",
     "replacement_order",
@@ -1021,7 +1022,10 @@ impl<'a> Writer<'a> {
             | ("ActionUnderWay", "from" | "logged")
             | ("GameObject", "id" | "origin")
             | ("ContinuousEffect" | "DelayedTrigger", "origin")
-            | ("StackEntry" | "PendingTrigger", "source_name" | "text") => return Ok(()),
+            | ("StackEntry" | "PendingTrigger", "source_name" | "text")
+            | ("StackEntry" | "PendingTrigger" | "ResolutionContext", "created_by") => {
+                return Ok(());
+            }
             ("GameObject", "ability_resolutions_this_turn") if !self.keep.resolutions => {
                 return Ok(());
             }

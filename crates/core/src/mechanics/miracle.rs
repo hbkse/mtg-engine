@@ -183,6 +183,7 @@ less: 0,
         outer_roles: Default::default(),
         ability_index: None,
         ability_identity: None,
+        created_by: None,
         text: Some(format!(
             "When you reveal this card this way, you may cast it by paying {words} rather than its mana cost."
         )),

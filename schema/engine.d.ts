@@ -79,6 +79,8 @@ type GameState = {
   shield_divisions?: ShieldDivision[];
   /** The action that asks the pending decision, if it happens again with the answer (`engine::ask`); `None` for a decision the game goes on from, or with none pending. */
   under_way?: ActionUnderWay | null;
+  /** The spell or ability whose instructions ask the pending decision, if the action under way happens again with the answer (`paused_resolution` has the one waiting there otherwise): for display. */
+  asked_by?: Resolving | null;
   /** Rules 615.10 / 615.7 / 616.1: what the controllers of static prevention abilities chose about the damage being dealt at the same time (`Decision::OptionalPreventionChoice`, `Decision::PreventionDivisionChoice`), kept from the answer until that damage is dealt; empty otherwise. */
   static_preventions?: StaticPreventionChoice[];
   /** What the `apply` call that returned this state did, oldest first (its automatic passes included): one message per entry (`queries::log_text` has them in words). */
@@ -817,7 +819,7 @@ type StackItemView = {
   source_name?: string | null;
   /** A short title: the spell's name ("Copy of X" for a copy), "Ability of X", "Triggered ability of X". */
   label: string;
-  /** What the ability does: its printed text, else the effect in words. */
+  /** What the ability does: its printed text (a delayed or reflexive triggered ability's is in the text that created it), else the effect in words. */
   text?: string | null;
   /** Rule 707.10: a copy of a spell. */
   copy?: boolean;
@@ -2029,6 +2031,9 @@ type CounteredDestination =
 /** A craft ability's materials and cost (rule 702.167a). */
 type Craft = { materials: string, filter: ObjectFilter, together: Together[], cost: ManaCost };
 
+/** Rules 603.7 / 603.12 / 106.6: what created a delayed or reflexive triggered ability, and when that one triggers: its words are its creator's about it (`queries::printed`). */
+type CreatedBy = { origin: EffectOrigin, when: TriggersWhen };
+
 type CreatureType = string;
 
 /** Part of a creature's combat damage assignment (rule 510.1): `amount` damage to `target`, a creature it's blocked by or what it's attacking. */
@@ -3225,6 +3230,7 @@ type EffectViewKind =
   | "Emblem"  // Rule 114: an emblem in the command zone.
   | "Effect"  // Rules 113.1b / 611.2: a continuous effect on a player or on the game ("can't gain life for the rest of the game", "no maximum hand size", "skips their next turn").
   | "DelayedTrigger"  // Rule 603.7: a delayed triggered ability that hasn't triggered yet ("at the beginning of the next end step, sacrifice it").
+  | "WaitingTrigger"  // Rule 603.3: a triggered ability that has triggered and waits to be put on the stack, while another before it asks its modes or targets or a spell or ability is still resolving.
   | "Designation"  // A designation a player has: the monarch (rule 726), the initiative (727), the city's blessing (702.131c), an enduring story (702.195b), their speed (702.179).
   | "Counters"  // Rule 122.1: a kind of counter a player has, `EffectView::count` of them.
 
@@ -4800,6 +4806,8 @@ type PendingTrigger = {
   ability_identity?: AbilityIdentity | null;
   /** The ability's oracle text, carried onto the stack for display. */
   text?: string | null;
+  /** For a delayed or reflexive one, which has no text of its own: what created it, carried onto the stack for display. */
+  created_by?: CreatedBy | null;
   /** Modes of a modal triggered ability; the chosen one replaces `effect` and `targets` as it is put on the stack. */
   modes: SpellMode[];
   /** "Choose one that hasn't been chosen" (rule 700.2c). */
@@ -5482,6 +5490,8 @@ type Request = {
   words?: DecisionDescription | null;
   /** What it's about, to show with it: the permanent entering, the card put on the top or bottom, the source of the effect or ability that asks. */
   about?: ObjectId[];
+  /** The spell or ability that asks it, when it isn't on the stack: the triggered ability being put there (rule 603.3), or what's resolving (608.2). */
+  asker?: StackItemView | null;
   /** Cards the player is looking at that aren't among the answers. */
   looked?: ObjectId[];
   /** What this player's earlier answers to the same choice already took, one at a time: the cards found or revealed so far. */
@@ -5653,6 +5663,8 @@ type ResolutionContext = {
   this_found?: ObjectId | null;
   /** The resolving ability's oracle text (`StackEntry::text`), for the words a choice it asks is described in ("you may search your library ..."); `None` for a spell or an ability without text. */
   text?: string | null;
+  /** What created the resolving ability (`StackEntry::created_by`). */
+  created_by?: CreatedBy | null;
 };
 
 /** A cost a player may pay as an effect resolves (rule 118.12: "you may pay ... */
@@ -5683,6 +5695,28 @@ type ResolutionCost =
   | { CollectEvidence: { amount: Amount, and_exile?: Objects | null } }  // "You may collect evidence N" (rules 701.59a, 118.12): the payer exiles cards from their graveyard with total mana value N or greater (named in the payment, `AdditionalCost::CollectEvidence`); 701.59b: without enough mana value there it can't be paid.
   | { Times: { cost: ResolutionCost, times: Amount } }  // "Pay [cost] for each [N]" (rule 702.24a: cumulative upkeep's cost, once for each age counter): `cost` paid `times` times, computed as it's asked for (608.2h); each instance's choices are made separately (a hybrid symbol paid either way each time, a different card discarded each time), then all of it is paid or none (partial payments aren't allowed).
   | { Perform: { effect: Effect, payable?: Condition | null } }  // A cost that is an action (rules 118.1, 118.12: "an opponent gains 1 life", "add {R}", "flip a coin", "gain control of a land you don't control", "discard your hand", "return a land you control to its owner's hand"): paying it is doing `effect`, as this ability's effect, with the payer as `PlayerRef::ThatPlayer` ("unless its controller discards their hand"); it can be paid unless `payable` says otherwise (118.3: "a land you don't control" needs one; a hand can always be discarded, even an empty one).
+
+/** The spell or ability whose instructions are being followed (rule 608.2), while they are (`GameState::resolving`), or the one whose instructions ask the pending decision (`GameState::asked_by`). */
+type Resolving = {
+  /** Its controller (rule 603.2: what caused an event). */
+  controller: PlayerId;
+  /** The spell, or the ability's source. */
+  source: ObjectId;
+  /** It's a spell, not an ability (rule 112.1). */
+  spell: boolean;
+  /** It's a triggered ability (rule 603), delayed and reflexive ones included. */
+  triggered: boolean;
+  /** Rule 115.1: its targets as they were chosen: off the stack while it resolves (608.1), it still targets them. */
+  targets: Target[];
+  /** The ability's oracle text (`StackEntry::text`), for what it creates (`EffectOrigin::text`). */
+  text?: string | null;
+  /** What created the ability (`StackEntry::created_by`). */
+  created_by?: CreatedBy | null;
+  /** Which of the source's abilities it is (`ResolutionContext:: ability_index`): what kind of ability causes an event (702.29a). */
+  ability_index?: usize | null;
+  /** The keyword it's a triggered ability of (`Condition:: ResolvingTriggeredAbilityOf`), where a card asks for it. */
+  triggered_keyword?: KeywordAbility | null;
+};
 
 /** Where the unchosen looked-at cards go. */
 type RestDestination =
@@ -5973,6 +6007,8 @@ type StackEntry = {
   ability_identity?: AbilityIdentity | null;
   /** The ability's oracle text ("Prowess (Whenever you cast ...)"), for display. */
   text?: string | null;
+  /** For a delayed or reflexive triggered ability: what created it, whose words say what it does (`queries::printed`). */
+  created_by?: CreatedBy | null;
   /** Rule 201.5a: for an ability another object granted, that object. */
   granted_by?: ObjectId | null;
   /** Stack entries one player put on the stack at the same time, in an order that player may choose: triggered abilities (rules 101.4 / 603.3b) and copies created together (rule 707.10d: "in the order of their controller's choice"). */
@@ -6620,6 +6656,12 @@ type TriggeredAbility = {
   /** Rule 201.5a: the object whose effect granted this ability, which the ability's text may name ("you may sacrifice [the Equipment]": `ObjectFilter::granting_source`); set as it's granted. */
   granted_by?: ObjectId | null;
 };
+
+/** When a triggered ability that a spell or ability created triggers. */
+type TriggersWhen =
+  | { Delayed: DelayedAt }  // Rule 603.7: at a later moment.
+  | "Reflexive"  // Rule 603.12: "when you do", as it's created.
+  | "ManaSpent"  // Rule 106.6: as the mana its creator made is spent.
 
 type TurnState = {
   /** 1 for the first turn of the game. */

@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
                         Ability::ProtectionFrom(
                             ObjectFilter::in_zone(FilterZone::Any).with_type(CardType::Artifact),
                         ),
-                    ),
+                    ).worded("Protection from artifacts"),
                     Effect::seq(vec![
                         Effect::ChooseColor,
                         Effect::gain_ability(
@@ -37,7 +37,7 @@ pub fn card() -> CardDefinition {
                                 ObjectFilter::in_zone(FilterZone::Any).chosen_color(),
                             ),
                         ),
-                    ]),
+                    ]).worded("Protection from the color of your choice"),
                 ]),
             )
             .with_text("Sacrifice two lands: This creature gains protection from artifacts or from the color of your choice until end of turn."),

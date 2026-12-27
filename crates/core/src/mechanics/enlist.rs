@@ -188,6 +188,7 @@ fn linked_trigger(player: PlayerId, e: &EnlistDeclaration, source_name: String) 
         outer_roles: Default::default(),
         ability_index: None,
         ability_identity: None,
+        created_by: None,
         text: Some(
             "Enlist (When you do, this creature gets +X/+0 until end of turn, where X is the tapped creature's power.)"
                 .into(),

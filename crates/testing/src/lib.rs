@@ -1617,7 +1617,8 @@ pub fn to_next_turn(s: &GameState) -> GameState {
 /// description, a label, a log line, an error message), looks like Rust
 /// `Debug` output or is otherwise unreadable, or `None` when it reads as
 /// words: no `{ `, `::`, `Some(`, `PlayerId(`, `ObjectId(`, no CamelCase or
-/// snake_case identifier, no empty or space-led text.
+/// snake_case identifier, no empty or space-led text, and no stand-in for
+/// words the engine doesn't have (`effect-other`).
 pub fn unreadable(text: &str) -> Option<String> {
     for marker in [
         "{ ",
@@ -1636,6 +1637,9 @@ pub fn unreadable(text: &str) -> Option<String> {
     }
     if text.trim().is_empty() {
         return Some("is empty".into());
+    }
+    if text.to_lowercase().contains("what the card says") {
+        return Some("says nothing of what happens".into());
     }
     if text.starts_with(' ') || text.contains("  ") || text.contains(" ,") {
         return Some("has a missing word".into());
@@ -1795,7 +1799,8 @@ pub fn assert_log_from_catalog(what: &str, s: &GameState) {
 }
 
 /// The client-facing text of a state: its log and its pending decision
-/// (the decision's descriptions and `queries::choice_labels`), checked with
+/// (the decision's descriptions and `queries::choice_labels`), what asks it,
+/// the stack and the effects shown by the players, checked with
 /// `assert_readable`.
 pub fn assert_state_readable(what: &str, s: &GameState) {
     for line in mtg_engine::queries::log_text(s) {
@@ -1809,6 +1814,52 @@ pub fn assert_state_readable(what: &str, s: &GameState) {
         assert_readable(&format!("{what}: choice label"), &label);
     }
     assert_prompt_readable(what, s);
+    for item in mtg_engine::queries::stack_view(s, None) {
+        assert_item_readable(&format!("{what}: stack"), &item);
+    }
+    let asker = mtg_engine::queries::request(s).and_then(|r| r.asker);
+    if let Some(asker) = &asker {
+        assert_item_readable(&format!("{what}: asker"), asker);
+    }
+    // What a spell or ability asks is shown with it.
+    use mtg_engine::Decision as D;
+    let asks = matches!(
+        s.pending,
+        Some(
+            D::TriggerTargets { spell: None, .. } | D::TriggerMode { .. } | D::EffectChoice { .. }
+        )
+    );
+    assert!(
+        asker.is_some() || !asks,
+        "{what}: nothing asks {:?}",
+        s.pending
+    );
+    for effect in mtg_engine::queries::effects_view(s, None) {
+        let what = format!("{what}: effect {:?}", effect.label);
+        let words = [effect.when, effect.duration, effect.source_name];
+        for text in words.into_iter().flatten().chain([effect.label]) {
+            assert_readable(&what, &text);
+        }
+        // Some do nothing by themselves (energy) and have no text.
+        if !effect.text.is_empty() {
+            assert_readable(&what, &effect.text);
+        }
+    }
+}
+
+/// A spell's or ability's words on the stack: an ability says what it does.
+fn assert_item_readable(what: &str, item: &mtg_engine::queries::StackItemView) {
+    let what = format!("{what} {:?}", item.label);
+    assert_readable(&what, &item.label);
+    if item.kind != mtg_engine::queries::StackItemKind::Spell {
+        assert!(item.text.is_some(), "{what}: an ability without text");
+    }
+    for text in item.text.iter().chain(&item.source_name) {
+        assert_readable(&what, text);
+    }
+    for target in &item.targets {
+        assert_readable(&what, &target.label);
+    }
 }
 
 /// The pending decision has its description in words

@@ -23,7 +23,10 @@ pub fn card() -> CardDefinition {
             vec![TargetSpec::object(
                 ObjectFilter::permanent().with_type(CardType::Land),
             )],
-            Effect::ChoiceOf(vec![becomes("Plains"), becomes("Island")]),
+            Effect::ChoiceOf(vec![
+                becomes("Plains").worded("Plains"),
+                becomes("Island").worded("Island"),
+            ]),
         )
         .with_text("{T}: Target land becomes a Plains or an Island until end of turn."),
     )

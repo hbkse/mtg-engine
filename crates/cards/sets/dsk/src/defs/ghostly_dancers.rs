@@ -35,11 +35,11 @@ pub fn card() -> CardDefinition {
                 destination: CardDestination::Hand,
                 rest: RestDestination::Stay,
                 together: vec![],
-            },
+            }.worded("Return an enchantment card from your graveyard to your hand"),
             // Rule 709.5f: a locked door of any Room you control.
             Effect::unlock_door(Objects::Matching(
                 ObjectFilter::permanent().subtype("Room").you_control(),
-            )),
+            )).worded("Unlock a locked door of a Room you control"),
         ]))
         .with_text("When this creature enters, return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control."),
     )

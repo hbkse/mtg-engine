@@ -40,8 +40,8 @@ pub fn card() -> CardDefinition {
             plus_one_counter(Objects::named("chosen")),
             // Rule 608.2d: chosen as it resolves, after the counter.
             Effect::ChoiceOf(vec![
-                return_each(is_odd()),
-                return_each(Condition::Not(Box::new(is_odd()))),
+                return_each(is_odd()).worded("Odd"),
+                return_each(Condition::Not(Box::new(is_odd()))).worded("Even"),
             ]),
         ]),
     )

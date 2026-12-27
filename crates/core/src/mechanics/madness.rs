@@ -161,6 +161,7 @@ less: 0,
             outer_roles: Default::default(),
             ability_index: None,
             ability_identity: None,
+            created_by: None,
             text: Some(format!(
                 "When this card is exiled this way, its owner may cast it by paying {cost_words} rather than paying its mana cost. If that player doesn't, they put this card into their graveyard."
             )),

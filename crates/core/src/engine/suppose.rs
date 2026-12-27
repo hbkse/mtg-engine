@@ -88,6 +88,7 @@ fn about_to_resolve(s: &GameState, spell: ObjectId) -> Option<GameState> {
     let mut now = GameState {
         asking: Default::default(),
         under_way: None,
+        asked_by: None,
         pending: None,
         resolving: None,
         paused_resolution: None,

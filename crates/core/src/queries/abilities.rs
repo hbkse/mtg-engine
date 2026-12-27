@@ -182,6 +182,7 @@ impl AbilityInfo {
                 self.label = without_reminder(&i18n::card_text(first));
                 self.cost_label = without_reminder(first)
                     .split_once(':')
+                    .filter(|_| self.kind != AbilityKind::Spell)
                     .map(|(cost, _)| cost.trim())
                     .filter(|c| !c.is_empty())
                     .map(i18n::card_text);
@@ -310,10 +311,11 @@ fn listed(
                 Some(x) if x.mana_ability => combination_count(state, controller, id, x, announced),
                 _ => 0,
             };
+            let printed = super::printed::instead_of_words(state, id, a);
             AbilityInfo {
                 index,
                 kind,
-                description: describe_ability(a),
+                description: printed.map_or_else(|| describe_ability(a), i18n::card_text),
                 mana_ability,
                 targets,
                 mana_options: match &form {
@@ -404,7 +406,7 @@ fn listed(
                 mana_prompt: None,
             }
             .labelled(
-                english_text(a),
+                english_text(a).or(printed),
                 match a {
                     Ability::Activated(x) => &x.costs,
                     _ => &[],
