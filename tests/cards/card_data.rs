@@ -317,6 +317,43 @@ fn implemented_cards_match_scryfall_data() {
     }
 }
 
+/// The picture a client shows of a card (`cards::display_json`) has the name
+/// everything else calls it by, in English, when some printing in the data
+/// does, whatever name a drop or a crossover prints on others.
+#[test]
+fn shown_cards_have_their_own_names_on_them() {
+    let shown: serde_json::Value = serde_json::from_str(cards::display_json()).unwrap();
+    let mut own: std::collections::HashMap<String, bool> = Default::default();
+    let mut has_own: std::collections::HashSet<String> = Default::default();
+    for entry in std::fs::read_dir("data/sets").unwrap() {
+        let text = std::fs::read_to_string(entry.unwrap().path()).unwrap();
+        for c in serde_json::from_str::<Vec<serde_json::Value>>(&text).unwrap() {
+            let mut names = vec![&c];
+            names.extend(c["card_faces"].as_array().into_iter().flatten());
+            let is_own = c["lang"] == "en"
+                && names.iter().all(|f| {
+                    [&f["printed_name"], &f["flavor_name"]]
+                        .into_iter()
+                        .all(|n| n.is_null() || *n == f["name"])
+                });
+            own.insert(c["id"].as_str().unwrap().to_string(), is_own);
+            if is_own {
+                has_own.insert(c["oracle_id"].as_str().unwrap().to_string());
+            }
+        }
+    }
+    let wrong: Vec<&str> = shown["cards"]
+        .as_object()
+        .unwrap()
+        .iter()
+        .filter(|(id, card)| has_own.contains(*id) && !own[card["scryfall"].as_str().unwrap()])
+        .map(|(_, card)| card["name"].as_str().unwrap())
+        .collect();
+    assert!(wrong.is_empty(), "shown under another name: {wrong:?}");
+    let baldin = &shown["cards"]["14493624-fdc7-4630-9b1e-f35668651108"];
+    assert_eq!(baldin["sets"][0], "tdc", "Baldin, Century Herdmaster");
+}
+
 /// What clients show of a token (`cards::display_json`) has the name the
 /// engine gives it, each face's of a double-faced one (rules 111.4, 111.10i).
 #[test]

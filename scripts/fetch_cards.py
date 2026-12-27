@@ -70,7 +70,7 @@ TOKEN_DIR = "data/tokens"
 API = "https://api.scryfall.com/cards/search?"
 HEADERS = {"User-Agent": "card-data-fetch/1.0", "Accept": "application/json"}
 KEEP = [
-    "oracle_id", "id", "lang", "name", "collector_number", "mana_cost", "cmc", "type_line", "oracle_text",
+    "oracle_id", "id", "lang", "name", "printed_name", "flavor_name", "collector_number", "mana_cost", "cmc", "type_line", "oracle_text",
     "power", "toughness", "loyalty", "defense", "colors", "color_identity",
     "keywords", "rarity", "layout", "card_faces", "produced_mana",
 ]

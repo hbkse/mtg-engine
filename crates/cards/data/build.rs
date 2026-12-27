@@ -230,6 +230,19 @@ fn token_name(name: &str, type_line: &str) -> String {
         .join(" // ")
 }
 
+/// Whether a printing shows the card in English and under its own name, not
+/// one the drop or crossover it's in gives it ("E. Honda, Sumo Champion" for
+/// Baldin, Century Herdmaster), which nothing else calls it by.
+fn own_name(c: &Value) -> bool {
+    let faces = c["card_faces"].as_array().into_iter().flatten();
+    str_field(c, "lang") == "en"
+        && std::iter::once(c).chain(faces).all(|f| {
+            ["printed_name", "flavor_name"]
+                .iter()
+                .all(|k| f[*k].is_null() || f[*k] == f["name"])
+        })
+}
+
 /// `display.json` (`cards::display_json`): what a client shows of every card
 /// and token in the data, which the rules definitions don't carry (Oracle
 /// text, type line, rarity, the Scryfall id of the default image):
@@ -252,7 +265,9 @@ fn token_name(name: &str, type_line: &str) -> String {
 /// second half of a flip pair of tokens printed on one card, the image
 /// upside down; `faces` as a card's, for a double-faced token). A card's or
 /// token's default printing is
-/// its first in the data (by file name, then file order); a state naming a
+/// its first in the data (by file name, then file order), a card's one that
+/// shows the card in English under its own name (`own_name`) if there is one;
+/// a state naming a
 /// printing (`CardDefinition::printing`) shows that one instead. Display
 /// only: nothing in the engine reads it.
 fn display_data(sets_dir: &Path, tokens_dir: &Path) -> String {
@@ -281,8 +296,11 @@ fn display_data(sets_dir: &Path, tokens_dir: &Path) -> String {
     };
     let mut sets = Map::new();
     let mut cards = Map::new();
-    for file in json_files(sets_dir) {
-        for c in &file {
+    let set_files = json_files(sets_dir);
+    // The printings that show another name come last, so that a card has one
+    // of them as its default only when it has no other.
+    for own in [true, false] {
+        for c in set_files.iter().flatten().filter(|c| own_name(c) == own) {
             let set = str_field(c, "set");
             sets.insert(set.to_string(), json!(str_field(c, "set_name")));
             let id = str_field(c, "oracle_id");
