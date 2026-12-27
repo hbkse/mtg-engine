@@ -125,7 +125,13 @@ fn sentences(text: &str) -> Vec<Sentence> {
         let mut cuts = vec![];
         for (at, c) in paragraph.char_indices() {
             match c {
-                '(' if !quoted => depth += 1,
+                '(' if !quoted => {
+                    if depth == 0 && !paragraph[start..at].trim().is_empty() {
+                        cuts.push((start, at));
+                        start = at;
+                    }
+                    depth += 1;
+                }
                 ')' if !quoted => depth = depth.saturating_sub(1),
                 '"' => quoted = !quoted,
                 _ => {}
@@ -579,11 +585,17 @@ pub(crate) fn words_of(state: &GameState, asks: &Resolving) -> Option<String> {
     if !asks.spell {
         return None;
     }
-    let spell = state
-        .object(asks.source)
-        .or_else(|| state.last_known.get(&asks.source).map(|o| &**o))
+    card_words(state, asks.source)
+}
+
+/// The printed words of the card of the object `id` (as it is or last
+/// existed), unless it's face down (rule 708.2).
+pub(crate) fn card_words(state: &GameState, id: ObjectId) -> Option<String> {
+    let object = state
+        .object(id)
+        .or_else(|| state.last_known.get(&id).map(|o| &**o))
         .filter(|o| !o.face_down)?;
-    let text = faces_of(spell.card.oracle_id.as_ref()?, &spell.card.name);
+    let text = faces_of(object.card.oracle_id.as_ref()?, &object.card.name);
     text.first().map(|t| t.to_string())
 }
 
@@ -591,9 +603,7 @@ pub(crate) fn words_of(state: &GameState, asks: &Resolving) -> Option<String> {
 /// the card whose replacement effect is followed (rule 614.1a).
 fn asking(state: &GameState) -> Option<String> {
     if let Some(Decision::ReplacementEffectChoice { source, .. }) = &state.pending {
-        let card = &state.object(*source)?.card;
-        let text = faces_of(card.oracle_id.as_ref()?, &card.name);
-        return text.first().map(|t| t.to_string());
+        return card_words(state, *source);
     }
     words_of(state, &*what_asks(state)?)
 }

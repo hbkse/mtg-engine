@@ -7,7 +7,7 @@
 //! Every word is a message of the catalog (`i18n`, `en/view.ftl`), or a
 //! card's own (`i18n::card_name`, `i18n::card_text`).
 
-use super::describe::short;
+use super::describe::{about_it, short};
 use super::printed;
 use super::view::{object_name, player_words};
 use crate::card::OracleId;
@@ -15,7 +15,7 @@ use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
 use crate::mechanics::ring;
 use crate::stack::{StackEntry, StackSource};
-use crate::state::{Decision, GameState, PendingTrigger};
+use crate::state::{Decision, EffectChoice, GameState, PendingTrigger};
 use crate::target::Target;
 use crate::zone::Zone;
 use schemars::JsonSchema;
@@ -163,22 +163,47 @@ struct AbilityShown<'a> {
     text: Option<String>,
 }
 
+/// The short title of an ability of `source` (its name), `None` for one with
+/// no source.
+fn ability_of(source: Option<String>, triggered: bool) -> String {
+    match (source, triggered) {
+        (Some(n), false) => tr!("view-stack-activated", source = n),
+        (Some(n), true) => tr!("view-stack-triggered", source = n),
+        (None, _) => tr!("view-stack-ability"),
+    }
+}
+
+/// The short title of the ability `e` on the stack.
+pub(super) fn ability_label(state: &GameState, e: &StackEntry) -> String {
+    let source = match &e.source {
+        StackSource::Ability {
+            source,
+            source_name,
+            ..
+        } => source_label(state, *source, source_name),
+        StackSource::Spell(_) => None,
+    };
+    ability_of(source, e.triggered)
+}
+
+/// The name of an ability's `source`, once called `name`: `None` for no
+/// source.
+fn source_label(state: &GameState, source: ObjectId, name: &str) -> Option<String> {
+    (source != ObjectId::NONE).then(|| {
+        if known(state, source) {
+            object_name(state, source)
+        } else {
+            i18n::card_name(name)
+        }
+    })
+}
+
 impl AbilityShown<'_> {
     /// `index`: its place on the stack.
     fn view(self, state: &GameState, index: usize, targets: Vec<StackTargetView>) -> StackItemView {
         let has_source = self.source != ObjectId::NONE;
-        let name = has_source.then(|| {
-            if known(state, self.source) {
-                object_name(state, self.source)
-            } else {
-                i18n::card_name(self.source_name)
-            }
-        });
-        let label = match (&name, self.triggered) {
-            (Some(n), false) => tr!("view-stack-activated", source = n.clone()),
-            (Some(n), true) => tr!("view-stack-triggered", source = n.clone()),
-            (None, _) => tr!("view-stack-ability"),
-        };
+        let name = source_label(state, self.source, self.source_name);
+        let label = ability_of(name.clone(), self.triggered);
         StackItemView {
             index,
             kind: if self.triggered {
@@ -224,7 +249,7 @@ fn item(
                     e.created_by.as_deref(),
                     !e.target_specs.is_empty(),
                 )
-                .unwrap_or_else(|| short(effect)),
+                .unwrap_or_else(|| about_it(!e.target_specs.is_empty(), || short(effect))),
             ),
         }
         .view(state, index, targets),
@@ -262,6 +287,22 @@ pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<Stac
             };
             Some(shown.view(state, index, vec![]))
         }
+        // Rule 614.1a: a static ability's replacement effect asks, and nothing
+        // is resolving on its account.
+        Decision::EffectChoice {
+            player,
+            choice: EffectChoice::ApplyReplacement { source, .. },
+        } => {
+            let shown = AbilityShown {
+                triggered: false,
+                object: None,
+                controller: *player,
+                source: *source,
+                source_name: &state.name_of(*source),
+                text: printed::card_words(state, *source).map(|text| i18n::card_text(&text)),
+            };
+            Some(shown.view(state, index, vec![]))
+        }
         Decision::EffectChoice { .. } | Decision::DiceRolled { .. } => {
             let asks = printed::what_asks(state)?;
             let targets = targets_in_words(state, viewer, asks.targets.iter());
@@ -274,7 +315,9 @@ pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<Stac
                 controller: asks.controller,
                 source: asks.source,
                 source_name: &state.name_of(asks.source),
-                text: printed::words_of(state, &asks).map(|text| i18n::card_text(&text)),
+                text: printed::words_of(state, &asks)
+                    .or_else(|| printed::card_words(state, asks.source))
+                    .map(|text| i18n::card_text(&text)),
             };
             Some(shown.view(state, index, targets))
         }
@@ -289,5 +332,5 @@ pub(super) fn trigger_text(t: &PendingTrigger) -> String {
         t.created_by.as_deref(),
         !t.targets.is_empty(),
     )
-    .unwrap_or_else(|| short(&t.effect))
+    .unwrap_or_else(|| about_it(!t.targets.is_empty(), || short(&t.effect)))
 }

@@ -328,7 +328,7 @@ filter-with-no-counters = { $count ->
    *[other] { $noun } with no counters on them
 }
 filter-with-counter-kind = { $count ->
-    [one] { $noun } with a { $counter } counter on it
+    [one] { $noun } with { AN($counter) } counter on it
    *[other] { $noun } with { $counter } counters on them
 }
 # Rule 122.1; $min is the least number of counters of that kind.
@@ -377,12 +377,8 @@ filter-this = this
 filter-attached = the attached permanent
 filter-another = another { $phrase }
 filter-other = other { $phrase }
-# One object, with an indefinite article; $vowel says whether the phrase
-# starts with a vowel sound ("an artifact").
-article-a = { $vowel ->
-    [yes] an { $phrase }
-   *[no] a { $phrase }
-}
+# One object, with an indefinite article ("an artifact").
+article-a = { AN($phrase) }
 
 ## Targets (rule 115).
 
@@ -418,8 +414,8 @@ target-activated-or-triggered-ability = { $count ->
     [one] activated or triggered ability
    *[other] activated or triggered abilities
 }
-target-of-source = { $noun } of a { $source }
-target-from-source = { $noun } from a { $source } source
+target-of-source = { $noun } of { AN($source) }
+target-from-source = { $noun } from { AN($source) } source
 target-single-target = { $noun } with a single target
 target-with-targets = { $noun } with one or more targets
 target-that-targets = { $noun } that targets { $objects }
@@ -903,7 +899,7 @@ counter-reprieve = reprieve
 counter-feeding = feeding
 # "a +1/+1 counter", "2 charge counters"; $counter is the kind's name.
 counters = { $count ->
-    [one] a { $counter } counter
+    [one] { AN($counter) } counter
    *[other] { $count } { $counter } counters
 }
 
@@ -995,7 +991,9 @@ ability-additional-cost = Additional cost
 ability-flashback-additional-cost = Flashback
 ability-affinity = Affinity
 ability-costs-less = Costs less
-ability-hexproof-from = Hexproof from
+# $quality: "white", "artifacts".
+ability-hexproof-from = Hexproof from { $quality }
+ability-hexproof-from-unsaid = Hexproof from some sources
 ability-hexproof-from-abilities = Hexproof from activated and triggered abilities
 ability-costs-less-by = Costs less
 ability-costs-more-by = Costs more
@@ -1006,8 +1004,13 @@ ability-flash-if-paying = Flash
 ability-spend-only-color-on-x = Spend only colored mana on X
 ability-spend-only-mana-from = Spend only mana produced by { $sources } to cast this spell
 ability-cant-spend-mana = You can't spend mana to cast this spell
-ability-protection-from = Protection
-ability-protection-from-quality = Protection from { $quality }
+ability-protection-from = Protection from { $quality }
+ability-protection-from-unsaid = Protection
+# What protection or hexproof is from: "red and from blue".
+quality-and-from = { $first } and from { $rest }
+quality-everything = everything
+quality-multicolored = multicolored
+quality-monocolored = monocolored
 ability-protection-keeping-auras = Protection
 ability-cast-from-graveyard-with-costs = Cast from your graveyard
 ability-cast-from-graveyard-if = Cast from your graveyard
@@ -1102,6 +1105,7 @@ effect-adapt = adapt { $amount }
 effect-next-adapt-ignores-counters = the next time { $what } adapts this turn, it adapts as though it had no +1/+1 counters on it
 effect-destroy = destroy { $what }
 effect-exile = exile { $what }
+effect-warp-exile = exile { $what }, and its owner may cast it from exile on a later turn
 effect-sacrifice-you = sacrifice { $what }
 effect-sacrifice = { $player } sacrifices { $what }
 effect-controller-sacrifices = its controller sacrifices { $what }
@@ -1143,10 +1147,7 @@ effect-loses-all-abilities = { $what } loses all abilities
 effect-put-counters = put { $counters } on { $what }
 effect-remove-counters = remove { $counters } from { $what }
 effect-tokens = { $count ->
-    [one] { $vowel ->
-        [yes] an { $token } token
-       *[no] a { $token } token
-    }
+    [one] { AN($token) } token
    *[other] { $count } { $token } tokens
 }
 effect-create = create { $tokens }

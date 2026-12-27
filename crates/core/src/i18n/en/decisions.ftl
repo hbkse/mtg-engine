@@ -178,9 +178,9 @@ decision-label-keep-results = { $count ->
    *[other] Keep the results
   }
 decision-label-ignore-roll = Ignore the { $result }
-decision-label-reroll = Reroll a { $result }
+decision-label-reroll = Reroll { AN($result) }
 # $from is the die's result now, $to what it becomes.
-decision-label-change-result = { $card }: make the { $from } a { $to }
+decision-label-change-result = { $card }: make the { $from } { AN($to) }
 decision-label-exchange-with-power = { $card }: exchange the { $from } with its base power, { $to }
 decision-label-exchange-with-toughness = { $card }: exchange the { $from } with its base toughness, { $to }
 decision-choose-sector = Choose a sector for { $creature }

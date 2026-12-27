@@ -9,8 +9,8 @@
 //! `i18n::card_text`).
 
 use super::describe::{
-    capitalized, comma_list, counter_name, describe_ability, describe_cost, describe_effect,
-    describe_filter, describe_filter_a, uncapitalized,
+    about_it, capitalized, comma_list, counter_name, describe_ability, describe_cost,
+    describe_effect, describe_filter, describe_filter_a, uncapitalized,
 };
 use super::printed;
 use super::view::{object_name, player_words};
@@ -815,7 +815,7 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             tr!(
                 "effects-delayed-text",
                 when = when.clone(),
-                effect = describe_effect(&d.effect)
+                effect = about_it(!d.target_specs.is_empty(), || describe_effect(&d.effect))
             )
         });
         let about = match &d.at {

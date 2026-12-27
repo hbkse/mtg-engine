@@ -7490,6 +7490,11 @@ impl GameState {
         self.last_known
             .get(&id)
             .map(|o| o.name_arg())
+            .or_else(|| {
+                // Rule 113.1c: an ability on the stack.
+                let ability = self.stack.iter().find(|e| e.ability_id == Some(id))?;
+                Some(self.entry_name(ability))
+            })
             .unwrap_or_else(|| crate::i18n::Arg::Text(format!("{id}")))
     }
 

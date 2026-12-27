@@ -174,6 +174,18 @@ fn first_line(text: &str) -> &str {
         .unwrap_or_default()
 }
 
+/// What an ability's `text` has before its colon (rule 602.1a): not before
+/// that of an ability it quotes ("create a token with \"{T}: ...\"").
+fn cost_of(text: &str) -> Option<&str> {
+    let mut quoted = false;
+    let colon = text.char_indices().find(|(_, c)| {
+        quoted ^= *c == '"';
+        *c == ':' && !quoted
+    });
+    let cost = text[..colon?.0].trim();
+    (!cost.is_empty()).then_some(cost)
+}
+
 impl AbilityInfo {
     /// Fills the labels from the rest (`label`, `cost_label`, ...);
     /// `english_text` is the card's oracle text for it (`text` is that, as
@@ -190,11 +202,8 @@ impl AbilityInfo {
                 // shows the first.
                 let first = first_line(full);
                 self.label = without_reminder(&i18n::card_text(first));
-                self.cost_label = without_reminder(first)
-                    .split_once(':')
+                self.cost_label = cost_of(&without_reminder(first))
                     .filter(|_| self.kind != AbilityKind::Spell)
-                    .map(|(cost, _)| cost.trim())
-                    .filter(|c| !c.is_empty())
                     .map(i18n::card_text);
             }
             None => {

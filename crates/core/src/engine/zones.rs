@@ -5333,7 +5333,7 @@ fn create_token_carrying(
     s.log(msg!(
         "log-creates-token",
         player = s.player_arg(controller),
-        token = Arg::name(token.name.clone()),
+        token = crate::i18n::token_kind(&token),
         id = id.to_string()
     ));
     if let Some(host) = attach {

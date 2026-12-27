@@ -1347,6 +1347,8 @@ fn an_optional_replacement_makes_token_copies_instead() {
             ..
         })
     ));
+    let asker = mtg_engine::queries::request(&s).unwrap().asker;
+    assert_eq!(asker.unwrap().source_name.as_deref(), Some("Test Mirror"));
     let s = option(&s, P0, 1);
     assert_eq!(tokens_named(&s, "Bear Cub"), 2);
     assert_eq!(tokens_named(&s, "Soldier Token"), 0);

@@ -17,9 +17,9 @@
 //!
 //! A message's values ([`Arg`]) are numbers, words already rendered, card
 //! names and text and other messages. Fluent selectors pick plural forms and
-//! variants from them, so a string a client shows is always one whole
-//! message: never two side by side, never a message with words added around
-//! it in code.
+//! variants from them, and `AN($x)` puts "a" or "an" before one, so a string
+//! a client shows is always one whole message: never two side by side, never a
+//! message with words added around it in code.
 //!
 //! [`marking_words`] is a test aid: every message and every piece of card
 //! text wrapped in `⟦…⟧`, so a test can tell a string that came whole from
@@ -405,6 +405,23 @@ macro_rules! msg {
 }
 pub(crate) use msg;
 
+/// The indefinite article `words` take, by how they sound: "an Elf", "a
+/// Unicorn", "an hour counter", "an 18".
+fn article(words: &str) -> &'static str {
+    let words = words.trim_start_matches(|c: char| !c.is_alphanumeric());
+    let words = words.to_lowercase();
+    let starts = |with: &[&str]| with.iter().any(|w| words.starts_with(w));
+    // An "x" by itself, as in "X counters", is said "ex".
+    let first = words.split(|c: char| !c.is_alphanumeric()).next();
+    let number = first.filter(|w| w.chars().all(|c| c.is_ascii_digit()));
+    let vowel = match number {
+        Some(n) => n.starts_with('8') || n == "11" || n == "18",
+        None if starts(&["uni", "use", "usu", "utr", "eu", "ewe", "one", "once"]) => false,
+        None => first == Some("x") || starts(&["a", "e", "i", "o", "u", "hour", "honor", "heir"]),
+    };
+    if vowel { "an" } else { "a" }
+}
+
 /// The catalog, parsed once.
 fn catalog() -> &'static FluentBundle<FluentResource> {
     static CATALOG: OnceLock<FluentBundle<FluentResource>> = OnceLock::new();
@@ -415,6 +432,16 @@ fn catalog() -> &'static FluentBundle<FluentResource> {
         // The words exactly as written: no Unicode isolation marks around
         // values.
         bundle.set_use_isolating(false);
+        bundle
+            .add_function("AN", |values, _| {
+                let words = match values {
+                    [FluentValue::String(words)] => words.to_string(),
+                    [FluentValue::Number(number)] => number.as_string().into_owned(),
+                    _ => return FluentValue::Error,
+                };
+                FluentValue::from(format!("{} {words}", article(&words)))
+            })
+            .expect("the only function of this name");
         bundle
             .add_resource(resource)
             .unwrap_or_else(|e| panic!("the message catalog names a message twice: {e:?}"));

@@ -23,7 +23,10 @@ errors-land-limit-reached = already played a land this turn
 errors-sorcery-timing = only allowed during your main phase when the stack is empty
 errors-cannot-pay-cost = cannot pay the cost: { $reason }
 errors-unexpected-x = x is { $x } but the cost has no X
-errors-wrong-target-count = expected { $expected } targets, got { $got }
+errors-wrong-target-count = expected { $expected ->
+    [one] 1 target
+   *[other] { $expected } targets
+}, got { $got }
 # $number: the target's position, from 1. $target: an object id, a player, or
 # "no target" (target-none).
 errors-illegal-target = target { $number } ({ $target }) is illegal
@@ -236,7 +239,10 @@ errors-no-such-mode = no such mode
 errors-mode-twice = the same mode can't be chosen twice
 errors-pawprint-budget = choose up to { $budget } {"{"}P{"}"} worth of modes
 errors-choose-one-mode = choose one mode with `mode`
-errors-choose-n-modes = choose { $n } modes
+errors-choose-n-modes = choose { $n ->
+    [one] one mode
+   *[other] { $n } modes
+}
 errors-choose-modes-range = choose { $min } to { $max } modes
 errors-choose-modes-with-modes = choose its modes with `modes`
 errors-choose-several-modes = choose several modes (`modes`)
@@ -461,9 +467,18 @@ errors-summoning-sickness = summoning sickness
 errors-has-defender = it has defender
 errors-effect-cant-attack = an effect says it can't attack
 errors-only-some-attack = only some creatures can attack this combat
-errors-max-attackers-each-combat = no more than { $max } creature(s) can attack that each combat
-errors-max-attackers = no more than { $max } creature(s) can attack that way each combat
-errors-attack-unless-others = it can't attack unless { $count } other such creature(s) attack
+errors-max-attackers-each-combat = no more than { $max ->
+    [one] one creature
+   *[other] { $max } creatures
+} can attack that each combat
+errors-max-attackers = no more than { $max ->
+    [one] one creature
+   *[other] { $max } creatures
+} can attack that way each combat
+errors-attack-unless-others = it can't attack unless { $count ->
+    [one] another such creature attacks
+   *[other] { $count } other such creatures attack
+}
 errors-attack-alone = it can only attack alone
 errors-attacks-if-able = it attacks if able
 errors-attacks-if-others-attack = it attacks if able, since another creature attacks
@@ -495,14 +510,26 @@ errors-blocks-twice = it blocks that attacker twice
 errors-blocks-as-proposed = name exactly the blocks proposed to pay for them, or none to refuse
 errors-attackers-as-chosen = attack with exactly the creatures chosen, or with none to refuse a cost to attack
 errors-cant-attack-together = those creatures cannot all attack, or others must
-errors-max-blocks = it can block only { $max } creature(s)
+errors-max-blocks = it can block only { $max ->
+    [one] one creature
+   *[other] { $max } creatures
+}
 errors-block-requirements = blocks must obey as many requirements as possible: { $obeyed } obeyed, { $best } possible (rule 509.1c)
-errors-max-blockers = the attacker can't be blocked by more than { $max } creature(s)
-errors-max-blocking-creatures = no more than { $max } creature(s) can block each combat
+errors-max-blockers = the attacker can't be blocked by more than { $max ->
+    [one] one creature
+   *[other] { $max } creatures
+}
+errors-max-blocking-creatures = no more than { $max ->
+    [one] one creature
+   *[other] { $max } creatures
+} can block each combat
 errors-menace = the attacker has menace and needs two or more blockers
 errors-min-blockers = the attacker can't be blocked except by { $min } or more creatures
 errors-all-must-block = the attacker can't be blocked unless all creatures its defending player controls block it
-errors-block-unless-others = it can't block unless { $count } other such creature(s) block
+errors-block-unless-others = it can't block unless { $count ->
+    [one] another such creature blocks
+   *[other] { $count } other such creatures block
+}
 errors-assign-exactly = assign exactly { $amount } damage, not { $total }
 errors-assign-as-though-unblocked = it assigns all its combat damage as though it weren't blocked
 errors-assign-to-one-creature = all of its combat damage goes to one creature

@@ -175,14 +175,17 @@ pub(crate) fn player_words(state: &GameState, viewer: Option<PlayerId>, p: Playe
 }
 
 /// The name of the object `id` (as it is, or as it last existed): its
-/// card's name, or, face down, what it is (rule 708.2a: a face-down object has no name); its id ("#12") when the state
-/// no longer knows it.
+/// card's name, or, face down, what it is (rule 708.2a: a face-down object
+/// has no name); an ability's on the stack is its source's; its id ("#12")
+/// when the state no longer knows it.
 pub(crate) fn object_name(state: &GameState, id: ObjectId) -> String {
     let Some(o) = state
         .object(id)
         .or_else(|| state.last_known.get(&id).map(|o| &**o))
     else {
-        return id.to_string();
+        // Rule 113.1c: an ability on the stack is an object, not a card's.
+        let ability = state.stack.iter().find(|e| e.ability_id == Some(id));
+        return ability.map_or_else(|| id.to_string(), |e| super::stack::ability_label(state, e));
     };
     match (o.face_down, &o.face_down_as, o.zone) {
         (true, Some(_), crate::zone::Zone::Stack) => tr!("view-face-down-spell"),

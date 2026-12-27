@@ -108,6 +108,33 @@ fn ability_label_and_cost_label_come_from_its_text() {
     assert_eq!(info.cost_label.as_deref(), Some("{T}"));
 }
 
+/// Rule 602.1a: the colon in an ability that another one quotes ends no
+/// cost of its own.
+#[test]
+fn a_quoted_ability_is_no_cost() {
+    let text = "When this creature enters, target artifact you control gains \"{T}: Add {C}.\"";
+    let teacher = CardDefinition::creature(
+        OracleId::new("test-teacher"),
+        "Test Teacher",
+        "{1}",
+        &[],
+        1,
+        1,
+    )
+    .with_ability(
+        Ability::when_enters(Effect::GainLife {
+            player: PlayerRef::Controller,
+            amount: Amount::Fixed(1),
+        })
+        .with_text(text),
+    );
+    let s = Scenario::new().permanent(P0, teacher).build();
+    let id = s.find_on_battlefield_named(P0, "Test Teacher").unwrap();
+    let info = &queries::abilities(&s, id, None)[0];
+    assert_eq!(info.label, text);
+    assert_eq!(info.cost_label, None);
+}
+
 /// Rule 601.2c: a required target has no "none" answer and no warning while
 /// it has legal choices.
 #[test]

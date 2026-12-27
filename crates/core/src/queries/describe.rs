@@ -430,21 +430,7 @@ fn determined(f: &ObjectFilter) -> bool {
 
 /// `words` naming one object, with an indefinite article in front.
 pub fn with_article(words: &str) -> String {
-    tr!(
-        "article-a",
-        vowel = starts_with_vowel(words),
-        phrase = words
-    )
-}
-
-/// The `$vowel` of a message that picks an article: whether the words after
-/// it start with a vowel.
-fn starts_with_vowel(words: &str) -> &'static str {
-    let vowel = words
-        .chars()
-        .find(|c| c.is_alphanumeric())
-        .is_some_and(|c| "aeiouAEIOU".contains(c));
-    if vowel { "yes" } else { "no" }
+    tr!("article-a", phrase = words)
 }
 
 /// `f` in the plural ("creatures you control", "other creatures",
@@ -486,6 +472,36 @@ pub(crate) fn describe_discarded(f: &ObjectFilter, plural: bool) -> String {
 /// (rule 701.4a, a card in hand or a permanent alike).
 pub(crate) fn describe_quality_a(f: &ObjectFilter) -> String {
     describe_qualities(f, 1)
+}
+
+/// What protection (rule 702.16a) or hexproof (702.11d) is from: "white",
+/// "red and from blue", "artifacts", "Dragons", "everything". `None` when
+/// there are no words for all of it.
+fn keyword_quality(f: &ObjectFilter) -> Option<String> {
+    match f.all.as_slice() {
+        [] => return Some(tr!("quality-everything")),
+        [Predicate::Multicolored] => return Some(tr!("quality-multicolored")),
+        [
+            Predicate::ColorCount {
+                min: Some(1),
+                max: Some(1),
+            },
+        ] => return Some(tr!("quality-monocolored")),
+        [Predicate::Color(colors)] => {
+            let colors = colors.iter().rev().map(|c| c.to_string());
+            return colors
+                .reduce(|rest, first| tr!("quality-and-from", first = first, rest = rest));
+        }
+        _ => {}
+    }
+    let phrase = Phrase {
+        plural: true,
+        without_zone: true,
+        alternative: true,
+        ..Phrase::default()
+    };
+    let (another, words, said) = filter_phrase_said(f, phrase);
+    said.then(|| with_another(another, true, words))
 }
 
 /// `count` of `describe_quality_a`: "2 Elves".
@@ -2005,7 +2021,10 @@ pub fn describe_ability(a: &Ability) -> String {
         Ability::FlashbackAdditionalCost(_) => tr!("ability-flashback-additional-cost"),
         Ability::Affinity(_) => tr!("ability-affinity"),
         Ability::CostsLess { .. } => tr!("ability-costs-less"),
-        Ability::HexproofFrom(_) => tr!("ability-hexproof-from"),
+        Ability::HexproofFrom(f) => match keyword_quality(f) {
+            Some(quality) => tr!("ability-hexproof-from", quality = quality),
+            None => tr!("ability-hexproof-from-unsaid"),
+        },
         Ability::HexproofFromAbilities => tr!("ability-hexproof-from-abilities"),
         Ability::CostsLessBy(_) => tr!("ability-costs-less-by"),
         Ability::CostsMoreBy(_) => tr!("ability-costs-more-by"),
@@ -2019,13 +2038,9 @@ pub fn describe_ability(a: &Ability) -> String {
             "ability-spend-only-mana-from",
             sources = describe_filter_plural(f)
         ),
-        // Rule 702.16a: from what, where that has words.
-        Ability::ProtectionFrom(f) => match f.all.as_slice() {
-            [Predicate::Color(colors)] if colors.len() == 1 => tr!(
-                "ability-protection-from-quality",
-                quality = colors[0].to_string()
-            ),
-            _ => tr!("ability-protection-from"),
+        Ability::ProtectionFrom(f) => match keyword_quality(f) {
+            Some(quality) => tr!("ability-protection-from", quality = quality),
+            None => tr!("ability-protection-from-unsaid"),
         },
         Ability::ProtectionKeepingAuras { .. } | Ability::ProtectionKeepingAttached { .. } => {
             tr!("ability-protection-keeping-auras")
@@ -2504,6 +2519,7 @@ fn describe_mana(produce: &ManaProduce) -> String {
 fn describe_objects(o: &Objects) -> String {
     match o {
         Objects::This => tr!("effect-this"),
+        Objects::Target(_) | Objects::EachTarget if UNTARGETED.get() => tr!("effect-it"),
         Objects::Target(_) | Objects::EachTarget => tr!("effect-target"),
         Objects::Attached => tr!("filter-attached"),
         Objects::Matching(f) => tr!("effect-each", what = describe_filter(f)),
@@ -3025,6 +3041,8 @@ pub fn describe_effect(e: &Effect) -> String {
                 }
             }
         }
+        // Rule 702.185a.
+        Effect::WarpExile(what) => tr!("effect-warp-exile", what = describe_objects(what)),
         _ => {
             UNWORDED.set(true);
             tr!("effect-other")
@@ -3036,6 +3054,19 @@ thread_local! {
     /// Whether an instruction [`describe_effect`] has no words for was
     /// described since [`in_full`] began.
     static UNWORDED: Cell<bool> = const { Cell::new(false) };
+    /// Whether what's described has no targets of its own
+    /// ([`about_it`]).
+    static UNTARGETED: Cell<bool> = const { Cell::new(false) };
+}
+
+/// The words of an ability a spell or ability created, or of a delayed one
+/// waiting (rule 603.7), unless it has `targets` of its own: what it was
+/// made about is kept as a target is, but was never one, so it's "it".
+pub(super) fn about_it(targets: bool, describe: impl FnOnce() -> String) -> String {
+    let before = UNTARGETED.replace(!targets);
+    let words = describe();
+    UNTARGETED.set(before);
+    words
 }
 
 /// What `describe` puts in words, if it has words for every instruction in
@@ -3054,7 +3085,6 @@ fn tokens_in_words(token: &crate::card::CardDefinition, count: &Amount) -> Strin
         "effect-tokens",
         &[
             ("count", amount_arg(count)),
-            ("vowel", Arg::from(starts_with_vowel(&token.name))),
             ("token", i18n::token_kind(token)),
         ],
     )

@@ -80,7 +80,7 @@ log-forages = { $player } forages
 log-foretells = { $player } foretells a card
 # $spell: the inset spell's name; $kind: its subtype ("Adventure",
 # "Omen"); $card: the card's own name.
-log-cast-as-inset = { $spell } is cast as an { $kind } ({ $card })
+log-cast-as-inset = { $spell } is cast as { AN($kind) } ({ $card })
 log-madness-exile = { $card } is discarded into exile (madness { $cost })
 log-exiled = { $card } is exiled
 # $first, $second: the two cards.
@@ -312,7 +312,10 @@ log-learns = { $player } learns
 log-draws-from-empty-library = { $player } tries to draw from an empty library
 log-cant-draw-more = { $player } can't draw more than one card this turn
 log-draw-replaced = { $player }'s draw is replaced
-log-draws-replaced = { $player }'s instruction to draw { $count } cards is replaced
+log-draws-replaced = { $player }'s instruction to draw { $count ->
+    [one] a card
+   *[other] { $count } cards
+} is replaced
 log-scry-replaced = { $player }'s scry { $count } is replaced
 log-discards = { $player } discards { $card }
 log-discards-onto-library = { $player } discards a card, putting it on top of their library
@@ -328,7 +331,11 @@ log-looks-at = { $player } looks at { $count ->
 log-revealed = { $card } is revealed
 log-revealed-top-new-object = the revealed top card becomes a new object ({ $id })
 log-chosen-at-random = { $card } is chosen at random
-log-exiled-face-down = { $count } cards are exiled face down
+log-exiled-face-down = { $count ->
+    [0] no cards are exiled face down
+    [one] a card is exiled face down
+   *[other] { $count } cards are exiled face down
+}
 log-face-down-pile-shuffled = a pile of { $count } face-down cards is shuffled
 log-separates-piles = { $player } separates the cards into piles of { $first } and { $second }
 log-chooses-pile = { $player } chooses a pile
@@ -392,29 +399,29 @@ log-chooses-word-for = { $player } chooses { $word } for { $card }
 # $option: which of the permanent's options it becomes.
 log-becomes-option = { $card } becomes option { $option }
 # $what: what kind of thing was chosen.
-log-chooses-for = { $player } chooses a { $what ->
-    [creature-type] creature type
-    [card-type] card type
-    [basic-land-type] basic land type
-    [land-type] land type
-    [planeswalker-type] planeswalker type
-    [color] color
-    [card-name] card name
-    [nonland-card-name] nonland card name
-    [land-card-name] land card name
-    [creature-card-name] creature card name
-    [artifact-card-name] artifact card name
-    [nonbasic-land-card-name] nonbasic land card name
-    [not-basic-land-card-name] card name other than a basic land card name
-    [nonartifact-nonland-card-name] nonartifact, nonland card name
-    [noncreature-nonland-card-name] noncreature, nonland card name
-   *[mode] mode
+log-chooses-for = { $player } chooses { $what ->
+    [creature-type] a creature type
+    [card-type] a card type
+    [basic-land-type] a basic land type
+    [land-type] a land type
+    [planeswalker-type] a planeswalker type
+    [color] a color
+    [card-name] a card name
+    [nonland-card-name] a nonland card name
+    [land-card-name] a land card name
+    [creature-card-name] a creature card name
+    [artifact-card-name] an artifact card name
+    [nonbasic-land-card-name] a nonbasic land card name
+    [not-basic-land-card-name] a card name other than a basic land card name
+    [nonartifact-nonland-card-name] a nonartifact, nonland card name
+    [noncreature-nonland-card-name] a noncreature, nonland card name
+   *[mode] a mode
 } for { $card }
 log-enters-under-control = { $card } enters under { $player }'s control instead
 log-exiled-instead-of-entering = { $card } is exiled instead of entering
 log-token-nothing-to-enchant = { $card } has nothing it can enchant, so the token isn't created
 # $token: the token's name; $id: its object id.
-log-creates-token = { $player } creates a { $token } token ({ $id })
+log-creates-token = { $player } creates { AN($token) } token ({ $id })
 log-gets-emblem = { $player } gets an emblem ({ $id })
 log-indestructible-survives = { $card } is indestructible and survives
 log-destroyed = { $card } is destroyed
@@ -485,7 +492,7 @@ log-coins-were-for = Those coins were for { $object }
 log-coins-flipped = { $count } coins flipped: { $heads } heads
 log-die-rolled = { $player } rolls { $natural } on a d{ $sides } (result { $result })
 log-die-roll-ignored = { $player } ignores a roll of { $natural }
-log-die-result-changed = { $player } makes a result of { $from } a { $to } ({ $card })
+log-die-result-changed = { $player } makes a result of { $from } { AN($to) } ({ $card })
 log-die-result-exchanged = { $player } exchanges a result of { $from } for { $to } ({ $card })
 log-assigned-to-sector = { $card } is in the { $sector ->
         [alpha] alpha

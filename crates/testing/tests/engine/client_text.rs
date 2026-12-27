@@ -5,6 +5,8 @@
 
 use crate::cards::ids::*;
 use crate::common::*;
+use mtg_engine::queries;
+use mtg_engine::state::{CreatedBy, DelayedAt, EffectOrigin, TriggersWhen};
 use mtg_engine::*;
 
 /// Fountainport Bell, resolved up to its "you may" choice.
@@ -416,5 +418,239 @@ fn a_choice_between_restrictions_says_what_each_is_about() {
             "Creatures with odd mana value can't block until end of turn",
             "Creatures with even mana value can't block until end of turn"
         ]
+    );
+}
+
+/// What a keyword does later says so while it waits and once it's on the
+/// stack: dash (702.109a), warp (702.185a).
+#[test]
+fn what_a_keyword_does_at_the_end_step_is_in_words() {
+    for (how, keyword, words) in [
+        (
+            AlternativeCost::Dash,
+            Ability::Dash(ManaCost::parse("{R}").unwrap()),
+            "return it to its owner's hand",
+        ),
+        (
+            AlternativeCost::Warp,
+            Ability::warp("{R}"),
+            "exile it, and its owner may cast it from exile on a later turn",
+        ),
+    ] {
+        let creature = CardDefinition::creature(
+            OracleId::new("test-hasty"),
+            "Hasty",
+            "{3}{R}",
+            &["Kavu"],
+            3,
+            3,
+        )
+        .with_ability(keyword);
+        let s = Scenario::new()
+            .battlefield(P0, &[MOUNTAIN])
+            .card_in_hand(P0, creature)
+            .build();
+        let card = s.find_in_hand_named(P0, "Hasty").unwrap();
+        let mountain = s.find_all_on_battlefield(P0, &MOUNTAIN);
+        let cast = cast_from(
+            &s,
+            P0,
+            card,
+            vec![],
+            Payment {
+                alternative: Some(how),
+                ..Payment::tap(&mountain)
+            },
+        )
+        .unwrap();
+        let s = resolve_top(&cast);
+        let waiting: Vec<String> = queries::effects_view(&s, None)
+            .into_iter()
+            .map(|e| e.text)
+            .collect();
+        let later = format!("At the beginning of the next end step, {words}.");
+        assert_eq!(waiting, [later]);
+        assert_state_readable("waiting", &s);
+        let s = advance_until(&s, |s| !s.stack.is_empty());
+        let on_stack = queries::stack_view(&s, None)[0].text.clone();
+        assert_eq!(
+            on_stack.map(|t| t.to_lowercase()),
+            Some(words.to_lowercase())
+        );
+        assert_state_readable("on the stack", &s);
+    }
+}
+
+/// What the catalog's message `key` says of `args`.
+fn said(key: &str, args: Vec<(&str, i18n::Arg)>) -> String {
+    i18n::Message::new(key, args).render()
+}
+
+/// "A" or "an" goes by how the word after it sounds.
+#[test]
+fn an_article_goes_by_the_sound_after_it() {
+    for (token, words) in [
+        ("Insect", "an Insect"),
+        ("Unicorn", "a Unicorn"),
+        ("Eldrazi Spawn", "an Eldrazi Spawn"),
+        ("Goblin", "a Goblin"),
+        ("Ooze", "an Ooze"),
+    ] {
+        let line = said(
+            "log-creates-token",
+            vec![
+                ("player", "Ann".into()),
+                ("token", token.into()),
+                ("id", "#7".into()),
+            ],
+        );
+        assert_eq!(line, format!("Ann creates {words} token (#7)"));
+    }
+    for (result, words) in [(1, "a 1"), (8, "an 8"), (11, "an 11"), (18, "an 18")] {
+        let label = said("decision-label-reroll", vec![("result", result.into())]);
+        assert_eq!(label, format!("Reroll {words}"));
+    }
+}
+
+/// The log names the kind of token made, not its card ("Soldier Token").
+#[test]
+fn the_log_says_which_token_is_made() {
+    let muster = CardDefinition::instant(OracleId::new("test-swarm"), "Swarm", "{0}").spell(
+        vec![],
+        Effect::CreateTokens {
+            player: PlayerRef::Controller,
+            token: Box::new(CardDefinition::creature_token(
+                "Insect",
+                &[],
+                &["Insect"],
+                1,
+                1,
+            )),
+            count: Amount::Fixed(1),
+            tapped: false,
+            counters: vec![],
+            attached_to: None,
+        },
+    );
+    let s = Scenario::new().card_in_hand(P0, muster).build();
+    let card = s.find_in_hand_named(P0, "Swarm").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+    let log: Vec<String> = s.log.iter().map(|m| m.render()).collect();
+    assert!(
+        log.iter().any(|l| l.contains(" creates an Insect token (")),
+        "{log:?}"
+    );
+}
+
+/// One of something isn't "1 cards" or "1 creature(s)".
+#[test]
+fn one_of_something_is_singular() {
+    let one = |key: &str, arg: &str| said(key, vec![(arg, 1.into())]);
+    assert_eq!(
+        one("log-exiled-face-down", "count"),
+        "a card is exiled face down"
+    );
+    assert_eq!(one("errors-choose-n-modes", "n"), "choose one mode");
+    assert_eq!(
+        one("errors-max-blocks", "max"),
+        "it can block only one creature"
+    );
+    assert_eq!(
+        one("errors-attack-unless-others", "count"),
+        "it can't attack unless another such creature attacks"
+    );
+    assert_eq!(
+        said(
+            "errors-wrong-target-count",
+            vec![("expected", 1.into()), ("got", 2.into())]
+        ),
+        "expected 1 target, got 2"
+    );
+}
+
+/// Rules 702.16a / 702.11d: protection and hexproof name the quality
+/// they're from.
+#[test]
+fn protection_and_hexproof_say_what_from() {
+    let any = || ObjectFilter::in_zone(FilterZone::Any);
+    for (from, words) in [
+        (any().color(Color::Red), "red"),
+        (any().with_type(CardType::Artifact), "artifacts"),
+        (any().subtype("Dragon"), "Dragons"),
+        (any(), "everything"),
+    ] {
+        assert_eq!(
+            queries::describe::describe_ability(&Ability::ProtectionFrom(from.clone())),
+            format!("Protection from {words}")
+        );
+        assert_eq!(
+            queries::describe::describe_ability(&Ability::HexproofFrom(from)),
+            format!("Hexproof from {words}")
+        );
+    }
+}
+
+/// An ability on the stack that's targeted goes by its source, as a target
+/// and in the log.
+#[test]
+fn a_targeted_ability_is_named_by_its_source() {
+    let healer = CardDefinition::artifact(OracleId::new("test-font"), "Font", "{0}").with_ability(
+        Ability::activated(
+            vec![Cost::Tap],
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::Fixed(1),
+            },
+        ),
+    );
+    let echo = CardDefinition::instant(OracleId::new("test-echo"), "Echo", "{0}").spell(
+        vec![TargetSpec::stack_ability()],
+        Effect::CopyAbility {
+            target: Objects::Target(0),
+        },
+    );
+    let s = Scenario::new()
+        .permanent(P0, healer)
+        .card_in_hand(P0, echo)
+        .build();
+    let font = s.find_on_battlefield_named(P0, "Font").unwrap();
+    let s = activate(&s, P0, font, 0, vec![], Payment::default()).unwrap();
+    let ability = s.stack[0].ability_id.unwrap();
+    let card = s.find_in_hand_named(P0, "Echo").unwrap();
+    let s = cast_from(
+        &s,
+        P0,
+        card,
+        vec![Target::Object(ability)],
+        Payment::default(),
+    )
+    .unwrap();
+    let echo = &queries::stack_view(&s, None)[1];
+    assert_eq!(echo.targets[0].label, "Ability of Font");
+}
+
+/// Reminder text is read by itself where it follows a keyword on its line.
+#[test]
+fn a_created_ability_takes_whole_sentences_from_reminder_text() {
+    let by = CreatedBy {
+        when: TriggersWhen::Delayed(DelayedAt::NextEndStep),
+        origin: EffectOrigin {
+            source: ObjectId(1),
+            name: "Digger".to_string(),
+            oracle_id: None,
+            text: Some(
+                "Unearth {U} ({U}: Return this card from your graveyard to the battlefield. \
+                 It gains haste. Exile it at the beginning of the next end step or if it would \
+                 leave the battlefield. Unearth only as a sorcery.)"
+                    .to_string(),
+            ),
+        },
+    };
+    assert_eq!(
+        queries::created_ability_text(&by, false).as_deref(),
+        Some(
+            "Exile it at the beginning of the next end step or if it would leave the battlefield."
+        )
     );
 }
