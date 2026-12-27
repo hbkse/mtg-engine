@@ -178,6 +178,54 @@ fn an_instant_adventure_is_cast_any_time_you_have_priority() {
     assert_eq!(s.object(exiled[0]).unwrap().on_adventure, Some(P0));
 }
 
+/// Rules 601.3 / 716.3: `cast_info` says which of the two may be cast now:
+/// the creature, its Adventure, or both, in a player's own time and as an
+/// effect that allows one kind of spell resolves.
+#[test]
+fn cast_info_says_whether_an_adventurer_can_be_cast_normally() {
+    let build = |step| {
+        Scenario::new()
+            .card_in_hand(P0, test_adventurer())
+            .hand(P0, &[GRIZZLY_BEARS])
+            .mana(P0, ManaType::Green, 4)
+            .step(step)
+            .build()
+    };
+    let ways = |s: &GameState| {
+        let card = s.find_in_hand_named(P0, "Test Adventurer").unwrap();
+        let info = queries::cast_info(s, card, false).unwrap();
+        (info.normally, info.adventure.unwrap().castable)
+    };
+    let s = build(Step::PrecombatMain);
+    assert_eq!(ways(&s), (Some(true), true));
+    let bears = s.find_in_hand(P0, &GRIZZLY_BEARS).unwrap();
+    let info = queries::cast_info(&s, bears, false).unwrap();
+    assert_eq!(info.normally, None, "one way only");
+    assert_eq!(ways(&build(Step::Upkeep)), (Some(false), true));
+
+    let offer = |kind| {
+        let hand = Objects::Matching(ObjectFilter::card_in_hand().you_own());
+        let spells = ObjectFilter::spell().any_type(&[kind]);
+        let effect = Effect::may_cast(hand, true).casting_spells(spells);
+        let sorcery = CardDefinition::sorcery(OracleId::new("test-offer"), "Test Offer", "{0}")
+            .spell(vec![], effect);
+        let s = Scenario::new()
+            .card_in_hand(P0, sorcery)
+            .add_to(&build(Step::PrecombatMain));
+        let offer = s.find_in_hand_named(P0, "Test Offer").unwrap();
+        resolve_top(&cast_from(&s, P0, offer, vec![], Payment::default()).unwrap())
+    };
+    let s = offer(CardType::Instant);
+    let card = s.find_in_hand_named(P0, "Test Adventurer").unwrap();
+    assert_eq!(castable_now(&s), [card]);
+    assert_eq!(ways(&s), (Some(false), true));
+    let paid = cast_from(&s, P0, card, vec![], Payment::from_pool());
+    assert!(paid.is_err(), "not from the hand for its mana cost either");
+    let s = offer(CardType::Creature);
+    assert_eq!(castable_now(&s).len(), 2);
+    assert_eq!(ways(&s), (Some(true), false));
+}
+
 /// Rule 716.4: an Adventure that doesn't resolve (countered) goes to its
 /// owner's graveyard as the card with its normal characteristics, and
 /// can't be cast from there.

@@ -774,6 +774,7 @@ impl<'a> Gen<'a> {
             halves: _,
             fused: _,
             prototype: _,
+            normally: _,
             permanent_types,
             permissions: _,
             teamwork: _,

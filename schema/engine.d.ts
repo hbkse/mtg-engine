@@ -374,6 +374,8 @@ type CastInfo = {
   fused?: FusedInfo | null;
   /** Rules 702.160a / 719.3: the card's prototype, which it may be cast with instead (`CastSpell.prototyped`). */
   prototype?: PrototypeInfo | null;
+  /** Rules 601.3 / 716.3 / 719.3: for a card with an `adventure` or a `prototype`, whether it can be cast now as neither: an effect may allow only its Adventure ("an instant or sorcery spell"). */
+  normally?: boolean | null;
   /** Rule 601.3 (Muldrotha: "if a card has multiple permanent types, choose one as you play it"): cast by a "permanent spell of each permanent type" permission, the types not yet used it may count as, one of which `CastSpell.permanent_type` names; or the card types, by an effect's "for each nonland card type, you may cast a spell of that type from among them". */
   permanent_types?: PermanentTypeChoice[];
   /** Rule 601.3: with several effects each letting it be cast from where it is ("once each turn, you may cast [a card] from the top of your library" and "you may play cards from the top of your library"), the ones to choose from (`CastSpell.permission`), each with what casting it that way asks for; empty when there's nothing to choose. */

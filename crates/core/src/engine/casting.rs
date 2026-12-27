@@ -4945,8 +4945,23 @@ fn cast_from(
         }
         _ => mechanic,
     };
+    // Rule 608.2g: a card offered by the resolving effect is cast by it
+    // (on its terms alone) even from the hand.
+    let offered_now = matches!(
+        &s.pending,
+        Some(crate::state::Decision::EffectChoice {
+            choice: crate::state::EffectChoice::CastIfAble { card: c, or, .. },
+            ..
+        }) if *c == card || or.contains(&card)
+    ) || matches!(
+        &s.pending,
+        Some(crate::state::Decision::EffectChoice {
+            choice: crate::state::EffectChoice::CastAnyOf { cards, .. },
+            ..
+        }) if cards.contains(&card)
+    );
     // Rule 601.2a: from the hand, unless another permission was named.
-    let by_rule = from_hand && named.is_none();
+    let by_rule = from_hand && named.is_none() && !offered_now;
     // Rules 601.3 / 118.9: of the static abilities letting `player` cast
     // it from here (judged as proposed, with the X chosen, 601.3b), the one
     // they cast it by: one whose terms fit the payment (a free one only
@@ -4991,22 +5006,7 @@ fn cast_from(
     let free_elsewhere_than_static = mechanic.as_ref().is_some_and(|m| m.free)
         || may_cast_without_paying(s, player, card, &obj.card, zone);
     let free_elsewhere = by_static.as_ref().is_some_and(|p| p.free) || free_elsewhere_than_static;
-    // Rule 608.2g: a card offered by the resolving effect is cast by it
-    // (on its terms) even from the hand.
-    let offered_now = matches!(
-        &s.pending,
-        Some(crate::state::Decision::EffectChoice {
-            choice: crate::state::EffectChoice::CastIfAble { card: c, or, .. },
-            ..
-        }) if *c == card || or.contains(&card)
-    ) || matches!(
-        &s.pending,
-        Some(crate::state::Decision::EffectChoice {
-            choice: crate::state::EffectChoice::CastAnyOf { cards, .. },
-            ..
-        }) if cards.contains(&card)
-    );
-    let by_effect = (!by_rule || offered_now) && mechanic.is_none();
+    let by_effect = !by_rule && mechanic.is_none();
     let allows = |p: &crate::state::PlayPermission| {
         let by_it = by_effect;
         let def = obj.copiable_values();

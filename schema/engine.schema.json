@@ -7031,6 +7031,13 @@
           ],
           "description": "Rules 702.160a / 719.3: the card's prototype, which it may be cast\nwith instead (`CastSpell.prototyped`)."
         },
+        "normally": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Rules 601.3 / 716.3 / 719.3: for a card with an `adventure` or a\n`prototype`, whether it can be cast now as neither: an effect may\nallow only its Adventure (\"an instant or sorcery spell\"). `None` for\nany other card."
+        },
         "permanent_types": {
           "type": "array",
           "items": {

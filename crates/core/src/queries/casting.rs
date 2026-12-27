@@ -1871,6 +1871,12 @@ pub struct CastInfo {
     /// Rules 702.160a / 719.3: the card's prototype, which it may be cast
     /// with instead (`CastSpell.prototyped`).
     pub prototype: Option<PrototypeInfo>,
+    /// Rules 601.3 / 716.3 / 719.3: for a card with an `adventure` or a
+    /// `prototype`, whether it can be cast now as neither: an effect may
+    /// allow only its Adventure ("an instant or sorcery spell"). `None` for
+    /// any other card.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub normally: Option<bool>,
     /// Rule 601.3 (Muldrotha: "if a card has multiple permanent types,
     /// choose one as you play it"): cast by a "permanent spell of each
     /// permanent type" permission, the types not yet used it may count as,
@@ -2497,6 +2503,9 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
             ),
         });
     }
+    if info.adventure.is_some() || info.prototype.is_some() {
+        info.normally = Some(castable(state, id, Way::Normal).is_some());
+    }
     Ok(info)
 }
 
@@ -2666,6 +2675,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         permanent_types: vec![],
         permissions: vec![],
         prototype: None,
+        normally: None,
         teamwork: as_cast
             .iter()
             .filter_map(|a| match a {
