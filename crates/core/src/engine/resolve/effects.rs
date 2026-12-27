@@ -3632,7 +3632,7 @@ fn create_damage_shields(s: &mut GameState, ctx: &mut ResolutionContext, spec: &
         // Rule 400.7: the shield is about these objects; it's forgotten
         // once none of them exists any more.
         s.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: s.resolving_origin(),
+            origin: Some(s.origin_in(ctx)),
             kind: ContinuousEffectKind::PreventionShield(shield),
             affected: source.into_iter().chain(objects).collect(),
             duration: Duration::UntilEndOfTurn,
@@ -9751,7 +9751,7 @@ pub(super) fn step(
                 outer_roles: ctx.roles,
                 source_found: triggers::this_when_created(s, ctx),
                 key: None,
-                origin: s.resolving_origin(),
+                origin: Some(s.origin_in(ctx)),
                 // Rule 701.27g: its source as it is now.
                 source_transformations: s
                     .object(ctx.source)

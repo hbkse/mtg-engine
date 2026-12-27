@@ -654,3 +654,35 @@ fn a_created_ability_takes_whole_sentences_from_reminder_text() {
         )
     );
 }
+
+/// Rules 603.12 / 614.1a: "exile it instead. When you do, ..." is created by
+/// the replacement effect, not by the spell that would have killed the
+/// creature.
+#[test]
+fn a_replacement_effects_ability_is_its_own() {
+    let dean = CardDefinition::enchantment(OracleId::new("test-dean"), "Dean", "{0}").with_ability(
+        Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::PutIntoGraveyard {
+                what: ObjectFilter::creature(),
+            },
+            instead: Instead::ExileWithSource(Some(Box::new(Effect::ReflexiveTrigger {
+                targets: vec![],
+                effect: Box::new(Effect::GainLife {
+                    player: PlayerRef::Controller,
+                    amount: Amount::Fixed(1),
+                }),
+            }))),
+        }),
+    );
+    let s = Scenario::new()
+        .permanent(P0, dean)
+        .hand(P0, &[LIGHTNING_BOLT])
+        .mana(P0, ManaType::Red, 1)
+        .battlefield(P1, &[BEAR_CUB])
+        .build();
+    let cub = s.find_on_battlefield(P1, &BEAR_CUB).unwrap();
+    let target = vec![Target::Object(cub)];
+    let s = resolve_top(&cast(&s, P0, &LIGHTNING_BOLT, target, Payment::from_pool()));
+    let by = s.stack[0].created_by.as_ref().unwrap();
+    assert_eq!(by.origin.name, "Dean");
+}

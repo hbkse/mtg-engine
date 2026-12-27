@@ -1111,7 +1111,15 @@ fn valentin_exiles_dying_creatures_and_may_pay_for_a_pest() {
         let s = bolt(&s, cub);
         assert!(s.find_in_graveyard(P1, &BEAR_CUB).is_none());
         assert_eq!(s.exile.len(), 1);
-        // "When you do": the reflexive trigger resolves.
+        // "When you do": it's Valentin's, whatever dealt the damage.
+        let waiting = mtg_engine::queries::stack_view(&s, None)[0].text.clone();
+        assert!(
+            waiting
+                .as_deref()
+                .is_some_and(|t| t.starts_with("When you do, you may pay {2}. If you do, create")),
+            "{waiting:?}"
+        );
+        // The reflexive trigger resolves.
         let s = resolve_top(&s);
         let s = if pay_for_pest {
             pay(&s, P0, Some(Payment::from_pool()))

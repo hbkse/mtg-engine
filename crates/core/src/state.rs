@@ -7503,9 +7503,21 @@ impl GameState {
         crate::engine::log::player(self, p)
     }
 
-    /// The object's name, or (rule 113.7a) its name as it last existed if
-    /// it's gone ("sacrifice it. When you do, ...": the reflexive ability's
-    /// source).
+    /// The spell or ability whose instructions `ctx` follows, as the origin
+    /// of what it creates: the one resolving, or an effect followed in the
+    /// middle of that, or of no resolution at all (rule 614.1a: "exile it
+    /// instead. When you do, ...").
+    pub(crate) fn origin_in(&self, ctx: &ResolutionContext) -> EffectOrigin {
+        let resolving = self.resolving.as_ref();
+        if let Some(by) = &ctx.created_by {
+            return by.origin.clone();
+        }
+        resolving
+            .filter(|r| r.source == ctx.source)
+            .and_then(|_| self.resolving_origin())
+            .unwrap_or_else(|| self.origin_of(ctx.source, ctx.text.clone()))
+    }
+
     /// The spell or ability resolving now, as the origin of what it
     /// creates (`EffectOrigin`); `None` outside a resolution.
     pub(crate) fn resolving_origin(&self) -> Option<EffectOrigin> {
@@ -7532,6 +7544,9 @@ impl GameState {
         }
     }
 
+    /// The object's name, or (rule 113.7a) its name as it last existed if
+    /// it's gone ("sacrifice it. When you do, ...": the reflexive ability's
+    /// source).
     pub(crate) fn name_of(&self, id: ObjectId) -> String {
         self.object(id)
             .or_else(|| self.last_known.get(&id).map(|o| &**o))

@@ -1175,12 +1175,10 @@ pub(crate) fn queue_reflexive(
         target_chooser: None,
         source_transformations: None,
         text: None,
-        created_by: s.resolving_origin().map(|origin| {
-            Box::new(CreatedBy {
-                origin,
-                when: TriggersWhen::Reflexive,
-            })
-        }),
+        created_by: Some(Box::new(CreatedBy {
+            origin: s.origin_in(ctx),
+            when: TriggersWhen::Reflexive,
+        })),
         controller: ctx.controller,
         source: ctx.source,
         source_name,
