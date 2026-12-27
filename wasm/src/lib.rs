@@ -11,8 +11,13 @@
 //! client loads those a game needs ([`load_cards`], [`card_file`]), and a
 //! call that turns out to need another answers `{ "error", "needs_cards":
 //! [oracle ids] }` (`"*"`: every card), never as if it didn't exist.
+//!
+//! Wherever a function takes a state, it takes its JSON, or a reference to
+//! one the engine has kept (`kept`): reading a game's JSON takes longer than
+//! most answers do, and a client asks many things about each state.
 
 mod catalog;
+mod kept;
 #[cfg(all(test, feature = "every-card"))]
 mod tests;
 #[cfg(all(test, not(feature = "every-card")))]
@@ -23,6 +28,7 @@ use mtg_engine::registry as cards;
 use mtg_engine::scenario::ScenarioSpec;
 use mtg_engine::*;
 use serde::{Deserialize, Serialize};
+use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 
 /// `value` as the client reads it: a state's cards as whole definitions
@@ -64,9 +70,31 @@ fn answer<T: Serialize>(result: Result<T, String>) -> String {
     }
 }
 
-/// `f` of the state parsed from `state`, as JSON.
+/// `f` of the state that `state` is (its JSON, or a reference), as JSON.
 fn on_state<T: Serialize>(state: &str, f: impl FnOnce(&GameState) -> Result<T, String>) -> String {
-    answer(parse::<GameState>(state, "state").and_then(|s| f(&s)))
+    match kept::state(state) {
+        Ok(state) => answer(f(&state)),
+        Err(e) => e,
+    }
+}
+
+/// Keeps a state, and gives the reference to it (a JSON string) that every
+/// function takes in place of its JSON, or `{ "error": ... }`. Only the last
+/// states used are kept: a function given a reference to another answers
+/// `{ "error", "not_kept": true }`, and the client sends the JSON again.
+#[wasm_bindgen]
+pub fn keep_state(state: &str) -> String {
+    match kept::state(state) {
+        Ok(state) => settled(json(&kept::keep(state))),
+        Err(e) => e,
+    }
+}
+
+/// The reference to the state the last [`apply`] returned, which is kept as
+/// it was returned (its log is that call's); none if it was refused.
+#[wasm_bindgen]
+pub fn applied_state() -> Option<String> {
+    kept::applied()
 }
 
 /// A split card's half named in a client call: "Left" or "Right".
@@ -288,11 +316,16 @@ pub fn new_game_with_sideboards(
 /// (`card_table::apply_with_cards`), so the returned state carries it.
 #[wasm_bindgen]
 pub fn apply(state: &str, action: &str, flags: &str) -> String {
+    kept::set_applied(None);
     on_state(state, |state| {
         let action: GameAction = parse(action, "action")?;
         let flags: ApplyFlags = parse(flags, "flags")?;
-        mtg_engine::apply_with_cards(state, action, &flags, &mtg_engine::card_table::Registry)
-            .map_err(|e| e.to_string())
+        let next =
+            mtg_engine::apply_with_cards(state, action, &flags, &mtg_engine::card_table::Registry)
+                .map_err(|e| e.to_string())?;
+        let next = Rc::new(next);
+        kept::set_applied(Some(kept::keep(next.clone())));
+        Ok(next)
     })
 }
 
@@ -319,9 +352,9 @@ pub fn add_card_definitions(state: &str, definitions: &str) -> String {
 /// whole definition instead, for the client to read.
 #[wasm_bindgen]
 pub fn save_state(state: &str) -> String {
-    match parse::<GameState>(state, "state") {
-        Ok(s) => settled(serde_json::to_string(&s).expect("serializable")),
-        Err(e) => err(e),
+    match kept::state(state) {
+        Ok(s) => settled(serde_json::to_string(&*s).expect("serializable")),
+        Err(e) => e,
     }
 }
 

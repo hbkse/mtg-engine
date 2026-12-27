@@ -27,7 +27,7 @@ cargo test --test engine                 # the rules' tests
 
 ## Clients and servers
 
-Any client drives the engine the same way: `apply` for moves, `mtg_engine::queries` for what to show and offer (in JavaScript, the same names from `wasm/`). The engine holds one whole game state and doesn't know who is asking, so a server that seats people at a game does this:
+Any client drives the engine the same way: `apply` for moves, `mtg_engine::queries` for what to show and offer (in JavaScript, the same names from `wasm/`, where a state is its JSON, or for speed a reference to one the engine keeps: `keep_state`, `applied_state`). The engine holds one whole game state and doesn't know who is asking, so a server that seats people at a game does this:
 
 - **Keep the whole state on the server.** Send each person `GameState::view_for(player)`, never the state itself. The view hides the cards that player can't see, the order of libraries, the random generator and, in the log, the names of cards they don't know. It also shows what a player they control sees (rule 724.4).
 - **Answer their queries from the whole state**, with that player as the viewer (`request_for`, `turn_view_for`, `stack_view`), and read them the log of their view (`log_text(&state.view_for(player))`).

@@ -366,3 +366,42 @@ fn a_games_card_file_has_what_it_can_bring_in_and_none_when_it_asks_for_any_card
     assert!(file("Pithing Needle").is_null());
     assert!(file("Spy Kit").is_null());
 }
+
+/// A state is asked about by its JSON or by a reference to it, with the same
+/// answers; `apply`'s result is kept, and only the last states used are.
+#[test]
+fn a_state_the_engine_has_kept_is_named_in_place_of_its_json() {
+    let s = Scenario::new()
+        .battlefield(P0, &cards_named(&["Mountain"]))
+        .hand(P0, &cards_named(&["Lightning Bolt"]))
+        .build();
+    let bolt = s.find_in_hand(P0, &card("Lightning Bolt")).unwrap();
+    let text = json(&s);
+    let kept: String = serde_json::from_str(&keep_state(&text)).unwrap();
+    assert_eq!(playable_cards(&kept, 0), playable_cards(&text, 0));
+    assert_eq!(save_state(&kept), save_state(&text));
+
+    let action = json(
+        &GameAction::cast(P0, bolt)
+            .targets(vec![Target::Player(P1)])
+            .build(),
+    );
+    assert!(value(&apply(&kept, &action, "{}"))["error"].is_string());
+    assert_eq!(applied_state(), None);
+    let paid = auto_payment(&kept, &action);
+    let after = apply(&kept, &paid, "{}");
+    assert_eq!(after, apply(&text, &paid, "{}"));
+    let next = applied_state().unwrap();
+    assert_eq!(load_state(&next), after);
+    assert_eq!(stack_view(&next, None), stack_view(&after, None));
+
+    for _ in 0..100 {
+        keep_state(&text);
+        assert_eq!(acting(&kept), acting(&text));
+    }
+    let gone = value(&acting(&next));
+    assert_eq!(gone["not_kept"], true);
+    assert!(gone["error"].is_string());
+    assert_eq!(value(&acting("#x"))["not_kept"], true);
+    assert!(value(&keep_state("{"))["error"].is_string());
+}
