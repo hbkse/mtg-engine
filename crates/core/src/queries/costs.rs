@@ -1665,15 +1665,34 @@ pub(crate) fn first_payment(
             ),
             K::Untap if choice.candidates.len() < choice.count => return None,
             K::Untap => additional.push(AdditionalCost::Untap(first(choice.count))),
-            // Rule 118.8: the first option that can be paid.
+            // Rule 118.8: any option whose objects are there. Whether there's
+            // mana for it isn't known yet, so each is an `attempt`, and then
+            // each with another way of paying it.
             K::OneOf => {
-                let (i, rest) = choice.options.iter().enumerate().find_map(|(i, option)| {
-                    let mut choices = option.choices.clone();
-                    for c in &mut choices {
-                        c.keep(|o| !used.contains(&o));
-                    }
-                    first_payment(state, player, choices, x, attempt).map(|rest| (i, rest))
-                })?;
+                let payable = |attempt: &Attempt| -> Vec<_> {
+                    let options = choice.options.iter().enumerate();
+                    options
+                        .filter_map(|(i, option)| {
+                            let mut choices = option.choices.clone();
+                            for c in &mut choices {
+                                c.keep(|o| !used.contains(&o));
+                            }
+                            let rest = first_payment(state, player, choices, x, attempt)?;
+                            Some((i, rest))
+                        })
+                        .collect()
+                };
+                let options = payable(&Attempt::first()).len();
+                let of_each = Attempt::nth(attempt.nth / options.max(1));
+                let mut ways = payable(&of_each);
+                if ways.is_empty() {
+                    return None;
+                }
+                let way = attempt.nth % ways.len();
+                if way + 1 < ways.len() || of_each.more.get() {
+                    attempt.more.set(true);
+                }
+                let (i, rest) = ways.swap_remove(way);
                 additional.push(AdditionalCost::OneOf(i));
                 additional.extend(rest);
             }

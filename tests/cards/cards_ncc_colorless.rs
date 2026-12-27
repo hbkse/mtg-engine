@@ -123,6 +123,7 @@ fn gavel_of_the_righteous_counts_and_spends_its_counters() {
         ..base
     };
     let go = |s: &GameState, p: Payment| activate(s, P0, gavel, equip, vec![obj(giant)], p);
+    assert!(queries::can_activate(&s, P0, gavel, equip));
     let pool = Payment::from_pool;
     assert!(
         go(&s, with(vec![AdditionalCost::OneOf(0)], pool())).is_err(),

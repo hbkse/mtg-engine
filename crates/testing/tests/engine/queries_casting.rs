@@ -2003,3 +2003,35 @@ fn a_mana_ability_pays_with_the_x_its_own_cost_needs() {
     assert!(castable("{G}{W}{U}{B}", &rockets, &lands));
     assert!(!castable("{G}{G}{W}{U}{B}", &rockets, &lands));
 }
+
+/// Rules 118.8 / 602.2b: a cost with several options is paid with any that
+/// can be: with no mana for the first, the counter of the second.
+#[test]
+fn an_ability_is_offered_for_any_option_of_its_cost() {
+    use crate::cards::ids::*;
+    let with_options = |options: Vec<Cost>| {
+        CardDefinition::artifact(OracleId::new("test-options"), "Test Options", "{2}").with_ability(
+            Ability::activated(vec![Cost::OneOf(options)], vec![], Effect::draw(1)),
+        )
+    };
+    let mana = || Cost::Mana(ManaCost::parse("{3}").unwrap());
+    let life = || Cost::PayLife(3);
+    let creature = || Cost::SacrificeMatching(ObjectFilter::creature().you_control());
+    let offered = |options, others: &[OracleId], life| {
+        let s = Scenario::new()
+            .permanent(P0, with_options(options))
+            .battlefield(P0, others)
+            .life(P0, life)
+            .build();
+        let id = s.find_on_battlefield_named(P0, "Test Options").unwrap();
+        let found = queries::activation_action(&s, P0, id, 0);
+        found.map(|action| apply(&s, action, &ApplyFlags::NONE).unwrap());
+        queries::can_activate(&s, P0, id, 0)
+    };
+    assert!(offered(vec![mana(), life()], &[], 20));
+    assert!(!offered(vec![mana(), life()], &[], 2));
+    assert!(offered(vec![mana(), life()], &[FOREST, FOREST, FOREST], 2));
+    assert!(offered(vec![life(), mana()], &[FOREST, FOREST, FOREST], 2));
+    assert!(offered(vec![mana(), life(), creature()], &[BEAR_CUB], 2));
+    assert!(!offered(vec![mana(), life(), creature()], &[FOREST], 2));
+}
