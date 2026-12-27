@@ -2042,8 +2042,14 @@ fn an_ability_is_offered_for_any_option_of_its_cost() {
 #[test]
 fn a_payment_leaves_the_mana_the_other_cards_need() {
     // Each letter a land makes is an ability of its own; after a "*", one
-    // ability makes any of them.
+    // ability makes any of them. After a "+" it's an artifact. A "!" is an
+    // ability of its own for {B} and {T}, a "?" one that makes mana of any
+    // color for {1} and {T}.
     let land = |makes: &str| {
+        let (artifact, makes) = match makes.strip_prefix('+') {
+            Some(makes) => (true, makes),
+            None => (false, makes),
+        };
         let kind = |c: char| {
             *ManaCost::parse(&format!("{{{c}}}"))
                 .unwrap()
@@ -2055,7 +2061,29 @@ fn a_payment_leaves_the_mana_the_other_cards_need() {
             mana::ManaSymbol::Colored(color) => ManaType::from_color(color),
             _ => ManaType::Colorless,
         };
-        let land = CardDefinition::land(OracleId::new(format!("test-land-{makes}")), makes);
+        let id = OracleId::new(format!("test-source-{artifact}-{makes}"));
+        let costs = |mana: &str| vec![Cost::Mana(ManaCost::parse(mana).unwrap()), Cost::Tap];
+        let mut others = vec![];
+        if makes.contains('!') {
+            others.push(Ability::activated(
+                costs("{B}"),
+                vec![],
+                Effect::gain_life(1),
+            ));
+        }
+        if makes.contains('?') {
+            let any = ManaProduce::Choice {
+                options: Color::ALL.map(ManaType::from_color).to_vec(),
+                count: 1,
+            };
+            others.push(Ability::mana_ability(costs("{1}"), Effect::produce(any)));
+        }
+        let land = match artifact {
+            true => CardDefinition::artifact(id, makes, "{2}"),
+            false => CardDefinition::land(id, makes),
+        };
+        let land = others.into_iter().fold(land, CardDefinition::with_ability);
+        let makes = makes.trim_end_matches(['!', '?']);
         match makes.strip_prefix('*') {
             Some(any) => {
                 let any: Vec<ManaType> = any.chars().map(kind).collect();
@@ -2103,6 +2131,23 @@ fn a_payment_leaves_the_mana_the_other_cards_need() {
             "{1}",
             vec![InHand("{R}{R}"), InHand("{U}")],
         ),
+        // Where the spell itself needs what makes several colors.
+        (&["UR", "R", "B"], "{1}{U}", vec![InHand("{R}")]),
+        (&["BRG", "W", "R", "G"], "{2}{B}", vec![OnPermanent("{R}")]),
+        (
+            &["*WUBRG", "B", "U", "WB", "G"],
+            "{2}{R}",
+            vec![InHand("{1}{U}")],
+        ),
+        (&["U", "*UB", "R", "*BR"], "{1}{B}", vec![InHand("{U}{R}")]),
+        // A card in hand rather than a land's own ability, which goes with
+        // its mana anyway.
+        (&["GW", "BG", "B!", "G"], "{1}{G}{G}", vec![InHand("{W}")]),
+        // What turns other mana into the color needed.
+        (&["C?", "C", "U", "B"], "{1}", vec![InHand("{1}{G}")]),
+        // An artifact rather than the land something needs.
+        (&["U", "+C"], "{1}", vec![InHand("{U}")]),
+        (&["U", "R", "+C"], "{1}{R}", vec![InHand("{U}")]),
     ];
     for (lands, cost, others) in cases {
         let mut s = lands
@@ -2156,5 +2201,42 @@ fn a_payment_leaves_the_mana_the_other_cards_need() {
             };
             s = act(&s, action.unwrap_or_else(|| panic!("{}", left())));
         }
+    }
+}
+
+/// A payment taps a creature, or sacrifices something, only where the lands
+/// and artifacts don't pay: not to keep the mana another card needs.
+#[test]
+fn a_payment_gives_up_nothing_for_the_other_cards() {
+    use crate::cards::ids::*;
+    let colorless = || vec![Ability::tap_for_mana(ManaType::Colorless)];
+    let creature = CardDefinition::creature(OracleId::new("test-c"), "Maker", "{1}", &[], 1, 1);
+    let treasure = Ability::mana_ability(
+        vec![Cost::Tap, Cost::SacrificeThis],
+        Effect::add_mana(ManaType::Colorless),
+    );
+    let artifact = CardDefinition::artifact(OracleId::new("test-t"), "Maker", "{1}");
+    let makers = [(creature, colorless()), (artifact, vec![treasure])];
+    for (maker, abilities) in makers {
+        let maker = abilities
+            .into_iter()
+            .fold(maker, CardDefinition::with_ability);
+        let s = Scenario::new()
+            .permanent(P0, maker)
+            .battlefield(P0, &[ISLAND])
+            .card_in_hand(
+                P0,
+                CardDefinition::instant(OracleId::new("test-a"), "First", "{1}"),
+            )
+            .card_in_hand(
+                P0,
+                CardDefinition::instant(OracleId::new("test-b"), "Other", "{U}"),
+            )
+            .build();
+        let first = s.find_in_hand_named(P0, "First").unwrap();
+        let paid = queries::auto_payment(&s, &GameAction::cast(P0, first).build()).unwrap();
+        let s = act(&s, paid);
+        let maker = s.find_on_battlefield_named(P0, "Maker");
+        assert!(!s.object(maker.expect("still there")).unwrap().tapped);
     }
 }

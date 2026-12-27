@@ -1427,6 +1427,11 @@ impl<'a> KeptMana<'a> {
         takes_unit(need, &pays, &mut self.spent.clone(), &mut self.kept_for)
     }
 
+    /// How many of the needs have a unit of their own.
+    pub(crate) fn met(&self) -> usize {
+        self.kept_for.iter().flatten().count()
+    }
+
     /// Whether spending `unit` leaves something without mana that would have
     /// had it.
     fn needs(&self, unit: usize) -> bool {

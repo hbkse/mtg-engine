@@ -399,19 +399,29 @@ fn cost_to_cast_from_elsewhere(
     })
 }
 
-/// The mana of certain types `player` still needs for the other costs they
-/// may want to pay, all together: for each, which of `units` could pay it.
+/// What a cost the player may still want to pay needs, by which of the mana
+/// there is could pay it.
+pub(crate) struct StillNeeded {
+    /// The permanent or card whose ability it's for.
+    pub ability_of: Option<ObjectId>,
+    /// For each mana of certain types (or snow mana), what could be it.
+    pub typed: Vec<Vec<bool>>,
+    /// How much more it takes, and what could be that.
+    pub generic: usize,
+    pub any: Vec<bool>,
+}
+
+/// What each of the other costs `player` may want to pay needs, of `units`.
 /// `casting`: the spell paid for now, if it's one.
 pub(crate) fn mana_still_needed(
     s: &GameState,
     player: PlayerId,
     casting: Option<ObjectId>,
     units: &[ManaUnit],
-) -> Vec<Vec<bool>> {
+) -> Vec<StillNeeded> {
     let _layers = s.layer_session();
     let kinds: Vec<(ManaType, bool)> = units.iter().map(|u| (u.kind, u.snow)).collect();
-    let mut needed = vec![];
-    for (purpose, cost) in costs_still_to_pay(s, player, casting) {
+    let of_cost = |(purpose, cost): (PaymentPurpose, ManaCost)| {
         // Rules 107.4e, 107.4h: any one of these types, or snow mana.
         // (Phyrexian mana may be paid with life, 107.4f, and {2/W} with any.)
         let asks = cost.symbols.iter().filter_map(|symbol| match symbol {
@@ -426,21 +436,33 @@ pub(crate) fn mana_still_needed(
             ManaSymbol::Snow => Some(vec![]),
             _ => None,
         });
-        let asks: Vec<Vec<ManaType>> = asks.collect();
-        if asks.is_empty() {
-            continue;
-        }
         let usable = may_pay_for(s, player, purpose, &cost, cost.contains_x(), units);
         let as_though = types_spendable_as(s, player, purpose, &kinds);
-        needed.extend(asks.into_iter().map(|types| {
+        let typed = asks.map(|types| {
             let pays = |i: usize| match types.is_empty() {
                 true => units[i].snow,
                 false => types.iter().any(|kind| as_though[i][kind.index()]),
             };
             (0..units.len()).map(|i| usable[i] && pays(i)).collect()
-        }));
-    }
-    needed
+        });
+        // Rule 106.6: some mana can't pay generic costs.
+        let not_generic = |u: &ManaUnit| u.restriction.as_ref().is_some_and(|r| r.not_generic);
+        StillNeeded {
+            ability_of: match purpose {
+                PaymentPurpose::Ability { source, .. } => Some(source),
+                _ => None,
+            },
+            typed: typed.collect(),
+            generic: cost.generic() as usize,
+            any: usable
+                .iter()
+                .zip(units)
+                .map(|(ok, u)| *ok && !not_generic(u))
+                .collect(),
+        }
+    };
+    let costs = costs_still_to_pay(s, player, casting);
+    costs.into_iter().map(of_cost).collect()
 }
 
 /// What `player` keeps their mana for as they pay `cost` for `purpose`
@@ -470,7 +492,8 @@ fn mana_to_keep(
         PaymentPurpose::Spell(card) => Some(card),
         _ => None,
     };
-    mana_still_needed(s, player, casting, units)
+    let needed = mana_still_needed(s, player, casting, units);
+    needed.into_iter().flat_map(|cost| cost.typed).collect()
 }
 
 /// Rule 118.3: pays a mana cost from the pool for `purpose`; returns the

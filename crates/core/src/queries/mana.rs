@@ -576,8 +576,9 @@ pub(crate) const AUTO_PAY_BUDGET: usize = 20_000;
 /// `DeclareBlockers` with a cost to attack or block, rules 508.1h /
 /// 509.1d), the way a client would auto-tap: mana
 /// already floating first, then the fewest sources, lands before other
-/// permanents, and those whose mana the player's other cards and abilities
-/// need least before the rest. Returns the action with its payment's `mana_sources` filled
+/// permanents; of as many, those that leave the player's other cards and
+/// abilities the mana they need, an artifact before a land for that but
+/// nothing that gives up more. Returns the action with its payment's `mana_sources` filled
 /// in (anything else in the payment is kept), or `Err` with the engine's
 /// reason when no choice of sources works. Each candidate is tried with
 /// `apply`, so what it returns is accepted.
@@ -1268,7 +1269,8 @@ fn find_counted_payment(
     sources.sort_by_key(tier);
     // (Those chosen are still activated in the order they're listed.)
     let listed: Vec<(ObjectId, usize)> = sources.iter().map(|m| (m.object, m.ability)).collect();
-    let order = least_needed_first(state, player, casting, &sources);
+    let others = OtherCosts::new(state, player, casting, &sources);
+    let order = others.as_ref().map_or(vec![], OtherCosts::order);
     let place = |m: &ManaSourceOption| order.iter().position(|o| *o == m.object);
     sources.sort_by_key(|m| (tier(m), place(m)));
 
@@ -1787,12 +1789,48 @@ fn find_counted_payment(
                 .is_none_or(|(a, b)| a >= b)
         }) && could_be_enough(combo, more)
     };
+    // What gives up more than a land or an artifact tapped for its mana.
+    let dear = |i: usize| {
+        let abilities = sources.get(i).map(|m| state.ability_list(m.object));
+        let ability = abilities.as_ref().and_then(|a| a.get(sources[i].ability));
+        let only_taps = matches!(ability, Some(Ability::Activated(a))
+            if a.costs.iter().all(|c| matches!(c, Cost::Tap | Cost::Mana(_))));
+        !only_taps || {
+            let chars = state.characteristics_arc(sources[i].object);
+            chars.is_none_or(|c| c.types.contains(&CardType::Creature))
+        }
+    };
+    let dear: Vec<bool> = (0..n).map(dear).collect();
+    // The best payment found so far, by what it takes from the other costs
+    // and how many dear sources it uses, and how many more to look at.
+    let best: std::cell::RefCell<Option<(Missed, usize, GameAction)>> =
+        std::cell::RefCell::new(None);
+    let mut looks = budget / 10;
     // (No source at all was tried above.)
     let mut tried = 1;
     let mut last_error = None;
     let mut try_ways = |combo: &[usize]| {
         if with_last_resort.get() && !combo.iter().any(|&i| last_resort[i]) {
             return None;
+        }
+        let spent = || -> Vec<ObjectId> {
+            let of = |i: &usize| sources.get(*i).map(|m| m.object);
+            combo.iter().filter_map(of).collect()
+        };
+        let missed = || {
+            others
+                .as_ref()
+                .map_or(Missed::default(), |o| o.missed(&spent()))
+        };
+        let dears = combo.iter().filter(|i| dear[**i]).count();
+        if let Some((least, fewest, found)) = &*best.borrow() {
+            looks = looks.saturating_sub(1);
+            if looks == 0 {
+                return Some(Ok(found.clone()));
+            }
+            if dears > *fewest || missed() >= *least {
+                return None;
+            }
         }
         // Every assignment of colors to the "any color" sources in `combo`,
         // the first one's changing first; within a class, each source's at
@@ -1804,7 +1842,7 @@ fn find_counted_payment(
             least..options(combo[p])
         };
         let goes_on = |choices: &[usize], chosen: usize| enough(combo, choices, chosen);
-        first_choice(&mut vec![0; k], k, &from, &goes_on, &mut |choices| {
+        let found = first_choice(&mut vec![0; k], k, &from, &goes_on, &mut |choices| {
             tried += 1;
             if tried > budget {
                 return Some(Err(NoPayment::NoneFound(tr!("auto-pay-too-many-ways"))));
@@ -1836,7 +1874,18 @@ fn find_counted_payment(
                 let paid = crate::apply(state, candidate.clone(), &ApplyFlags::NONE);
                 paid.is_ok().then_some(Ok(candidate))
             })
-        })
+        });
+        match found? {
+            Ok(found) => {
+                let missed = missed();
+                if missed == Missed::default() {
+                    return Some(Ok(found));
+                }
+                *best.borrow_mut() = Some((missed, dears, found));
+                None
+            }
+            Err(none) => Some(best.take().map_or(Err(none), |(_, _, found)| Ok(found))),
+        }
     };
     for with_them in [false, true] {
         if with_them && !last_resort.contains(&true) {
@@ -1846,6 +1895,9 @@ fn find_counted_payment(
         for k in 1..=n {
             if let Some(found) = first_combination(n, k, &goes_on, &mut try_ways) {
                 return found;
+            }
+            if let Some((_, _, found)) = best.take() {
+                return Ok(found);
             }
         }
     }
@@ -1867,106 +1919,177 @@ fn find_counted_payment(
     Err(none(last_error.to_string()))
 }
 
-/// The objects of `sources` in the order to spend their mana (rule 601.2g:
-/// it's the player's to choose): each time the one that takes the least of
-/// what the player's other cards and abilities need ([`mana_still_needed`]),
-/// then one whose mana can be spent on some things only, then the one that
-/// makes the fewest types, then the first listed.
-fn least_needed_first(
-    state: &GameState,
-    player: PlayerId,
-    casting: Option<ObjectId>,
-    sources: &[ManaSourceOption],
-) -> Vec<ObjectId> {
-    // Every mana each object could make, and those each mana it makes at
-    // once could be.
-    let mut units: Vec<ManaUnit> = vec![];
-    let mut objects: Vec<(ObjectId, Vec<Vec<usize>>)> = vec![];
-    for m in sources {
-        let at = objects.iter().position(|(o, _)| *o == m.object);
-        let at = at.unwrap_or_else(|| {
-            objects.push((m.object, vec![]));
-            objects.len() - 1
-        });
-        let abilities = state.ability_list(m.object);
-        let restricted = match abilities.get(m.ability) {
-            Some(Ability::Activated(a)) => restricted_mana(state, player, m.object, a),
-            _ => None,
-        };
-        let plain = restricted.unwrap_or(ManaUnit::plain(ManaType::Colorless));
-        let fixed = m.produces.iter().map(|kind| vec![*kind]);
-        let of_choice = match m.options.is_empty() {
-            true => 0,
-            false => m.combination.max(1) as usize,
-        };
-        let chosen = std::iter::repeat_n(m.options.clone(), of_choice);
-        for (n, kinds) in fixed.chain(chosen).enumerate() {
-            if objects[at].1.len() <= n {
-                objects[at].1.push(vec![]);
-            }
-            for kind in kinds {
-                let unit = ManaUnit {
-                    kind,
-                    snow: m.snow,
-                    ..plain.clone()
-                };
-                objects[at].1[n].push(units.len());
-                units.push(unit);
+/// What the player's sources could make for the other costs they may want to
+/// pay ([`mana_still_needed`]). Which of them pay the cost at hand is the
+/// player's to choose (rule 601.2g): best those the others miss least.
+struct OtherCosts {
+    /// Each object with what it makes at once (indices of `made`).
+    objects: Vec<(ObjectId, Vec<usize>)>,
+    /// For each object, what to go by where the other costs don't tell:
+    /// mana that can be spent on some things only before other mana, then
+    /// what makes the fewest types.
+    preferred: Vec<(bool, usize)>,
+    /// How much all of them make at once.
+    made: usize,
+    /// The mana of certain types all the costs need together, but for the
+    /// sources' own abilities, by what could be it.
+    typed: Vec<Vec<bool>>,
+    /// All that each cost needs, of those that could be paid.
+    costs: Vec<Vec<Vec<bool>>>,
+    /// The same of the sources' own abilities, each with its source.
+    of_sources: Vec<(ObjectId, Vec<Vec<bool>>)>,
+}
+
+/// What a payment takes from the other costs: how many could be paid and
+/// can't be any more; how many of the sources' own abilities; and how much
+/// mana of certain types the costs lack, all together.
+type Missed = (usize, usize, usize);
+
+impl OtherCosts {
+    /// `None` when it makes no difference which source pays.
+    fn new(
+        state: &GameState,
+        player: PlayerId,
+        casting: Option<ObjectId>,
+        sources: &[ManaSourceOption],
+    ) -> Option<OtherCosts> {
+        // Every mana each object could make, and those each mana it makes at
+        // once could be.
+        let mut units: Vec<ManaUnit> = vec![];
+        let mut objects: Vec<(ObjectId, Vec<Vec<usize>>)> = vec![];
+        for m in sources {
+            let at = objects.iter().position(|(o, _)| *o == m.object);
+            let at = at.unwrap_or_else(|| {
+                objects.push((m.object, vec![]));
+                objects.len() - 1
+            });
+            let abilities = state.ability_list(m.object);
+            let Some(Ability::Activated(ability)) = abilities.get(m.ability) else {
+                continue;
+            };
+            let plain = restricted_mana(state, player, m.object, ability)
+                .unwrap_or(ManaUnit::plain(ManaType::Colorless));
+            let fixed = m.produces.iter().map(|kind| vec![*kind]);
+            let of_choice = match m.options.is_empty() {
+                true => 0,
+                false => m.combination.max(1) as usize,
+            };
+            let chosen = std::iter::repeat_n(m.options.clone(), of_choice);
+            let made: Vec<Vec<ManaType>> = fixed.chain(chosen).collect();
+            // Rule 602.2b: less what it takes itself, but for one: it turns
+            // other mana into that.
+            let takes = least_mana_to_activate(state, player, m.object, ability);
+            let takes = takes.min(made.len().saturating_sub(1));
+            for (n, kinds) in made.into_iter().skip(takes).enumerate() {
+                if objects[at].1.len() <= n {
+                    objects[at].1.push(vec![]);
+                }
+                for kind in kinds {
+                    let unit = ManaUnit {
+                        kind,
+                        snow: m.snow,
+                        ..plain.clone()
+                    };
+                    objects[at].1[n].push(units.len());
+                    units.push(unit);
+                }
             }
         }
-    }
-    // What tells an object's mana from another's.
-    let look = |(_, made): &(ObjectId, Vec<Vec<usize>>)| -> Vec<Vec<(ManaType, bool, bool)>> {
-        let of = |i: &usize| {
-            (
-                units[*i].kind,
-                units[*i].snow,
-                units[*i].restriction.is_some(),
-            )
+        // What tells an object's mana from another's.
+        type Look = Vec<Vec<(ManaType, bool, bool)>>;
+        let look = |(_, made): &(ObjectId, Vec<Vec<usize>>)| -> Look {
+            let of = |i: &usize| {
+                let u = &units[*i];
+                (u.kind, u.snow, u.restriction.is_some())
+            };
+            made.iter().map(|m| m.iter().map(of).collect()).collect()
         };
-        made.iter().map(|m| m.iter().map(of).collect()).collect()
-    };
-    let looks: Vec<_> = objects.iter().map(look).collect();
-    let restricted = |look: &[Vec<(ManaType, bool, bool)>]| look.iter().flatten().any(|m| m.2);
-    if looks.iter().all(|l| *l == looks[0] && !restricted(l)) {
-        return objects.into_iter().map(|(o, _)| o).collect();
-    }
-    let types = |look: &[Vec<(ManaType, bool, bool)>]| {
-        let made = |kind: &ManaType| look.iter().flatten().any(|m| m.0 == *kind);
-        ManaType::ALL.iter().filter(|kind| made(kind)).count()
-    };
-    let preferred: Vec<(bool, usize)> = looks.iter().map(|l| (!restricted(l), types(l))).collect();
-    // Which of the mana made at once could be each mana needed.
-    let made: Vec<(usize, &Vec<usize>)> = objects
-        .iter()
-        .enumerate()
-        .flat_map(|(at, (_, made))| made.iter().map(move |m| (at, m)))
-        .collect();
-    let needed: Vec<Vec<bool>> = mana_still_needed(state, player, casting, &units)
-        .into_iter()
-        .map(|pays| {
-            made.iter()
-                .map(|(_, m)| m.iter().any(|i| pays[*i]))
-                .collect()
+        let looks: Vec<Look> = objects.iter().map(look).collect();
+        let restricted = |look: &Look| look.iter().flatten().any(|m| m.2);
+        if looks.iter().all(|l| *l == looks[0] && !restricted(l)) {
+            return None;
+        }
+        let types = |look: &Look| {
+            let made = |kind: &ManaType| look.iter().flatten().any(|m| m.0 == *kind);
+            ManaType::ALL.iter().filter(|kind| made(kind)).count()
+        };
+        let preferred = looks.iter().map(|l| (!restricted(l), types(l))).collect();
+        let made: Vec<&Vec<usize>> = objects.iter().flat_map(|(_, made)| made).collect();
+        let of_made = |pays: Vec<bool>| -> Vec<bool> {
+            made.iter().map(|m| m.iter().any(|i| pays[*i])).collect()
+        };
+        let (mut typed, mut costs, mut of_sources) = (vec![], vec![], vec![]);
+        for cost in mana_still_needed(state, player, casting, &units) {
+            let of_types: Vec<Vec<bool>> = cost.typed.into_iter().map(of_made).collect();
+            let own = cost.ability_of;
+            let own = own.filter(|own| objects.iter().any(|(o, _)| o == own));
+            if own.is_none() {
+                typed.extend(of_types.iter().cloned());
+            }
+            let any = std::iter::repeat_n(of_made(cost.any), cost.generic);
+            let all: Vec<Vec<bool>> = of_types.into_iter().chain(any).collect();
+            if KeptMana::new(&all, made.len()).met() < all.len() {
+                continue;
+            }
+            match own {
+                Some(own) => of_sources.push((own, all)),
+                None => costs.push(all),
+            }
+        }
+        let count = made.len();
+        let mut next = 0;
+        let mut its = |made: Vec<Vec<usize>>| {
+            next += made.len();
+            (next - made.len()..next).collect()
+        };
+        Some(OtherCosts {
+            objects: objects
+                .into_iter()
+                .map(|(o, made)| (o, its(made)))
+                .collect(),
+            preferred,
+            made: count,
+            typed,
+            costs,
+            of_sources,
         })
-        .collect();
-    let mut kept = KeptMana::new(&needed, made.len());
-    let of = |at: usize| -> Vec<usize> {
-        let its = made.iter().enumerate().filter(|(_, (of, _))| *of == at);
-        its.map(|(i, _)| i).collect()
-    };
-    let its_mana: Vec<Vec<usize>> = (0..objects.len()).map(of).collect();
-    let mut left: Vec<usize> = (0..objects.len()).collect();
-    let mut order = vec![];
-    while !left.is_empty() {
-        let next = (0..left.len())
-            .min_by_key(|&i| (kept.needed(&its_mana[left[i]]), preferred[left[i]]))
-            .expect("not empty");
-        let at = left.remove(next);
-        kept.spend_all(&its_mana[at]);
-        order.push(objects[at].0);
     }
-    order
+
+    /// The objects in the order to spend their mana: each time the one that
+    /// takes the least of what the other costs need together, then the one
+    /// that could pay the least of it.
+    fn order(&self) -> Vec<ObjectId> {
+        let mut kept = KeptMana::new(&self.typed, self.made);
+        let serves = |mana: &[usize]| {
+            let could = |need: &&Vec<bool>| mana.iter().any(|m| need[*m]);
+            self.typed.iter().filter(could).count()
+        };
+        let mut left: Vec<usize> = (0..self.objects.len()).collect();
+        let mut order = vec![];
+        while !left.is_empty() {
+            let next = (0..left.len())
+                .min_by_key(|&i| {
+                    let mana = &self.objects[left[i]].1;
+                    (kept.needed(mana), serves(mana), self.preferred[left[i]])
+                })
+                .expect("not empty");
+            let (object, mana) = &self.objects[left.remove(next)];
+            kept.spend_all(mana);
+            order.push(*object);
+        }
+        order
+    }
+
+    /// What spending the mana of these objects takes from the other costs.
+    fn missed(&self, spent: &[ObjectId]) -> Missed {
+        let its = self.objects.iter().filter(|(o, _)| spent.contains(o));
+        let mana: Vec<usize> = its.flat_map(|(_, mana)| mana).copied().collect();
+        let lacks = |cost: &[Vec<bool>]| KeptMana::new(cost, self.made).needed(&mana);
+        let costs = self.costs.iter().filter(|cost| lacks(cost) > 0);
+        let own = self.of_sources.iter();
+        let own = own.filter(|(o, cost)| spent.contains(o) || lacks(cost) > 0);
+        (costs.count(), own.count(), lacks(&self.typed))
+    }
 }
 
 /// Rules 605.3a / 602.2b: whether there's an order in which each source, with
