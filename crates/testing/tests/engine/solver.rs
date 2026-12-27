@@ -9,6 +9,7 @@ use mtg_engine::lookups::{Kinds, Lookups};
 use mtg_engine::queries::TargetQuery;
 use mtg_engine::*;
 use mtg_engine_solver::blocking::sensible_assignment;
+use mtg_engine_solver::describe::describe;
 use mtg_engine_solver::play::{Outcome, outcome, settle};
 use mtg_engine_solver::position::Position;
 use mtg_engine_solver::targets::{MAX_TARGET_VECTORS, target_vectors};
@@ -175,6 +176,53 @@ fn a_move_left_out() {
     assert!(solve(&[]));
     assert!(!solve(&["cast Lightning Bolt → opponent"]));
     assert!(solve(&["cast Lightning Bolt → you"]));
+}
+
+/// What a cost is paid with is said by name, the first objects of a game
+/// too, and its amounts and positions as numbers: `Options::without` finds a
+/// move by those words.
+#[test]
+fn what_a_cost_takes_goes_by_its_name() {
+    let s = Scenario::new()
+        .permanent(P0, body("A", 1, 1))
+        .permanent(P0, body("B", 1, 1))
+        .permanent(P0, body("C", 1, 1))
+        .permanent(P0, body("D", 1, 1))
+        .permanent(P0, body("E", 1, 1))
+        .build();
+    let [a, b, e] = ["A", "B", "E"].map(|n| named(&s, P0, n));
+    assert!(a.0 <= 3 && e.0 > 3, "{a:?} {e:?}");
+    let said = |cost: AdditionalCost| {
+        let action = GameAction::ActivateAbility {
+            player: P0,
+            source: b,
+            ability: 0,
+            targets: vec![],
+            payment: Payment {
+                additional: vec![cost],
+                ..Payment::default()
+            },
+            mana_choice: None,
+            x: 0,
+            mode: None,
+        };
+        let words = describe(&s, &action).unwrap();
+        words.split_once('[').unwrap().1.to_string()
+    };
+    assert_eq!(said(AdditionalCost::Return(a)), "Return A]");
+    assert_eq!(said(AdditionalCost::Convoke(vec![a, e])), "Convoke [A, E]]");
+    assert_eq!(
+        said(AdditionalCost::Kicker { times: e.0 }),
+        format!("Kicker times {}]", e.0)
+    );
+    assert_eq!(
+        said(AdditionalCost::RemoveCountersOfKind(vec![(
+            a,
+            CounterKind::PlusOnePlusOne,
+            e.0
+        )])),
+        format!("RemoveCountersOfKind [[A, PlusOnePlusOne, {}]]]", e.0)
+    );
 }
 
 /// Mana isn't floated ahead of a resolution that only leads to choosing

@@ -55,40 +55,74 @@ fn costs(s: &GameState, additional: &[AdditionalCost]) -> String {
                 "tap {}",
                 os.iter().map(|o| name(s, *o)).collect::<Vec<_>>().join("+")
             ),
-            other => {
-                let v = serde_json::to_value(other).unwrap_or_default();
-                // Ids by name.
-                relabel(s, &v)
+            AdditionalCost::RemoveCountersOfKind(from) => {
+                let from: Vec<String> = from
+                    .iter()
+                    .map(|(o, kind, n)| format!("[{}, {}, {n}]", name(s, *o), plain(kind)))
+                    .collect();
+                format!("RemoveCountersOfKind [{}]", from.join(", "))
             }
+            AdditionalCost::ManaForCounters { source, amount } => {
+                format!(
+                    "ManaForCounters amount {amount} source {}",
+                    name(s, *source)
+                )
+            }
+            // Positions, amounts and players.
+            AdditionalCost::Kicker { .. }
+            | AdditionalCost::KickerAt(_)
+            | AdditionalCost::Offspring(_)
+            | AdditionalCost::Replicate { .. }
+            | AdditionalCost::Repeatable { .. }
+            | AdditionalCost::OneOf(_)
+            | AdditionalCost::Gift(_)
+            | AdditionalCost::Assist(_) => plain(c),
+            // Every number in the others is an object's id.
+            other => in_words(&serde_json::to_value(other).unwrap_or_default(), &|n| {
+                name(s, ObjectId(n as u32))
+            }),
         };
         out.push(w);
     }
     out.join("; ")
 }
 
-/// A JSON value with object ids replaced by card names (best effort: any
-/// number that names an object).
-fn relabel(s: &GameState, v: &serde_json::Value) -> String {
+/// A JSON value in words, each number as `number` says it.
+fn in_words(v: &serde_json::Value, number: &impl Fn(u64) -> String) -> String {
     match v {
-        serde_json::Value::Number(n) => n
-            .as_u64()
-            .filter(|n| *n > 3)
-            .and_then(|n| s.object(ObjectId(n as u32)).map(|o| o.card.name.clone()))
-            .unwrap_or_else(|| n.to_string()),
+        serde_json::Value::Number(n) => n.as_u64().map_or_else(|| n.to_string(), number),
         serde_json::Value::Array(a) => format!(
             "[{}]",
             a.iter()
-                .map(|x| relabel(s, x))
+                .map(|x| in_words(x, number))
                 .collect::<Vec<_>>()
                 .join(", ")
         ),
         serde_json::Value::Object(m) => m
             .iter()
-            .map(|(k, x)| format!("{k} {}", relabel(s, x)))
+            .map(|(k, x)| format!("{k} {}", in_words(x, number)))
             .collect::<Vec<_>>()
             .join(" "),
         other => other.to_string().trim_matches('"').to_string(),
     }
+}
+
+/// `v` in words, its numbers as they are.
+fn plain(v: &impl serde::Serialize) -> String {
+    in_words(&serde_json::to_value(v).unwrap_or_default(), &|n| {
+        n.to_string()
+    })
+}
+
+/// A JSON value with object ids replaced by card names (best effort: any
+/// number that names an object, but the smallest, which are more often
+/// players, positions and amounts).
+fn relabel(s: &GameState, v: &serde_json::Value) -> String {
+    in_words(v, &|n| {
+        s.object(ObjectId(n as u32))
+            .filter(|_| n > 3)
+            .map_or_else(|| n.to_string(), |o| o.card.name.clone())
+    })
 }
 
 /// The action in words; `None` for a pass of priority.
