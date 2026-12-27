@@ -2036,6 +2036,45 @@ fn an_ability_is_offered_for_any_option_of_its_cost() {
     assert!(!offered(vec![mana(), life(), creature()], &[FOREST], 2));
 }
 
+/// Rule 601.2g: where the player's other cards miss none of them, the lands
+/// that pay are of the colors most lands make, so that a land of each is left
+/// for what isn't known yet: a card drawn, the spell itself cast again.
+#[test]
+fn a_payment_leaves_a_land_of_each_color() {
+    let (m, w, u) = ("Mountain", "Swamp", "Island");
+    for (lands, hand, cost, left) in [
+        (vec![m, m, m, w, w], Some("{R}"), "{1}{B}", vec![m, m, w]),
+        (vec![m, w, w], None, "{1}", vec![m, w]),
+        (vec![w, w, m], None, "{1}", vec![w, m]),
+        (vec![u, m, m, w, w], None, "{2}", vec![u, m, w]),
+        // A land that makes no color goes first.
+        (vec![m, m, "Wastes"], Some("{R}"), "{1}", vec![m, m]),
+        // What's in hand comes before what isn't known.
+        (vec![m, m, w], Some("{R}{R}"), "{1}", vec![m, m]),
+    ] {
+        let spell = |name: &str, cost: &str| {
+            CardDefinition::instant(OracleId::new(format!("test-{name}")), name, cost)
+        };
+        let mut s = Scenario::new()
+            .battlefield(P0, &named_all(&lands))
+            .card_in_hand(P0, spell("First", cost));
+        if let Some(cost) = hand {
+            s = s.card_in_hand(P0, spell("Other", cost));
+        }
+        let s = s.build();
+        let first = s.find_in_hand_named(P0, "First").unwrap();
+        let action = queries::auto_payment(&s, &GameAction::cast(P0, first).build());
+        let s = act(&s, action.unwrap());
+        let untapped: Vec<&str> = s
+            .permanents_controlled_by(P0)
+            .iter()
+            .filter(|id| !s.object(**id).unwrap().tapped)
+            .map(|id| s.object(*id).unwrap().card.name.as_str())
+            .collect();
+        assert_eq!(untapped, left, "{lands:?} for {cost}, {hand:?} in hand");
+    }
+}
+
 /// Rule 601.2g: which lands pay is the player's to decide, so of as many the
 /// payment found taps those their other cards and abilities can best do
 /// without: what they could pay beside the spell, they still can.

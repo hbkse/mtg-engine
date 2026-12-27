@@ -1925,10 +1925,11 @@ fn find_counted_payment(
 struct OtherCosts {
     /// Each object with what it makes at once (indices of `made`).
     objects: Vec<(ObjectId, Vec<usize>)>,
-    /// For each object, what to go by where the other costs don't tell:
-    /// mana that can be spent on some things only before other mana, then
-    /// what makes the fewest types.
+    /// For each object, whether all its mana can be spent on anything, and
+    /// how many types it makes.
     preferred: Vec<(bool, usize)>,
+    /// The colors each object could make.
+    colors: Vec<Vec<ManaType>>,
     /// How much all of them make at once.
     made: usize,
     /// The mana of certain types all the costs need together, but for the
@@ -2009,11 +2010,14 @@ impl OtherCosts {
         if looks.iter().all(|l| *l == looks[0] && !restricted(l)) {
             return None;
         }
-        let types = |look: &Look| {
+        let types = |look: &Look| -> Vec<ManaType> {
             let made = |kind: &ManaType| look.iter().flatten().any(|m| m.0 == *kind);
-            ManaType::ALL.iter().filter(|kind| made(kind)).count()
+            ManaType::ALL.iter().copied().filter(made).collect()
         };
-        let preferred = looks.iter().map(|l| (!restricted(l), types(l))).collect();
+        let preferred = looks.iter().map(|l| (!restricted(l), types(l).len()));
+        let preferred = preferred.collect();
+        let of_color = |l| types(l).into_iter().filter(|t| *t != ManaType::Colorless);
+        let colors = looks.iter().map(|l| of_color(l).collect()).collect();
         let made: Vec<&Vec<usize>> = objects.iter().flat_map(|(_, made)| made).collect();
         let of_made = |pays: Vec<bool>| -> Vec<bool> {
             made.iter().map(|m| m.iter().any(|i| pays[*i])).collect()
@@ -2048,6 +2052,7 @@ impl OtherCosts {
                 .map(|(o, made)| (o, its(made)))
                 .collect(),
             preferred,
+            colors,
             made: count,
             typed,
             costs,
@@ -2056,7 +2061,9 @@ impl OtherCosts {
     }
 
     /// The objects in the order to spend their mana: each time the one that
-    /// takes the least of what the other costs need together, then the one
+    /// takes the least of what the other costs need together; then one whose
+    /// mana can be spent on some things only; then the one whose colors the
+    /// most others make, for what isn't known to be needed yet; then the one
     /// that could pay the least of it.
     fn order(&self) -> Vec<ObjectId> {
         let mut kept = KeptMana::new(&self.typed, self.made);
@@ -2065,12 +2072,24 @@ impl OtherCosts {
             self.typed.iter().filter(could).count()
         };
         let mut left: Vec<usize> = (0..self.objects.len()).collect();
+        // Of the color fewest others make, how many do.
+        let others = |i: usize, left: &[usize]| {
+            let make = |color: &ManaType| {
+                let makes = |&&o: &&usize| o != i && self.colors[o].contains(color);
+                left.iter().filter(makes).count()
+            };
+            self.colors[i].iter().map(make).min().unwrap_or(usize::MAX)
+        };
         let mut order = vec![];
         while !left.is_empty() {
             let next = (0..left.len())
                 .min_by_key(|&i| {
-                    let mana = &self.objects[left[i]].1;
-                    (kept.needed(mana), serves(mana), self.preferred[left[i]])
+                    let i = left[i];
+                    let mana = &self.objects[i].1;
+                    let others = std::cmp::Reverse(others(i, &left));
+                    let (unrestricted, types) = self.preferred[i];
+                    let needed = kept.needed(mana);
+                    (needed, unrestricted, others, serves(mana), types)
                 })
                 .expect("not empty");
             let (object, mana) = &self.objects[left.remove(next)];
