@@ -457,8 +457,7 @@ fn generic_keeps_mana_still_needed() {
     let mut pool = ManaPool::default();
     pool.add(ManaType::Black, 2);
     pool.add(ManaType::Red, 1);
-    let mut keep = [0; 6];
-    keep[ManaType::Black.index()] = 1;
+    let keep = [vec![true, true, false]];
     let all = [true; 3];
     let cost = ManaCost::parse("{1}{B}").unwrap();
     pool.pay_keeping(&cost, 0, &all, &[], &keep).unwrap();

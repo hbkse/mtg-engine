@@ -1337,11 +1337,22 @@ fn a_payment_is_found_when_the_mana_is_changed() {
         ]
     };
     let names: Vec<String> = board().iter().map(|card| card.name.clone()).collect();
+    let orders = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ]
+    .map(|order| order.map(|i| names[i].clone()).to_vec());
     let (mut paid, mut asked) = (0, 0);
     for (n, first) in changers.iter().enumerate() {
         for (m, second) in changers.iter().enumerate().skip(n) {
             let mut s = Scenario::new();
-            for land in board() {
+            let mut lands = board();
+            lands.rotate_left((n + m) % 3);
+            for land in lands {
                 s = s.permanent(P0, land);
             }
             let mut changer = CardDefinition::creature_token("Changer", &[], &["Elf"], 1, 1)
@@ -1377,7 +1388,7 @@ fn a_payment_is_found_when_the_mana_is_changed() {
                         .build()
                 };
                 let found = queries::auto_payment(&s, &action(Payment::default()));
-                let by_hand = paid_by_hand(&s, &names, action);
+                let by_hand = orders.iter().any(|names| paid_by_hand(&s, names, action));
                 assert_eq!(found.is_ok(), by_hand, "{text} with {n} and {m}: {found:?}");
                 paid += usize::from(by_hand);
                 asked += 1;

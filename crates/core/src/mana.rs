@@ -783,18 +783,6 @@ impl ManaCost {
             .count() as u32
     }
 
-    /// How much of each mana type (indexed by `ManaType::index`) this cost
-    /// needs for its colored and {C} symbols alone: the mana that can't be
-    /// replaced by other types when paying it.
-    pub fn fixed_requirements(&self) -> [u32; 6] {
-        let mut need = [0; 6];
-        for color in Color::ALL {
-            need[ManaType::from_color(color).index()] = self.colored_requirement(color);
-        }
-        need[ManaType::Colorless.index()] = self.colorless_requirement();
-        need
-    }
-
     /// Rule 107.4h: the number of {S} symbols.
     pub fn snow_requirement(&self) -> u32 {
         self.symbols
@@ -1393,6 +1381,75 @@ fn takes_unit(
     false
 }
 
+/// The mana a player keeps for what they still need: each of `needs` is one
+/// mana, by which of the units could be it. As many as can be have a unit of
+/// their own.
+pub(crate) struct KeptMana<'a> {
+    needs: &'a [Vec<bool>],
+    /// What each unit is kept for.
+    kept_for: Vec<Option<usize>>,
+    spent: Vec<bool>,
+}
+
+impl<'a> KeptMana<'a> {
+    pub(crate) fn new(needs: &'a [Vec<bool>], units: usize) -> KeptMana<'a> {
+        let mut kept = KeptMana {
+            needs,
+            kept_for: vec![None; units],
+            spent: vec![false; units],
+        };
+        for need in 0..needs.len() {
+            kept.keep(need);
+        }
+        kept
+    }
+
+    /// Keeps a unit left for `need`, those kept for others moved if that
+    /// takes it; whether one could be.
+    fn keep(&mut self, need: usize) -> bool {
+        let pays = |unit: usize, need: usize| self.needs[need][unit];
+        takes_unit(need, &pays, &mut self.spent.clone(), &mut self.kept_for)
+    }
+
+    /// Whether spending `unit` leaves something without mana that would have
+    /// had it.
+    fn needs(&self, unit: usize) -> bool {
+        self.needed(&[unit]) > 0
+    }
+
+    /// How many of the needs spending these units leaves without mana that
+    /// would have had it.
+    pub(crate) fn needed(&self, units: &[usize]) -> usize {
+        if units.iter().all(|unit| self.kept_for[*unit].is_none()) {
+            return 0;
+        }
+        let mut after = KeptMana {
+            needs: self.needs,
+            kept_for: self.kept_for.clone(),
+            spent: self.spent.clone(),
+        };
+        after.spend_all(units)
+    }
+
+    fn spend(&mut self, unit: usize) {
+        if !self.spent[unit] {
+            self.spend_all(&[unit]);
+        }
+    }
+
+    /// Spends these units, others kept in their place where they can be;
+    /// for how many needs none can.
+    pub(crate) fn spend_all(&mut self, units: &[usize]) -> usize {
+        let mut without = vec![];
+        for unit in units {
+            self.spent[*unit] = true;
+            without.extend(self.kept_for[*unit].take());
+        }
+        without.retain(|need| !self.keep(*need));
+        without.len()
+    }
+}
+
 /// The mana that paid a cost (rule 601.2h).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManaPaid {
@@ -1494,29 +1551,45 @@ impl ManaPool {
         usable: &[bool],
         as_though: &[[bool; 6]],
     ) -> Result<Vec<ManaUnit>, ManaShortfall> {
-        self.pay_keeping(cost, x, usable, as_though, &[0; 6])
+        self.pay_keeping(cost, x, usable, as_though, &[])
             .map(|spent| spent.units)
     }
 
-    /// Like `pay_with`, but the generic part avoids spending mana of a type
-    /// (by `ManaType::index`) that would leave less of it in the pool than
-    /// `keep` asks for, when other mana can pay it instead. Which mana pays
-    /// the generic part is the player's to decide; keeping the colors they
-    /// still need lets a later cost be paid from what's left.
+    /// Like `pay_with`, but of the mana that could pay each part, what the
+    /// player needs for something else is spent last. Each of `keep` is one
+    /// mana they still need: which of the units could be it. Which mana pays
+    /// is the player's to decide (rules 106.4, 601.2h); keeping what else
+    /// they need lets a later cost be paid from what's left.
     pub fn pay_keeping(
         &mut self,
         cost: &ManaCost,
         x: u32,
         usable: &[bool],
         as_though: &[[bool; 6]],
-        keep: &[u32; 6],
+        keep: &[Vec<bool>],
     ) -> Result<ManaPaid, ManaShortfall> {
+        let kept = KeptMana::new(keep, self.units.len());
         let mut last = None;
+        // Rule 107.4e: of the ways to pay hybrid symbols, the first that
+        // spends the least of what's kept.
+        let mut best: Option<(usize, Vec<(usize, bool)>)> = None;
         for fixed in cost.hybrid_choices() {
             match self.pay_fixed(&fixed, x, usable, as_though, keep) {
-                Ok(spent) => return Ok(self.take(&spent)),
+                Ok(spent) => {
+                    let units: Vec<usize> = spent.iter().map(|(i, _)| *i).collect();
+                    let takes = kept.needed(&units);
+                    if best.as_ref().is_none_or(|(least, _)| takes < *least) {
+                        best = Some((takes, spent));
+                    }
+                    if takes == 0 {
+                        break;
+                    }
+                }
                 Err(e) => last = Some(e),
             }
+        }
+        if let Some((_, spent)) = best {
+            return Ok(self.take(&spent));
         }
         let short = last.expect("at least one way to pay");
         Err(self.shortfall(cost, x, usable, as_though, short))
@@ -1546,7 +1619,7 @@ impl ManaPool {
         let rest = ManaCost { symbols: rest };
         let mut short = None;
         for fixed in rest.hybrid_choices() {
-            match self.pay_fixed(&fixed, x, usable, as_though, &[0; 6]) {
+            match self.pay_fixed(&fixed, x, usable, as_though, &[]) {
                 Ok(_) => return ManaShortfall::Hybrid(hybrid),
                 Err(e) => short = Some(e),
             }
@@ -1631,7 +1704,7 @@ impl ManaPool {
         // many as the cost needs, a successful payment spends all of them.
         let mut last = None;
         for fixed in choices {
-            match self.pay_fixed(&fixed, x, &seen, as_though, &[0; 6]) {
+            match self.pay_fixed(&fixed, x, &seen, as_though, &[]) {
                 Ok(spent) => return Ok(self.take(&spent)),
                 Err(e) => last = Some(e),
             }
@@ -1656,7 +1729,7 @@ impl ManaPool {
         x: u32,
         usable: &[bool],
         as_though: &[[bool; 6]],
-        keep: &[u32; 6],
+        keep: &[Vec<bool>],
     ) -> Result<Vec<(usize, bool)>, ManaShortfall> {
         /// One mana of the cost.
         #[derive(Clone, Copy)]
@@ -1731,13 +1804,10 @@ impl ManaPool {
 
         // Which mana of the cost each unit pays.
         let mut owner: Vec<Option<usize>> = vec![None; self.units.len()];
+        // What each unit left is kept for.
+        let mut kept = KeptMana::new(keep, self.units.len());
         for at in 0..needs.len() {
             let need = needs[at].0;
-            // How many units of each type are left unspent (usable or not).
-            let mut left = [0u32; 6];
-            for (u, _) in self.units.iter().zip(&owner).filter(|(_, o)| o.is_none()) {
-                left[u.kind.index()] += 1;
-            }
             let pick = (0..self.units.len())
                 .filter(|i| owner[*i].is_none() && pays(*i, need))
                 .min_by_key(|i| {
@@ -1750,22 +1820,16 @@ impl ManaPool {
                         // Mana of the colors allowed, in WUBRG order.
                         Need::OfX(mana) => {
                             let own = u.kind.color().is_some_and(|c| mana.colors().contains(&c));
-                            ((!own, u.kind.index()), (false, false))
+                            ((!own, u.kind.index()), false)
                         }
                         // Mana of that type before mana spent as though.
-                        Need::Type(kind) => ((false, 0), (u.kind != kind, false)),
-                        Need::Snow => ((false, 0), (false, false)),
-                        // Mana the player still needs (`keep`) last, then
-                        // colorless first.
-                        Need::Generic => (
-                            (false, 0),
-                            (
-                                left[u.kind.index()] <= keep[u.kind.index()],
-                                u.kind != ManaType::Colorless,
-                            ),
-                        ),
+                        Need::Type(kind) => ((false, 0), u.kind != kind),
+                        Need::Snow => ((false, 0), false),
+                        // Colorless first.
+                        Need::Generic => ((false, 0), u.kind != ManaType::Colorless),
                     };
-                    (first, flexible, then, u.kind.index())
+                    let needed = kept.needs(*i);
+                    (first, needed, flexible, then, u.kind.index())
                 });
             match pick {
                 Some(i) => owner[i] = Some(at),
@@ -1796,6 +1860,9 @@ impl ManaPool {
                         return Err(needs[at].1.clone());
                     }
                 }
+            }
+            for (i, _) in owner.iter().enumerate().filter(|(_, o)| o.is_some()) {
+                kept.spend(i);
             }
         }
         Ok(owner

@@ -10,7 +10,7 @@ use crate::common::*;
 
 use crate::cards::ids::*;
 
-use mtg_engine::mana::{ManaRestriction, ManaRider, ManaSymbol, XMana};
+use mtg_engine::mana::{ManaRestriction, ManaRider, ManaSymbol, ManaUnit, XMana};
 
 use mtg_engine::effect::That;
 
@@ -6224,4 +6224,119 @@ fn automatic_payment_finds_a_way_among_many_lands() {
         .unwrap()
         .id;
     assert!(queries::activation_action(&s, P0, maker, 0).is_some());
+}
+
+/// Rules 106.4 / 601.2h: which mana in the pool pays is the player's to
+/// decide; where they don't say, what their other cards and abilities need,
+/// all of them together, is spent last: mana that could pay for those (rule
+/// 106.6) and not mana that only looks like it.
+#[test]
+fn a_pool_pays_with_what_the_other_cards_do_not_need() {
+    let unit = |c: char| match c {
+        'B' => ManaUnit::plain(ManaType::Black),
+        'R' => ManaUnit::plain(ManaType::Red),
+        'G' => ManaUnit::plain(ManaType::Green),
+        // Red mana for creature spells only, and red mana that does
+        // something when it's spent on one.
+        'c' => ManaUnit {
+            restriction: Some(ManaRestriction {
+                spells: Some(ObjectFilter::spell().with_type(CardType::Creature)),
+                ..ManaRestriction::default()
+            }),
+            ..ManaUnit::plain(ManaType::Red)
+        },
+        'r' => ManaUnit {
+            rider: Some(ManaRider::CopySpell {
+                spells: ObjectFilter::spell().with_type(CardType::Creature),
+            }),
+            ..ManaUnit::plain(ManaType::Red)
+        },
+        _ => unreachable!("{c}"),
+    };
+    let creature = |name: &str, cost: &str| {
+        CardDefinition::creature(OracleId::new(format!("test-{name}")), name, cost, &[], 1, 1)
+            .with_keywords(&[Keyword::Flash])
+    };
+    let instant = |name: &str, cost: &str| {
+        CardDefinition::instant(OracleId::new(format!("test-{name}")), name, cost)
+    };
+    #[derive(Clone, Copy, Debug)]
+    enum Other {
+        Creature(&'static str),
+        Instant(&'static str),
+        Flashback(&'static str),
+        Equip(&'static str),
+    }
+    use Other::*;
+    let cases: Vec<(&str, &str, Vec<Other>)> = vec![
+        // All the others together, not the most any one needs.
+        ("BBR", "{1}", vec![Instant("{B}"), Creature("{B}")]),
+        ("RGB", "{1}", vec![Instant("{R}"), Instant("{B}")]),
+        ("RB", "{1}", vec![Flashback("{R}")]),
+        ("BR", "{1}", vec![Equip("{B}")]),
+        // A hybrid symbol of the other card's, and of the one paid for.
+        ("RB", "{1}", vec![Instant("{R/G}")]),
+        ("BR", "{B/R}", vec![Instant("{B}")]),
+        ("RB", "{B/R}", vec![Instant("{R}")]),
+        // Mana that may be spent on creatures only, and mana that does
+        // something for them.
+        ("cG", "{1}", vec![Creature("{R}")]),
+        ("rG", "{1}", vec![Creature("{R}")]),
+        ("Rc", "{1}", vec![Instant("{R}")]),
+        ("cR", "{R}", vec![Instant("{R}")]),
+        ("RcG", "{1}", vec![Instant("{R}"), Creature("{R}")]),
+        ("GcR", "{1}", vec![Instant("{G}"), Instant("{R}")]),
+    ];
+    for (pool, cost, others) in cases {
+        let mut s = Scenario::new()
+            .battlefield(P0, &[GRIZZLY_BEARS])
+            .card_in_hand(P0, creature("First", cost));
+        for (i, other) in others.iter().enumerate() {
+            let name = format!("Other {i}");
+            s = match other {
+                Creature(cost) => s.card_in_hand(P0, creature(&name, cost)),
+                Instant(cost) => s.card_in_hand(P0, instant(&name, cost)),
+                Flashback(cost) => s.card_in_graveyard(
+                    P0,
+                    instant(&name, "{9}").with_ability(Ability::flashback(cost)),
+                ),
+                Equip(cost) => s.permanent(
+                    P0,
+                    CardDefinition::artifact(OracleId::new("test-equipment"), &name, "{1}")
+                        .with_subtypes(&["Equipment"])
+                        .with_ability(Ability::equip(cost)),
+                ),
+            };
+        }
+        let mut s = s.build();
+        for c in pool.chars() {
+            s.player_mut(P0).mana_pool.add_unit(unit(c));
+        }
+        let first = s.find_in_hand_named(P0, "First").unwrap();
+        s = act(
+            &s,
+            GameAction::cast(P0, first)
+                .payment(Payment::from_pool())
+                .build(),
+        );
+        if others.iter().any(|o| matches!(o, Equip(_))) {
+            s = resolve_top(&s);
+        }
+        for (i, other) in others.iter().enumerate() {
+            let name = format!("Other {i}");
+            let action = match other {
+                Creature(_) | Instant(_) => {
+                    let card = s.find_in_hand_named(P0, &name).unwrap();
+                    queries::cast_action(&s, card, false, None)
+                }
+                Flashback(_) => queries::cast_action(&s, s.player(P0).graveyard[0], false, None),
+                Equip(_) => {
+                    let equipment = s.find_on_battlefield_named(P0, &name).unwrap();
+                    queries::activation_action(&s, P0, equipment, 0)
+                }
+            };
+            let action = action.unwrap_or_else(|| panic!("{pool} for {cost}, then {other:?}"));
+            s = act(&s, action);
+        }
+    }
 }

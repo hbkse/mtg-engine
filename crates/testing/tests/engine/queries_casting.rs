@@ -2035,3 +2035,126 @@ fn an_ability_is_offered_for_any_option_of_its_cost() {
     assert!(offered(vec![mana(), life(), creature()], &[BEAR_CUB], 2));
     assert!(!offered(vec![mana(), life(), creature()], &[FOREST], 2));
 }
+
+/// Rule 601.2g: which lands pay is the player's to decide, so of as many the
+/// payment found taps those their other cards and abilities can best do
+/// without: what they could pay beside the spell, they still can.
+#[test]
+fn a_payment_leaves_the_mana_the_other_cards_need() {
+    // Each letter a land makes is an ability of its own; after a "*", one
+    // ability makes any of them.
+    let land = |makes: &str| {
+        let kind = |c: char| {
+            *ManaCost::parse(&format!("{{{c}}}"))
+                .unwrap()
+                .symbols
+                .first()
+                .unwrap()
+        };
+        let kind = |c: char| match kind(c) {
+            mana::ManaSymbol::Colored(color) => ManaType::from_color(color),
+            _ => ManaType::Colorless,
+        };
+        let land = CardDefinition::land(OracleId::new(format!("test-land-{makes}")), makes);
+        match makes.strip_prefix('*') {
+            Some(any) => {
+                let any: Vec<ManaType> = any.chars().map(kind).collect();
+                land.with_ability(Ability::tap_for_mana_of_choice(&any))
+            }
+            None => makes
+                .chars()
+                .fold(land, |l, c| l.with_ability(Ability::tap_for_mana(kind(c)))),
+        }
+    };
+    let spell = |name: &str, cost: &str| {
+        CardDefinition::instant(OracleId::new(format!("test-{name}")), name, cost)
+    };
+    // What else there is to pay for: in hand, by flashback, in a graveyard
+    // it may be cast from, an ability of a permanent.
+    enum Other {
+        InHand(&'static str),
+        WithFlashback(&'static str),
+        InGraveyard(&'static str),
+        OnPermanent(&'static str),
+    }
+    use Other::*;
+    let cases: Vec<(&[&str], &str, Vec<Other>)> = vec![
+        // The land nothing else needs.
+        (&["U", "R"], "{1}", vec![InHand("{U}")]),
+        (&["U", "R"], "{1}", vec![WithFlashback("{U}")]),
+        (&["U", "R"], "{1}", vec![InGraveyard("{U}")]),
+        (&["U", "R"], "{1}", vec![OnPermanent("{U}")]),
+        // The land that makes only what's asked for.
+        (&["UR", "R"], "{R}", vec![InHand("{U}")]),
+        (&["*UR", "R"], "{R}", vec![InHand("{U}")]),
+        (&["UR", "U"], "{1}", vec![InHand("{R}")]),
+        (&["*WUBRG", "U"], "{U}", vec![InHand("{G}")]),
+        // Of a color several lands make, rather than the only one of its.
+        (&["R", "U", "U"], "{1}", vec![InHand("{U}"), InHand("{R}")]),
+        (
+            &["U", "U", "R", "R"],
+            "{2}",
+            vec![InHand("{U}"), InHand("{R}")],
+        ),
+        (&["UR", "U", "U"], "{1}", vec![InHand("{U}"), InHand("{R}")]),
+        (&["U", "U", "R", "R"], "{1}", vec![InHand("{U}{U}{R}")]),
+        (
+            &["R", "U", "U", "R"],
+            "{1}",
+            vec![InHand("{R}{R}"), InHand("{U}")],
+        ),
+    ];
+    for (lands, cost, others) in cases {
+        let mut s = lands
+            .iter()
+            .fold(Scenario::new(), |s, l| s.permanent(P0, land(l)))
+            .card_in_hand(P0, spell("First", cost));
+        for (i, other) in others.iter().enumerate() {
+            let name = format!("Other {i}");
+            s = match other {
+                InHand(cost) => s.card_in_hand(P0, spell(&name, cost)),
+                WithFlashback(cost) => s.card_in_graveyard(
+                    P0,
+                    spell(&name, "{5}{U}").with_ability(Ability::flashback(cost)),
+                ),
+                InGraveyard(cost) => s.card_in_graveyard(
+                    P0,
+                    spell(&name, cost)
+                        .with_ability(Ability::may_cast_this_from(FilterZone::Graveyard)),
+                ),
+                OnPermanent(cost) => s.permanent(
+                    P0,
+                    CardDefinition::artifact(OracleId::new("test-other"), &name, "{1}")
+                        .with_ability(Ability::activated(
+                            vec![Cost::Mana(ManaCost::parse(cost).unwrap())],
+                            vec![],
+                            Effect::gain_life(1),
+                        )),
+                ),
+            };
+        }
+        let mut s = s.build();
+        let first = s.find_in_hand_named(P0, "First").unwrap();
+        let action = queries::auto_payment(&s, &GameAction::cast(P0, first).build());
+        s = act(&s, action.unwrap());
+        for (i, other) in others.iter().enumerate() {
+            let name = format!("Other {i}");
+            let left = || format!("{lands:?} for {cost}, then {name}");
+            let action = match other {
+                InHand(_) => {
+                    queries::cast_action(&s, s.find_in_hand_named(P0, &name).unwrap(), false, None)
+                }
+                WithFlashback(_) | InGraveyard(_) => {
+                    queries::cast_action(&s, s.player(P0).graveyard[0], false, None)
+                }
+                OnPermanent(_) => queries::activation_action(
+                    &s,
+                    P0,
+                    s.find_on_battlefield_named(P0, &name).unwrap(),
+                    0,
+                ),
+            };
+            s = act(&s, action.unwrap_or_else(|| panic!("{}", left())));
+        }
+    }
+}

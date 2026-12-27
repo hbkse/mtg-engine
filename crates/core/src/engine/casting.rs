@@ -42,7 +42,7 @@ use crate::ids::{ObjectId, PlayerId};
 use crate::mana::{ManaCost, ManaSymbol, ManaType};
 use crate::mana::{ManaRider, ManaUnit};
 use crate::mechanics::assist::Assisted;
-use crate::object::{AbilityIdentity, CounterKind, times_listed};
+use crate::object::{AbilityIdentity, CounterKind, GameObject, times_listed};
 use crate::stack::{StackEntry, StackSource, TargetedBy};
 use crate::state::PendingTrigger;
 use crate::state::{
@@ -176,6 +176,23 @@ pub(crate) struct AbilityPayKind {
     pub any_color_from: Option<crate::mana::Color>,
 }
 
+impl AbilityPayKind {
+    /// The kind of `ability`, the activated form of `keyword` if it's one.
+    fn of(keyword: Option<&Ability>, ability: &ActivatedAbility) -> AbilityPayKind {
+        AbilityPayKind {
+            equip: keyword.is_some_and(crate::mechanics::equip::is_equip),
+            power_up: ability.power_up,
+            level_up: crate::mechanics::class::is_level_up(ability),
+            contains_x: ability
+                .costs
+                .iter()
+                .any(|c| matches!(c, Cost::Mana(m) | Cost::Waterbend(m) if m.contains_x())),
+            any_color: ability.any_color_mana,
+            any_color_from: ability.any_color_from,
+        }
+    }
+}
+
 /// What mana is being spent on, for rule 106.6 restrictions ("spend this
 /// mana only to cast an Angel spell") and 609.4b "mana of any type".
 #[derive(Copy, Clone, Debug)]
@@ -276,48 +293,189 @@ fn may_pay_for(
         .collect()
 }
 
-/// The colored and colorless mana `player` would still need to cast any one
-/// other card in their hand or activate an ability of a permanent they
-/// control (the most of each type any one of them needs).
-fn mana_still_needed(s: &GameState, player: PlayerId, purpose: PaymentPurpose) -> [u32; 6] {
+/// The mana costs `player` may want to pay beside the one paid for now, of
+/// the spell `casting` if it's one, each with what for: of the other cards
+/// they could cast (from their hand, or elsewhere by a keyword or an effect)
+/// and of the abilities they could activate.
+fn costs_still_to_pay(
+    s: &GameState,
+    player: PlayerId,
+    casting: Option<ObjectId>,
+) -> Vec<(PaymentPurpose, ManaCost)> {
     let _layers = s.layer_session();
-    let paying_for = match purpose {
+    let mut costs: Vec<(PaymentPurpose, ManaCost)> = vec![];
+    let mut activated = |o: &GameObject, works: fn(&ActivatedAbility) -> bool| {
+        let Some(card) = s.characteristics_arc(o.id) else {
+            return;
+        };
+        for ability in s.ability_list(o.id).iter() {
+            let form = crate::mechanics::as_activated(ability, &card);
+            // Rule 602.5a: a permanent tapped already can't pay {T}.
+            let Some(form) = form
+                .filter(|a| works(a) && !(o.tapped && a.costs.contains(&Cost::Tap)))
+                .filter(|_| !crate::mechanics::functions_only_from_hand(ability))
+            else {
+                continue;
+            };
+            let purpose = PaymentPurpose::Ability {
+                source: o.id,
+                kind: AbilityPayKind::of(Some(ability), &form),
+            };
+            costs.extend(form.costs.iter().filter_map(|c| match c {
+                Cost::Mana(mana) => Some((purpose, mana.clone())),
+                _ => None,
+            }));
+        }
+    };
+    let me = s.player(player);
+    for o in s.permanents().filter(|o| o.controller == player) {
+        activated(o, |a| !a.from_graveyard && !a.from_exile && !a.from_command);
+    }
+    let elsewhere: Vec<&GameObject> = me
+        .graveyard
+        .iter()
+        .chain(&s.exile)
+        .filter(|id| Some(**id) != casting)
+        .filter_map(|id| s.object(*id))
+        .collect();
+    for o in elsewhere.iter().filter(|o| o.owner == player) {
+        match o.zone {
+            Zone::Graveyard(_) => activated(o, |a| a.from_graveyard),
+            _ => activated(o, |a| a.from_exile),
+        }
+    }
+    let of_cards = elsewhere
+        .into_iter()
+        .filter_map(|o| Some((o.id, cost_to_cast_from_elsewhere(s, player, o)?)));
+    let hand = me.hand.iter().filter(|id| Some(**id) != casting);
+    let in_hand = hand.filter_map(|id| Some((*id, s.object(*id)?.card.mana_cost.clone()?)));
+    costs.extend(
+        in_hand
+            .chain(of_cards)
+            .map(|(card, cost)| (PaymentPurpose::Spell(card), cost)),
+    );
+    costs
+}
+
+/// The mana cost with which `player` could cast this card from its
+/// graveyard or exile: a keyword's (flashback), or its own where an effect
+/// lets them; `None` if they can't cast it.
+fn cost_to_cast_from_elsewhere(
+    s: &GameState,
+    player: PlayerId,
+    card: &GameObject,
+) -> Option<ManaCost> {
+    let by_keyword = [
+        AlternativeCost::Flashback,
+        AlternativeCost::Harmonize,
+        AlternativeCost::Escape,
+        AlternativeCost::Disturb,
+        AlternativeCost::Mayhem,
+        AlternativeCost::Foretell,
+        AlternativeCost::Warp,
+    ]
+    .into_iter()
+    .find_map(|alternative| {
+        let payment = Payment {
+            alternative: Some(alternative),
+            ..Payment::default()
+        };
+        crate::mechanics::cast_permission(s, player, card, &payment).ok()??;
+        let abilities = s.ability_list(card.id);
+        let cost = crate::mechanics::alternative_cost(
+            s,
+            player,
+            card.id,
+            &abilities,
+            &card.card,
+            alternative,
+            None,
+        );
+        cost.ok().map(|(mana, _)| mana)
+    });
+    by_keyword.or_else(|| {
+        let allowed = !permission_sources(s, player, card.id).is_empty();
+        card.card.mana_cost.clone().filter(|_| allowed)
+    })
+}
+
+/// The mana of certain types `player` still needs for the other costs they
+/// may want to pay, all together: for each, which of `units` could pay it.
+/// `casting`: the spell paid for now, if it's one.
+pub(crate) fn mana_still_needed(
+    s: &GameState,
+    player: PlayerId,
+    casting: Option<ObjectId>,
+    units: &[ManaUnit],
+) -> Vec<Vec<bool>> {
+    let _layers = s.layer_session();
+    let kinds: Vec<(ManaType, bool)> = units.iter().map(|u| (u.kind, u.snow)).collect();
+    let mut needed = vec![];
+    for (purpose, cost) in costs_still_to_pay(s, player, casting) {
+        // Rules 107.4e, 107.4h: any one of these types, or snow mana.
+        // (Phyrexian mana may be paid with life, 107.4f, and {2/W} with any.)
+        let asks = cost.symbols.iter().filter_map(|symbol| match symbol {
+            ManaSymbol::Colored(c) => Some(vec![ManaType::from_color(*c)]),
+            ManaSymbol::Colorless => Some(vec![ManaType::Colorless]),
+            ManaSymbol::Hybrid(a, b) => {
+                Some(vec![ManaType::from_color(*a), ManaType::from_color(*b)])
+            }
+            ManaSymbol::ColorlessHybrid(c) => {
+                Some(vec![ManaType::Colorless, ManaType::from_color(*c)])
+            }
+            ManaSymbol::Snow => Some(vec![]),
+            _ => None,
+        });
+        let asks: Vec<Vec<ManaType>> = asks.collect();
+        if asks.is_empty() {
+            continue;
+        }
+        let usable = may_pay_for(s, player, purpose, &cost, cost.contains_x(), units);
+        let as_though = types_spendable_as(s, player, purpose, &kinds);
+        needed.extend(asks.into_iter().map(|types| {
+            let pays = |i: usize| match types.is_empty() {
+                true => units[i].snow,
+                false => types.iter().any(|kind| as_though[i][kind.index()]),
+            };
+            (0..units.len()).map(|i| usable[i] && pays(i)).collect()
+        }));
+    }
+    needed
+}
+
+/// What `player` keeps their mana for as they pay `cost` for `purpose`
+/// ([`mana_still_needed`]): nothing where the cost takes all of it, or it's
+/// all alike.
+fn mana_to_keep(
+    s: &GameState,
+    player: PlayerId,
+    cost: &ManaCost,
+    x: u32,
+    purpose: PaymentPurpose,
+) -> Vec<Vec<bool>> {
+    let units = &s.player(player).mana_pool.units;
+    let pays_alike = |u: &ManaUnit| {
+        let first = &units[0];
+        u.kind == first.kind
+            && u.snow == first.snow
+            && u.restriction == first.restriction
+            && u.rider == first.rider
+    };
+    if units.len() <= crate::mana::ManaPool::fewest_to_pay(cost, x) as usize
+        || units.iter().all(pays_alike)
+    {
+        return vec![];
+    }
+    let casting = match purpose {
         PaymentPurpose::Spell(card) => Some(card),
         _ => None,
     };
-    let spells = s
-        .player(player)
-        .hand
-        .iter()
-        .filter(|id| Some(**id) != paying_for)
-        .filter_map(|id| s.object(*id).and_then(|o| o.card.mana_cost.clone()));
-    let abilities = s
-        .permanents()
-        .filter(|o| o.controller == player)
-        .flat_map(|o| {
-            let abilities = s.ability_list(o.id);
-            let costs = abilities.iter().filter_map(|a| match a {
-                Ability::Activated(a) => Some(&a.costs),
-                _ => None,
-            });
-            let mana = costs.flatten().filter_map(|c| match c {
-                Cost::Mana(m) => Some(m.clone()),
-                _ => None,
-            });
-            mana.collect::<Vec<_>>()
-        });
-    let mut keep = [0; 6];
-    for cost in spells.chain(abilities) {
-        for (k, need) in keep.iter_mut().zip(cost.fixed_requirements()) {
-            *k = (*k).max(need);
-        }
-    }
-    keep
+    mana_still_needed(s, player, casting, units)
 }
 
 /// Rule 118.3: pays a mana cost from the pool for `purpose`; returns the
-/// units spent. The generic part is paid with mana the player doesn't need
-/// for their other cards when possible.
+/// units spent. It's paid with mana the player doesn't need for their other
+/// cards when possible.
 pub(crate) fn pay_from_pool(
     s: &mut GameState,
     player: PlayerId,
@@ -370,7 +528,7 @@ pub(crate) fn pay_from_pool_from(
                 reason: e.message(),
             });
     }
-    let keep = mana_still_needed(s, player, purpose);
+    let keep = mana_to_keep(s, player, cost, x, purpose);
     s.player_mut(player)
         .mana_pool
         .pay_keeping(cost, x, &usable, &as_though, &keep)
@@ -1352,7 +1510,7 @@ pub(crate) fn grant_for_the_game(s: &mut GameState, object: ObjectId, abilities:
 /// ability `ability` of the permanent `obj`.
 pub(crate) fn is_activator(
     s: &GameState,
-    obj: &crate::object::GameObject,
+    obj: &GameObject,
     ability: &ActivatedAbility,
     player: PlayerId,
 ) -> bool {
@@ -1379,7 +1537,7 @@ pub(crate) fn is_activator(
 /// (`StaticAbility::TapForMana`).
 fn may_tap_for_mana(
     s: &GameState,
-    obj: &crate::object::GameObject,
+    obj: &GameObject,
     ability: &ActivatedAbility,
     player: PlayerId,
 ) -> bool {
@@ -4824,11 +4982,7 @@ pub(crate) fn may_cast_without_paying(
 /// they are now (613.1f: an effect may have given it the ability, "creature
 /// cards in your graveyard gain 'You may cast this card from your
 /// graveyard'"); from exile only face up.
-fn own_permission(
-    s: &GameState,
-    player: PlayerId,
-    obj: &crate::object::GameObject,
-) -> Option<Vec<Cost>> {
+fn own_permission(s: &GameState, player: PlayerId, obj: &GameObject) -> Option<Vec<Cost>> {
     use crate::target::FilterZone;
     let zone = match obj.zone {
         Zone::Graveyard(_) if s.in_graveyard_to_play_from(player, obj.zone) => {
@@ -7121,26 +7275,9 @@ fn activate_ability_through(
             reason: crate::i18n::msg!("errors-ability-no-alternative-cost"),
         });
     }
-    let equip = keyword
-        .as_ref()
-        .is_some_and(crate::mechanics::equip::is_equip);
-    let pay_kind = AbilityPayKind {
-        equip,
-        power_up: ability.power_up,
-        level_up: crate::mechanics::class::is_level_up(&ability),
-        contains_x: false,
-        any_color: ability.any_color_mana,
-        any_color_from: ability.any_color_from,
-    };
     // Rule 118.8: "[cost] or pay [mana]" (Equip—Pay {3} or discard a card).
     add_or_pay_mana(s, player, source, &mut ability, payment);
-    let pay_kind = AbilityPayKind {
-        contains_x: ability
-            .costs
-            .iter()
-            .any(|c| matches!(c, Cost::Mana(m) | Cost::Waterbend(m) if m.contains_x())),
-        ..pay_kind
-    };
+    let pay_kind = AbilityPayKind::of(keyword.as_ref(), &ability);
     reduce_activation_cost(
         s,
         &mut ability,
