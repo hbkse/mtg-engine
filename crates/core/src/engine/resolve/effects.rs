@@ -9412,7 +9412,7 @@ pub(super) fn step(
         Effect::CreateEmblem { abilities, player } => {
             // Rule 114.2: owned and controlled by the player who gets it.
             for p in players(s, ctx, *player) {
-                let emblem = zones::create_emblem(s, p, "Emblem", abilities.clone());
+                let emblem = zones::create_emblem(s, p, crate::object::EMBLEM, abilities.clone());
                 // "Choose a creature type. You get an emblem with '... of the
                 // chosen type ...'": the emblem's abilities (rule 114.4) refer
                 // to the choice made by the effect that created it (607.2d):

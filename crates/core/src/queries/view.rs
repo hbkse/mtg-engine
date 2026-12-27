@@ -189,6 +189,14 @@ pub(crate) fn object_name(state: &GameState, id: ObjectId) -> String {
         (true, Some(k), _) if k.is_land() => tr!("view-face-down-land"),
         (true, Some(_), _) => tr!("view-face-down-creature"),
         (true, None, _) => tr!("view-face-down-card"),
+        // Rule 114.3: an emblem has no name, so it goes by what made it.
+        (false, _, _) if o.is_nameless_emblem() => match &o.origin {
+            Some(by) => tr!(
+                "effects-label-emblem-from",
+                source = i18n::card_name(&by.name)
+            ),
+            None => tr!("effects-label-emblem"),
+        },
         (false, _, _) => i18n::card_name(&o.card.name),
     }
 }

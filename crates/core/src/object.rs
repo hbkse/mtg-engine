@@ -41,6 +41,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+/// What an emblem without a name is made as (`GameObject::is_nameless_emblem`).
+pub(crate) const EMBLEM: &str = "Emblem";
+
 /// Which ability of an object it is, whatever other abilities the object
 /// gains or loses: what a limit on it ("only once each turn", "only once",
 /// "do this only once each turn") is remembered by. Rule 602.5c: an ability
@@ -1329,6 +1332,15 @@ impl GameObject {
                 .abilities
                 .iter()
                 .any(crate::ability::Ability::works_on_the_stack)
+    }
+
+    /// Rules 114.1 / 114.3: an emblem without a name, which is any but The
+    /// Ring (701.54c).
+    pub(crate) fn is_nameless_emblem(&self) -> bool {
+        self.zone == Zone::Command
+            && !self.gives_player_abilities
+            && self.card.types.is_empty()
+            && self.card.name == EMBLEM
     }
 
     /// A card in the command zone whose abilities don't function there

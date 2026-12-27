@@ -1386,6 +1386,50 @@ fn a_delayed_trigger_is_told_in_its_creators_words() {
     );
 }
 
+/// Rules 114.1 / 114.3: an emblem has no name, so it goes by what made it
+/// wherever a client shows it, with that one's card and the words that make
+/// the emblem, though it was made by the way (rule 701.27i): so do its
+/// triggered abilities, asking a target and waiting to.
+#[test]
+fn an_emblem_goes_by_what_made_it() {
+    use mtg_engine::queries::EffectViewKind as Kind;
+    const SEPHIROTH: OracleId = SEPHIROTH_FABLED_SOLDIER_SEPHIROTH_ONE_WINGED_ANGEL;
+    const NAME: &str = "Emblem (Sephiroth, One-Winged Angel)";
+    let settle = |mut s: GameState| {
+        while s.pending.is_some() || !s.stack.is_empty() {
+            s = match s.pending {
+                Some(_) => choose_targets(&s, P0, vec![Target::Player(P1)]),
+                None => resolve_top(&s),
+            };
+        }
+        s
+    };
+    let s = Scenario::new()
+        .battlefield(P0, &[SEPHIROTH])
+        .battlefield(P1, &[BEAR_CUB, BEAR_CUB, BEAR_CUB, BEAR_CUB])
+        .battlefield(P1, &[HILL_GIANT, HILL_GIANT])
+        .hand(P0, &[PYROCLASM, DAY_OF_JUDGMENT])
+        .mana(P0, ManaType::Red, 2)
+        .mana(P0, ManaType::White, 4)
+        .build();
+    let s = settle(cast(&s, P0, &PYROCLASM, vec![], Payment::from_pool()));
+    let shown = |s: &GameState, kind: Kind| {
+        let view = queries::effects_view(s, Some(P0));
+        view.into_iter().find(|v| v.kind == kind).unwrap()
+    };
+    let emblem = shown(&s, Kind::Emblem);
+    assert_eq!(emblem.label, NAME);
+    assert!(emblem.text.contains("you get an emblem with"), "{emblem:?}");
+    let s = cast(&s, P0, &DAY_OF_JUDGMENT, vec![], Payment::from_pool());
+    let s = resolve_top(&s);
+    let asker = queries::request(&s).unwrap().asker.unwrap();
+    assert_eq!(asker.source_name.as_deref(), Some(NAME));
+    assert_eq!(asker.card, Some(SEPHIROTH));
+    let waits = shown(&s, Kind::WaitingTrigger);
+    assert_eq!(waits.source_name.as_deref(), Some(NAME));
+    assert_eq!(waits.source_card, Some(SEPHIROTH));
+}
+
 /// Rules 101.4 / 608.2: a question a spell asks each player in turn, before
 /// it does anything more, comes with the spell, and with its words for what
 /// one may do, for either player's view.

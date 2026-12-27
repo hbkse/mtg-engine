@@ -549,17 +549,6 @@ fn delayed_duration(
     }
 }
 
-/// The card of the object `id` stood for (on the battlefield, elsewhere,
-/// or as it last existed); `None` while it's face down (rule 708.2: its
-/// card is hidden).
-fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
-    state
-        .object(id)
-        .or_else(|| state.last_known.get(&id).map(|o| &**o))
-        .filter(|o| !o.face_down)
-        .and_then(|o| o.card.oracle_id.clone())
-}
-
 /// The name of the object `id` was: as it is or last existed, else `recorded` (its name in English when it was seen), as
 /// for a card in a hand or library, which not everyone sees (400.2).
 fn source_name(state: &GameState, id: ObjectId, recorded: &str) -> String {
@@ -592,7 +581,7 @@ fn source_fields(
         (None, Some((id, name))) => (
             Some(source_name(state, id, name)),
             Some(id),
-            card_of(state, id),
+            super::stack::card_of(state, id),
         ),
         (None, None) => (None, None, None),
     }
@@ -705,11 +694,10 @@ pub fn effects_view(state: &GameState, viewer: Option<PlayerId>) -> Vec<EffectVi
             EffectView {
                 kind: EffectViewKind::Emblem,
                 player: o.owner,
-                label: match &source_name {
-                    Some(n) => tr!("effects-label-emblem-from", source = n),
-                    None => tr!("effects-label-emblem"),
-                },
-                text: origin_text(o.origin.as_ref()).unwrap_or_else(|| lines(abilities)),
+                label: object_name(state, *id),
+                text: (o.origin.as_ref())
+                    .and_then(printed::emblem)
+                    .unwrap_or_else(|| lines(abilities)),
                 count: None,
                 card: None,
                 other_face: false,

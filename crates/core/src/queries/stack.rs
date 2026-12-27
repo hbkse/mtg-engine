@@ -88,8 +88,8 @@ pub struct StackItemView {
 }
 
 /// The card of the object `id` (as it is or last existed), unless it's
-/// face down: an emblem's is the card it's shown as, or the one that made it.
-fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
+/// face down (rule 708.2: hidden): an emblem's is the card it's shown as, or the one that made it.
+pub(super) fn card_of(state: &GameState, id: ObjectId) -> Option<OracleId> {
     state
         .object(id)
         .or_else(|| state.last_known.get(&id).map(|o| &**o))

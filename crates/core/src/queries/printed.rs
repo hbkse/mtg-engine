@@ -393,6 +393,24 @@ fn printed_by(by: &CreatedBy, targets: bool) -> Option<String> {
         })
 }
 
+/// The printed words that make the emblem `origin` made (rule 114.1): the
+/// text of the ability that did, unless that made it by the way (as the
+/// permanent transformed, 701.27i), else what its card says of an emblem.
+pub(crate) fn emblem(origin: &EffectOrigin) -> Option<String> {
+    if i18n::wordless() {
+        return Some(String::new());
+    }
+    let makes = |text: &str| text.contains(" emblem ");
+    let own = origin.text.clone().filter(|text| makes(text));
+    let text = own.or_else(|| {
+        faces(origin).into_iter().find_map(|face| {
+            let mut said = sentences(face).into_iter().filter(|s| makes(&s.text));
+            said.next().map(|s| without_label(&s.text))
+        })
+    })?;
+    Some(i18n::card_text(&text))
+}
+
 /// The words of a triggered ability that a spell or ability created,
 /// `targets` whether it has targets of its own: its creator's, or those of
 /// the keyword that makes it, where the card doesn't spell that out. `None`
