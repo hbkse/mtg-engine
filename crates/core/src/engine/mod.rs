@@ -25,6 +25,7 @@
 //!   matching events against patterns (700.1, 603.2, 603.10)
 //! - `targets`   — target legality (115)
 //! - `zones`     — moving objects between zones (400)
+//! - `entering`  — what decides how a permanent enters (614.12)
 //! - `status`    — tapping and untapping (701.26)
 //! - `tap_to_pay` — paying mana in a cost by tapping permanents or exiling
 //!   cards (convoke, improvise, waterbend, delve, 602.1e)
@@ -40,6 +41,7 @@ pub(crate) mod combat;
 pub(crate) mod control;
 pub(crate) mod costs;
 pub(crate) mod damage;
+pub(crate) mod entering;
 pub(crate) mod history;
 pub(crate) mod log;
 pub(crate) mod mulligan;

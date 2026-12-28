@@ -2,7 +2,7 @@ use crate::ids::WORMS_OF_THE_EARTH;
 use mtg_engine_core::ability::{Ability, StaticAbility, Trigger, Who};
 use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{Effect, Objects, PlayerRef, ResolutionCost};
-use mtg_engine_core::target::{FilterZone, ObjectFilter};
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::turn::Step;
 
 // Worms of the Earth: Players can't play lands.
@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::enchantment(WORMS_OF_THE_EARTH, "Worms of the Earth", "{2}{B}{B}{B}")
         .with_ability(Ability::Static(StaticAbility::cant_play_lands(Who::Any)))
         .with_ability(Ability::Static(StaticAbility::cant_enter_battlefield(
-            ObjectFilter::in_zone(FilterZone::Any).with_type(CardType::Land),
+            ObjectFilter::permanent().with_type(CardType::Land),
         )))
         .with_ability(
             Ability::triggered(

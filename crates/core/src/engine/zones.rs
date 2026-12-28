@@ -9,6 +9,7 @@ use crate::card::{CardDefinition, CardType};
 use crate::effect::PlayUntil;
 use crate::engine::ask::{Shown, ask, decide, stopped, yes_or_no};
 use crate::engine::asker::Asker;
+use crate::engine::entering::{self, AsItEnters};
 use crate::engine::replacement::{self, Applicable, EffectId};
 use crate::engine::resolve::condition_holds;
 use crate::engine::{control, triggers};
@@ -307,9 +308,12 @@ fn move_object_inner(
         return None;
     }
     // Rule 614.17d: "can't enter the battlefield" stops the move.
-    if to == Zone::Battlefield && s.cant_enter_battlefield(id) {
-        s.log(msg!("log-cant-enter", card = s.name_arg(id)));
-        return None;
+    if to == Zone::Battlefield {
+        let under = controller.unwrap_or(s.object(id)?.owner);
+        if entering::cant_enter(s, id, under) {
+            s.log(msg!("log-cant-enter", card = s.name_arg(id)));
+            return None;
+        }
     }
     // Rule 101.2: "triggered abilities you control can't cause you to exile
     // [this]" stops an effect that would exile it, not one replacing where
@@ -556,6 +560,11 @@ fn move_object_inner(
         vec![]
     };
     let everyone: Vec<PlayerId> = s.players_in_game().collect();
+    let put_under = controller.unwrap_or(owner);
+    let new_controller = match to == Zone::Battlefield && from != Zone::Battlefield {
+        true => entering_controller(s, id, put_under),
+        false => put_under,
+    };
     let old = s.objects.remove(&id)?;
     remove_from_zone_list(s, id, old.zone);
     // Rule 701.20a: cards revealed to cast a spell stay revealed until it
@@ -655,13 +664,9 @@ fn move_object_inner(
     } else {
         forget_effects_on(s, id);
     }
-    let mut new_controller = controller.unwrap_or(old.owner);
     // Rules 302.2 / 116.2a: who puts it onto the battlefield: the player it's
     // put there under the control of, unless the instruction was another's.
-    let put_by = (to == Zone::Battlefield).then(|| old.put_by.unwrap_or(new_controller));
-    if to == Zone::Battlefield && last_known.is_creature() {
-        new_controller = entering_controller(s, new_id, new_controller);
-    }
+    let put_by = (to == Zone::Battlefield).then(|| old.put_by.unwrap_or(put_under));
     if let Some(obj) = s.object_mut(new_id) {
         obj.controller = new_controller;
         obj.put_by = put_by;
@@ -1817,13 +1822,14 @@ fn copy_choice(
             Ability::Static(StaticAbility::AlsoAsTurnedFaceUp(inner)) => &**inner,
             _ if turning_face_up => return None,
             Ability::Static(StaticAbility::Conditional { condition, ability })
-                if condition_holds(
-                    s,
-                    condition,
-                    obj.controller,
-                    Some(obj.id),
-                    obj.kickers_paid() > 0,
-                ) =>
+                if matches!(**ability, StaticAbility::EntersAsCopy { .. })
+                    && condition_holds(
+                        &entering::just_before(s, obj.id),
+                        condition,
+                        obj.controller,
+                        Some(obj.id),
+                        obj.kickers_paid() > 0,
+                    ) =>
             {
                 &**ability
             }
@@ -2243,47 +2249,24 @@ pub(crate) fn attack_target_still_there(
     }
 }
 
-/// Rule 614.12: the game as it was immediately before `id` entered the
-/// battlefield from a graveyard, exile, a library or a hand: its card back
-/// in that zone and not yet on the battlefield, for a number an "enters
-/// with" replacement counts. `None` when it came from elsewhere (a resolving
-/// spell).
-fn before_entering(s: &GameState, id: ObjectId) -> Option<GameState> {
-    let obj = s.object(id)?;
-    let prev = obj.former_id()?;
-    let from = obj.entered_from?;
-    if !matches!(
-        from,
-        Zone::Graveyard(_) | Zone::Exile | Zone::Library(_) | Zone::Hand(_)
-    ) || s.objects.contains_key(&prev)
-    {
-        return None;
+/// The permanents a static ability has enter in some way, or with other
+/// counters (rules 614.1c, 614.16).
+fn modifies_entering_of(st: &StaticAbility) -> Option<&ObjectFilter> {
+    match st {
+        StaticAbility::EntersTapped { filter }
+        | StaticAbility::EntersUntapped { filter }
+        | StaticAbility::EntersPrepared { filter }
+        | StaticAbility::EntersTappedAndAttacking { filter }
+        | StaticAbility::EntersWithCounters { filter, .. }
+        | StaticAbility::EntersWithEachKindOfCounter { filter }
+        | StaticAbility::EntersAs { filter, .. }
+        | StaticAbility::Replace {
+            event:
+                ProposedEvent::Enters { what: filter } | ProposedEvent::CountersPut { on: filter, .. },
+            ..
+        } => Some(filter),
+        _ => None,
     }
-    // As it last existed there (a card that was on the battlefield earlier
-    // this turn is kept apart). How a card was in a hand or library isn't
-    // kept: it's the card alone, its owner's.
-    let was = [
-        s.last_known_off_battlefield.get(&prev),
-        s.last_known.get(&prev),
-    ]
-    .into_iter()
-    .flatten()
-    .find(|was| was.zone == from)
-    .cloned();
-    let mut before = s.clone();
-    remove_from_zone_list(&mut before, id, Zone::Battlefield);
-    match was {
-        Some(was) => {
-            before.objects.insert(prev, was);
-        }
-        None => {
-            // The card itself, if it's entering as a copy.
-            let card = obj.original_card.as_ref().unwrap_or(&obj.card);
-            before.insert_object(prev, card.clone(), obj.owner, from);
-        }
-    }
-    push_to_zone_list(&mut before, prev, from, true);
-    Some(before)
 }
 
 /// The replacement effects that would modify how `id` enters.
@@ -2292,23 +2275,11 @@ fn enters_modifiers(
     id: ObjectId,
     entering: &Entering,
 ) -> Vec<Applicable<EnterModifier>> {
+    let entry = AsItEnters::of(s, id);
+    let s = entry.there();
     let Some(obj) = s.object(id) else {
         return vec![];
     };
-    // Rule 614.12: which effects apply, and the conditions they have
-    // ("enters tapped unless you control a planeswalker"), are judged as
-    // things were before the event: permanents entering at the same time,
-    // already put onto the battlefield, are neither sources nor counted.
-    if let Some(batch) = &s.simultaneous_entries
-        && batch.iter().any(|o| *o != id && s.battlefield.contains(o))
-    {
-        let entering_with_it = |o: &ObjectId| *o != id && batch.contains(o);
-        let mut before = s.clone();
-        before.battlefield.retain(|o| !entering_with_it(o));
-        before.objects.retain(|o, _| !entering_with_it(o));
-        before.simultaneous_entries = None;
-        return enters_modifiers(&before, id, entering);
-    }
     let mut out = vec![];
     // Rule 306.5b: a planeswalker enters with loyalty counters equal to its
     // printed loyalty (306.5a); 306.5c: that is then its loyalty.
@@ -2368,195 +2339,83 @@ fn enters_modifiers(
             side_effects: false,
         });
     }
-    // Rule 614.12: only the replacement effects of permanents already on
-    // the battlefield (and the entering permanent's own) apply, not those
-    // of permanents entering at the same time (left out of `s` above).
-    for (src, index, st) in replacement::static_effects(s, None) {
-        // Rule 614.12: the entering permanent's own abilities modify how it
-        // enters only when they affect only it ("this permanent enters
-        // tapped"), not a general subset of permanents that includes it
-        // ("permanents enter tapped").
-        if src.id == id {
-            let general = match &st {
-                StaticAbility::EntersTapped { filter }
-                | StaticAbility::EntersUntapped { filter }
-                | StaticAbility::EntersPrepared { filter }
-                | StaticAbility::EntersTappedAndAttacking { filter }
-                | StaticAbility::EntersWithCounters { filter, .. }
-                | StaticAbility::EntersWithEachKindOfCounter { filter }
-                | StaticAbility::EntersAs { filter, .. } => !filter.is_only_itself(),
-                StaticAbility::Replace {
-                    event:
-                        ProposedEvent::Enters { what: filter }
-                        | ProposedEvent::CountersPut { on: filter, .. },
-                    ..
-                } => !filter.is_only_itself(),
-                _ => false,
-            };
-            if general {
-                continue;
-            }
-        }
+    // "Enters with X counters, where X is ..." (614.1c, 608.2h): counted for
+    // the entering object ("for each mana from a Treasure spent to cast
+    // them": `Affected`). A card entering from a graveyard is still among
+    // "creature cards in your graveyard".
+    let counters = |kind: CounterKind, count: &crate::effect::Amount, src: &GameObject| {
+        let n = match count {
+            crate::effect::Amount::Fixed(n) => *n,
+            _ => entry.before().evaluate_amount_affecting(
+                count,
+                src.controller,
+                Some(src.id),
+                Some(id),
+            ),
+        };
+        (n > 0).then(|| EnterModifier::Counters(vec![(kind, n as u32)]))
+    };
+    for (src, index, st) in entry.changed_by(modifies_entering_of) {
         let kind = match st {
-            StaticAbility::EntersTapped { filter }
-                if crate::engine::targets::object_matches(
-                    s,
-                    &filter,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-            {
-                EnterModifier::Tapped
-            }
+            StaticAbility::EntersTapped { .. } => Some(EnterModifier::Tapped),
             // Rule 614.1c: "[filter] enter untapped".
-            StaticAbility::EntersUntapped { filter }
-                if crate::engine::targets::object_matches(
-                    s,
-                    &filter,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-            {
-                EnterModifier::Untapped
-            }
+            StaticAbility::EntersUntapped { .. } => Some(EnterModifier::Untapped),
             // Rules 614.1c / 723.3a: "this creature enters prepared".
-            StaticAbility::EntersPrepared { filter }
-                if !entering.prepared
-                    && crate::engine::targets::object_matches(
-                        s,
-                        &filter,
-                        id,
-                        Asker::new(src.controller, Some(src.id)),
-                    ) =>
-            {
-                EnterModifier::Prepared
+            StaticAbility::EntersPrepared { .. } => {
+                (!entering.prepared).then_some(EnterModifier::Prepared)
             }
             // Rules 614.1c / 508.4: "[filter] enter tapped and attacking".
-            StaticAbility::EntersTappedAndAttacking { filter }
-                if !entering.attacking
-                    && crate::engine::targets::object_matches(
-                        s,
-                        &filter,
-                        id,
-                        Asker::new(src.controller, Some(src.id)),
-                    ) =>
-            {
-                EnterModifier::TappedAndAttacking
+            StaticAbility::EntersTappedAndAttacking { .. } => {
+                (!entering.attacking).then_some(EnterModifier::TappedAndAttacking)
             }
             // Rule 614.1c: "[filter] enter as [characteristics]".
-            StaticAbility::EntersAs { filter, changes }
-                if crate::engine::targets::object_matches(
-                    s,
-                    &filter,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-            {
-                EnterModifier::Becomes(changes)
-            }
-            // "Enters with X counters, where X is ..." (614.1c, 608.2h).
+            StaticAbility::EntersAs { changes, .. } => Some(EnterModifier::Becomes(changes)),
             StaticAbility::EntersWithCounters {
-                filter,
                 counter,
                 count,
                 condition,
-            } if crate::engine::targets::object_matches(
-                s,
-                &filter,
-                id,
-                Asker::new(src.controller, Some(src.id)),
-            ) && condition.as_ref().is_none_or(|c| {
-                condition_holds(s, c, src.controller, Some(src.id), src.kicked)
-            }) =>
-            {
-                // Rule 614.1c: counted for the entering object ("for each
-                // mana from a Treasure spent to cast them": `Affected`), as
-                // things are immediately before it enters (614.12): a card
-                // entering from a graveyard is still among "creature cards
-                // in your graveyard".
-                let before = before_entering(s, id);
-                let n = before
-                    .as_ref()
-                    .unwrap_or(s)
-                    .evaluate_amount_affecting(&count, src.controller, Some(src.id), Some(id))
-                    .max(0) as u32;
-                if n == 0 {
-                    continue;
-                }
-                EnterModifier::Counters(vec![(counter, n)])
-            }
+                ..
+            } => condition
+                .as_ref()
+                .is_none_or(|c| {
+                    condition_holds(entry.before(), c, src.controller, Some(src.id), src.kicked)
+                })
+                .then(|| counters(counter, &count, src))
+                .flatten(),
             // Rule 614.1c: "for each kind of counter on this, [filter] enter
             // with a counter of that kind".
-            StaticAbility::EntersWithEachKindOfCounter { filter }
-                if src.counters.values().any(|n| *n > 0)
-                    && crate::engine::targets::object_matches(
-                        s,
-                        &filter,
-                        id,
-                        Asker::new(src.controller, Some(src.id)),
-                    ) =>
-            {
-                EnterModifier::Counters(
-                    src.counters
-                        .iter()
-                        .filter(|(_, n)| **n > 0)
-                        .map(|(kind, _)| (kind.clone(), 1))
-                        .collect(),
-                )
+            StaticAbility::EntersWithEachKindOfCounter { .. } => {
+                let kinds = src.counters.iter().filter(|(_, n)| **n > 0);
+                let one_each: Vec<_> = kinds.map(|(kind, _)| (kind.clone(), 1)).collect();
+                (!one_each.is_empty()).then_some(EnterModifier::Counters(one_each))
             }
             // Rule 614.1c: "[it] enters with N additional counters", as a
             // replacement effect a player has (the next time only, or this
             // turn); `next_time_entering_used_up` ends it once they've entered.
             StaticAbility::Replace {
-                event: ProposedEvent::Enters { what },
+                event: ProposedEvent::Enters { .. },
                 instead,
-            } if crate::engine::targets::object_matches(
-                s,
-                &what,
-                id,
-                Asker::new(src.controller, Some(src.id)),
-            ) =>
-            {
-                let Some((counter, count)) = entering_counters_instead(&instead) else {
-                    continue;
-                };
-                let n = s
-                    .evaluate_amount(count, src.controller, Some(src.id))
-                    .max(0) as u32;
-                if n == 0 {
-                    continue;
-                }
-                EnterModifier::Counters(vec![(counter.clone(), n)])
-            }
+            } => entering_counters_instead(&instead)
+                .and_then(|(counter, count)| counters(counter.clone(), count, src)),
             // Rules 614.16 / 616.2: once another replacement effect has it
             // entering with counters, "if an effect would put one or more
             // counters on [it], it puts twice that many instead" applies.
             // Rule 122.6a: its controller puts the counters it enters with.
             StaticAbility::Replace {
-                event:
-                    ProposedEvent::CountersPut {
-                        on, counter, by, ..
-                    },
+                event: ProposedEvent::CountersPut { counter, by, .. },
                 instead: instead @ (Instead::Double | Instead::Half { .. } | Instead::Plus(_)),
-            } if s
-                .object(id)
-                .is_some_and(|o| GameState::who_ok(by, o.controller, src.controller))
+            } => (GameState::who_ok(by, obj.controller, src.controller)
                 && entering
                     .counters
                     .iter()
-                    .any(|(k, _)| counter.as_ref().is_none_or(|c| c == k))
-                && crate::engine::targets::object_matches(
-                    s,
-                    &on,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-            {
-                EnterModifier::ModifyCounters(counter, instead.evaluated(s, src.controller, src.id))
-            }
-            _ => continue,
+                    .any(|(k, _)| counter.as_ref().is_none_or(|c| c == k)))
+            .then(|| {
+                let instead = instead.evaluated(entry.before(), src.controller, src.id);
+                EnterModifier::ModifyCounters(counter, instead)
+            }),
+            _ => None,
         };
-        out.push(Applicable::of_static(src, index, kind));
+        out.extend(kind.map(|kind| Applicable::of_static(src, index, kind)));
     }
     out
 }
@@ -2700,20 +2559,10 @@ pub(crate) fn entry_characteristics(
     s: &GameState,
     id: ObjectId,
 ) -> Option<std::sync::Arc<CardDefinition>> {
-    // What enters at the same time: the open batch, or as its record says.
-    let mates: Vec<ObjectId> = s
-        .entering
-        .iter()
-        .filter(|e| e.object == id)
-        .flat_map(|e| &e.entered_with)
-        .chain(s.simultaneous_entries.iter().flatten())
-        .copied()
-        .collect();
-    characteristics_entering_with(s, id, &mates)
+    characteristics_entering_with(s, id, &entering::entering_with(s, id))
 }
 
-/// `entry_characteristics`, `mates` entering at the same time: their effects
-/// don't exist yet.
+/// `entry_characteristics`, `mates` entering at the same time.
 fn characteristics_entering_with(
     s: &GameState,
     id: ObjectId,
@@ -2721,25 +2570,17 @@ fn characteristics_entering_with(
 ) -> Option<std::sync::Arc<CardDefinition>> {
     // Only a static ability of a mate could make a difference.
     let changes = |m: &ObjectId| {
-        *m != id
-            && s.battlefield.contains(m)
-            && s.object(*m).is_some_and(|o| {
-                o.card
-                    .abilities
-                    .iter()
-                    .any(|a| matches!(a, Ability::Static(_)))
-            })
+        s.object(*m).is_some_and(|o| {
+            o.card
+                .abilities
+                .iter()
+                .any(|a| matches!(a, Ability::Static(_)))
+        })
     };
     if !mates.iter().any(changes) {
         return s.characteristics_arc(id);
     }
-    let mut before = s.clone();
-    before
-        .battlefield
-        .retain(|o| *o == id || !mates.contains(o));
-    before.objects.retain(|o, _| *o == id || !mates.contains(o));
-    before.simultaneous_entries = None;
-    before.characteristics_arc(id)
+    entering::with_it_there(s, id, mates).characteristics_arc(id)
 }
 
 /// Rules 614.1c / 614.12: the kinds of counter still to choose for the
@@ -2754,6 +2595,7 @@ pub(crate) fn counter_choices_left(
     let mut wanted = 0usize;
     let mut may_repeat = false;
     let mut options: Vec<crate::object::CounterKind> = vec![];
+    let you = s.object(id).map_or(PlayerId(0), |o| o.controller);
     for a in &entry_abilities(s, id) {
         if let Ability::Static(StaticAbility::EntersWithCounterChoice {
             options: o,
@@ -2761,8 +2603,7 @@ pub(crate) fn counter_choices_left(
             repeats,
         }) = a
         {
-            let you = s.object(id).map_or(PlayerId(0), |o| o.controller);
-            wanted += s.evaluate_amount(count, you, Some(id)).max(0) as usize;
+            wanted += entering::counted_before(s, id, count, you) as usize;
             may_repeat |= repeats;
             for k in o {
                 if !options.contains(k) {
@@ -2988,8 +2829,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
         });
         if let Some((filter, max, min)) = exile {
             // Rule 107.3m: "up to X", X of the spell it was.
-            let max =
-                max.map(|m| s.evaluate_amount(&m, player, Some(entering.object)).max(0) as u32);
+            let max = max.map(|m| entering::counted_before(s, entering.object, &m, player));
             let candidates: Vec<ObjectId> = crate::engine::targets::matching_objects(
                 s,
                 &filter,
@@ -3002,7 +2842,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                 // Rule 609.3: "exile a card" with fewer there exiles them
                 // all.
                 let min = min.map_or(0, |m| {
-                    (s.evaluate_amount(&m, player, Some(entering.object)).max(0) as u32)
+                    entering::counted_before(s, entering.object, &m, player)
                         .min(candidates.len() as u32)
                 });
                 s.pending = Some(crate::state::Decision::EnterExiling {
@@ -3252,12 +3092,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
         Ability::Static(StaticAbility::AsEntersPayLife { max })
             if obj.life_paid_on_entry.is_none() =>
         {
-            let before = before_entering(s, obj.id);
-            let max = before
-                .as_ref()
-                .unwrap_or(s)
-                .evaluate_amount(max, obj.controller, Some(obj.id))
-                .max(0) as u32;
+            let max = entering::counted_before(s, obj.id, max, obj.controller);
             Some((
                 EnterChoiceKind::PayLifeUpTo { max },
                 false,
@@ -4893,69 +4728,48 @@ pub(crate) fn most_life_to_pay(s: &GameState, player: PlayerId, kind: EnterChoic
 /// 616.1e's default and override, `replacement::apply_all`); each applies
 /// once (614.5), so the last one applied decides.
 fn entering_controller(s: &mut GameState, id: ObjectId, controller: PlayerId) -> PlayerId {
-    let changes =
-        |s: &GameState| -> Vec<(ObjectId, u64, PlayerId, usize, crate::target::ObjectFilter)> {
-            replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event: ProposedEvent::Enters { what },
-                        instead: Instead::EntersUnderYourControl,
-                    } => Some((src.id, src.timestamp, src.controller, index, what)),
-                    _ => None,
-                })
-                .collect()
-        };
-    if changes(s).is_empty() {
+    fn taken(st: &StaticAbility) -> Option<&ObjectFilter> {
+        match st {
+            StaticAbility::Replace {
+                event: ProposedEvent::Enters { what },
+                instead: Instead::EntersUnderYourControl,
+            } => Some(what),
+            _ => None,
+        }
+    }
+    if !replacement::could_apply(s, None, &|st| taken(st).is_some()) {
         return controller;
     }
-    // Rules 614.12 / 111.2: judged as the permanent it would be, under the
-    // control it would enter with (a token being created too: "each token
-    // that would be created under an opponent's control").
-    let entering = |s: &GameState, to: PlayerId| {
-        let mut probe = s.clone();
-        if let Some(o) = probe.object_mut(id) {
-            o.controller = to;
-        }
-        probe
-    };
+    // As it's called on the battlefield.
+    let name = AsItEnters::about_to(s, id, controller).there().name_arg(id);
     let mut to = controller;
     replacement::apply_all(
         s,
         &mut to,
         controller,
         Target::Object(id),
-        |s, _| msg!("replacement-event-enters", card = s.name_arg(id)),
+        |_, _| msg!("replacement-event-enters", card = name.clone()),
         |s, to| {
-            let probe = entering(s, *to);
-            changes(s)
+            // Rule 111.2: a token being created too ("each token that would
+            // be created under an opponent's control").
+            AsItEnters::about_to(s, id, *to)
+                .changed_by(taken)
                 .into_iter()
-                .filter(|(src, _, p, _, what)| {
-                    p != to
-                        && crate::engine::targets::matches_ignoring_zone(
-                            &probe,
-                            what,
-                            id,
-                            Asker::new(*p, Some(*src)),
-                        )
-                })
-                .map(|(src, timestamp, p, index, _)| {
-                    Applicable::new(
-                        EffectId::Static(src, index),
-                        timestamp,
-                        msg!(
-                            "replacement-label-enters-under-control",
-                            player = s.player_arg(p)
-                        ),
-                        p,
-                    )
+                .filter(|(src, ..)| src.controller != *to)
+                .map(|(src, index, _)| {
+                    let by = src.controller;
+                    let label = msg!(
+                        "replacement-label-enters-under-control",
+                        player = s.player_arg(by)
+                    );
+                    Applicable::new(EffectId::Static(src.id, index), src.timestamp, label, by)
                 })
                 .collect()
         },
         |s, to, p| {
             s.log(msg!(
                 "log-enters-under-control",
-                card = s.name_arg(id),
+                card = name.clone(),
                 player = s.player_arg(p)
             ));
             *to = p;
@@ -4964,118 +4778,84 @@ fn entering_controller(s: &mut GameState, id: ObjectId, controller: PlayerId) ->
     to
 }
 
-/// Rules 614.1a / 614.12: where `id`, about to enter the battlefield under
+/// Rule 614.1a: where `id`, about to enter the battlefield under
 /// `controller`'s control, goes instead by an "if [filter] would enter,
 /// [exile it / its owner shuffles it into their library] instead" effect
-/// (`Instead::Exile`, `Instead::ShuffleIntoLibrary`), or `None` if it does
-/// enter. Which effects apply is judged on the permanent as it would exist
-/// on the battlefield (614.12): a copy of the state with it there, under the
-/// control it would enter with (616.1b comes first), face down if it would
-/// enter face down (708.3), a token if it's a copy of a permanent spell
-/// (111.13), with the effects that say it "is" something as it enters
-/// (611.2e). Rule 616.1: once one has sent it elsewhere, the others no
-/// longer apply. The permanent's own such effect ("if this creature would
-/// enter and it wasn't cast, exile it instead") counts if it would have it
-/// there.
+/// (`Instead::Exile`, `Instead::ShuffleIntoLibrary`), its own ("if this
+/// creature would enter and it wasn't cast, exile it instead") or another's,
+/// or `None` if it does enter.
 fn instead_of_entering(
     s: &mut GameState,
     id: ObjectId,
     controller: PlayerId,
 ) -> Option<(Zone, PlayerId)> {
-    goes_instead(s, id, controller, None)
+    if !replacement::could_apply(s, Some(id), &|st| keeps_from_entering(st).is_some()) {
+        return None;
+    }
+    // Rule 616.1b: under whose control it would enter comes first.
+    let controller = entering_controller(&mut s.clone(), id, controller);
+    let effects = goes_instead(&AsItEnters::about_to(s, id, controller), id);
+    sent(s, id, controller, effects)
 }
 
 /// The same for a permanent that became a copy as it enters: which effects
-/// apply is judged again on what it became (rules 614.12, 616.1c). Those of
-/// permanents entering with it aren't there yet.
+/// apply is judged again on what it became (rules 614.12, 616.1c).
 pub(crate) fn copy_goes_instead(
     s: &mut GameState,
     entering: &EnteringChoice,
 ) -> Option<(Zone, PlayerId)> {
-    let controller = s
-        .object(entering.object)
-        .filter(|o| o.original_card.is_some())
-        .map(|o| o.controller)?;
-    goes_instead(s, entering.object, controller, Some(&entering.entered_with))
+    let id = entering.object;
+    let copy = s.object(id).filter(|o| o.original_card.is_some())?;
+    let controller = copy.controller;
+    if !replacement::could_apply(s, None, &|st| keeps_from_entering(st).is_some()) {
+        return None;
+    }
+    let effects = goes_instead(&AsItEnters::of(s, id), id);
+    sent(s, id, controller, effects)
 }
 
-/// Where it goes, and who controls the effect that sends it there. `there`:
-/// `id` is where it would enter already, with these.
-fn goes_instead(
+/// "If [filter] would enter, [exile it / its owner shuffles it into their
+/// library] instead" (rule 614.1a).
+fn keeps_from_entering(st: &StaticAbility) -> Option<&ObjectFilter> {
+    match st {
+        StaticAbility::Replace {
+            event: ProposedEvent::Enters { what },
+            instead: Instead::Exile | Instead::ShuffleIntoLibrary,
+        } => Some(what),
+        _ => None,
+    }
+}
+
+/// The effects that send `id` elsewhere instead of letting it enter: where,
+/// and who controls each.
+fn goes_instead(entry: &AsItEnters, id: ObjectId) -> Vec<Applicable<(Zone, PlayerId)>> {
+    let Some(owner) = entry.there().object(id).map(|o| o.owner) else {
+        return vec![];
+    };
+    entry
+        .changed_by(keeps_from_entering)
+        .into_iter()
+        .map(|(src, index, st)| {
+            let to = match st {
+                StaticAbility::Replace {
+                    instead: Instead::Exile,
+                    ..
+                } => Zone::Exile,
+                _ => Zone::Library(owner),
+            };
+            Applicable::of_static(src, index, (to, src.controller))
+        })
+        .collect()
+}
+
+/// Applies the `effects` sending `id` elsewhere. Rule 616.1: once one has,
+/// the others no longer apply.
+fn sent(
     s: &mut GameState,
     id: ObjectId,
     controller: PlayerId,
-    there: Option<&[ObjectId]>,
+    effects: Vec<Applicable<(Zone, PlayerId)>>,
 ) -> Option<(Zone, PlayerId)> {
-    let owner = s.object(id)?.owner;
-    let effects: Vec<(ObjectId, usize, crate::target::ObjectFilter, Zone)> =
-        replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
-            .into_iter()
-            .filter_map(|(src, index, st)| {
-                let StaticAbility::Replace {
-                    event: ProposedEvent::Enters { what },
-                    instead,
-                } = st
-                else {
-                    return None;
-                };
-                // Those of permanents entering with it aren't there yet.
-                if there.is_some_and(|with| src.id == id || with.contains(&src.id)) {
-                    return None;
-                }
-                let to = match instead {
-                    Instead::Exile => Zone::Exile,
-                    Instead::ShuffleIntoLibrary => Zone::Library(owner),
-                    _ => return None,
-                };
-                Some((src.id, index, what, to))
-            })
-            .collect();
-    // Whether the card has one of its own, whatever it would have there.
-    let has_own = s.object(id).is_some_and(|o| {
-        o.card
-            .abilities
-            .iter()
-            .any(|a| own_entry_exile(a).is_some())
-    });
-    if effects.is_empty() && !has_own {
-        return None;
-    }
-    let probe = match there {
-        Some(_) => s.clone(),
-        None => entering_probe(s, id, controller),
-    };
-    let abilities = has_own.then(|| entry_abilities(&probe, id));
-    let own = abilities
-        .iter()
-        .flatten()
-        .enumerate()
-        .filter(|(_, ability)| {
-            own_entry_exile(ability).is_some_and(|condition| {
-                let controller = probe.object(id).map_or(controller, |o| o.controller);
-                condition.is_none_or(|c| {
-                    crate::engine::resolve::condition_holds(&probe, c, controller, Some(id), false)
-                })
-            })
-        })
-        .map(|(index, _)| (id, index, Zone::Exile));
-    let applicable: Vec<(ObjectId, usize, Zone)> = effects
-        .into_iter()
-        .filter(|(src, _, what, _)| {
-            let chooser = probe.object(*src).map_or(controller, |o| o.controller);
-            crate::engine::targets::object_matches(
-                &probe,
-                what,
-                id,
-                Asker::new(chooser, Some(*src)),
-            )
-        })
-        .map(|(src, index, _, to)| (src, index, to))
-        .chain(own)
-        .collect();
-    if applicable.is_empty() {
-        return None;
-    }
     let mut goes: Option<(Zone, PlayerId)> = None;
     replacement::apply_all(
         s,
@@ -5083,17 +4863,9 @@ fn goes_instead(
         controller,
         Target::Object(id),
         |s, _| msg!("replacement-event-would-enter", card = s.name_arg(id)),
-        |s, goes| {
-            if goes.is_some() {
-                return vec![];
-            }
-            applicable
-                .iter()
-                .filter_map(|(src, index, to)| {
-                    s.object(*src)
-                        .map(|o| Applicable::of_static(o, *index, (*to, o.controller)))
-                })
-                .collect()
+        |_, goes| match goes {
+            Some(_) => vec![],
+            None => effects.clone(),
         },
         |s, goes, to| {
             let card = s.name_arg(id);
@@ -5105,80 +4877,6 @@ fn goes_instead(
         },
     );
     goes
-}
-
-/// Rule 614.12: whether `ability` is a permanent's "if this would enter,
-/// exile it instead", which affects only itself; with its "if", if it has
-/// one.
-fn own_entry_exile(ability: &Ability) -> Option<Option<&crate::effect::Condition>> {
-    let exiles = |st: &StaticAbility| {
-        matches!(
-            st,
-            StaticAbility::Replace {
-                event: ProposedEvent::Enters { what },
-                instead: Instead::Exile,
-            } if what.is_only_itself()
-        )
-    };
-    match ability {
-        Ability::Static(StaticAbility::Conditional { condition, ability }) if exiles(ability) => {
-            Some(Some(condition))
-        }
-        Ability::Static(st) if exiles(st) => Some(None),
-        _ => None,
-    }
-}
-
-/// A copy of the state with `id` on the battlefield as it would enter it
-/// (rule 614.12), for judging which replacement effects apply to its
-/// entering.
-fn entering_probe(s: &GameState, id: ObjectId, controller: PlayerId) -> GameState {
-    let mut p = s.clone();
-    let Some(from) = p.object(id).map(|o| o.zone) else {
-        return p;
-    };
-    remove_from_zone_list(&mut p, id, from);
-    if let Some(o) = p.object_mut(id) {
-        // Rules 719.3b / 719.4: as `move_object` gives it.
-        if !crate::mechanics::prototype::keeps_characteristics(&o.card, from, Zone::Battlefield)
-            && let Some(own) = o.original_card.take()
-        {
-            o.card = own;
-        }
-        if o.is_copy && from == Zone::Stack {
-            std::sync::Arc::make_mut(&mut o.card).is_token = true;
-        }
-        o.zone = Zone::Battlefield;
-        o.controller = controller;
-        o.face_down = o.face_down_as.is_some();
-        o.entered_from = Some(from);
-    }
-    p.battlefield.push(id);
-    if p.is_creature(id) || p.object(id).is_some_and(|o| o.card.is_token) {
-        let to = entering_controller(&mut p, id, controller);
-        if let Some(o) = p.object_mut(id) {
-            o.controller = to;
-        }
-    }
-    let with: Vec<crate::effect::CharacteristicChanges> = p
-        .entering_with
-        .iter()
-        .filter(|(o, _)| *o == id)
-        .map(|(_, c)| c.clone())
-        .collect();
-    for changes in with {
-        let timestamp = p.next_timestamp;
-        p.next_timestamp += 1;
-        p.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: p.resolving_origin(),
-            kind: ContinuousEffectKind::Characteristics(changes),
-            affected: vec![id],
-            duration: Duration::Permanent,
-            timestamp,
-            key: None,
-        });
-    }
-    p
 }
 
 /// Rule 111.2 / 111.10: creates a token on the battlefield. An Aura token
@@ -5264,7 +4962,7 @@ fn create_token_carrying(
     // Rule 111.5: a token that a rule or effect says can't enter the
     // battlefield (614.17d) isn't created, nor one that would be a copy of
     // an instant or sorcery card (400.4a).
-    if !token.is_permanent_card() || s.cant_enter_battlefield(id) {
+    if !token.is_permanent_card() || entering::cant_enter(s, id, controller) {
         s.objects.remove(&id);
         forget_effects_on(s, id);
         if let Some(spell) = spell {

@@ -56,29 +56,29 @@
           },
           "counter": "PlusOnePlusOne",
           "count": {
-            "Plus": [
-              {
-                "Aggregate": {
-                  "over": {
-                    "Matching": {
-                      "zone": "Battlefield",
-                      "all": [
-                        {
-                          "Controller": "You"
-                        },
-                        {
-                          "Subtype": [
-                            "Angel"
-                          ]
-                        }
+            "Aggregate": {
+              "over": {
+                "Matching": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Controller": "You"
+                    },
+                    {
+                      "Subtype": [
+                        "Angel"
                       ]
+                    },
+                    {
+                      "Not": {
+                        "Is": "Affected"
+                      }
                     }
-                  },
-                  "what": "Count"
+                  ]
                 }
               },
-              -1
-            ]
+              "what": "Count"
+            }
           },
           "condition": null
         }

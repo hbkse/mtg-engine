@@ -217,40 +217,17 @@ pub(crate) fn resolve(s: &mut GameState, entry: StackEntry) {
                 return;
             }
             if card.is_permanent_card() {
-                if card.enchant_player().is_some() {
-                    // Rules 608.3c / 702.5d: an Aura that enchants players
-                    // enters attached to its target player.
-                    match ctx.targets.first().copied().flatten() {
-                        Some(Target::Player(player)) => {
-                            zones::move_aura_spell_to_battlefield(
-                                s,
-                                id,
-                                entry.controller,
-                                entry.kicked > 0,
-                                Target::Player(player),
-                            );
-                        }
-                        _ => {
-                            zones::move_object(s, id, Zone::Graveyard(owner));
-                        }
-                    }
-                } else if card.enchant_filter().is_some() {
-                    // Rule 608.3c: an Aura enters attached to its target;
-                    // 303.4g / 608.3e: with no legal target it can't be put onto
-                    // the battlefield, so it goes to the graveyard instead.
-                    match ctx.targets.first().copied().flatten() {
-                        Some(Target::Object(target)) => {
-                            zones::move_aura_spell_to_battlefield(
-                                s,
-                                id,
-                                entry.controller,
-                                entry.kicked > 0,
-                                Target::Object(target),
-                            );
-                        }
-                        _ => {
-                            zones::move_object(s, id, Zone::Graveyard(owner));
-                        }
+                if card.enchant_player().is_some() || card.enchant_filter().is_some() {
+                    // Rules 608.3c / 702.5d: an Aura enters attached to its
+                    // target, an object or a player.
+                    if let Some(host) = ctx.targets.first().copied().flatten() {
+                        zones::move_aura_spell_to_battlefield(
+                            s,
+                            id,
+                            entry.controller,
+                            entry.kicked > 0,
+                            host,
+                        );
                     }
                 } else {
                     // Rule 608.3a: a permanent spell enters the battlefield
@@ -258,6 +235,12 @@ pub(crate) fn resolve(s: &mut GameState, entry: StackEntry) {
                     // creatures 302.2, enchantments 303.2, planeswalkers
                     // 306.2).
                     zones::move_to_battlefield(s, id, entry.controller, entry.kicked > 0);
+                }
+                // Rule 608.3e: one that can't be put onto the battlefield
+                // (303.4g: an Aura with no legal target; 614.17d) goes to its
+                // owner's graveyard.
+                if s.object(id).is_some_and(|o| o.zone == Zone::Stack) {
+                    zones::move_object(s, id, Zone::Graveyard(owner));
                 }
             } else {
                 // Rule 702.47c: with cards spliced onto it, the targets of its

@@ -7607,8 +7607,9 @@ impl StaticAbility {
             ProposedEvent::WinGame { who: Who::Opponent },
         ])
     }
-    /// "[Filter cards] can't enter the battlefield" (rule 614.17d), judged
-    /// by the card where it is.
+    /// "[Filter] can't enter the battlefield" (rule 614.17d): a filter of
+    /// permanents ("lands") is about what it would be there, any other
+    /// ("creature cards in graveyards") about the card where it is.
     pub fn cant_enter_battlefield(what: ObjectFilter) -> StaticAbility {
         StaticAbility::Cant(vec![ProposedEvent::Enters { what }])
     }

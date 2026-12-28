@@ -1081,6 +1081,160 @@ fn rule_614_12_an_effect_entering_with_it_doesnt_take_its_as_enters_ability() {
     }
 }
 
+/// Rule 614.12: what changes how a permanent enters is what there is just
+/// before it's on the battlefield, whether it was cast or played, is put
+/// there or is a token: no number or condition counts it, its own effects
+/// change nothing else yet (Arwen's ruling: her toughness as the creature is
+/// entering), and what it's about to end still applies to it.
+#[test]
+fn rule_614_12_a_permanent_isnt_there_yet_as_it_enters() {
+    fn creature(name: &str, toughness: i32) -> CardDefinition {
+        CardDefinition::creature(OracleId::new(name), name, "{0}", &["Beast"], 1, toughness)
+    }
+    let how_many = |what: ObjectFilter| Amount::Aggregate {
+        over: Objects::Matching(what),
+        what: Aggregate::Count,
+    };
+    let with_counters = |filter: ObjectFilter, count: Amount| StaticAbility::EntersWithCounters {
+        filter,
+        counter: CounterKind::PlusOnePlusOne,
+        count,
+        condition: None,
+    };
+    let yours = || ObjectFilter::creature().you_control();
+    let toughness = Amount::Quantity {
+        of: Objects::This,
+        what: Quantity::Toughness,
+    };
+    // What there is already, what enters, and its counters.
+    let elf = creature("Elf", 1).with_ability(Ability::Static(with_counters(
+        yours().other(),
+        toughness.clone(),
+    )));
+    let lord = creature("Lord", 4).with_ability(Ability::anthem(yours().other(), 1, 1));
+    let horde = creature("Horde", 1).with_ability(Ability::Static(with_counters(
+        ObjectFilter::attached_self(),
+        how_many(yours()),
+    )));
+    let camp = |least: i32| {
+        CardDefinition::enchantment(OracleId::new("camp"), "Camp", "{0}").with_ability(
+            Ability::as_long_as(
+                Condition::AmountAtLeast {
+                    amount: how_many(yours()),
+                    n: least,
+                },
+                with_counters(yours(), Amount::Fixed(1)),
+            ),
+        )
+    };
+    let next = CardDefinition::enchantment(OracleId::new("next"), "Next", "{0}").with_ability(
+        Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::Enters { what: yours() },
+            instead: Instead::EntersWithCounters {
+                counter: CounterKind::PlusOnePlusOne,
+                count: how_many(yours()),
+            },
+        }),
+    );
+    let hush =
+        creature("Hush", 1).with_ability(Ability::Static(StaticAbility::SetCharacteristics {
+            filter: ObjectFilter::creature(),
+            changes: CharacteristicChanges {
+                lose_all_abilities: true,
+                ..Default::default()
+            },
+        }));
+    let blob =
+        creature("Blob", 1).with_ability(Ability::Static(StaticAbility::EntersWithCounterChoice {
+            options: vec![CounterKind::PlusOnePlusOne],
+            count: how_many(yours()),
+            repeats: true,
+        }));
+    let put = |name: &str, effect: Effect, targets: Vec<TargetSpec>| {
+        CardDefinition::sorcery(OracleId::new(name), name, "{0}").spell(targets, effect)
+    };
+    for (there, new, counters) in [
+        (&elf, &lord, 1),
+        (&elf, &horde, 2),
+        (&camp(2), &creature("Ox", 1), 0),
+        (&camp(1), &creature("Ox", 1), 1),
+        (&next, &creature("Ox", 1), 1),
+        (&next, &blob, 2),
+        (&elf, &hush, 1),
+    ] {
+        for how in ["cast", "put", "made"] {
+            let case = format!("{} {how} with {}", new.name, there.name);
+            // There's a creature already in each.
+            let s = Scenario::new().permanent(P0, there.clone());
+            let s = match there.has_type(CardType::Creature) {
+                true => s,
+                false => s.permanent(P0, creature("Bear", 2)),
+            };
+            let (s, spell) = match how {
+                "cast" => (s.card_in_hand(P0, new.clone()), &*new.name),
+                "put" => {
+                    let card = ObjectFilter::card_in_graveyard();
+                    let raise = Effect::put_onto_battlefield(Objects::Target(0));
+                    let raise = put("Raise", raise, vec![TargetSpec::object(card)]);
+                    let s = s.card_in_graveyard(P0, new.clone());
+                    (s.card_in_hand(P0, raise), "Raise")
+                }
+                _ => {
+                    let make = Effect::create_tokens(new.clone(), 1);
+                    (s.card_in_hand(P0, put("Make", make, vec![])), "Make")
+                }
+            };
+            let s = s.build();
+            let targets = s.player(P0).graveyard.iter().map(|id| Target::Object(*id));
+            let targets = targets.collect();
+            let card = s.find_in_hand_named(P0, spell).unwrap();
+            let mut s = resolve_top(&cast_from(&s, P0, card, targets, Payment::default()).unwrap());
+            while s.pending.is_some() {
+                s = option(&s, P0, 0);
+            }
+            let it = s.permanents().find(|o| o.card.name == new.name);
+            let it = it.unwrap_or_else(|| panic!("{case}"));
+            assert_eq!(it.counter(&CounterKind::PlusOnePlusOne), counters, "{case}");
+        }
+    }
+    // "This land enters tapped unless you control a Swamp", where each land
+    // is one: it doesn't see itself.
+    let tomb = CardDefinition::enchantment(OracleId::new("tomb"), "Tomb", "{0}").with_ability(
+        Ability::Static(StaticAbility::SetCharacteristics {
+            filter: ObjectFilter::permanent().with_type(CardType::Land),
+            changes: CharacteristicChanges {
+                add_subtypes: vec!["Swamp".into()],
+                ..Default::default()
+            },
+        }),
+    );
+    let swamp = ObjectFilter::permanent().subtype("Swamp").you_control();
+    let summit =
+        CardDefinition::land(OracleId::new("summit"), "Summit").with_ability(Ability::as_long_as(
+            Condition::Not(Box::new(Condition::AmountAtLeast {
+                amount: how_many(swamp),
+                n: 1,
+            })),
+            StaticAbility::EntersTapped {
+                filter: ObjectFilter::attached_self(),
+            },
+        ));
+    for other in [false, true] {
+        let s = Scenario::new()
+            .permanent(P1, tomb.clone())
+            .card_in_hand(P0, summit.clone());
+        let s = if other {
+            s.battlefield(P0, &[FOREST])
+        } else {
+            s
+        };
+        let s = play_land(&s.build(), P0, &OracleId::new("summit"));
+        let summit = s.find_on_battlefield_named(P0, "Summit").unwrap();
+        assert!(s.characteristics(summit).unwrap().has_subtype("Swamp"));
+        assert_eq!(s.object(summit).unwrap().tapped, !other);
+    }
+}
+
 /// Rules 608.2c / 614.12a: a permanent an instruction puts onto the
 /// battlefield has entered, its choices made, before the next instruction
 /// looks at it.

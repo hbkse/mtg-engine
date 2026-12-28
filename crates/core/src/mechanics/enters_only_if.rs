@@ -23,7 +23,7 @@ use crate::ability::{Ability, EntryAction, StaticAbility};
 use crate::effect::Amount;
 use crate::engine::asker::Asker;
 use crate::engine::zones::InsteadOfEntering;
-use crate::engine::{triggers, zones};
+use crate::engine::{entering, triggers, zones};
 use crate::error::InvalidAction;
 use crate::i18n::msg;
 use crate::ids::{ObjectId, PlayerId};
@@ -83,7 +83,7 @@ fn condition_of(s: &GameState, id: ObjectId) -> Option<(EntryAction, ObjectFilte
                 optional,
             }) => {
                 // Rule 107.3m: X is the spell's.
-                let count = s.evaluate_amount(count, you, Some(id)).max(0) as u32;
+                let count = entering::counted_before(s, id, count, you);
                 Some((*action, filter.clone(), count, *optional))
             }
             _ => None,
@@ -110,6 +110,14 @@ pub(crate) enum Entry {
 /// to enter, or does it when there's nothing to choose.
 pub(crate) fn ask(s: &mut GameState, entering: &EnteringChoice) -> Entry {
     let id = entering.object;
+    // Rules 614.17c-d: what it became a copy of may be something that can't
+    // enter.
+    if entering::copy_cant_enter(s, id) {
+        s.log(msg!("log-doesnt-enter", card = s.name_arg(id)));
+        s.entering.retain(|e| e.object != id);
+        zones::never_entered(s, id, &entering.zone_was, InsteadOfEntering::Stays);
+        return Entry::TurnedAway;
+    }
     // Rules 614.1a / 616.1c: "exile it instead", of what it became a copy
     // of or about what it is now.
     if let Some((to, by)) = zones::copy_goes_instead(s, entering) {

@@ -6384,14 +6384,6 @@ impl GameState {
         })
     }
 
-    /// Rule 614.17d: whether "can't enter the battlefield" stops `card`.
-    pub fn cant_enter_battlefield(&self, card: ObjectId) -> bool {
-        self.cant_happen(|event, src| {
-            matches!(event, ProposedEvent::Enters { what }
-                if targets::object_matches(self, what, card, Asker::new(src.controller, Some(src.id))))
-        })
-    }
-
     /// The static abilities of a permanent that currently apply: rule 604.2,
     /// with "as long as" conditions (611.3a) unwrapped when they hold.
     pub(crate) fn active_statics(&self, src: &GameObject) -> ActiveStatics {

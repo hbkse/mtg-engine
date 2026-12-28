@@ -1939,6 +1939,177 @@ fn the_exile_replacement_judges_the_card_as_it_would_exist_on_the_battlefield() 
     assert!(s.find_on_battlefield_named(P0, "Test Trinket").is_some());
 }
 
+/// "If [filter] would enter, [instead]", on a creature.
+fn test_watcher(what: ObjectFilter, instead: Instead) -> CardDefinition {
+    CardDefinition::creature(OracleId::new("test-watcher"), "Watcher", "{W}", &[], 1, 1)
+        .with_ability(Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::Enters { what },
+            instead,
+        }))
+}
+
+/// "If a creature would enter under an opponent's control, it enters under
+/// your control instead."
+fn test_thief() -> CardDefinition {
+    test_watcher(
+        ObjectFilter::creature().opponent_controls(),
+        Instead::EntersUnderYourControl,
+    )
+}
+
+/// Rules 614.4 / 614.12 / 614.17a: what sends a permanent elsewhere, gives it
+/// to another player or keeps it from entering is what there was just before:
+/// never what enters at the same time (Containment Priest's rulings),
+/// whichever of them is put there first.
+#[test]
+fn what_enters_at_the_same_time_doesnt_keep_or_take_the_others() {
+    let cub = || CardDefinition::creature(OracleId::new("test-cub"), "Cub", "{G}", &[], 2, 2);
+    let exiler = || test_watcher(ObjectFilter::creature(), Instead::Exile);
+    let rise = CardDefinition::sorcery(OracleId::new("test-rise"), "Rise", "{0}").spell(
+        vec![],
+        Effect::PutOntoBattlefield {
+            what: Objects::Matching(ObjectFilter::card_in_graveyard()),
+            owner_controls: true,
+            under: None,
+            attached_to: None,
+            tapped: false,
+            counters: vec![],
+        },
+    );
+    let pair = CardDefinition::sorcery(OracleId::new("test-pair"), "Pair", "{0}")
+        .spell(vec![], Effect::create_tokens(exiler(), 2));
+    let cast_it = |s: Scenario, name: &str| {
+        let s = s.build();
+        let card = s.find_in_hand_named(P0, name).unwrap();
+        resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap())
+    };
+    let gate = CardDefinition::creature(OracleId::new("test-gate"), "Gate", "{W}", &[], 1, 1)
+        .with_ability(Ability::Static(StaticAbility::cant_enter_battlefield(
+            ObjectFilter::card_in_graveyard().with_type(CardType::Creature),
+        )));
+    for watcher in [exiler(), test_thief(), gate] {
+        for (mine, theirs) in [(watcher.clone(), cub()), (cub(), watcher)] {
+            let s = Scenario::new()
+                .card_in_graveyard(P0, mine)
+                .card_in_graveyard(P1, theirs)
+                .card_in_hand(P0, rise.clone());
+            let s = cast_it(s, "Rise");
+            for player in [P0, P1] {
+                assert_eq!(s.permanents_controlled_by(player).len(), 1);
+            }
+        }
+    }
+    let s = cast_it(Scenario::new().card_in_hand(P0, pair), "Pair");
+    assert_eq!(s.permanents().count(), 2);
+}
+
+/// Rule 614.12: under whose control a permanent enters, too, is judged by
+/// what it would be on the battlefield: an artifact card is a creature there
+/// while artifacts are creatures, and a card manifested whatever it is
+/// (701.40a).
+#[test]
+fn a_card_thats_a_creature_only_on_the_battlefield_enters_under_your_control_instead() {
+    let taken = |animated: bool| {
+        let s = Scenario::new()
+            .permanent(P1, test_thief())
+            .card_in_graveyard(P0, test_trinket())
+            .card_in_hand(P0, test_dig());
+        let s = match animated {
+            true => s.permanent(P1, test_animation()).build(),
+            false => s.build(),
+        };
+        let trinket = Target::Object(s.player(P0).graveyard[0]);
+        let dig = s.find_in_hand_named(P0, "Test Dig").unwrap();
+        let s = resolve_top(&cast_from(&s, P0, dig, vec![trinket], Payment::default()).unwrap());
+        s.find_on_battlefield_named(P1, "Test Trinket").is_some()
+    };
+    assert!(taken(true));
+    assert!(!taken(false));
+    let hide = CardDefinition::sorcery(OracleId::new("test-hide"), "Hide", "{0}")
+        .spell(vec![], Effect::manifest_top(1));
+    let s = Scenario::new()
+        .permanent(P1, test_thief())
+        .library(P0, &[FOREST])
+        .card_in_hand(P0, hide)
+        .build();
+    let hide = s.find_in_hand_named(P0, "Hide").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, hide, vec![], Payment::default()).unwrap());
+    let hidden = s.permanents().find(|o| o.face_down).expect("manifested");
+    assert_eq!((hidden.controller, hidden.owner), (P1, P0));
+}
+
+/// Rules 614.17d / 608.3e: "lands can't enter the battlefield" (Worms of the
+/// Earth) is about what a permanent would be there: a creature spell that
+/// would be a land, or enters as a copy of one, is put into its owner's
+/// graveyard; a card put there from another zone stays in it (2008-08-01
+/// ruling); a land card manifested isn't a land.
+#[test]
+fn rule_614_17d_what_would_be_a_land_cant_enter_as_one() {
+    let worms = CardDefinition::enchantment(OracleId::new("test-worms"), "Worms", "{0}")
+        .with_ability(Ability::Static(StaticAbility::cant_enter_battlefield(
+            ObjectFilter::permanent().with_type(CardType::Land),
+        )));
+    let grove = CardDefinition::enchantment(OracleId::new("test-grove"), "Grove", "{0}")
+        .with_ability(Ability::Static(StaticAbility::SetCharacteristics {
+            filter: ObjectFilter::creature(),
+            changes: CharacteristicChanges {
+                add_types: vec![CardType::Land],
+                ..Default::default()
+            },
+        }));
+    let cub = || CardDefinition::creature(OracleId::new("test-cub"), "Cub", "{0}", &[], 2, 2);
+    let arbor = CardDefinition::creature(OracleId::new("test-arbor"), "Arbor", "{0}", &[], 1, 1)
+        .also_type(CardType::Land);
+    let mirror = CardDefinition::artifact(OracleId::new("test-mirror"), "Mirror", "{0}")
+        .with_ability(Ability::Static(StaticAbility::EntersAsCopy {
+            of: ObjectFilter::creature(),
+            except: CopyExceptions::default(),
+            then: None,
+        }));
+    let hide = CardDefinition::sorcery(OracleId::new("test-hide"), "Hide", "{0}")
+        .spell(vec![], Effect::manifest_top(1));
+    let start = || Scenario::new().permanent(P1, worms.clone());
+    let cast_it = |s: &GameState, name: &str, targets: Vec<Target>| {
+        let card = s.find_in_hand_named(P0, name).unwrap();
+        resolve_top(&cast_from(s, P0, card, targets, Payment::default()).unwrap())
+    };
+    let mine = |s: &GameState| {
+        let on = s.permanents_controlled_by(P0).len();
+        (on, s.player(P0).graveyard.len())
+    };
+    let s = start().card_in_hand(P0, cub());
+    assert_eq!(mine(&cast_it(&s.build(), "Cub", vec![])), (1, 0));
+    let s = start().permanent(P1, grove).card_in_hand(P0, cub());
+    assert_eq!(mine(&cast_it(&s.build(), "Cub", vec![])), (0, 1));
+    let s = start().library(P0, &[FOREST]).card_in_hand(P0, hide);
+    assert_eq!(mine(&cast_it(&s.build(), "Hide", vec![])), (1, 1));
+    // The copy is asked about as it enters.
+    for copies in [false, true] {
+        let chosen = |s: GameState| {
+            let Some(Decision::EnterAsCopy { candidates, .. }) = &s.pending else {
+                panic!("{:?}", s.pending);
+            };
+            let candidates = candidates[..usize::from(copies)].to_vec();
+            choose(&s, P0, candidates)
+        };
+        let s = start()
+            .permanent(P1, arbor.clone())
+            .card_in_hand(P0, mirror.clone())
+            .build();
+        let s = chosen(cast_it(&s, "Mirror", vec![]));
+        assert_eq!(mine(&s), if copies { (0, 1) } else { (1, 0) });
+        let s = start()
+            .permanent(P1, arbor.clone())
+            .card_in_graveyard(P0, mirror.clone())
+            .card_in_hand(P0, test_dig())
+            .build();
+        let card = s.player(P0).graveyard[0];
+        let s = chosen(cast_it(&s, "Test Dig", vec![Target::Object(card)]));
+        assert_eq!(mine(&s), if copies { (0, 2) } else { (1, 1) });
+        assert_eq!(s.player(P0).graveyard.contains(&card), copies);
+    }
+}
+
 /// Rules 614.1a / 111.1: Hallowed Moonlight's "a creature" includes
 /// tokens, which are never cast: tokens created this turn are exiled (and
 /// cease to exist, 111.7); Containment Priest's "nontoken" lets them in.
@@ -3291,6 +3462,17 @@ fn a_permanent_entering_as_a_copy_is_exiled_instead() {
     };
     assert_eq!(entering(no_creatures(), &[], 1), (0, 10, 21), "shuffled");
     assert_eq!(entering(no_creatures(), &[], 0), (1, 0, 21));
+    // What it would take from the others, it hasn't yet.
+    let hush = cub().with_ability(Ability::Static(StaticAbility::SetCharacteristics {
+        filter: ObjectFilter::creature()
+            .color(Color::White)
+            .opponent_controls(),
+        changes: CharacteristicChanges {
+            lose_all_abilities: true,
+            ..Default::default()
+        },
+    }));
+    assert_eq!(entering(hush, &[CONTAINMENT_PRIEST], 1), (0, 1, 21));
 }
 
 /// Rules 111.1, 614.1a, 616.1: the event a replacement of token creation

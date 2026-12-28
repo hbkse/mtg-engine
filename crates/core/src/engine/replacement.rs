@@ -685,20 +685,54 @@ pub(crate) fn static_effects_like(
     static_effects_asked(s, own, &wanted)
 }
 
+/// The static abilities among `src`'s `abilities` that work where it is and
+/// are `wanted`, of those that `may`, each with its index; of what's only "as
+/// long as" a condition holds, what it says if that holds in `now` (rule
+/// 611.3a).
+pub(crate) fn statics_at_work<'a, 'b>(
+    now: impl Fn() -> &'b GameState,
+    src: &'a GameObject,
+    abilities: &crate::state::AbilityList,
+    may: impl Fn(&Ability) -> bool,
+    wanted: AsksStatic,
+) -> Vec<(&'a GameObject, usize, StaticAbility)> {
+    let holds = |condition: &crate::effect::Condition| {
+        condition_holds(now(), condition, src.controller, Some(src.id), src.kicked)
+    };
+    abilities
+        .iter()
+        .enumerate()
+        .filter(|(_, a)| may(a) && src.static_functions_here(a))
+        .filter_map(|(i, a)| match a {
+            Ability::Static(StaticAbility::Conditional { condition, ability }) => {
+                (wanted(ability) && holds(condition)).then(|| (src, i, (**ability).clone()))
+            }
+            Ability::Static(st) => wanted(st).then(|| (src, i, st.clone())),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Whether there could be any [`static_effects_like`] these, by what's
+/// printed and granted (`GameState::could_have_static`).
+pub(crate) fn could_apply(s: &GameState, own: Option<ObjectId>, wanted: AsksStatic) -> bool {
+    let departed = crate::engine::history::departed_in_group(s);
+    let departed = departed.iter().filter_map(|(id, _)| s.last_known.get(id));
+    let elsewhere = s.players.iter().flat_map(|p| &p.graveyard).copied();
+    s.could_have_static(wanted)
+        || elsewhere
+            .chain(own)
+            .filter_map(|id| s.object(id))
+            .chain(departed.map(|o| &**o))
+            .any(|o| o.lists_static(wanted))
+}
+
 fn static_effects_asked<'a>(
     s: &'a GameState,
     own: Option<ObjectId>,
     wanted: AsksStatic,
 ) -> Vec<(&'a GameObject, usize, StaticAbility)> {
-    let departed = || crate::engine::history::departed_in_group(s).into_iter();
-    let elsewhere = s.players.iter().flat_map(|p| &p.graveyard).copied();
-    let none = !s.could_have_static(wanted)
-        && !elsewhere
-            .chain(own)
-            .filter_map(|id| s.object(id))
-            .chain(departed().filter_map(|(id, _)| s.last_known.get(&id).map(|o| &**o)))
-            .any(|o| o.lists_static(wanted));
-    if none {
+    if !could_apply(s, own, wanted) {
         return vec![];
     }
     let _layers = s.layer_session();
@@ -716,7 +750,8 @@ fn static_effects_asked<'a>(
     // this group of simultaneous events still apply, as they last existed
     // ("if a creature an opponent controls would die, exile it instead"
     // when it's destroyed at the same time as them).
-    let departed: Vec<&GameObject> = departed()
+    let departed: Vec<&GameObject> = crate::engine::history::departed_in_group(s)
+        .into_iter()
         .filter_map(|(id, _)| s.last_known.get(&id).map(|o| &**o))
         .collect();
     // Rule 113.6b: a card in a graveyard whose static ability says it
@@ -742,27 +777,8 @@ fn static_effects_asked<'a>(
                 .map(|o| (o, crate::state::AbilityList::of(o.card.clone()), false)),
         )
         .flat_map(|(src, abilities, graveyard_only)| {
-            abilities
-                .iter()
-                .enumerate()
-                .filter(|(_, a)| !graveyard_only || says_graveyard(a))
-                .filter(|(_, a)| src.static_functions_here(a))
-                .filter_map(|(i, a)| match a {
-                    Ability::Static(StaticAbility::Conditional { condition, ability }) => {
-                        (wanted(ability)
-                            && condition_holds(
-                                s,
-                                condition,
-                                src.controller,
-                                Some(src.id),
-                                src.kicked,
-                            ))
-                        .then(|| (src, i, (**ability).clone()))
-                    }
-                    Ability::Static(st) => wanted(st).then(|| (src, i, st.clone())),
-                    _ => None,
-                })
-                .collect::<Vec<_>>()
+            let may = |a: &Ability| !graveyard_only || says_graveyard(a);
+            statics_at_work(|| s, src, &abilities, may, wanted)
         })
         .collect()
 }
