@@ -322,7 +322,7 @@ pub fn apply(state: &str, action: &str, flags: &str) -> String {
         let flags: ApplyFlags = parse(flags, "flags")?;
         let next =
             mtg_engine::apply_with_cards(state, action, &flags, &mtg_engine::card_table::Registry)
-                .map_err(|e| e.to_string())?;
+                .map_err(|e| e.in_words(state))?;
         let next = Rc::new(next);
         kept::set_applied(Some(kept::keep(next.clone())));
         Ok(next)

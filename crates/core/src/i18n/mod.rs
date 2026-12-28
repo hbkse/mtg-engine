@@ -182,6 +182,28 @@ impl<'de> Deserialize<'de> for Message {
 }
 
 impl Message {
+    /// This message with each of its texts, those of the messages in it too,
+    /// that `with` has something for replaced by that.
+    pub(crate) fn with_texts(mut self, with: &dyn Fn(&str) -> Option<Arg>) -> Message {
+        for arg in self.args.values_mut() {
+            match arg {
+                Arg::Text(text) => {
+                    if let Some(other) = with(text) {
+                        *arg = other;
+                    }
+                }
+                Arg::Message(m) => *m = m.clone().with_texts(with),
+                Arg::Number(_)
+                | Arg::Name(_)
+                | Arg::CardText(_)
+                | Arg::PlayerName(_)
+                | Arg::Subtype(_)
+                | Arg::HiddenName { .. } => {}
+            }
+        }
+        self
+    }
+
     /// Message `key` with `args`.
     pub fn new(key: &str, args: Vec<(&str, Arg)>) -> Message {
         Message {

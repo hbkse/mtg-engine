@@ -162,6 +162,14 @@ impl InvalidAction {
             ),
             E::AlreadyTapped { object } => msg!("errors-already-tapped", object = id(object)),
             E::SummoningSick { object } => msg!("errors-summoning-sick", object = id(object)),
+            // Rule 508.1d: it's staying back that isn't allowed.
+            E::IllegalAttacker { object, reason } if reason.key == "errors-attack-requirements" => {
+                msg!(
+                    "errors-attacker-required",
+                    object = id(object),
+                    reason = reason.clone()
+                )
+            }
             E::IllegalAttacker { object, reason } => msg!(
                 "errors-illegal-attacker",
                 object = id(object),
@@ -200,6 +208,26 @@ impl InvalidAction {
             ),
         }
     }
+}
+
+impl InvalidAction {
+    /// The refusal in words for a player of `state`, which refused it: with
+    /// the names of the objects and players it's about in place of their ids.
+    pub fn in_words(&self, state: &GameState) -> String {
+        self.message()
+            .with_texts(&|text| named(state, text))
+            .render()
+    }
+}
+
+/// The name of the object or player whose id `text` is ("#12", "P1").
+fn named(state: &GameState, text: &str) -> Option<Arg> {
+    if let Some(id) = text.strip_prefix('#').and_then(|n| n.parse().ok()) {
+        return Some(object_name(state, ObjectId(id)));
+    }
+    let player = PlayerId(text.strip_prefix('P')?.parse().ok()?);
+    let player = state.players.iter().find(|p| p.id == player)?;
+    Some(Arg::PlayerName(player.name.clone()))
 }
 
 impl std::fmt::Display for InvalidAction {

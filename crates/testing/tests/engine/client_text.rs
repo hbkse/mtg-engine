@@ -729,3 +729,43 @@ fn a_replacement_effects_ability_is_its_own() {
     let by = s.stack[0].created_by.as_ref().unwrap();
     assert_eq!(by.origin.name, "Dean");
 }
+
+/// A refusal names what it's about, not by its id; a face-down permanent by
+/// what it is (rule 708.2a).
+#[test]
+fn a_refusal_names_its_objects() {
+    use mtg_engine::i18n::{Arg, Message};
+    let s = Scenario::new()
+        .battlefield(P0, &[BEAR_CUB])
+        .step(Step::DeclareAttackers)
+        .build();
+    let bear = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+    let refused = InvalidAction::IllegalAttacker {
+        object: bear,
+        reason: Message::new("errors-summoning-sickness", vec![]),
+    };
+    assert_eq!(
+        refused.in_words(&s),
+        "Bear Cub can't attack: summoning sickness"
+    );
+    let left = InvalidAction::IllegalAttacker {
+        object: bear,
+        reason: Message::new(
+            "errors-attack-requirements",
+            vec![
+                (
+                    "requirement",
+                    Arg::from(Message::new("errors-attacks-if-able", vec![])),
+                ),
+                ("obeyed", Arg::from(0)),
+                ("best", Arg::from(1)),
+            ],
+        ),
+    };
+    assert!(
+        left.in_words(&s)
+            .starts_with("Bear Cub: it attacks if able (rule 508.1d)")
+    );
+    let gone = InvalidAction::NoSuchObject(ObjectId(999));
+    assert!(gone.in_words(&s).contains("#999"));
+}

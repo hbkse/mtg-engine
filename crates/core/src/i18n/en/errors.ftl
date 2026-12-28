@@ -34,6 +34,8 @@ errors-no-such-activated-ability = { $object } has no activated ability at index
 errors-already-tapped = { $object } is already tapped
 errors-summoning-sick = { $object } has summoning sickness
 errors-illegal-attacker = { $object } can't attack: { $reason }
+# $reason: errors-attack-requirements.
+errors-attacker-required = { $object }: { $reason }
 errors-illegal-blocker = { $object } can't block: { $reason }
 errors-invalid-choice = invalid choice: { $reason }
 # $choice: the replacement-order choice's number.
