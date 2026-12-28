@@ -20,7 +20,6 @@ use crate::action::{AdditionalCost, GameAction, Payment};
 use crate::engine::ask::{Shown, ask, stopped};
 use crate::engine::casting::{
     PaymentPurpose, activate_mana_sources_on_stack, mana_ability_choice_of, pay_from_pool_from,
-    reduce_generic,
 };
 use crate::error::InvalidAction;
 use crate::i18n::msg;
@@ -107,7 +106,7 @@ pub(crate) fn assisted(s: &mut GameState, casting: &Casting) -> Result<Assisted,
     if !casting.abilities.contains(&Ability::assist()) {
         return Err(cannot_pay(msg!("errors-no-assist")));
     }
-    let generic = casting.cost.generic();
+    let generic = casting.cost.most_generic();
     if generic == 0 {
         return Err(cannot_pay(msg!("errors-assist-no-generic")));
     }
@@ -129,9 +128,7 @@ pub(crate) fn assisted(s: &mut GameState, casting: &Casting) -> Result<Assisted,
             return Err(cannot_pay(msg!("errors-assist-amount", max = generic)));
         }
         activate_mana_sources_on_stack(s, helper, &payment)?;
-        let part = ManaCost {
-            symbols: vec![ManaSymbol::Generic(payment.times)],
-        };
+        let part = ManaCost::from(vec![ManaSymbol::Generic(payment.times)]);
         let paid = pay_from_pool_from(
             s,
             helper,
@@ -155,8 +152,10 @@ pub(crate) fn assisted(s: &mut GameState, casting: &Casting) -> Result<Assisted,
             card = s.name_arg(spell)
         ));
     }
-    let mut rest = casting.cost.clone();
-    reduce_generic(&mut rest, units.len() as u32);
+    let paid = casting.cost.paid_for_by(vec![vec![]; units.len()]);
+    let Some(rest) = paid else {
+        return Err(cannot_pay(msg!("errors-assist-amount", max = generic)));
+    };
     let question = Decision::PayAssisted {
         player: caster,
         spell,

@@ -75,7 +75,7 @@ impl CardDefinition {
     pub fn with_reconfigure_costs(mut self, costs: Vec<Cost>) -> Self {
         self.abilities
             .extend([false, true].map(|unattach| Ability::Reconfigure {
-                cost: ManaCost { symbols: vec![] },
+                cost: ManaCost::default(),
                 other: costs.clone(),
                 unattach,
             }));

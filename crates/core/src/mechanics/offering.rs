@@ -116,13 +116,8 @@ pub(crate) fn reduce(
     else {
         return cost;
     };
-    // Rules 107.3 / 601.2f: the X chosen is generic mana by now.
-    let mut cost = if cost.x_count() > 0 {
-        crate::engine::tap_to_pay::with_x(&cost, x)
-    } else {
-        cost
-    };
-    crate::engine::casting::reduce_by_mana(&mut cost, &reduction, 1);
+    let mut cost = cost;
+    crate::engine::casting::reduce_by_mana(&mut cost, &reduction, 1, x);
     cost
 }
 

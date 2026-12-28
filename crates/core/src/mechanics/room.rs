@@ -140,7 +140,7 @@ impl CardDefinition {
         card.mana_cost = parts
             .iter()
             .any(|p| p.mana_cost.is_some())
-            .then_some(ManaCost { symbols });
+            .then_some(ManaCost::from(symbols));
         // Rules 202.2 / 709.4b: colors from that mana cost (and each half's
         // color indicator).
         let mut colors: Vec<_> = parts

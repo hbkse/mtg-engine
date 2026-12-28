@@ -71,7 +71,7 @@ pub fn mana_value_cost(def: &CardDefinition) -> ManaCost {
         symbols.push(crate::mana::ManaSymbol::Generic(def.mana_value()));
     }
     symbols.extend((0..x_count).map(|_| crate::mana::ManaSymbol::X));
-    ManaCost { symbols }
+    ManaCost::from(symbols)
 }
 
 /// Rule 701.67c: `player` paid a waterbend cost, however they paid it:

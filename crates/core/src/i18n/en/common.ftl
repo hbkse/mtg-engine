@@ -21,6 +21,15 @@ player-your-opponent = your opponent
 # The name the engine gives a player nobody named ("Player 1").
 player-default-name = Player { $number }
 
+## A cost with hybrid symbols of which its payer has yet to choose the
+## halves (rule 601.2b), in mana symbols.
+
+# "{2/G}{2/U} less {1}".
+mana-cost-less = { $cost } less { $less }
+# "{2/G} less {1}, at least {3}" (a spell that can't cost less than three
+# mana).
+mana-cost-at-least = { $cost }, at least { $least }
+
 ## The engine's own names for objects whose name no player may see or that
 ## have none (rule 708.5).
 

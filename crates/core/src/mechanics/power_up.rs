@@ -1,7 +1,7 @@
 //! Power-up (rule 702.193): an activated ability (`ActivatedAbility` with
 //! `power_up` and `once_ever`) whose cost is reduced by its permanent's
 //! mana cost the turn the permanent entered (702.193a-b), through the
-//! `activation_cost_modifications` extension point; effects may refer to
+//! `activation_cost_reductions` extension point; effects may refer to
 //! power-up abilities: "power-up abilities of [creatures] cost {N} less"
 //! (`StaticAbility::KeywordAbilitiesCostLess`, applied with the other
 //! activation cost reductions) and "can be activated an additional time"
@@ -13,6 +13,8 @@
 use crate::ability::{Ability, ActivatedAbility, Cost, StaticAbility};
 use crate::effect::Effect;
 use crate::ids::ObjectId;
+use crate::mana::ManaCost;
+use crate::object::GameObject;
 use crate::state::GameState;
 use crate::target::TargetSpec;
 
@@ -30,34 +32,23 @@ impl Ability {
     }
 }
 
-/// Rules 702.193a-b / 118.7: a power-up ability's cost, reduced by its
-/// permanent's mana cost if the permanent entered this turn (generic by
-/// generic; colored and colorless by the same type, the excess by generic).
+/// Rules 702.193a-b / 118.7: what a power-up ability costs less the turn its
+/// permanent entered: the permanent's mana cost (generic by generic; colored
+/// and colorless by the same type, the excess by generic).
 /// "Power-up abilities of [these] cost {N} less" is
 /// `StaticAbility::KeywordAbilitiesCostLess`, applied with the other
 /// activation cost reductions (`casting::reduce_activation_cost`).
-pub(crate) fn reduce_activation_cost(s: &GameState, form: &mut ActivatedAbility, source: ObjectId) {
-    if !form.power_up {
-        return;
+pub(crate) fn activation_cost_reduction(
+    s: &GameState,
+    form: &ActivatedAbility,
+    source: ObjectId,
+) -> Option<ManaCost> {
+    let entered = |o: &GameObject| o.is_on_battlefield() && o.zone_entered_turn == s.turn.number;
+    if !form.power_up || !s.object(source).is_some_and(entered) {
+        return None;
     }
-    let Some(obj) = s.object(source) else {
-        return;
-    };
-    if !(obj.is_on_battlefield() && obj.zone_entered_turn == s.turn.number) {
-        return;
-    }
-    let Some(reduction) = s
-        .characteristics_arc(source)
-        .and_then(|c| c.mana_cost.clone())
-    else {
-        return;
-    };
-    if let Some(mana) = form.costs.iter_mut().find_map(|c| match c {
-        Cost::Mana(m) => Some(m),
-        _ => None,
-    }) {
-        crate::engine::casting::reduce_by_mana(mana, &reduction, 1);
-    }
+    let permanent = s.characteristics_arc(source);
+    permanent.and_then(|c| c.mana_cost.clone())
 }
 
 /// "Each power-up ability of permanents you control can be activated an

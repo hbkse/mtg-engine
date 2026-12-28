@@ -13,13 +13,11 @@
 //!   costs) is
 //!   `StaticAbility::AlternativeActivationCost`, chosen with
 //!   `AlternativeCost::Allowed` as the ability is activated (extension
-//!   point `mechanics::activation_cost_modifications`,
-//!   [`alternative_cost`]).
+//!   point `mechanics::activation_alternative_cost`).
 //! - "Equip abilities you activate [that target this creature] cost {N}
 //!   less to activate" and "this Equipment's equip abilities cost {N} less
-//!   to activate" are `StaticAbility::EquipCostReduction`, applied
-//!   with the chosen target by [`reduce_activation_cost`] (same extension
-//!   point).
+//!   to activate" are `StaticAbility::EquipCostReduction`, judged with the
+//!   chosen target (extension point `mechanics::activation_cost_reductions`).
 
 use crate::ability::{
     Ability, ActivatedAbility, ActivatedKeyword, Cost, KeywordAbility, StaticAbility,
@@ -142,17 +140,17 @@ pub(crate) fn activated_form(ability: &Ability) -> Option<ActivatedAbility> {
 }
 
 /// Rules 602.2b / 601.2f / 118.7a: "this ability costs {1} less to
-/// activate for each ...", determined with the chosen targets.
-pub(crate) fn reduce_activation_cost(
+/// activate for each ...", determined with the chosen targets: how much
+/// generic mana less it costs.
+pub(crate) fn activation_cost_reduction(
     s: &GameState,
     ability: &Ability,
-    form: &mut ActivatedAbility,
     player: PlayerId,
     source: ObjectId,
     targets: &[Target],
-) {
+) -> u32 {
     if !is_equip(ability) {
-        return;
+        return 0;
     }
     let mut reduction = 0;
     if let Ability::EquipCostsLess { less, .. } = ability {
@@ -199,11 +197,7 @@ pub(crate) fn reduce_activation_cost(
             }
         }
     }
-    for cost in &mut form.costs {
-        if let Cost::Mana(mana) = cost {
-            crate::engine::casting::reduce_generic(mana, reduction);
-        }
-    }
+    reduction
 }
 
 impl StaticAbility {

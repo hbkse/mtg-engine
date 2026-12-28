@@ -8,8 +8,8 @@
 //!   represent both mana and costs; 107.4a colored symbols, 107.4b numerals are
 //!   generic mana, 107.4c {C} is colorless, 107.4d {0} is a cost of nothing (an
 //!   empty `ManaCost`), 107.3a {X} is a variable cost, 107.4e hybrid
-//!   (two-color and monocolored {2/W}) and 107.4f Phyrexian symbols. Hybrid Phyrexian and snow symbols are not
-//!   modeled.
+//!   (two-color and monocolored {2/W}), 107.4f Phyrexian and hybrid Phyrexian
+//!   and 107.4h snow symbols.
 //! - 106.4: mana is added to a pool and spent from it (`ManaPool`); 106.6:
 //!   mana may carry a spending restriction, an additional effect on what it
 //!   is spent on, or a delayed trigger (`ManaUnit`, `ManaRestriction`,
@@ -24,11 +24,14 @@
 //!   monocolored (105.2a), several multicolored (105.2b) (`ManaCost::colors`);
 //!   202.2d: hybrid and Phyrexian symbols give each of their colors.
 //! - 202.3 / 202.3e / 107.3g: mana value is the total mana in the cost, with X
-//!   counted as 0 (also on the stack: the X chosen for a spell, kept on its
-//!   stack entry and object, isn't added to its mana value yet); 202.3f: a
-//!   two-color hybrid symbol counts its largest component, 1; 202.3g: a
-//!   Phyrexian symbol counts 1. 202.4: additional costs (kicker, ...) aren't
-//!   part of the mana cost, so they never change the mana value.
+//!   counted as 0 (`GameObject::mana_value_as` adds the X chosen for a spell
+//!   on the stack); 202.3f: a two-color hybrid symbol counts its largest
+//!   component, 1; 202.3g: a Phyrexian symbol counts 1. 202.4: additional
+//!   costs (kicker, ...) aren't part of the mana cost, so they never change
+//!   the mana value.
+//! - 107.4e / 601.2b / 601.2f: a cost being paid may still have hybrid symbols
+//!   whose halves its payer has yet to choose, and changes that wait for that
+//!   choice (`ManaCost::then`).
 //! - 107.1 / 107.1a: the game uses only integers.
 
 use crate::target::ObjectFilter;
@@ -168,9 +171,7 @@ impl ManaType {
     }
 }
 
-/// A single symbol in a mana cost (rule 107.4). There is no snow symbol
-/// ({S}; snow mana is listed in rules/SKIPPED.md): parsing one fails
-/// loudly rather than misreading it.
+/// A single symbol in a mana cost (rule 107.4).
 #[derive(
     Copy,
     Clone,
@@ -354,6 +355,25 @@ impl ManaSymbol {
         }
     }
 
+    /// Whether only mana of one type pays it, one of these.
+    fn is_only(&self, types: &[ManaType]) -> bool {
+        match self {
+            ManaSymbol::Colored(c) => types.contains(&ManaType::from_color(*c)),
+            ManaSymbol::Colorless => types.contains(&ManaType::Colorless),
+            _ => false,
+        }
+    }
+
+    /// Rules 107.4a, 107.4c, 107.4e-f: whether one mana of this type is a way
+    /// to pay it that its payer may choose.
+    fn may_be(&self, kind: ManaType) -> bool {
+        match (kind.color(), self) {
+            (Some(color), _) => self.is_of_color(color),
+            (None, ManaSymbol::Colorless | ManaSymbol::ColorlessHybrid(_)) => true,
+            _ => false,
+        }
+    }
+
     /// Whether it may be paid with 2 life: a Phyrexian symbol (107.4f), or
     /// for a player who may pay 2 life rather than a mana of any of `colors`,
     /// a symbol that can be paid with one (118.13: {B/R} and {2/B} for {B}).
@@ -398,6 +418,48 @@ pub struct ManaParseError(pub String);
 )]
 pub struct ManaCost {
     pub symbols: Vec<ManaSymbol>,
+    /// What changes it once the halves of its hybrid symbols are chosen, in
+    /// order. Only a cost being paid has any, and only where that choice
+    /// matters to them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub then: Vec<CostChange>,
+}
+
+/// What changes a cost once its payer has chosen a half of each of its hybrid
+/// symbols (rules 107.4e, 601.2b): only then is the total cost determined
+/// (601.2f), and part of it paid other than with their mana (702.51b).
+#[derive(
+    Clone,
+    Debug,
+    PartialEq,
+    Eq,
+    Hash,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    mtg_engine_derive::Walk,
+)]
+pub enum CostChange {
+    /// Rule 118.7a: it's this much generic mana less.
+    LessGeneric(u32),
+    /// Rules 118.7b-f: it's one mana of one of these types less, or this much
+    /// generic mana when it has none of them.
+    Less { types: Vec<ManaType>, generic: u32 },
+    /// Rule 601.2f: it's this much mana at least ("each spell that would cost
+    /// less than three mana to cast costs three mana to cast").
+    AtLeast(u32),
+    /// Rules 702.51a, 702.66a, 702.126a, 702.132a: something pays for one of
+    /// its mana, generic or of one of these colors.
+    PaidFor(Vec<Color>),
+}
+
+impl From<Vec<ManaSymbol>> for ManaCost {
+    fn from(symbols: Vec<ManaSymbol>) -> ManaCost {
+        ManaCost {
+            symbols,
+            then: vec![],
+        }
+    }
 }
 
 /// The distinct ways to pick some of `payable` (`ManaCost::life_symbols`) to
@@ -426,6 +488,9 @@ impl ManaCost {
     /// payable with mana of any type; the rest of it (additional costs)
     /// stays as it is. Snow symbols ask for more than a type (107.4h).
     pub(crate) fn any_type_for(&self, mana_cost: &ManaCost) -> ManaCost {
+        if !self.then.is_empty() {
+            return self.any_type_once_chosen(mana_cost);
+        }
         let mut symbols = self.symbols.clone();
         for symbol in &mana_cost.symbols {
             let (as_paid, anything) = match *symbol {
@@ -445,8 +510,31 @@ impl ManaCost {
                 *paid = anything;
             }
         }
-        ManaCost { symbols }
+        ManaCost::from(symbols)
     }
+
+    /// [`Self::any_type_for`] of a cost something changes once its halves are
+    /// chosen: of the ways to pay it, one that takes the fewest mana.
+    fn any_type_once_chosen(&self, mana_cost: &ManaCost) -> ManaCost {
+        let of = |cost: &ManaCost, color: Color| cost.colored_requirement(color);
+        let ways = self.hybrid_choices().into_iter().map(|way| {
+            let mut left = way.clone();
+            for color in Color::ALL {
+                // A {G} chosen for one of its hybrid symbols too.
+                let chosen = of(&way, color).saturating_sub(of(self, color));
+                for _ in 0..of(mana_cost, color) + chosen {
+                    left = left.any_type_for(&ManaCost::from(vec![ManaSymbol::Colored(color)]));
+                }
+            }
+            for _ in 0..mana_cost.colorless_requirement() {
+                left = left.any_type_for(&ManaCost::from(vec![ManaSymbol::Colorless]));
+            }
+            left
+        });
+        let fewest = |way: &ManaCost| (way.mana_value(), way.mana_value() - way.generic());
+        ways.min_by_key(fewest).unwrap_or_default()
+    }
+
     /// Rules 107.3 / 601.2h: the cost with each X replaced by the `x` mana
     /// chosen for it, which only `mana` pays ("spend only black mana on X").
     /// An X of 0 stays, so the cost still contains {X} (106.6).
@@ -459,7 +547,10 @@ impl ManaCost {
                 other => vec![*other],
             })
             .collect();
-        ManaCost { symbols }
+        ManaCost {
+            symbols,
+            then: self.then.clone(),
+        }
     }
 
     /// Rule 601.2h: this cost as only mana of `color` pays it, its {X} the
@@ -467,6 +558,11 @@ impl ManaCost {
     /// ability"); `None` when that can't be: it costs mana and there's no
     /// color, or a symbol asks for other mana.
     pub(crate) fn paid_only_with(&self, color: Option<Color>, x: u32) -> Option<ManaCost> {
+        if !self.then.is_empty() {
+            let ways = self.hybrid_choices().into_iter();
+            let ways = ways.filter_map(|way| way.paid_only_with(color, x));
+            return ways.min_by_key(ManaCost::mana_value);
+        }
         let mut symbols = vec![];
         for symbol in &self.symbols {
             let n = match symbol {
@@ -489,7 +585,7 @@ impl ManaCost {
                 symbols.extend(vec![ManaSymbol::Colored(color?); n as usize]);
             }
         }
-        Some(ManaCost { symbols })
+        Some(ManaCost::from(symbols))
     }
 
     /// Rules 107.3 / 601.2h: this cost, the mana of its X (whose payment is
@@ -526,6 +622,7 @@ impl ManaCost {
         let number = (generic > 0).then_some(ManaSymbol::Generic(generic));
         ManaCost {
             symbols: number.into_iter().chain(rest.copied()).collect(),
+            then: self.then.clone(),
         }
     }
 
@@ -603,11 +700,16 @@ impl ManaCost {
             };
             symbols.push(symbol);
         }
-        Ok(ManaCost { symbols })
+        Ok(ManaCost::from(symbols))
     }
 
-    /// Rule 202.3: total amount of mana in the cost, with X counted as 0.
+    /// Rule 202.3: total amount of mana in the cost, with X counted as 0. Of
+    /// a cost being paid, the most that any way to pay it takes.
     pub fn mana_value(&self) -> u32 {
+        if !self.then.is_empty() {
+            let ways = self.hybrid_choices();
+            return ways.iter().map(ManaCost::mana_value).max().unwrap_or(0);
+        }
         self.symbols
             .iter()
             .map(|s| match s {
@@ -645,44 +747,248 @@ impl ManaCost {
             .collect()
     }
 
-    /// Rule 601.2b: every way of choosing a color for each hybrid symbol,
-    /// and, for an X paid with no more than one mana of each color, which
-    /// colors (601.2h; what more there is of that X stays, unpayable).
+    /// Rule 601.2b: every way to pay it: each choice of a half for each
+    /// hybrid symbol, with what then changes the cost, and, for an X paid
+    /// with no more than one mana of each color, which colors (601.2h; what
+    /// more there is of that X stays, unpayable).
     /// Phyrexian symbols that reach the pool are paid with their color
     /// (107.4f; the ones paid with life were removed by `without_symbols`),
     /// hybrid Phyrexian ones with either of their colors, like a hybrid
     /// symbol.
     fn hybrid_choices(&self) -> Vec<ManaCost> {
-        let mut paid_with_mana = self.clone();
-        for sym in &mut paid_with_mana.symbols {
+        let ways = self.ways();
+        let of_x = |cost: &ManaCost| -> Vec<usize> {
+            (0..cost.symbols.len())
+                .filter(|i| matches!(cost.symbols[*i], ManaSymbol::OfX(m) if m.one_of_each))
+                .collect()
+        };
+        if of_x(self).is_empty() {
+            return ways;
+        }
+        let colors_for_x = |cost: &ManaCost| -> Vec<ManaCost> {
+            let of_x = of_x(cost);
+            let Some(ManaSymbol::OfX(mana)) = of_x.first().map(|i| cost.symbols[*i]) else {
+                return vec![cost.clone()];
+            };
+            let colors = mana.colors();
+            let n = of_x.len().min(colors.len());
+            (0u32..1 << colors.len())
+                .filter(|set| set.count_ones() as usize == n)
+                .map(|set| {
+                    let mut cost = cost.clone();
+                    let chosen = (0..colors.len()).filter(|i| set & (1 << i) != 0);
+                    for (at, color) in of_x.iter().zip(chosen) {
+                        cost.symbols[*at] = ManaSymbol::OfX(XMana::only(&[colors[color]]));
+                    }
+                    cost
+                })
+                .collect()
+        };
+        ways.iter().flat_map(colors_for_x).collect()
+    }
+
+    /// Rule 601.2b: every choice of a half for each hybrid symbol, with what
+    /// then changes the cost: those that take the fewest mana first. None if
+    /// more is paid for than there is (`CostChange::PaidFor`).
+    fn ways(&self) -> Vec<ManaCost> {
+        let mut unchanged = ManaCost::from(self.symbols.clone());
+        for sym in &mut unchanged.symbols {
             if let ManaSymbol::HybridPhyrexian(a, b) = *sym {
                 *sym = ManaSymbol::Hybrid(a, b);
             }
         }
-        let choices = paid_with_mana.hybrid_choices_of_hybrids();
-        let of_x: Vec<usize> = (0..self.symbols.len())
-            .filter(|i| matches!(self.symbols[*i], ManaSymbol::OfX(m) if m.one_of_each))
-            .collect();
-        let Some(ManaSymbol::OfX(mana)) = of_x.first().map(|i| self.symbols[*i]) else {
-            return choices;
+        let mut ways = changed_by(unchanged.hybrid_choices_of_hybrids(), &self.then);
+        if !self.then.is_empty() {
+            ways.sort_by_key(ManaCost::mana_value);
+        }
+        ways
+    }
+
+    /// This cost, whose halves are chosen, after `change`: each way it may go.
+    /// (A symbol of two colors that may still be either is paid for by
+    /// something of one of them.)
+    fn changed(&self, change: &CostChange) -> Vec<ManaCost> {
+        let mut generic = self.clone();
+        let without_one = |of: &dyn Fn(&ManaSymbol) -> bool| -> Vec<ManaCost> {
+            let each = |(i, symbol)| !self.symbols[..i].contains(symbol) && of(symbol);
+            let found = self.symbols.iter().enumerate().filter(|s| each(*s));
+            found
+                .map(|(_, symbol)| self.without_symbols(&[*symbol]))
+                .collect()
         };
-        let colors = mana.colors();
-        let n = of_x.len().min(colors.len());
-        choices
+        match change {
+            CostChange::LessGeneric(n) => {
+                generic.take_generic(*n);
+                vec![generic]
+            }
+            CostChange::Less { types, generic: n } => {
+                let mut ways = without_one(&|s| s.is_only(types));
+                // Rule 118.7e: a {2/G} may take the {2} instead.
+                if ways.is_empty() || *n > 1 {
+                    generic.take_generic(*n);
+                    ways.push(generic);
+                }
+                ways
+            }
+            CostChange::AtLeast(n) => {
+                generic.add_generic(n.saturating_sub(self.mana_value()));
+                vec![generic]
+            }
+            CostChange::PaidFor(colors) => {
+                let mut ways = without_one(&|s| colors.iter().any(|c| s.is_of_color(*c)));
+                if generic.take_generic(1) == 0 {
+                    ways.push(generic);
+                }
+                ways
+            }
+        }
+    }
+
+    /// Takes this much generic mana off its symbols: the mana anything pays
+    /// first, then the mana for an X whose payment is restricted. Returns how
+    /// much more there is to take.
+    fn take_generic(&mut self, mut n: u32) -> u32 {
+        for symbol in &mut self.symbols {
+            if let ManaSymbol::Generic(mana) = symbol {
+                let cut = n.min(*mana);
+                *mana -= cut;
+                n -= cut;
+            }
+        }
+        self.symbols.retain(|symbol| match symbol {
+            ManaSymbol::Generic(0) => false,
+            ManaSymbol::OfX(_) if n > 0 => {
+                n -= 1;
+                false
+            }
+            _ => true,
+        });
+        n
+    }
+
+    /// Rule 118.7: this much more generic mana.
+    pub(crate) fn add_generic(&mut self, more: u32) {
+        if more == 0 {
+            return;
+        }
+        match self.symbols.iter_mut().find_map(|symbol| match symbol {
+            ManaSymbol::Generic(n) => Some(n),
+            _ => None,
+        }) {
+            Some(n) => *n += more,
+            None => self.symbols.insert(0, ManaSymbol::Generic(more)),
+        }
+    }
+
+    /// Rule 118.7a: this much generic mana less: what there is of it, and the
+    /// rest off the {2} chosen for a monocolored hybrid symbol.
+    pub(crate) fn less_generic(&mut self, n: u32) {
+        let left = self.take_generic(n);
+        if left > 0 && self.has_monocolored_hybrid() {
+            self.reduced_once_chosen(CostChange::LessGeneric(left));
+        }
+    }
+
+    /// Rules 118.7b-g: reduced by this mana. Each of its symbols takes one
+    /// mana of its type, a hybrid one of either of its types, and generic
+    /// mana where the cost has none of those; not with `colored_only` ("this
+    /// effect reduces only the amount of colored mana you pay").
+    pub(crate) fn less_mana(&mut self, reduction: &ManaCost, colored_only: bool) {
+        let colored = |colors: &[Color]| colors.iter().map(|c| ManaType::from_color(*c)).collect();
+        for symbol in &reduction.symbols {
+            let (types, generic): (Vec<ManaType>, u32) = match symbol {
+                ManaSymbol::Generic(n) => (vec![], *n),
+                ManaSymbol::Snow => (vec![], 1),
+                ManaSymbol::Colored(c) | ManaSymbol::Phyrexian(c) => (colored(&[*c]), 1),
+                ManaSymbol::Hybrid(a, b) | ManaSymbol::HybridPhyrexian(a, b) => {
+                    (colored(&[*a, *b]), 1)
+                }
+                ManaSymbol::MonoHybrid(c) => (colored(&[*c]), 2),
+                ManaSymbol::Colorless => (vec![ManaType::Colorless], 1),
+                ManaSymbol::ColorlessHybrid(c) => {
+                    (vec![ManaType::from_color(*c), ManaType::Colorless], 1)
+                }
+                ManaSymbol::X | ManaSymbol::OfX(_) => continue,
+            };
+            if types.is_empty() {
+                self.less_generic(generic);
+            } else {
+                self.less_one_of(types, if colored_only { 0 } else { generic });
+            }
+        }
+    }
+
+    fn less_one_of(&mut self, types: Vec<ManaType>, generic: u32) {
+        let mut there: Vec<ManaSymbol> = vec![];
+        for symbol in self.symbols.iter().filter(|s| s.is_only(&types)) {
+            if !there.contains(symbol) {
+                there.push(*symbol);
+            }
+        }
+        let could_be = self
+            .symbols
             .iter()
-            .flat_map(|cost| {
-                (0u32..1 << colors.len())
-                    .filter(|set| set.count_ones() as usize == n)
-                    .map(|set| {
-                        let mut cost = cost.clone();
-                        let chosen = (0..colors.len()).filter(|i| set & (1 << i) != 0);
-                        for (at, color) in of_x.iter().zip(chosen) {
-                            cost.symbols[*at] = ManaSymbol::OfX(XMana::only(&[colors[color]]));
-                        }
-                        cost
-                    })
-            })
-            .collect()
+            .any(|s| !s.is_only(&types) && types.iter().any(|kind| s.may_be(*kind)));
+        match there.as_slice() {
+            // It's there whatever is chosen for the others.
+            [one] if generic < 2 && (types.len() == 1 || !could_be) => {
+                *self = self.without_symbols(&[*one]);
+            }
+            [] if !could_be => self.less_generic(generic),
+            _ => self.reduced_once_chosen(CostChange::Less { types, generic }),
+        }
+    }
+
+    /// Rule 601.2f: reductions come before what sets the least it costs, and
+    /// before anything pays for it.
+    fn reduced_once_chosen(&mut self, less: CostChange) {
+        let reduces = |change: &CostChange| {
+            matches!(change, CostChange::LessGeneric(_) | CostChange::Less { .. })
+        };
+        let reductions = self.then.iter().take_while(|change| reduces(change));
+        let at = reductions.count();
+        self.then.insert(at, less);
+    }
+
+    /// Rule 601.2f: this much mana at least, however it's paid.
+    pub(crate) fn at_least(&mut self, n: u32) {
+        self.then.push(CostChange::AtLeast(n));
+    }
+
+    /// The rest of it once each of `payers` pays for one of its mana, generic
+    /// mana or mana of one of these colors: a creature tapped for convoke
+    /// (rule 702.51a) has its colors, a card exiled for delve (702.66a) none.
+    /// `None` when that's more than there is to pay for.
+    pub(crate) fn paid_for_by(&self, payers: Vec<Vec<Color>>) -> Option<ManaCost> {
+        let mut cost = self.clone();
+        let paid = payers.into_iter().map(CostChange::PaidFor);
+        cost.then.extend(paid);
+        (!cost.ways().is_empty()).then(|| cost.settled())
+    }
+
+    /// This cost with what changes it done, if that leaves one cost whichever
+    /// halves its payer chooses.
+    pub(crate) fn settled(&self) -> ManaCost {
+        let waits = |change: &CostChange| matches!(change, CostChange::Less { .. });
+        if self.has_monocolored_hybrid() || self.then.iter().any(waits) {
+            return self.clone();
+        }
+        let unchanged = ManaCost::from(self.symbols.clone());
+        match changed_by(vec![unchanged], &self.then).as_slice() {
+            [only] => only.clone(),
+            _ => self.clone(),
+        }
+    }
+
+    fn has_monocolored_hybrid(&self) -> bool {
+        let is = |s: &ManaSymbol| matches!(s, ManaSymbol::MonoHybrid(_));
+        self.symbols.iter().any(is)
+    }
+
+    /// The most generic mana any way to pay it has.
+    pub(crate) fn most_generic(&self) -> u32 {
+        let ways = self.ways();
+        ways.iter().map(ManaCost::generic).max().unwrap_or(0)
     }
 
     fn hybrid_choices_of_hybrids(&self) -> Vec<ManaCost> {
@@ -735,6 +1041,22 @@ impl ManaCost {
                 c
             })
             .collect()
+    }
+
+    /// Whether it takes as many mana as `other` and asks for less of them to
+    /// be of some type: then what pays the other pays it too.
+    fn asks_less_than(&self, other: &ManaCost) -> bool {
+        let typed = |cost: &ManaCost| -> Vec<ManaSymbol> {
+            let mut symbols = cost.symbols.clone();
+            symbols.retain(|s| !matches!(s, ManaSymbol::Generic(_)));
+            symbols
+        };
+        let mut theirs = typed(other);
+        let among_theirs = typed(self).iter().all(|symbol| {
+            let at = theirs.iter().position(|s| s == symbol);
+            at.map(|i| theirs.swap_remove(i)).is_some()
+        });
+        among_theirs && !theirs.is_empty() && self.mana_value() == other.mana_value()
     }
 
     /// The number of Phyrexian symbols, hybrid Phyrexian ones included
@@ -827,8 +1149,32 @@ impl FromStr for ManaCost {
     }
 }
 
+/// These costs after `changes`, in order: each way that may go, but for one
+/// that whatever pays it pays another as well.
+fn changed_by(mut ways: Vec<ManaCost>, changes: &[CostChange]) -> Vec<ManaCost> {
+    for change in changes {
+        let mut next: Vec<ManaCost> = vec![];
+        for way in ways.iter().flat_map(|way| way.changed(change)) {
+            if !next.contains(&way) {
+                next.push(way);
+            }
+        }
+        // (A reduction to come may take the {G} of one way and not the {1} of
+        // another.)
+        if matches!(change, CostChange::PaidFor(_)) {
+            let all = next.clone();
+            next.retain(|way| !all.iter().any(|other| other.asks_less_than(way)));
+        }
+        ways = next;
+    }
+    ways
+}
+
 impl fmt::Display for ManaCost {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if !self.then.is_empty() {
+            return f.write_str(&self.with_changes_in_words());
+        }
         if self.symbols.is_empty() {
             return write!(f, "{{0}}");
         }
@@ -836,6 +1182,45 @@ impl fmt::Display for ManaCost {
             write!(f, "{s}")?;
         }
         Ok(())
+    }
+}
+
+impl ManaCost {
+    /// "{2/G}{2/U} less {1}".
+    fn with_changes_in_words(&self) -> String {
+        let less = |cost: String, less: &mut ManaCost| match std::mem::take(less) {
+            none if none.symbols.is_empty() => cost,
+            less => crate::i18n::tr!("mana-cost-less", cost = cost, less = less.to_string()),
+        };
+        let mut cost = ManaCost::from(self.symbols.clone()).to_string();
+        let mut off = ManaCost::default();
+        for change in &self.then {
+            match change {
+                CostChange::LessGeneric(n) => off.add_generic(*n),
+                CostChange::PaidFor(_) => off.add_generic(1),
+                CostChange::Less { types, generic } => off.symbols.push(one_of(types, *generic)),
+                CostChange::AtLeast(n) => {
+                    cost = less(cost, &mut off);
+                    let least = ManaSymbol::Generic(*n).to_string();
+                    cost = crate::i18n::tr!("mana-cost-at-least", cost = cost, least = least);
+                }
+            }
+        }
+        less(cost, &mut off)
+    }
+}
+
+/// The symbol a reduction by one mana of these types was written as
+/// ([`ManaCost::less_mana`]).
+fn one_of(types: &[ManaType], generic: u32) -> ManaSymbol {
+    let colors: Vec<Color> = types.iter().filter_map(|kind| kind.color()).collect();
+    let colorless = types.contains(&ManaType::Colorless);
+    match colors.as_slice() {
+        [] => ManaSymbol::Colorless,
+        [color, ..] if colorless => ManaSymbol::ColorlessHybrid(*color),
+        [color] if generic > 1 => ManaSymbol::MonoHybrid(*color),
+        [color] => ManaSymbol::Colored(*color),
+        [a, b, ..] => ManaSymbol::Hybrid(*a, *b),
     }
 }
 
@@ -877,10 +1262,7 @@ impl ManaShortfall {
             ManaShortfall::X(n) => msg!("errors-mana-short-x", needed = *n),
             ManaShortfall::Hybrid(symbols) => msg!(
                 "errors-mana-short-hybrid",
-                symbols = ManaCost {
-                    symbols: symbols.clone()
-                }
-                .to_string()
+                symbols = ManaCost::from(symbols.clone()).to_string()
             ),
         }
     }
@@ -1556,8 +1938,12 @@ impl ManaPool {
                 other => *other,
             })
             .collect();
+        let cost = ManaCost {
+            symbols,
+            then: cost.then.clone(),
+        };
         let mut pool = ManaPool { units };
-        pool.pay(&ManaCost { symbols }, 0)
+        pool.pay(&cost, 0)
             .is_ok_and(|spent| spent.len() <= most as usize)
     }
 
@@ -1645,7 +2031,7 @@ impl ManaPool {
         if hybrid.is_empty() {
             return last;
         }
-        let rest = ManaCost { symbols: rest };
+        let rest = ManaCost::from(rest);
         let mut short = None;
         for fixed in rest.hybrid_choices() {
             match self.pay_fixed(&fixed, x, usable, as_though, &[]) {

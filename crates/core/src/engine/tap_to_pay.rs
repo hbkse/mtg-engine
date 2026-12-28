@@ -25,7 +25,7 @@ use crate::action::{AdditionalCost, Payment};
 use crate::engine::{history, status, zones};
 use crate::error::InvalidAction;
 use crate::ids::{ObjectId, PlayerId};
-use crate::mana::{Color, ManaCost, ManaSymbol};
+use crate::mana::ManaCost;
 use crate::state::GameState;
 use crate::zone::Zone;
 
@@ -159,36 +159,27 @@ pub(crate) fn check_named_objects(
     Ok(())
 }
 
-/// Removes `n` generic mana from `cost`, at most `max` of it (701.67b);
-/// `what` names the way of paying for the error (a selector of
+/// `n` permanents or cards each pay for {1} of `cost`, at most `max` of it
+/// (701.67b); `what` names the way of paying for the error (a selector of
 /// `errors-tap-pay-too-many`: "improvise", "waterbend", "delve").
 fn pay_generic(cost: &mut ManaCost, n: u32, max: u32, what: &str) -> Result<(), InvalidAction> {
-    if n > max || n > cost.generic() {
-        return Err(bad(crate::i18n::msg!(
+    let rest = (n <= max).then(|| cost.paid_for_by(vec![vec![]; n as usize]));
+    match rest.flatten() {
+        Some(rest) => {
+            *cost = rest;
+            Ok(())
+        }
+        None => Err(bad(crate::i18n::msg!(
             "errors-tap-pay-too-many",
             way = what
-        )));
+        ))),
     }
-    crate::engine::casting::reduce_generic(cost, n);
-    Ok(())
 }
 
 /// Rule 107.3: an X in a cost is the value chosen for it; a waterbend
 /// cost's X is generic mana its tapped permanents may pay (701.67a).
 pub(crate) fn with_x(cost: &ManaCost, x: u32) -> ManaCost {
-    let mut generic = 0;
-    let mut out = ManaCost::default();
-    for sym in &cost.symbols {
-        match sym {
-            ManaSymbol::X => generic += x,
-            ManaSymbol::Generic(n) => generic += n,
-            other => out.symbols.push(*other),
-        }
-    }
-    if generic > 0 {
-        out.symbols.insert(0, ManaSymbol::Generic(generic));
-    }
-    out
+    cost.with_x(x)
 }
 
 /// Rules 702.51a-b, 702.126a-b, 702.66a-b and 701.67b: once the total cost
@@ -205,6 +196,8 @@ pub(crate) fn reduce_spell_cost(
     payment: &Payment,
     waterbend_generic: u32,
 ) -> Result<ManaCost, InvalidAction> {
+    // Rule 601.2f: "locked in".
+    let cost = cost.settled();
     let named = Named::of(payment);
     if named.tapped().next().is_none() && named.delve.is_empty() {
         return Ok(cost);
@@ -248,83 +241,15 @@ pub(crate) fn reduce_spell_cost(
 }
 
 /// Rule 702.51a: each creature pays for one mana it can pay: colored mana
-/// of one of its colors, or generic. Colored mana is matched first (as much
-/// of it as possible, by Kuhn's augmenting paths), the other creatures pay
-/// generic mana; this leaves the least colored mana to pay.
+/// of one of its colors, or generic. Which one is the player's choice, open
+/// until the rest is paid.
 fn convoke(s: &GameState, tapped: &[ObjectId], cost: ManaCost) -> Result<ManaCost, InvalidAction> {
-    if tapped.is_empty() {
-        return Ok(cost);
-    }
-    // One entry per mana: `None` for generic, else the colors that pay it.
-    let mut units: Vec<Option<Vec<Color>>> = vec![];
-    let mut rest = ManaCost::default();
-    for sym in &cost.symbols {
-        match sym {
-            ManaSymbol::Generic(n) => units.extend((0..*n).map(|_| None)),
-            // Rule 107.4f: a Phyrexian symbol left to pay (not paid with
-            // life) is paid with mana of its color, a hybrid Phyrexian one
-            // with either.
-            ManaSymbol::Colored(c) | ManaSymbol::Phyrexian(c) => units.push(Some(vec![*c])),
-            ManaSymbol::Hybrid(a, b) | ManaSymbol::HybridPhyrexian(a, b) => {
-                units.push(Some(vec![*a, *b]))
-            }
-            other => rest.symbols.push(*other),
-        }
-    }
-    let colors: Vec<Vec<Color>> = tapped
-        .iter()
-        .map(|id| {
-            s.characteristics_arc(*id)
-                .map(|c| c.colors.clone())
-                .unwrap_or_default()
-        })
-        .collect();
-    let colored: Vec<Vec<Color>> = units.iter().flatten().cloned().collect();
-    let mut generic = units.iter().filter(|u| u.is_none()).count() as u32;
-    let can_pay =
-        |creature: usize, unit: usize| colored[unit].iter().any(|c| colors[creature].contains(c));
-    let mut owner: Vec<Option<usize>> = vec![None; colored.len()];
-    fn augment(
-        c: usize,
-        seen: &mut Vec<bool>,
-        owner: &mut Vec<Option<usize>>,
-        can_pay: &dyn Fn(usize, usize) -> bool,
-    ) -> bool {
-        for u in 0..owner.len() {
-            if can_pay(c, u) && !seen[u] {
-                seen[u] = true;
-                if owner[u].is_none_or(|o| augment(o, seen, owner, can_pay)) {
-                    owner[u] = Some(c);
-                    return true;
-                }
-            }
-        }
-        false
-    }
-    let mut paying_generic = 0;
-    for c in 0..tapped.len() {
-        let mut seen = vec![false; colored.len()];
-        if !augment(c, &mut seen, &mut owner, &can_pay) {
-            paying_generic += 1;
-        }
-    }
-    if paying_generic > generic {
-        return Err(bad(crate::i18n::msg!("errors-tap-too-many-creatures")));
-    }
-    generic -= paying_generic;
-    for (cs, paid) in colored.into_iter().zip(owner) {
-        if paid.is_none() {
-            rest.symbols.push(if cs.len() == 1 {
-                ManaSymbol::Colored(cs[0])
-            } else {
-                ManaSymbol::Hybrid(cs[0], cs[1])
-            });
-        }
-    }
-    if generic > 0 {
-        rest.symbols.insert(0, ManaSymbol::Generic(generic));
-    }
-    Ok(rest)
+    let colors = |id: &ObjectId| {
+        let creature = s.characteristics_arc(*id);
+        creature.map_or(vec![], |c| c.colors.clone())
+    };
+    cost.paid_for_by(tapped.iter().map(colors).collect())
+        .ok_or_else(|| bad(crate::i18n::msg!("errors-tap-too-many-creatures")))
 }
 
 /// Rules 601.2h, 702.51c, 702.126a, 701.67a, 702.66a: the permanents named
@@ -359,6 +284,15 @@ pub(crate) struct AbilityCosts {
     /// Whether the costs include a waterbend cost (701.67c: paying it is
     /// waterbending, however it's paid).
     pub waterbends: bool,
+}
+
+/// As many of `n` permanents as can each pay for {1} of `cost`; how many.
+fn paid_for_by_up_to(cost: &mut ManaCost, n: u32) -> u32 {
+    let n = n.min(cost.most_generic());
+    if let Some(rest) = cost.paid_for_by(vec![vec![]; n as usize]) {
+        *cost = rest;
+    }
+    n
 }
 
 /// Rules 602.1e and 701.67a-b: the permanents an activation's payment names
@@ -437,18 +371,14 @@ pub(crate) fn reduce_ability_costs(
             // Rule 701.67b: only the waterbend cost's generic mana.
             Cost::Waterbend(mana) => {
                 let mut mana = with_x(mana, x);
-                let cut = benders.min(mana.generic());
-                crate::engine::casting::reduce_generic(&mut mana, cut);
-                benders -= cut;
+                benders -= paid_for_by_up_to(&mut mana, benders);
                 *cost = Cost::Mana(mana);
             }
             Cost::Mana(_) => {}
             _ => continue,
         }
         if let Cost::Mana(mana) = cost {
-            let cut = left.min(mana.generic());
-            crate::engine::casting::reduce_generic(mana, cut);
-            left -= cut;
+            left -= paid_for_by_up_to(mana, left);
         }
     }
     if left > 0 {

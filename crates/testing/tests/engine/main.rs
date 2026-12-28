@@ -175,6 +175,7 @@ mod rules_gravestorm;
 mod rules_graveyard_order;
 mod rules_haunt;
 mod rules_hidden_information;
+mod rules_hybrid_halves;
 mod rules_incubate;
 mod rules_initiative;
 mod rules_keyword_actions;

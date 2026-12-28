@@ -1032,6 +1032,90 @@ fn a_conditional_activation_cost_reduction() {
     assert!(s.object(me).unwrap().tapped);
 }
 
+/// Rules 602.2b / 601.2f: increases are added to an activation cost before
+/// any reduction applies: one of equip abilities ("equip abilities you
+/// activate cost {3} less"), an equip ability's own, and a power-up ability's
+/// by its permanent's mana cost (702.193a) too.
+#[test]
+fn a_keyword_abilitys_reduction_comes_after_increases() {
+    let named = |id: &str, name| CardDefinition::enchantment(OracleId::new(id), name, "{0}");
+    let dearer = named("test-dearer", "Dearer").with_ability(Ability::Static(
+        StaticAbility::activation_cost_increase(ObjectFilter::in_zone(FilterZone::Any), "{2}"),
+    ));
+    let cheaper = named("test-cheaper", "Cheaper").with_ability(Ability::Static(
+        StaticAbility::EquipCostReduction {
+            targeting: None,
+            equipment: None,
+            amount: 2,
+        },
+    ));
+    let gear = |equip| {
+        CardDefinition::artifact(OracleId::new("test-gear"), "Gear", "{0}")
+            .with_subtypes(&["Equipment"])
+            .with_ability(equip)
+    };
+    let brute = CardDefinition::creature(
+        OracleId::new("test-brute"),
+        "Brute",
+        "{R}{R}",
+        &["Ogre"],
+        2,
+        2,
+    )
+    .with_ability(Ability::power_up(
+        vec![Cost::Mana(ManaCost::parse("{1}").unwrap())],
+        vec![],
+        Effect::plus_one_counters_on_self(1),
+    ));
+    // The least of three mana that pays for the first ability of `name`.
+    let costs = |s: Scenario, name: &str, targets: &dyn Fn(&GameState) -> Vec<Target>| {
+        let s = s
+            .permanent(P0, dearer.clone())
+            .mana(P0, ManaType::Colorless, 3)
+            .build();
+        let source = s.find_on_battlefield_named(P0, name).unwrap();
+        let after = activate(&s, P0, source, 0, targets(&s), Payment::from_pool()).unwrap();
+        3 - after.player(P0).mana_pool.total()
+    };
+    let bear = |s: &GameState| {
+        let bear = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+        vec![Target::Object(bear)]
+    };
+    let equipping = |gear| {
+        Scenario::new()
+            .battlefield(P0, &[BEAR_CUB])
+            .permanent(P0, gear)
+    };
+    let one = gear(Ability::equip("{1}"));
+    assert_eq!(costs(equipping(one.clone()), "Gear", &bear), 3);
+    let s = equipping(one).permanent(P0, cheaper);
+    assert_eq!(costs(s, "Gear", &bear), 1, "{{1}}{{2}} less {{2}}");
+    let own = gear(Ability::EquipCostsLess {
+        cost: ManaCost::parse("{1}").unwrap(),
+        less: Amount::Fixed(2),
+    });
+    assert_eq!(costs(equipping(own), "Gear", &bear), 1);
+    // Entering this turn, it reduces the cost by {R}{R}.
+    let s = Scenario::new()
+        .permanent(P0, dearer.clone())
+        .card_in_hand(P0, brute)
+        .mana(P0, ManaType::Red, 5)
+        .build();
+    let card = s.find_in_hand_named(P0, "Brute").unwrap();
+    let two = Payment {
+        pool: Some(vec![0, 1]),
+        ..Payment::default()
+    };
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], two).unwrap());
+    let brute = s.find_on_battlefield_named(P0, "Brute").unwrap();
+    let after = activate(&s, P0, brute, 0, vec![], Payment::from_pool()).unwrap();
+    assert_eq!(
+        after.player(P0).mana_pool.total(),
+        2,
+        "{{1}}{{2}} less {{2}}"
+    );
+}
+
 /// Rules 602.2b / 118.7a: "activated abilities of artifact tokens you
 /// control cost {1} less to activate" (Mutagen Man): only those sources,
 /// and not an opponent's.

@@ -1937,6 +1937,13 @@ type Cost =
   | { OneOf: Cost[] }  // A cost with several options, of which the payer pays one ("sacrifice a creature, discard a card, or pay 4 life"; rules 118.8, 601.2b, 602.2b: the choice is made as the costs are determined).
   | { UntapMatching: { filter: ObjectFilter, count: usize } }  // "Untap N tapped [filter]" (rules 602.2b, 701.26b): N different tapped permanents matching the filter, which says whose they are ("creatures you control", "a tapped land an opponent controls"), named in the payment (`AdditionalCost::Untap`), become untapped; they're `Objects::PermanentsPaidForCost`.
 
+/** What changes a cost once its payer has chosen a half of each of its hybrid symbols (rules 107.4e, 601.2b): only then is the total cost determined (601.2f), and part of it paid other than with their mana (702.51b). */
+type CostChange =
+  | { LessGeneric: u32 }  // Rule 118.7a: it's this much generic mana less.
+  | { Less: { types: ManaType[], generic: u32 } }  // Rules 118.7b-f: it's one mana of one of these types less, or this much generic mana when it has none of them.
+  | { AtLeast: u32 }  // Rule 601.2f: it's this much mana at least ("each spell that would cost less than three mana to cast costs three mana to cast").
+  | { PaidFor: Color[] }  // Rules 702.51a, 702.66a, 702.126a, 702.132a: something pays for one of its mana, generic or of one of these colors.
+
 /** What a `CostChoice` asks for; serialized as the variant name. */
 type CostChoiceKind =
   | "Sacrifice"  // One `AdditionalCost::Sacrifice`.
@@ -4525,7 +4532,7 @@ type LinkedChoices = {
 };
 
 /** A mana cost such as `{2}{G}{G}`. */
-type ManaCost = { symbols: ManaSymbol[] };
+type ManaCost = { symbols: ManaSymbol[], then?: CostChange[] };
 
 /** An optional cost of any amount of mana a permanent offers for a spell, paid for counters on the permanent it becomes (`StaticAbility::OptionalManaForCounters`, rules 118.8, 601.2b, 614.1c). */
 type ManaForCounters = { source: ObjectId, label?: string };

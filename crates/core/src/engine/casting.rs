@@ -2867,9 +2867,7 @@ fn reduce_activation_cost(
             _ => None,
         }) {
             Some(mana) => mana.symbols.extend(increase),
-            None => ability
-                .costs
-                .push(Cost::Mana(ManaCost { symbols: increase })),
+            None => ability.costs.push(Cost::Mana(ManaCost::from(increase))),
         }
     }
     // Rule 601.2f: reductions that can't take the cost's mana below a
@@ -2879,11 +2877,18 @@ fn reduce_activation_cost(
     if let Some(less) = &ability.costs_less {
         n += own(less);
     }
-    let mana_less = ability
-        .costs_less_mana
-        .as_ref()
+    let own_less = ability.costs_less_mana.as_ref();
+    let mut mana_less: Vec<(ManaCost, u32)> = own_less
         .map(|less| (less.mana.clone(), own(&less.times)))
-        .filter(|(_, times)| *times > 0);
+        .into_iter()
+        .collect();
+    if let Some(keyword) = keyword {
+        let (generic, mana) = crate::mechanics::activation_cost_reductions(
+            s, keyword, ability, player, source, targets,
+        );
+        n += generic;
+        mana_less.extend(mana.map(|mana| (mana, 1)));
+    }
     for src in s.static_sources() {
         for st in s.active_statics(src).iter() {
             if let StaticAbility::ActivationCostReduction {
@@ -2964,16 +2969,14 @@ fn reduce_activation_cost(
             .sum();
         reduce_activation_generic(ability, less.min(mana_now.saturating_sub(floor)), x);
     }
-    // Rules 118.7a-d: the reductions with colored mana in them, X in the
-    // cost being the generic mana it was chosen to be (107.3).
-    if let Some((less, times)) = mana_less
-        && let Some(mana) = ability.costs.iter_mut().find_map(|c| match c {
-            Cost::Mana(m) => Some(m),
-            _ => None,
-        })
-    {
-        *mana = tap_to_pay::with_x(mana, x);
-        reduce_by_mana(mana, &less, times);
+    // Rules 118.7a-d: the reductions with colored mana in them.
+    if let Some(mana) = ability.costs.iter_mut().find_map(|c| match c {
+        Cost::Mana(m) => Some(m),
+        _ => None,
+    }) {
+        for (less, times) in &mana_less {
+            reduce_by_mana(mana, less, *times, x);
+        }
     }
     reduce_activation_generic(ability, n, x);
 }
@@ -2987,9 +2990,10 @@ fn reduce_activation_generic(ability: &mut ActivatedAbility, n: u32, x: u32) {
             break;
         }
         if let Cost::Mana(mana) = cost {
-            let before = mana.generic() + mana.x_count() * x;
+            let there = |mana: &ManaCost| tap_to_pay::with_x(mana, x).most_generic();
+            let before = there(mana);
             reduce_generic_with_x(mana, left, x);
-            left -= before - (mana.generic() + mana.x_count() * x);
+            left -= before - there(mana);
         }
     }
 }
@@ -3780,8 +3784,8 @@ fn reduction_per(
 /// (118.7b; 118.7c for colored, 118.7d for colorless, when the reduction
 /// exceeds that component), one generic mana instead. Generic mana in the
 /// reduction reduces the generic component (118.7a).
-pub(crate) fn reduce_by_mana(cost: &mut ManaCost, reduction: &ManaCost, times: u32) {
-    reduce_by_mana_symbols(cost, reduction, times, false)
+pub(crate) fn reduce_by_mana(cost: &mut ManaCost, reduction: &ManaCost, times: u32, x: u32) {
+    reduce_by_mana_symbols(cost, reduction, times, x, false)
 }
 
 /// `reduce_by_mana`; with `colored_only` ("this effect reduces only the
@@ -3792,115 +3796,38 @@ pub(crate) fn reduce_by_mana_symbols(
     cost: &mut ManaCost,
     reduction: &ManaCost,
     times: u32,
+    x: u32,
     colored_only: bool,
 ) {
-    let mut generic = 0;
-    // Rules 118.7b-d: colored or colorless mana reduces that type, or the
-    // generic mana when the cost has none of it.
-    let reduce = |cost: &mut ManaCost, sym: &ManaSymbol, generic: &mut u32| {
-        if let Some(i) = cost.symbols.iter().position(|s| s == sym) {
-            cost.symbols.remove(i);
-        } else if !colored_only {
-            *generic += 1;
-        }
-    };
-    for _ in 0..times {
-        for sym in &reduction.symbols {
-            match sym {
-                ManaSymbol::Colored(_) | ManaSymbol::Colorless => reduce(cost, sym, &mut generic),
-                // Rule 118.7f: a Phyrexian symbol reduces one mana of its
-                // color.
-                ManaSymbol::Phyrexian(c) => reduce(cost, &ManaSymbol::Colored(*c), &mut generic),
-                // Rule 118.7e: the paying player chooses a half of a hybrid
-                // symbol. A half the cost has a symbol for is taken: the
-                // same hybrid symbol (payable with that half), else a
-                // symbol of that color; the other half would only reduce
-                // generic mana. When neither matches, both reduce one
-                // generic mana (a {2/C} symbol's generic half, two).
-                // Rules 118.7e-f: a hybrid Phyrexian symbol reduces one mana
-                // of the half chosen, like a hybrid symbol.
-                ManaSymbol::Hybrid(a, b) | ManaSymbol::HybridPhyrexian(a, b) => {
-                    let half = std::iter::once(*sym)
-                        .chain([*a, *b].into_iter().map(ManaSymbol::Colored))
-                        .find(|h| cost.symbols.contains(h));
-                    match half {
-                        Some(h) => reduce(cost, &h, &mut generic),
-                        None => generic += 1,
-                    }
-                }
-                ManaSymbol::MonoHybrid(c) => {
-                    let half = [*sym, ManaSymbol::Colored(*c)]
-                        .into_iter()
-                        .find(|h| cost.symbols.contains(h));
-                    match half {
-                        Some(h) => reduce(cost, &h, &mut generic),
-                        None => generic += 2,
-                    }
-                }
-                ManaSymbol::ColorlessHybrid(c) => {
-                    let half = [*sym, ManaSymbol::Colored(*c), ManaSymbol::Colorless]
-                        .into_iter()
-                        .find(|h| cost.symbols.contains(h));
-                    match half {
-                        Some(h) => reduce(cost, &h, &mut generic),
-                        None => generic += 1,
-                    }
-                }
-                ManaSymbol::Generic(n) => generic += n,
-                // Rule 118.7g: a reduction by {S} reduces generic mana.
-                ManaSymbol::Snow => generic += 1,
-                _ => {}
-            }
-        }
+    // Rule 107.3b: the X chosen is generic mana that it may cut.
+    if times > 0 && !colored_only && cost.x_count() > 0 {
+        *cost = tap_to_pay::with_x(cost, x);
     }
-    reduce_generic(cost, generic);
+    for _ in 0..times {
+        cost.less_mana(reduction, colored_only);
+    }
 }
 
 /// Rule 118.7: a cost that costs {`more`} more.
 pub(crate) fn increase_generic(cost: &mut ManaCost, more: u32) {
-    if more == 0 {
-        return;
-    }
-    if let Some(n) = cost.symbols.iter_mut().find_map(|sym| match sym {
-        ManaSymbol::Generic(n) => Some(n),
-        _ => None,
-    }) {
-        *n += more;
-    } else {
-        cost.symbols.insert(0, ManaSymbol::Generic(more));
-    }
+    cost.add_generic(more);
 }
 
 /// Rule 118.7a: reduces only the generic component of a cost: the mana
-/// anything pays first, then the mana for an X whose payment is restricted.
-pub(crate) fn reduce_generic(cost: &mut ManaCost, mut reduction: u32) {
-    for sym in &mut cost.symbols {
-        if let ManaSymbol::Generic(n) = sym {
-            let cut = reduction.min(*n);
-            *n -= cut;
-            reduction -= cut;
-        }
-    }
-    cost.symbols.retain(|s| match s {
-        ManaSymbol::Generic(0) => false,
-        ManaSymbol::OfX(_) if reduction > 0 => {
-            reduction -= 1;
-            false
-        }
-        _ => true,
-    });
+/// anything pays first, then the mana for an X whose payment is restricted,
+/// then the {2} chosen for a monocolored hybrid symbol.
+pub(crate) fn reduce_generic(cost: &mut ManaCost, reduction: u32) {
+    cost.less_generic(reduction);
 }
 
 /// Rules 601.2f / 118.7a / 107.3b: reduces the generic component of a cost
 /// whose X has been chosen (`x`): once its value is chosen, X is generic
 /// mana that a reduction may cut.
 pub(crate) fn reduce_generic_with_x(cost: &mut ManaCost, reduction: u32, x: u32) {
-    let generic = cost.generic();
-    reduce_generic(cost, reduction);
-    if reduction > generic && cost.x_count() > 0 {
+    if reduction > cost.generic() && cost.x_count() > 0 {
         *cost = tap_to_pay::with_x(cost, x);
-        reduce_generic(cost, reduction - generic);
     }
+    reduce_generic(cost, reduction);
 }
 
 /// Rule 118.9: with `AlternativeCost::Allowed`, the static ability allowing
@@ -4067,13 +3994,9 @@ fn add_or_pay_mana(
                     .and_then(|o| o.card.mana_cost.clone())
                 {
                     // Rule 107.3h: an {X} in it is 0.
-                    extra.push(ManaCost {
-                        symbols: mana
-                            .symbols
-                            .into_iter()
-                            .filter(|m| *m != crate::mana::ManaSymbol::X)
-                            .collect(),
-                    });
+                    let mut symbols = mana.symbols;
+                    symbols.retain(|m| *m != crate::mana::ManaSymbol::X);
+                    extra.push(ManaCost::from(symbols));
                 }
             }
             // Rules 118.1 / 602.2b: "pay enchanted creature's mana cost".
@@ -4496,6 +4419,27 @@ fn total_cost(
     {
         total.symbols.extend(extra.symbols.iter().cloned());
     }
+    // Rules 118.8 / 601.2b / 601.2f: any amount of mana permanents offer
+    // for counters, each paid at most once, added to the total cost.
+    let offers = mana_for_counters_offers(s, def, card, player);
+    let mut named: Vec<ObjectId> = vec![];
+    for extra in &payment.additional {
+        let AdditionalCost::ManaForCounters { source, amount } = extra else {
+            continue;
+        };
+        if named.contains(source) || !offers.iter().any(|(o, _)| o == source) {
+            return Err(InvalidAction::InvalidChoice {
+                reason: crate::i18n::msg!(
+                    "errors-no-mana-for-counters",
+                    card = crate::error::object_name(s, *source)
+                ),
+            });
+        }
+        named.push(*source);
+        if *amount > 0 {
+            total.symbols.push(ManaSymbol::Generic(*amount));
+        }
+    }
     // Rule 107.3a: whether the cost being paid has an X (before a reduction
     // counts it as the generic mana it was chosen to be).
     let has_x = total.x_count() > 0;
@@ -4551,7 +4495,7 @@ fn total_cost(
             .collect()
     };
     for (mana, times, colored_only) in &symbol_reductions {
-        reduce_by_mana_symbols(&mut total, mana, *times, *colored_only);
+        reduce_by_mana_symbols(&mut total, mana, *times, x, *colored_only);
     }
     for ability in &def.abilities {
         if let Ability::CostsLessMana { mana, times } = ability {
@@ -4560,7 +4504,7 @@ fn total_cost(
             ctx.targets = targets.for_context();
             ctx.x = x;
             let times = crate::engine::resolve::amount(s, &ctx, times).max(0) as u32;
-            reduce_by_mana(&mut total, mana, times);
+            reduce_by_mana(&mut total, mana, times, x);
         }
     }
     // Rules 118.8 / 601.2b / 601.2f: optional life costs permanents offer,
@@ -4589,28 +4533,8 @@ fn total_cost(
         };
         named.push(*id);
         keyword_costs.push(Cost::PayLife(*life));
-        reduce_colored_only(&mut total, mana);
-    }
-    // Rules 118.8 / 601.2b / 601.2f: any amount of mana permanents offer
-    // for counters, each paid at most once, added to the total cost.
-    let offers = mana_for_counters_offers(s, def, card, player);
-    let mut named: Vec<ObjectId> = vec![];
-    for extra in &payment.additional {
-        let AdditionalCost::ManaForCounters { source, amount } = extra else {
-            continue;
-        };
-        if named.contains(source) || !offers.iter().any(|(o, _)| o == source) {
-            return Err(InvalidAction::InvalidChoice {
-                reason: crate::i18n::msg!(
-                    "errors-no-mana-for-counters",
-                    card = crate::error::object_name(s, *source)
-                ),
-            });
-        }
-        named.push(*source);
-        if *amount > 0 {
-            total.symbols.push(ManaSymbol::Generic(*amount));
-        }
+        // "This effect reduces only the amount of [color] mana you pay."
+        reduce_by_mana_symbols(&mut total, mana, 1, x, true);
     }
     // Rule 601.2f: "each spell that would cost less than three mana to cast
     // costs three mana to cast", after everything else.
@@ -4626,48 +4550,17 @@ fn total_cost(
         })
         .max();
     if let Some(least) = least {
-        let life_for = symbols_paid_with_life(s, player, &total, payment)?;
-        raise_to(&mut total, least, x, &life_for);
+        // A {B} paid with life is still a mana of the cost, only paid another
+        // way (`StaticAbility::PayLifeForMana`); a Phyrexian symbol paid with
+        // life isn't one (107.4f).
+        let mut paid_with_life = symbols_paid_with_life(s, player, &total, payment)?;
+        paid_with_life.retain(|symbol| !symbol.is_phyrexian());
+        total = tap_to_pay::with_x(&total, x);
+        total.at_least(least.saturating_sub(paid_with_life.len() as u32));
     }
     // Rule 702.33a: and the parts of the kicker costs paid that aren't mana.
     keyword_costs.extend(kicker_costs);
     Ok((total, has_x, kicked, keyword_costs))
-}
-
-/// Rule 601.2f: makes a total cost with `x` chosen and `life_for` of its
-/// symbols paid with life cost at least `least` mana. A Phyrexian symbol paid
-/// with life isn't mana (107.4f); a {B} paid with life still is, only paid
-/// another way (`StaticAbility::PayLifeForMana`).
-fn raise_to(total: &mut ManaCost, least: u32, x: u32, life_for: &[ManaSymbol]) {
-    let phyrexian = life_for.iter().filter(|s| s.is_phyrexian()).count() as u32;
-    let mana = |cost: &ManaCost| -> u32 {
-        let symbols: u32 = cost
-            .symbols
-            .iter()
-            .map(|m| match m {
-                ManaSymbol::Generic(n) => *n,
-                ManaSymbol::X => x,
-                _ => 1,
-            })
-            .sum();
-        symbols - phyrexian
-    };
-    // Rule 107.4e: {2/W} costs one mana or two. While the total is short,
-    // paying it with two of any type covers every way to pay it but life,
-    // which pays its {W} (the first ones, `ManaCost::life_symbols`).
-    while mana(total) < least
-        && let Some(i) = total.symbols.iter().enumerate().rposition(|(i, m)| {
-            matches!(m, ManaSymbol::MonoHybrid(_))
-                && total.symbols[..i].iter().filter(|s| *s == m).count()
-                    >= life_for.iter().filter(|s| *s == m).count()
-        })
-    {
-        total.symbols[i] = ManaSymbol::Generic(2);
-    }
-    let paid = mana(total);
-    if paid < least {
-        total.symbols.push(ManaSymbol::Generic(least - paid));
-    }
 }
 
 /// Rules 118.8 / 601.2b: the permanents `player` controls whose static
@@ -4747,38 +4640,6 @@ pub(crate) fn counters_for_mana_paid(s: &GameState, id: ObjectId) -> Vec<(Counte
             })
         })
         .collect()
-}
-
-/// Rules 601.2f / 118.7: "this effect reduces only the amount of [color]
-/// mana you pay": each colored symbol of `reduction` removes one symbol of
-/// that color from the cost, never generic mana (when the cost has none,
-/// nothing). A hybrid or Phyrexian symbol of that color counts (118.7e:
-/// its half of that color chosen as the total cost is determined); a
-/// symbol of only that color is taken first, leaving the symbols that can
-/// be paid other ways.
-pub(crate) fn reduce_colored_only(cost: &mut ManaCost, reduction: &ManaCost) {
-    for sym in &reduction.symbols {
-        let ManaSymbol::Colored(color) = *sym else {
-            continue;
-        };
-        let rank = |m: &ManaSymbol| match *m {
-            ManaSymbol::Colored(c) if c == color => Some(0),
-            ManaSymbol::Hybrid(..) | ManaSymbol::ColorlessHybrid(_) if m.is_of_color(color) => {
-                Some(1)
-            }
-            ManaSymbol::HybridPhyrexian(..) if m.is_of_color(color) => Some(2),
-            ManaSymbol::Phyrexian(c) if c == color => Some(3),
-            ManaSymbol::MonoHybrid(c) if c == color => Some(4),
-            _ => None,
-        };
-        if let Some(i) = (0..cost.symbols.len())
-            .filter_map(|i| rank(&cost.symbols[i]).map(|r| (r, i)))
-            .min()
-            .map(|(_, i)| i)
-        {
-            cost.symbols.remove(i);
-        }
-    }
 }
 
 /// Rules 601.2f / 118.8: "spells your opponents cast that target this
@@ -6992,7 +6853,7 @@ pub(crate) fn spell_mana_value(
         0,
     )
     .ok()
-    .map(|(cost, ..)| cost.mana_value())
+    .map(|(cost, ..)| tap_to_pay::with_x(&cost, x).mana_value())
 }
 
 /// Rules 602.2b / 601.2f: how much mana activating ability `index` of
@@ -7019,18 +6880,6 @@ pub(crate) fn activation_mana_value(
         None => x,
     };
     let keyword = s.ability_list(source).get(index).cloned();
-    if let Some(keyword) = &keyword {
-        // An error is the payment's, which says nothing here.
-        let _ = crate::mechanics::activation_cost_modifications(
-            s,
-            keyword,
-            &mut ability,
-            player,
-            source,
-            targets,
-            &Payment::default(),
-        );
-    }
     reduce_activation_cost(
         s,
         &mut ability,
@@ -7375,18 +7224,15 @@ fn activate_ability_through(
     targets::check_target_set(s, &ability.targets, &targets, &target_ctx)?;
     targets::check_required_targets(s, &ability.targets, &targets, source, None, &target_ctx)?;
     targets::hold_attached(s, &mut ability.targets, source);
-    // Rules 602.2b / 601.2f / 118.7a: "this ability costs {1} less to
-    // activate for each ...", determined with the chosen targets.
-    // Rule 118.9: an alternative cost a static ability allows replaces it.
+    // Rules 602.2b / 118.9: an alternative cost a static ability allows
+    // replaces it.
     let keyword = s.ability_list(source).get(index).cloned();
     let alternative_used = match &keyword {
-        Some(keyword) => crate::mechanics::activation_cost_modifications(
+        Some(keyword) => crate::mechanics::activation_alternative_cost(
             s,
             keyword,
             &mut ability,
             player,
-            source,
-            &targets,
             payment,
         )?,
         None => false,

@@ -6568,9 +6568,10 @@ impl KeywordCost {
                 crate::engine::casting::reduce_generic(&mut c, *n);
                 c
             }),
-            KeywordCost::ItsManaValue => Some(ManaCost {
-                symbols: vec![crate::mana::ManaSymbol::Generic(card.mana_value())],
-            }),
+            KeywordCost::ItsManaValue => {
+                let mana = crate::mana::ManaSymbol::Generic(card.mana_value());
+                Some(ManaCost::from(vec![mana]))
+            }
         }
     }
 }

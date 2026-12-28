@@ -10748,6 +10748,87 @@
       ],
       "description": "Parts of an activation cost (rule 118)."
     },
+    "CostChange": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "LessGeneric": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "LessGeneric"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 118.7a: it's this much generic mana less."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Less": {
+              "type": "object",
+              "properties": {
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ManaType"
+                  }
+                },
+                "generic": {
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "types",
+                "generic"
+              ]
+            }
+          },
+          "required": [
+            "Less"
+          ],
+          "additionalProperties": false,
+          "description": "Rules 118.7b-f: it's one mana of one of these types less, or this much\ngeneric mana when it has none of them."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "AtLeast": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "AtLeast"
+          ],
+          "additionalProperties": false,
+          "description": "Rule 601.2f: it's this much mana at least (\"each spell that would cost\nless than three mana to cast costs three mana to cast\")."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "PaidFor": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Color"
+              }
+            }
+          },
+          "required": [
+            "PaidFor"
+          ],
+          "additionalProperties": false,
+          "description": "Rules 702.51a, 702.66a, 702.126a, 702.132a: something pays for one of\nits mana, generic or of one of these colors."
+        }
+      ],
+      "description": "What changes a cost once its payer has chosen a half of each of its hybrid\nsymbols (rules 107.4e, 601.2b): only then is the total cost determined\n(601.2f), and part of it paid other than with their mana (702.51b)."
+    },
     "CostChoice": {
       "type": "object",
       "properties": {
@@ -37873,6 +37954,13 @@
           "items": {
             "$ref": "#/$defs/ManaSymbol"
           }
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CostChange"
+          },
+          "description": "What changes it once the halves of its hybrid symbols are chosen, in\norder. Only a cost being paid has any, and only where that choice\nmatters to them."
         }
       },
       "required": [
@@ -38889,7 +38977,7 @@
           "description": "One mana of the value chosen for an {X} whose payment is restricted\n(rules 107.3, 601.2h: \"spend only black and/or red mana on X\"). It's\ngeneric mana (118.7a: a reduction may cut it, after the rest) that\nonly that mana pays. Only a cost being paid has it, never a printed\none."
         }
       ],
-      "description": "A single symbol in a mana cost (rule 107.4). There is no snow symbol\n({S}; snow mana is listed in rules/SKIPPED.md): parsing one fails\nloudly rather than misreading it."
+      "description": "A single symbol in a mana cost (rule 107.4)."
     },
     "ManaType": {
       "type": "string",

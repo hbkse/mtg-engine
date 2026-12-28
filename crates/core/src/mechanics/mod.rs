@@ -18,7 +18,8 @@
 //! | Extension point | Called from | Users |
 //! |---|---|---|
 //! | [`activated_form`], [`functions_only_from_hand`]: a keyword that *is* an activated ability | `casting::activated_ability` | equip (702.6), cycling (702.29), station (702.184), embalm (702.128), eternalize (702.129), unearth (702.84), encore (702.141), scavenge (702.97), ninjutsu (702.49), craft (702.167), reconfigure (702.151a) |
-//! | [`activation_cost_modifications`]: a keyword activated ability's cost depends on its targets or its source, or is replaced by an alternative cost (118.9) | `casting::activate_ability` | equip (702.6a "costs less", "equip abilities you activate [that target ...] cost less"; 118.9 "rather than pay the equip cost"), power-up (702.193a-b) |
+//! | [`activation_alternative_cost`]: a keyword activated ability's cost is replaced by an alternative cost (118.9) | `casting::activate_ability` | equip, power-up and cycling (118.9 "rather than pay the equip cost") |
+//! | [`activation_cost_reductions`]: a keyword activated ability costs less, depending on its targets or its source (601.2f) | `casting::reduce_activation_cost` | equip (702.6a "costs less", "equip abilities you activate [that target ...] cost less"), power-up (702.193a-b) |
 //! | [`activations_allowed`]: how many times an "activate only once" ability may be activated | `casting::activate_ability` | power-up (702.193a, "an additional time"), exhaust (702.177b, "as though they haven't been activated") |
 //! | [`cast_permission`]: a keyword or designation lets a card be cast from another zone (601.3) | `casting::cast_from` | flashback (702.34), plot (702.170), prepare (723.3c), adventure (716.3d), warp (702.185a), mayhem (702.187), airbend (701.65a), foretell (702.143a), harmonize (702.180a), escape (702.138a), beam me up (702.196a), jump-start (702.133a: with an additional cost, exiled as it leaves the stack), aftermath (702.127a: only that half, only from a graveyard, exiled as it leaves the stack), "using their [keyword] abilities" (601.3, sneak 702.190a), max speed's "you may cast this card from your graveyard" (702.178b), disturb (702.146a: cast transformed) |
 //! | [`land_play_permission`]: a keyword lets a land card be played from another zone (305.1) | `casting::play_land` | mayhem (702.187c), adventure (716.3d, a land card on an adventure) |
@@ -412,25 +413,34 @@ pub(crate) fn triggered_keyword(
     modular::is_modular_trigger(entry).then_some(crate::ability::KeywordAbility::Modular)
 }
 
-/// Extension point: a keyword activated ability whose cost depends on the
-/// chosen targets (rules 602.2b / 601.2f) or is replaced by an alternative
-/// cost chosen in the payment (118.9), applied to `form`'s costs once
-/// they're chosen. Returns whether the payment's alternative cost was used
-/// (an ability with none rejects one).
-pub(crate) fn activation_cost_modifications(
+/// Extension point: a keyword ability's cost replaced by an alternative cost
+/// chosen in the payment (rule 118.9), to which additional costs and
+/// reductions then apply (118.9d). Returns whether one was used.
+pub(crate) fn activation_alternative_cost(
     s: &GameState,
     ability: &Ability,
     form: &mut ActivatedAbility,
     player: PlayerId,
-    source: ObjectId,
-    targets: &[Target],
     payment: &Payment,
 ) -> Result<bool, InvalidAction> {
-    // Rule 118.9d: the alternative cost first, then reductions apply to it.
-    let alternative = equip::alternative_cost(s, ability, form, player, payment)?;
-    equip::reduce_activation_cost(s, ability, form, player, source, targets);
-    power_up::reduce_activation_cost(s, form, source);
-    Ok(alternative)
+    equip::alternative_cost(s, ability, form, player, payment)
+}
+
+/// Extension point: what reduces the activation cost of `form`, a keyword's
+/// ability, depending on its targets or its source: generic mana, and mana
+/// written in symbols. The increases come first (rules 602.2b / 601.2f).
+pub(crate) fn activation_cost_reductions(
+    s: &GameState,
+    ability: &Ability,
+    form: &ActivatedAbility,
+    player: PlayerId,
+    source: ObjectId,
+    targets: &[Target],
+) -> (u32, Option<ManaCost>) {
+    (
+        equip::activation_cost_reduction(s, ability, player, source, targets),
+        power_up::activation_cost_reduction(s, form, source),
+    )
 }
 
 /// Extension point: how many times `form`, an "activate only once"

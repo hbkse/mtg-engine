@@ -66,16 +66,15 @@ impl ReplicateCost {
         match self {
             ReplicateCost::Mana(m) => m.clone(),
             ReplicateCost::ItsManaCost => def.mana_cost.clone().unwrap_or_default(),
-            ReplicateCost::Costs(costs) => ManaCost {
-                symbols: costs
-                    .iter()
-                    .filter_map(|c| match c {
-                        Cost::Mana(m) => Some(m.symbols.clone()),
-                        _ => None,
-                    })
-                    .flatten()
-                    .collect(),
-            },
+            ReplicateCost::Costs(costs) => costs
+                .iter()
+                .filter_map(|c| match c {
+                    Cost::Mana(m) => Some(m.symbols.clone()),
+                    _ => None,
+                })
+                .flatten()
+                .collect::<Vec<_>>()
+                .into(),
         }
     }
 

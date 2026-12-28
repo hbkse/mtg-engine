@@ -428,9 +428,10 @@ fn times_cost(cost: &ResolutionCost, n: i32) -> Option<ResolutionCost> {
     let n = n.max(0);
     Some(match cost {
         ResolutionCost::Mana { mana, life } => ResolutionCost::Mana {
-            mana: crate::mana::ManaCost {
-                symbols: (0..n).flat_map(|_| mana.symbols.iter().cloned()).collect(),
-            },
+            mana: (0..n)
+                .flat_map(|_| mana.symbols.iter().cloned())
+                .collect::<Vec<_>>()
+                .into(),
             life: life * n,
         },
         ResolutionCost::ManaAmount { amount } => ResolutionCost::ManaAmount {
@@ -8754,9 +8755,7 @@ pub(super) fn step(
                 },
                 // Rules 107.1c / 107.3: an X paid only with this color.
                 ResolutionCost::AnyAmountOf(color) => EffectChoice::PayCost {
-                    mana: crate::mana::ManaCost {
-                        symbols: vec![crate::mana::ManaSymbol::X],
-                    },
+                    mana: vec![crate::mana::ManaSymbol::X].into(),
                     life: 0,
                     then: then.clone(),
                     otherwise: otherwise.clone(),
@@ -8856,14 +8855,10 @@ pub(super) fn step(
                 // Rule 118.12: generic mana computed now (608.2h).
                 ResolutionCost::ManaAmount { amount: n } => {
                     let n = amount(s, ctx, n).max(0) as u32;
+                    let mut mana = crate::mana::ManaCost::default();
+                    mana.add_generic(n);
                     EffectChoice::PayCost {
-                        mana: crate::mana::ManaCost {
-                            symbols: if n > 0 {
-                                vec![crate::mana::ManaSymbol::Generic(n)]
-                            } else {
-                                vec![]
-                            },
-                        },
+                        mana,
                         life: 0,
                         then: then.clone(),
                         otherwise: otherwise.clone(),
@@ -14587,7 +14582,7 @@ fn all_parts(
     then: &Option<Box<Effect>>,
     otherwise: &Option<Box<Effect>>,
 ) -> Option<EffectChoice> {
-    let mut mana = crate::mana::ManaCost { symbols: vec![] };
+    let mut mana = crate::mana::ManaCost::default();
     let mut life = 0;
     let mut discard = 0;
     let mut sacrifice: Option<Vec<ObjectId>> = None;

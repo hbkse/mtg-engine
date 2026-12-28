@@ -1044,11 +1044,8 @@ pub(crate) fn answer_pay_cost(
                 });
             }
             x_paid = Some(payment.times);
-            crate::mana::ManaCost {
-                symbols: (0..payment.times)
-                    .flat_map(|_| mana.symbols.iter().cloned())
-                    .collect(),
-            }
+            let each = (0..payment.times).flat_map(|_| mana.symbols.iter().cloned());
+            crate::mana::ManaCost::from(each.collect::<Vec<_>>())
         } else {
             mana
         };
@@ -1085,14 +1082,8 @@ pub(crate) fn answer_pay_cost(
             }
             _ => crate::engine::casting::PaymentPurpose::Other,
         };
-        let fixed = crate::mana::ManaCost {
-            symbols: mana
-                .symbols
-                .iter()
-                .filter(|m| **m != crate::mana::ManaSymbol::X)
-                .cloned()
-                .collect(),
-        };
+        let mut fixed = mana.clone();
+        fixed.symbols.retain(|m| *m != crate::mana::ManaSymbol::X);
         if has_x && payment.pool.as_deref() == Some(crate::engine::casting::WHICH_MANA) {
             crate::engine::casting::note_choice(crate::engine::casting::PoolChoice {
                 units: s.player(player).mana_pool.units.clone(),

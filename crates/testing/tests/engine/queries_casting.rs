@@ -338,6 +338,36 @@ fn an_adventure_on_a_land_card_is_castable() {
     }
 }
 
+/// Rules 107.3a / 601.2f: with X announced for its targets ("target creature
+/// with mana value X"), the ones the spell costs least with are tried, X
+/// counted in what it costs.
+#[test]
+fn a_cast_with_x_takes_the_target_it_costs_least_with() {
+    let cheaper = CardDefinition::enchantment(OracleId::new("test-cheaper"), "Cheaper", "{0}")
+        .with_ability(Ability::Static(StaticAbility::CostReduction {
+            spells: ObjectFilter::spell().targeting(ObjectFilter::creature().tapped(true)),
+            amount: 2,
+            per: None,
+        }));
+    let spell = CardDefinition::instant(OracleId::new("test-spell"), "Spell", "{X}{U}").spell(
+        vec![TargetSpec::object(
+            ObjectFilter::creature().mana_value_amount(Amount::X),
+        )],
+        Effect::gain_life(1),
+    );
+    let s = Scenario::new()
+        .permanent(P0, cheaper)
+        .battlefield(P0, &named_all(&["Island"]))
+        .battlefield(P1, &named_all(&["Bear Cub"]))
+        .battlefield_tapped(P1, &named_all(&["Bear Cub"]))
+        .card_in_hand(P0, spell)
+        .build();
+    let card = s.find_in_hand_named(P0, "Spell").unwrap();
+    let cast = queries::cast_action(&s, card, false, None).expect("{U} for the tapped one");
+    let after = apply(&s, cast, &ApplyFlags::NONE).unwrap();
+    assert_eq!(after.stack.len(), 1);
+}
+
 #[test]
 fn a_spell_whose_target_names_x_is_castable() {
     // Spell Blast: "Counter target spell with mana value X." Llanowar
