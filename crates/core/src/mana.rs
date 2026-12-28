@@ -1304,6 +1304,11 @@ impl UnpaidMana {
         self.numbers().all(|n| n == self.fewest())
     }
 
+    /// The most mana any way to pay it takes.
+    pub fn most(&self) -> usize {
+        self.numbers().max().unwrap_or(0)
+    }
+
     /// How many mana each way to pay it takes.
     fn numbers(&self) -> impl Iterator<Item = usize> {
         self.ways.iter().map(Vec::len)

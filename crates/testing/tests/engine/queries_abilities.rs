@@ -1585,6 +1585,58 @@ fn many_lands_pay_with_counted_mana() {
     paid(5, tapped, false, "{G}{G}{G}{G}{G}").expect("{G} for each permanent tapped before");
 }
 
+/// Rules 106.1 / 608.2h: how much mana an ability that counts something adds
+/// may not be known before it's made, but of which type is, so among many
+/// lands it's found at once not to pay for another type; and nothing done to
+/// pay changes how many cards were drawn this turn.
+#[test]
+fn many_lands_and_counted_mana_of_another_type() {
+    let paid = |count: Amount, spawn: bool, cost: &str| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-hymn"), "Hymn", cost)
+            .spell(vec![], Effect::gain_life(3));
+        let mut s = Scenario::new().card_in_hand(P0, spell);
+        for i in 0..14 {
+            let types = [ManaType::White, ManaType::Blue];
+            s = s.permanent(P0, land_for(i, &types, false));
+        }
+        if spawn {
+            let token = CardDefinition::creature_token("Spawn", &[], &["Spawn"], 0, 1);
+            s = s.permanent(
+                P0,
+                token.with_ability(Ability::mana_ability(
+                    vec![Cost::SacrificeThis],
+                    Effect::add_mana(ManaType::Colorless),
+                )),
+            );
+        }
+        let counter = CardDefinition::creature_token("Counter", &[], &["Elf"], 1, 1);
+        let mana = Effect::produce(ManaProduce::ChoiceCounted {
+            options: vec![ManaType::Green],
+            count,
+        });
+        let counter = counter.with_ability(Ability::mana_ability(vec![Cost::Tap], mana));
+        let s = s.permanent(P0, counter).build();
+        let action = GameAction::cast(P0, s.player(P0).hand[0]).build();
+        queries::auto_payment(&s, &action)
+    };
+    let elves = || Amount::Aggregate {
+        over: Objects::Matching(ObjectFilter::permanent().subtype("Elf")),
+        what: Aggregate::Count,
+    };
+    paid(elves(), true, "{3}{G}").expect("{G} for one Elf");
+    paid(Amount::cards_drawn_this_turn(), false, "{14}").expect("the lands' mana");
+    for (count, spawn, cost) in [
+        (elves(), true, "{3}{R}{R}"),
+        (Amount::cards_drawn_this_turn(), true, "{3}{R}{R}"),
+        (Amount::cards_drawn_this_turn(), false, "{3}{R}{R}"),
+        (Amount::cards_drawn_this_turn(), false, "{15}"),
+        (Amount::cards_drawn_this_turn(), false, "{3}{G}"),
+    ] {
+        let why = paid(count, spawn, cost).expect_err(cost);
+        assert!(!why.contains("too many"), "{cost}, {spawn}: {why}");
+    }
+}
+
 /// Lands that do something besides adding mana ("This land deals 2 damage to
 /// you") make mana of the types they say: many of them are found at once not
 /// to pay for another.

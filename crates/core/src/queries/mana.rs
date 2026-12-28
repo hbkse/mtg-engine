@@ -1620,6 +1620,26 @@ fn find_counted_payment(
         }
         with_sources(chosen, combos).expect("checked above")
     };
+    // The mana each takes itself (rule 602.2b).
+    let takes: Vec<usize> = (0..n)
+        .map(|i| {
+            let m = sources.get(i)?;
+            let abilities = state.ability_list(m.object);
+            let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+                return None;
+            };
+            // Rule 107.3a: and the X announced.
+            let xs = |c: &Cost| match c {
+                Cost::Mana(mana) => mana.x_count() * own_x(i),
+                _ => 0,
+            };
+            let x: u32 = a.costs.iter().map(xs).sum();
+            Some(least_mana_to_activate(state, player, m.object, a) + x as usize)
+        })
+        .map(Option::unwrap_or_default)
+        .collect();
+    // Whether its text doesn't say how much it makes.
+    let unsaid = std::cell::RefCell::new(vec![false; n]);
     let makes: Vec<Vec<Option<Vec<MaySpend>>>> = (0..n)
         .map(|i| {
             (0..options(i))
@@ -1628,7 +1648,18 @@ fn find_counted_payment(
                     (Some(cost), None) => {
                         let (m, way) = (&sources[i], way(i, c));
                         let counted = as_counted.then_some(&counted);
-                        let kinds = mana_made(state, m, way, &changes[i], counted)?;
+                        let kinds = mana_made(state, m, way, &changes[i], counted);
+                        let kinds = match (kinds, type_made(state, m, way)) {
+                            (Some(kinds), _) => kinds,
+                            // Rule 106.1: however much it makes, it's all of
+                            // one type, unless something changes it, which
+                            // can go by how much it is (106.12b).
+                            (None, Some(kind)) if changes[i].is_empty() => {
+                                unsaid.borrow_mut()[i] = true;
+                                vec![Some(kind); cost.most() + takes.iter().sum::<usize>()]
+                            }
+                            (None, _) => return None,
+                        };
                         let mut made =
                             may_be_spent(&kinds, &changes[i], way.mana_choice, cost, m.snow);
                         made.iter_mut().for_each(|mana| *mana &= of_sources[i]);
@@ -1661,24 +1692,6 @@ fn find_counted_payment(
             .map(|(mana, limit)| mana & limit)
             .collect()
     });
-    // The mana each takes itself (rule 602.2b).
-    let takes: Vec<usize> = (0..n)
-        .map(|i| {
-            let m = sources.get(i)?;
-            let abilities = state.ability_list(m.object);
-            let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
-                return None;
-            };
-            // Rule 107.3a: and the X announced.
-            let xs = |c: &Cost| match c {
-                Cost::Mana(mana) => mana.x_count() * own_x(i),
-                _ => 0,
-            };
-            let x: u32 = a.costs.iter().map(xs).sum();
-            Some(least_mana_to_activate(state, player, m.object, a) + x as usize)
-        })
-        .map(Option::unwrap_or_default)
-        .collect();
     // Whether these candidates, those from `chosen` on in the way chosen and
     // the others in any, could make the mana.
     let enough = |combo: &[usize], choices: &[usize], chosen: usize| {
@@ -1715,7 +1728,7 @@ fn find_counted_payment(
                 matches!(abilities.get(m.ability), Some(Ability::Activated(a))
                     if a.costs.iter().any(|c| matches!(c, Cost::RemoveXCounters(_))))
             });
-            stored || (cost.is_some() && could_make[i].is_none())
+            stored || (cost.is_some() && (could_make[i].is_none() || unsaid.borrow()[i]))
         })
         .collect();
     let with_last_resort = std::cell::Cell::new(false);
@@ -2396,7 +2409,9 @@ impl<'a> CountedMana<'a> {
                             ..
                         }
                 ) || matches!(count, Amount::Aggregate { over: Objects::Matching(f), .. }
-                    if on_battlefield(f));
+                    if on_battlefield(f))
+                    // No card is drawn to pay.
+                    || *count == Amount::cards_drawn_this_turn();
                 (Some(count), plain)
             }
             _ => return None,
@@ -2478,15 +2493,7 @@ fn mana_made(
         }
         _ => {}
     }
-    let kind = match produced {
-        Some(ManaProduce::Choice { .. } | ManaProduce::CouldProduce { .. }) => own_choice,
-        Some(ManaProduce::ChoiceCounted { options, .. }) => match options.as_slice() {
-            [only] => Some(*only),
-            _ => own_choice,
-        },
-        Some(ManaProduce::Per { mana, .. }) => Some(*mana),
-        _ => None,
-    };
+    let kind = produced.and_then(|mana| type_of(mana, own_choice));
     let amount = match kind {
         Some(kind) => most(kind)?,
         // Whichever it is.
@@ -2496,6 +2503,29 @@ fn mana_made(
         }
     };
     Some(vec![kind; amount])
+}
+
+/// The one type of the mana this makes, `choice` the type its player chose;
+/// `None` if it can be of several, or isn't known.
+fn type_of(mana: &ManaProduce, choice: Option<ManaType>) -> Option<ManaType> {
+    match mana {
+        ManaProduce::Choice { .. } | ManaProduce::CouldProduce { .. } => choice,
+        ManaProduce::ChoiceCounted { options, .. } => match options.as_slice() {
+            [only] => Some(*only),
+            _ => choice,
+        },
+        ManaProduce::Per { mana, .. } => Some(*mana),
+        _ => None,
+    }
+}
+
+/// The one type of all the mana activating `m` in this way adds before
+/// anything replaces it, if that's known; how much may not be.
+fn type_made(state: &GameState, m: &ManaSourceOption, way: &ManaWay) -> Option<ManaType> {
+    match state.ability_list(m.object).get(m.ability) {
+        Some(Ability::Activated(a)) => type_of(only_mana_produced(&a.effect)?, way.mana_choice),
+        _ => None,
+    }
 }
 
 /// What `effect` produces when that's all it does with mana ("Add {C}{C}.
