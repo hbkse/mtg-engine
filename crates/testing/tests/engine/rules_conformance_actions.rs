@@ -485,6 +485,58 @@ fn rule_701_19c_cant_be_regenerated_stops_static_regeneration() {
     assert!(s.find_in_graveyard(P0, &MOSSBRIDGE_TROLL).is_some());
 }
 
+/// Rules 701.19c / 701.8 / 704.3: a creature destroyed at the same time as
+/// one whose ability says it can't be regenerated isn't: the ability still
+/// applies, whichever of the two was there first, whether an effect or the
+/// damage dealt to both destroys them, and whether what would regenerate it
+/// is a shield or an ability of its own.
+#[test]
+fn rule_701_19c_by_the_ability_of_a_creature_destroyed_with_it() {
+    let warden =
+        creature("Warden", 2, 2).with_ability(Ability::Static(StaticAbility::Restriction {
+            filter: ObjectFilter::creature(),
+            restriction: Restriction::CantBeRegenerated,
+        }));
+    let troll = creature("Troll", 2, 2).with_ability(Ability::Static(StaticAbility::Replace {
+        event: ProposedEvent::Destroyed {
+            what: ObjectFilter::attached_self(),
+        },
+        instead: Instead::Regenerate,
+    }));
+    for all in [
+        Effect::Destroy(Objects::Matching(ObjectFilter::creature())),
+        Effect::DealDamage {
+            from: Objects::This,
+            to: DamageTo::Each(ObjectFilter::creature()),
+            amount: Amount::Fixed(3),
+        },
+    ] {
+        for one in [regenerator(), troll.clone()] {
+            for warden_first in [true, false] {
+                let mut two = [warden.clone(), one.clone()];
+                if !warden_first {
+                    two.reverse();
+                }
+                let [first, second] = two;
+                let s = Scenario::new()
+                    .permanent(P0, first)
+                    .permanent(P0, second)
+                    .card_in_hand(P0, instant("all", vec![], all.clone()))
+                    .build();
+                let s = match s.find_on_battlefield_named(P0, "Skeleton") {
+                    Some(skel) => {
+                        resolve_top(&activate(&s, P0, skel, 0, vec![], Payment::default()).unwrap())
+                    }
+                    None => s,
+                };
+                let s = resolve_named(&s, P0, "all", vec![]);
+                let there = s.permanents().count();
+                assert_eq!(there, 0, "{} {warden_first} {all:?}", one.name);
+            }
+        }
+    }
+}
+
 // ----- 701.9 discard, 701.10 double, 701.12 exchange, 701.13 exile ----------
 
 /// Rules 701.9 / 701.9a / 701.9b: "discard two cards, then draw a card for

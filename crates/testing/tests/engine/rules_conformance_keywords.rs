@@ -666,6 +666,71 @@ fn rule_702_12b_indestructible_against_destroy_damage_and_toughness() {
     }
 }
 
+/// Rules 702.12b / 701.8 / 704.3: permanents destroyed at the same time, by
+/// an effect or as a state-based action, are judged as they were just before
+/// any of them left: one that another of them makes indestructible stays, as
+/// does one that is while it has the other (Angelic Overseer's ruling, with a
+/// Human), and one that would be only once the others are gone goes with them.
+#[test]
+fn rule_702_12b_permanents_destroyed_together_are_judged_together() {
+    let count = |what: ObjectFilter| Condition::AmountAtLeast {
+        amount: Amount::Aggregate {
+            over: Objects::Matching(what.you_control()),
+            what: Aggregate::Count,
+        },
+        n: 1,
+    };
+    let while_it = |condition: Condition| {
+        Ability::as_long_as(
+            condition,
+            StaticAbility::GrantAbility {
+                filter: ObjectFilter::attached_self(),
+                ability: Box::new(Ability::Keyword(Keyword::Indestructible)),
+            },
+        )
+    };
+    let wall = creature("Wall", 0, 3, &[]).with_ability(Ability::grant(
+        ObjectFilter::permanent().you_control().other(),
+        Keyword::Indestructible,
+    ));
+    let ward = creature("Ward", 5, 3, &[])
+        .with_ability(while_it(count(ObjectFilter::creature().named("Friend"))));
+    let loner = creature("Loner", 5, 3, &[]).with_ability(while_it(Condition::Not(Box::new(
+        count(ObjectFilter::creature().other()),
+    ))));
+    let friend = || creature("Friend", 2, 2, &[]);
+    let destroy = || Effect::Destroy(Objects::Matching(ObjectFilter::creature()));
+    let burn = || Effect::DealDamage {
+        from: Objects::This,
+        to: DamageTo::Each(ObjectFilter::creature()),
+        amount: Amount::Fixed(5),
+    };
+    // What there is with Friend, what happens to both, and who's left.
+    for (other, all, left) in [
+        (&wall, destroy(), Some("Friend")),
+        (&ward, destroy(), Some("Ward")),
+        (&loner, destroy(), None),
+        (&loner, burn(), None),
+    ] {
+        for friend_first in [true, false] {
+            let mut two = [friend(), other.clone()];
+            if !friend_first {
+                two.reverse();
+            }
+            let [first, second] = two;
+            let s = Scenario::new()
+                .permanent(P0, first)
+                .permanent(P0, second)
+                .card_in_hand(P0, instant("All", vec![], all.clone()))
+                .build();
+            let s = cast_named(&s, P0, "All", vec![]);
+            let there: Vec<&str> = s.permanents().map(|o| &*o.card.name).collect();
+            let case = format!("{} with {all:?}, Friend first: {friend_first}", other.name);
+            assert_eq!(there, left.into_iter().collect::<Vec<_>>(), "{case}");
+        }
+    }
+}
+
 // ----- 702.13 Intimidate, 702.36 fear --------------------------------------------
 
 /// Rules 702.13 / 702.13a-c: a creature with two instances of intimidate

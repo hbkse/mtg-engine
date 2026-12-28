@@ -6504,7 +6504,7 @@ fn destroy_with(s: &mut GameState, id: ObjectId, by_effect: bool) -> Option<Obje
     if !obj.is_on_battlefield() {
         return None;
     }
-    if s.has_keyword(id, Keyword::Indestructible) {
+    if indestructible_as_destroyed(s, id) {
         s.log(msg!("log-indestructible-survives", card = obj.name_arg()));
         return None;
     }
@@ -6537,6 +6537,42 @@ fn destroy_with(s: &mut GameState, id: ObjectId, by_effect: bool) -> Option<Obje
         );
     }
     Some(new_id)
+}
+
+/// Rule 702.12b: whether `id`, which would be destroyed now, is
+/// indestructible. Permanents destroyed (or put into graveyards by
+/// state-based actions, 704.3) at once are judged at once, as they were just
+/// before the first of them left: one that gives others indestructible still
+/// does, and one that has it only without the others doesn't have it yet.
+fn indestructible_as_destroyed(s: &GameState, id: ObjectId) -> bool {
+    crate::engine::history::as_before_departures(s, id)
+        .or_else(|| s.characteristics_arc(id))
+        .is_some_and(|c| c.has_printed_keyword(Keyword::Indestructible))
+}
+
+/// Rule 701.19c: whether `id`, which would be destroyed now, can't be
+/// regenerated: an effect says so, or an ability of a permanent there or of
+/// one that left the battlefield at the same time (`replacement::static_effects`).
+fn cant_be_regenerated(s: &GameState, id: ObjectId) -> bool {
+    replacement::static_effects_like(s, None, |st| {
+        matches!(
+            st,
+            StaticAbility::Restriction {
+                restriction: crate::ability::Restriction::CantBeRegenerated,
+                ..
+            }
+        )
+    })
+    .into_iter()
+    .any(|(src, _, st)| match st {
+        StaticAbility::Restriction { filter, .. } => crate::engine::targets::object_matches(
+            s,
+            &filter,
+            id,
+            Asker::new(src.controller, Some(src.id)),
+        ),
+        _ => false,
+    })
 }
 
 /// How the permanent that just left the battlefield, now `new_id`, last
@@ -6607,9 +6643,7 @@ fn destruction_replaced(s: &mut GameState, id: ObjectId, by_effect: bool) -> boo
             let mut out = vec![];
             // Rules 614.8 / 701.19c: a regeneration shield, unless it can't
             // be regenerated.
-            let cant_be_regenerated = s.restricted(id, |r| {
-                matches!(r, crate::ability::Restriction::CantBeRegenerated)
-            });
+            let cant_be_regenerated = cant_be_regenerated(s, id);
             if !cant_be_regenerated {
                 // Rule 616.1: any of its shields; which of several alike is
                 // used up doesn't matter.
