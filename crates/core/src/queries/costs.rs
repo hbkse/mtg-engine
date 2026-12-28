@@ -2002,6 +2002,47 @@ fn sparing_mana(
     nth.or(Some(first))
 }
 
+/// The creatures `player` taps for teamwork `power` (rule 702.194a), none of
+/// them `used` for another cost: those that make no mana, and of the others no
+/// more than it takes, as what's tapped for it can't be tapped for mana too
+/// (601.2g-h). Which of the others may matter: each set is an `attempt`.
+pub(crate) fn teamwork_payment(
+    state: &GameState,
+    player: PlayerId,
+    power: u32,
+    used: &[ObjectId],
+    attempt: &Attempt,
+) -> Option<Vec<ObjectId>> {
+    use crate::engine::tap_to_pay::{Tappable, can_tap};
+    let _layers = state.layer_session();
+    let worth = |id| crate::mechanics::crew::counts_for(state, id, TapCost::Teamwork);
+    let (makers, idle): (Vec<_>, Vec<_>) = state
+        .permanents_controlled_by(player)
+        .into_iter()
+        .filter(|id| can_tap(state, player, *id, Tappable::Creature) && !used.contains(id))
+        .map(|id| (id, worth(id)))
+        .filter(|(_, worth)| *worth > 0)
+        .partition(|(id, _)| makes_mana(state, *id));
+    let total = |set: &[(ObjectId, i32)]| set.iter().map(|(_, worth)| worth).sum::<i32>();
+    let missing = power as i32 - total(&idle);
+    let sets: Vec<Vec<_>> = (0..=makers.len())
+        .flat_map(|size| super::each_combination(makers.len(), size))
+        .take(MAX_SETS)
+        .map(|set| set.into_iter().map(|i| makers[i]).collect())
+        // Enough, and none of them for nothing.
+        .filter(|set: &Vec<_>| {
+            let spare = total(set) - missing;
+            spare >= 0 && set.iter().all(|(_, worth)| *worth > spare)
+        })
+        .take(attempt.nth + 2)
+        .collect();
+    attempt
+        .more
+        .set(attempt.more.get() || sets.len() > attempt.nth + 1);
+    let set = sets.get(attempt.nth).or(sets.first())?;
+    Some(idle.iter().chain(set).map(|(id, _)| *id).collect())
+}
+
 /// How many sets of candidates [`first_set`] judges for one cost.
 const MAX_SETS: usize = 5_000;
 

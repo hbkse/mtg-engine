@@ -58,6 +58,16 @@ impl Trigger {
     }
 }
 
+/// Rule 702.194a: the N of teamwork N, for a spell with these abilities that
+/// has it.
+pub(crate) fn power_needed(abilities: &[Ability]) -> Option<u32> {
+    let of = |a: &Ability| match a {
+        Ability::Teamwork(n) => Some(*n),
+        _ => None,
+    };
+    abilities.iter().filter_map(of).max()
+}
+
 /// The teamwork cost the payment declares for a spell with these
 /// abilities (610.5: granted ones included): the creatures to tap, or
 /// `None` when it isn't declared.
@@ -81,14 +91,7 @@ pub(crate) fn declared(
         [one] => (*one).clone(),
         _ => return bad(crate::i18n::msg!("errors-teamwork-once")),
     };
-    let Some(n) = abilities
-        .iter()
-        .filter_map(|a| match a {
-            Ability::Teamwork(n) => Some(*n),
-            _ => None,
-        })
-        .max()
-    else {
+    let Some(n) = power_needed(abilities) else {
         return bad(crate::i18n::msg!("errors-no-teamwork"));
     };
     crate::engine::tap_to_pay::check_distinct(payment)?;

@@ -11,7 +11,7 @@
 
 use super::costs::{
     Attempt, CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x, first_payment,
-    harmonize_candidates, makes_mana,
+    harmonize_candidates, makes_mana, teamwork_payment,
 };
 use super::describe::{
     and_list, comma_list, costs_list, describe_ability, describe_cost, describe_costs,
@@ -25,6 +25,7 @@ use crate::action::{AdditionalCost, AlternativeCost, ApplyFlags, GameAction, Pay
 use crate::card::{CardDefinition, SplitHalf};
 use crate::effect::{Condition, OfferedCost};
 use crate::engine::asker::Asker;
+use crate::engine::casting::objects_paid;
 use crate::event::GameEvent;
 use crate::i18n::{self, Arg, tr};
 use crate::ids::{ObjectId, PlayerId};
@@ -1300,13 +1301,12 @@ fn castable_as_is(
     };
     // Rule 702.174a: a gift may be promised (to the opponent) or not, and
     // some targets exist only one way (702.174m).
-    let gift_to = state
-        .abilities_as_cast(id, player)
+    let as_cast = state.abilities_as_cast(id, player);
+    let gift_to = as_cast
         .iter()
         .any(|a| matches!(a, Ability::Gift { .. }))
         .then(|| state.players.iter().map(|p| p.id).find(|p| *p != player))
         .flatten();
-    let gifts: Vec<Option<PlayerId>> = std::iter::once(None).chain(gift_to.map(Some)).collect();
     // Rules 601.2c / 601.2f: "if that spell doesn't target [a creature you
     // control], it costs {8} more to cast this way": targets that avoid the
     // increase are tried first.
@@ -1328,17 +1328,76 @@ fn castable_as_is(
         Some(plain) => plain.clone(),
         None => alternatives_at(None).unwrap_or_default(),
     };
-    let optionals: Vec<(Option<PlayerId>, bool)> = gifts
-        .iter()
-        .flat_map(|g| {
-            std::iter::once((*g, false)).chain(
-                alternatives
-                    .iter()
-                    .any(|(_, _, a)| pays_optional(a))
-                    .then_some((*g, true)),
-            )
+    // Rules 601.2c / 702.33g / 702.194c: a target it has only unkicked, or
+    // only without teamwork, may be the one with no legal choice, so where it
+    // has one it's tried with each kicker cost and with teamwork paid too.
+    let replaces = |only_if: fn(&TargetSpec) -> Option<bool>| {
+        card.spell_ability().is_some_and(|spell| {
+            let of_modes = spell.modes.iter().flat_map(|m| &m.targets);
+            let mut specs = spell.targets.iter().chain(of_modes);
+            specs.any(|spec| only_if(spec) == Some(false))
         })
-        .collect();
+    };
+    let kickers = if replaces(|spec| spec.kicked) {
+        crate::mechanics::kicker::kicker_costs(&card)
+    } else {
+        vec![]
+    };
+    let teamwork = crate::mechanics::teamwork::power_needed(&as_cast)
+        .filter(|_| replaces(|spec| spec.teamwork));
+    let or_paid = |possible: bool| std::iter::once(false).chain(possible.then_some(true));
+    let mut besides: Vec<PaidBesides> = vec![];
+    for teamwork in or_paid(teamwork.is_some()) {
+        for kicker in std::iter::once(None).chain((0..kickers.len()).map(Some)) {
+            for gift in std::iter::once(None).chain(gift_to.map(Some)) {
+                for optional in or_paid(alternatives.iter().any(|(_, _, a)| pays_optional(a))) {
+                    besides.push(PaidBesides {
+                        gift,
+                        optional,
+                        kicker,
+                        teamwork,
+                    });
+                }
+            }
+        }
+    }
+    // `additional` with what's paid `besides`, which takes none of the objects
+    // paid already (rules 601.2b / 118.3); `None` where that can't be paid.
+    let paid_besides = |mut additional: Vec<AdditionalCost>,
+                        besides: &PaidBesides,
+                        x: Option<u32>|
+     -> Option<Vec<AdditionalCost>> {
+        additional.extend(besides.gift.map(AdditionalCost::Gift));
+        let used = |additional: &[AdditionalCost]| -> Vec<ObjectId> {
+            additional.iter().flat_map(objects_paid).collect()
+        };
+        if let Some(i) = besides.kicker {
+            let used = used(&additional);
+            let (_, rest, _) = &kickers[i];
+            let mut choices = cost_choices_with_x(state, player, id, rest, x);
+            for choice in &mut choices {
+                choice.keep(|o| !used.contains(&o));
+            }
+            additional.push(match kickers.len() {
+                1 => AdditionalCost::Kicker { times: 1 },
+                _ => AdditionalCost::KickerAt(i),
+            });
+            additional.extend(first_payment(
+                state,
+                player,
+                choices,
+                x.unwrap_or(0),
+                attempt,
+            )?);
+        }
+        if let Some(power) = teamwork.filter(|_| besides.teamwork) {
+            let used = used(&additional);
+            additional.push(AdditionalCost::Teamwork(teamwork_payment(
+                state, player, power, &used, attempt,
+            )?));
+        }
+        Some(additional)
+    };
     let x_in_mana_cost = card.mana_cost.as_ref().is_some_and(|c| c.x_count() > 0);
     // Rules 601.3b / 202.3e: a permission for spells with some mana values
     // may let it be cast only with the right X.
@@ -1352,21 +1411,20 @@ fn castable_as_is(
         (1..=MAX_X_TRIED).any(|x| permitted(x) > with_none)
     };
     for (mode, several) in modes {
-        for (gift, optional) in &optionals {
-            // The payment tried below has no kicker.
+        for besides in &besides {
+            let kicked = besides.kicker.is_some();
             let specs: Vec<TargetSpec> =
                 if let Some(target) = crate::mechanics::mutate::targets(obj) {
                     target
                 } else if several.is_empty() {
-                    spell_specs(&card, mode, false)
+                    spell_specs(&card, mode, kicked)
                 } else {
-                    multi_mode_specs(&card, &several, false)
+                    multi_mode_specs(&card, &several, kicked)
                 }
                 .into_iter()
-                .filter(|spec| spec.gift.is_none_or(|g| g == gift.is_some()))
-                // Rules 702.194b-c: the payment tried doesn't use teamwork.
-                .filter(|spec| spec.teamwork.is_none_or(|t| !t))
-                .filter(|spec| spec.optional_cost.is_none_or(|o| o == *optional))
+                .filter(|spec| spec.gift.is_none_or(|g| g == besides.gift.is_some()))
+                .filter(|spec| spec.teamwork.is_none_or(|t| t == besides.teamwork))
+                .filter(|spec| spec.optional_cost.is_none_or(|o| o == besides.optional))
                 // Rules 702.113a-b: the payment tried isn't awakened.
                 .filter(|spec| !spec.awaken)
                 // Rule 601.2c: targets chosen only if it's cast under a
@@ -1475,13 +1533,12 @@ fn castable_as_is(
                     },
                 };
                 for (alternative, instance, additional) in &alternatives {
-                    if pays_optional(additional) != *optional {
+                    if pays_optional(additional) != besides.optional {
                         continue;
                     }
-                    let mut additional = additional.clone();
-                    if let Some(opponent) = gift {
-                        additional.push(AdditionalCost::Gift(*opponent));
-                    }
+                    let Some(additional) = paid_besides(additional.clone(), besides, x) else {
+                        continue;
+                    };
                     let tried = (
                         targets.clone(),
                         (*alternative, *instance, additional.clone()),
@@ -1574,6 +1631,20 @@ fn castable_as_is(
 /// (rule 118.9) and which instance of it (118.9a), and the additional costs
 /// paid with it.
 type WayToPay = (Option<AlternativeCost>, Option<usize>, Vec<AdditionalCost>);
+
+/// What a spell's targets may depend on (rule 601.2c), paid besides its costs
+/// in one of the ways `castable` tries.
+#[derive(Debug)]
+struct PaidBesides {
+    /// Rules 702.174a / 702.174m: its gift, promised to this opponent.
+    gift: Option<PlayerId>,
+    /// Rules 118.8 / 702.166d: its optional additional cost (bargained).
+    optional: bool,
+    /// Rules 702.33a / 702.33g: this one of its kicker costs.
+    kicker: Option<usize>,
+    /// Rules 702.194a / 702.194c: teamwork's cost.
+    teamwork: bool,
+}
 
 /// The largest X `can_cast` tries for a spell whose targets, conditions or
 /// permission judge X.
@@ -2676,13 +2747,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         permissions: vec![],
         prototype: None,
         normally: None,
-        teamwork: as_cast
-            .iter()
-            .filter_map(|a| match a {
-                Ability::Teamwork(n) => Some(*n),
-                _ => None,
-            })
-            .max(),
+        teamwork: crate::mechanics::teamwork::power_needed(&as_cast),
         more_modes_with_teamwork: card
             .more_modes()
             .is_some_and(|(c, _, _)| *c == Condition::CastUsingTeamwork),

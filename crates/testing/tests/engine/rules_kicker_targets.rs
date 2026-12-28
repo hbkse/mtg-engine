@@ -360,3 +360,60 @@ fn rule_400_7d_enters_with_what_was_discarded_for_its_kicker() {
         .collect();
     assert_eq!(pets, vec![7, 7]);
 }
+
+/// "Exile target artifact. If this spell was kicked, instead exile target
+/// creature", with this kicker.
+fn kicked_exile(kicker: Ability) -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new("test-kicked-exile"), "Kicked Exile", "{G}")
+        .with_ability(kicker)
+        .spell(
+            vec![
+                TargetSpec::object(ObjectFilter::permanent().with_type(CardType::Artifact))
+                    .unless_kicked(),
+                TargetSpec::creature().if_kicked(),
+            ],
+            Effect::exile(Objects::Target(0)),
+        )
+}
+
+/// Rules 601.2b-c / 702.33g: a spell whose only legal targets are those it
+/// has when it's kicked can be cast, kicked, and is offered so where its
+/// kicker can be paid.
+#[test]
+fn a_spell_with_targets_only_when_kicked_can_be_cast() {
+    let sacrifice = || {
+        Ability::kicker_with(vec![Cost::SacrificeMatching(
+            ObjectFilter::permanent()
+                .with_type(CardType::Land)
+                .you_control(),
+        )])
+    };
+    let cards = [
+        (kicked_exile(Ability::kicker("{B}")), vec![ManaType::Black]),
+        (kicked_exile(sacrifice()), vec![]),
+    ];
+    for (card, more) in cards {
+        let position = |lands: &[OracleId], more: &[ManaType]| {
+            let mut s = Scenario::new()
+                .battlefield(P0, lands)
+                .battlefield(P1, &[BEAR_CUB])
+                .card_in_hand(P0, card.clone())
+                .mana(P0, ManaType::Green, 1);
+            for kind in more {
+                s = s.mana(P0, *kind, 1);
+            }
+            s.build()
+        };
+        let s = position(&[WASTES], &more);
+        let id = s.find_in_hand_named(P0, "Kicked Exile").unwrap();
+        let offered = queries::playable_cards(&s, P0).cards;
+        let offered = offered.iter().find(|c| c.object == id).expect("offered");
+        let s = apply(&s, offered.action.clone(), &ApplyFlags::NONE).unwrap();
+        let s = resolve_top(&s);
+        assert!(s.find_on_battlefield(P1, &BEAR_CUB).is_none());
+        // Not where the kicker can't be paid.
+        let s = position(&[], &[]);
+        let id = s.find_in_hand_named(P0, "Kicked Exile").unwrap();
+        assert!(!queries::can_cast(&s, id, false, None));
+    }
+}

@@ -50,7 +50,7 @@ pub(crate) fn times_kicked(payment: &Payment) -> u32 {
 
 /// A kicker cost of the card: its mana, the rest, and whether it's a
 /// multikicker cost (702.33c).
-fn kicker_costs(def: &CardDefinition) -> Vec<(ManaCost, Vec<Cost>, bool)> {
+pub(crate) fn kicker_costs(def: &CardDefinition) -> Vec<(ManaCost, Vec<Cost>, bool)> {
     def.abilities
         .iter()
         .filter_map(|a| match a {

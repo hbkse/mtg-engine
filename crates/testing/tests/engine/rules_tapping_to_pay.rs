@@ -596,6 +596,50 @@ fn teamwork_needs_enough_power() {
     assert_eq!(s.player(P0).life, 20);
 }
 
+/// Rules 601.2c / 702.194c: a spell whose only legal targets are those it has
+/// when it's cast using teamwork can be cast so, and is offered so where
+/// there's enough power to tap.
+#[test]
+fn a_spell_with_targets_only_with_teamwork_can_be_cast() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SERRA_ANGEL])
+        .card_in_hand(P0, teamwork_sorcery())
+        .mana(P0, ManaType::Black, 1);
+    let s = s.build();
+    let angel = s.find_on_battlefield(P0, &SERRA_ANGEL).unwrap();
+    let card = s.player(P0).hand[0];
+    let offered = queries::playable_cards(&s, P0).cards;
+    let offered = offered.iter().find(|c| c.object == card).expect("offered");
+    let cast = apply(&s, offered.action.clone(), &ApplyFlags::NONE).unwrap();
+    assert!(cast.object(angel).unwrap().tapped);
+    assert_eq!(resolve_top(&cast).player(P0).life, 23);
+    // Tapped already, it can't be tapped for it.
+    let mut s = s;
+    s.object_mut(angel).unwrap().tapped = true;
+    assert!(!queries::can_cast(&s, card, false, None));
+    // Of the creatures that make its mana, no more are tapped for teamwork
+    // than it takes.
+    let with_elves = |elves: usize| {
+        let card = CardDefinition::sorcery(OracleId::new("test-team-pull"), "Team Pull", "{G}")
+            .with_ability(Ability::teamwork(2))
+            .spell(
+                vec![
+                    TargetSpec::object(ObjectFilter::permanent().with_type(CardType::Artifact))
+                        .unless_teamwork(),
+                    TargetSpec::creature().if_teamwork(),
+                ],
+                Effect::exile(Objects::Target(0)),
+            );
+        let s = Scenario::new()
+            .battlefield(P0, &vec![LLANOWAR_ELVES; elves])
+            .card_in_hand(P0, card)
+            .build();
+        queries::can_cast(&s, s.player(P0).hand[0], false, None)
+    };
+    assert!(with_elves(3));
+    assert!(!with_elves(2));
+}
+
 /// A spell without teamwork can't be cast "using teamwork".
 #[test]
 fn teamwork_needs_the_keyword() {
