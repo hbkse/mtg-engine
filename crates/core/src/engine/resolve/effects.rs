@@ -1453,7 +1453,7 @@ fn reselect_at_random(
     ));
     // Rule 115.1: it becomes the target, if it wasn't.
     if changed {
-        triggers::fire_became_targets(s, &[new], id, entry.controller, !entry.is_spell());
+        triggers::fire_became_targets(s, &[new], id, entry.controller, !entry.is_spell(), &[]);
     }
     true
 }
@@ -5592,6 +5592,7 @@ pub(super) fn step(
                     *entry,
                     what.controller,
                     !what.is_spell(),
+                    &[],
                 );
             }
         }
@@ -9573,7 +9574,7 @@ pub(super) fn step(
                 }
                 // Rules 707.10c / 115.1: the copy is put onto the stack
                 // targeting it.
-                triggers::fire_became_targets(s, &targets, copy, copier, !entry.is_spell());
+                triggers::fire_became_targets(s, &targets, copy, copier, !entry.is_spell(), &[]);
             }
             // The additional copies are ordered with them.
             if entry.is_spell() {
@@ -9676,7 +9677,7 @@ pub(super) fn step(
                 };
                 let (fresh, copy) = (entry.targets.clone(), entry.source_object());
                 // Rule 115.1: put onto the stack, it targets them.
-                triggers::fire_became_targets(s, &fresh, copy, copier, false);
+                triggers::fire_became_targets(s, &fresh, copy, copier, false, &[]);
                 if n == 1 {
                     tag_copies(s, &ctx.last_moved);
                 }

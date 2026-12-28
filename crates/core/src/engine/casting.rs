@@ -6182,7 +6182,8 @@ pub(crate) fn cast_spell(
     spent.extend(helped);
     // Rules 601.2h / 603.2c: paying each cost is its own event.
     history::new_group(s);
-    let since = s.history.this_turn.len();
+    let before_costs = s.history.this_turn.len();
+    let since = before_costs;
     // Rules 601.2h / 118.3: what the mana abilities used can't pay these (a
     // Treasure sacrificed for mana is gone).
     let mut sacrificed_for_cost = payer.pay(s, &extra_costs)?;
@@ -6536,8 +6537,11 @@ pub(crate) fn cast_spell(
     });
     // Rule 601.2i: abilities that trigger on a spell being cast trigger now,
     // including "becomes the target of" triggers such as ward (702.21a).
-    triggers::fire_became_targets(s, &targets, spell, player, false);
-    triggers::fire_targets_chosen(s, &targets, spell, player, None);
+    // Rules 601.2c / 601.2h: its targets were chosen before its costs were
+    // paid.
+    let left = history::departed_since(s, before_costs);
+    triggers::fire_became_targets(s, &targets, spell, player, false, &left);
+    triggers::fire_targets_chosen(s, &targets, spell, player, None, &left);
     triggers::fire_put_on_stack(s, spell);
     triggers::fire(
         s,
@@ -7514,7 +7518,8 @@ fn activate_ability_through(
     }
     // Rules 602.2b / 603.2c: paying the costs is its own event.
     history::new_group(s);
-    let since = s.history.this_turn.len();
+    let before_costs = s.history.this_turn.len();
+    let since = before_costs;
     let sacrificed_for_cost = payer.pay(s, &ability_costs)?;
     let x = crate::mechanics::dice::result_paid(s, &ability_costs, since).unwrap_or(x);
     check_sacrifice_ban(s, player, since, cost_for)?;
@@ -7704,8 +7709,10 @@ fn activate_ability_through(
         // revealed until the ability leaves the stack.
         crate::visibility::became_spell(s, source, ability_id);
         // Rule 702.21a: the ability becoming an object that targets them.
-        triggers::fire_became_targets(s, &targets_chosen, ability_id, player, true);
-        triggers::fire_targets_chosen(s, &targets_chosen, ability_id, player, None);
+        // Rules 602.2b / 601.2c: they were chosen before its costs were paid.
+        let left = history::departed_since(s, before_costs);
+        triggers::fire_became_targets(s, &targets_chosen, ability_id, player, true, &left);
+        triggers::fire_targets_chosen(s, &targets_chosen, ability_id, player, None, &left);
         triggers::fire_put_on_stack(s, ability_id);
         // Rule 700.13: activating an ability that targets an opponent or
         // what they control is a crime.

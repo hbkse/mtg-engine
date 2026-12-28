@@ -114,6 +114,6 @@ pub(crate) fn put_on_stack(
         card = s.name_arg(id)
     ));
     // Rule 115.1: its targets become the targets of a spell again.
-    crate::engine::triggers::fire_became_targets(s, &targets, id, player, false);
+    crate::engine::triggers::fire_became_targets(s, &targets, id, player, false, &[]);
     Some(id)
 }

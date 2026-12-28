@@ -254,6 +254,16 @@ pub(crate) fn this_group(s: &GameState) -> &[GameEvent] {
     s.history.this_turn.since(s.history.group_start as usize)
 }
 
+/// The permanents that left the battlefield in this turn's events from the
+/// `since`th on, each with its last known information.
+pub(crate) fn departed_since(
+    s: &GameState,
+    since: usize,
+) -> Vec<(ObjectId, Arc<crate::event::LastKnown>)> {
+    departed_among(s.history.this_turn.since(since), None)
+}
+
+/// Those of `events` that left the battlefield.
 fn departed_among(
     events: &[GameEvent],
     except: Option<ObjectId>,

@@ -4191,8 +4191,8 @@ fn push(
         durations_begun: Vec::new(),
     });
     // Rule 702.21a: "becomes the target of a spell or ability".
-    fire_became_targets(s, &targets, ability_id, trigger.controller, true);
-    fire_targets_chosen(s, &targets, ability_id, trigger.controller, None);
+    fire_became_targets(s, &targets, ability_id, trigger.controller, true, &[]);
+    fire_targets_chosen(s, &targets, ability_id, trigger.controller, None, &[]);
     fire_put_on_stack(s, ability_id);
     // Rule 700.13: putting on the stack a triggered ability that targets an
     // opponent or what they control is a crime.
@@ -4204,12 +4204,15 @@ fn push(
 /// activated or triggered ability): one event each, however many of its
 /// instances of the word "target" chose it (601.2c), so "whenever [this]
 /// becomes the target of" triggers once (ward 702.21a, valiant).
+/// `left`: the permanents that left the battlefield to pay its costs
+/// ([`fire_as_targets_were_chosen`]).
 pub(crate) fn fire_became_targets(
     s: &mut GameState,
     targets: &[Target],
     by: ObjectId,
     player: PlayerId,
     by_ability: bool,
+    left: &Departures,
 ) {
     let mut seen: Vec<Target> = vec![];
     for target in targets {
@@ -4268,7 +4271,57 @@ pub(crate) fn fire_became_targets(
             {
                 remember_targeted(s, *src, *target);
             }
-            fire(s, event);
+            fire_as_targets_were_chosen(s, event, left);
+        }
+    }
+}
+
+/// Permanents that left the battlefield, each with its last known
+/// information.
+pub(crate) type Departures = [(ObjectId, std::sync::Arc<crate::event::LastKnown>)];
+
+/// Fires `event`, which happened as targets were chosen (rule 601.2c): before
+/// costs were paid (601.2h), so the abilities of the permanents that have
+/// `left` the battlefield to pay them trigger too, as they last existed (a
+/// creature sacrificed for the very spell that targets it became its target).
+fn fire_as_targets_were_chosen(s: &mut GameState, event: GameEvent, left: &Departures) {
+    if left.is_empty() {
+        fire(s, event);
+        return;
+    }
+    fire(s, event.clone());
+    for (object, last_known) in left {
+        let mut hits = vec![];
+        s.with_layers(|| {
+            collect_hits(
+                s,
+                (
+                    *object,
+                    last_known.card.name.as_str(),
+                    last_known.controller,
+                ),
+                &last_known.card.abilities,
+                &event,
+                crate::ability::FunctionsIn::Battlefield,
+                &mut hits,
+            );
+        });
+        for h in hits {
+            let doubled_by = doublers(s, h.source, Some(&event), Some(last_known));
+            queue(
+                s,
+                &h.name,
+                h.source,
+                h.controller,
+                &h.ability,
+                h.index,
+                h.triggering,
+                h.player,
+                h.amount,
+                h.related,
+                Some(&event),
+                doubled_by,
+            );
         }
     }
 }
@@ -4308,13 +4361,14 @@ pub(crate) fn fire_put_on_stack(s: &mut GameState, entry: ObjectId) {
 /// Rules 115.1 / 601.2c / 115.7: `player` chose `targets` for the spell or
 /// ability `by` on the stack, or changed its targets to them as the spell or
 /// ability of `changed_by` resolved (`GameEvent::TargetsChosen`). Nobody
-/// chose targets chosen at random.
+/// chose targets chosen at random. `left`: as for [`fire_became_targets`].
 pub(crate) fn fire_targets_chosen(
     s: &mut GameState,
     targets: &[Target],
     by: ObjectId,
     player: PlayerId,
     changed_by: Option<ObjectId>,
+    left: &Departures,
 ) {
     let at_random = s
         .stack
@@ -4324,14 +4378,12 @@ pub(crate) fn fire_targets_chosen(
     if targets.iter().all(|t| *t == Target::Unchosen) || (at_random && changed_by.is_none()) {
         return;
     }
-    fire(
-        s,
-        GameEvent::TargetsChosen {
-            by,
-            player,
-            changed_by,
-        },
-    );
+    let event = GameEvent::TargetsChosen {
+        by,
+        player,
+        changed_by,
+    };
+    fire_as_targets_were_chosen(s, event, left);
 }
 
 /// Rule 700.2d: a triggered ability with several modes chosen does each

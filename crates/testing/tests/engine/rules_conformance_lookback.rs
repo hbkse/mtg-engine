@@ -1995,3 +1995,77 @@ fn rule_608_2h_a_followed_exiled_targets_controller_and_power_are_last_known() {
         "its controller, its power as it last existed"
     );
 }
+
+/// Rules 601.2c / 601.2h / 602.2b: targets are chosen before costs are paid,
+/// and what triggers on becoming a target triggers then. So a creature
+/// sacrificed to pay for the spell or ability that targets it had become its
+/// target, and one that watches for that saw it; one sacrificed for a spell
+/// that targets something else had not.
+#[test]
+fn a_creature_sacrificed_for_the_spell_that_targets_it_became_its_target() {
+    let when_targeted = |name: &str, what: ObjectFilter, life: i32| {
+        creature(name, 2, 2).with_ability(
+            Ability::triggered(
+                Trigger::targeted(what, Who::Any),
+                vec![],
+                Effect::gain_life(life),
+            )
+            .with_text("You gain life."),
+        )
+    };
+    let sacrifice = || Cost::SacrificeMatching(ObjectFilter::creature());
+    let fling = CardDefinition::sorcery(id("Fling"), "Fling", "{0}")
+        .with_ability(Ability::AdditionalCost(sacrifice()))
+        .spell(vec![TargetSpec::creature()], Effect::seq(vec![]));
+    let altar =
+        CardDefinition::artifact(id("Altar"), "Altar", "{0}").with_ability(Ability::activated(
+            vec![sacrifice()],
+            vec![TargetSpec::creature()],
+            Effect::seq(vec![]),
+        ));
+    let s = Scenario::new()
+        .permanent(P0, when_targeted("Hero", ObjectFilter::attached_self(), 1))
+        .permanent(
+            P0,
+            when_targeted("Friend", ObjectFilter::creature().you_control().other(), 10),
+        )
+        .permanent(P0, altar)
+        .card_in_hand(P0, fling)
+        .build();
+    let (hero, friend) = (bf(&s, P0, "Hero"), bf(&s, P0, "Friend"));
+    let gained = |by_spell: bool, target: ObjectId, sacrificed: ObjectId| {
+        let targets = vec![Target::Object(target)];
+        let payment = Payment {
+            additional: vec![AdditionalCost::Sacrifice(sacrificed)],
+            ..Payment::default()
+        };
+        let s = if by_spell {
+            cast_from(&s, P0, hand(&s, P0, "Fling"), targets, payment)
+        } else {
+            activate(&s, P0, bf(&s, P0, "Altar"), 0, targets, payment)
+        };
+        resolve_all(&s.unwrap()).player(P0).life - 20
+    };
+    for by_spell in [true, false] {
+        assert_eq!(
+            gained(by_spell, hero, hero),
+            11,
+            "itself, and its friend saw"
+        );
+        assert_eq!(
+            gained(by_spell, hero, friend),
+            11,
+            "its friend saw, then left"
+        );
+        assert_eq!(
+            gained(by_spell, friend, hero),
+            0,
+            "only its friend was targeted"
+        );
+        assert_eq!(
+            gained(by_spell, friend, friend),
+            0,
+            "it only watches others"
+        );
+    }
+}

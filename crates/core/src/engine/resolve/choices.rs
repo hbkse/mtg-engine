@@ -2640,6 +2640,7 @@ pub(crate) fn answer_targets(
         by,
         stack_entry.controller,
         !stack_entry.is_spell(),
+        &[],
     );
     // The player chose the targets that changed.
     let changed: Vec<Target> = targets
@@ -2648,7 +2649,14 @@ pub(crate) fn answer_targets(
         .filter(|(i, t)| stack_entry.targets.get(*i) != Some(*t))
         .map(|(_, t)| *t)
         .collect();
-    crate::engine::triggers::fire_targets_chosen(s, &changed, by, _player, Some(paused.ctx.source));
+    crate::engine::triggers::fire_targets_chosen(
+        s,
+        &changed,
+        by,
+        _player,
+        Some(paused.ctx.source),
+        &[],
+    );
     s.paused_resolution = Some(paused);
     Ok(())
 }
