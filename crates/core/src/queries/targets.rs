@@ -720,6 +720,19 @@ pub fn target_options(
         true => what_is_divided(state, query, src),
         false => None,
     };
+    // Rule 115.7a: "change the target": the one it has is no choice.
+    let must_change: &[Target] = match &state.pending {
+        Some(Decision::EffectChoice {
+            choice:
+                EffectChoice::NewTargets {
+                    must_change: true,
+                    current,
+                    ..
+                },
+            ..
+        }) if source.is_none() && current.len() == specs.len() => current,
+        _ => &[],
+    };
     let mut word = 0;
     let mut options: Vec<TargetOptions> = specs
         .iter()
@@ -751,6 +764,9 @@ pub fn target_options(
             );
             if let (Some(card), Some(id)) = (&cast_card, src) {
                 legal.retain(|t| state.allowed_as_cast_target(card, t, chooser, id));
+            }
+            if let Some(now) = must_change.get(i) {
+                legal.retain(|t| t != now);
             }
             // "Controlled by the same player", "attached to that creature".
             if let Some(chosen) = chosen {

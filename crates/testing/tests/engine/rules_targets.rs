@@ -339,6 +339,11 @@ fn changing_the_target_needs_another_legal_target() {
         "the same target isn't a change"
     );
     let lions = s.find_on_battlefield(P1, &SAVANNAH_LIONS).unwrap();
+    // So it isn't offered either.
+    let query = mtg_engine::queries::TargetQuery::default();
+    let options = mtg_engine::queries::target_options(&s, P0, &query).unwrap();
+    assert_eq!(options.len(), 1);
+    assert_eq!(options[0].legal, vec![Target::Object(lions)]);
     let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(lions)]));
     assert!(s.object(lions).is_none() && s.object(bear).is_some());
 
@@ -3845,10 +3850,7 @@ fn a_new_target_must_be_what_the_effect_says() {
     assert!(use_it(&bolt(&s, Target::Object(giant))).is_err());
     let asked = resolve_top(&use_it(&bolt(&s, Target::Object(me))).unwrap());
     let options = queries::target_options(&asked, P0, &Default::default()).unwrap();
-    assert_eq!(
-        options[0].legal,
-        vec![Target::Object(me), Target::Object(giant)]
-    );
+    assert_eq!(options[0].legal, vec![Target::Object(giant)]);
     for bad in [Target::Player(P1), Target::Object(me)] {
         assert!(
             apply(
