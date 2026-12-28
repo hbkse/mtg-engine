@@ -23,6 +23,7 @@ use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
 use crate::mana::{Color, KeptMana, ManaSymbol, ManaType, ManaUnit, MaySpend, UnpaidMana};
 use crate::state::GameState;
+use crate::walk::{Visitor, Walk};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -1018,6 +1019,84 @@ fn tapped_and_taken(costs: &[AdditionalCost]) -> (Vec<ObjectId>, Vec<ObjectId>) 
     (tapped, taken)
 }
 
+/// Whether a permanent's mana ability `mana` leaves it what `ability`, another
+/// one it has, needs. Mana is made before the other costs are paid (rules
+/// 601.2g-h, 602.2b): tapped for it, the permanent can still be sacrificed for
+/// the ability, but nothing pays twice (118.3). Sacrificed for it, it isn't
+/// there when the ability resolves.
+fn pays_for_its_own(mana: &ActivatedAbility, ability: &ActivatedAbility) -> bool {
+    let leaves = mana.costs.iter().any(Cost::takes_its_source);
+    let taps = mana.costs.contains(&Cost::Tap);
+    let twice = |cost: &Cost| match cost {
+        Cost::Tap => taps || leaves,
+        cost => leaves && cost.is_paid_by_its_source(),
+    };
+    let works = || match ability.modes.as_slice() {
+        [] => works_without_its_source(&ability.effect),
+        modes => (modes.iter()).any(|mode| works_without_its_source(&mode.effect)),
+    };
+    !ability.costs.iter().any(twice) && (!leaves || works())
+}
+
+/// Whether any part of an ability's effect is about more than the permanent it's
+/// an ability of, so does something with that gone (rule 113.7a). What's only
+/// asked of it, its power or that it deals the damage, goes by its last known
+/// information (608.2h).
+fn works_without_its_source(effect: &Effect) -> bool {
+    /// How many parts there are, and whether they do something to it.
+    #[derive(Default)]
+    struct About {
+        parts: usize,
+        itself: bool,
+    }
+    impl Visitor for About {
+        fn effect(&mut self, effect: &mut Effect) -> bool {
+            self.parts += 1;
+            !deals_damage(effect)
+        }
+        fn objects(&mut self, objects: &mut Objects) -> bool {
+            self.itself |= *objects == Objects::This;
+            true
+        }
+        fn ability(&mut self, _: &mut Ability) -> bool {
+            false
+        }
+        fn amount(&mut self, _: &mut Amount) -> bool {
+            false
+        }
+        fn condition(&mut self, _: &mut Condition) -> bool {
+            false
+        }
+        fn filter(&mut self, _: &mut crate::target::ObjectFilter) -> bool {
+            false
+        }
+    }
+    fn deals_damage(effect: &Effect) -> bool {
+        matches!(
+            effect,
+            Effect::DealDamage { .. }
+                | Effect::DealDamageWithExcessTo { .. }
+                | Effect::DealDamageToPlayerOrPlaneswalker { .. }
+                | Effect::DealDamageAtOnce { .. }
+        )
+    }
+    struct Works(bool);
+    impl Visitor for Works {
+        fn effect(&mut self, effect: &mut Effect) -> bool {
+            let mut about = About::default();
+            effect.walk(&mut about);
+            self.0 |= about.parts == 1 && !about.itself;
+            about.parts > 1
+        }
+        fn ability(&mut self, _: &mut Ability) -> bool {
+            false
+        }
+    }
+    let mut works = Works(false);
+    effect.clone().walk(&mut works);
+    works.0
+}
+
 /// What may pay part of `action`'s cost in place of mana, of each kind the
 /// payment doesn't name already: for a cast, through the spell's
 /// cost-paying keywords (as it's cast, 610.5: granted ones count); for an
@@ -1206,8 +1285,7 @@ fn find_counted_payment(
         });
     }
     // The permanent whose ability is being activated pays for it with its own
-    // mana only where that takes nothing the ability needs ({T}, itself): a
-    // land that becomes a creature may tap for that.
+    // mana too, where that takes nothing the ability needs.
     let own = match action {
         GameAction::ActivateAbility {
             source, ability, ..
@@ -1215,18 +1293,18 @@ fn find_counted_payment(
         _ => None,
     };
     if let Some((source, ability)) = own {
-        let costs = |index: usize| {
+        let form = |index: usize| {
             let abilities = state.ability_list(source);
-            super::activated_form_of(state, source, abilities.get(index)).map(|form| form.costs)
+            super::activated_form_of(state, source, abilities.get(index))
         };
-        let itself = |cost: &Cost| cost.is_paid_by_its_source();
-        let free = costs(ability).is_some_and(|costs| !costs.iter().any(itself));
+        let activated = form(ability);
         sources.retain(|m| {
-            let taps_only = || {
-                costs(m.ability)
-                    .is_some_and(|costs| costs.iter().all(|c| *c == Cost::Tap || !itself(c)))
-            };
-            m.object != source || (free && m.ability != ability && taps_only())
+            m.object != source
+                || m.ability != ability
+                    && activated
+                        .as_ref()
+                        .zip(form(m.ability))
+                        .is_some_and(|(its, mana)| pays_for_its_own(&mana, its))
         });
     }
     // Rules 118.9 / 601.2h: cast for an alternative cost payable only with

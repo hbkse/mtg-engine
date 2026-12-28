@@ -1075,6 +1075,19 @@ impl Cost {
         )
     }
 
+    /// Whether paying it takes the object with the ability from where it is.
+    pub(crate) fn takes_its_source(&self) -> bool {
+        matches!(
+            self,
+            Cost::SacrificeThis
+                | Cost::ExileThis
+                | Cost::ReturnThisToHand
+                | Cost::PutThisOnBottomOfLibrary
+                | Cost::DiscardThis
+                | Cost::ExileThisFromHand
+        )
+    }
+
     /// Rules 107.3 / 107.4: this cost has {X} in it ("an ability with {X} in
     /// its activation cost"): the symbol, in mana.
     pub(crate) fn has_x_symbol(&self) -> bool {

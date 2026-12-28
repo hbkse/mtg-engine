@@ -845,6 +845,60 @@ fn a_permanent_pays_for_its_own_ability() {
     assert_eq!(found(&with(vec![two(), Cost::Tap], 2)), Some(true));
 }
 
+/// Rules 601.2g-h / 602.2b / 118.3: mana is made before the ability's other
+/// costs are paid. So a permanent tapped for mana can still be sacrificed for
+/// the ability, and one gives counters for its mana, but it's neither tapped
+/// nor sacrificed for both.
+#[test]
+fn a_permanent_makes_mana_for_what_it_pays_itself() {
+    let charge = || CounterKind::Named("charge".into());
+    let mana = |mut costs: Vec<Cost>, counters: bool| {
+        if counters {
+            costs.push(Cost::RemoveCounters {
+                counter: charge(),
+                count: 1,
+            });
+        }
+        let made = ManaProduce::Fixed(vec![ManaType::Colorless; 3]);
+        Ability::mana_ability(costs, Effect::produce(made))
+    };
+    let found = |mana: Ability, costs: Vec<Cost>, effect: Effect| {
+        let relic = CardDefinition::artifact(OracleId::new("test-relic"), "Relic", "{3}")
+            .with_ability(mana)
+            .with_ability(Ability::activated(costs, vec![], effect));
+        let s = Scenario::new()
+            .permanent(P0, relic)
+            .counters(P0, &OracleId::new("test-relic"), charge(), 1)
+            .build();
+        let relic = s.find_on_battlefield_named(P0, "Relic").unwrap();
+        let action = queries::activation_action(&s, P0, relic, 1)?;
+        Some(resolve_top(&apply(&s, action, &ApplyFlags::NONE).unwrap()))
+    };
+    let three = || Cost::Mana("{3}".parse().unwrap());
+    let life = |s: Option<GameState>| s.map(|s| (s.player(P0).life, s.battlefield.len()));
+    let gain = || Effect::gain_life(1);
+    // Tapped for mana, then sacrificed.
+    let cost = vec![three(), Cost::SacrificeThis];
+    let tapped = found(mana(vec![Cost::Tap], false), cost.clone(), gain());
+    assert_eq!(life(tapped), Some((21, 0)));
+    let cost_too = vec![three(), Cost::Tap];
+    let twice = found(mana(vec![Cost::Tap], false), cost_too.clone(), gain());
+    assert_eq!(life(twice), None);
+    // Its counter for mana, then tapped.
+    let counter = found(mana(vec![], true), cost_too.clone(), gain());
+    assert_eq!(life(counter), Some((21, 1)));
+    // Sacrificed for mana: its ability still resolves (113.7a).
+    let once = || mana(vec![Cost::Tap, Cost::SacrificeThis], false);
+    assert_eq!(life(found(once(), vec![three()], gain())), Some((21, 0)));
+    assert_eq!(life(found(once(), cost, gain())), None);
+    assert_eq!(life(found(once(), cost_too, gain())), None);
+    // But that isn't offered for what would then do nothing.
+    let only_itself = Effect::seq(vec![Effect::pump_self(1, 1), Effect::Untap(Objects::This)]);
+    assert_eq!(life(found(once(), vec![three()], only_itself)), None);
+    let more = Effect::seq(vec![Effect::pump_self(1, 1), gain()]);
+    assert_eq!(life(found(once(), vec![three()], more)), Some((21, 0)));
+}
+
 /// Rules 602.2b / 605.1b: a card in the game that adds mana of its own, but
 /// none to a land's mana ability (Savage Ventmaw), doesn't get in the way of
 /// paying with many lands that each make several colors.
