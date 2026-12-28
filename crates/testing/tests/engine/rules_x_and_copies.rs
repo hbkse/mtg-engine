@@ -2920,3 +2920,50 @@ fn an_ability_kept_by_a_copy_is_kept_again_as_another_resolves() {
     let s = resolve_top(&activate_at(&s, 0, healer));
     assert_eq!(s.characteristics(shifter).unwrap().name, "Test Healer");
 }
+
+/// Rules 608.2g / 608.2n: an ability stays on the stack until it has
+/// resolved, so a spell cast while its instructions are followed can target
+/// it. It's gone once that spell would resolve, which then does nothing
+/// (608.2b).
+#[test]
+fn a_spell_cast_during_a_resolution_can_target_the_resolving_ability() {
+    let echo = CardDefinition::artifact(OracleId::new("test-echoer"), "Test Echoer", "{3}")
+        .with_ability(Ability::activated(
+            vec![Cost::Mana(ManaCost::parse("{0}").unwrap())],
+            vec![TargetSpec::object(ObjectFilter::card_in_graveyard())],
+            Effect::cast_copy_of(Objects::Target(0), true),
+        ));
+    let s = Scenario::new()
+        .permanent(P0, echo)
+        .graveyard(P0, &[BOLT_BEND, LIGHTNING_BOLT])
+        .build();
+    let echoer = s.find_on_battlefield_named(P0, "Test Echoer").unwrap();
+    let bend = s.find_in_graveyard_named(P0, "Bolt Bend").unwrap();
+    let s = activate(
+        &s,
+        P0,
+        echoer,
+        0,
+        vec![Target::Object(bend)],
+        Payment::default(),
+    )
+    .unwrap();
+    let ability = s.stack.last().unwrap().ability_id.unwrap();
+    let s = resolve_top(&s);
+    let free = || Payment {
+        alternative: Some(AlternativeCost::WithoutPayingManaCost),
+        ..Payment::default()
+    };
+
+    let cast = cast_from(&s, P0, the_copy(&s), vec![Target::Object(ability)], free())
+        .expect("the resolving ability has a single target");
+    assert_eq!(cast.stack.len(), 1, "only Bolt Bend is left on the stack");
+    let shown = &queries::stack_view(&cast, Some(P0))[0];
+    assert!(format!("{shown:?}").contains("Test Echoer"), "{shown:?}");
+    let done = resolve_top(&cast);
+    assert!(done.stack.is_empty() && done.pending.is_none());
+
+    // Nor is it there for anything cast later.
+    let declined = option(&s, P0, 0);
+    assert!(declined.resolving_ability.is_none());
+}

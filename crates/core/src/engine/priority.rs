@@ -25,12 +25,21 @@ use crate::engine::{resolve, sba, triggers, turn, zones};
 use crate::error::InvalidAction;
 use crate::ids::PlayerId;
 use crate::state::GameState;
+use crate::target::Target;
 
 /// Gives `player` priority. Rule 117.5: first, state-based actions are
 /// performed and triggered abilities are put on the stack, repeating until
 /// nothing more happens. Either of those may ask a player something (`ask`).
 pub(crate) fn give_priority(s: &mut GameState, player: PlayerId) {
     s.priority = None;
+    // Rule 608.2n: nothing is resolving any more. An ability that a spell or
+    // ability on the stack targets is remembered as it was (608.2h).
+    if let Some(entry) = s.resolving_ability.take()
+        && let Some(id) = entry.ability_id
+        && (s.stack.iter()).any(|e| e.targets.contains(&Target::Object(id)))
+    {
+        s.left_stack.push(*entry);
+    }
     // Rule 701.20a: whatever revealed a card, or let a player look at one,
     // is complete once a player would receive priority.
     crate::visibility::effects_complete(s);
@@ -90,6 +99,9 @@ pub(crate) fn pass_priority(s: &mut GameState, player: PlayerId) -> Result<(), I
             // priority meanwhile.
             s.priority = None;
             let ability = entry.ability_id;
+            // Rule 608.2n: an ability stays on the stack until it has
+            // resolved.
+            s.resolving_ability = ability.map(|_| Box::new(entry.clone()));
             resolve::resolve(s, entry);
             // Rule 701.20a: cards revealed to activate it stop being revealed.
             if let Some(id) = ability {

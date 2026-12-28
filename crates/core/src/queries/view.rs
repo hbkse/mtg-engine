@@ -184,7 +184,7 @@ pub(crate) fn object_name(state: &GameState, id: ObjectId) -> String {
         .or_else(|| state.last_known.get(&id).map(|o| &**o))
     else {
         // Rule 113.1c: an ability on the stack is an object, not a card's.
-        let ability = state.stack.iter().find(|e| e.ability_id == Some(id));
+        let ability = state.ability_known(id);
         return ability.map_or_else(|| id.to_string(), |e| super::stack::ability_label(state, e));
     };
     match (o.face_down, &o.face_down_as, o.zone) {

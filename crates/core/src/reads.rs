@@ -1527,6 +1527,7 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
         entering_with,
         last_known,
         left_stack,
+        resolving_ability,
         last_known_off_battlefield,
         history,
         until_returns,
@@ -1621,6 +1622,7 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
     });
     differ(Parts::LAST_KNOWN, &|| {
         *left_stack == b.left_stack
+            && *resolving_ability == b.resolving_ability
             && *last_known == b.last_known
             && *last_known_off_battlefield == b.last_known_off_battlefield
     });

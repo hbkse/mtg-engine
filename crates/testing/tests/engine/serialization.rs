@@ -1402,6 +1402,17 @@ fn a_state_saved_without_left_stack_still_loads() {
     assert!(loaded.left_stack.is_empty());
 }
 
+/// A state saved before it kept the ability that's resolving (rule 608.2n)
+/// loads with none.
+#[test]
+fn a_state_saved_without_a_resolving_ability_still_loads() {
+    let s = Scenario::new().battlefield(P0, &[BEAR_CUB]).build();
+    let json = serde_json::to_value(&s).unwrap();
+    assert!(json.get("resolving_ability").is_none());
+    let loaded: GameState = serde_json::from_value(json).expect("old save loads");
+    assert!(loaded.resolving_ability.is_none());
+}
+
 /// A state saved before instructions put creatures onto the battlefield
 /// attacking as one event (rule 508.4) loads with none in progress.
 #[test]

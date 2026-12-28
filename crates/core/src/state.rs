@@ -3796,7 +3796,8 @@ pub struct GameState {
     pub last_known: crate::departed::Departed,
     /// Rules 608.2h / 707.10: the stack entries (targets, modes, X and
     /// other choices) of spells that left the stack this turn other than
-    /// by resolving, and of abilities countered this turn, by their id
+    /// by resolving, and of abilities countered this turn (or resolved while
+    /// something on the stack targeted them), by their id
     /// there, so "copy that spell" / "copy that ability" still copies one
     /// countered in response; a resolving instant's or sorcery's entry until
     /// it has resolved, and after that as long as its epic ability copies it
@@ -3804,6 +3805,12 @@ pub struct GameState {
     /// never was on the stack (605.3b) but may be copied onto it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub left_stack: Vec<crate::stack::StackEntry>,
+    /// Rules 608.2g / 608.2n: the ability that's resolving, which stays on
+    /// the stack until it has, so a spell cast while its instructions are
+    /// followed can target it. Kept apart from `stack`, where whatever is
+    /// put there meanwhile goes above it, as nothing else changes it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resolving_ability: Option<Box<crate::stack::StackEntry>>,
     /// Rules 608.2h / 400.7: cards that left a graveyard, exile, the
     /// command zone or a hand this turn after leaving the battlefield earlier this
     /// turn, keyed by their id in that zone: how they last existed there.
@@ -4367,6 +4374,7 @@ impl GameState {
             entering_with: vec![],
             last_known: Default::default(),
             left_stack: vec![],
+            resolving_ability: None,
             last_known_off_battlefield: Default::default(),
             history: crate::event::History::default(),
             until_returns: vec![],
@@ -6050,6 +6058,27 @@ impl GameState {
         })
     }
 
+    /// The activated and triggered abilities on the stack, the one that's
+    /// resolving among them (rule 608.2n).
+    pub(crate) fn abilities_on_stack(&self) -> impl Iterator<Item = &crate::stack::StackEntry> {
+        self.stack
+            .iter()
+            .chain(self.resolving_ability.as_deref())
+            .filter(|e| e.ability_id.is_some())
+    }
+
+    /// The ability with this `ability_id`, on the stack or as it last existed
+    /// there (rule 608.2h), for its name.
+    pub(crate) fn ability_known(&self, id: ObjectId) -> Option<&crate::stack::StackEntry> {
+        self.ability_on_stack(id)
+            .or_else(|| (self.left_stack.iter().rev()).find(|e| e.ability_id == Some(id)))
+    }
+
+    /// The one with this `ability_id`.
+    pub(crate) fn ability_on_stack(&self, id: ObjectId) -> Option<&crate::stack::StackEntry> {
+        self.abilities_on_stack().find(|e| e.ability_id == Some(id))
+    }
+
     /// Rule 115: every legal target for `spec`, chosen by `chooser` for a
     /// spell or ability of `source` (for clients building a target picker).
     /// A fresh object id for an ability put on the stack (rule 113.2).
@@ -6176,7 +6205,7 @@ impl GameState {
             .objects
             .keys()
             .copied()
-            .chain(self.stack.iter().filter_map(|e| e.ability_id))
+            .chain(self.abilities_on_stack().filter_map(|e| e.ability_id))
             .map(Target::Object)
             .filter(|t| targets::is_legal_target(self, spec, *t, by, by_what));
         players.chain(objects).collect()
@@ -7536,8 +7565,8 @@ impl GameState {
             .get(&id)
             .map(|o| o.name_arg())
             .or_else(|| {
-                // Rule 113.1c: an ability on the stack.
-                let ability = self.stack.iter().find(|e| e.ability_id == Some(id))?;
+                // Rule 113.1c: an ability on the stack, or one that was.
+                let ability = self.ability_known(id)?;
                 Some(self.entry_name(ability))
             })
             .unwrap_or_else(|| crate::i18n::Arg::Text(format!("{id}")))

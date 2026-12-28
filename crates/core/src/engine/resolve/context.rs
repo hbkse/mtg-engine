@@ -999,8 +999,7 @@ pub(super) fn first_object(ctx: &ResolutionContext, what: &Objects) -> Option<Ob
 /// the stack or countered, as it is now or last existed.
 fn controller_of(s: &GameState, ctx: &ResolutionContext, id: ObjectId) -> Option<PlayerId> {
     s.last_known_object(id).map(|o| o.controller).or_else(|| {
-        s.stack
-            .iter()
+        s.abilities_on_stack()
             .chain(ctx.countered.iter())
             .find(|e| e.ability_id == Some(id))
             .map(|e| e.controller)

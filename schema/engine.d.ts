@@ -51,8 +51,10 @@ type GameState = {
   entering_with?: ([ObjectId, CharacteristicChanges])[];
   /** Last known information (rules 113.7a, 608.2h): objects that left the battlefield this turn, keyed by the id they got in their new zone (and their old one), spells that left the stack this turn, keyed by their id on the stack, and cards that left a graveyard, exile, the command zone or a hand this turn, keyed by their id there. */
   last_known: Departed;
-  /** Rules 608.2h / 707.10: the stack entries (targets, modes, X and other choices) of spells that left the stack this turn other than by resolving, and of abilities countered this turn, by their id there, so "copy that spell" / "copy that ability" still copies one countered in response; a resolving instant's or sorcery's entry until it has resolved, and after that as long as its epic ability copies it (702.50a). */
+  /** Rules 608.2h / 707.10: the stack entries (targets, modes, X and other choices) of spells that left the stack this turn other than by resolving, and of abilities countered this turn (or resolved while something on the stack targeted them), by their id there, so "copy that spell" / "copy that ability" still copies one countered in response; a resolving instant's or sorcery's entry until it has resolved, and after that as long as its epic ability copies it (702.50a). */
   left_stack?: StackEntry[];
+  /** Rules 608.2g / 608.2n: the ability that's resolving, which stays on the stack until it has, so a spell cast while its instructions are followed can target it. */
+  resolving_ability?: StackEntry | null;
   /** Rules 608.2h / 400.7: cards that left a graveyard, exile, the command zone or a hand this turn after leaving the battlefield earlier this turn, keyed by their id in that zone: how they last existed there. */
   last_known_off_battlefield?: Departed;
   /** Rule 700.1: the events of this turn and the previous one, which "this turn" / "last turn" texts look back at (rule 603.10). */

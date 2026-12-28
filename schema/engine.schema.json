@@ -34753,7 +34753,18 @@
           "items": {
             "$ref": "#/$defs/StackEntry"
           },
-          "description": "Rules 608.2h / 707.10: the stack entries (targets, modes, X and\nother choices) of spells that left the stack this turn other than\nby resolving, and of abilities countered this turn, by their id\nthere, so \"copy that spell\" / \"copy that ability\" still copies one\ncountered in response; a resolving instant's or sorcery's entry until\nit has resolved, and after that as long as its epic ability copies it\n(702.50a). A mana ability with {X} in its activation cost too, which\nnever was on the stack (605.3b) but may be copied onto it."
+          "description": "Rules 608.2h / 707.10: the stack entries (targets, modes, X and\nother choices) of spells that left the stack this turn other than\nby resolving, and of abilities countered this turn (or resolved while\nsomething on the stack targeted them), by their id\nthere, so \"copy that spell\" / \"copy that ability\" still copies one\ncountered in response; a resolving instant's or sorcery's entry until\nit has resolved, and after that as long as its epic ability copies it\n(702.50a). A mana ability with {X} in its activation cost too, which\nnever was on the stack (605.3b) but may be copied onto it."
+        },
+        "resolving_ability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StackEntry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Rules 608.2g / 608.2n: the ability that's resolving, which stays on\nthe stack until it has, so a spell cast while its instructions are\nfollowed can target it. Kept apart from `stack`, where whatever is\nput there meanwhile goes above it, as nothing else changes it."
         },
         "last_known_off_battlefield": {
           "$ref": "#/$defs/Departed",

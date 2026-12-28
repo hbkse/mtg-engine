@@ -69,9 +69,8 @@ fn is_crime(s: &GameState, player: PlayerId, target: Target) -> bool {
             // An activated or triggered ability on the stack an opponent
             // controls.
             None => s
-                .stack
-                .iter()
-                .any(|e| e.ability_id == Some(id) && e.controller != player),
+                .ability_on_stack(id)
+                .is_some_and(|e| e.controller != player),
         },
         Target::Unchosen => false,
     }

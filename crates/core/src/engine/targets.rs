@@ -4028,9 +4028,8 @@ pub(crate) fn on_stack_as_described(
             single_target,
             with_targets,
             targeting,
-        } => s.stack.iter().any(|e| {
-            e.ability_id == Some(id)
-                && player_matches(s, *controller, e.controller, by)
+        } => s.ability_on_stack(id).is_some_and(|e| {
+            player_matches(s, *controller, e.controller, by)
                 && (!triggered_only || e.triggered)
                 // Rule 115.1d: "target activated ability".
                 && (!activated_only || !e.triggered)
@@ -4365,7 +4364,7 @@ pub(crate) fn all_legal_targets(
         .objects
         .keys()
         .copied()
-        .chain(s.stack.iter().filter_map(|e| e.ability_id))
+        .chain(s.abilities_on_stack().filter_map(|e| e.ability_id))
         .map(Target::Object);
     players.chain(objects).filter(move |t| {
         let by = Asker::new(chooser, source).choosing(ChosenTargets::NotYet);
