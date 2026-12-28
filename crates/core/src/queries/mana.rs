@@ -10,7 +10,7 @@ use super::describe::describe_mana_ability;
 use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, ApplyFlags, GameAction, ManaSource, Payment};
 use crate::card::CardType;
-use crate::effect::{Amount, Effect, ManaProduce, Objects, Quantity};
+use crate::effect::{Amount, Condition, Effect, ManaProduce, Objects, Quantity};
 use crate::engine::casting::{
     least_mana_to_activate, mana_still_needed, objects_paid, restricted_mana, with_unpaid,
 };
@@ -21,7 +21,7 @@ use crate::engine::triggers::{
 use crate::error::InvalidAction;
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
-use crate::mana::{KeptMana, ManaSymbol, ManaType, ManaUnit, MaySpend, UnpaidMana};
+use crate::mana::{Color, KeptMana, ManaSymbol, ManaType, ManaUnit, MaySpend, UnpaidMana};
 use crate::state::GameState;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -1670,8 +1670,16 @@ fn find_counted_payment(
                         }
                         Some(made)
                     }
-                    // Each pays for one mana at most.
-                    (Some(_), Some(_)) => Some(vec![UnpaidMana::ANY]),
+                    // Each pays for one mana at most: generic mana, or
+                    // for convoke one of the creature's colors (702.51a).
+                    (Some(_), Some(KeywordPayer::Convoke(creature))) => {
+                        let creature = state.characteristics_arc(creature);
+                        let colors = creature.iter().flat_map(|c| &c.colors);
+                        let colors = colors.map(|c| ManaType::from_color(*c));
+                        let pays = colors.map(UnpaidMana::only_as);
+                        Some(vec![pays.fold(UnpaidMana::GENERIC, |all, one| all | one)])
+                    }
+                    (Some(_), Some(_)) => Some(vec![UnpaidMana::GENERIC]),
                 })
                 .collect()
         })
@@ -2327,11 +2335,17 @@ pub(super) fn in_table(state: &GameState, o: &crate::object::GameObject) -> bool
     o.card.is_token || id.is_some_and(|id| state.card_table.contains(id))
 }
 
-/// Whether the ability counts something for how much mana it adds.
+/// Whether the ability counts something, or asks how things are, for how
+/// much mana it adds.
 fn counts_for_mana(state: &GameState, m: &ManaSourceOption) -> bool {
     let abilities = state.ability_list(m.object);
-    matches!(abilities.get(m.ability), Some(Ability::Activated(a))
-        if a.effect.mana_produced().is_some() && most_mana_added(&a.effect).is_none())
+    let Some(Ability::Activated(a)) = abilities.get(m.ability) else {
+        return false;
+    };
+    matches!(a.effect, Effect::If { .. })
+        || a.effect.mana_produced().is_some_and(|mana| {
+            matches!(mana, ManaProduce::EachColorAmong(_)) || most_mana_added(&a.effect).is_none()
+        })
 }
 
 /// How much mana the abilities that count something for it make
@@ -2362,7 +2376,15 @@ impl<'a> CountedMana<'a> {
                 a.costs
                     .iter()
                     .all(|c| matches!(c, Cost::Tap | Cost::Mana(_)))
-                    && matches!(a.effect, Effect::ProduceMana { .. })
+                    && match &a.effect {
+                        Effect::If {
+                            then, otherwise, ..
+                        } => [Some(then), otherwise.as_ref()]
+                            .into_iter()
+                            .flatten()
+                            .all(|e| matches!(**e, Effect::ProduceMana { .. })),
+                        effect => matches!(effect, Effect::ProduceMana { .. }),
+                    }
             })
         };
         let quiet = sources.iter().any(|m| counts_for_mana(state, m))
@@ -2384,6 +2406,83 @@ impl<'a> CountedMana<'a> {
             tapped,
             unsure: std::cell::Cell::new(false),
         }
+    }
+
+    /// The mana `m`'s ability adds at most as `effect`, which may do one
+    /// thing or another ("If you control ..., add {C}{C}{C} instead").
+    fn either(&self, m: &ManaSourceOption, effect: &Effect) -> Option<Vec<Option<ManaType>>> {
+        /// Its parts, if nothing tapping for mana does changes any but by
+        /// what's tapped.
+        fn parts(condition: &Condition) -> Option<Vec<&Condition>> {
+            match condition {
+                Condition::All(all) => {
+                    let each: Option<Vec<_>> = all.iter().map(parts).collect();
+                    Some(each?.concat())
+                }
+                Condition::AmountAtLeast {
+                    amount:
+                        Amount::Aggregate {
+                            over: Objects::Matching(f),
+                            ..
+                        },
+                    ..
+                } if f.zone == crate::target::FilterZone::Battlefield => Some(vec![condition]),
+                _ => None,
+            }
+        }
+        let Effect::If {
+            condition,
+            then,
+            otherwise,
+        } = effect
+        else {
+            return most_mana_added(effect);
+        };
+        let o = self.state.object(m.object)?;
+        let holds = |s: &GameState, condition: &Condition| {
+            let (by, id) = (o.controller, Some(o.id));
+            crate::engine::resolve::condition_holds(s, condition, by, id, o.kicked)
+        };
+        match (&self.tapped, parts(condition)) {
+            (Some(tapped), Some(parts)) => {
+                let changes = |part: &&Condition| holds(tapped, part) != holds(self.state, part);
+                if parts.iter().any(changes) {
+                    return most_mana_added(effect);
+                }
+            }
+            _ => self.unsure.set(true),
+        }
+        let now = holds(self.state, condition);
+        match (now, otherwise) {
+            (true, _) => self.either(m, then),
+            (false, Some(otherwise)) => self.either(m, otherwise),
+            (false, None) => Some(vec![]),
+        }
+    }
+
+    /// The mana `m`'s ability makes as `mana`, one of each color among what
+    /// `filter` matches (rule 106.1a).
+    fn each_color(
+        &self,
+        m: &ManaSourceOption,
+        mana: &ManaProduce,
+        filter: &crate::target::ObjectFilter,
+    ) -> Option<Vec<Option<ManaType>>> {
+        let colors = |s: &GameState, out: &mut Vec<ManaType>| {
+            s.types_produced(mana, s.object(m.object)?, &mut vec![], out);
+            Some(())
+        };
+        let mut kinds = vec![];
+        colors(self.state, &mut kinds)?;
+        match &self.tapped {
+            Some(tapped) if filter.zone == crate::target::FilterZone::Battlefield => {
+                colors(tapped, &mut kinds)?
+            }
+            _ => self.unsure.set(true),
+        }
+        kinds.sort_unstable();
+        kinds.dedup();
+        Some(kinds.into_iter().map(Some).collect())
     }
 
     /// How much mana `m`'s ability makes as `mana`, `kind` the type chosen;
@@ -2476,8 +2575,12 @@ fn mana_made(
     let own_choice = way
         .mana_choice
         .filter(|_| !changes.iter().any(ManaChange::asks_type));
-    // (In a sequence it could count what an earlier instruction found.)
-    let counted = counted.filter(|_| matches!(a.effect, Effect::ProduceMana { .. }));
+    // (In a sequence it could count what an earlier instruction found, or be
+    // of a color chosen by one.)
+    let alone = matches!(a.effect, Effect::ProduceMana { .. });
+    let all_counted = counted;
+    let counted = counted.filter(|_| alone);
+    let object = state.object(m.object).filter(|_| alone);
     let most = |kind: ManaType| match (most_mana_added(&a.effect), produced, counted) {
         _ if with_x.is_some() => with_x.map(|n| n as usize),
         (Some(mana), ..) => Some(mana.len()),
@@ -2491,9 +2594,33 @@ fn mana_made(
         Some(ManaProduce::AnyCombination { .. }) if let Some(named) = named => {
             return Some(named.iter().copied().map(Some).collect());
         }
+        Some(mana @ ManaProduce::EachColorAmong(filter)) if let Some(counted) = counted => {
+            return counted.each_color(m, mana, filter);
+        }
+        // Rule 607.2d: no color chosen, no mana.
+        Some(ManaProduce::ChosenColor { .. })
+            if object.is_some_and(|o| o.chosen_color.is_none()) =>
+        {
+            return Some(vec![]);
+        }
+        // Rule 607.2e: what its linked ability noted.
+        Some(ManaProduce::NotedType) if let Some(o) = object => {
+            return Some(o.noted_mana.into_iter().map(Some).collect());
+        }
+        Some(ManaProduce::NotedTypeAndAmount) if let Some(o) = object => {
+            return Some(o.noted_amount.iter().copied().map(Some).collect());
+        }
+        // One thing or another ("add {C}{C}{C} instead").
+        None => {
+            return match all_counted {
+                Some(counted) => counted.either(m, &a.effect),
+                None => most_mana_added(&a.effect),
+            };
+        }
         _ => {}
     }
-    let kind = produced.and_then(|mana| type_of(mana, own_choice));
+    let chosen = object.and_then(|o| o.chosen_color);
+    let kind = produced.and_then(|mana| type_of(mana, own_choice, chosen));
     let amount = match kind {
         Some(kind) => most(kind)?,
         // Whichever it is.
@@ -2505,11 +2632,20 @@ fn mana_made(
     Some(vec![kind; amount])
 }
 
-/// The one type of the mana this makes, `choice` the type its player chose;
-/// `None` if it can be of several, or isn't known.
-fn type_of(mana: &ManaProduce, choice: Option<ManaType>) -> Option<ManaType> {
+/// The one type of the mana this makes, `choice` the type its player chose
+/// for it and `chosen` the color its source has chosen (rule 607.2d); `None`
+/// if it can be of several, or isn't known.
+fn type_of(
+    mana: &ManaProduce,
+    choice: Option<ManaType>,
+    chosen: Option<Color>,
+) -> Option<ManaType> {
     match mana {
-        ManaProduce::Choice { .. } | ManaProduce::CouldProduce { .. } => choice,
+        ManaProduce::Choice { .. }
+        | ManaProduce::CouldProduce { .. }
+        | ManaProduce::ChoiceOrChosenColor { .. }
+        | ManaProduce::CircledColors => choice,
+        ManaProduce::ChosenColor { .. } => chosen.map(ManaType::from_color),
         ManaProduce::ChoiceCounted { options, .. } => match options.as_slice() {
             [only] => Some(*only),
             _ => choice,
@@ -2523,7 +2659,12 @@ fn type_of(mana: &ManaProduce, choice: Option<ManaType>) -> Option<ManaType> {
 /// anything replaces it, if that's known; how much may not be.
 fn type_made(state: &GameState, m: &ManaSourceOption, way: &ManaWay) -> Option<ManaType> {
     match state.ability_list(m.object).get(m.ability) {
-        Some(Ability::Activated(a)) => type_of(only_mana_produced(&a.effect)?, way.mana_choice),
+        Some(Ability::Activated(a)) => {
+            let alone = matches!(a.effect, Effect::ProduceMana { .. });
+            let object = state.object(m.object).filter(|_| alone);
+            let chosen = object.and_then(|o| o.chosen_color);
+            type_of(only_mana_produced(&a.effect)?, way.mana_choice, chosen)
+        }
         _ => None,
     }
 }

@@ -1338,6 +1338,9 @@ impl UnpaidMana {
         1 << kind.index() | FOR_GENERIC
     }
 
+    /// What pays for generic mana alone (a card exiled for delve, 702.66a).
+    pub(crate) const GENERIC: MaySpend = FOR_GENERIC;
+
     /// Mana that may pay for anything.
     pub(crate) const ANY: MaySpend = MaySpend::MAX;
 

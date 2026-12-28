@@ -1637,6 +1637,115 @@ fn many_lands_and_counted_mana_of_another_type() {
     }
 }
 
+/// Whether a spell with this cost and these keywords can be cast, among
+/// fourteen different lands that each add {W} or {U} and these other
+/// permanents, with a graveyard of three cards. (Trying every set of them
+/// would take minutes.)
+fn among_many_lands(cost: &str, keywords: &[Keyword], others: &[CardDefinition]) -> bool {
+    let spell = CardDefinition::sorcery(OracleId::new("test-hymn"), "Hymn", cost)
+        .with_keywords(keywords)
+        .spell(vec![], Effect::gain_life(3));
+    let mut s = Scenario::new().card_in_hand(P0, spell);
+    for i in 0..14 {
+        let types = [ManaType::White, ManaType::Blue];
+        s = s.permanent(P0, land_for(i, &types, false));
+    }
+    for other in others {
+        s = s.permanent(P0, other.clone());
+    }
+    let s = s.graveyard(P0, &[MOUNTAIN; 3]).build();
+    queries::can_cast(&s, s.player(P0).hand[0], false, None)
+}
+
+/// Rules 702.51a / 702.66a / 702.126a: a card exiled for delve and an
+/// artifact tapped for improvise pay for generic mana, and a creature tapped
+/// for convoke for that or a mana of its color, so none of them is tried
+/// among many lands for a color they lack.
+#[test]
+fn many_lands_and_what_pays_in_place_of_mana() {
+    let of = |name: &str, color: Color| {
+        let mut elf = CardDefinition::creature_token(name, &[color], &["Elf"], 1, 1);
+        elf.name = name.into();
+        elf
+    };
+    let creatures = [of("One", Color::Green), of("Another", Color::Black)];
+    let rocks = ["Rock", "Stone", "Pebble"]
+        .map(|name| CardDefinition::artifact(OracleId::new(name), name, "{1}"));
+    use Keyword::{Convoke, Delve, Improvise};
+    let pays = |cost: &str, keyword: Keyword| {
+        let others = match keyword {
+            Convoke => &creatures[..],
+            Improvise => &rocks[..],
+            _ => &[],
+        };
+        among_many_lands(cost, &[keyword], others)
+    };
+    for (cost, keyword, paid) in [
+        ("{15}{W}{U}", Delve, true),
+        ("{16}{W}{U}", Delve, false),
+        ("{5}{B}", Delve, false),
+        ("{15}{W}{U}", Improvise, true),
+        ("{5}{B}", Improvise, false),
+        ("{12}{W}{U}{B}{G}", Convoke, true),
+        ("{5}{B}{G}", Convoke, true),
+        ("{5}{B}{B}", Convoke, false),
+        ("{5}{R}", Convoke, false),
+    ] {
+        assert_eq!(pays(cost, keyword), paid, "{cost} with {keyword:?}");
+    }
+}
+
+/// Rules 106.1 / 607.2d: an ability that adds one thing or another, or mana
+/// of its source's chosen color, or one of each color among some permanents,
+/// makes only mana of the types that could be.
+#[test]
+fn many_lands_and_mana_the_board_settles() {
+    let land = |name: &str, costs: Vec<Cost>, effect: Effect| {
+        CardDefinition::land(OracleId::new(name), name)
+            .with_ability(Ability::mana_ability(costs, effect))
+    };
+    let colorless = |n: usize| Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless; n]));
+    let mine = land(
+        "Test Mine",
+        vec![Cost::Tap],
+        Effect::if_else(
+            Condition::AmountAtLeast {
+                amount: Amount::Aggregate {
+                    over: Objects::Matching(ObjectFilter::permanent().subtype("Tower")),
+                    what: Aggregate::Count,
+                },
+                n: 1,
+            },
+            colorless(3),
+            colorless(1),
+        ),
+    );
+    // No color was chosen as it entered.
+    let unchosen = land(
+        "Test Haven",
+        vec![Cost::Tap],
+        Effect::produce(ManaProduce::ChosenColor { count: 1.into() }),
+    );
+    let vista = land(
+        "Test Vista",
+        vec![Cost::Mana("{1}".parse().unwrap()), Cost::Tap],
+        Effect::produce(ManaProduce::EachColorAmong(
+            ObjectFilter::permanent().with_type(CardType::Creature),
+        )),
+    );
+    let elf = CardDefinition::creature_token("Elf", &[Color::Green, Color::Black], &["Elf"], 1, 1);
+    let others = [mine, unchosen, vista, elf];
+    for (cost, paid) in [
+        ("{C}{W}{U}", true),
+        ("{5}{G}{B}", true),
+        ("{5}{R}", false),
+        ("{5}{G}{G}", false),
+        ("{5}{C}{C}", false),
+    ] {
+        assert_eq!(among_many_lands(cost, &[], &others), paid, "{cost}");
+    }
+}
+
 /// Lands that do something besides adding mana ("This land deals 2 damage to
 /// you") make mana of the types they say: many of them are found at once not
 /// to pay for another.
