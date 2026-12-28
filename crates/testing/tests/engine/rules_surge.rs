@@ -99,3 +99,19 @@ fn rule_702_117a_a_spell_still_on_the_stack_counts() {
     let card = s.find_in_hand_named(P0, "Surger").unwrap();
     assert!(cast_from(&s, P0, card, vec![Target::Player(P1)], surge()).is_ok());
 }
+
+/// Rules 702.117a / 118.9: the surge cost is offered only once another spell
+/// has been cast this turn.
+#[test]
+fn the_surge_cost_is_offered_only_when_it_can_be_paid() {
+    let s = position();
+    let offered = |s: &GameState| {
+        let card = s.find_in_hand_named(P0, "Surger").unwrap();
+        queries::cast_info(s, card, false).unwrap().alternative
+    };
+    assert_eq!(offered(&s), None);
+    let spark = s.find_in_hand_named(P0, "Spark").unwrap();
+    let on = vec![Target::Player(P1)];
+    let s = cast_from(&s, P0, spark, on, Payment::from_pool()).unwrap();
+    assert_eq!(offered(&s).as_deref(), Some("{R}"));
+}

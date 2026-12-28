@@ -117,8 +117,9 @@ fn rule_702_76a_source_judged_as_it_dealt_the_damage() {
 }
 
 /// Rules 610.5 / 702.76a: "Dinosaur spells you cast have prowl {2}{R}": the
-/// query for casting one offers the cost, and a changeling spell, which is
-/// every creature type (702.73a), has it too.
+/// query for casting one offers the cost once a Dinosaur has dealt combat
+/// damage to a player, and a changeling spell, which is every creature type
+/// (702.73a), has it too.
 #[test]
 fn granted_prowl_is_offered() {
     let granter = CardDefinition::enchantment(OracleId::new("test-hunt"), "Test Hunt", "{0}")
@@ -131,16 +132,30 @@ fn granted_prowl_is_offered() {
     };
     let s = Scenario::new()
         .permanent(P0, granter)
+        .permanent(P0, creature("test-rex", "Rex", &["Dinosaur"]))
         .card_in_hand(P0, spell("Raptor", &["Dinosaur"]))
         .card_in_hand(P0, spell("Ox", &["Ox"]))
         .card_in_hand(
             P0,
             spell("Shifter", &[]).with_keywords(&[Keyword::Changeling]),
         )
+        .unknown_library(P1, 5)
         .build();
-    for (name, offered) in [("Raptor", true), ("Ox", false), ("Shifter", true)] {
+    let offers = |s: &GameState, name: &str| {
         let card = s.find_in_hand_named(P0, name).unwrap();
-        let info = mtg_engine::queries::cast_info(&s, card, false).unwrap();
-        assert_eq!(info.alternative.as_deref(), offered.then_some("{2}{R}"));
+        let info = mtg_engine::queries::cast_info(s, card, false).unwrap();
+        info.alternative
+    };
+    assert_eq!(offers(&s, "Raptor"), None, "no damage yet");
+    let s = at_declare_attackers(&s);
+    let rex = s.find_on_battlefield_named(P0, "Rex").unwrap();
+    let s = attack(&s, P0, &[rex], P1);
+    let s = advance_until(&s, |s| s.turn.step == Step::PostcombatMain);
+    for (name, offered) in [("Raptor", true), ("Ox", false), ("Shifter", true)] {
+        assert_eq!(
+            offers(&s, name).as_deref(),
+            offered.then_some("{2}{R}"),
+            "{name}"
+        );
     }
 }

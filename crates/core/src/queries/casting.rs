@@ -1828,7 +1828,9 @@ pub struct CastInfo {
     pub flashback: Option<String>,
     /// A printed alternative cost (`AlternativeCost::Printed`) that is mana
     /// alone; one with other parts ("exile a blue card from your hand") is
-    /// among `keyword_costs`, with what they ask for.
+    /// among `keyword_costs`, with what they ask for. Only while its
+    /// condition holds (rule 118.9: "if you've cast another spell this
+    /// turn").
     pub alternative: Option<String>,
     /// Rules 118.9 / 601.2h: for `alternative`, the only sources whose mana
     /// may pay it ("spend only mana produced by Treasures to cast it this
@@ -2819,13 +2821,20 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     // it's cast, granted ones too ("Dinosaur spells you cast have prowl
     // {2}{R}"). With parts that aren't mana, it's one of the
     // `keyword_costs`, which ask for them (`keyword_cost_options`).
+    let by = caster(state, id);
     if let Some((cost, mana_from)) = as_cast.iter().find_map(|a| match a {
         Ability::AlternativeCost {
             cost,
             spend_only_mana_from,
             additional,
-            ..
-        } if additional.is_empty() => Some((cost, spend_only_mana_from)),
+            condition,
+        } if additional.is_empty()
+            && condition.as_ref().is_none_or(|c| {
+                crate::engine::resolve::condition_holds(state, c, by, Some(id), false)
+            }) =>
+        {
+            Some((cost, spend_only_mana_from))
+        }
         _ => None,
     }) {
         info.alternative = Some(cost.to_string());
