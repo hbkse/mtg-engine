@@ -7353,6 +7353,10 @@ fn activate_ability_through(
             reason: crate::i18n::msg!("errors-cant-tap-to-pay", object = id.to_string()),
         });
     }
+    // Rules 400.7 / 400.7j: a source that paid for one of those mana
+    // abilities is a new object to this one, which finds only what its own
+    // cost moves.
+    let left = s.object(source).is_none();
     history::new_group(s);
     for c in tap {
         status::tap(s, c);
@@ -7459,7 +7463,10 @@ fn activate_ability_through(
     let paid = sacrificed_for_cost.clone();
     let entry = |s: &GameState, ability: ActivatedAbility, id: ObjectId| StackEntry {
         source_transformations: s.object(source).map(|o| o.transformations),
-        source_found: s.current_id(source),
+        source_found: match left {
+            true => Some(source),
+            false => s.current_id(source),
+        },
         granted_by: ability.granted_by,
         controller: player,
         source: StackSource::Ability {

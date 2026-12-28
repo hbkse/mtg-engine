@@ -899,6 +899,47 @@ fn an_ability_finds_the_card_its_cost_moved() {
     assert!(s.find_in_hand_named(P0, "Fodder").is_some());
 }
 
+/// Rules 400.7 / 400.7j: what an ability finds is what its own cost moved,
+/// not what the cost of a mana ability activated for it did: a creature
+/// sacrificed for the mana that pays for "{1}: Return this creature to its
+/// owner's hand" is a new object in the graveyard, and stays there.
+#[test]
+fn an_ability_does_not_find_its_source_sacrificed_for_its_mana() {
+    let altar =
+        CardDefinition::artifact(id("Altar"), "Altar", "{0}").with_ability(Ability::mana_ability(
+            vec![Cost::SacrificeMatching(ObjectFilter::creature())],
+            Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless])),
+        ));
+    let homing = creature("Homing", 2, 2).with_ability(
+        Ability::activated(
+            vec![Cost::Mana(ManaCost::parse("{1}").unwrap())],
+            vec![],
+            Effect::ReturnToHand(Objects::This),
+        )
+        .with_text("{1}: Return this creature to its owner's hand."),
+    );
+    let s = Scenario::new()
+        .permanent(P0, altar)
+        .permanent(P0, homing)
+        .mana(P0, ManaType::Colorless, 1)
+        .build();
+    let homing = bf(&s, P0, "Homing");
+    // With other mana, it's returned.
+    let returned = activate(&s, P0, homing, 0, vec![], Payment::default()).unwrap();
+    let returned = resolve_top(&returned);
+    assert!(returned.find_in_hand_named(P0, "Homing").is_some());
+    let mut source = ManaSource::new(bf(&s, P0, "Altar"), 0, None);
+    source.costs = vec![AdditionalCost::Sacrifice(homing)];
+    let paid = Payment {
+        mana_sources: vec![source],
+        ..Payment::default()
+    };
+    let s = activate(&s, P0, homing, 0, vec![], paid).unwrap();
+    assert!(s.find_in_graveyard_named(P0, "Homing").is_some());
+    let s = resolve_top(&s);
+    assert!(s.find_in_graveyard_named(P0, "Homing").is_some());
+}
+
 // ----- 603.6a/b/d: enters triggers judge the event after it -----------------
 
 /// "Whenever a creature with power 3 or greater you control enters, you
