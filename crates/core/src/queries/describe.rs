@@ -9,7 +9,9 @@
 
 use std::cell::Cell;
 
-use crate::ability::{Ability, ActivatedAbility, Cost, Keyword, Restriction, StaticAbility};
+use crate::ability::{
+    Ability, ActivatedAbility, Cost, Keyword, KeywordAbility, Restriction, StaticAbility,
+};
 use crate::card::{CardType, Supertype};
 use crate::effect::{
     Amount, DamageTo, DoorChange, Effect, EntersAttachedTo, ManaProduce, Objects, PlayerRef,
@@ -93,6 +95,52 @@ pub fn keyword_name(k: &Keyword) -> String {
         Keyword::Partner => tr!("keyword-partner"),
         Keyword::ChooseABackground => tr!("keyword-choose-a-background"),
         Keyword::DoctorsCompanion => tr!("keyword-doctors-companion"),
+    }
+}
+
+/// The same for the keyword abilities a filter asks for by `KeywordAbility`
+/// ("disguise", "level up").
+fn keyword_ability_name(k: KeywordAbility) -> String {
+    match k {
+        KeywordAbility::Flashback => tr!("keyword-flashback"),
+        KeywordAbility::Warp => tr!("keyword-warp"),
+        KeywordAbility::Disguise => tr!("keyword-disguise"),
+        KeywordAbility::Unearth => tr!("keyword-unearth"),
+        KeywordAbility::Encore => tr!("keyword-encore"),
+        KeywordAbility::Foretell => tr!("keyword-foretell"),
+        KeywordAbility::Disturb => tr!("keyword-disturb"),
+        KeywordAbility::Evoke => tr!("keyword-evoke"),
+        KeywordAbility::Mutate => tr!("keyword-mutate"),
+        KeywordAbility::Kicker => tr!("keyword-kicker"),
+        KeywordAbility::Cascade => tr!("keyword-cascade"),
+        KeywordAbility::Skulk => tr!("keyword-skulk"),
+        KeywordAbility::Escape => tr!("keyword-escape"),
+        KeywordAbility::Cycling => tr!("keyword-cycling"),
+        KeywordAbility::Equip => tr!("keyword-equip"),
+        KeywordAbility::Embalm => tr!("keyword-embalm"),
+        KeywordAbility::Eternalize => tr!("keyword-eternalize"),
+        KeywordAbility::Awaken => tr!("keyword-awaken"),
+        KeywordAbility::Soulbond => tr!("keyword-soulbond"),
+        KeywordAbility::Suspend => tr!("keyword-suspend"),
+        KeywordAbility::UmbraArmor => tr!("keyword-umbra-armor"),
+        KeywordAbility::Flanking => tr!("keyword-flanking"),
+        KeywordAbility::Rampage => tr!("keyword-rampage"),
+        KeywordAbility::Morph => tr!("keyword-morph"),
+        KeywordAbility::Frenzy => tr!("keyword-frenzy"),
+        KeywordAbility::Poisonous => tr!("keyword-poisonous"),
+        KeywordAbility::Absorb => tr!("keyword-absorb"),
+        KeywordAbility::Landwalk => tr!("keyword-landwalk"),
+        KeywordAbility::BandsWithOther => tr!("keyword-bands-with-other"),
+        KeywordAbility::LevelUp => tr!("keyword-level-up"),
+        KeywordAbility::Madness => tr!("keyword-madness"),
+        KeywordAbility::Fading => tr!("keyword-fading"),
+        KeywordAbility::Vanishing => tr!("keyword-vanishing"),
+        KeywordAbility::Modular => tr!("keyword-modular"),
+        KeywordAbility::CumulativeUpkeep => tr!("keyword-cumulative-upkeep"),
+        KeywordAbility::PowerUp => tr!("keyword-power-up"),
+        KeywordAbility::Freerunning => tr!("keyword-freerunning"),
+        KeywordAbility::Ward => tr!("keyword-ward"),
+        KeywordAbility::Protection => tr!("keyword-protection"),
     }
 }
 
@@ -765,8 +813,21 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             _ => p.clone(),
         })
         .collect();
+    // Rule 702.62b: a card in exile with suspend and a time counter on it is
+    // "suspended".
+    let said_suspended = [
+        P::WithKeywordAbility(KeywordAbility::Suspend),
+        P::Counter(CounterKind::time()),
+    ];
+    let suspended = f.zone == FilterZone::Exile && said_suspended.iter().all(|p| f.has(p));
+    if suspended {
+        other.push(Modifier::Message("filter-suspended"));
+    }
     unsaid |= excepted_unsaid;
-    for p in &predicates {
+    for p in predicates
+        .iter()
+        .filter(|p| !(suspended && said_suspended.contains(p)))
+    {
         match p {
             // Said by the zone's words ("in your graveyard").
             P::Owner(_) | P::Controller(_) if zone_owner.is_some() => {}
@@ -778,6 +839,12 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
                 )),
                 P::Keyword(k) => {
                     let k = keyword_name(k);
+                    without_kw.push(Box::new(move |noun| {
+                        tr!("filter-without", noun = noun, keyword = k.clone())
+                    }))
+                }
+                P::WithKeywordAbility(k) => {
+                    let k = keyword_ability_name(*k);
                     without_kw.push(Box::new(move |noun| {
                         tr!("filter-without", noun = noun, keyword = k.clone())
                     }))
@@ -890,6 +957,12 @@ fn filter_phrase_said(f: &ObjectFilter, how: Phrase) -> (bool, String, bool) {
             P::Type(ts) => types.push(ts.clone()),
             P::Keyword(k) => {
                 let k = keyword_name(k);
+                after.push(Box::new(move |noun| {
+                    tr!("filter-with", noun = noun, keyword = k.clone())
+                }))
+            }
+            P::WithKeywordAbility(k) => {
+                let k = keyword_ability_name(*k);
                 after.push(Box::new(move |noun| {
                     tr!("filter-with", noun = noun, keyword = k.clone())
                 }))
@@ -1452,6 +1525,7 @@ fn excepted_quality(f: &ObjectFilter, alts: &[ObjectFilter]) -> Option<Predicate
             | P::Color(_)
             | P::Token
             | P::Keyword(_)
+            | P::WithKeywordAbility(_)
             | P::Source(SourceRelation::Itself)
             | P::Controller(ControllerFilter::You)
             | P::Owner(ControllerFilter::You)

@@ -326,6 +326,49 @@ fn target_descriptions_say_what_a_filter_excepts() {
     );
 }
 
+/// Rule 702.1: a filter that asks for a keyword ability, or for its absence,
+/// says so, whichever ability it is ("face-up creatures you control with
+/// disguise"): a prompt never offers fewer objects than its words name.
+#[test]
+fn target_descriptions_name_the_keyword_ability_asked_for() {
+    use mtg_engine::queries::describe::{describe_filter_plural, describe_spec};
+    assert_eq!(
+        describe_filter_plural(
+            &ObjectFilter::creature()
+                .you_control()
+                .face_down(false)
+                .with_keyword_ability(KeywordAbility::Disguise, true)
+        ),
+        "face-up creatures you control with disguise"
+    );
+    let target = |keyword, with| {
+        describe_spec(
+            &TargetSpec::object(ObjectFilter::creature().with_keyword_ability(keyword, with)),
+            None,
+        )
+    };
+    assert_eq!(
+        target(KeywordAbility::Flanking, false),
+        "target creature without flanking"
+    );
+    assert_eq!(
+        target(KeywordAbility::LevelUp, true),
+        "target creature with level up"
+    );
+    assert_eq!(
+        target(KeywordAbility::CumulativeUpkeep, false),
+        "target creature without cumulative upkeep"
+    );
+    assert_eq!(
+        describe_filter_plural(
+            &ObjectFilter::in_zone(FilterZone::Graveyard)
+                .you_control()
+                .with_keyword_ability(KeywordAbility::Flashback, true)
+        ),
+        "cards in your graveyard with flashback"
+    );
+}
+
 /// The guard itself: Debug output is caught, words pass.
 #[test]
 fn the_guard_tells_debug_output_from_words() {
