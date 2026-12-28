@@ -1941,3 +1941,110 @@ fn the_next_spell_of_the_chosen_type_after_its_source_left() {
     let cub = s.find_in_hand(P0, &BEAR_CUB).unwrap();
     cast_from(&s, P0, cub, vec![], Payment::tap(&sources(&FOREST))).expect("the chosen type");
 }
+
+/// Rules 601.2a / 601.2g-h: a card is on the stack before any of its costs
+/// are paid, so nothing a cost does finds it where it was cast from: not
+/// what returns the card as a permanent leaves ("until this creature leaves
+/// the battlefield"), nor a mill of the library it was on top of.
+#[test]
+fn a_cost_doesnt_move_the_card_being_cast_from_where_it_was() {
+    let altar = || {
+        CardDefinition::artifact(OracleId::new("test-altar"), "Altar", "{0}").with_ability(
+            Ability::mana_ability(
+                vec![Cost::SacrificeMatching(
+                    ObjectFilter::creature().you_control(),
+                )],
+                Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless])),
+            ),
+        )
+    };
+    let paid_by = |source: ObjectId, costs: Vec<AdditionalCost>| Payment {
+        mana_sources: vec![ManaSource::new(source, 0, None).paying(costs)],
+        ..Payment::default()
+    };
+    let body = |id: &'static str, name: &'static str| {
+        CardDefinition::creature(OracleId::new(id), name, "{1}", &["Human"], 2, 2)
+    };
+
+    // Exiled until its captor leaves, and castable while exiled.
+    let captor = body("test-captor", "Captor").with_ability(Ability::triggered(
+        Trigger::this_enters(),
+        vec![TargetSpec::creature()],
+        Effect::seq(vec![
+            Effect::Exile {
+                what: Objects::Target(0),
+                until_source_leaves: true,
+            }
+            .named("exiled"),
+            Effect::MayPlay {
+                what: Objects::named("exiled"),
+                choose: None,
+                until: PlayUntil::WhileExiled,
+                free: false,
+                cast_only: true,
+                terms: PlayTerms::default(),
+            },
+        ]),
+    ));
+    let s = Scenario::new()
+        .permanent(P0, altar())
+        .permanent(P1, body("test-captive", "Captive"))
+        .card_in_hand(P0, captor)
+        .mana(P0, ManaType::Colorless, 1)
+        .build();
+    let captive = s.find_on_battlefield_named(P1, "Captive").unwrap();
+    let card = s.find_in_hand_named(P0, "Captor").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::from_pool()).unwrap());
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(captive)]));
+    let captor = s.find_on_battlefield_named(P0, "Captor").unwrap();
+    let altar_there = s.find_on_battlefield_named(P0, "Altar").unwrap();
+    let exiled = s.exile[0];
+    let payment = paid_by(altar_there, vec![AdditionalCost::Sacrifice(captor)]);
+    let s = cast_from(&s, P0, exiled, vec![], payment).unwrap();
+    assert!(s.object(captor).is_none(), "sacrificed");
+    assert!(s.exile.is_empty());
+    assert_eq!(s.stack.len(), 1);
+    let s = resolve_top(&s);
+    assert!(s.find_on_battlefield_named(P0, "Captive").is_some());
+    assert!(s.find_on_battlefield_named(P1, "Captive").is_none());
+
+    // Cast from the top of the library: the card under it is milled.
+    let sight = CardDefinition::enchantment(OracleId::new("test-sight"), "Sight", "{0}")
+        .with_ability(Ability::Static(StaticAbility::MayPlay {
+            exiled_instead_of_graveyard: false,
+            filter: ObjectFilter::card_in_library()
+                .you_control()
+                .top_of_library(),
+            cast_only: false,
+            free: false,
+            once_per_type: false,
+            condition: None,
+            additional_costs: vec![],
+            life_for_mana_value: false,
+        }));
+    let mill = CardDefinition::artifact(OracleId::new("test-mill"), "Mill", "{0}").with_ability(
+        Ability::mana_ability(
+            vec![Cost::Mill(1)],
+            Effect::produce(ManaProduce::Fixed(vec![ManaType::Colorless])),
+        ),
+    );
+    let s = Scenario::new()
+        .permanent(P0, sight)
+        .permanent(P0, mill)
+        .card_in_library(P0, body("test-first", "First"))
+        .card_in_library(P0, body("test-second", "Second"))
+        .library(P0, &[FOREST])
+        .build();
+    let mill = s.find_on_battlefield_named(P0, "Mill").unwrap();
+    let top = s.player(P0).library[0];
+    let (first, second) = (
+        s.object(top).unwrap().card.name.clone(),
+        s.object(s.player(P0).library[1]).unwrap().card.name.clone(),
+    );
+    let s = cast_from(&s, P0, top, vec![], paid_by(mill, vec![])).unwrap();
+    let milled = s.player(P0).graveyard[0];
+    assert_eq!(s.object(milled).unwrap().card.name, second);
+    assert_eq!(s.player(P0).library.len(), 1);
+    let s = resolve_top(&s);
+    assert!(s.find_on_battlefield_named(P0, &first).is_some());
+}

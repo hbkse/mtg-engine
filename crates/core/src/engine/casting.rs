@@ -6142,6 +6142,7 @@ pub(crate) fn cast_spell(
     let payment = own_payment.as_deref().unwrap_or(payment);
     // Rule 601.2a: the spell is on the stack as its costs are paid; rule
     // 601.2g: mana abilities are activated before the costs are paid.
+    zones::begin_to_pay_for(s, card);
     activate_mana_sources_on_stack(s, player, payment)?;
     tap_to_pay::check_named_objects(s, player, payment)?;
     crate::mechanics::declared_costs(s, player, card, &as_cast, payment, x)?;
@@ -6293,7 +6294,7 @@ pub(crate) fn cast_spell(
     let from_graveyard = matches!(from_zone, Zone::Graveyard(_));
     // Rules 601.2a / 603.2c: moving to the stack is its own event.
     history::new_group(s);
-    let spell = zones::move_object(s, card, Zone::Stack).expect("card exists");
+    let spell = zones::paid_for(s, card).expect("card exists");
     crate::visibility::became_spell(s, card, spell);
     // Rules 716.3b / 721.3b: an Adventure or Omen spell has only the inset
     // spell's characteristics.

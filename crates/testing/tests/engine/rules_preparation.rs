@@ -200,3 +200,57 @@ fn a_countered_prepared_copy_keeps_its_last_known_mana_spent() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P0).life, 23, "one mana was spent on it");
 }
+
+/// Rules 723.3c / 601.2a: the copy of a prepare spell is on the stack before
+/// its costs are paid, so it's cast even as they give up the permanent it's
+/// a copy from: sacrificed for its casualty (702.153a), or for mana.
+#[test]
+fn a_prepared_permanent_can_be_given_up_to_cast_its_spell() {
+    let altar = CardDefinition::artifact(OracleId::new("test-altar"), "Altar", "{0}").with_ability(
+        Ability::mana_ability(
+            vec![Cost::SacrificeMatching(
+                ObjectFilter::creature().you_control(),
+            )],
+            Effect::produce(ManaProduce::Fixed(vec![ManaType::Black])),
+        ),
+    );
+    let s = Scenario::new()
+        .battlefield(
+            P0,
+            &[
+                SILVERQUILL_THE_DISPUTANT,
+                BLOODLINE_RECOLLECTOR_ANCESTRAL_CRAVING,
+            ],
+        )
+        .permanent(P0, altar)
+        .unknown_library(P1, 7)
+        .prepared(P0, &BLOODLINE_RECOLLECTOR_ANCESTRAL_CRAVING)
+        .mana(P0, ManaType::Black, 1)
+        .build();
+    let rec = s
+        .find_on_battlefield(P0, &BLOODLINE_RECOLLECTOR_ANCESTRAL_CRAVING)
+        .unwrap();
+    let altar = s.find_on_battlefield_named(P0, "Altar").unwrap();
+    let casualty = Payment {
+        additional: vec![AdditionalCost::Casualty(rec)],
+        ..Payment::from_pool()
+    };
+    let mana = Payment {
+        mana_sources: vec![
+            ManaSource::new(altar, 0, None).paying(vec![AdditionalCost::Sacrifice(rec)]),
+        ],
+        ..Payment::default()
+    };
+    for (payment, on_stack) in [(casualty, 2_i32), (mana, 1)] {
+        let s = cast_prepared(&s, P0, rec, vec![Target::Player(P1)], payment).unwrap();
+        assert!(s.object(rec).is_none(), "sacrificed");
+        assert!(s.exile.is_empty(), "the copy is on the stack");
+        assert_eq!(i32::try_from(s.stack.len()).unwrap(), on_stack);
+        let mut s = resolve_stack(&s);
+        if s.pending.is_some() {
+            // The casualty copy's targets.
+            s = resolve_stack(&choose_targets(&s, P0, vec![Target::Player(P1)]));
+        }
+        assert_eq!(s.player(P1).life, 20 - 3 * on_stack, "the copy resolves");
+    }
+}

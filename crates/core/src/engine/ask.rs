@@ -76,6 +76,7 @@ fn as_shown(s: &GameState) -> GameState {
         asked_by: s.resolving.clone().map(Box::new),
         resolving: None,
         casting_targets: None,
+        paid_for: None,
         playing_by: None,
         crafting: None,
         sacrificing: None,

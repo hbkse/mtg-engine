@@ -269,6 +269,28 @@ fn order_its_cards(
     (there.len() > 1).then_some(there)
 }
 
+/// Rules 601.2a / 601.2g-h: `card`'s costs are about to be paid. It's on the
+/// stack by then, so until `paid_for` nothing finds it in the zone it's cast
+/// from: a mill takes the card under it, and what would return or remove it
+/// doesn't.
+pub(crate) fn begin_to_pay_for(s: &mut GameState, card: ObjectId) {
+    if let Some(from) = s.object(card).map(|o| o.zone) {
+        let top_of_library =
+            matches!(from, Zone::Library(p) if s.player(p).library.first() == Some(&card));
+        remove_from_zone_list(s, card, from);
+        s.paid_for = Some(crate::state::PaidFor {
+            card,
+            top_of_library,
+        });
+    }
+}
+
+/// Rule 601.2a: `card`, its costs paid, becomes a spell.
+pub(crate) fn paid_for(s: &mut GameState, card: ObjectId) -> Option<ObjectId> {
+    s.paid_for = None;
+    move_object(s, card, Zone::Stack)
+}
+
 #[allow(clippy::too_many_arguments)]
 fn move_object_inner(
     s: &mut GameState,
@@ -280,6 +302,10 @@ fn move_object_inner(
     attach_to: Option<Target>,
     face_down: bool,
 ) -> Option<ObjectId> {
+    // Rule 601.2a: a card whose costs are being paid is on the stack.
+    if s.paid_for.is_some_and(|p| p.card == id) {
+        return None;
+    }
     // Rule 614.17d: "can't enter the battlefield" stops the move.
     if to == Zone::Battlefield && s.cant_enter_battlefield(id) {
         s.log(msg!("log-cant-enter", card = s.name_arg(id)));
@@ -7554,6 +7580,10 @@ pub(crate) fn return_unplayed_outside(s: &mut GameState) {
 
 /// Removes an object from the game entirely (tokens, rule 704.5d).
 pub(crate) fn remove_object(s: &mut GameState, id: ObjectId) {
+    // Rule 601.2a: a copy whose costs are being paid is on the stack.
+    if s.paid_for.is_some_and(|p| p.card == id) {
+        return;
+    }
     if let Some(obj) = s.objects.remove(&id) {
         remove_from_zone_list(s, id, obj.zone);
         if obj.zone == Zone::Battlefield {

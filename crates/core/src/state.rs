@@ -2259,6 +2259,16 @@ pub struct PlayingBy {
     pub source: ObjectId,
 }
 
+/// Rules 601.2a / 601.2g-h: a card whose costs are being paid
+/// (`GameState::paid_for`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PaidFor {
+    pub card: ObjectId,
+    /// It's being cast from the top of a library: what lets its caster "cast
+    /// spells from the top of your library" goes on speaking of it.
+    pub top_of_library: bool,
+}
+
 /// What a `StaticAbility::MayPlay` allows for a particular card right now.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StaticPlay {
@@ -3885,6 +3895,15 @@ pub struct GameState {
     #[schemars(skip)]
     #[doc(hidden)]
     pub casting_targets: Option<(ObjectId, Vec<Target>)>,
+    /// Rules 601.2a / 601.2g-h: the card being cast, while its costs are
+    /// paid: it's on the stack by then, so it's in no zone's list and nothing
+    /// moves it (`zones::begin_to_pay_for`). Its object keeps the zone it's
+    /// cast from until they're paid. `None` otherwise, so always outside an
+    /// `apply` call.
+    #[serde(skip)]
+    #[schemars(skip)]
+    #[doc(hidden)]
+    pub paid_for: Option<PaidFor>,
     /// Rule 601.3: the permission a card is being played by, when its player
     /// named it (`CastSpell::permission`); `None` otherwise, so always
     /// outside an `apply` call or a client's question about playing it.
@@ -4391,6 +4410,7 @@ impl GameState {
             replacement_order: vec![],
             resolving: None,
             casting_targets: None,
+            paid_for: None,
             playing_by: None,
             crafting: None,
             sacrificing: None,
@@ -5561,7 +5581,7 @@ impl GameState {
                 self.active_statics(src).iter().any(|st| {
                     matches!(st, StaticAbility::AnyManaForSpells { spells }
                     if (src.controller == player || spells.is_for_any_player())
-                        && targets::matches_ignoring_zone(self, spells, card, Asker::new(player, Some(src.id))))
+                        && targets::matches_paid_for(self, spells, card, Asker::new(player, Some(src.id))))
                 })
             })
     }
@@ -5573,7 +5593,7 @@ impl GameState {
             self.active_statics(src).iter().any(|st| {
                 matches!(st, StaticAbility::AnyColorForSpells { spells }
                 if (src.controller == player || spells.is_for_any_player())
-                    && targets::matches_ignoring_zone(self, spells, card, Asker::new(player, Some(src.id))))
+                    && targets::matches_paid_for(self, spells, card, Asker::new(player, Some(src.id))))
             })
         })
     }

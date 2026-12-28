@@ -1704,7 +1704,12 @@ fn eval(p: &Predicate, x: &Probe) -> Option<bool> {
         P::EnteredZoneThisTurn => x.status()?.zone_entered_turn == s.turn.number,
         P::TopOfLibrary => {
             let obj = x.now()?;
-            matches!(obj.zone, Zone::Library(p) if s.player(p).library.first() == Some(&id))
+            match s.paid_for {
+                // Rule 601.2a: being cast from there.
+                Some(paid) if paid.card == id && x.casting_from.is_some() => paid.top_of_library,
+                _ => matches!(obj.zone, Zone::Library(p)
+                    if s.player(p).library.first() == Some(&id)),
+            }
         }
         // Rule 401.1: the last card of the library.
         P::BottomOfLibrary => {
@@ -2505,6 +2510,18 @@ pub(crate) fn object_matches(
     id: ObjectId,
     by: Asker,
 ) -> bool {
+    object_matches_cast_from(s, filter, id, by, None)
+}
+
+/// `object_matches`, `casting_from` being the zone the object is being cast
+/// from, if it is.
+fn object_matches_cast_from(
+    s: &GameState,
+    filter: &ObjectFilter,
+    id: ObjectId,
+    by: Asker,
+    casting_from: Option<Zone>,
+) -> bool {
     let _layers = s.layer_session();
     let Some(obj) = s.object(id) else {
         return false;
@@ -2524,7 +2541,7 @@ pub(crate) fn object_matches(
         zone: filter.zone,
         by,
         subject: Subject::Now(obj),
-        casting_from: None,
+        casting_from,
         being_cast: false,
     }
     .matches(filter)
@@ -4383,6 +4400,21 @@ pub(crate) fn matches_ignoring_zone(
     let mut f = filter.clone();
     f.zone = FilterZone::Any;
     object_matches(s, &f, id, by)
+}
+
+/// Rules 601.2a / 609.4b: `matches_ignoring_zone` for a card as its costs are
+/// paid, known by where it's cast from ("you may spend mana as though it were
+/// mana of any type to cast spells from the top of your library").
+pub(crate) fn matches_paid_for(
+    s: &GameState,
+    filter: &ObjectFilter,
+    card: ObjectId,
+    by: Asker,
+) -> bool {
+    let mut f = filter.clone();
+    f.zone = FilterZone::Any;
+    let from = s.object(card).map(|o| o.zone);
+    object_matches_cast_from(s, &f, card, by, from)
 }
 
 /// Rules 702.16a / 702.11d: whether `source` has the quality an object has

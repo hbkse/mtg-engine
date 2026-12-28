@@ -1545,6 +1545,7 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
         replacement_order: _,
         resolving,
         casting_targets,
+        paid_for,
         playing_by,
         // These only steer `apply` while it runs.
         crafting: _,
@@ -1610,6 +1611,7 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
             && *mulligan == b.mulligan
             && *resolving == b.resolving
             && *casting_targets == b.casting_targets
+            && *paid_for == b.paid_for
             && *playing_by == b.playing_by
             && *shield_divisions == b.shield_divisions
             && *arrivals == b.arrivals
