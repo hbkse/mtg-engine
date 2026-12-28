@@ -113,18 +113,9 @@ fn blitzball_stadium_with_x_zero_supports_nothing() {
         Payment::from_pool(),
     ));
     let cub = bf(&s, P0, &BEAR_CUB);
-    assert!(
-        apply(
-            &s,
-            GameAction::ChooseTargets {
-                player: P0,
-                targets: vec![obj(cub)],
-            },
-            &ApplyFlags::NONE
-        )
-        .is_err()
-    );
-    let s = settle(&choose_targets(&s, P0, vec![]));
+    // Rule 601.2c: up to 0 targets, so there are none to choose.
+    assert_eq!(s.pending, None);
+    let s = settle(&s);
     assert_eq!(plus_counters(&s, cub), 0);
 }
 

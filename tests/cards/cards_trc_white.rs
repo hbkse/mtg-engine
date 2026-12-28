@@ -748,10 +748,10 @@ fn martok_puts_a_counter_for_each_opponent_attacked() {
     assert!(try_targets(&at_player, P0, vec![]).is_ok());
     let done = resolve_top(&choose_targets(&at_player, P0, vec![obj(martok)]));
     assert_eq!((plus(&done, martok), plus(&done, bears)), (1, 0));
-    // X is 0: no targets may be chosen.
+    // X is 0: there are no targets to choose.
     let at_gideon = attack_each(&s, P0, &[(bears, gideon)]);
-    assert!(try_targets(&at_gideon, P0, vec![obj(martok)]).is_err());
-    let done = resolve_stack(&choose_targets(&at_gideon, P0, vec![]));
+    assert_eq!(at_gideon.pending, None);
+    let done = resolve_stack(&at_gideon);
     assert_eq!((plus(&done, martok), plus(&done, bears)), (0, 0));
 }
 

@@ -4031,3 +4031,34 @@ fn a_one_or_more_ability_triggers_again_for_a_later_part_of_the_event() {
         assert_eq!(resolve_stack(&s).player(P0).life, 22);
     }
 }
+
+/// Rules 601.2c / 603.3d: "up to X target creatures" with X 0 has no target
+/// to choose, so nobody is asked: the ability goes on the stack without one.
+#[test]
+fn up_to_zero_targets_asks_nothing() {
+    let watcher = CardDefinition::enchantment(OracleId::new("test-watcher"), "Watcher", "{0}")
+        .with_ability(Ability::triggered(
+            Trigger::scries(Who::You),
+            vec![TargetSpec::creature().up_to(Amount::EventAmount)],
+            Effect::Tap(Objects::EachTarget),
+        ));
+    let look = CardDefinition::instant(OracleId::new("test-look"), "Look", "{0}")
+        .spell(vec![], Effect::scry(1));
+    for library in [0, 1] {
+        let s = Scenario::new()
+            .permanent(P0, watcher.clone())
+            .battlefield(P1, &[BEAR_CUB])
+            .card_in_hand(P0, look.clone())
+            .unknown_library(P0, library)
+            .build();
+        let id = s.find_in_hand_named(P0, "Look").unwrap();
+        let mut s = resolve_top(&cast_from(&s, P0, id, vec![], Payment::default()).unwrap());
+        if library == 1 {
+            assert!(s.pending.is_some(), "what to do with the card");
+            s = choose(&s, P0, vec![]);
+        }
+        let asked = matches!(s.pending, Some(Decision::TriggerTargets { .. }));
+        assert_eq!(asked, library == 1);
+        assert_eq!(s.stack.len(), 1 - library);
+    }
+}

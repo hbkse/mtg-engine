@@ -3985,7 +3985,13 @@ fn put_pending_on_stack(s: &mut GameState) {
             ));
             continue;
         }
-        if !specs.iter().any(legal) {
+        // "Up to X target creatures" with X 0 (rule 601.2c).
+        let takes_none = |spec: &TargetSpec| {
+            spec.max_count.as_ref().is_some_and(|n| {
+                !targets::refers_to_targets(n) && crate::engine::resolve::amount(s, &ctx, n) <= 0
+            })
+        };
+        if !specs.iter().any(|spec| !takes_none(spec) && legal(spec)) {
             // "Up to N targets" with nothing to choose: it goes on the stack
             // targeting nothing (rule 115.6).
             let trigger = s.pending_triggers.remove(0);
