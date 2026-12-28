@@ -195,6 +195,10 @@ effects-at-dies = When it dies
 effects-at-exiled = When it's put into exile
 effects-at-whenever = Whenever its event happens
 effects-at-next-time = The next time its event happens
+# $step is a step's name ("upkeep step").
+effects-at-next-step = At the beginning of the next { $step }
+effects-at-next-step-of = At the beginning of { $whose } next { $step }
+effects-at-next-step-of-that-player = At the beginning of that player's next { $step }
 effects-at-end-step-of-next-turn = At the beginning of the end step of { $whose } next turn
 effects-at-step-of-next-turn = At the beginning of the { $step } of { $whose } next turn
 effects-at-step-of-next-turn-of-that-player = At the beginning of the { $step } of that player's next turn

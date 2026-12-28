@@ -3041,6 +3041,27 @@ pub fn describe_effect(e: &Effect) -> String {
                 }
             }
         }
+        // (Said only when there's nothing more to it.)
+        Effect::CastIfAble {
+            what: what @ (Objects::Target(_) | Objects::This),
+            player,
+            free,
+            optional: true,
+            exiled_instead_of_graveyard: false,
+            cost: None,
+            any_mana: false,
+            less: 0,
+            transformed: false,
+            face_down: false,
+            spell_max_mana_value: None,
+            spells: None,
+        } => {
+            let (player, what) = (describe_player(player), describe_objects(what));
+            match free {
+                true => tr!("effect-may-cast-free", player = player, what = what),
+                false => tr!("effect-may-cast", player = player, what = what),
+            }
+        }
         // Rule 702.185a.
         Effect::WarpExile(what) => tr!("effect-warp-exile", what = describe_objects(what)),
         _ => {

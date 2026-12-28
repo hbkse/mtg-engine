@@ -14,7 +14,7 @@ use super::describe::{
 };
 use super::printed;
 use super::view::{object_name, player_words};
-use crate::ability::{Ability, ProposedEvent, StaticAbility, Who};
+use crate::ability::{Ability, ProposedEvent, StaticAbility, Trigger, Who};
 use crate::card::{CardType, OracleId};
 use crate::engine::triggers::waits_for;
 use crate::i18n::{self, tr};
@@ -490,7 +490,8 @@ fn delayed_at_words(state: &GameState, viewer: Option<PlayerId>, d: &DelayedTrig
         | DelayedAt::WheneverForRestOfGame(_)
         | DelayedAt::WheneverForAsLongAs { .. }
         | DelayedAt::WheneverThisTurn(_) => tr!("effects-at-whenever"),
-        DelayedAt::NextTime(_) => tr!("effects-at-next-time"),
+        DelayedAt::NextTime(trigger) => next_step_words(state, viewer, d.controller, trigger)
+            .unwrap_or_else(|| tr!("effects-at-next-time")),
         DelayedAt::EndStepOfYourNextTurn => tr!(
             "effects-at-end-step-of-next-turn",
             whose = possessive(state, viewer, d.controller)
@@ -517,6 +518,50 @@ fn delayed_at_words(state: &GameState, viewer: Option<PlayerId>, d: &DelayedTrig
         ),
         DelayedAt::NextEndStepOf(_) => tr!("effects-at-next-end-step-of-that-player"),
     }
+}
+
+/// "At the beginning of your next upkeep step", for a trigger as a step
+/// begins (rule 603.2b); `None` for any other.
+fn next_step_words(
+    state: &GameState,
+    viewer: Option<PlayerId>,
+    controller: PlayerId,
+    trigger: &Trigger,
+) -> Option<String> {
+    use crate::effect::PlayerRef;
+    use crate::event::{EventKind, EventPredicate};
+    let Trigger::On(event) = trigger else {
+        return None;
+    };
+    let (step, whose) = match event.when.as_slice() {
+        _ if event.kind != EventKind::StepBegan => return None,
+        [EventPredicate::Step(step)] => {
+            return Some(tr!("effects-at-next-step", step = step.to_string()));
+        }
+        [EventPredicate::Step(step), whose] => (step.to_string(), whose),
+        _ => return None,
+    };
+    let whose = match whose {
+        EventPredicate::Player(Who::Any) => {
+            return Some(tr!("effects-at-next-step", step = step));
+        }
+        EventPredicate::Player(Who::You) | EventPredicate::PlayerIs(PlayerRef::Controller) => {
+            Some(controller)
+        }
+        EventPredicate::Player(Who::Opponent) => state.players_in_game().find(|p| *p != controller),
+        EventPredicate::Player(Who::Player(p))
+        | EventPredicate::PlayerIs(PlayerRef::Specific(p)) => Some(*p),
+        EventPredicate::Player(_) | EventPredicate::PlayerIs(_) => None,
+        _ => return None,
+    };
+    Some(match whose {
+        Some(p) => tr!(
+            "effects-at-next-step-of",
+            whose = possessive(state, viewer, p),
+            step = step
+        ),
+        None => tr!("effects-at-next-step-of-that-player", step = step),
+    })
 }
 
 /// Rule 603.7b: how long a delayed triggered ability with a stated

@@ -135,6 +135,15 @@ fn a_spell_that_gains_rebound_rebounds() {
     let s = resolve_top(&resolve_top(&s));
     assert_eq!(s.player(P0).life, 23);
     assert!(in_exile(&s));
+    // The card doesn't say it, so the engine does.
+    let waiting = queries::effects_view(&s, Some(P0));
+    let waiting: Vec<&str> = waiting.iter().map(|e| e.text.as_str()).collect();
+    assert_eq!(
+        waiting,
+        [
+            "At the beginning of your next upkeep step, you may cast it without paying its mana cost."
+        ]
+    );
     let (s, card) = rebound_offer(&s);
     let s = resolve_top(&cast_from(&s, P0, card, vec![], free()).unwrap());
     assert_eq!(s.player(P0).life, 26);
