@@ -993,7 +993,9 @@ impl GameState {
     /// placeholder; the rest of each event (which zones, which players) stays.
     /// So do those of a card that moved between hidden zones and has moved on
     /// since (400.7: nothing says now who saw it), unless it was in the
-    /// viewer's hand (`theirs`: the players they see for).
+    /// viewer's hand (`theirs`: the players they see for). And of one put into
+    /// a hidden zone from elsewhere, until what it became is seen: that it's
+    /// named again would say that this is the card drawn or put away.
     fn hide_history(
         &self,
         history: &mut crate::event::History,
@@ -1010,6 +1012,11 @@ impl GameState {
             });
         };
         let unseen = |zone: &Zone| matches!(zone, Zone::Hand(_) | Zone::Library(_));
+        // What an object that's gone became, if the viewer sees it.
+        let seen_since = |was: ObjectId| {
+            let mut now = self.objects.values();
+            now.any(|o| o.came_from(was) && !hidden.contains(&o.id))
+        };
         let hide_events = |events: &mut [E]| {
             for e in events {
                 match e {
@@ -1021,8 +1028,10 @@ impl GameState {
                         last_known: Some(lk),
                         ..
                     } if self.object(*object).is_none()
-                        && unseen(from)
-                        && (unseen(to) || *to == Zone::Exile)
+                        && match unseen(from) {
+                            true => unseen(to) || *to == Zone::Exile,
+                            false => unseen(to) && !seen_since(*object),
+                        }
                         && !(theirs.contains(player)
                             && (matches!(from, Zone::Hand(_)) || matches!(to, Zone::Hand(_)))) =>
                     {

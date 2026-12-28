@@ -764,6 +764,39 @@ fn history_does_not_locate_a_card_shuffled_into_a_library() {
     }
 }
 
+/// Rules 401.2 / 400.7: nor is it told that the card drawn, played or put away
+/// from there is the one that was put there, until it's seen again.
+#[test]
+fn history_does_not_tell_that_a_card_put_into_a_library_was_drawn() {
+    let tuck = CardDefinition::sorcery(OracleId::new("test-tuck-own"), "Test Tuck", "{0}").spell(
+        vec![TargetSpec::creature()],
+        Effect::PutIntoLibrary {
+            what: Objects::Target(0),
+            position: mtg_engine::effect::LibraryPosition::Shuffled,
+        },
+    );
+    let s = Scenario::new()
+        .card_in_hand(P0, tuck)
+        .card_in_hand(
+            P0,
+            free_sorcery("test-draw-it", "Test Draw", Effect::draw(1)),
+        )
+        .battlefield(P0, &[GRIZZLY_BEARS, FOREST, FOREST])
+        .build();
+    let card = s.find_in_hand_named(P0, "Test Tuck").unwrap();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let s = cast_and_resolve(&s, card, vec![Target::Object(bears)]);
+    assert!(!history_names(&s.view_for(P1), &GRIZZLY_BEARS), "401.2");
+    let s = cast_named(&s, "Test Draw");
+    let bears = s.find_in_hand(P0, &GRIZZLY_BEARS).unwrap();
+    assert!(history_names(&s.view_for(P0), &GRIZZLY_BEARS), "their own");
+    assert!(!history_names(&s.view_for(P1), &GRIZZLY_BEARS), "drawn");
+    let cast = GameAction::cast(P0, bears).build();
+    let cast = mtg_engine::queries::auto_payment(&s, &cast).unwrap();
+    let s = apply(&s, cast, &ApplyFlags::default()).unwrap();
+    assert!(history_names(&s.view_for(P1), &GRIZZLY_BEARS), "now seen");
+}
+
 /// Rules 701.58a / 708.2: a cloaked card's identity isn't in the history
 /// its opponent sees.
 #[test]
