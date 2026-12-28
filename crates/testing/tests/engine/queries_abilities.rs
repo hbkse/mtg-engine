@@ -2194,3 +2194,33 @@ fn a_mana_ability_at_a_station_symbol_is_called_by_its_line() {
         ]
     );
 }
+
+/// Rules 118.3 / 602.2b: one object pays one cost, so what pays the first of
+/// several isn't the only one that can pay a later one.
+#[test]
+fn a_cost_leaves_what_the_next_ones_need() {
+    // "{2}{W}, {T}, Sacrifice a green creature, a white creature, and a blue
+    // creature": the green and blue creature comes first, and is the only
+    // blue one.
+    let herald = "Angel's Herald";
+    let board = |others: &[&str]| {
+        let s = Scenario::new()
+            .battlefield(P0, &named_all(&["Plains", "Plains", "Plains"]))
+            .battlefield(P0, &named_all(others))
+            .battlefield(P0, &[named(herald)])
+            .build();
+        let id = on_battlefield(&s, herald);
+        let found = queries::activation_action(&s, P0, id, 0);
+        assert_eq!(found.is_some(), queries::can_activate(&s, P0, id, 0));
+        found.map(|action| apply(&s, action, &ApplyFlags::default()).unwrap())
+    };
+    for others in [
+        ["Aeromunculus", "Grizzly Bears"],
+        ["Grizzly Bears", "Aeromunculus"],
+    ] {
+        let after = board(&others).expect("an activation");
+        assert_eq!(after.player(P0).graveyard.len(), 3);
+    }
+    assert!(board(&["Aeromunculus"]).is_none(), "one short");
+    assert!(board(&["Grizzly Bears", "Grizzly Bears"]).is_none());
+}

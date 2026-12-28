@@ -34,6 +34,7 @@ pub mod ids {
     pub const AMULET_OF_SAFEKEEPING: OracleId = OracleId::from_static("98709d61-4da4-4d3a-a654-bb2a7a0edb6b");
     pub const ANGELIC_DESTINY: OracleId = OracleId::from_static("8ba36878-0816-44c7-b543-8ebfc28c2ecd");
     pub const ANGELIC_GUARDIAN: OracleId = OracleId::from_static("2f959c67-2b0b-4ba8-a8aa-90c25a3806ec");
+    pub const ANGELS_HERALD: OracleId = OracleId::from_static("9e4db334-4698-4986-820f-1daf1bffda83");
     pub const ANGEL_OF_FINALITY: OracleId = OracleId::from_static("48d14b5c-711a-4f8a-9de5-55415cb7a79a");
     pub const ANGEL_OF_VITALITY: OracleId = OracleId::from_static("635fe908-6f58-4c9e-ac55-0775a7c6f278");
     pub const ANNEX: OracleId = OracleId::from_static("5f1f49dd-b7ce-494a-9b4b-ac702d3664c5");
@@ -283,6 +284,7 @@ pub mod ids {
     pub const EMBOLDEN: OracleId = OracleId::from_static("9904873c-7669-4485-b380-f28ff529b45c");
     pub const EMERGENCY_PHYTOMEDIC_SEED_SUTURE: OracleId = OracleId::from_static("7737ccdc-49f2-463e-8ffd-43ab98d11f45");
     pub const EMPEROR_CROCODILE: OracleId = OracleId::from_static("26eb7ee3-c0b6-4be0-bc80-92952f55a6f9");
+    pub const EMPYRIAL_ARCHANGEL: OracleId = OracleId::from_static("3a105959-dfce-4202-b37f-ae635dfcb30b");
     pub const ENDEMIC_PLAGUE: OracleId = OracleId::from_static("db982577-1c75-4bc9-ab15-1888ea0be16d");
     pub const ENERGY_FIELD: OracleId = OracleId::from_static("fbf7a7f4-9915-4a53-84b3-e55e9f487323");
     pub const ENGULFING_SLAGWURM: OracleId = OracleId::from_static("0340cfcb-fc96-40d2-8175-31a0093615bb");
@@ -1435,6 +1437,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("39363190-7f79-4fae-bcfc-b17ec4e07bfe", include_str!("cards/eager_construct.json")),
     ("396cc8ce-9efa-4fc7-90a6-b439b2b021db", include_str!("cards/battlesong_berserker.json")),
     ("39cae244-96e1-4ea3-899a-3aa871cca31c", include_str!("cards/slumbering_cerberus.json")),
+    ("3a105959-dfce-4202-b37f-ae635dfcb30b", include_str!("cards/empyrial_archangel.json")),
     ("3a2bb47d-228d-499e-a34b-9e10d99e9b2c", include_str!("cards/fog_bank.json")),
     ("3afdc98e-aeeb-43e9-bdcd-0c51da44d2f8", include_str!("cards/autonomous_assembler.json")),
     ("3b1f1a57-d83a-443f-b190-03df63d2bfe6", include_str!("cards/seismic_rupture.json")),
@@ -1840,6 +1843,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b", include_str!("cards/glistener_elf.json")),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", include_str!("cards/reassembling_skeleton.json")),
     ("9e43805d-3576-47d4-9331-524869ab99d0", include_str!("cards/flamewake_phoenix.json")),
+    ("9e4db334-4698-4986-820f-1daf1bffda83", include_str!("cards/angels_herald.json")),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", include_str!("cards/banisher_priest.json")),
     ("9fc7aba7-eda2-4134-9c10-31ee35201b72", include_str!("cards/ichormoon_gauntlet.json")),
     ("9fee2572-8864-475c-bade-a64e36ef69c4", include_str!("cards/rot_curse_rakshasa.json")),
@@ -2402,6 +2406,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Ancestral Craving", "c8e9a7e1-28ae-40e3-8715-1bb0aa2057c7"),
     ("Angel of Finality", "48d14b5c-711a-4f8a-9de5-55415cb7a79a"),
     ("Angel of Vitality", "635fe908-6f58-4c9e-ac55-0775a7c6f278"),
+    ("Angel's Herald", "9e4db334-4698-4986-820f-1daf1bffda83"),
     ("Angelic Destiny", "8ba36878-0816-44c7-b543-8ebfc28c2ecd"),
     ("Angelic Guardian", "2f959c67-2b0b-4ba8-a8aa-90c25a3806ec"),
     ("Annex", "5f1f49dd-b7ce-494a-9b4b-ac702d3664c5"),
@@ -2681,6 +2686,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Emergency Phytomedic", "7737ccdc-49f2-463e-8ffd-43ab98d11f45"),
     ("Emergency Phytomedic // Seed Suture", "7737ccdc-49f2-463e-8ffd-43ab98d11f45"),
     ("Emperor Crocodile", "26eb7ee3-c0b6-4be0-bc80-92952f55a6f9"),
+    ("Empyrial Archangel", "3a105959-dfce-4202-b37f-ae635dfcb30b"),
     ("Endemic Plague", "db982577-1c75-4bc9-ab15-1888ea0be16d"),
     ("Energy Field", "fbf7a7f4-9915-4a53-84b3-e55e9f487323"),
     ("Engulfing Slagwurm", "0340cfcb-fc96-40d2-8175-31a0093615bb"),
@@ -3852,6 +3858,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("39363190-7f79-4fae-bcfc-b17ec4e07bfe", "When this creature enters, each player may scry 1. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)"),
     ("396cc8ce-9efa-4fc7-90a6-b439b2b021db", "Whenever you attack, target creature you control gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)"),
     ("39cae244-96e1-4ea3-899a-3aa871cca31c", "This creature doesn't untap during your untap step.\nMorbid — At the beginning of each end step, if a creature died this turn, untap this creature."),
+    ("3a105959-dfce-4202-b37f-ae635dfcb30b", "Flying\nShroud (This creature can't be the target of spells or abilities.)\nAll damage that would be dealt to you is dealt to this creature instead."),
     ("3a2bb47d-228d-499e-a34b-9e10d99e9b2c", "Defender (This creature can't attack.)\nFlying\nPrevent all combat damage that would be dealt to and dealt by this creature."),
     ("3afdc98e-aeeb-43e9-bdcd-0c51da44d2f8", "Prototype {1}{W} — 2/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nVigilance\n{1}, {T}: Put a +1/+1 counter on target Assembly-Worker you control."),
     ("3b1f1a57-d83a-443f-b190-03df63d2bfe6", "Seismic Rupture deals 2 damage to each creature without flying."),
@@ -4293,6 +4300,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b", "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "{1}{B}: Return this card from your graveyard to the battlefield tapped."),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "Flying, haste\nThis creature attacks each combat if able.\nFerocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return this card from your graveyard to the battlefield."),
+    ("9e4db334-4698-4986-820f-1daf1bffda83", "{2}{W}, {T}, Sacrifice a green creature, a white creature, and a blue creature: Search your library for a card named Empyrial Archangel, put it onto the battlefield, then shuffle."),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield."),
     ("9fc7aba7-eda2-4134-9c10-31ee35201b72", "Planeswalkers you control have \"[0]: Proliferate\" and \"[−12]: Take an extra turn after this one.\"\nWhenever you cast a noncreature spell, choose a counter on target permanent. Put an additional counter of that kind on that permanent."),
     ("9fcff433-c6f7-44c6-8279-04625703cb3e", "Whenever you gain life, put a +1/+1 counter on Ajani's Pridemate."),
@@ -5630,6 +5638,8 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("39363190-7f79-4fae-bcfc-b17ec4e07bfe", "kld", "209"),
     ("396cc8ce-9efa-4fc7-90a6-b439b2b021db", "fdn", "78"),
     ("39cae244-96e1-4ea3-899a-3aa871cca31c", "fdn", "94"),
+    ("3a105959-dfce-4202-b37f-ae635dfcb30b", "2x2", "209"),
+    ("3a105959-dfce-4202-b37f-ae635dfcb30b", "ala", "166"),
     ("3a2bb47d-228d-499e-a34b-9e10d99e9b2c", "bbd", "117"),
     ("3a2bb47d-228d-499e-a34b-9e10d99e9b2c", "c13", "44"),
     ("3a2bb47d-228d-499e-a34b-9e10d99e9b2c", "c14", "110"),
@@ -7279,6 +7289,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "tdc", "195"),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "fdn", "198"),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "frf", "100"),
+    ("9e4db334-4698-4986-820f-1daf1bffda83", "ala", "2"),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", "c20", "77"),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", "gn3", "7"),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", "j25", "169"),

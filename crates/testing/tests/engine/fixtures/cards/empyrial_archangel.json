@@ -1,0 +1,75 @@
+{
+  "oracle_id": "3a105959-dfce-4202-b37f-ae635dfcb30b",
+  "name": "Empyrial Archangel",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Green"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "White"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "White",
+    "Blue",
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Angel"
+  ],
+  "power": 5,
+  "toughness": 8,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flying"
+    },
+    {
+      "Keyword": "Shroud"
+    },
+    {
+      "Static": {
+        "Replace": {
+          "event": {
+            "DamageDealt": {
+              "source": {
+                "zone": "Any",
+                "all": []
+              },
+              "opponents_only": false,
+              "combat": null,
+              "to_player": "You"
+            }
+          },
+          "instead": {
+            "RedirectTo": {
+              "zone": "Battlefield",
+              "all": [
+                {
+                  "Source": "Itself"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

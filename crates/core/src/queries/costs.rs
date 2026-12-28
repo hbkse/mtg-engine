@@ -1600,7 +1600,8 @@ pub(crate) fn harmonize_candidates(state: &GameState, player: PlayerId) -> Vec<O
 /// The additional costs (rule 118.8) `player` pays for `choices` with the
 /// first candidates that work, as a client would by taking each choice's
 /// first candidates: each cost takes objects the costs before it didn't
-/// (rules 601.2b / 118.3), an optional one is left unpaid, and "or pay
+/// and leaves those after it enough (rules 601.2b / 118.3), an optional one
+/// is left unpaid, and "or pay
 /// [mana]" pays the mana when there's nothing to name. Where what's named
 /// decides which mana is left, `attempt` says which of the ways it is. `x` is
 /// the X announced (107.3a). `None` when one of them can't be paid.
@@ -1612,12 +1613,14 @@ pub(crate) fn first_payment(
     attempt: &Attempt,
 ) -> Option<Vec<AdditionalCost>> {
     let mut additional: Vec<AdditionalCost> = vec![];
-    for mut choice in choices {
+    let mut choices = std::collections::VecDeque::from(choices);
+    while let Some(mut choice) = choices.pop_front() {
         // Rules 601.2b / 118.3: each cost takes objects the costs
         // before it didn't (two "exile a creature card" costs, two
         // cards).
         let used: Vec<ObjectId> = additional.iter().flat_map(objects_paid).collect();
         choice.keep(|c| !used.contains(&c));
+        leave_enough(&mut choice, choices.make_contiguous(), &used, x as usize);
         let first = |n: usize| {
             choice
                 .candidates
@@ -1910,6 +1913,78 @@ pub(crate) fn first_payment(
         }
     }
     Some(additional)
+}
+
+/// How many of its candidates `choice` takes at least, each for good or
+/// tapped, with `x` the X announced; 0 where it can be paid without.
+fn objects_needed(choice: &CostChoice, x: usize) -> usize {
+    use CostChoiceKind as K;
+    match choice.kind {
+        _ if choice.optional => 0,
+        K::Sacrifice | K::Exile | K::Unattach => 1,
+        K::SacrificeAny | K::ExileAny | K::Discard | K::Tap | K::Return | K::PutIntoGraveyard => {
+            choice.count
+        }
+        K::SacrificeX | K::DiscardX | K::ReturnX | K::TapX => x,
+        _ => 0,
+    }
+}
+
+/// Rules 118.3 / 602.2b: one object pays one cost. Keeps the candidates of
+/// `choice` that leave each of the costs after it (`rest`) as many as it needs
+/// ("sacrifice a green creature and a blue creature": not the only blue one
+/// for the green one), `used` being taken already. All of them if none does.
+fn leave_enough(choice: &mut CostChoice, rest: &[CostChoice], used: &[ObjectId], x: usize) {
+    // For each object the rest needs, those that will do.
+    let mut wanted: Vec<Vec<ObjectId>> = vec![];
+    for cost in rest {
+        let will_do = cost.candidates.iter().copied();
+        let will_do: Vec<ObjectId> = will_do.filter(|c| !used.contains(c)).collect();
+        wanted.extend(vec![will_do; objects_needed(cost, x)]);
+    }
+    let one = |c: &ObjectId| can_all_have_one(&wanted, *c);
+    let shared = |c: &ObjectId| wanted.iter().any(|will_do| will_do.contains(c));
+    // With more to choose from than there are costs, nothing can run out.
+    if wanted.iter().all(|will_do| will_do.len() > wanted.len()) {
+        return;
+    }
+    let candidates = choice.candidates.iter();
+    let kept: Vec<ObjectId> = candidates
+        .filter(|c| !shared(c) || one(c))
+        .copied()
+        .collect();
+    if !kept.is_empty() {
+        choice.keep(|c| kept.contains(&c));
+    }
+}
+
+/// Whether each of `wanted` can have an object of its own among those that
+/// will do for it, none of them `without`.
+fn can_all_have_one(wanted: &[Vec<ObjectId>], without: ObjectId) -> bool {
+    /// Gives `i` an object, moving those that have one to others.
+    fn give(
+        i: usize,
+        wanted: &[Vec<ObjectId>],
+        tried: &mut Vec<ObjectId>,
+        has: &mut BTreeMap<ObjectId, usize>,
+    ) -> bool {
+        wanted[i].iter().any(|c| {
+            if tried.contains(c) {
+                return false;
+            }
+            tried.push(*c);
+            let free = match has.get(c).copied() {
+                Some(other) => give(other, wanted, tried, has),
+                None => true,
+            };
+            if free {
+                has.insert(*c, i);
+            }
+            free
+        })
+    }
+    let mut has = BTreeMap::new();
+    (0..wanted.len()).all(|i| give(i, wanted, &mut vec![without], &mut has))
 }
 
 /// Which of the ways to pay costs that name objects [`first_payment`] takes,
