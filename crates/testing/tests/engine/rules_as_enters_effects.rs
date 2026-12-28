@@ -1116,6 +1116,14 @@ fn rule_614_12_a_permanent_isnt_there_yet_as_it_enters() {
         ObjectFilter::attached_self(),
         how_many(yours()),
     )));
+    let cards = ObjectFilter::card_in_graveyard()
+        .you_control()
+        .with_type(CardType::Creature);
+    let either = ObjectFilter::in_zone(FilterZone::Any).any_of(vec![yours(), cards]);
+    let drake = creature("Drake", 1).with_ability(Ability::Static(with_counters(
+        ObjectFilter::attached_self(),
+        how_many(either),
+    )));
     let camp = |least: i32| {
         CardDefinition::enchantment(OracleId::new("camp"), "Camp", "{0}").with_ability(
             Ability::as_long_as(
@@ -1156,6 +1164,7 @@ fn rule_614_12_a_permanent_isnt_there_yet_as_it_enters() {
     for (there, new, counters) in [
         (&elf, &lord, 1),
         (&elf, &horde, 2),
+        (&elf, &drake, 2),
         (&camp(2), &creature("Ox", 1), 0),
         (&camp(1), &creature("Ox", 1), 1),
         (&next, &creature("Ox", 1), 1),
@@ -1194,6 +1203,8 @@ fn rule_614_12_a_permanent_isnt_there_yet_as_it_enters() {
             }
             let it = s.permanents().find(|o| o.card.name == new.name);
             let it = it.unwrap_or_else(|| panic!("{case}"));
+            // Its card was still in the graveyard.
+            let counters = counters + u32::from(new.name == "Drake" && how == "put");
             assert_eq!(it.counter(&CounterKind::PlusOnePlusOne), counters, "{case}");
         }
     }

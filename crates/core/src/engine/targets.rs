@@ -2872,11 +2872,15 @@ pub(crate) fn matches_with_characteristics(
 /// All objects matching `filter`, in timestamp order.
 pub(crate) fn matching_objects(s: &GameState, filter: &ObjectFilter, by: Asker) -> Vec<ObjectId> {
     let matches = |id: &ObjectId| object_matches(s, filter, *id, by);
+    // Rule 614.12: a permanent whose entering is still being worked out isn't
+    // among those on the battlefield (`without_on_battlefield`).
     let mut ids: Vec<ObjectId> = match filter.zone {
-        // Rule 614.12: a permanent whose entering is still being worked out
-        // isn't among those on the battlefield (`without_on_battlefield`).
-        crate::target::FilterZone::Battlefield => {
-            s.battlefield.iter().copied().filter(matches).collect()
+        FilterZone::Battlefield => s.battlefield.iter().copied().filter(matches).collect(),
+        FilterZone::Any => {
+            let entering =
+                |o: &GameObject| o.zone == Zone::Battlefield && !s.battlefield.contains(&o.id);
+            let there = s.objects.values().filter(|o| !entering(o));
+            there.map(|o| o.id).filter(matches).collect()
         }
         _ => s.objects.keys().copied().filter(matches).collect(),
     };
