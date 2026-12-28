@@ -722,3 +722,42 @@ fn a_vehicle_spell_has_its_printed_power() {
     let it = *s.battlefield.last().unwrap();
     assert_eq!((s.power(it), s.toughness(it)), (None, None));
 }
+
+/// Rules 208.3 / 608.2h: a Vehicle sacrificed while it was no creature had
+/// no power or toughness, whatever is printed on it and however many
+/// counters it had; one that was a creature had its own.
+#[test]
+fn a_vehicle_that_left_had_power_only_as_a_creature() {
+    let gain = |what| Effect::GainLife {
+        player: PlayerRef::Controller,
+        amount: Amount::Quantity {
+            of: Objects::This,
+            what,
+        },
+    };
+    let wagon = test_wagon().with_ability(Ability::activated(
+        vec![Cost::SacrificeThis],
+        vec![],
+        Effect::seq(vec![gain(Quantity::Power), gain(Quantity::Toughness)]),
+    ));
+    let s = Scenario::new()
+        .permanent(P0, wagon)
+        .counters(
+            P0,
+            &OracleId::new("test-wagon"),
+            CounterKind::PlusOnePlusOne,
+            1,
+        )
+        .battlefield(P0, &[BEAR_CUB])
+        .build();
+    let wagon = find(&s, "Test Wagon");
+    let bear = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+    let i = crew_index(&s, wagon);
+    let life = |s: &GameState| {
+        let s = activate(s, P0, wagon, i + 1, vec![], Payment::default()).unwrap();
+        resolve_top(&s).player(P0).life
+    };
+    assert_eq!(life(&s), 20, "not a creature: no power");
+    let crewed = resolve_top(&activate(&s, P0, wagon, i, vec![], tap(vec![bear])).unwrap());
+    assert_eq!(life(&crewed), 20 + 4 + 4);
+}

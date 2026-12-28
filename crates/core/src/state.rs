@@ -7390,6 +7390,8 @@ impl GameState {
     /// which is keyed to the same last known information).
     pub fn last_known_power(&self, id: ObjectId) -> Option<i32> {
         match self.last_known_info(id) {
+            // Rule 208.3: a noncreature permanent had none.
+            Some(lk) if lk.is_on_battlefield() && !lk.card.is_creature() => None,
             Some(lk) => lk.card.power,
             None => self.power(id),
         }
@@ -7398,6 +7400,7 @@ impl GameState {
     /// Toughness, as `last_known_power`.
     pub fn last_known_toughness(&self, id: ObjectId) -> Option<i32> {
         match self.last_known_info(id) {
+            Some(lk) if lk.is_on_battlefield() && !lk.card.is_creature() => None,
             Some(lk) => lk.card.toughness,
             None => self.toughness(id),
         }
