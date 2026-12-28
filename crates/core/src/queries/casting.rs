@@ -14,8 +14,8 @@ use super::costs::{
     harmonize_candidates, makes_mana,
 };
 use super::describe::{
-    and_list, comma_list, costs_list, describe_ability, describe_cost, describe_filter_plural,
-    uncapitalized,
+    and_list, comma_list, costs_list, describe_ability, describe_cost, describe_costs,
+    describe_filter_plural, uncapitalized,
 };
 use super::mana::find_payment_with_keyword_payers;
 use super::targets::{first_legal_targets_preferring, multi_mode_specs, names_x, spell_specs};
@@ -3131,11 +3131,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         } = allowed;
         let costs = cost_choices(state, obj.controller, id, &other);
         let mana = (other.is_empty() || cost.mana_value() > 0).then(|| cost.to_string());
-        let cost = comma_list(
-            mana.into_iter()
-                .chain(other.iter().map(describe_cost))
-                .collect(),
-        );
+        let cost = comma_list(mana.into_iter().chain(describe_costs(&other)).collect());
         let mut option = KeywordCostOption::new(
             AlternativeCost::Allowed,
             source.and_then(|id| state.characteristics(id)).map_or_else(
@@ -3600,7 +3596,9 @@ impl KeywordCostOption {
             Some(note) => tr!("cast-cost-with-note", cost = &words.cost, note = note),
             None => words.cost.clone(),
         };
-        let label = if required {
+        let label = if required && alternative == AlternativeCost::Printed {
+            tr!("cast-alternative-required", cost = &cost)
+        } else if required {
             tr!(
                 "cast-keyword-required",
                 keyword = uncapitalized(&keyword),
@@ -3716,7 +3714,7 @@ fn mana_and_other(mana: &ManaCost, other: &[Cost]) -> String {
         shown
             .then(|| mana.to_string())
             .into_iter()
-            .chain(other.iter().map(describe_cost))
+            .chain(describe_costs(other))
             .collect(),
     )
 }
@@ -3756,7 +3754,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     let costs_text = |mana: &ManaCost, other: &[Cost]| {
         KeywordCostWords::cost(comma_list(
             std::iter::once(mana.to_string())
-                .chain(other.iter().map(describe_cost))
+                .chain(describe_costs(other))
                 .collect(),
         ))
     };
@@ -4139,7 +4137,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
                 (!mana.symbols.is_empty() || other.is_empty())
                     .then(|| mana.to_string())
                     .into_iter()
-                    .chain(other.iter().map(describe_cost))
+                    .chain(describe_costs(other))
                     .collect(),
             );
             let mut option = KeywordCostOption::new(

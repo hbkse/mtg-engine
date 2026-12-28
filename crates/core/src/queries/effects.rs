@@ -9,7 +9,7 @@
 //! `i18n::card_text`).
 
 use super::describe::{
-    about_it, capitalized, comma_list, counter_name, describe_ability, describe_cost,
+    about_it, capitalized, comma_list, counter_name, describe_ability, describe_costs,
     describe_effect, describe_filter, describe_filter_a, uncapitalized,
 };
 use super::printed;
@@ -422,7 +422,7 @@ fn next_spell_words(a: &Ability) -> String {
         }
         Ability::Static(StaticAbility::SpellAlternativeCost { cost, other, .. }) => {
             let mana = (other.is_empty() || cost.mana_value() > 0).then(|| cost.to_string());
-            let parts = mana.into_iter().chain(other.iter().map(describe_cost));
+            let parts = mana.into_iter().chain(describe_costs(other));
             tr!(
                 "effects-next-spell-alternative-cost",
                 cost = comma_list(parts.collect())

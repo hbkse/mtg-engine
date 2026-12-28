@@ -36,6 +36,65 @@ fn cast_info_labels_a_kicker() {
     assert!(info.labels.x.is_none());
 }
 
+/// Rule 118.9: an alternative cost no keyword names is named by what it
+/// asks, several of the same thing as one ("exiling four other cards from
+/// your graveyard"), and so is the cost of an ability.
+#[test]
+fn a_cost_of_several_of_one_thing_is_told_as_one() {
+    let exile = || Cost::ExileMatching(ObjectFilter::card_in_graveyard().you_own().other());
+    let sacrifice = || Cost::SacrificeMatching(ObjectFilter::creature());
+    let card = CardDefinition::creature(
+        OracleId::new("monarch"),
+        "Monarch",
+        "{2}{R}",
+        &["Noble"],
+        2,
+        2,
+    )
+    .with_ability(Ability::AlternativeCost {
+        cost: ManaCost::parse("{3}{R}").unwrap(),
+        condition: None,
+        additional: vec![exile(), exile(), exile(), exile()],
+        spend_only_mana_from: None,
+    })
+    .with_ability(Ability::CastFromGraveyardUsing(AlternativeCost::Printed))
+    .with_ability(Ability::activated(
+        vec![
+            sacrifice(),
+            Cost::DiscardCard,
+            Cost::PayLife(1),
+            sacrifice(),
+            Cost::DiscardCard,
+            Cost::PayLife(1),
+        ],
+        vec![],
+        Effect::gain_life(9),
+    ));
+    let s = Scenario::new()
+        .permanent(P0, card.clone())
+        .card_in_graveyard(P0, card)
+        .graveyard(P0, &[MOUNTAIN; 4])
+        .build();
+    let id = s
+        .player(P0)
+        .graveyard
+        .iter()
+        .copied()
+        .find(|id| s.object(*id).unwrap().card.name == "Monarch")
+        .unwrap();
+    let info = queries::cast_info(&s, id, false).unwrap();
+    assert_eq!(
+        info.keyword_costs[0].label,
+        "Casting it for its alternative cost: {3}{R}, Exile 4 other cards in your graveyard"
+    );
+    let monarch = s.find_on_battlefield_named(P0, "Monarch").unwrap();
+    let abilities = queries::abilities(&s, monarch, None);
+    assert_eq!(
+        abilities.iter().find_map(|a| a.cost_label.as_deref()),
+        Some("Sacrifice 2 creatures, Discard 2 cards, Pay 1 life, Pay 1 life")
+    );
+}
+
 /// Rules 702.33a / 702.27a: every part of a kicker or buyback cost is named,
 /// one that asks for no choice too ("Kicker—Pay 3 life").
 #[test]

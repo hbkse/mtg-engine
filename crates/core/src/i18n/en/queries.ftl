@@ -155,6 +155,8 @@ cast-cost-with-note = { $cost } ({ $note })
 # A keyword's alternative cost as a choice. $keyword is a cast-keyword
 # message (lowercase inside a sentence).
 cast-keyword-required = Casting it for its { $keyword } cost { $cost }
+# (A cost without a keyword.)
+cast-alternative-required = Casting it for its alternative cost: { $cost }
 cast-keyword-face-down = Cast face down for { $cost } ({ $keyword }: { $what })
 cast-keyword-instead = { $keyword } { $cost } instead of its mana cost
 cast-keyword-instead-note = { $keyword } { $cost } instead of its mana cost ({ $note })

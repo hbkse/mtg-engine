@@ -1906,7 +1906,53 @@ pub fn costs_list(costs: &[Cost]) -> String {
     if i18n::wordless() {
         return String::new();
     }
-    comma_list(costs.iter().map(describe_cost).collect())
+    comma_list(describe_costs(costs))
+}
+
+/// Each of `costs` in words, those that ask for the same thing told as one
+/// ("Exile 4 other cards in your graveyard").
+pub(crate) fn describe_costs(costs: &[Cost]) -> Vec<String> {
+    let mut told: Vec<(&Cost, usize)> = vec![];
+    for cost in costs {
+        match told.iter_mut().find(|(c, _)| *c == cost) {
+            Some((_, n)) if describe_several(cost, 2).is_some() => *n += 1,
+            _ => told.push((cost, 1)),
+        }
+    }
+    told.into_iter()
+        .map(|(cost, n)| match n {
+            1 => describe_cost(cost),
+            n => describe_several(cost, n).unwrap_or_default(),
+        })
+        .collect()
+}
+
+/// `cost`, which names one object, paid `n` times over, `n` at least 2;
+/// `None` for one that names none.
+fn describe_several(cost: &Cost, n: usize) -> Option<String> {
+    Some(match cost {
+        Cost::SacrificeMatching(f) => tr!(
+            "cost-sacrifice-count",
+            count = n,
+            what = describe_filter_plural(f)
+        ),
+        Cost::ExileMatching(f) => tr!(
+            "cost-exile-count",
+            count = n,
+            what = describe_filter_plural(f)
+        ),
+        Cost::DiscardMatching(f) => tr!(
+            "cost-discard-count",
+            count = n,
+            what = describe_discarded(f, true)
+        ),
+        Cost::DiscardCard => tr!(
+            "cost-discard-count",
+            count = n,
+            what = describe_discarded(&ObjectFilter::card_in_hand(), true)
+        ),
+        _ => return None,
+    })
 }
 
 pub fn describe_ability(a: &Ability) -> String {
@@ -2050,7 +2096,7 @@ pub fn describe_ability(a: &Ability) -> String {
             "ability-bestow-with",
             costs = comma_list(
                 std::iter::once(cost.to_string())
-                    .chain(additional.iter().map(describe_cost))
+                    .chain(describe_costs(additional))
                     .collect()
             )
         ),

@@ -545,6 +545,7 @@ cost-loyalty-minus = −{ $count }
 cost-loyalty-zero = 0
 cost-loyalty-minus-x = −X
 cost-sacrifice = Sacrifice { $what }
+cost-sacrifice-count = Sacrifice { $count } { $what }
 cost-discard-a-card = Discard a card
 cost-discard = Discard { $what }
 cost-discard-this = Discard this card
