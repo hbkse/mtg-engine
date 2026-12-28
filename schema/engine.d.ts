@@ -6706,6 +6706,8 @@ type TurnState = {
   upkeep_ended?: boolean;
   /** Rule 614.10b: what a skipped step's or turn's replacement does, as the first thing in the next step, phase or turn that actually occurs: the effect, its controller and its source. */
   after_skip?: ([Effect, PlayerId, ObjectId])[];
+  /** Rule 508.8: a creature was declared as an attacker or put onto the battlefield attacking this combat, whether or not it's still there. */
+  had_attackers?: boolean;
   /** Rule 506.8b: the declare blockers step of this combat has begun. */
   blockers_declared?: boolean;
   /** Rule 500.9: steps added directly after the current one; the last is the most recently added and happens first. */

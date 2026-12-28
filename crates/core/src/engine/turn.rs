@@ -168,8 +168,11 @@ fn next_step(s: &mut GameState) -> Step {
         return next_phase(s, step.after_phase().unwrap_or(Step::Cleanup));
     }
     match s.turn.step {
-        // Rule 508.8: no attackers means no blockers or damage steps.
-        Step::DeclareAttackers if !combat::any_attackers(s) => Step::EndOfCombat,
+        // Rule 508.8: no blockers or damage steps if nothing attacked. An
+        // attacker that has left combat since still counts.
+        Step::DeclareAttackers if !s.turn.had_attackers && !combat::any_attackers(s) => {
+            Step::EndOfCombat
+        }
         // Rule 510.4: the first-strike damage step exists only if needed.
         Step::DeclareBlockers => {
             if combat::any_first_strikers(s) {
@@ -467,6 +470,7 @@ fn start_turn(s: &mut GameState, next: PlayerId, turn_rules: Vec<crate::ability:
     }
     s.turn.declare_attackers_began = false;
     s.turn.upkeep_ended = false;
+    s.turn.had_attackers = false;
     s.turn.blockers_declared = false;
     s.turn.extra_steps.clear();
     s.turn.phases_after.clear();
@@ -876,6 +880,7 @@ fn begin_step(s: &mut GameState) -> Flow {
             priority(s, ap)
         }
         Step::BeginningOfCombat => {
+            s.turn.had_attackers = false;
             s.turn.blockers_declared = false;
             // Rules 611.2a / 500.8: a combat phase of the active player's
             // begins: "during [their] next combat phase" effects apply.

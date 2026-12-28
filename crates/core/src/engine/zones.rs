@@ -2136,6 +2136,7 @@ fn enter_attacking(s: &mut GameState, id: ObjectId) {
             o.attacking = Some(target);
             o.blocked = false;
         }
+        s.turn.had_attackers = true;
         s.log(msg!("log-enters-attacking", card = s.name_arg(id)));
     }
 }

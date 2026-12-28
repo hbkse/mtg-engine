@@ -159,6 +159,29 @@ fn a_state_saved_before_after_skip_became_a_list_still_loads() {
     assert!(loaded.turn.after_skip.is_empty());
 }
 
+/// A state saved in combat before it recorded that something had attacked
+/// (rule 508.8) still loads, and its attackers still reach combat damage.
+#[test]
+fn a_state_saved_before_had_attackers_still_loads() {
+    let s = Scenario::new()
+        .turn(2)
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let s = attack(&s, P0, &[bears], P1);
+    let mut json: serde_json::Value = serde_json::to_value(&s).unwrap();
+    json["turn"]
+        .as_object_mut()
+        .unwrap()
+        .remove("had_attackers");
+    let loaded: GameState = serde_json::from_value(json).expect("an older save loads");
+    let after = advance_until(&loaded, |s| s.turn.step == Step::EndOfCombat);
+    assert_eq!(after.players[1].life, 18);
+}
+
 /// A stack entry saved before it recorded which "for as long as" durations
 /// had begun (rule 611.2b) still loads, with none begun.
 #[test]

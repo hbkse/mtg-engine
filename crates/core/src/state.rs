@@ -4340,6 +4340,7 @@ impl GameState {
                 declare_attackers_began: false,
                 upkeep_ended: false,
                 after_skip: vec![],
+                had_attackers: false,
                 blockers_declared: false,
                 extra_steps: vec![],
                 phases_after: vec![],

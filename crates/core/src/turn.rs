@@ -197,6 +197,10 @@ pub struct TurnState {
         deserialize_with = "null_as_empty"
     )]
     pub after_skip: Vec<(crate::effect::Effect, PlayerId, crate::ids::ObjectId)>,
+    /// Rule 508.8: a creature was declared as an attacker or put onto the
+    /// battlefield attacking this combat, whether or not it's still there.
+    #[serde(default)]
+    pub had_attackers: bool,
     /// Rule 506.8b: the declare blockers step of this combat has begun.
     #[serde(default)]
     pub blockers_declared: bool,

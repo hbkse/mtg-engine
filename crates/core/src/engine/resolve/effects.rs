@@ -13903,6 +13903,7 @@ pub(super) fn set_attacking(
         }
         o.attacking = Some(target);
     }
+    s.turn.had_attackers = true;
     s.log(msg!("log-is-attacking", card = s.name_arg(creature)));
 }
 

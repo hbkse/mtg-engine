@@ -702,6 +702,50 @@ fn first_strike_gained_after_blocks_makes_a_first_strike_step() {
     assert!(s.object(late).is_some(), "and dealt no damage back");
 }
 
+/// Rules 506.1 / 508.8: a creature that was declared as an attacker keeps the
+/// declare blockers and combat damage steps, even if it has left the
+/// battlefield before they begin. The next combat starts afresh.
+#[test]
+fn an_attacker_that_died_keeps_the_combat_steps() {
+    let s = Scenario::new()
+        .turn(2)
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .hand(P0, &[LIGHTNING_BOLT])
+        .mana(P0, ManaType::Red, 1)
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let s = attack(&s, P0, &[bears], P1);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &LIGHTNING_BOLT,
+        vec![Target::Object(bears)],
+        Payment::default(),
+    ));
+    assert!(s.object(bears).is_none(), "the attacker died");
+    let steps = |s: &GameState, done: Step| {
+        let (s, log) = priority_log(s, &[], |s| s.turn.step == done);
+        let mut steps: Vec<Step> = log.into_iter().map(|(s, _)| s).collect();
+        steps.dedup();
+        (s, steps)
+    };
+    let (s, seen) = steps(&s, Step::EndOfCombat);
+    assert_eq!(
+        seen,
+        [
+            Step::DeclareAttackers,
+            Step::DeclareBlockers,
+            Step::CombatDamage
+        ]
+    );
+    let s = advance_until(&s, |s| s.turn.step == Step::BeginningOfCombat);
+    let (_, seen) = steps(&s, Step::EndOfCombat);
+    assert_eq!(seen, [Step::BeginningOfCombat, Step::DeclareAttackers]);
+}
+
 /// Rule 508.8: the declare blockers and combat damage steps are skipped
 /// only if no creature was declared as an attacker or put onto the
 /// battlefield attacking: a token created attacking after an empty

@@ -55924,6 +55924,11 @@
           },
           "description": "Rule 614.10b: what a skipped step's or turn's replacement does, as\nthe first thing in the next step, phase or turn that actually\noccurs: the effect, its controller and its source."
         },
+        "had_attackers": {
+          "type": "boolean",
+          "description": "Rule 508.8: a creature was declared as an attacker or put onto the\nbattlefield attacking this combat, whether or not it's still there.",
+          "default": false
+        },
         "blockers_declared": {
           "type": "boolean",
           "description": "Rule 506.8b: the declare blockers step of this combat has begun.",

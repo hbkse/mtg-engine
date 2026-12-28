@@ -1353,6 +1353,7 @@ pub(crate) fn declare_attackers(
             attacker.attacking = Some(decl.target);
         }
     }
+    s.turn.had_attackers |= !attackers.is_empty();
     s.pending = None;
     s.turn.attackers_chosen = None;
     if attackers.is_empty() {
