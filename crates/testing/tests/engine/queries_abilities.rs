@@ -1695,6 +1695,96 @@ fn many_lands_and_what_pays_in_place_of_mana() {
     }
 }
 
+/// Rules 118.12 / 508.1j / 702.170a / 702.132a: a cost paid as a spell
+/// resolves, to attack, to plot a card or to help with a spell is refused at
+/// once too when many lands lack a color it asks for, or are too few.
+#[test]
+fn many_lands_and_costs_other_than_a_spells() {
+    let lands = |mut s: Scenario, player: PlayerId| {
+        for i in 0..14 {
+            let types = [ManaType::White, ManaType::Blue];
+            s = s.permanent(player, land_for(i, &types, false));
+        }
+        s
+    };
+    let pays = |s: &GameState, action: &GameAction| {
+        let paid = queries::auto_payment(s, action);
+        if let Ok(paid) = &paid {
+            apply(s, paid.clone(), &ApplyFlags::NONE).unwrap();
+        }
+        paid.is_ok()
+    };
+    for (cost, paid) in [
+        ("{12}{W}{U}", true),
+        ("{5}{B}", false),
+        ("{13}{W}{U}", false),
+    ] {
+        let mana = ManaCost::parse(cost).unwrap();
+        // "You may pay [cost]. If you do, you gain 3 life."
+        let offer = CardDefinition::sorcery(OracleId::new("test-offer"), "Offer", "{0}").spell(
+            vec![],
+            Effect::PayOrElse {
+                payer: PlayerRef::Controller,
+                cost: ResolutionCost::Mana {
+                    mana: mana.clone(),
+                    life: 0,
+                },
+                then: Some(Box::new(Effect::gain_life(3))),
+                otherwise: None,
+            },
+        );
+        let s = lands(Scenario::new().card_in_hand(P0, offer), P0).build();
+        let card = s.player(P0).hand[0];
+        let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+        let pay = GameAction::PayCost {
+            player: P0,
+            payment: Some(Payment::default()),
+        };
+        assert_eq!(pays(&s, &pay), paid, "{cost} as a spell resolves");
+
+        let toll = CardDefinition::enchantment(OracleId::new("test-toll"), "Toll", "{2}")
+            .with_ability(Ability::Static(StaticAbility::cost_to_attack(
+                ObjectFilter::creature(),
+                Who::You,
+                mana.clone(),
+            )));
+        let s = Scenario::new()
+            .step(Step::DeclareAttackers)
+            .battlefield(P0, &[crate::cards::ids::GRIZZLY_BEARS])
+            .permanent(P1, toll);
+        let s = lands(s, P0).build();
+        let attack = AttackDeclaration {
+            attacker: s
+                .find_on_battlefield(P0, &crate::cards::ids::GRIZZLY_BEARS)
+                .unwrap(),
+            target: AttackTarget::Player(P1),
+        };
+        let attack = GameAction::declare_attackers(P0, vec![attack]).build();
+        assert_eq!(pays(&s, &attack), paid, "{cost} to attack");
+
+        let plotted = CardDefinition::sorcery(OracleId::new("test-plot"), "Plotted", "{9}")
+            .with_ability(Ability::plot(cost))
+            .spell(vec![], Effect::gain_life(3));
+        let s = lands(Scenario::new().card_in_hand(P0, plotted), P0).build();
+        let plot = GameAction::plot(P0, s.player(P0).hand[0]).build();
+        assert_eq!(pays(&s, &plot), paid, "{cost} to plot");
+    }
+    // The opponent's lands are too few, or there's a color neither has.
+    for (cost, paid) in [("{17}{W}", true), ("{29}{W}", false), ("{17}{B}", false)] {
+        let helped = CardDefinition::sorcery(OracleId::new("test-relay"), "Relay", cost)
+            .with_ability(Ability::assist())
+            .spell(vec![], Effect::gain_life(3));
+        let s = lands(Scenario::new().card_in_hand(P0, helped), P0);
+        let s = lands(s, P1).build();
+        let card = s.player(P0).hand[0];
+        assert_eq!(
+            queries::can_cast(&s, card, false, None),
+            paid,
+            "{cost} with help"
+        );
+    }
+}
+
 /// Rules 106.1 / 607.2d: an ability that adds one thing or another, or mana
 /// of its source's chosen color, or one of each color among some permanents,
 /// makes only mana of the types that could be.

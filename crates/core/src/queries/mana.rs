@@ -1450,8 +1450,8 @@ fn find_counted_payment(
         .enumerate()
         .map(|(i, m)| ways_of(state, player, m, own_x(i)))
         .collect();
-    // A spell's or ability's cost is determined before the mana abilities are
-    // activated (rules 601.2f-g / 602.2b), so sources whose mana can't pay it
+    // A cost is determined before the mana abilities are activated (rules
+    // 601.2f-g, 602.2b, 508.1h-i, 118.12), so sources whose mana can't pay it
     // aren't tried. For each candidate, the mana each of its ways makes, if
     // its text says so.
     let units = &state.player(player).mana_pool.units;
@@ -2308,12 +2308,6 @@ fn without_sources(state: &GameState, action: &GameAction) -> Result<Option<Unpa
     // paid, every choice of sources fails there, the same way.
     crate::engine::casting::activation_costs_before_mana(state, action)
         .map_err(|e| NoPayment::Settled(e.to_string()))?;
-    let mana = mana.filter(|_| {
-        matches!(
-            action,
-            GameAction::CastSpell { .. } | GameAction::ActivateAbility { .. }
-        )
-    });
     Ok(Some(Unpaid { why, mana }))
 }
 
