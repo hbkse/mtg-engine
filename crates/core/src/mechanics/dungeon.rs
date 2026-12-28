@@ -156,10 +156,9 @@ pub(crate) fn venture(
     undercity: bool,
 ) -> Option<EffectChoice> {
     // "Can't venture into the dungeon more than once each turn".
-    let limited = s
-        .player_statics(player)
-        .iter()
-        .any(|st| matches!(st, StaticAbility::CantVentureMoreThanOnceEachTurn));
+    let limited = s.player_has(player, |st| {
+        matches!(st, StaticAbility::CantVentureMoreThanOnceEachTurn)
+    });
     if limited
         && s.history.this_turn.any(
             EventKind::RoomEntered,

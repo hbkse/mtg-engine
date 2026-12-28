@@ -341,7 +341,7 @@ fn move_object_inner(
     let to = if to != Zone::Exile
         && to != Zone::Battlefield
         && s.object(id).is_some_and(|o| o.is_on_battlefield())
-        && replacement::static_effects(s, Some(id))
+        && replacement::static_replacements(s, Some(id), |e| matches!(e, ProposedEvent::LeavesBattlefield { .. }))
             .into_iter()
             .any(|(src, _, st)| {
                 matches!(st, StaticAbility::Replace {
@@ -1684,7 +1684,9 @@ fn complete_entry_with(
 fn enter_then_follow(s: &mut GameState, complete: &[ObjectId], batch: &[ObjectId]) {
     let mut follow: Vec<(crate::effect::Effect, crate::state::ResolutionContext)> = vec![];
     without_on_battlefield(s, batch, |s| {
-        for (src, _, st) in replacement::static_effects(s, None) {
+        for (src, _, st) in
+            replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
+        {
             let StaticAbility::Replace {
                 event: ProposedEvent::Enters { what },
                 instead: Instead::EventThenEffect(effect),
@@ -2549,58 +2551,59 @@ fn entering_counters_instead(instead: &Instead) -> Option<(&CounterKind, &crate:
 /// `id` enter as a copy of the object it names (`Instead::EnterAsCopyOf`),
 /// as that object is or last existed (707.2).
 fn enters_as_copy_of_named(s: &mut GameState, id: ObjectId) {
-    let named: Vec<ObjectId> = replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, _, st)| match st {
-            StaticAbility::Replace {
-                event: ProposedEvent::Enters { what },
-                instead,
-            } if crate::engine::targets::object_matches(
-                s,
-                &what,
-                id,
-                Asker::new(src.controller, Some(src.id)),
-            ) =>
-            {
-                match instead {
-                    Instead::EnterAsCopyOf(f) => Some((f, src)),
-                    Instead::NextTimeOnly(inner) => match *inner {
-                        Instead::EnterAsCopyOf(f) => Some((f, src)),
-                        _ => None,
-                    },
-                    _ => None,
-                }
-            }
-            _ => None,
-        })
-        .flat_map(|(f, src)| {
-            // Bound as a resolving effect created it ("the chosen
-            // creature": `ObjectIn`), copied as it is or last existed; a
-            // permanent's own static names its object relative to itself
-            // ("this creature", "enchanted creature"), on the battlefield.
-            let named: Vec<ObjectId> = f
-                .all
-                .iter()
-                .filter_map(|p| match p {
-                    crate::target::Predicate::ObjectIn(ids) => Some(ids.clone()),
-                    _ => None,
-                })
-                .flatten()
-                .collect();
-            if !named.is_empty() {
-                return named;
-            }
-            crate::engine::targets::matching_objects(
-                s,
-                &f,
-                Asker::new(src.controller, Some(src.id)),
-            )
+    let named: Vec<ObjectId> =
+        replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
             .into_iter()
-            .filter(|o| *o != id)
-            .take(1)
-            .collect()
-        })
-        .collect();
+            .filter_map(|(src, _, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::Enters { what },
+                    instead,
+                } if crate::engine::targets::object_matches(
+                    s,
+                    &what,
+                    id,
+                    Asker::new(src.controller, Some(src.id)),
+                ) =>
+                {
+                    match instead {
+                        Instead::EnterAsCopyOf(f) => Some((f, src)),
+                        Instead::NextTimeOnly(inner) => match *inner {
+                            Instead::EnterAsCopyOf(f) => Some((f, src)),
+                            _ => None,
+                        },
+                        _ => None,
+                    }
+                }
+                _ => None,
+            })
+            .flat_map(|(f, src)| {
+                // Bound as a resolving effect created it ("the chosen
+                // creature": `ObjectIn`), copied as it is or last existed; a
+                // permanent's own static names its object relative to itself
+                // ("this creature", "enchanted creature"), on the battlefield.
+                let named: Vec<ObjectId> = f
+                    .all
+                    .iter()
+                    .filter_map(|p| match p {
+                        crate::target::Predicate::ObjectIn(ids) => Some(ids.clone()),
+                        _ => None,
+                    })
+                    .flatten()
+                    .collect();
+                if !named.is_empty() {
+                    return named;
+                }
+                crate::engine::targets::matching_objects(
+                    s,
+                    &f,
+                    Asker::new(src.controller, Some(src.id)),
+                )
+                .into_iter()
+                .filter(|o| *o != id)
+                .take(1)
+                .collect()
+            })
+            .collect();
     // Rule 616.1e: the last one applied decides (applied in timestamp order).
     let Some(chosen) = named.last().copied() else {
         return;
@@ -2640,7 +2643,7 @@ fn next_time_entering_used_up(s: &mut GameState, id: ObjectId) {
     {
         return;
     }
-    let used: Vec<ObjectId> = replacement::static_effects(s, None)
+    let used: Vec<ObjectId> = replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
         .into_iter()
         .filter(|(src, _, st)| {
             matches!(st, StaticAbility::Replace {
@@ -4865,7 +4868,7 @@ pub(crate) fn most_life_to_pay(s: &GameState, player: PlayerId, kind: EnterChoic
 fn entering_controller(s: &mut GameState, id: ObjectId, controller: PlayerId) -> PlayerId {
     let changes =
         |s: &GameState| -> Vec<(ObjectId, u64, PlayerId, usize, crate::target::ObjectFilter)> {
-            replacement::static_effects(s, None)
+            replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
                 .into_iter()
                 .filter_map(|(src, index, st)| match st {
                     StaticAbility::Replace {
@@ -4979,7 +4982,7 @@ fn goes_instead(
 ) -> Option<(Zone, PlayerId)> {
     let owner = s.object(id)?.owner;
     let effects: Vec<(ObjectId, usize, crate::target::ObjectFilter, Zone)> =
-        replacement::static_effects(s, None)
+        replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Enters { .. }))
             .into_iter()
             .filter_map(|(src, index, st)| {
                 let StaticAbility::Replace {
@@ -5440,7 +5443,9 @@ fn graveyard_instead_supported(instead: &Instead) -> bool {
 /// graveyard" whose granting permanent left first, Pulmonic Sliver's
 /// ruling).
 fn graveyard_statics(s: &GameState, id: ObjectId) -> Vec<(&GameObject, usize, Instead)> {
-    let mut statics = replacement::static_effects(s, Some(id));
+    let mut statics = replacement::static_replacements(s, Some(id), |e| {
+        matches!(e, ProposedEvent::PutIntoGraveyard { .. })
+    });
     if let Some(obj) = s.object(id).filter(|o| o.is_on_battlefield())
         && let Some(before) = crate::engine::history::as_before_departures(s, id)
     {
@@ -5721,24 +5726,26 @@ pub(crate) fn discard(
     // instead ("... with two +1/+1 counters on it"), followed for the
     // replacement's controller with its source as "this" and the discarded
     // card as `Objects::Triggering`.
-    let instead = replacement::static_effects(s, Some(id))
-        .into_iter()
-        .find_map(|(src, _, st)| match st {
-            StaticAbility::Replace {
-                event: ProposedEvent::Discarded { what, by_opponent },
-                instead: instead @ (Instead::PutOntoBattlefield | Instead::Effect(_)),
-            } if (!by_opponent || cause.is_some_and(|c| c != player))
-                && crate::engine::targets::matches_ignoring_zone(
-                    s,
-                    &what,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-            {
-                Some((src.controller, src.id, instead))
-            }
-            _ => None,
-        });
+    let instead = replacement::static_replacements(s, Some(id), |e| {
+        matches!(e, ProposedEvent::Discarded { .. })
+    })
+    .into_iter()
+    .find_map(|(src, _, st)| match st {
+        StaticAbility::Replace {
+            event: ProposedEvent::Discarded { what, by_opponent },
+            instead: instead @ (Instead::PutOntoBattlefield | Instead::Effect(_)),
+        } if (!by_opponent || cause.is_some_and(|c| c != player))
+            && crate::engine::targets::matches_ignoring_zone(
+                s,
+                &what,
+                id,
+                Asker::new(src.controller, Some(src.id)),
+            ) =>
+        {
+            Some((src.controller, src.id, instead))
+        }
+        _ => None,
+    });
     let new = if let Some((controller, source, instead)) = instead {
         match instead {
             Instead::Effect(effect) => {
@@ -6619,7 +6626,9 @@ fn destruction_replaced(s: &mut GameState, id: ObjectId, by_effect: bool) -> boo
             }
             // Rules 701.19b / 701.19c: a static ability's "if [it] would be
             // destroyed, regenerate it", unless it can't be regenerated.
-            for (src, index, st) in replacement::static_effects(s, None) {
+            for (src, index, st) in replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::Destroyed { .. })
+            }) {
                 if let StaticAbility::Replace {
                     event: ProposedEvent::Destroyed { what },
                     instead: Instead::Regenerate,
@@ -6639,7 +6648,9 @@ fn destruction_replaced(s: &mut GameState, id: ObjectId, by_effect: bool) -> boo
                 }
             }
             // Rule 614.1a: "if [it] would be destroyed, instead [effect]".
-            for (src, index, st) in replacement::static_effects(s, None) {
+            for (src, index, st) in replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::Destroyed { .. })
+            }) {
                 let StaticAbility::Replace {
                     event: ProposedEvent::Destroyed { what },
                     instead,
@@ -7063,7 +7074,7 @@ fn draw_one(s: &mut GameState, player: PlayerId, already: &[EffectId]) -> (Vec<O
             if draw.won || draw.replaced.is_some() || draw.count != 1 {
                 return vec![];
             }
-            replacement::static_effects(s, None)
+            replacement::static_replacements(s, None, |e| matches!(e, ProposedEvent::Draw { .. }))
                 .into_iter()
                 .filter(|(src, index, _)| !draw.applied.contains(&EffectId::Static(src.id, *index)))
                 .filter_map(|(src, index, st)| {
@@ -7218,10 +7229,7 @@ fn draw_one(s: &mut GameState, player: PlayerId, already: &[EffectId]) -> (Vec<O
         return (vec![], false);
     }
     // Rule 121.1: from the top, unless the player draws from the bottom.
-    let from_bottom = s
-        .player_statics(player)
-        .iter()
-        .any(|st| matches!(st, StaticAbility::DrawFromBottom));
+    let from_bottom = s.player_has(player, |st| matches!(st, StaticAbility::DrawFromBottom));
     let library = &mut s.player_mut(player).library;
     let next = if from_bottom { library.len() - 1 } else { 0 };
     let next = library.remove(next);
@@ -7229,9 +7237,9 @@ fn draw_one(s: &mut GameState, player: PlayerId, already: &[EffectId]) -> (Vec<O
     s.log(msg!("log-draws", player = s.player_arg(player)));
     // Rule 701.20a: "[player] reveals each card they draw".
     if let Some(card) = card
-        && s.player_statics(player)
-            .iter()
-            .any(|st| matches!(st, StaticAbility::RevealEachCardDrawn))
+        && s.player_has(player, |st| {
+            matches!(st, StaticAbility::RevealEachCardDrawn)
+        })
     {
         crate::visibility::show(s, &[card], None, crate::visibility::RevealEnds::Effect);
         s.log(msg!(
@@ -7330,27 +7338,28 @@ fn draw_instruction(
             if instead.is_some() {
                 return vec![];
             }
-            replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event: ProposedEvent::DrawsSeveral { who, at_least },
-                        instead:
-                            instead @ (Instead::Effect(_) | Instead::Double | Instead::Plus(_)),
-                    } if *n >= at_least && GameState::who_ok(who, player, src.controller) => Some(
-                        Applicable::of_static(
-                            src,
-                            index,
-                            (
-                                instead.evaluated(s, src.controller, src.id),
-                                src.controller,
-                                src.id,
-                            ),
+            replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::DrawsSeveral { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::DrawsSeveral { who, at_least },
+                    instead: instead @ (Instead::Effect(_) | Instead::Double | Instead::Plus(_)),
+                } if *n >= at_least && GameState::who_ok(who, player, src.controller) => {
+                    Some(Applicable::of_static(
+                        src,
+                        index,
+                        (
+                            instead.evaluated(s, src.controller, src.id),
+                            src.controller,
+                            src.id,
                         ),
-                    ),
-                    _ => None,
-                })
-                .collect()
+                    ))
+                }
+                _ => None,
+            })
+            .collect()
         },
         |_, (replaced, n), (instead, controller, source)| match instead {
             Instead::Effect(effect) => *replaced = Some((*effect, controller, source)),

@@ -823,15 +823,13 @@ fn begin_step(s: &mut GameState) -> Flow {
                 .collect();
             for p in others {
                 let n = s
-                    .player_statics(p)
-                    .iter()
-                    .filter(|st| {
+                    .player_statics(p, |st| {
                         matches!(
                             st,
                             crate::ability::StaticAbility::DrawsDuringOpponentsDrawSteps
                         )
                     })
-                    .count();
+                    .len();
                 for _ in 0..n {
                     crate::engine::zones::draw_cards(s, p, 1, &[]);
                 }
@@ -1297,31 +1295,33 @@ fn untapping_replaced(s: &mut GameState, id: ObjectId) -> bool {
     use crate::ability::{Instead, ProposedEvent, StaticAbility};
     use crate::engine::replacement::{self, Applicable, EffectId};
     let applying = |s: &GameState| {
-        replacement::static_effects(s, None)
-            .into_iter()
-            .filter_map(|(src, index, st)| match st {
-                StaticAbility::Replace {
-                    event: ProposedEvent::UntapsInUntapStep { what },
-                    instead: Instead::Effect(effect),
-                } if crate::engine::targets::object_matches(
-                    s,
-                    &what,
-                    id,
-                    Asker::new(src.controller, Some(src.id)),
-                ) =>
-                {
-                    Some(
-                        Applicable::of_static(
-                            src,
-                            index,
-                            UntapReplacement::Instead(effect, src.controller, src.id),
-                        )
-                        .with_side_effects(true),
+        replacement::static_replacements(s, None, |e| {
+            matches!(e, ProposedEvent::UntapsInUntapStep { .. })
+        })
+        .into_iter()
+        .filter_map(|(src, index, st)| match st {
+            StaticAbility::Replace {
+                event: ProposedEvent::UntapsInUntapStep { what },
+                instead: Instead::Effect(effect),
+            } if crate::engine::targets::object_matches(
+                s,
+                &what,
+                id,
+                Asker::new(src.controller, Some(src.id)),
+            ) =>
+            {
+                Some(
+                    Applicable::of_static(
+                        src,
+                        index,
+                        UntapReplacement::Instead(effect, src.controller, src.id),
                     )
-                }
-                _ => None,
-            })
-            .collect::<Vec<_>>()
+                    .with_side_effects(true),
+                )
+            }
+            _ => None,
+        })
+        .collect::<Vec<_>>()
     };
     if s.cant_become_untapped(id) || applying(s).is_empty() {
         return false;
@@ -1383,7 +1383,12 @@ fn return_as_you_untap(s: &mut GameState, ap: PlayerId) {
         let s: &GameState = s;
         let _layers = s.layer_session();
         let rules: Vec<_> = s
-            .player_statics_with_sources(ap)
+            .player_statics_with_sources(ap, |st| {
+                matches!(
+                    st,
+                    crate::ability::StaticAbility::ReturnsToHandAsYouUntap { .. }
+                )
+            })
             .into_iter()
             .filter_map(|(st, controller, source)| match st {
                 crate::ability::StaticAbility::ReturnsToHandAsYouUntap { what } => {

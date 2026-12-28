@@ -525,7 +525,16 @@ pub(crate) fn mana_replacements(
     player: PlayerId,
     tapped: bool,
 ) -> Vec<ManaReplacement<'_>> {
-    static_effects(s, None)
+    let of_mana = |st: &StaticAbility| {
+        matches!(
+            st,
+            StaticAbility::Replace {
+                event: ProposedEvent::TappedForMana { .. } | ProposedEvent::ColoredManaAdded { .. },
+                ..
+            }
+        )
+    };
+    static_effects_like(s, None, of_mana)
         .into_iter()
         .filter_map(|(src, index, st)| {
             let StaticAbility::Replace {
@@ -663,6 +672,27 @@ pub(crate) fn static_effects(
     s: &GameState,
     own: Option<ObjectId>,
 ) -> Vec<(&GameObject, usize, StaticAbility)> {
+    static_effects_like(s, own, |_| true)
+}
+
+/// The [`static_effects`] that are `wanted`: quick to answer when nothing
+/// has one.
+pub(crate) fn static_effects_like(
+    s: &GameState,
+    own: Option<ObjectId>,
+    wanted: impl Fn(&StaticAbility) -> bool + Copy,
+) -> Vec<(&GameObject, usize, StaticAbility)> {
+    let departed = || crate::engine::history::departed_in_group(s).into_iter();
+    let elsewhere = s.players.iter().flat_map(|p| &p.graveyard).copied();
+    let none = !s.could_have_static(wanted)
+        && !elsewhere
+            .chain(own)
+            .filter_map(|id| s.object(id))
+            .chain(departed().filter_map(|(id, _)| s.last_known.get(&id).map(|o| &**o)))
+            .any(|o| o.lists_static(wanted));
+    if none {
+        return vec![];
+    }
     let _layers = s.layer_session();
     let own = own
         .and_then(|id| s.object(id))
@@ -678,8 +708,7 @@ pub(crate) fn static_effects(
     // this group of simultaneous events still apply, as they last existed
     // ("if a creature an opponent controls would die, exile it instead"
     // when it's destroyed at the same time as them).
-    let departed: Vec<&GameObject> = crate::engine::history::departed_in_group(s)
-        .into_iter()
+    let departed: Vec<&GameObject> = departed()
         .filter_map(|(id, _)| s.last_known.get(&id).map(|o| &**o))
         .collect();
     // Rule 113.6b: a card in a graveyard whose static ability says it
@@ -712,15 +741,35 @@ pub(crate) fn static_effects(
                 .filter(|(_, a)| src.static_functions_here(a))
                 .filter_map(|(i, a)| match a {
                     Ability::Static(StaticAbility::Conditional { condition, ability }) => {
-                        condition_holds(s, condition, src.controller, Some(src.id), src.kicked)
-                            .then(|| (src, i, (**ability).clone()))
+                        (wanted(ability)
+                            && condition_holds(
+                                s,
+                                condition,
+                                src.controller,
+                                Some(src.id),
+                                src.kicked,
+                            ))
+                        .then(|| (src, i, (**ability).clone()))
                     }
-                    Ability::Static(st) => Some((src, i, st.clone())),
+                    Ability::Static(st) => wanted(st).then(|| (src, i, st.clone())),
                     _ => None,
                 })
                 .collect::<Vec<_>>()
         })
         .collect()
+}
+
+/// The [`static_effects`] that replace an `event` like this.
+pub(crate) fn static_replacements(
+    s: &GameState,
+    own: Option<ObjectId>,
+    event: impl Fn(&ProposedEvent) -> bool + Copy,
+) -> Vec<(&GameObject, usize, StaticAbility)> {
+    static_effects_like(
+        s,
+        own,
+        |st| matches!(st, StaticAbility::Replace { event: replaced, .. } if event(replaced)),
+    )
 }
 
 /// What replacement effects make of a keyword action: an effect to follow,

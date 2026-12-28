@@ -2519,7 +2519,12 @@ impl EnteringSuppressed {
 
 fn entering_doesnt_trigger(s: &GameState, entered: ObjectId) -> Option<EnteringSuppressed> {
     let mut of = vec![];
-    for (src, _, st) in crate::engine::replacement::static_effects(s, None) {
+    for (src, _, st) in crate::engine::replacement::static_effects_like(s, None, |st| {
+        matches!(
+            st,
+            crate::ability::StaticAbility::EnteringDoesntTrigger { .. }
+        )
+    }) {
         if let crate::ability::StaticAbility::EnteringDoesntTrigger { filter, sources } = st
             && targets::object_matches(
                 s,
@@ -2682,7 +2687,9 @@ fn dying_doesnt_trigger(s: &GameState, event: &GameEvent) -> Option<DyingSuppres
         return None;
     };
     let (mut covered, mut now) = (false, vec![]);
-    for (src, _, st) in crate::engine::replacement::static_effects(s, None) {
+    for (src, _, st) in crate::engine::replacement::static_effects_like(s, None, |st| {
+        matches!(st, crate::ability::StaticAbility::DyingDoesntTrigger { .. })
+    }) {
         if let crate::ability::StaticAbility::DyingDoesntTrigger { filter } = &st
             && targets::matches_last_known(
                 s,

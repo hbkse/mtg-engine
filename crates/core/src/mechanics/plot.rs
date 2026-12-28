@@ -216,6 +216,9 @@ pub(crate) fn may_plot_from(s: &GameState, player: PlayerId, card: ObjectId) -> 
 /// Rule 118.7a: how much generic mana `player`'s "plotting [cards] costs
 /// {N} less" abilities take off plotting `card`.
 fn plot_cost_reduction(s: &GameState, player: PlayerId, card: ObjectId) -> u32 {
+    if !s.could_have_static(|st| matches!(st, StaticAbility::PlotCostReduction { .. })) {
+        return 0;
+    }
     s.static_sources()
         .filter(|src| src.controller == player)
         .map(|src| {

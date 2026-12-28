@@ -1359,6 +1359,21 @@ impl GameObject {
         !self.is_card_in_command_zone() || a.works_in_command_zone()
     }
 
+    /// Whether a static ability matching `pred` is printed on it, or on what
+    /// it's a copy of, or something printed there gives one.
+    pub(crate) fn lists_static(
+        &self,
+        pred: impl Fn(&crate::ability::StaticAbility) -> bool + Copy,
+    ) -> bool {
+        self.card.lists_static(pred)
+            || self
+                .chosen_copy_values
+                .as_ref()
+                .is_some_and(|v| v.lists_static(pred))
+            // Rule 708.2: what it is face down may have some of its own.
+            || (self.face_down_as.is_some() && self.values_after_layer_1().lists_static(pred))
+    }
+
     pub fn is_on_battlefield(&self) -> bool {
         self.zone == Zone::Battlefield
     }

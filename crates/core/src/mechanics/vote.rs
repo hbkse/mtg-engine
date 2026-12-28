@@ -329,10 +329,9 @@ fn choices(s: &GameState, ctx: &ResolutionContext, on: &Ballot, voter: PlayerId)
 /// Who chooses how `voter` votes: the player the latest such effect names,
 /// or the voter.
 fn chooser(s: &GameState, voter: PlayerId) -> PlayerId {
-    s.player_statics_with_sources(voter)
+    s.player_statics_with_sources(voter, |st| matches!(st, StaticAbility::VotesChosen))
         .into_iter()
-        .rev()
-        .find(|(st, ..)| *st == StaticAbility::VotesChosen)
+        .next_back()
         .map_or(voter, |(_, by, _)| by)
 }
 
@@ -374,10 +373,8 @@ pub(crate) fn step(
                 return None;
             }
             let additional = |s: &GameState, may: bool| {
-                s.player_statics_with_sources(p)
-                    .iter()
-                    .filter(|(st, ..)| *st == StaticAbility::AdditionalVote { optional: may })
-                    .count()
+                let more = |st: &StaticAbility| matches!(st, StaticAbility::AdditionalVote { optional } if *optional == may);
+                s.player_statics(p, more).len()
             };
             for _ in 0..additional(s, true) {
                 queue.push_front(then(VoteStep::May(p)));

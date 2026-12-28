@@ -1134,12 +1134,14 @@ fn could_attack_too(
 /// Whether an effect says attacking doesn't cause `id` to tap (an exception
 /// to rule 508.1f, `StaticAbility::AttackingDoesntTap`).
 fn attacking_doesnt_tap(s: &GameState, player: PlayerId, id: ObjectId) -> bool {
-    s.player_statics_with_sources(player)
-        .iter()
-        .any(|(st, controller, source)| {
-            matches!(st, StaticAbility::AttackingDoesntTap { filter }
+    s.player_statics_with_sources(player, |st| {
+        matches!(st, StaticAbility::AttackingDoesntTap { .. })
+    })
+    .iter()
+    .any(|(st, controller, source)| {
+        matches!(st, StaticAbility::AttackingDoesntTap { filter }
                 if targets::object_matches(s, filter, id, Asker::new(*controller, *source)))
-        })
+    })
 }
 
 /// Rules 508.1k / 509.1g: whether `id` is still a permanent `player`

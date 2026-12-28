@@ -243,6 +243,9 @@ pub fn alternative_available(
     player: PlayerId,
     ability: &Ability,
 ) -> Option<ManaCost> {
+    if !s.could_have_static(|st| matches!(st, StaticAbility::AlternativeActivationCost { .. })) {
+        return None;
+    }
     let _layers = s.layer_session();
     // Whether an ability of the keyword was activated earlier this turn,
     // also before the permanent with the static ability was there. Cycling a

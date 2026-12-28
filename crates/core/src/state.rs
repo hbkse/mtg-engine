@@ -4655,7 +4655,7 @@ impl GameState {
             .as_ref()
             .is_some_and(|r| r.triggered && r.controller == cause);
         let _layers = self.layer_session();
-        self.player_statics(player).iter().any(|st| {
+        self.player_has(player, |st| {
             let StaticAbility::CantCauseYouTo {
                 causes,
                 discard,
@@ -5761,9 +5761,9 @@ impl GameState {
         match zone {
             Zone::Graveyard(p) => {
                 p == player
-                    || self
-                        .player_statics(player)
-                        .contains(&StaticAbility::PlayFromOtherGraveyardsAsYours)
+                    || self.player_has(player, |st| {
+                        matches!(st, StaticAbility::PlayFromOtherGraveyardsAsYours)
+                    })
             }
             _ => false,
         }
@@ -5805,6 +5805,9 @@ impl GameState {
             .object(card)
             .map(|o| o.card.types.clone())
             .unwrap_or_default();
+        if !self.could_have_static(|st| matches!(st, StaticAbility::MayPlay { .. })) {
+            return vec![];
+        }
         let named = self.named_permission(card);
         self.static_sources()
             .filter(|src| named.is_none_or(|n| n == src.id))
@@ -5977,15 +5980,9 @@ impl GameState {
             StaticAbility::ControlledWhileSearching => searching,
             _ => false,
         };
-        if !self.could_have_static(
-            |st| matches!(st, StaticAbility::ForPlayers { ability, .. } if controlled(ability)),
-        ) {
-            return None;
-        }
-        self.player_statics_with_sources(player)
+        self.player_statics_with_sources(player, controlled)
             .into_iter()
-            .rev()
-            .find(|(st, ..)| controlled(st))
+            .next_back()
             .map(|(_, by, source)| {
                 let since = source.and_then(|id| self.object(id));
                 (by, since.map_or(0, |o| o.timestamp))
@@ -6038,17 +6035,17 @@ impl GameState {
     /// (to everyone, rule 401.6).
     pub fn top_card_revealed(&self, player: PlayerId) -> bool {
         let _layers = self.layer_session();
-        self.player_statics(player)
-            .iter()
-            .any(|st| matches!(st, StaticAbility::PlayWithTopCardRevealed))
+        self.player_has(player, |st| {
+            matches!(st, StaticAbility::PlayWithTopCardRevealed)
+        })
     }
 
     /// Rule 401.5: whether `player` may look at the top card of their library.
     pub fn may_look_at_top_of_library(&self, player: PlayerId) -> bool {
         let _layers = self.layer_session();
-        self.player_statics(player)
-            .iter()
-            .any(|st| matches!(st, StaticAbility::MayLookAtTopOfLibrary))
+        self.player_has(player, |st| {
+            matches!(st, StaticAbility::MayLookAtTopOfLibrary)
+        })
     }
 
     /// Rule 115: every legal target for `spec`, chosen by `chooser` for a
@@ -6210,7 +6207,15 @@ impl GameState {
         // order, each to the result of those before it; N is computed for
         // the ability's controller and source (613.10).
         let mut size = Some(7i64);
-        for (st, controller, source) in &self.player_statics_with_sources(player) {
+        let about_it = |st: &StaticAbility| {
+            matches!(
+                st,
+                StaticAbility::NoMaximumHandSize
+                    | StaticAbility::MaximumHandSize(_)
+                    | StaticAbility::MaximumHandSizeChange(_)
+            )
+        };
+        for (st, controller, source) in &self.player_statics_with_sources(player, about_it) {
             size = match st {
                 StaticAbility::NoMaximumHandSize => None,
                 StaticAbility::MaximumHandSize(n) => {
@@ -6429,32 +6434,26 @@ impl GameState {
     /// computing them). Lets scans for a kind of static ability skip the
     /// layers when there can be none.
     pub(crate) fn could_have_static(&self, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
-        fn in_ability(a: &Ability, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
-            matches!(a, Ability::Static(st) if in_static(st, pred))
-        }
-        fn in_static(st: &StaticAbility, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
-            pred(st)
-                || match st {
-                    StaticAbility::Conditional { ability, .. }
-                    | StaticAbility::MayIgnore { ability, .. } => in_static(ability, pred),
-                    StaticAbility::GrantAbility { ability, .. } => in_ability(ability, pred),
-                    StaticAbility::SetCharacteristics { changes, .. } => {
-                        changes.add_abilities.iter().any(|a| in_ability(a, pred))
-                    }
-                    _ => false,
-                }
-        }
         self.static_sources().any(|o| {
-            o.card.abilities.iter().any(|a| in_ability(a, pred))
-                || o.chosen_copy_values
-                    .as_ref()
-                    .is_some_and(|v| v.abilities.iter().any(|a| in_ability(a, pred)))
+            o.lists_static(pred)
                 // Rule 701.60c: what the suspected designation gives.
                 || (o.suspected
                     && crate::mechanics::suspect::abilities()
                         .iter()
-                        .any(|a| in_ability(a, pred)))
-        }) || self.granted_abilities().any(|a| in_ability(a, pred))
+                        .any(|a| a.says_static(pred)))
+        }) || self.granted_abilities().any(|a| a.says_static(pred))
+            // Rule 612.6: "has the full text of the top card of your
+            // graveyard".
+            || self
+                .players
+                .iter()
+                .filter_map(|p| self.object(*p.graveyard.last()?))
+                .any(|top| top.lists_static(pred))
+                && self.static_sources().any(|o| {
+                    o.lists_static(|st| {
+                        matches!(st, StaticAbility::HasFullTextOfTopGraveyardCard { .. })
+                    })
+                })
     }
 
     /// Whether some effect could give an object a static ability it
@@ -6790,7 +6789,7 @@ impl GameState {
     /// Rules 107.4f / 118.13: the colors `player` may pay 2 life for rather
     /// than a mana of, in any cost (`StaticAbility::PayLifeForMana`).
     pub fn life_for_mana(&self, player: PlayerId) -> Vec<crate::mana::Color> {
-        self.player_statics(player)
+        self.player_statics(player, |st| matches!(st, StaticAbility::PayLifeForMana(_)))
             .into_iter()
             .filter_map(|st| match st {
                 StaticAbility::PayLifeForMana(color) => Some(color),
@@ -6799,15 +6798,30 @@ impl GameState {
             .collect()
     }
 
-    /// The active static abilities of every permanent `player` controls,
-    /// and those other permanents' `ForPlayers` abilities give `player`.
-    /// Rule 613.10: effects on players ("you have hexproof") come from
-    /// these, read after the objects' characteristics are determined.
-    pub(crate) fn player_statics(&self, player: PlayerId) -> Vec<StaticAbility> {
-        self.player_statics_with_sources(player)
+    /// The active static abilities that are `wanted`, of every permanent
+    /// `player` controls, and those other permanents' `ForPlayers` abilities
+    /// give `player`. Rule 613.10: effects on players ("you have hexproof")
+    /// come from these, read after the objects' characteristics are
+    /// determined.
+    pub(crate) fn player_statics(
+        &self,
+        player: PlayerId,
+        wanted: impl Fn(&StaticAbility) -> bool + Copy,
+    ) -> Vec<StaticAbility> {
+        self.player_statics_with_sources(player, wanted)
             .into_iter()
             .map(|(st, _, _)| st)
             .collect()
+    }
+
+    /// Whether `player` has a static ability that is `wanted`
+    /// (`player_statics`).
+    pub(crate) fn player_has(
+        &self,
+        player: PlayerId,
+        wanted: impl Fn(&StaticAbility) -> bool + Copy,
+    ) -> bool {
+        !self.player_statics_with_sources(player, wanted).is_empty()
     }
 
     /// `player_statics`, each with the controller of the ability that
@@ -6816,7 +6830,11 @@ impl GameState {
     pub(crate) fn player_statics_with_sources(
         &self,
         player: PlayerId,
+        wanted: impl Fn(&StaticAbility) -> bool + Copy,
     ) -> Vec<(StaticAbility, PlayerId, Option<ObjectId>)> {
+        if !self.could_have_static(wanted) {
+            return vec![];
+        }
         let _layers = self.layer_session();
         let mut statics = vec![];
         for o in self.static_sources() {
@@ -6826,12 +6844,14 @@ impl GameState {
                     // opponents play with their hands revealed", "the
                     // chosen player's maximum hand size is four").
                     StaticAbility::ForPlayers { players, ability } => {
-                        if targets::player_is(
-                            self,
-                            *players,
-                            player,
-                            Asker::new(o.controller, Some(o.id)),
-                        ) {
+                        if wanted(ability)
+                            && targets::player_is(
+                                self,
+                                *players,
+                                player,
+                                Asker::new(o.controller, Some(o.id)),
+                            )
+                        {
                             statics.push((
                                 o.timestamp,
                                 (**ability).clone(),
@@ -6840,7 +6860,7 @@ impl GameState {
                             ));
                         }
                     }
-                    st if o.controller == player => {
+                    st if o.controller == player && wanted(st) => {
                         statics.push((o.timestamp, st.clone(), o.controller, Some(o.id)))
                     }
                     _ => {}
@@ -7006,7 +7026,18 @@ impl GameState {
     /// Rule 305.2 / 305.2a: how many lands the player may play this turn.
     pub fn lands_allowed_per_turn(&self, player: PlayerId) -> u32 {
         let _layers = self.layer_session();
-        let own = self.player_statics(player);
+        let more = |st: &StaticAbility| {
+            matches!(
+                st,
+                StaticAbility::AnyNumberOfLands
+                    | StaticAbility::AdditionalLand
+                    | StaticAbility::PlayersPlayAdditionalLand { .. }
+            )
+        };
+        if !self.could_have_static(more) {
+            return 1;
+        }
+        let own = self.player_statics(player, more);
         if own
             .iter()
             .any(|st| matches!(st, StaticAbility::AnyNumberOfLands))

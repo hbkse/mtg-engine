@@ -73,8 +73,6 @@ pub(crate) fn additional_activations(
     let Some(controller) = s.object(source).map(|o| o.controller) else {
         return 0;
     };
-    s.player_statics(controller)
-        .iter()
-        .filter(|st| matches!(st, StaticAbility::PowerUpAdditionalActivation))
-        .count() as u32
+    let more = |st: &StaticAbility| matches!(st, StaticAbility::PowerUpAdditionalActivation);
+    s.player_statics(controller, more).len() as u32
 }

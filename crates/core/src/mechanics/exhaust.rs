@@ -122,7 +122,7 @@ pub(crate) fn as_though_not_activated(
     if form.exhaust && exhaust_begun {
         return false;
     }
-    s.player_statics(player).iter().any(|st| {
+    s.player_has(player, |st| {
         matches!(st, StaticAbility::ActivateAsThoughNotActivated { keyword } if keyword.marks(keyword_ability, form))
     })
 }

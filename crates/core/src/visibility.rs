@@ -425,7 +425,9 @@ impl GameState {
     /// your opponents control any time", "you may look at the top card of
     /// their library any time": `StaticAbility::MayLookAt`).
     fn may_look_at(&self, object: ObjectId, player: PlayerId) -> bool {
-        self.player_statics_with_sources(player)
+        self.player_statics_with_sources(player, |st| {
+            matches!(st, crate::ability::StaticAbility::MayLookAt(_))
+        })
             .iter()
             .any(|(st, _, source)| {
                 matches!(st, crate::ability::StaticAbility::MayLookAt(filter)
@@ -512,7 +514,7 @@ impl GameState {
             // revealed shows it to everyone.
             Zone::Hand(owner) => {
                 owner == player
-                    || self.player_statics(owner).iter().any(|st| match st {
+                    || self.player_has(owner, |st| match st {
                         crate::ability::StaticAbility::PlayWithHandRevealed => true,
                         crate::ability::StaticAbility::PlayWithCardsRevealed(cards) => {
                             crate::engine::targets::matches_ignoring_zone(

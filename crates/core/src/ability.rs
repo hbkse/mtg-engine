@@ -8341,6 +8341,24 @@ impl Ability {
         matches!(self, Ability::Static(StaticAbility::Conditional { condition, .. })
             if condition.says_this_in_graveyard())
     }
+    /// Whether this is a static ability matching `pred`, or one that gives
+    /// such an ability to something.
+    pub(crate) fn says_static(&self, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
+        fn says(st: &StaticAbility, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
+            pred(st)
+                || match st {
+                    StaticAbility::Conditional { ability, .. }
+                    | StaticAbility::MayIgnore { ability, .. }
+                    | StaticAbility::ForPlayers { ability, .. } => says(ability, pred),
+                    StaticAbility::GrantAbility { ability, .. } => ability.says_static(pred),
+                    StaticAbility::SetCharacteristics { changes, .. } => {
+                        changes.add_abilities.iter().any(|a| a.says_static(pred))
+                    }
+                    _ => false,
+                }
+        }
+        matches!(self, Ability::Static(st) if says(st, pred))
+    }
     /// Rule 113.6g: a static ability of a spell that says it works while
     /// that spell is on the stack ("as long as this spell is on the stack,
     /// ..."): it applies to other objects from there.

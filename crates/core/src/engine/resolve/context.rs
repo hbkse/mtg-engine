@@ -2368,16 +2368,18 @@ pub(super) fn per_instructed_player(
 fn searched(s: &GameState, searcher: PlayerId, owner: PlayerId) -> Vec<ObjectId> {
     use crate::ability::{Instead, ProposedEvent, StaticAbility};
     let library = &s.player(owner).library;
-    let top = crate::engine::replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, _, st)| match st {
-            StaticAbility::Replace {
-                event: ProposedEvent::SearchLibrary { who, .. },
-                instead: Instead::SearchTopCards(n),
-            } if GameState::who_ok(who, searcher, src.controller) => Some(n as usize),
-            _ => None,
-        })
-        .min();
+    let top = crate::engine::replacement::static_replacements(s, None, |e| {
+        matches!(e, ProposedEvent::SearchLibrary { .. })
+    })
+    .into_iter()
+    .filter_map(|(src, _, st)| match st {
+        StaticAbility::Replace {
+            event: ProposedEvent::SearchLibrary { who, .. },
+            instead: Instead::SearchTopCards(n),
+        } if GameState::who_ok(who, searcher, src.controller) => Some(n as usize),
+        _ => None,
+    })
+    .min();
     match top {
         Some(n) => library.iter().take(n).copied().collect(),
         None => library.clone(),

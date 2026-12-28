@@ -902,10 +902,11 @@ pub(super) fn put_rest_searched(
 /// a two-player game they're all the other player's, so they do the same.
 pub(super) fn exile_found_cards(s: &mut GameState, searcher: PlayerId, found: &[ObjectId]) -> bool {
     let Some((_, by, source)) = s
-        .player_statics_with_sources(searcher)
+        .player_statics_with_sources(searcher, |st| {
+            matches!(st, crate::ability::StaticAbility::FoundCardsExiled)
+        })
         .into_iter()
-        .rev()
-        .find(|(st, ..)| *st == crate::ability::StaticAbility::FoundCardsExiled)
+        .next_back()
     else {
         return false;
     };
@@ -1891,53 +1892,55 @@ pub(crate) fn doubled_counters(
             if *count == 0 {
                 return vec![];
             }
-            crate::engine::replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event:
-                            ProposedEvent::CountersPut {
-                                on: filter,
-                                counter: kind,
-                                by: putter,
-                                on_players,
-                            },
-                        instead:
-                            instead @ (Instead::Double
-                            | Instead::Half { .. }
-                            | Instead::Plus(_)
-                            | Instead::Exactly { .. }),
-                    } if kind.as_ref().is_none_or(|k| k == counter)
-                        && GameState::who_ok(putter, by, src.controller)
-                        && match on {
-                            crate::target::Target::Object(id) => targets::object_matches(
-                                s,
-                                &filter,
-                                id,
-                                Asker::new(src.controller, Some(src.id)),
-                            ),
-                            // Rule 122.6: counters put on a player.
-                            crate::target::Target::Player(p) => on_players
-                                .is_some_and(|who| GameState::who_ok(who, p, src.controller)),
-                            crate::target::Target::Unchosen => false,
-                        } =>
-                    {
-                        let instead = instead.evaluated(s, src.controller, src.id);
-                        // An effect that follows happens as it applies.
-                        let side_effects =
-                            matches!(instead, Instead::Exactly { then: Some(_), .. });
-                        Some(
-                            crate::engine::replacement::Applicable::of_static(
-                                src,
-                                index,
-                                (instead, src.controller, src.id),
-                            )
-                            .with_side_effects(side_effects),
+            crate::engine::replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::CountersPut { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event:
+                        ProposedEvent::CountersPut {
+                            on: filter,
+                            counter: kind,
+                            by: putter,
+                            on_players,
+                        },
+                    instead:
+                        instead @ (Instead::Double
+                        | Instead::Half { .. }
+                        | Instead::Plus(_)
+                        | Instead::Exactly { .. }),
+                } if kind.as_ref().is_none_or(|k| k == counter)
+                    && GameState::who_ok(putter, by, src.controller)
+                    && match on {
+                        crate::target::Target::Object(id) => targets::object_matches(
+                            s,
+                            &filter,
+                            id,
+                            Asker::new(src.controller, Some(src.id)),
+                        ),
+                        // Rule 122.6: counters put on a player.
+                        crate::target::Target::Player(p) => {
+                            on_players.is_some_and(|who| GameState::who_ok(who, p, src.controller))
+                        }
+                        crate::target::Target::Unchosen => false,
+                    } =>
+                {
+                    let instead = instead.evaluated(s, src.controller, src.id);
+                    // An effect that follows happens as it applies.
+                    let side_effects = matches!(instead, Instead::Exactly { then: Some(_), .. });
+                    Some(
+                        crate::engine::replacement::Applicable::of_static(
+                            src,
+                            index,
+                            (instead, src.controller, src.id),
                         )
-                    }
-                    _ => None,
-                })
-                .collect()
+                        .with_side_effects(side_effects),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, count, (instead, controller, source)| {
             *count = modified_counter_count(*count, &instead);
@@ -2135,32 +2138,34 @@ fn countering_replaced(
             if replaced.is_some() {
                 return vec![];
             }
-            crate::engine::replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event: ProposedEvent::SpellCountered { by: who, what, .. },
-                        instead: Instead::Effect(effect),
-                    } if GameState::who_ok(who.for_source(s, src.id), by, src.controller)
-                        && targets::object_matches(
-                            s,
-                            &what,
-                            id,
-                            Asker::new(src.controller, Some(src.id)),
-                        ) =>
-                    {
-                        Some(
-                            crate::engine::replacement::Applicable::of_static(
-                                src,
-                                index,
-                                (*effect, src.controller, src.id),
-                            )
-                            .with_side_effects(true),
+            crate::engine::replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::SpellCountered { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::SpellCountered { by: who, what, .. },
+                    instead: Instead::Effect(effect),
+                } if GameState::who_ok(who.for_source(s, src.id), by, src.controller)
+                    && targets::object_matches(
+                        s,
+                        &what,
+                        id,
+                        Asker::new(src.controller, Some(src.id)),
+                    ) =>
+                {
+                    Some(
+                        crate::engine::replacement::Applicable::of_static(
+                            src,
+                            index,
+                            (*effect, src.controller, src.id),
                         )
-                    }
-                    _ => None,
-                })
-                .collect()
+                        .with_side_effects(true),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, replaced, (effect, controller, source)| {
             s.log(msg!(
@@ -2936,28 +2941,30 @@ fn optional_token_replacements(
     token: &CardDefinition,
     player: PlayerId,
 ) -> Vec<OptionalReplacement> {
-    crate::engine::replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, index, st)| {
-            let StaticAbility::Replace {
-                event: ProposedEvent::TokensCreated { by, what },
-                instead: Instead::Optional(inner),
-            } = st
-            else {
-                return None;
-            };
-            // Rule 614.1a: a choice of ways applies if one of them would.
-            let ways: Vec<&Instead> = match &*inner {
-                Instead::OneOf(ways) => ways.iter().collect(),
-                one => vec![one],
-            };
-            let applies = token_replacement_applies(s, src, &by, what.as_ref(), token, player)
-                && ways
-                    .iter()
-                    .any(|w| token_replacement_kind(s, src, w, None).is_some());
-            applies.then_some((src.id, index, src.controller))
-        })
-        .collect()
+    crate::engine::replacement::static_replacements(s, None, |e| {
+        matches!(e, ProposedEvent::TokensCreated { .. })
+    })
+    .into_iter()
+    .filter_map(|(src, index, st)| {
+        let StaticAbility::Replace {
+            event: ProposedEvent::TokensCreated { by, what },
+            instead: Instead::Optional(inner),
+        } = st
+        else {
+            return None;
+        };
+        // Rule 614.1a: a choice of ways applies if one of them would.
+        let ways: Vec<&Instead> = match &*inner {
+            Instead::OneOf(ways) => ways.iter().collect(),
+            one => vec![one],
+        };
+        let applies = token_replacement_applies(s, src, &by, what.as_ref(), token, player)
+            && ways
+                .iter()
+                .any(|w| token_replacement_kind(s, src, w, None).is_some());
+        applies.then_some((src.id, index, src.controller))
+    })
+    .collect()
 }
 
 /// Rule 614.1a: what the optional replacement effect of `source`'s ability
@@ -3237,49 +3244,51 @@ fn tokens_created_instead(
             if event.iter().all(|b| b.count == 0) {
                 return vec![];
             }
-            crate::engine::replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| {
-                    let StaticAbility::Replace {
-                        event: ProposedEvent::TokensCreated { by, what },
-                        instead,
-                    } = st
-                    else {
-                        return None;
-                    };
-                    let applies = GameState::who_ok(by, player, src.controller)
-                        && event.iter().any(|b| {
-                            let asker = (src.id, src.controller);
-                            b.count > 0 && kind_matches(s, asker, what.as_ref(), &b.token)
-                        });
-                    if !applies {
-                        return None;
-                    }
-                    let mut chosen = None;
-                    let instead = match instead {
-                        // Rule 614.1a: "you may": applied only if its
-                        // controller chose to (asked before the event).
-                        Instead::Optional(inner) => {
-                            let answer = answers
-                                .iter()
-                                .find(|a| a.effect == (src.id, index) && a.way > 0)?;
-                            chosen = answer.chosen;
-                            match *inner {
-                                // Rule 614.1a: the way chosen.
-                                Instead::OneOf(ways) => ways.into_iter().nth(answer.way - 1)?,
-                                inner => inner,
-                            }
+            crate::engine::replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::TokensCreated { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| {
+                let StaticAbility::Replace {
+                    event: ProposedEvent::TokensCreated { by, what },
+                    instead,
+                } = st
+                else {
+                    return None;
+                };
+                let applies = GameState::who_ok(by, player, src.controller)
+                    && event.iter().any(|b| {
+                        let asker = (src.id, src.controller);
+                        b.count > 0 && kind_matches(s, asker, what.as_ref(), &b.token)
+                    });
+                if !applies {
+                    return None;
+                }
+                let mut chosen = None;
+                let instead = match instead {
+                    // Rule 614.1a: "you may": applied only if its
+                    // controller chose to (asked before the event).
+                    Instead::Optional(inner) => {
+                        let answer = answers
+                            .iter()
+                            .find(|a| a.effect == (src.id, index) && a.way > 0)?;
+                        chosen = answer.chosen;
+                        match *inner {
+                            // Rule 614.1a: the way chosen.
+                            Instead::OneOf(ways) => ways.into_iter().nth(answer.way - 1)?,
+                            inner => inner,
                         }
-                        other => other,
-                    };
-                    let kind = token_replacement_kind(s, src, &instead, chosen)?;
-                    Some(crate::engine::replacement::Applicable::of_static(
-                        src,
-                        index,
-                        (kind, what, (src.id, src.controller)),
-                    ))
-                })
-                .collect()
+                    }
+                    other => other,
+                };
+                let kind = token_replacement_kind(s, src, &instead, chosen)?;
+                Some(crate::engine::replacement::Applicable::of_static(
+                    src,
+                    index,
+                    (kind, what, (src.id, src.controller)),
+                ))
+            })
+            .collect()
         },
         |s, event, (kind, what, src)| {
             let matching = |b: &TokenBatch| kind_matches(s, src, what.as_ref(), &b.token);
@@ -7644,26 +7653,26 @@ pub(super) fn step(
                     if *count == 0 || replaced.is_some() {
                         return vec![];
                     }
-                    crate::engine::replacement::static_effects(s, None)
-                        .into_iter()
-                        .filter_map(|(src, index, st)| match st {
-                            StaticAbility::Replace {
-                                event: ProposedEvent::Scry { who: p },
-                                instead:
-                                    instead @ (Instead::Double
-                                    | Instead::Plus(_)
-                                    | Instead::Effect(_)),
-                            } if GameState::who_ok(p, who, src.controller) => {
-                                let instead = instead.evaluated(s, src.controller, src.id);
-                                Some(crate::engine::replacement::Applicable::of_static(
-                                    src,
-                                    index,
-                                    (instead, src.controller, src.id),
-                                ))
-                            }
-                            _ => None,
-                        })
-                        .collect()
+                    crate::engine::replacement::static_replacements(s, None, |e| {
+                        matches!(e, ProposedEvent::Scry { .. })
+                    })
+                    .into_iter()
+                    .filter_map(|(src, index, st)| match st {
+                        StaticAbility::Replace {
+                            event: ProposedEvent::Scry { who: p },
+                            instead:
+                                instead @ (Instead::Double | Instead::Plus(_) | Instead::Effect(_)),
+                        } if GameState::who_ok(p, who, src.controller) => {
+                            let instead = instead.evaluated(s, src.controller, src.id);
+                            Some(crate::engine::replacement::Applicable::of_static(
+                                src,
+                                index,
+                                (instead, src.controller, src.id),
+                            ))
+                        }
+                        _ => None,
+                    })
+                    .collect()
                 },
                 |_, (count, replaced), (instead, controller, source)| match instead {
                     Instead::Effect(effect) => *replaced = Some((*effect, controller, source)),
@@ -7763,9 +7772,12 @@ pub(super) fn step(
             // Rule 701.25a: "you may look at an additional N cards each
             // time you surveil" (`StaticAbility::SurveilLooksAtAdditional`).
             let additional: u32 = if n > 0 {
-                s.player_statics_with_sources(who)
+                let more = |st: &StaticAbility| {
+                    matches!(st, StaticAbility::SurveilLooksAtAdditional { .. })
+                };
+                s.player_statics(who, more)
                     .iter()
-                    .map(|(st, _, _)| match st {
+                    .map(|st| match st {
                         StaticAbility::SurveilLooksAtAdditional { count } => *count,
                         _ => 0,
                     })

@@ -488,7 +488,9 @@ fn choice(s: &GameState, events: &[DamageEvent]) -> Option<Decision> {
 /// (`Decision::PreventionDivisionChoice`). The first not made yet
 /// (`GameState::static_preventions`), or `None`.
 fn static_prevention_choice(s: &GameState, events: &[DamageEvent]) -> Option<Decision> {
-    for (src, index, st) in replacement::static_effects(s, None) {
+    for (src, index, st) in
+        replacement::static_effects_like(s, None, |st| matches!(st, StaticAbility::Prevent { .. }))
+    {
         let StaticAbility::Prevent { amount: how, .. } = &st else {
             continue;
         };
@@ -1143,7 +1145,7 @@ fn static_redirect(
     if damage_is_fixed(s, source, target) {
         return None;
     }
-    replacement::static_effects(s, None)
+    replacement::static_effects_like(s, None, |st| matches!(st, StaticAbility::Replace { .. }))
         .into_iter()
         .filter(|(src, index, _)| !applied.contains(&EffectId::Static(src.id, *index)))
         .filter_map(|(src, index, st)| {
@@ -1636,53 +1638,69 @@ fn damage_results(
 /// ("instead all but one of those counters are removed"), if an effect
 /// says so; the most such effect leaves.
 fn loyalty_floor(s: &GameState, source: ObjectId, id: ObjectId, combat: bool) -> Option<u32> {
-    replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, _, st)| match st {
+    replacement::static_effects_like(s, None, |st| {
+        matches!(
+            st,
             StaticAbility::Replace {
-                event,
-                instead: Instead::RemovesAllButCounters(n),
-            } if damage_event_is(
-                s,
-                &event,
-                source,
-                DamageTarget::Object(id),
-                combat,
-                Asker::new(src.controller, Some(src.id)),
-                true,
-            ) =>
-            {
-                Some(n)
+                instead: Instead::RemovesAllButCounters(_),
+                ..
             }
-            _ => None,
-        })
-        .max()
+        )
+    })
+    .into_iter()
+    .filter_map(|(src, _, st)| match st {
+        StaticAbility::Replace {
+            event,
+            instead: Instead::RemovesAllButCounters(n),
+        } if damage_event_is(
+            s,
+            &event,
+            source,
+            DamageTarget::Object(id),
+            combat,
+            Asker::new(src.controller, Some(src.id)),
+            true,
+        ) =>
+        {
+            Some(n)
+        }
+        _ => None,
+    })
+    .max()
 }
 
 /// Rule 614.1a: the highest life total that damage from `source` to `p`
 /// can't reduce `p`'s below ("reduces it to N instead"), if any.
 fn life_floor(s: &GameState, source: ObjectId, p: PlayerId, combat: bool) -> Option<i32> {
-    replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, _, st)| match st {
+    replacement::static_effects_like(s, None, |st| {
+        matches!(
+            st,
             StaticAbility::Replace {
-                event,
-                instead: Instead::ReducesLifeTotalTo(n),
-            } if damage_event_is(
-                s,
-                &event,
-                source,
-                DamageTarget::Player(p),
-                combat,
-                Asker::new(src.controller, Some(src.id)),
-                true,
-            ) =>
-            {
-                Some(n)
+                instead: Instead::ReducesLifeTotalTo(_),
+                ..
             }
-            _ => None,
-        })
-        .max()
+        )
+    })
+    .into_iter()
+    .filter_map(|(src, _, st)| match st {
+        StaticAbility::Replace {
+            event,
+            instead: Instead::ReducesLifeTotalTo(n),
+        } if damage_event_is(
+            s,
+            &event,
+            source,
+            DamageTarget::Player(p),
+            combat,
+            Asker::new(src.controller, Some(src.id)),
+            true,
+        ) =>
+        {
+            Some(n)
+        }
+        _ => None,
+    })
+    .max()
 }
 
 /// How much of a damage event a prevention effect prevents.
@@ -2859,32 +2877,34 @@ pub(crate) fn gain_life(
             if *n <= 0 {
                 return vec![];
             }
-            replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event:
-                            ProposedEvent::LifeGained {
-                                who,
-                                own_spell_or_ability,
-                            },
-                        instead: instead @ (Instead::Double | Instead::Plus(_) | Instead::Effect(_)),
-                    } if GameState::who_ok(who.for_source(s, src.id), p, src.controller)
+            replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::LifeGained { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event:
+                        ProposedEvent::LifeGained {
+                            who,
+                            own_spell_or_ability,
+                        },
+                    instead: instead @ (Instead::Double | Instead::Plus(_) | Instead::Effect(_)),
+                } if GameState::who_ok(who.for_source(s, src.id), p, src.controller)
                         // Rule 119.3: "a spell or ability would cause its
                         // controller to gain life".
                         && (!own_spell_or_ability || cause == Some(p)) =>
-                    {
-                        let instead = instead.evaluated(s, src.controller, src.id);
-                        // An effect instead happens as it applies.
-                        let side_effects = matches!(instead, Instead::Effect(_));
-                        Some(
-                            Applicable::of_static(src, index, (instead, src.controller, src.id))
-                                .with_side_effects(side_effects),
-                        )
-                    }
-                    _ => None,
-                })
-                .collect()
+                {
+                    let instead = instead.evaluated(s, src.controller, src.id);
+                    // An effect instead happens as it applies.
+                    let side_effects = matches!(instead, Instead::Effect(_));
+                    Some(
+                        Applicable::of_static(src, index, (instead, src.controller, src.id))
+                            .with_side_effects(side_effects),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, n, (instead, controller, source)| match instead {
             Instead::Double => *n *= 2,
@@ -2954,28 +2974,29 @@ pub(crate) fn pay_life(s: &mut GameState, p: PlayerId, n: i32) -> i32 {
             if *n <= 0 {
                 return vec![];
             }
-            replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event: ProposedEvent::LifePaid { who, condition },
-                        instead: instead @ Instead::Effect(_),
-                    } if GameState::who_ok(who.for_source(s, src.id), p, src.controller)
-                        && condition.as_ref().is_none_or(|c| {
-                            let mut ctx =
-                                crate::state::ResolutionContext::new(src.controller, src.id);
-                            ctx.event_amount = *n;
-                            crate::engine::resolve::condition_holds_with(s, c, &ctx)
-                        }) =>
-                    {
-                        Some(
-                            Applicable::of_static(src, index, (instead, src.controller, src.id))
-                                .with_side_effects(true),
-                        )
-                    }
-                    _ => None,
-                })
-                .collect()
+            replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::LifePaid { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::LifePaid { who, condition },
+                    instead: instead @ Instead::Effect(_),
+                } if GameState::who_ok(who.for_source(s, src.id), p, src.controller)
+                    && condition.as_ref().is_none_or(|c| {
+                        let mut ctx = crate::state::ResolutionContext::new(src.controller, src.id);
+                        ctx.event_amount = *n;
+                        crate::engine::resolve::condition_holds_with(s, c, &ctx)
+                    }) =>
+                {
+                    Some(
+                        Applicable::of_static(src, index, (instead, src.controller, src.id))
+                            .with_side_effects(true),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, n, (instead, controller, source)| {
             // Rule 614.1a: "[effect] instead": no life is paid; the effect
@@ -3068,53 +3089,58 @@ fn lose_life_without_event(s: &mut GameState, p: PlayerId, n: i32, radiation: bo
                 return vec![];
             }
             let to_zero = s.player(p).life - *n <= 0;
-            replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event:
-                            ProposedEvent::LifeLost {
-                                who,
-                                from_damage: false,
-                            },
-                        instead: instead @ (Instead::Double | Instead::Plus(_)),
-                    } if GameState::who_ok(who.for_source(s, src.id), p, src.controller) => {
-                        let instead = instead.evaluated(s, src.controller, src.id);
-                        Some(Applicable::of_static(
-                            src,
-                            index,
-                            (instead, src.controller, src.id),
-                        ))
-                    }
-                    // Rule 729.1a: "gain life rather than lose life from
-                    // radiation".
-                    StaticAbility::Replace {
-                        event: ProposedEvent::LifeLostFromRadiation { who },
-                        instead: instead @ Instead::Effect(_),
-                    } if radiation
-                        && GameState::who_ok(who.for_source(s, src.id), p, src.controller) =>
-                    {
-                        Some(
-                            Applicable::of_static(src, index, (instead, src.controller, src.id))
-                                .with_side_effects(true),
-                        )
-                    }
-                    // Rules 614.1a / 119.3: "if your life total would be
-                    // reduced to 0 or less, instead ...".
-                    StaticAbility::Replace {
-                        event: ProposedEvent::LifeReducedToZeroOrLess { who },
-                        instead: instead @ Instead::Effect(_),
-                    } if to_zero
-                        && GameState::who_ok(who.for_source(s, src.id), p, src.controller) =>
-                    {
-                        Some(
-                            Applicable::of_static(src, index, (instead, src.controller, src.id))
-                                .with_side_effects(true),
-                        )
-                    }
-                    _ => None,
-                })
-                .collect()
+            replacement::static_replacements(s, None, |e| {
+                matches!(
+                    e,
+                    ProposedEvent::LifeLost { .. }
+                        | ProposedEvent::LifeLostFromRadiation { .. }
+                        | ProposedEvent::LifeReducedToZeroOrLess { .. }
+                )
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event:
+                        ProposedEvent::LifeLost {
+                            who,
+                            from_damage: false,
+                        },
+                    instead: instead @ (Instead::Double | Instead::Plus(_)),
+                } if GameState::who_ok(who.for_source(s, src.id), p, src.controller) => {
+                    let instead = instead.evaluated(s, src.controller, src.id);
+                    Some(Applicable::of_static(
+                        src,
+                        index,
+                        (instead, src.controller, src.id),
+                    ))
+                }
+                // Rule 729.1a: "gain life rather than lose life from
+                // radiation".
+                StaticAbility::Replace {
+                    event: ProposedEvent::LifeLostFromRadiation { who },
+                    instead: instead @ Instead::Effect(_),
+                } if radiation
+                    && GameState::who_ok(who.for_source(s, src.id), p, src.controller) =>
+                {
+                    Some(
+                        Applicable::of_static(src, index, (instead, src.controller, src.id))
+                            .with_side_effects(true),
+                    )
+                }
+                // Rules 614.1a / 119.3: "if your life total would be
+                // reduced to 0 or less, instead ...".
+                StaticAbility::Replace {
+                    event: ProposedEvent::LifeReducedToZeroOrLess { who },
+                    instead: instead @ Instead::Effect(_),
+                } if to_zero && GameState::who_ok(who.for_source(s, src.id), p, src.controller) => {
+                    Some(
+                        Applicable::of_static(src, index, (instead, src.controller, src.id))
+                            .with_side_effects(true),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, n, (instead, controller, source)| match instead {
             Instead::Double => *n *= 2,
@@ -3159,6 +3185,10 @@ fn target_arg(s: &GameState, target: DamageTarget) -> Arg {
 /// Rules 120.6 / 704.5g: whether lethal damage to `id` is judged by its
 /// power rather than its toughness (`StaticAbility::LethalDamageByPower`).
 pub(crate) fn lethal_damage_by_power(s: &GameState, id: ObjectId) -> bool {
+    use crate::ability::StaticAbility;
+    if !s.could_have_static(|st| matches!(st, StaticAbility::LethalDamageByPower { .. })) {
+        return false;
+    }
     let _layers = s.layer_session();
     s.static_sources().any(|src| {
         s.active_statics(src).iter().any(|st| {

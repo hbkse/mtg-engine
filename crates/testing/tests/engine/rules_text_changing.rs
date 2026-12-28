@@ -560,3 +560,36 @@ fn exchanged_text_works_where_it_is_now() {
     let (s, _) = trade(&s, Some(bf(&s, P1, &WILT_LEAF_LIEGE)));
     assert_eq!(powers(&s), [before[0] + 1, before[1] - 1]);
 }
+
+/// Rule 612.6: a permanent with the full text of the top card of a graveyard
+/// has that card's static abilities, though no card in play has them printed.
+#[test]
+fn the_text_of_a_card_in_a_graveyard_works_in_play() {
+    let shifter = CardDefinition::creature(
+        OracleId::new("test-mimic"),
+        "Mimic",
+        "{1}{U}",
+        &["Shapeshifter"],
+        0,
+        1,
+    )
+    .with_ability(Ability::Static(
+        StaticAbility::HasFullTextOfTopGraveyardCard {
+            filter: ObjectFilter::card_in_graveyard().with_type(CardType::Creature),
+            with: vec![],
+        },
+    ));
+    let scout =
+        CardDefinition::creature(OracleId::new("test-scout"), "Scout", "{G}", &["Elf"], 1, 1)
+            .with_ability(Ability::Static(StaticAbility::AdditionalLand));
+    let lands = |on_top: bool| {
+        let s = Scenario::new().permanent(P0, shifter.clone());
+        let s = if on_top {
+            s.card_in_graveyard(P0, scout.clone())
+        } else {
+            s
+        };
+        s.build().lands_allowed_per_turn(P0)
+    };
+    assert_eq!((lands(false), lands(true)), (1, 2));
+}

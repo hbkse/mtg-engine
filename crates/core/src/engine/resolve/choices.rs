@@ -2949,28 +2949,30 @@ fn discard_to_library_effects(
     cause: PlayerId,
 ) -> Vec<bool> {
     use crate::ability::{Instead, ProposedEvent, StaticAbility};
-    crate::engine::replacement::static_effects(s, None)
-        .into_iter()
-        .filter_map(|(src, _, st)| match st {
-            StaticAbility::Replace {
-                event: ProposedEvent::Discarded { what, by_opponent },
-                instead: Instead::MayPutOnTopOfLibrary { reveal },
-            } if src.controller == player
-                && (!by_opponent || cause != player)
-                && cards.iter().all(|c| {
-                    crate::engine::targets::matches_ignoring_zone(
-                        s,
-                        &what,
-                        *c,
-                        Asker::new(src.controller, Some(src.id)),
-                    )
-                }) =>
-            {
-                Some(reveal)
-            }
-            _ => None,
-        })
-        .collect()
+    crate::engine::replacement::static_replacements(s, None, |e| {
+        matches!(e, ProposedEvent::Discarded { .. })
+    })
+    .into_iter()
+    .filter_map(|(src, _, st)| match st {
+        StaticAbility::Replace {
+            event: ProposedEvent::Discarded { what, by_opponent },
+            instead: Instead::MayPutOnTopOfLibrary { reveal },
+        } if src.controller == player
+            && (!by_opponent || cause != player)
+            && cards.iter().all(|c| {
+                crate::engine::targets::matches_ignoring_zone(
+                    s,
+                    &what,
+                    *c,
+                    Asker::new(src.controller, Some(src.id)),
+                )
+            }) =>
+        {
+            Some(reveal)
+        }
+        _ => None,
+    })
+    .collect()
 }
 
 /// Discards `cards` (those in `to_library` onto the top of the library

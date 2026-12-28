@@ -603,10 +603,9 @@ fn note_unpaid(
     };
     // A source given up for its mana may be what restricts how mana is
     // spent: then any mana may turn out to pay for anything.
-    let restricted = s
-        .player_statics(player)
-        .iter()
-        .any(|st| matches!(st, StaticAbility::SpendManaOnlyAsColorless { .. }));
+    let restricted = s.player_has(player, |st| {
+        matches!(st, StaticAbility::SpendManaOnlyAsColorless { .. })
+    });
     let units: Vec<(ManaType, bool)> = ManaType::ALL
         .into_iter()
         .flat_map(|kind| [(kind, false), (kind, true)])
@@ -1048,7 +1047,13 @@ fn types_spendable_as(
     // Rule 609.4b: "mana of any type".
     let mut colorless_too = false;
     // Rule 611.2a: from a permanent, or an effect with a duration.
-    for (st, _, src) in s.player_statics_with_sources(player) {
+    let as_though = |st: &StaticAbility| {
+        matches!(
+            st,
+            StaticAbility::SpendManaAsThough { .. } | StaticAbility::SpendAsThoughAnyColor { .. }
+        )
+    };
+    for (st, _, src) in s.player_statics_with_sources(player, as_though) {
         match st {
             // For every cost, or "to cast [filter] spells" (the spell judged
             // as it's being cast, from the zone it's cast from, 601.2f-h).
@@ -1109,7 +1114,8 @@ fn types_spendable_as(
         }
     }
     // Rules 609.4b / 101.2: "only as though it were colorless mana".
-    for st in s.player_statics(player) {
+    let only = |st: &StaticAbility| matches!(st, StaticAbility::SpendManaOnlyAsColorless { .. });
+    for st in s.player_statics(player, only) {
         let StaticAbility::SpendManaOnlyAsColorless { except } = st else {
             continue;
         };
@@ -1127,9 +1133,10 @@ fn types_spendable_as(
 /// mana of any type to pay that spell's mana cost"
 /// (`StaticAbility::AnyTypeForOneManaCost`), if anything does.
 fn any_type_for_one(s: &GameState, player: PlayerId) -> Option<ObjectId> {
-    s.player_statics_with_sources(player)
+    let any = |st: &StaticAbility| matches!(st, StaticAbility::AnyTypeForOneManaCost);
+    s.player_statics_with_sources(player, any)
         .into_iter()
-        .find_map(|(st, _, src)| src.filter(|_| st == StaticAbility::AnyTypeForOneManaCost))
+        .find_map(|(_, _, src)| src)
 }
 
 /// Rules 106.6 / 603.7a: the delayed trigger of mana just spent on `about`,
@@ -3220,7 +3227,6 @@ fn granted_to_spell(
     card: ObjectId,
     player: PlayerId,
 ) -> Vec<Ability> {
-    let _layers = s.layer_session();
     let next: Vec<Ability> = s
         .next_spell_effects
         .iter()
@@ -3229,6 +3235,10 @@ fn granted_to_spell(
         .filter(|a| !next_spell_permission(a))
         .cloned()
         .collect();
+    if !s.could_have_static(|st| matches!(st, StaticAbility::SpellsYouCastHave { .. })) {
+        return next;
+    }
+    let _layers = s.layer_session();
     // The filter is judged relative to the permanent with the static.
     s.static_sources()
         .filter(|o| o.controller == player)
@@ -5056,6 +5066,10 @@ pub(crate) fn may_cast_without_paying(
     def: &CardDefinition,
     zone: Zone,
 ) -> bool {
+    let free = |st: &StaticAbility| matches!(st, StaticAbility::CastWithoutPayingManaCost { .. });
+    if s.next_spell_effects.is_empty() && !s.could_have_static(free) {
+        return false;
+    }
     let _layers = s.layer_session();
     let as_cast = |f: &ObjectFilter, chooser: PlayerId, source: Option<ObjectId>| {
         targets::matches_as_cast(s, f, def, player, card, zone, Asker::new(chooser, source))
@@ -5113,9 +5127,7 @@ fn own_permission(s: &GameState, player: PlayerId, obj: &GameObject) -> Option<V
 /// Rule 101.2: `player` has "you can't play cards from your hand"
 /// (`StaticAbility::CantPlayFromHand`).
 fn cant_play_from_hand(s: &GameState, player: PlayerId) -> bool {
-    s.player_statics(player)
-        .iter()
-        .any(|st| matches!(st, StaticAbility::CantPlayFromHand))
+    s.player_has(player, |st| matches!(st, StaticAbility::CantPlayFromHand))
 }
 
 /// Rules 601.3 / 118.9: whether `player` may cast `card` from the zone
@@ -6851,9 +6863,7 @@ fn check_may_begin_casting(
     // sorcery" wins over flash.
     if !during_resolution
         && !sorcery_timing_ok(s, player)
-        && s.player_statics(player)
-            .iter()
-            .any(|st| matches!(st, StaticAbility::CastOnlyAsSorcery))
+        && s.player_has(player, |st| matches!(st, StaticAbility::CastOnlyAsSorcery))
     {
         return Err(InvalidAction::SorceryTiming);
     }
@@ -7182,7 +7192,9 @@ fn activate_ability_through(
     // Rule 606.5: additional loyalty costs combine with the printed one
     // into a single cost to add or remove loyalty counters.
     let extra: i32 = s
-        .player_statics(player)
+        .player_statics(player, |st| {
+            matches!(st, StaticAbility::AdditionalLoyaltyCost(_))
+        })
         .iter()
         .filter_map(|st| match st {
             StaticAbility::AdditionalLoyaltyCost(n) => Some(*n),
@@ -7235,9 +7247,9 @@ fn activate_ability_through(
         && s.ability_list(source)
             .get(index)
             .is_some_and(crate::mechanics::equip::is_equip)
-        && s.player_statics(player)
-            .iter()
-            .any(|st| matches!(st, StaticAbility::EquipAtInstantSpeed));
+        && s.player_has(player, |st| {
+            matches!(st, StaticAbility::EquipAtInstantSpeed)
+        });
     if ability.sorcery_speed
         && !instant_speed_loyalty
         && !instant_speed_equip

@@ -101,11 +101,8 @@ fn check(s: &GameState) -> Check {
         let p = s.player(id);
         // Rule 704.5a, unless "you don't lose the game for having 0 or less
         // life" (101.1).
-        let zero_life = p.life <= 0
-            && !s
-                .player_statics(id)
-                .iter()
-                .any(|st| matches!(st, StaticAbility::NoLossForZeroLife));
+        let zero_life =
+            p.life <= 0 && !s.player_has(id, |st| matches!(st, StaticAbility::NoLossForZeroLife));
         if !cant_lose(s, id) && (zero_life || p.drew_from_empty_library || p.poison() >= 10) {
             c.losers.push(id);
         }
@@ -667,33 +664,31 @@ fn loss_replaced(s: &mut GameState, player: PlayerId) -> bool {
             if !*loses {
                 return vec![];
             }
-            replacement::static_effects(s, None)
-                .into_iter()
-                .filter_map(|(src, index, st)| match st {
-                    StaticAbility::Replace {
-                        event: ProposedEvent::LoseGame { who },
-                        instead,
-                    } if GameState::who_ok(who, player, src.controller) => {
-                        // "The next time": used up once applied (611.2a).
-                        let (instead, once) = match instead {
-                            Instead::NextTimeOnly(inner) => (*inner, true),
-                            other => (other, false),
-                        };
-                        let Instead::Effect(effect) = instead else {
-                            return None;
-                        };
-                        Some(
-                            Applicable::of_static(
-                                src,
-                                index,
-                                (effect, src.controller, src.id, once),
-                            )
+            replacement::static_replacements(s, None, |e| {
+                matches!(e, ProposedEvent::LoseGame { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::LoseGame { who },
+                    instead,
+                } if GameState::who_ok(who, player, src.controller) => {
+                    // "The next time": used up once applied (611.2a).
+                    let (instead, once) = match instead {
+                        Instead::NextTimeOnly(inner) => (*inner, true),
+                        other => (other, false),
+                    };
+                    let Instead::Effect(effect) = instead else {
+                        return None;
+                    };
+                    Some(
+                        Applicable::of_static(src, index, (effect, src.controller, src.id, once))
                             .with_side_effects(true),
-                        )
-                    }
-                    _ => None,
-                })
-                .collect()
+                    )
+                }
+                _ => None,
+            })
+            .collect()
         },
         |s, loses, (effect, controller, source, once)| {
             s.log(msg!("log-loss-replaced", player = s.player_arg(player)));
