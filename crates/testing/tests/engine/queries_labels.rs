@@ -194,15 +194,48 @@ fn a_quoted_ability_is_no_cost() {
     assert_eq!(info.cost_label, None);
 }
 
-/// Rule 601.2c: a required target has no "none" answer and no warning while
-/// it has legal choices.
+/// Rules 601.2c-d: choosing no target is offered, and labelled, just where
+/// the spell can be cast without one: not for a required target, "two target
+/// creatures" or damage "divided among one or two"; and a warning says that
+/// nothing is there for one that's required.
 #[test]
-fn target_labels_for_a_required_target() {
-    let s = Scenario::new().hand(P0, &[LIGHTNING_BOLT]).build();
-    let bolt = s.find_in_hand(P0, &LIGHTNING_BOLT).unwrap();
-    let options = queries::target_options(&s, P0, &TargetQuery::spell(bolt)).unwrap();
-    assert_eq!(options[0].none_label, None);
-    assert_eq!(options[0].warning, None);
+fn choosing_no_target_is_offered_where_it_can_be_cast_without() {
+    let creature = TargetSpec::creature;
+    let none_legal = || TargetSpec::object(ObjectFilter::creature().subtype("Elf"));
+    let two = || Amount::Fixed(2);
+    let cases = [
+        (creature(), None),
+        (creature().optional(), Some("No target")),
+        (creature().any_number(), Some("No targets")),
+        (creature().up_to(two()), Some("No targets")),
+        (creature().exactly(two()), None),
+        (creature().exactly(Amount::Fixed(0)), Some("No targets")),
+        (creature().divided(2), Some("No targets")),
+        (creature().divided_among_up_to(2, 2), Some("No targets")),
+        (creature().divided_among_at_most(2, 2), None),
+        (creature().if_able(), None),
+        (none_legal(), None),
+        (none_legal().optional(), Some("No target")),
+        (none_legal().if_able(), Some("No target")),
+    ];
+    for (spec, none) in cases {
+        let case = format!("{spec:?}");
+        let legal = !case.contains("Elf");
+        let spell = CardDefinition::instant(OracleId::new("test-aim"), "Aim", "{0}")
+            .spell(vec![spec], Effect::damage(1, 0));
+        let s = Scenario::new()
+            .battlefield(P1, &[BEAR_CUB, SAVANNAH_LIONS])
+            .card_in_hand(P0, spell)
+            .build();
+        let aim = s.player(P0).hand[0];
+        let options = queries::target_options(&s, P0, &TargetQuery::spell(aim)).unwrap();
+        assert_eq!(options[0].none_label.as_deref(), none, "{case}");
+        assert_eq!(options[0].optional, none.is_some(), "{case}");
+        let cast = cast_from(&s, P0, aim, vec![], Payment::default());
+        assert_eq!(cast.is_ok(), none.is_some(), "{case}");
+        let warning = (!legal && none.is_none()).then_some("no legal targets");
+        assert_eq!(options[0].warning.as_deref(), warning, "{case}");
+    }
 }
 
 /// Rule 500.1: a turn's phases in order, labelled, with the current one and

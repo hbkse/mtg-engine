@@ -284,6 +284,9 @@ pub struct TargetOptions {
     /// legal targets", "only 1 legal target" ("exactly N").
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub warning: Option<String>,
+    /// Whether none may be chosen (rule 601.2c), with `any_number` too: "any
+    /// number" and "up to N" include none, "exactly N" and "divided among
+    /// one or two" don't.
     pub optional: bool,
     pub any_number: bool,
     /// The total divided (rule 601.2d), as computed now (with the `x`
@@ -720,18 +723,19 @@ pub fn target_options(
         true => what_is_divided(state, query, src),
         false => None,
     };
-    // Rule 115.7a: "change the target": the one it has is no choice.
-    let must_change: &[Target] = match &state.pending {
+    // Rules 115.7 / 707.10c: what the spell or ability given new targets
+    // has now, and whether each must change.
+    let new_targets: Option<(&[Target], bool)> = match &state.pending {
         Some(Decision::EffectChoice {
             choice:
                 EffectChoice::NewTargets {
-                    must_change: true,
                     current,
+                    must_change,
                     ..
                 },
             ..
-        }) if source.is_none() && current.len() == specs.len() => current,
-        _ => &[],
+        }) if source.is_none() => Some((current, *must_change)),
+        _ => None,
     };
     let mut word = 0;
     let mut options: Vec<TargetOptions> = specs
@@ -765,8 +769,24 @@ pub fn target_options(
             if let (Some(card), Some(id)) = (&cast_card, src) {
                 legal.retain(|t| state.allowed_as_cast_target(card, t, chooser, id));
             }
-            if let Some(now) = must_change.get(i) {
-                legal.retain(|t| t != now);
+            if let Some((now, must_change)) = new_targets {
+                let its = crate::engine::targets::chosen_for(&specs, now, i);
+                match (&its[..], must_change) {
+                    // Rule 601.2c: with none chosen for it, it gets none.
+                    ([], _) => legal.clear(),
+                    // Rule 115.7a: "change the target": the one it has is
+                    // no choice (several may change places, 115.7e).
+                    ([one], true) => legal.retain(|t| t != one),
+                    (_, true) => {}
+                    // Rule 115.7d: one may stay even if it's illegal now.
+                    (_, false) => {
+                        for t in its {
+                            if !legal.contains(&t) && is_there(state, t) {
+                                legal.push(t);
+                            }
+                        }
+                    }
+                }
             }
             // "Controlled by the same player", "attached to that creature".
             if let Some(chosen) = chosen {
@@ -811,7 +831,11 @@ pub fn target_options(
                 max_count,
                 (what_divided.as_ref(), divided),
             );
-            let none_label = (spec.optional || spec.any_number).then(|| {
+            // Rules 601.2c-d: "exactly N" takes N, "divided among one or two"
+            // at least one, and an "if able" one a legal choice if it has any.
+            let exactly_some = spec.exact_count && max_count.is_some_and(|n| n > 0);
+            let optional = !spec.required(|| !legal.is_empty()) && !exactly_some;
+            let none_label = optional.then(|| {
                 if spec.any_number && max_count != Some(1) {
                     tr!("targets-none-several")
                 } else {
@@ -825,7 +849,7 @@ pub fn target_options(
             };
             let need = match max_count {
                 Some(n) if spec.exact_count => n as usize,
-                _ => usize::from(!(spec.optional || spec.any_number)),
+                _ => usize::from(!optional),
             };
             let warning = if legal.is_empty() && need > 0 {
                 Some(tr!("targets-no-legal"))
@@ -840,7 +864,7 @@ pub fn target_options(
                 none_label,
                 limit_label,
                 warning,
-                optional: spec.optional,
+                optional,
                 any_number: spec.any_number,
                 divide_total: divided,
                 divide_up_to: spec.divide_up_to,
@@ -865,6 +889,17 @@ pub fn target_options(
         targets_for_flash(state, player, id, card, query, &mut options);
     }
     Ok(options)
+}
+
+/// Whether the target is still in the game, to be shown.
+fn is_there(state: &GameState, target: Target) -> bool {
+    match target {
+        Target::Object(id) => {
+            state.object(id).is_some() || state.stack.iter().any(|e| e.ability_id == Some(id))
+        }
+        Target::Player(p) => state.players_in_game().any(|q| q == p),
+        Target::Unchosen => false,
+    }
 }
 
 /// Rules 601.2a-c: `state` as `card` is being cast with `x` announced, when
@@ -919,7 +954,7 @@ fn targets_for_flash(
         targets.push(*t);
         !needed(&targets)
     });
-    if last.legal.is_empty() && !last.optional && !last.any_number {
+    if last.legal.is_empty() && !last.optional {
         last.warning = Some(tr!("targets-no-legal"));
     }
 }

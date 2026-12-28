@@ -474,6 +474,225 @@ fn a_copys_unchosen_target_stays_unchosen() {
     assert!(s.find_in_graveyard(P0, &BEAR_CUB).is_some(), "-1/-1 twice");
 }
 
+/// Rules 601.2c / 707.10c / 115.7d: how many targets a spell has is settled
+/// as it's cast. Where it was left without one, also by naming fewer, its
+/// copy can't be given one, nor can the spell itself ("you may choose new
+/// targets for target spell"); none is offered there, and with no target at
+/// all nothing is asked.
+#[test]
+fn new_targets_dont_add_a_target() {
+    let again = CardDefinition::instant(OracleId::new("test-again"), "Again", "{0}").spell(
+        vec![TargetSpec::object(ObjectFilter::spell())],
+        Effect::copy_spell(Objects::Target(0)),
+    );
+    let aside = CardDefinition::instant(OracleId::new("test-aside"), "Aside", "{0}").spell(
+        vec![TargetSpec::object(ObjectFilter::spell())],
+        Effect::ChangeAnyTargetsOfTarget {
+            target: Objects::Target(0),
+        },
+    );
+    let start = Scenario::new()
+        .battlefield(P0, &[BEAR_CUB])
+        .battlefield(P1, &[SAVANNAH_LIONS])
+        .card_in_hand(P0, grow_and_shrink())
+        .card_in_hand(P0, again)
+        .card_in_hand(P0, aside)
+        .build();
+    let bear = Target::Object(start.find_on_battlefield(P0, &BEAR_CUB).unwrap());
+    let lions = Target::Object(start.find_on_battlefield(P1, &SAVANNAH_LIONS).unwrap());
+    let none = Target::Unchosen;
+    for name in ["Again", "Aside"] {
+        for targets in [
+            vec![],
+            vec![none],
+            vec![none; 2],
+            vec![bear],
+            vec![bear, none],
+        ] {
+            let case = format!("{name} on {targets:?}");
+            let card = start.player(P0).hand[0];
+            let s = cast_from(&start, P0, card, targets.clone(), Payment::default()).unwrap();
+            let spell = Target::Object(s.stack[0].source_object());
+            let card = s.find_in_hand_named(P0, name).unwrap();
+            let s = cast_from(&s, P0, card, vec![spell], Payment::default()).unwrap();
+            let s = resolve_top(&s);
+            if targets.first().is_none_or(|t| *t == none) {
+                assert!(s.pending.is_none(), "{case}: {:?}", s.pending);
+                assert_eq!(s.stack.len(), if name == "Again" { 2 } else { 1 }, "{case}");
+                continue;
+            }
+            let query = mtg_engine::queries::TargetQuery::default();
+            let offered = mtg_engine::queries::target_options(&s, P0, &query).unwrap();
+            assert_eq!(offered[0].legal, [bear, lions], "{case}");
+            assert!(offered[1].legal.is_empty(), "{case}: {:?}", offered[1]);
+            let choose = |targets: Vec<Target>| {
+                let action = GameAction::ChooseTargets {
+                    player: P0,
+                    targets,
+                };
+                apply(&s, action, &ApplyFlags::NONE)
+            };
+            assert!(choose(vec![lions, bear]).is_err(), "{case}");
+            assert!(choose(vec![none, bear]).is_err(), "{case}");
+            assert!(choose(vec![none]).is_err(), "{case}: it has one");
+            assert!(choose(vec![]).is_err(), "{case}: it has one");
+            for new in [vec![lions], vec![lions, none], vec![bear]] {
+                let s = choose(new.clone()).unwrap_or_else(|e| panic!("{case}: {e}"));
+                assert_eq!(s.stack.last().unwrap().targets[0], new[0], "{case}");
+            }
+        }
+    }
+}
+
+/// Rules 601.2c-d / 707.10 / 115.7d-f: new targets for "up to X target
+/// creatures", and for damage divided among any number of them, are just as
+/// many as were chosen, whatever X is by now. Any of them may stay, even one
+/// that's no legal target any more, in whichever order they're named, and the
+/// damage stays divided as it was.
+#[test]
+fn new_targets_are_as_many_as_it_had() {
+    let creature = |name: &str, kind: &str| {
+        CardDefinition::creature(OracleId::new(name), name, "{0}", &[kind], 1, 5)
+    };
+    let instant = |name: &str, targets, effect| {
+        CardDefinition::instant(OracleId::new(name), name, "{0}").spell(targets, effect)
+    };
+    let mine = ObjectFilter::creature().you_control();
+    let x = Amount::Aggregate {
+        over: Objects::Matching(mine.clone()),
+        what: Aggregate::Count,
+    };
+    let weaken = instant(
+        "Weaken",
+        vec![TargetSpec::creature().up_to(x.clone())],
+        Effect::Pump {
+            what: Objects::EachTarget,
+            power: Amount::Fixed(-1),
+            toughness: Amount::Fixed(-1),
+        },
+    );
+    let split = instant(
+        "Split",
+        vec![TargetSpec::creature().divided_amount(x)],
+        Effect::DealDamage {
+            from: Objects::This,
+            to: DamageTo::EachTarget,
+            amount: Amount::Listings,
+        },
+    );
+    let shy = ObjectFilter::creature().subtype("Shy");
+    let meanwhile = Effect::seq(vec![
+        Effect::Destroy(Objects::Matching(mine)),
+        Effect::gain_keyword(Objects::Matching(shy), Keyword::Hexproof),
+    ]);
+    let again = Effect::copy_spell(Objects::Target(0));
+    let start = Scenario::new()
+        .permanent(P0, creature("Elk", "Beast"))
+        .permanent(P0, creature("Fox", "Beast"))
+        .permanent(P0, creature("Gnu", "Beast"))
+        .permanent(P1, creature("Ape", "Beast"))
+        .permanent(P1, creature("Bat", "Shy"))
+        .permanent(P1, creature("Cat", "Beast"))
+        .permanent(P1, creature("Dog", "Shy"))
+        .card_in_hand(P0, weaken)
+        .card_in_hand(P0, split)
+        .card_in_hand(P0, instant("Meanwhile", vec![], meanwhile))
+        .card_in_hand(
+            P0,
+            instant(
+                "Again",
+                vec![TargetSpec::object(ObjectFilter::spell())],
+                again,
+            ),
+        )
+        .build();
+    let [ape, bat, cat, dog] = ["Ape", "Bat", "Cat", "Dog"]
+        .map(|name| Target::Object(start.find_on_battlefield_named(P1, name).unwrap()));
+    let cast = |s: &GameState, name: &str, targets: Vec<Target>| {
+        let card = s.find_in_hand_named(P0, name).unwrap();
+        cast_from(s, P0, card, targets, Payment::default()).unwrap()
+    };
+    for (name, had, good, bad) in [
+        (
+            "Weaken",
+            vec![ape, bat],
+            vec![
+                vec![bat, ape],
+                vec![cat, bat],
+                vec![bat, cat],
+                vec![ape, cat],
+            ],
+            vec![
+                vec![ape],
+                vec![ape, bat, cat],
+                vec![ape, dog],
+                vec![bat, bat],
+            ],
+        ),
+        (
+            "Split",
+            vec![ape, ape, bat],
+            vec![
+                vec![bat, ape, ape],
+                vec![cat, cat, bat],
+                vec![bat, cat, cat],
+            ],
+            vec![
+                vec![ape, bat],
+                vec![cat, bat, bat],
+                vec![ape, bat, cat],
+                vec![ape, ape, ape],
+                vec![ape, ape, bat, bat],
+            ],
+        ),
+    ] {
+        let s = cast(&start, name, had.clone());
+        let spell = Target::Object(s.stack[0].source_object());
+        let s = resolve_top(&cast(&s, "Meanwhile", vec![]));
+        let s = resolve_top(&cast(&s, "Again", vec![spell]));
+        let query = mtg_engine::queries::TargetQuery::default();
+        let offered = mtg_engine::queries::target_options(&s, P0, &query).unwrap();
+        assert_eq!(offered.len(), 1);
+        let offered = &offered[0];
+        assert_eq!(offered.legal, [ape, cat, bat], "{name}");
+        assert_eq!(
+            (offered.max_count, offered.exact),
+            (Some(2), true),
+            "{name}"
+        );
+        assert_eq!(offered.none_label, None, "{name}");
+        let units = (name == "Split").then_some(3);
+        assert_eq!(offered.divide_total, units, "{name}");
+        let words = mtg_engine::queries::pending_description(&s).unwrap();
+        assert_eq!(
+            words.detail.as_deref(),
+            Some("It targets Ape and Bat; you may keep those targets."),
+            "{name}"
+        );
+        let choose = |targets: &Vec<Target>| {
+            let action = GameAction::ChooseTargets {
+                player: P0,
+                targets: targets.clone(),
+            };
+            apply(&s, action, &ApplyFlags::NONE)
+        };
+        for new in good.iter().chain([&had]) {
+            let s = choose(new).unwrap_or_else(|e| panic!("{name} {new:?}: {e}"));
+            let mut now = s.stack.last().unwrap().targets.clone();
+            // Those it had stay where they were.
+            let place = |t: Target| had.iter().position(|old| *old == t);
+            assert!(place(bat).is_none_or(|i| now[i] == bat || !new.contains(&bat)));
+            let mut new = new.clone();
+            now.sort_by_key(|t| format!("{t:?}"));
+            new.sort_by_key(|t| format!("{t:?}"));
+            assert_eq!(now, new, "{name}");
+        }
+        for new in &bad {
+            assert!(choose(new).is_err(), "{name} {new:?}");
+        }
+    }
+}
+
 #[test]
 fn a_required_target_cant_be_left_unchosen() {
     // "Target creature gets +1/+1. Up to one target creature gets -1/-1":

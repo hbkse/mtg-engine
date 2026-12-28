@@ -256,6 +256,7 @@ type TargetOptions = {
   limit_label?: string | null;
   /** What keeps it from being chosen as asked, when something does: "no legal targets", "only 1 legal target" ("exactly N"). */
   warning?: string | null;
+  /** Whether none may be chosen (rule 601.2c), with `any_number` too: "any number" and "up to N" include none, "exactly N" and "divided among one or two" don't. */
   optional: boolean;
   any_number: boolean;
   /** The total divided (rule 601.2d), as computed now (with the `x` given for a total naming X); none when it's the X still to be announced (`divide_x` without `x`). */

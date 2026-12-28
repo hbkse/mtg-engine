@@ -1045,9 +1045,13 @@ pub enum EffectChoice {
     /// Choose new targets for the spell or ability at stack index `entry`
     /// (rule 115.7 for "change the target", 707.10c for a copy). Answer with
     /// `ChooseTargets`; the same targets may be given again (115.7d: "choose
-    /// new targets" may leave any of them unchanged).
+    /// new targets" may leave any of them unchanged). Asked only if it has a
+    /// target: how many it has was settled as it was cast (601.2c).
     NewTargets {
         entry: usize,
+        /// What it targets, each spec asking for just as many as it has
+        /// (`TargetSpec::max_count` with `exact_count`, for "any number"):
+        /// none where none was chosen.
         specs: Vec<TargetSpec>,
         /// Its targets now, one per spec (`Target::Unchosen` for one left
         /// unchosen). Unless `must_change`, changing them is optional, and

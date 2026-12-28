@@ -24158,6 +24158,7 @@
                   "minimum": 0
                 },
                 "specs": {
+                  "description": "What it targets, each spec asking for just as many as it has\n(`TargetSpec::max_count` with `exact_count`, for \"any number\"):\nnone where none was chosen.",
                   "type": "array",
                   "items": {
                     "$ref": "#/$defs/TargetSpec"
@@ -24189,7 +24190,7 @@
             "NewTargets"
           ],
           "additionalProperties": false,
-          "description": "Choose new targets for the spell or ability at stack index `entry`\n(rule 115.7 for \"change the target\", 707.10c for a copy). Answer with\n`ChooseTargets`; the same targets may be given again (115.7d: \"choose\nnew targets\" may leave any of them unchanged)."
+          "description": "Choose new targets for the spell or ability at stack index `entry`\n(rule 115.7 for \"change the target\", 707.10c for a copy). Answer with\n`ChooseTargets`; the same targets may be given again (115.7d: \"choose\nnew targets\" may leave any of them unchanged). Asked only if it has a\ntarget: how many it has was settled as it was cast (601.2c)."
         },
         {
           "type": "object",
@@ -54455,7 +54456,8 @@
           "description": "What keeps it from being chosen as asked, when something does: \"no\nlegal targets\", \"only 1 legal target\" (\"exactly N\")."
         },
         "optional": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether none may be chosen (rule 601.2c), with `any_number` too: \"any\nnumber\" and \"up to N\" include none, \"exactly N\" and \"divided among\none or two\" don't."
         },
         "any_number": {
           "type": "boolean"

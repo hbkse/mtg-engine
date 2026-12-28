@@ -3662,6 +3662,22 @@ impl TargetSpec {
         self.optional = true;
         self
     }
+    /// Rules 601.2c-d / 115.7f: this spec, of something on the stack that has
+    /// `count` targets for it (and, divided among them, `units`): both were
+    /// settled as they were chosen, so new ones are just as many.
+    pub(crate) fn settled(mut self, count: usize, units: usize) -> Self {
+        self.optional = count == 0;
+        self.if_able = false;
+        if self.any_number || count == 0 {
+            self.max_count = Some(Amount::Fixed(count as i32));
+            self.exact_count = true;
+        }
+        if self.is_divided() {
+            self.divide_total = Some(Amount::Fixed(units as i32));
+            self.divide_up_to = false;
+        }
+        self
+    }
     /// "Up to X target ..." (rule 601.2c): any number, at most X.
     pub fn up_to_x(self) -> Self {
         self.up_to(Amount::X)

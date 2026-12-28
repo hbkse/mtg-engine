@@ -2524,7 +2524,7 @@ fn set_counter_kind(effect: &mut crate::effect::Effect, kind: &crate::object::Co
 pub(crate) fn answer_targets(
     s: &mut GameState,
     _player: PlayerId,
-    targets: Vec<Target>,
+    mut targets: Vec<Target>,
 ) -> Result<(), InvalidAction> {
     let Some(Decision::EffectChoice { choice, .. }) = s.pending.clone() else {
         return Err(InvalidAction::NoDecisionPending);
@@ -2547,57 +2547,56 @@ pub(crate) fn answer_targets(
     let Some(stack_entry) = s.stack.get(entry).cloned() else {
         return Err(InvalidAction::NoDecisionPending);
     };
+    // Rules 601.2c / 115.7 / 707.10: how many targets it has was settled as
+    // it was cast: each is changed or stays, and where one was left out
+    // (`Target::Unchosen`, or nothing at the end) none is added.
+    let old = &stack_entry.targets;
+    let at = |targets: &[Target], i: usize| targets.get(i).copied().unwrap_or(Target::Unchosen);
+    for i in 0..targets.len().max(old.len()) {
+        match (at(old, i), at(&targets, i)) {
+            (Target::Unchosen, Target::Unchosen) => {}
+            (Target::Unchosen, target) => {
+                return Err(InvalidAction::IllegalTarget { index: i, target });
+            }
+            (_, Target::Unchosen) => {
+                let count =
+                    |targets: &[Target]| targets.iter().filter(|t| **t != Target::Unchosen).count();
+                return Err(InvalidAction::WrongTargetCount {
+                    expected: count(old),
+                    got: count(&targets),
+                });
+            }
+            // Rule 115.7a: "change the target(s)": each to another one.
+            (now, new) if must_change && now == new => {
+                return Err(InvalidAction::InvalidChoice {
+                    reason: crate::i18n::msg!("errors-target-must-change"),
+                });
+            }
+            _ => {}
+        }
+    }
+    targets.resize(old.len(), Target::Unchosen);
+    // Rule 115.7f: the original division can't be changed.
+    let division_changed = || InvalidAction::InvalidChoice {
+        reason: crate::i18n::msg!("errors-division-unchanged"),
+    };
+    if !must_change {
+        targets = targets::in_their_places(&specs, old, &targets).ok_or_else(division_changed)?;
+    } else if !targets::division_kept(&specs, old, &targets) {
+        return Err(division_changed());
+    }
     // Rules 115.7a / 707.10c: the new targets must be legal for that spell
     // or ability. Rules 115.7d-e: targets left as they were may stay even
     // if illegal; the final set is checked as a whole.
-    // Rule 115.7a: "change the target(s)": each to another one.
-    if must_change
-        && (targets.len() != stack_entry.targets.len()
-            || targets
-                .iter()
-                .zip(&stack_entry.targets)
-                .any(|(new, old)| *old != Target::Unchosen && new == old))
-    {
-        return Err(InvalidAction::InvalidChoice {
-            reason: crate::i18n::msg!("errors-target-must-change"),
-        });
-    }
-    if targets.len() == stack_entry.targets.len() {
-        for (i, t) in targets.iter().enumerate() {
-            // Rule 115.7: only a chosen target can be changed; a target
-            // left unchosen (601.2c) stays unchosen.
-            if stack_entry.targets[i] == Target::Unchosen && *t != Target::Unchosen {
-                return Err(InvalidAction::IllegalTarget {
-                    index: i,
-                    target: *t,
-                });
-            }
-        }
-        targets::validate_new_targets(
-            s,
-            &specs,
-            &targets,
-            &stack_entry.targets,
-            stack_entry.controller,
-            Some(stack_entry.source_object()),
-            stack_entry.targeted_by(),
-        )?;
-    } else {
-        targets::validate_targets(
-            s,
-            &specs,
-            &targets,
-            stack_entry.controller,
-            Some(stack_entry.source_object()),
-            stack_entry.targeted_by(),
-        )?;
-    }
-    // Rule 115.7f: the original division can't be changed.
-    if !targets::division_kept(&specs, &stack_entry.targets, &targets) {
-        return Err(InvalidAction::InvalidChoice {
-            reason: crate::i18n::msg!("errors-division-unchanged"),
-        });
-    }
+    targets::validate_new_targets(
+        s,
+        &specs,
+        &targets,
+        old,
+        stack_entry.controller,
+        Some(stack_entry.source_object()),
+        stack_entry.targeted_by(),
+    )?;
     // Rule 115.7 (601.2c): the new targets together must still meet the
     // requirements on them as a whole.
     let mut target_ctx =

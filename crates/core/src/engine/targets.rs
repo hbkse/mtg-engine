@@ -2903,6 +2903,56 @@ pub(crate) fn stack_entry(s: &GameState, id: ObjectId) -> Option<&crate::stack::
         .find(|e| e.ability_id == Some(id) || (e.is_spell() && e.source_object() == id))
 }
 
+/// The different targets among `targets` chosen for the spec at `i` (a
+/// divided effect lists one once for each unit, rule 601.2d).
+pub(crate) fn chosen_for(specs: &[TargetSpec], targets: &[Target], i: usize) -> Vec<Target> {
+    let last = specs.len().saturating_sub(1);
+    chosen_places(specs, targets)
+        .iter()
+        .filter(|place| place[0].min(last) == i)
+        .map(|place| targets[place[0]])
+        .collect()
+}
+
+/// Rules 601.2c / 115.7 / 707.10c: the `target_specs` of `entry`, as its
+/// targets are changed or chosen anew: each asks for just as many as it has.
+/// Their number was settled as it was cast, activated or put onto the stack
+/// (for a copy, as the original was), whatever it would be now.
+pub(crate) fn settled_specs(entry: &crate::stack::StackEntry) -> Vec<TargetSpec> {
+    let specs = &entry.target_specs;
+    let places = chosen_places(specs, &entry.targets);
+    let last = specs.len().saturating_sub(1);
+    specs
+        .iter()
+        .enumerate()
+        .map(|(i, spec)| {
+            let its = places.iter().filter(|place| place[0].min(last) == i);
+            let units = its.clone().map(Vec::len).sum();
+            spec.clone().settled(its.count(), units)
+        })
+        .collect()
+}
+
+/// Rules 115.7 / 707.10c: the question which new targets the spell or
+/// ability at stack index `at` gets, `specs` being its `settled_specs`; none
+/// when it has no targets, as it can't be given any.
+pub(crate) fn new_targets(
+    s: &GameState,
+    at: usize,
+    specs: Vec<TargetSpec>,
+    must_change: bool,
+    copy: bool,
+) -> Option<crate::state::EffectChoice> {
+    let current = s.stack.get(at)?.targets.clone();
+    has_targets(&current).then_some(crate::state::EffectChoice::NewTargets {
+        entry: at,
+        specs,
+        current,
+        must_change,
+        copy,
+    })
+}
+
 /// Rule 115.7: every legal target the one target of `entry` at `place`
 /// (one of its `chosen_places`) could be, the others staying as they are;
 /// the one it has now included when it's legal still.
@@ -2912,7 +2962,7 @@ pub(crate) fn target_options(
     place: &[usize],
 ) -> Vec<Target> {
     let _layers = s.layer_session();
-    let specs = &entry.target_specs;
+    let specs = &settled_specs(entry);
     let Some(spec) = specs.get(place[0].min(specs.len().saturating_sub(1))) else {
         return vec![];
     };
@@ -2977,6 +3027,41 @@ pub(crate) fn division_kept(specs: &[TargetSpec], old: &[Target], new: &[Target]
         })
 }
 
+/// Rules 115.7d / 115.7f: `new` targets for something that has the `old`
+/// ones, as many, in the places of those they replace. The order in which a
+/// last "any number" spec's are named says nothing: one that it has already
+/// stays where it was, and what's divided among them stays divided as it was
+/// (`None` if it can't).
+pub(crate) fn in_their_places(
+    specs: &[TargetSpec],
+    old: &[Target],
+    new: &[Target],
+) -> Option<Vec<Target>> {
+    let last = specs.len().saturating_sub(1);
+    let places = |targets: &[Target]| -> Vec<Vec<usize>> {
+        let all = chosen_places(specs, targets).into_iter();
+        all.filter(|place| place[0] >= last).collect()
+    };
+    let mut named = places(new);
+    let mut out = new.to_vec();
+    let (stay, change): (Vec<_>, Vec<_>) = places(old).into_iter().partition(|place| {
+        let same = |p: &Vec<usize>| new[p[0]] == old[place[0]] && p.len() == place.len();
+        let found = named.iter().position(same);
+        found.map(|i| named.remove(i)).is_some()
+    });
+    for i in stay.into_iter().flatten() {
+        out[i] = old[i];
+    }
+    for place in change {
+        let i = named.iter().position(|p| p.len() == place.len())?;
+        let target = new[named.remove(i)[0]];
+        for i in place {
+            out[i] = target;
+        }
+    }
+    named.is_empty().then_some(out)
+}
+
 /// The most sets of new targets `every_target_can_change` tries.
 const NEW_TARGET_SETS: usize = 5_000;
 
@@ -2985,7 +3070,7 @@ const NEW_TARGET_SETS: usize = 5_000;
 /// them may change places); false when it has none.
 pub(crate) fn every_target_can_change(s: &GameState, entry: &crate::stack::StackEntry) -> bool {
     let _layers = s.layer_session();
-    let specs = &entry.target_specs;
+    let specs = &settled_specs(entry);
     let places = chosen_places(specs, &entry.targets);
     if places.is_empty() || specs.is_empty() {
         return false;

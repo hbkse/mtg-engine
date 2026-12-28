@@ -18,7 +18,7 @@ fn range(o: &TargetOptions, x: Option<u32>) -> (usize, usize) {
         .max_count
         .or(if o.count_x { x } else { None })
         .map(|n| n as usize);
-    let none = o.optional || o.any_number;
+    let none = o.optional;
     if let Some(n) = n {
         let min = if o.exact {
             n

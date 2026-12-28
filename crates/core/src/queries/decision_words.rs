@@ -2995,26 +2995,28 @@ fn new_targets_words(out: &mut Prompt, entry: usize, must_change: bool, copy: bo
     } else {
         name
     };
-    let now: Vec<String> = e.targets.iter().filter_map(|t| out.target(t)).collect();
-    // The plural form: several targets, or one (none reads as one).
-    let count = now.len().max(1);
+    // Each once, whatever it gets of a divided effect (rule 601.2d).
+    let now: Vec<String> = crate::engine::targets::chosen_places(&e.target_specs, &e.targets)
+        .iter()
+        .filter_map(|place| out.target(&e.targets[place[0]]))
+        .collect();
+    let count = now.len();
     out.ask(if must_change {
         tr!("decision-new-target-must", count = count, what = what)
     } else {
         tr!("decision-new-targets-for", what = what)
     });
-    out.detail(match (now.is_empty(), must_change) {
-        (true, true) => tr!("decision-new-targets-none-must"),
-        (true, false) => tr!("decision-new-targets-none"),
-        (false, true) => tr!(
+    out.detail(if must_change {
+        tr!(
             "decision-new-targets-must",
             targets = and_list(&now),
             count = count
-        ),
-        (false, false) => tr!(
+        )
+    } else {
+        tr!(
             "decision-new-targets-keep",
             targets = and_list(&now),
             count = count
-        ),
+        )
     });
 }

@@ -1189,7 +1189,7 @@ fn change_a_target_to(
     let mut target_ctx = ResolutionContext::new(entry.controller, entry.source_object());
     target_ctx.x = entry.x;
     target_ctx.event_amount = entry.event_amount;
-    let specs = &entry.target_specs;
+    let specs = &targets::settled_specs(entry);
     // Rule 115.7f: a target of a divided effect changes with all its units.
     let slots: Vec<usize> = targets::chosen_places(specs, &entry.targets)
         .into_iter()
@@ -1464,9 +1464,9 @@ fn reselect_at_random(
 /// copy's controller can't choose a different mode), created and
 /// controlled by `copier`, with the effect's exceptions (707.9b). The
 /// spell is the one on the stack, or one this spell or ability countered,
-/// as it last existed there (608.2h). Returns the copy's target specs, for
-/// its new targets (707.10c); `None` if nothing was copied. `targets`: what
-/// the copy targets instead of the original's targets (707.10d-e).
+/// as it last existed there (608.2h). Returns the copy; `None` if nothing
+/// was copied. `targets`: what the copy targets instead of the original's
+/// targets (707.10d-e).
 fn copy_spell(
     s: &mut GameState,
     ctx: &mut ResolutionContext,
@@ -1474,7 +1474,7 @@ fn copy_spell(
     copier: PlayerId,
     except: &crate::ability::CopyExceptions,
     targets: Option<Vec<Target>>,
-) -> Option<Vec<crate::target::TargetSpec>> {
+) -> Option<ObjectId> {
     let entry = entry_to_copy(s, ctx, id).filter(|e| e.is_spell())?;
     let original = s
         .object(id)
@@ -1512,7 +1512,6 @@ fn copy_spell(
         player = s.player_arg(copier),
         card = original.name_arg()
     ));
-    let specs = entry.target_specs.clone();
     s.stack.push(StackEntry {
         source_transformations: None,
         source_found: None,
@@ -1561,7 +1560,14 @@ fn copy_spell(
         },
     );
     triggers::fire_put_on_stack(s, copy);
-    Some(specs)
+    Some(copy)
+}
+
+/// Rule 707.10c: the question which new targets the copy just put onto the
+/// stack gets, if it has any.
+fn new_targets_of_copy(s: &GameState) -> Option<EffectChoice> {
+    let at = s.stack.len().checked_sub(1)?;
+    targets::new_targets(s, at, targets::settled_specs(&s.stack[at]), false, true)
 }
 
 /// Rules 707.10d / 707.10e: the targets of a copy of `entry` that targets
@@ -1584,19 +1590,20 @@ fn targeting_only(
         })
         .collect();
     let source = entry.source_object();
+    let specs = targets::settled_specs(entry);
     let mut target_ctx = ResolutionContext::new(chooser, source);
     target_ctx.x = entry.x;
     target_ctx.event_amount = entry.event_amount;
     let legal = targets::validate_targets(
         s,
-        &entry.target_specs,
+        &specs,
         &targets,
         chooser,
         Some(source),
         entry.targeted_by(),
     )
     .is_ok()
-        && targets::check_target_set(s, &entry.target_specs, &targets, &target_ctx).is_ok();
+        && targets::check_target_set(s, &specs, &targets, &target_ctx).is_ok();
     legal.then_some(targets)
 }
 
@@ -9459,16 +9466,10 @@ pub(super) fn step(
                 return Progress::Continue;
             }
             // Rule 707.10c: new targets may be chosen.
-            if !entry.target_specs.is_empty() {
+            if let Some(choice) = new_targets_of_copy(s) {
                 return Progress::Pause {
                     player: ctx.controller,
-                    choice: EffectChoice::NewTargets {
-                        entry: s.stack.len() - 1,
-                        current: entry.targets,
-                        specs: entry.target_specs,
-                        must_change: false,
-                        copy: true,
-                    },
+                    choice,
                 };
             }
         }
@@ -9555,8 +9556,6 @@ pub(super) fn step(
                 let copy = if entry.is_spell() {
                     let except = crate::ability::CopyExceptions::default();
                     copy_spell(s, ctx, id, copier, &except, Some(targets.clone()))
-                        .and_then(|_| s.stack.last())
-                        .map(|e| e.source_object())
                 } else {
                     copy_ability(s, &entry, copier, Some(targets.clone()))
                 };
@@ -9661,9 +9660,9 @@ pub(super) fn step(
             if n > 1 {
                 queue.push_front(left(n - 1, stage));
             }
-            let Some(specs) = copy_spell(s, ctx, id, copier, except, named) else {
+            if copy_spell(s, ctx, id, copier, except, named).is_none() {
                 return Progress::Continue;
-            };
+            }
             if *copy_targets != CopyTargets::MayChooseNew && stage != CopyStage::Additional {
                 // Rule 707.10: the copy keeps the original's targets (or,
                 // 707.10e, has the named one); nothing is chosen anew.
@@ -9678,20 +9677,10 @@ pub(super) fn step(
                 }
                 return Progress::Continue;
             }
-            if !specs.is_empty() {
+            if let Some(choice) = new_targets_of_copy(s) {
                 return Progress::Pause {
                     player: copier,
-                    choice: EffectChoice::NewTargets {
-                        entry: s.stack.len() - 1,
-                        current: s
-                            .stack
-                            .last()
-                            .map(|e| e.targets.clone())
-                            .unwrap_or_default(),
-                        specs,
-                        must_change: false,
-                        copy: true,
-                    },
+                    choice,
                 };
             }
         }
@@ -10420,16 +10409,13 @@ pub(super) fn step(
                     s.log(msg!("log-target-cant-change", card = s.entry_name(&entry)));
                     return Progress::Continue;
                 }
-                return Progress::Pause {
-                    player: ctx.controller,
-                    choice: EffectChoice::NewTargets {
-                        entry: pos,
-                        current: entry.targets,
-                        specs: entry.target_specs,
-                        must_change: true,
-                        copy: false,
-                    },
-                };
+                let specs = targets::settled_specs(&entry);
+                if let Some(choice) = targets::new_targets(s, pos, specs, true, false) {
+                    return Progress::Pause {
+                        player: ctx.controller,
+                        choice,
+                    };
+                }
             }
         }
         Effect::ChangeAnyTargetsOfTarget { target } => {
@@ -10439,24 +10425,14 @@ pub(super) fn step(
                 && let Some(pos) = s.stack.iter().position(|e| {
                     matches!(e.source, StackSource::Spell(x) if x == id) || e.ability_id == Some(id)
                 })
-                && !s.stack[pos].target_specs.is_empty()
+                && let specs = targets::settled_specs(&s.stack[pos])
+                && let Some(choice) = targets::new_targets(s, pos, specs, false, false)
             {
-                let specs = s.stack[pos].target_specs.clone();
                 return Progress::Pause {
                     // Rule 608.2d: the controller chooses, or the player the
                     // effect names (`ChosenBy`).
                     player: ctx.chooser.unwrap_or(ctx.controller),
-                    choice: EffectChoice::NewTargets {
-                        entry: pos,
-                        current: s
-                            .stack
-                            .get(pos)
-                            .map(|e| e.targets.clone())
-                            .unwrap_or_default(),
-                        specs,
-                        must_change: false,
-                        copy: false,
-                    },
+                    choice,
                 };
             }
         }

@@ -606,8 +606,6 @@ decision-new-target-must = Choose { $count ->
 } for { $what }
 decision-ability-of = the ability of { $source }
 decision-copy-of = the copy of { $spell }
-decision-new-targets-none = It has no targets.
-decision-new-targets-none-must = It has no targets; that target must change to another legal one.
 decision-new-targets-must = It targets { $targets }; { $count ->
     [one] that target
    *[other] those targets
