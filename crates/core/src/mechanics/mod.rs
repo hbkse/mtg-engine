@@ -1153,7 +1153,7 @@ pub(crate) fn intrinsic_entering_counters(
 pub(crate) fn own_entering_counter_modifications(
     obj: &GameObject,
     chars: &CardDefinition,
-    entering_with: &[(CounterKind, u32)],
+    entering_with: &std::collections::BTreeMap<&CounterKind, u32>,
 ) -> Vec<(usize, CounterKind, crate::ability::Instead)> {
     compleated::modification(obj, chars, entering_with)
         .into_iter()

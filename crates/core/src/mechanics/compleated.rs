@@ -37,7 +37,7 @@ impl Ability {
 pub(crate) fn modification(
     obj: &GameObject,
     chars: &CardDefinition,
-    entering_with: &[(CounterKind, u32)],
+    entering_with: &std::collections::BTreeMap<&CounterKind, u32>,
 ) -> Option<(usize, CounterKind, Instead)> {
     let index = chars
         .abilities
@@ -48,9 +48,7 @@ pub(crate) fn modification(
     } else {
         0
     };
-    let loyalty = entering_with
-        .iter()
-        .any(|(kind, n)| *kind == CounterKind::Loyalty && *n > 0);
+    let loyalty = entering_with.contains_key(&CounterKind::Loyalty);
     (paid > 0 && loyalty).then(|| {
         (
             index,

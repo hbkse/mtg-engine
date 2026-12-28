@@ -1622,8 +1622,8 @@ pub(crate) fn without_on_battlefield(
         .collect();
 }
 
-/// A counter a permanent enters with because of an "as this enters"
-/// choice: its kind, how many, and who puts them (`None`: its controller).
+/// Counters a permanent enters with: their kind, how many, and who puts them
+/// (rule 122.6a; `None`: its controller).
 type EnteringCounters = Vec<(CounterKind, u32, Option<PlayerId>)>;
 
 /// `complete_entry` for a permanent whose "as this enters" choices have it
@@ -1889,12 +1889,11 @@ pub(crate) fn entered(s: &mut GameState, id: ObjectId) {
 #[derive(Clone)]
 struct Entering {
     tapped: bool,
-    counters: Vec<(CounterKind, u32)>,
-    /// Who puts each entry of `counters` on it (rule 122.6a: its
-    /// controller, unless another player does: tribute's opponent,
-    /// 702.104a); `None`, the controller. Kept beside `counters`, entry for
-    /// entry.
-    put_by: Vec<Option<PlayerId>>,
+    /// The counters it enters with. They're put on it at once (rule 122.6),
+    /// so each kind is here once, whatever has it enter with them, and
+    /// again only for those another player puts (122.6a: tribute's opponent,
+    /// 702.104a).
+    counters: EnteringCounters,
     /// Rule 723.3a: "enters prepared".
     prepared: bool,
     /// Rule 508.4: "enters tapped and attacking".
@@ -1908,11 +1907,40 @@ impl Entering {
     /// they were added in.
     fn counter_totals(&self) -> std::collections::BTreeMap<&CounterKind, u32> {
         let mut totals = std::collections::BTreeMap::new();
-        for (kind, n) in &self.counters {
+        for (kind, n, _) in &self.counters {
             *totals.entry(kind).or_insert(0) += n;
         }
         totals.retain(|_, n| *n > 0);
         totals
+    }
+
+    /// It enters with these counters too (rule 614.1c).
+    fn add_counters(&mut self, kind: CounterKind, n: u32, by: Option<PlayerId>) {
+        let same = |(k, _, p): &&mut (CounterKind, u32, Option<PlayerId>)| *k == kind && *p == by;
+        match self.counters.iter_mut().find(same) {
+            Some((_, all, _)) => *all += n,
+            None => self.counters.push((kind, n, by)),
+        }
+    }
+
+    /// Rules 614.5 / 614.16: an effect that changes how many counters are
+    /// put on it (those of `kind`, or of every kind) changes the number of
+    /// each kind once, however many effects have it enter with them.
+    fn modify_counters(&mut self, kind: Option<&CounterKind>, instead: &Instead) {
+        for i in 0..self.counters.len() {
+            let this = self.counters[i].0.clone();
+            if kind.is_some_and(|k| *k != this) || self.counters[..i].iter().any(|c| c.0 == this) {
+                continue;
+            }
+            let all = self.counters.iter().filter(|c| c.0 == this);
+            let mut left =
+                crate::engine::resolve::modified_counter_count(all.map(|c| c.1).sum(), instead);
+            for (_, n, _) in self.counters.iter_mut().filter(|c| c.0 == this) {
+                *n = left.min(*n);
+                left -= *n;
+            }
+            self.counters[i].1 += left;
+        }
     }
 }
 
@@ -1992,22 +2020,17 @@ fn apply_enters_replacements(
     // Rules 614.1c / 122.6: "that creature enters with that many
     // additional +1/+1 counters" for mana paid as it was cast.
     let paid = crate::engine::casting::counters_for_mana_paid(s, id);
-    let given: Vec<(CounterKind, u32)> = given.into_iter().chain(given_if).chain(paid).collect();
-    let put_by: Vec<Option<PlayerId>> = std::iter::repeat_n(None, given.len())
-        .chain(counters.iter().map(|(_, _, by)| *by))
-        .collect();
-    let counters: Vec<(CounterKind, u32)> = given
-        .into_iter()
-        .chain(counters.into_iter().map(|(kind, n, _)| (kind, n)))
-        .collect();
     let mut entering = Entering {
         tapped,
-        counters,
-        put_by,
+        counters: vec![],
         prepared: false,
         attacking: false,
         becomes: vec![],
     };
+    let given = given.into_iter().chain(given_if).chain(paid);
+    for (kind, n, by) in given.map(|(kind, n)| (kind, n, None)).chain(counters) {
+        entering.add_counters(kind, n, by.filter(|p| *p != controller));
+    }
     replacement::apply_all(
         s,
         &mut entering,
@@ -2019,17 +2042,12 @@ fn apply_enters_replacements(
             EnterModifier::Tapped => entering.tapped = true,
             EnterModifier::Untapped => entering.tapped = false,
             EnterModifier::Counters(counters) => {
-                for counter in counters {
-                    entering.counters.push(counter);
-                    entering.put_by.push(None);
+                for (kind, n) in counters {
+                    entering.add_counters(kind, n, None);
                 }
             }
             EnterModifier::ModifyCounters(kind, instead) => {
-                for (counter, n) in &mut entering.counters {
-                    if kind.as_ref().is_none_or(|k| k == counter) {
-                        *n = crate::engine::resolve::modified_counter_count(*n, &instead);
-                    }
-                }
+                entering.modify_counters(kind.as_ref(), &instead)
             }
             EnterModifier::Prepared => entering.prepared = true,
             EnterModifier::TappedAndAttacking => {
@@ -2084,13 +2102,9 @@ fn apply_enters_replacements(
     }
     enter_attacking(s, id);
     // Rule 113.6i: "can't have counters put on it" works as it enters.
-    let put: Vec<((CounterKind, u32), Option<PlayerId>)> = entering
-        .counters
-        .into_iter()
-        .zip(entering.put_by)
-        .filter(|((counter, _), _)| !s.cant_have_counters(id, counter))
-        .collect();
-    for ((counter, n), put_by) in put {
+    let mut put = entering.counters;
+    put.retain(|(counter, n, _)| *n > 0 && !s.cant_have_counters(id, counter));
+    for (counter, n, put_by) in put {
         let total = s
             .object_mut(id)
             .unwrap()
@@ -2217,7 +2231,6 @@ pub(crate) fn attack_choice(
     let entering = Entering {
         tapped: o.tapped,
         counters: vec![],
-        put_by: vec![],
         prepared: false,
         attacking: false,
         becomes: vec![],
@@ -2318,9 +2331,11 @@ fn enters_modifiers(
         // Rules 614.1c / 113.6h: its own keywords that change how many
         // counters it enters with (compleated, 702.150a), once it would
         // enter with them (616.2).
-        for (index, counter, instead) in
-            crate::mechanics::own_entering_counter_modifications(obj, &chars, &entering.counters)
-        {
+        for (index, counter, instead) in crate::mechanics::own_entering_counter_modifications(
+            obj,
+            &chars,
+            &entering.counter_totals(),
+        ) {
             out.push(Applicable::of_static(
                 obj,
                 index,
@@ -2406,9 +2421,9 @@ fn enters_modifiers(
                 instead: instead @ (Instead::Double | Instead::Half { .. } | Instead::Plus(_)),
             } => (GameState::who_ok(by, obj.controller, src.controller)
                 && entering
-                    .counters
-                    .iter()
-                    .any(|(k, _)| counter.as_ref().is_none_or(|c| c == k)))
+                    .counter_totals()
+                    .keys()
+                    .any(|k| counter.as_ref().is_none_or(|c| c == *k)))
             .then(|| {
                 let instead = instead.evaluated(entry.before(), src.controller, src.id);
                 EnterModifier::ModifyCounters(counter, instead)

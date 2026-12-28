@@ -1688,6 +1688,72 @@ fn a_replacement_order_that_doesnt_matter_isnt_listed() {
     );
 }
 
+/// "Each other creature you control enters with an additional +1/+1 counter
+/// on it."
+fn test_mimic(name: &str) -> CardDefinition {
+    CardDefinition::enchantment(OracleId::new(format!("test-{name}")), name, "{0}").with_ability(
+        Ability::Static(StaticAbility::EntersWithCounters {
+            filter: ObjectFilter::creature().you_control().other(),
+            counter: CounterKind::PlusOnePlusOne,
+            count: Amount::Fixed(1),
+            condition: None,
+        }),
+    )
+}
+
+/// P0 casts Bear Cub with two effects that have creatures enter with an
+/// additional +1/+1 counter, older than what `last` does.
+fn a_cub_with_two_more(last: CardDefinition) -> (GameState, ObjectId) {
+    let s = Scenario::new()
+        .permanent(P0, test_mimic("One"))
+        .permanent(P0, test_mimic("Another"))
+        .permanent(P0, last)
+        .hand(P0, &[BEAR_CUB])
+        .mana(P0, ManaType::Green, 2)
+        .build();
+    let s = resolve_top(&cast(&s, P0, &BEAR_CUB, vec![], Payment::from_pool()));
+    let cub = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+    (s, cub)
+}
+
+/// Rules 614.5 / 614.16: "that many plus one" adds one to all the +1/+1
+/// counters a creature enters with, once, however many effects have it
+/// enter with them; so their order doesn't matter, and isn't listed.
+#[test]
+fn one_more_counter_is_one_more_of_all_it_enters_with() {
+    let (s, cub) = a_cub_with_two_more(test_scales());
+    assert_eq!(plus_counters(&s, cub), 3, "two, and one more");
+    assert!(
+        s.replacement_choices.is_empty(),
+        "{:?}",
+        s.replacement_choices
+    );
+}
+
+/// Rules 122.6 / 603.2c: what a creature enters with is put on it at once,
+/// though two effects have it enter with it: "whenever one or more +1/+1
+/// counters are put on a creature you control" triggers once, for all.
+#[test]
+fn the_counters_it_enters_with_are_put_on_it_once() {
+    let watcher = CardDefinition::enchantment(OracleId::new("test-watcher"), "Watcher", "{0}")
+        .with_ability(Ability::triggered(
+            Trigger::On(
+                EventFilter::new(EventKind::CountersPut)
+                    .object(ObjectFilter::creature().you_control()),
+            ),
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::EventAmount,
+            },
+        ));
+    let (s, cub) = a_cub_with_two_more(watcher);
+    assert_eq!(plus_counters(&s, cub), 2);
+    assert_eq!(s.stack.len(), 1, "one ability for both counters");
+    let s = resolve_top(&s);
+    assert_eq!(s.player(P0).life, 22, "that many");
+}
+
 /// Rule 616.1e: an override must be for a choice the action made, and
 /// list each of its effects once; otherwise the action is refused (and
 /// the state is unchanged, as always).

@@ -34,7 +34,14 @@ fn tributary() -> CardDefinition {
 
 /// Casts the Tributary; it resolves, and the tribute choice is pending.
 fn cast_tributary() -> (GameState, ObjectId) {
-    let s = Scenario::new()
+    cast_tributary_beside(vec![])
+}
+
+/// The same with these permanents of its caster's there.
+fn cast_tributary_beside(others: Vec<CardDefinition>) -> (GameState, ObjectId) {
+    let s = others
+        .into_iter()
+        .fold(Scenario::new(), |s, other| s.permanent(P0, other))
         .card_in_hand(P0, tributary())
         .mana(P0, ManaType::Black, 3)
         .hand(P0, &[MURDER])
@@ -82,6 +89,47 @@ fn rule_702_104a_tribute_paid_by_the_opponent() {
     )));
     assert!(s.stack.is_empty(), "nothing triggered");
     assert_eq!(s.player(P0).life, 20);
+}
+
+/// Rules 122.6a / 614.5: beside the two counters the opponent puts on it, it
+/// enters with one that its controller does; "that many plus one" is one
+/// more of all three.
+#[test]
+fn one_more_counter_is_one_more_of_what_both_players_put() {
+    let enchantment = |name: &str, does: StaticAbility| {
+        CardDefinition::enchantment(OracleId::new(format!("test-{name}")), name, "{0}")
+            .with_ability(Ability::Static(does))
+    };
+    let additional = StaticAbility::EntersWithCounters {
+        filter: ObjectFilter::creature().you_control().other(),
+        counter: CounterKind::PlusOnePlusOne,
+        count: Amount::Fixed(1),
+        condition: None,
+    };
+    let plus_one = StaticAbility::Replace {
+        event: ProposedEvent::counters_put(
+            ObjectFilter::creature().you_control(),
+            Some(CounterKind::PlusOnePlusOne),
+            Who::Any,
+        ),
+        instead: Instead::plus(1),
+    };
+    let (s, id) = cast_tributary_beside(vec![
+        enchantment("Additional", additional),
+        enchantment("Plus One", plus_one),
+    ]);
+    let s = option(&s, P1, 1);
+    assert_eq!(s.power(id), Some(2 + 3 + 1));
+    let put = s.history.this_turn.iter().filter_map(|e| match e {
+        GameEvent::CountersPut {
+            object, by, count, ..
+        } if *object == id => Some((*by, *count)),
+        _ => None,
+    });
+    let mut put: Vec<(PlayerId, u32)> = put.collect();
+    put.sort();
+    assert_eq!(put.iter().map(|(_, n)| n).sum::<u32>(), 4);
+    assert_eq!(put.len(), 2, "each player's at once: {put:?}");
 }
 
 /// Rules 702.104b / 603.4: tribute not paid: no counters, and the ability
