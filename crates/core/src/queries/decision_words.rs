@@ -230,7 +230,7 @@ impl<'a> Prompt<'a> {
     fn name(&self, id: ObjectId, fallback: fn() -> String) -> String {
         let name = self.state.name_of(id);
         let hidden = self.state.object(id).is_some_and(|o| o.card.unknown);
-        if hidden || name.trim().is_empty() || name == id.to_string() {
+        if hidden || name == id.to_string() {
             fallback()
         } else {
             i18n::card_name(&name)

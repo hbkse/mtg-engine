@@ -1056,6 +1056,8 @@ fn a_copy_of_a_face_down_permanent_is_a_nameless_two_two() {
         .battlefield(P0, &[FOREST; 4])
         .card_in_hand(P0, test_morph())
         .card_in_hand(P0, copy)
+        .hand(P0, &[LIGHTNING_BOLT])
+        .battlefield(P0, &[MOUNTAIN])
         .build();
     let (s, id) = cast_face_down(&s, "Test Morph", AlternativeCost::Morph);
     let card = s.find_in_hand_named(P0, "Test Copy").unwrap();
@@ -1079,6 +1081,32 @@ fn a_copy_of_a_face_down_permanent_is_a_nameless_two_two() {
     assert!(
         !s.object(token).unwrap().face_down,
         "the copy itself is face up"
+    );
+    // It has words wherever players read what it is.
+    let log = mtg_engine::queries::log_text(&s);
+    assert!(
+        log.contains(&format!("Player 1 creates a nameless token ({token})")),
+        "{log:?}"
+    );
+    assert_eq!(
+        mtg_engine::queries::board_view(&s)[&token.0].name,
+        "a nameless permanent"
+    );
+    let bolt = s.find_in_hand(P0, &LIGHTNING_BOLT).unwrap();
+    let bolt = cast_from(
+        &s,
+        P0,
+        bolt,
+        vec![Target::Object(token)],
+        Payment::tap(&s.find_all_on_battlefield(P0, &MOUNTAIN)),
+    );
+    let s = resolve_top(&bolt.unwrap());
+    let log = mtg_engine::queries::log_text(&s);
+    assert!(
+        log.last()
+            .unwrap()
+            .starts_with("a nameless permanent moves from the battlefield"),
+        "{log:?}"
     );
 }
 

@@ -28,5 +28,8 @@ name-face-down-spell = a face-down spell
 name-face-down-creature = a face-down creature
 name-face-down-land = a face-down land
 name-face-down-card = a face-down card
+name-nameless = a nameless permanent
+# Before the word "token" ("creates a nameless token").
+name-nameless-token = nameless
 name-unknown-card = Unknown card
 name-player-effects = Until end of turn

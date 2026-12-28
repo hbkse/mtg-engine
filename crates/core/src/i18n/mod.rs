@@ -310,6 +310,8 @@ pub const NAME_PLAYER_EFFECTS: &str = "Until end of turn";
 /// have none, kept as data like any name (an object's, a log entry's
 /// value) and shown through their messages: (name, message id).
 const ENGINE_NAMES: &[(&str, &str)] = &[
+    // Rules 707.2 / 708.2: a copy of a face-down permanent has no name.
+    ("", "name-nameless"),
     (NAME_FACE_DOWN_SPELL, "name-face-down-spell"),
     (NAME_FACE_DOWN_CREATURE, "name-face-down-creature"),
     (NAME_FACE_DOWN_LAND, "name-face-down-land"),
@@ -329,10 +331,11 @@ pub fn card_name(name: &str) -> String {
 
 /// What a token is called before the word "token" ("a Goblin Soldier token",
 /// "a Mowu token"): its name, or its subtypes if that's all its name says
-/// (rule 111.4).
+/// (rule 111.4); "nameless" without one.
 pub(crate) fn token_kind(token: &crate::card::CardDefinition) -> Arg {
     match token.name.strip_suffix(" Token") {
         Some(types) if types == token.subtypes.join(" ") => Arg::subtype(types),
+        None if token.name.is_empty() => msg!("name-nameless-token").into(),
         _ => Arg::name(token.name.clone()),
     }
 }
