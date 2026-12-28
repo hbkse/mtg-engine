@@ -1297,6 +1297,118 @@ fn rule_608_2c_an_entering_choice_comes_before_the_next_instruction() {
     assert_eq!(s.player(P0).graveyard.len(), 1);
 }
 
+/// "Return all creature cards from your graveyard to the battlefield."
+fn raise_all() -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new("test-raise-all"), "Raise All", "{0}").spell(
+        vec![],
+        Effect::put_onto_battlefield(Objects::Matching(
+            ObjectFilter::card_in_graveyard()
+                .you_own()
+                .with_type(CardType::Creature),
+        )),
+    )
+}
+
+/// "As this creature enters, choose a creature type. Whenever another
+/// creature you control of the chosen type enters, you gain 1 life."
+fn herald() -> CardDefinition {
+    CardDefinition::creature(
+        OracleId::new("test-herald"),
+        "Herald",
+        "{0}",
+        &["Octopus"],
+        1,
+        1,
+    )
+    .with_ability(Ability::as_enters_choose(EnterChoiceKind::CreatureType))
+    .with_ability(Ability::triggered(
+        Trigger::enters(ObjectFilter::creature().you_control().other().chosen_type()),
+        vec![],
+        Effect::gain_life(1),
+    ))
+}
+
+/// Rules 603.6a / 614.12a: a permanent whose type is chosen as it enters sees
+/// what enters at the same time, by the type chosen: "whenever another
+/// creature you control of the chosen type enters", whichever is put down
+/// first.
+#[test]
+fn rule_603_6a_a_type_chosen_as_it_enters_sees_what_enters_with_it() {
+    for herald_first in [true, false] {
+        let s = Scenario::new().card_in_hand(P0, raise_all());
+        let s = if herald_first {
+            s.card_in_graveyard(P0, herald()).graveyard(P0, &[BEAR_CUB])
+        } else {
+            s.graveyard(P0, &[BEAR_CUB]).card_in_graveyard(P0, herald())
+        };
+        let s = s.build();
+        let raise = s.find_in_hand_named(P0, "Raise All").unwrap();
+        let s = resolve_top(&cast_from(&s, P0, raise, vec![], Payment::default()).unwrap());
+        for (chosen, triggers) in [("Bear", 1), ("Octopus", 0), ("Elf", 0)] {
+            let s = name(&s, P0, chosen);
+            assert_eq!(s.stack.len(), triggers, "{herald_first} {chosen}");
+        }
+    }
+}
+
+/// Rules 603.6a / 707.2: what enters as a copy has the copied abilities as it
+/// enters, so its "whenever another creature enters" sees what enters at the
+/// same time.
+#[test]
+fn rule_603_6a_a_copy_sees_what_enters_with_it() {
+    let warden = CardDefinition::creature(
+        OracleId::new("test-warden"),
+        "Warden",
+        "{0}",
+        &["Human"],
+        1,
+        1,
+    )
+    .with_ability(Ability::triggered(
+        Trigger::enters(ObjectFilter::creature().other()),
+        vec![],
+        Effect::gain_life(1),
+    ));
+    let s = Scenario::new()
+        .card_in_hand(P0, raise_all())
+        .graveyard(P0, &[CLONE, BEAR_CUB])
+        .permanent(P1, warden)
+        .build();
+    let raise = s.find_in_hand_named(P0, "Raise All").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, raise, vec![], Payment::default()).unwrap());
+    let original = s.find_on_battlefield_named(P1, "Warden").unwrap();
+    let s = choose(&s, P0, vec![original]);
+    // The original's for the copy and the Bear, and the copy's for the Bear.
+    let of = |p| s.stack.iter().filter(|e| e.controller == p).count();
+    assert_eq!((of(P0), of(P1)), (1, 2));
+}
+
+/// Rules 603.2c / 603.6a: a choice made for one of them as they enter doesn't
+/// make several creatures entering at the same time several events: "whenever
+/// one or more creatures enter" triggers once.
+#[test]
+fn rule_603_2c_a_choice_as_it_enters_doesnt_part_what_enters_together() {
+    let crowd = CardDefinition::enchantment(OracleId::new("test-crowd"), "Crowd", "{0}")
+        .with_ability(Ability::triggered(
+            Trigger::OneOrMore(
+                EventFilter::new(EventKind::Entered).object(ObjectFilter::creature()),
+            ),
+            vec![],
+            Effect::gain_life(1),
+        ));
+    let s = Scenario::new()
+        .card_in_hand(P0, raise_all())
+        .card_in_graveyard(P0, herald())
+        .graveyard(P0, &[BEAR_CUB])
+        .permanent(P0, crowd)
+        .build();
+    let raise = s.find_in_hand_named(P0, "Raise All").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, raise, vec![], Payment::default()).unwrap());
+    assert_eq!(s.stack.len(), 0, "nothing has entered yet");
+    let s = name(&s, P0, "Elf");
+    assert_eq!(s.stack.len(), 1);
+}
+
 /// Rule 614.12a: "as this creature enters, an opponent chooses a creature
 /// type": the opponent makes the choice, and "the chosen type" is it.
 #[test]

@@ -114,8 +114,7 @@ pub(crate) fn ask(s: &mut GameState, entering: &EnteringChoice) -> Entry {
     // enter.
     if entering::copy_cant_enter(s, id) {
         s.log(msg!("log-doesnt-enter", card = s.name_arg(id)));
-        s.entering.retain(|e| e.object != id);
-        zones::never_entered(s, id, &entering.zone_was, InsteadOfEntering::Stays);
+        zones::never_entered(s, id, InsteadOfEntering::Stays);
         return Entry::TurnedAway;
     }
     // Rules 614.1a / 616.1c: "exile it instead", of what it became a copy
@@ -125,8 +124,7 @@ pub(crate) fn ask(s: &mut GameState, entering: &EnteringChoice) -> Entry {
             Zone::Library(_) => InsteadOfEntering::Library(by),
             _ => InsteadOfEntering::Exile,
         };
-        s.entering.retain(|e| e.object != id);
-        zones::never_entered(s, id, &entering.zone_was, instead);
+        zones::never_entered(s, id, instead);
         return Entry::TurnedAway;
     }
     let Some((action, filter, count, optional)) = condition_of(s, id) else {
@@ -287,13 +285,6 @@ fn enters(s: &mut GameState, id: ObjectId) {
 /// It doesn't enter: put into its owner's graveyard from the zone it was
 /// in.
 fn turned_away(s: &mut GameState, id: ObjectId) {
-    let zone_was = s
-        .entering
-        .iter()
-        .find(|e| e.object == id)
-        .map(|e| e.zone_was.clone())
-        .unwrap_or_default();
-    s.entering.retain(|e| e.object != id);
     s.log(msg!("log-doesnt-enter", card = s.name_arg(id)));
-    zones::never_entered(s, id, &zone_was, InsteadOfEntering::Graveyard);
+    zones::never_entered(s, id, InsteadOfEntering::Graveyard);
 }

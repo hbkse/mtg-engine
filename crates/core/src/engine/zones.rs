@@ -1300,9 +1300,19 @@ pub(crate) enum InsteadOfEntering {
 /// Rule 614.1a: the permanent `id`, waiting to enter (`GameState::
 /// entering`), goes elsewhere `instead` (`mechanics::enters_only_if`): it
 /// was never on the battlefield, so it goes there from the zone it was in.
-/// A token ceases to exist (704.5d). `zone_was`: the zone it was in, as it
-/// was then.
-pub(crate) fn never_entered(
+/// A token ceases to exist (704.5d).
+pub(crate) fn never_entered(s: &mut GameState, id: ObjectId, instead: InsteadOfEntering) {
+    let waited = s.entering.iter().position(|e| e.object == id);
+    let waited = waited.map(|i| s.entering.remove(i));
+    let (zone_was, entered_with) =
+        waited.map_or_else(Default::default, |e| (e.zone_was, e.entered_with));
+    goes_elsewhere(s, id, &zone_was, instead);
+    waits_no_more(s, id, &entered_with);
+}
+
+/// Puts `id` where it goes instead of entering. `zone_was`: the zone it was
+/// in, as it was then.
+fn goes_elsewhere(
     s: &mut GameState,
     id: ObjectId,
     zone_was: &[ObjectId],
@@ -1705,14 +1715,36 @@ fn complete_entry_with(
         }
         return;
     }
-    enter_then_follow(s, &[id], &[id]);
+    waits_no_more(s, id, entered_with);
 }
 
-/// Fires `entered` for each of `complete`, some or all of the permanents
-/// `batch` that enter at the same time, and follows the "instead [it
-/// enters], then [effect]" replacements that apply to them (rule 614.1a,
+/// Rules 603.6a / 614.12a: `id` has all its "as this enters" choices made,
+/// or doesn't enter. Once that's so of everything entering with it
+/// (`entered_with`), all of it has entered, and each sees the rest enter as
+/// what was chosen for it says ("whenever another creature you control of
+/// the chosen type enters", or what it became a copy of).
+fn waits_no_more(s: &mut GameState, id: ObjectId, entered_with: &[ObjectId]) {
+    let mut others_wait = false;
+    for e in &mut s.entering {
+        if entered_with.contains(&e.object) {
+            // The order they'll have entered in.
+            e.entered_with.retain(|o| *o != id);
+            e.entered_with.push(id);
+            others_wait = true;
+        }
+    }
+    if !others_wait {
+        let all = entered_with.iter().copied().chain([id]);
+        let there: Vec<ObjectId> = all.filter(|o| s.battlefield.contains(o)).collect();
+        enter_then_follow(s, &there);
+    }
+}
+
+/// Fires `entered` for each of the permanents `batch`, which enter at the
+/// same time, and follows the "instead [it enters], then [effect]"
+/// replacements that apply to them (rule 614.1a,
 /// `Instead::EventThenEffect`), judged as things were just before (614.12).
-fn enter_then_follow(s: &mut GameState, complete: &[ObjectId], batch: &[ObjectId]) {
+fn enter_then_follow(s: &mut GameState, batch: &[ObjectId]) {
     let mut follow: Vec<(crate::effect::Effect, crate::state::ResolutionContext)> = vec![];
     without_on_battlefield(s, batch, |s| {
         for (src, _, st) in
@@ -1726,7 +1758,7 @@ fn enter_then_follow(s: &mut GameState, complete: &[ObjectId], batch: &[ObjectId
                 continue;
             };
             let by = Asker::new(src.controller, Some(src.id));
-            for id in complete {
+            for id in batch {
                 if !crate::engine::targets::object_matches(s, &what, *id, by) {
                     continue;
                 }
@@ -1737,7 +1769,7 @@ fn enter_then_follow(s: &mut GameState, complete: &[ObjectId], batch: &[ObjectId
             }
         }
     });
-    for id in complete {
+    for id in batch {
         entered(s, *id);
     }
     for (effect, ctx) in follow {
@@ -1749,25 +1781,21 @@ fn enter_then_follow(s: &mut GameState, complete: &[ObjectId], batch: &[ObjectId
 }
 
 /// Rules 603.6a / 614.12a: ends a batch of permanents entering the
-/// battlefield simultaneously (`GameState::simultaneous_entries`): each one
-/// still waiting on an "as this enters" choice learns which entered with
-/// it (they weren't on the battlefield as it entered, so they aren't its
-/// choices), and the others' entry completes, each seeing the rest enter.
+/// battlefield simultaneously (`GameState::simultaneous_entries`): their
+/// entry completes, each seeing the rest enter. If some still wait on an
+/// "as this enters" choice, that's when the last of those is made
+/// (`waits_no_more`), and each of them learns what enters with it (which
+/// isn't on the battlefield yet, so not among its choices).
 pub(crate) fn finish_simultaneous_entries(s: &mut GameState) {
-    let batch = s.simultaneous_entries.take().unwrap_or_default();
-    let mut waiting = vec![];
-    for e in s.entering.iter_mut() {
-        if batch.contains(&e.object) {
-            e.entered_with = batch.iter().copied().filter(|o| *o != e.object).collect();
-            waiting.push(e.object);
-        }
+    let mut batch = s.simultaneous_entries.take().unwrap_or_default();
+    let waits = |s: &GameState, o: &ObjectId| s.entering.iter().any(|e| e.object == *o);
+    batch.sort_by_key(|o| waits(s, o));
+    if !batch.last().is_some_and(|o| waits(s, o)) {
+        return enter_then_follow(s, &batch);
     }
-    let complete: Vec<ObjectId> = batch
-        .iter()
-        .copied()
-        .filter(|id| !waiting.contains(id))
-        .collect();
-    enter_then_follow(s, &complete, &batch);
+    for e in s.entering.iter_mut().filter(|e| batch.contains(&e.object)) {
+        e.entered_with = batch.iter().copied().filter(|o| *o != e.object).collect();
+    }
 }
 
 /// What follows from having `id` enter tapped, when it's entering with "you
@@ -2668,6 +2696,7 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
     };
     let Some(obj) = s.object(entering.object) else {
         s.entering.remove(0);
+        waits_no_more(s, entering.object, &entering.entered_with);
         return false;
     };
     let player = obj.controller;
@@ -2740,14 +2769,8 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                 .is_some_and(|o| o.attached_to.is_none() && o.attached_to_player.is_none())
         {
             s.log(msg!("log-doesnt-enter", card = s.name_arg(entering.object)));
-            s.entering.remove(0);
             s.pending_triggers.retain(|t| t.source != entering.object);
-            never_entered(
-                s,
-                entering.object,
-                &entering.zone_was,
-                InsteadOfEntering::Stays,
-            );
+            never_entered(s, entering.object, InsteadOfEntering::Stays);
             return ask_enter_choice(s);
         }
         s.entering[0].choose_enchanted = false;
