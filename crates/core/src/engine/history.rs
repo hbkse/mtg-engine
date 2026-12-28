@@ -233,7 +233,7 @@ pub(crate) fn departed_with(
 
 /// Rule 603.10d: who controlled permanent `id` just before the current
 /// group of simultaneous events (603.2c) began, if its control changed in
-/// this group (the event just recorded included).
+/// this group (all that change at once are recorded: `triggers::fire_together`).
 pub(crate) fn controller_before_control_changes(s: &GameState, id: ObjectId) -> Option<PlayerId> {
     this_group(s).iter().find_map(|e| match e {
         GameEvent::ControlChanged { object, from, .. } if *object == id => Some(*from),

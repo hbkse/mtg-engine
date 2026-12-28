@@ -443,6 +443,50 @@ fn gaining_control_of_a_watcher_triggers_for_its_new_controller() {
     }
 }
 
+/// Rules 603.10d / 701.12b: exchanging control happens all at once, so each
+/// permanent is judged by who controlled it before either changed, whichever
+/// of the two is older.
+#[test]
+fn an_exchange_triggers_only_for_the_one_who_lost_the_watcher() {
+    let swap = || {
+        CardDefinition::sorcery(OracleId::new("swap"), "swap", "{0}").spell(
+            vec![],
+            Effect::ExchangeControl {
+                a: Objects::Matching(ObjectFilter::creature().you_control()),
+                b: Objects::Matching(ObjectFilter::creature().opponent_controls()),
+            },
+        )
+    };
+    let watcher = || control_watcher(EventFilter::gains_control(Who::Opponent, Who::You));
+    let after = |s: Scenario| {
+        resolve_top(&cast(
+            &s.card_in_hand(P0, swap()).build(),
+            P0,
+            &OracleId::new("swap"),
+            vec![],
+            Payment::from_pool(),
+        ))
+    };
+    for watcher_first in [true, false] {
+        let s = Scenario::new();
+        let s = after(match watcher_first {
+            true => s.permanent(P0, watcher()).battlefield(P1, &[GRIZZLY_BEARS]),
+            false => s.battlefield(P1, &[GRIZZLY_BEARS]).permanent(P0, watcher()),
+        });
+        assert_eq!(s.stack.len(), 1, "watcher first: {watcher_first}");
+        assert_eq!(s.stack[0].controller, P0);
+    }
+    // A watcher on each side: each sees itself lost, not the other.
+    let s = after(
+        Scenario::new()
+            .permanent(P0, watcher())
+            .permanent(P1, watcher()),
+    );
+    let mut controllers: Vec<_> = s.stack.iter().map(|e| e.controller).collect();
+    controllers.sort();
+    assert_eq!(controllers, [P0, P1]);
+}
+
 /// An artifact: "whenever one or more artifacts you control leave the
 /// battlefield [during your turn], you gain 1 life [only once each turn]",
 /// and "{T}, Sacrifice an artifact: you gain 2 life".

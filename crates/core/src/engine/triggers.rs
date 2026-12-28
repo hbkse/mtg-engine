@@ -1664,6 +1664,23 @@ pub(crate) fn left_battlefield(s: &mut GameState, old: ObjectId, new: ObjectId, 
 /// that trigger are queued. This is the one place events are announced.
 pub(crate) fn fire(s: &mut GameState, event: GameEvent) {
     history::record(s, event.clone());
+    check_triggers(s, event);
+}
+
+/// Rule 603.2c: these events happened at the same time. Each is checked
+/// with all of them recorded, so that an ability that looks back in time
+/// (603.10) sees what was there before any of them.
+pub(crate) fn fire_together(s: &mut GameState, events: Vec<GameEvent>) {
+    for event in &events {
+        history::record(s, event.clone());
+    }
+    for event in events {
+        check_triggers(s, event);
+    }
+}
+
+/// `fire`, for an event that is already recorded.
+fn check_triggers(s: &mut GameState, event: GameEvent) {
     crate::engine::zones::end_exiles_until(s, &event);
     // Rule 702.195c: a designation the event gave (an enduring story) is
     // in place before the game checks what the event triggers.

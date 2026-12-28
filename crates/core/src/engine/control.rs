@@ -338,16 +338,19 @@ pub(crate) fn settle(s: &mut GameState) {
                 player = s.player_arg(*to),
                 card = s.name_arg(*id)
             ));
-            // Rule 603.2: "whenever [a player] gains control of a permanent".
-            triggers::fire(
-                s,
-                crate::event::GameEvent::ControlChanged {
+        }
+        // Rule 603.2: "whenever [a player] gains control of a permanent".
+        triggers::fire_together(
+            s,
+            changes
+                .iter()
+                .map(|(id, from, to)| crate::event::GameEvent::ControlChanged {
                     object: *id,
                     player: *to,
                     from: *from,
-                },
-            );
-        }
+                })
+                .collect(),
+        );
         // Rule 611.2b: "for as long as you control" durations end.
         zones::end_lapsed_durations(s);
     }
