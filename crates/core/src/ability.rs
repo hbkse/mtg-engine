@@ -8295,6 +8295,11 @@ impl StaticAbility {
     }
 }
 
+/// A question about one static ability: whether it's one that's looked for.
+/// (Not a type parameter where the body is long: it's asked in some hundred
+/// places, and each would be compiled again.)
+pub(crate) type AsksStatic<'a> = &'a dyn Fn(&StaticAbility) -> bool;
+
 impl Ability {
     /// "This" in a static ability an effect gives a player ("creatures attack
     /// Gideon Jura if able") is the permanent that gave it, not what stands
@@ -8343,8 +8348,8 @@ impl Ability {
     }
     /// Whether this is a static ability matching `pred`, or one that gives
     /// such an ability to something.
-    pub(crate) fn says_static(&self, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
-        fn says(st: &StaticAbility, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
+    pub(crate) fn says_static(&self, pred: AsksStatic) -> bool {
+        fn says(st: &StaticAbility, pred: AsksStatic) -> bool {
             pred(st)
                 || match st {
                     StaticAbility::Conditional { ability, .. }

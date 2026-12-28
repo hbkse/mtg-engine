@@ -49,7 +49,7 @@
 //! copied characteristics. No supported effect makes a card enter with its
 //! back face up (616.1d).
 
-use crate::ability::{Ability, Instead, ProposedEvent, StaticAbility};
+use crate::ability::{Ability, AsksStatic, Instead, ProposedEvent, StaticAbility};
 use crate::action::ReplacementOrder;
 use crate::engine::asker::Asker;
 use crate::engine::resolve::condition_holds;
@@ -680,8 +680,16 @@ pub(crate) fn static_effects(
 pub(crate) fn static_effects_like(
     s: &GameState,
     own: Option<ObjectId>,
-    wanted: impl Fn(&StaticAbility) -> bool + Copy,
+    wanted: impl Fn(&StaticAbility) -> bool,
 ) -> Vec<(&GameObject, usize, StaticAbility)> {
+    static_effects_asked(s, own, &wanted)
+}
+
+fn static_effects_asked<'a>(
+    s: &'a GameState,
+    own: Option<ObjectId>,
+    wanted: AsksStatic,
+) -> Vec<(&'a GameObject, usize, StaticAbility)> {
     let departed = || crate::engine::history::departed_in_group(s).into_iter();
     let elsewhere = s.players.iter().flat_map(|p| &p.graveyard).copied();
     let none = !s.could_have_static(wanted)
@@ -763,7 +771,7 @@ pub(crate) fn static_effects_like(
 pub(crate) fn static_replacements(
     s: &GameState,
     own: Option<ObjectId>,
-    event: impl Fn(&ProposedEvent) -> bool + Copy,
+    event: impl Fn(&ProposedEvent) -> bool,
 ) -> Vec<(&GameObject, usize, StaticAbility)> {
     static_effects_like(
         s,

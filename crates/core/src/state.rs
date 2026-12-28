@@ -23,7 +23,8 @@
 //!   (`new_object`).
 
 use crate::ability::{
-    Ability, CausedAction, Causes, Cost, Keyword, ProposedEvent, Restriction, StaticAbility, Who,
+    Ability, AsksStatic, CausedAction, Causes, Cost, Keyword, ProposedEvent, Restriction,
+    StaticAbility, Who,
 };
 use crate::card::{CardDefinition, OracleId};
 use crate::effect::{Amount, CardDestination, Effect, RestDestination};
@@ -6433,7 +6434,11 @@ impl GameState {
     /// (a superset of what the layers would give them, found without
     /// computing them). Lets scans for a kind of static ability skip the
     /// layers when there can be none.
-    pub(crate) fn could_have_static(&self, pred: impl Fn(&StaticAbility) -> bool + Copy) -> bool {
+    pub(crate) fn could_have_static(&self, pred: impl Fn(&StaticAbility) -> bool) -> bool {
+        self.could_have_static_asked(&pred)
+    }
+
+    fn could_have_static_asked(&self, pred: AsksStatic) -> bool {
         self.static_sources().any(|o| {
             o.lists_static(pred)
                 // Rule 701.60c: what the suspected designation gives.
@@ -6450,7 +6455,7 @@ impl GameState {
                 .filter_map(|p| self.object(*p.graveyard.last()?))
                 .any(|top| top.lists_static(pred))
                 && self.static_sources().any(|o| {
-                    o.lists_static(|st| {
+                    o.lists_static(&|st| {
                         matches!(st, StaticAbility::HasFullTextOfTopGraveyardCard { .. })
                     })
                 })
@@ -6806,7 +6811,7 @@ impl GameState {
     pub(crate) fn player_statics(
         &self,
         player: PlayerId,
-        wanted: impl Fn(&StaticAbility) -> bool + Copy,
+        wanted: impl Fn(&StaticAbility) -> bool,
     ) -> Vec<StaticAbility> {
         self.player_statics_with_sources(player, wanted)
             .into_iter()
@@ -6819,7 +6824,7 @@ impl GameState {
     pub(crate) fn player_has(
         &self,
         player: PlayerId,
-        wanted: impl Fn(&StaticAbility) -> bool + Copy,
+        wanted: impl Fn(&StaticAbility) -> bool,
     ) -> bool {
         !self.player_statics_with_sources(player, wanted).is_empty()
     }
@@ -6830,9 +6835,17 @@ impl GameState {
     pub(crate) fn player_statics_with_sources(
         &self,
         player: PlayerId,
-        wanted: impl Fn(&StaticAbility) -> bool + Copy,
+        wanted: impl Fn(&StaticAbility) -> bool,
     ) -> Vec<(StaticAbility, PlayerId, Option<ObjectId>)> {
-        if !self.could_have_static(wanted) {
+        self.player_statics_asked(player, &wanted)
+    }
+
+    fn player_statics_asked(
+        &self,
+        player: PlayerId,
+        wanted: AsksStatic,
+    ) -> Vec<(StaticAbility, PlayerId, Option<ObjectId>)> {
+        if !self.could_have_static_asked(wanted) {
             return vec![];
         }
         let _layers = self.layer_session();

@@ -493,10 +493,7 @@ pub fn token_name(name: &str, subtypes: &[impl AsRef<str>]) -> String {
 impl CardDefinition {
     /// Whether a static ability matching `pred` is printed on it, any half of
     /// it (rules 709, 710), or something printed there gives one.
-    pub(crate) fn lists_static(
-        &self,
-        pred: impl Fn(&crate::ability::StaticAbility) -> bool + Copy,
-    ) -> bool {
+    pub(crate) fn lists_static(&self, pred: crate::ability::AsksStatic) -> bool {
         let says = |c: &CardDefinition| c.abilities.iter().any(|a| a.says_static(pred));
         let halves = self.split.iter();
         says(self)

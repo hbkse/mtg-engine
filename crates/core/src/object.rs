@@ -1361,10 +1361,7 @@ impl GameObject {
 
     /// Whether a static ability matching `pred` is printed on it, or on what
     /// it's a copy of, or something printed there gives one.
-    pub(crate) fn lists_static(
-        &self,
-        pred: impl Fn(&crate::ability::StaticAbility) -> bool + Copy,
-    ) -> bool {
+    pub(crate) fn lists_static(&self, pred: crate::ability::AsksStatic) -> bool {
         self.card.lists_static(pred)
             || self
                 .chosen_copy_values
