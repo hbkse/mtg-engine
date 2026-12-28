@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
                 ])),
                 TargetSpec::creature().optional().separate_word(),
             ],
-            Effect::seq(vec![Effect::damage(3, 0), Effect::damage(3, 1)]),
+            Effect::damage_at_once(Objects::This, vec![(DamageTo::Target(0), Amount::Fixed(3)), (DamageTo::Target(1), Amount::Fixed(3))]),
         )
         .with_text("When this creature enters, it deals 3 damage to target opponent or planeswalker and 3 damage to up to one target creature."),
     )

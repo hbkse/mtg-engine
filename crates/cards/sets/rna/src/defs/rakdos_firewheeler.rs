@@ -20,18 +20,7 @@ pub fn card() -> CardDefinition {
                 TargetSpec::opponent(),
                 TargetSpec::creature_or_planeswalker().optional(),
             ],
-            Effect::seq(vec![
-                Effect::DealDamage {
-                    from: Objects::This,
-                    to: DamageTo::Target(0),
-                    amount: Amount::Fixed(2),
-                },
-                Effect::DealDamage {
-                    from: Objects::This,
-                    to: DamageTo::Target(1),
-                    amount: Amount::Fixed(2),
-                },
-            ]),
+            Effect::damage_at_once(Objects::This, vec![(DamageTo::Target(0), Amount::Fixed(2)), (DamageTo::Target(1), Amount::Fixed(2))]),
         )
         .with_text("When this creature enters, it deals 2 damage to target opponent and 2 damage to up to one target creature or planeswalker."),
     )

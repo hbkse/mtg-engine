@@ -150,6 +150,47 @@ fn arcbond_ignores_damage_to_other_creatures() {
     assert!(on_bf(&s, P0, &GRIZZLY_BEARS));
 }
 
+/// Its damage is dealt at once (rule 120.3): sent to the creature itself by
+/// Gideon's Sacrifice, it triggers once, for all of it.
+#[test]
+fn arcbond_deals_its_damage_at_once() {
+    let s = Scenario::new()
+        .hand(P0, &[ARCBOND, GIDEONS_SACRIFICE, SHOCK])
+        .battlefield(P0, &[SERRA_ANGEL, GRIZZLY_BEARS, BEAR_CUB])
+        .mana(P0, ManaType::Red, 4)
+        .mana(P0, ManaType::White, 1)
+        .build();
+    let angel = bf(&s, P0, &SERRA_ANGEL);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &ARCBOND,
+        vec![obj(angel)],
+        Payment::from_pool(),
+    ));
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &GIDEONS_SACRIFICE,
+        vec![],
+        Payment::from_pool(),
+    ));
+    let s = choose(&s, P0, vec![angel]);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &SHOCK,
+        vec![obj(angel)],
+        Payment::from_pool(),
+    ));
+    // 2 to each other creature and each player: 6 to the angel, 2 to the opponent.
+    let s = resolve_top(&s);
+    assert_eq!((s.player(P0).life, s.player(P1).life), (20, 18));
+    assert_eq!(s.stack.len(), 1, "one ability for all 6");
+    let s = resolve_top(&s);
+    assert_eq!((s.player(P0).life, s.player(P1).life), (14, 12));
+}
+
 fn counters(s: &GameState, id: ObjectId) -> u32 {
     s.object(id).unwrap().counter(&CounterKind::PlusOnePlusOne)
 }

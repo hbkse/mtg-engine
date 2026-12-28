@@ -2,7 +2,7 @@ use crate::helpers::*;
 use crate::ids::TERRIFIC_TEAM_UP;
 use mtg_engine_core::ability::Ability;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Effect, Quantity};
+use mtg_engine_core::effect::{Amount, DamageTo, Effect, Objects, Quantity};
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
 // Terrific Team-Up: This spell costs {2} less to cast if you control a permanent with mana value 4 or greater.
@@ -27,8 +27,14 @@ pub fn card() -> CardDefinition {
             Effect::seq(vec![
                 Effect::pump(0, 1, 0),
                 Effect::pump(1, 1, 0),
-                deals_its(0, 2, Quantity::Power),
-                deals_its(1, 2, Quantity::Power),
+                deals_its(0, 2, Quantity::Power).and_deals(
+                    Objects::Target(1),
+                    DamageTo::Target(2),
+                    Amount::Quantity {
+                        of: Objects::Target(1),
+                        what: Quantity::Power,
+                    },
+                ),
             ]),
         )
 }

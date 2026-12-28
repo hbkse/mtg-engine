@@ -1143,3 +1143,54 @@ fn this_creature_or_another_dying_asks_no_type_of_this_one() {
         .collect();
     assert!(wrong.is_empty(), "{wrong:?}");
 }
+
+/// Rules 120.3, 608.2h: damage one sentence deals to several recipients ("3
+/// damage to target creature and 2 damage to target player", "to each other
+/// creature and each player") is dealt at the same time, so it's one
+/// `DealDamageAtOnce` or one `DealDamage` to `DamageTo::Several`, never two
+/// instructions in a row: what sees damage being dealt would trigger twice,
+/// and a creature could die between them. In a row are only those the card
+/// deals in turn.
+#[test]
+fn damage_of_one_sentence_is_dealt_at_once() {
+    use serde_json::Value;
+    /// How a card words a second damage dealt after the first.
+    const IN_TURN: [&str; 5] = [
+        ". That creature deals damage equal to its power to",
+        ". Each of those creatures deals damage equal to its power to",
+        ". That creature deals damage to itself",
+        ". If you do, that creature deals damage equal to its power to",
+        ", then each",
+    ];
+    fn walk(v: &Value) -> bool {
+        match v {
+            Value::Object(m) => {
+                m.get("Sequence")
+                    .and_then(Value::as_array)
+                    .is_some_and(|steps| {
+                        steps
+                            .windows(2)
+                            .any(|two| two.iter().all(|e| e.get("DealDamage").is_some()))
+                    })
+                    || m.values().any(walk)
+            }
+            Value::Array(a) => a.iter().any(walk),
+            _ => false,
+        }
+    }
+    let texts: BTreeMap<String, String> = set_files()
+        .iter()
+        .flat_map(|path| {
+            let text = std::fs::read_to_string(path).unwrap();
+            serde_json::from_str::<Vec<Value>>(&text).unwrap()
+        })
+        .map(|c| (c["oracle_id"].as_str().unwrap().to_string(), c.to_string()))
+        .collect();
+    let wrong: Vec<String> = cards::implemented()
+        .into_iter()
+        .filter(|(id, _)| walk(&crate::common::definition_json(&cards::card(id).unwrap())))
+        .filter(|(id, _)| !IN_TURN.iter().any(|w| texts[id.as_str()].contains(w)))
+        .map(|(_, name)| name)
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:?}");
+}

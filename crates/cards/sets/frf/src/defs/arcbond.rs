@@ -13,21 +13,17 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::creature()],
         Effect::delayed(
             DelayedAt::WheneverThisTurn(Box::new(Trigger::dealt_damage(that_creature()))),
-            Effect::seq(vec![
-                Effect::DealDamage {
-                    from: Objects::Matching(that_creature()),
-                    to: DamageTo::Each(
+            Effect::DealDamage {
+                from: Objects::Matching(that_creature()),
+                to: DamageTo::Several(vec![
+                    DamageTo::Each(
                         ObjectFilter::creature()
                             .with(Predicate::Not(Box::new(Predicate::IsTarget(0)))),
                     ),
-                    amount: Amount::EventAmount,
-                },
-                Effect::DealDamage {
-                    from: Objects::Matching(that_creature()),
-                    to: DamageTo::Players(PlayerRef::EachPlayer),
-                    amount: Amount::EventAmount,
-                },
-            ]),
+                    DamageTo::Players(PlayerRef::EachPlayer),
+                ]),
+                amount: Amount::EventAmount,
+            },
         ),
     )
 }

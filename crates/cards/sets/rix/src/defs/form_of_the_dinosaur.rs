@@ -20,21 +20,7 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::your_upkeep(),
                 vec![TargetSpec::object(opponents_creature())],
-                Effect::seq(vec![
-                    Effect::DealDamage {
-                        from: Objects::This,
-                        to: DamageTo::Target(0),
-                        amount: Amount::Fixed(15),
-                    },
-                    Effect::DealDamage {
-                        from: Objects::Target(0),
-                        to: DamageTo::Players(PlayerRef::Controller),
-                        amount: Amount::Quantity {
-                            of: Objects::Target(0),
-                            what: Quantity::Power,
-                        },
-                    },
-                ]),
+                Effect::DealDamage { from: Objects::This, to: DamageTo::Target(0), amount: Amount::Fixed(15) }.and_deals(Objects::Target(0), DamageTo::Players(PlayerRef::Controller), Amount::Quantity { of: Objects::Target(0), what: Quantity::Power }),
             )
             .with_text("At the beginning of your upkeep, this enchantment deals 15 damage to target creature an opponent controls and that creature deals damage equal to its power to you."),
         )

@@ -12,17 +12,12 @@ pub fn card() -> CardDefinition {
             )))),
             TargetSpec::object(ObjectFilter::creature().you_control()),
         ],
-        Effect::seq(vec![
-            Effect::DealDamage {
-                from: Objects::This,
-                to: DamageTo::Target(0),
-                amount: Amount::Fixed(4),
-            },
-            Effect::DealDamage {
-                from: Objects::This,
-                to: DamageTo::Target(1),
-                amount: Amount::Fixed(2),
-            },
-        ]),
+        Effect::damage_at_once(
+            Objects::This,
+            vec![
+                (DamageTo::Target(0), Amount::Fixed(4)),
+                (DamageTo::Target(1), Amount::Fixed(2)),
+            ],
+        ),
     )
 }

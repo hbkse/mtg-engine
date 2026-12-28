@@ -10,18 +10,13 @@ use mtg_engine_core::target::*;
 // Landfall — If you had a land enter the battlefield under your control this turn, Searing Blaze deals 3 damage to that player or planeswalker and 3 damage to that creature instead.
 pub fn card() -> CardDefinition {
     let damage = |n: i32| {
-        Effect::seq(vec![
-            Effect::DealDamage {
-                from: Objects::This,
-                to: DamageTo::Target(0),
-                amount: Amount::Fixed(n),
-            },
-            Effect::DealDamage {
-                from: Objects::This,
-                to: DamageTo::Target(1),
-                amount: Amount::Fixed(n),
-            },
-        ])
+        Effect::damage_at_once(
+            Objects::This,
+            vec![
+                (DamageTo::Target(0), Amount::Fixed(n)),
+                (DamageTo::Target(1), Amount::Fixed(n)),
+            ],
+        )
     };
     CardDefinition::instant(SEARING_BLAZE, "Searing Blaze", "{R}{R}").spell(
         vec![

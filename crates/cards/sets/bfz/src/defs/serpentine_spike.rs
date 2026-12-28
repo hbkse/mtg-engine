@@ -1,7 +1,7 @@
 use crate::helpers::*;
 use crate::ids::SERPENTINE_SPIKE;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::Effect;
+use mtg_engine_core::effect::{Amount, DamageTo, Effect, Objects};
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
 // Serpentine Spike: Devoid (This card has no color.)
@@ -20,9 +20,14 @@ pub fn card() -> CardDefinition {
                 ),
             ],
             Effect::seq(vec![
-                Effect::damage(2, 0),
-                Effect::damage(3, 1),
-                Effect::damage(4, 2),
+                Effect::damage_at_once(
+                    Objects::This,
+                    vec![
+                        (DamageTo::Target(0), Amount::Fixed(2)),
+                        (DamageTo::Target(1), Amount::Fixed(3)),
+                        (DamageTo::Target(2), Amount::Fixed(4)),
+                    ],
+                ),
                 exile_instead_of_dying(0),
                 exile_instead_of_dying(1),
                 exile_instead_of_dying(2),

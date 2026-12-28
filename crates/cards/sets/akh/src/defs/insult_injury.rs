@@ -5,7 +5,7 @@ use mtg_engine_core::ability::StaticAbility;
 use mtg_engine_core::ability::*;
 use mtg_engine_core::card::*;
 use mtg_engine_core::effect::*;
-use mtg_engine_core::effect::{Effect, PlayerRef};
+use mtg_engine_core::effect::{Amount, DamageTo, Effect, Objects, PlayerRef};
 use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::*;
 // Insult // Injury
@@ -43,7 +43,13 @@ pub fn card() -> CardDefinition {
                     TargetSpec::creature(),
                     TargetSpec::player_or_planeswalker().separate_word(),
                 ],
-                Effect::seq(vec![Effect::damage(2, 0), Effect::damage(2, 1)]),
+                Effect::damage_at_once(
+                    Objects::This,
+                    vec![
+                        (DamageTo::Target(0), Amount::Fixed(2)),
+                        (DamageTo::Target(1), Amount::Fixed(2)),
+                    ],
+                ),
             ),
     )
 }

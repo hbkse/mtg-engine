@@ -46,18 +46,7 @@ pub fn card() -> CardDefinition {
                             )
                             .optional().separate_word(),
                         ],
-                        Effect::seq(vec![
-                            Effect::DealDamage {
-                                from: Objects::This,
-                                to: DamageTo::Target(0),
-                                amount: Amount::Fixed(2),
-                            },
-                            Effect::DealDamage {
-                                from: Objects::This,
-                                to: DamageTo::Target(1),
-                                amount: Amount::Fixed(2),
-                            },
-                        ]),
+                        Effect::damage_at_once(Objects::This, vec![(DamageTo::Target(0), Amount::Fixed(2)), (DamageTo::Target(1), Amount::Fixed(2))]),
                     )
                     .with_text("Whenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls."),
                 )

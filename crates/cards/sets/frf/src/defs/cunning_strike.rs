@@ -13,8 +13,13 @@ pub fn card() -> CardDefinition {
             TargetSpec::player_or_planeswalker().separate_word(),
         ],
         Effect::seq(vec![
-            Effect::damage(2, 0),
-            Effect::damage(2, 1),
+            Effect::damage_at_once(
+                Objects::This,
+                vec![
+                    (DamageTo::Target(0), Amount::Fixed(2)),
+                    (DamageTo::Target(1), Amount::Fixed(2)),
+                ],
+            ),
             Effect::draw(1),
         ]),
     )

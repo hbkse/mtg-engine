@@ -16,17 +16,11 @@ pub fn card() -> CardDefinition {
             TargetSpec::creature().you_control(),
             TargetSpec::object(opponents_creature()),
         ],
-        Effect::seq(vec![
-            Effect::DealDamage {
-                from: Objects::Target(0),
-                to: DamageTo::Target(1),
-                amount: toughness(0),
-            },
-            Effect::DealDamage {
-                from: Objects::Target(1),
-                to: DamageTo::Target(0),
-                amount: toughness(1),
-            },
-        ]),
+        Effect::DealDamage {
+            from: Objects::Target(0),
+            to: DamageTo::Target(1),
+            amount: toughness(0),
+        }
+        .and_deals(Objects::Target(1), DamageTo::Target(0), toughness(1)),
     )
 }

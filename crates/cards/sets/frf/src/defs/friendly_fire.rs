@@ -22,15 +22,10 @@ pub fn card() -> CardDefinition {
                 Effect::Reveal(Objects::named("chosen")).named("revealed"),
                 Effect::DealDamage {
                     from: Objects::This,
-                    to: DamageTo::Target(0),
-                    amount: Amount::Quantity {
-                        of: Objects::named("revealed"),
-                        what: Quantity::ManaValue,
-                    },
-                },
-                Effect::DealDamage {
-                    from: Objects::This,
-                    to: DamageTo::Players(PlayerRef::ThatPlayer),
+                    to: DamageTo::Several(vec![
+                        DamageTo::Target(0),
+                        DamageTo::Players(PlayerRef::ThatPlayer),
+                    ]),
                     amount: Amount::Quantity {
                         of: Objects::named("revealed"),
                         what: Quantity::ManaValue,
