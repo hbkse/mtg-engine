@@ -49055,6 +49055,13 @@
             "$ref": "#/$defs/StackTargetView"
           },
           "description": "The chosen targets (rule 601.2c), in order; an optional one left\nunchosen isn't listed."
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StackTargetView"
+          },
+          "description": "What else the event was about that a triggered ability triggered on\n(rule 603.2), the \"it\" or \"that creature\" of its text: what tells\napart the abilities of one permanent that trigger at the same time.\nNot its source, and only an object both players have seen."
         }
       },
       "required": [

@@ -102,3 +102,60 @@ fn stack_view_shows_an_activated_ability() {
     assert!(item.text.as_deref().unwrap().contains("You get an emblem"));
     assert!(item.targets.is_empty());
 }
+
+/// Rules 603.2 / 603.3b: abilities of one permanent that trigger at the same
+/// time read alike, so each says which object its "it" is; one about its own
+/// source says nothing more.
+#[test]
+fn stack_view_says_what_a_triggered_ability_is_about() {
+    let captain = CardDefinition::creature(
+        OracleId::new("test-captain"),
+        "Captain",
+        "{B}",
+        &["Human"],
+        1,
+        1,
+    )
+    .with_ability(
+        Ability::triggered(
+            Trigger::attacks(ObjectFilter::creature().you_control()),
+            vec![],
+            Effect::GainLife {
+                player: PlayerRef::Controller,
+                amount: Amount::Fixed(1),
+            },
+        )
+        .with_text("Whenever a creature you control attacks, you gain 1 life."),
+    );
+    let s = Scenario::new()
+        .battlefield(P0, &[BEAR_CUB, GRIZZLY_BEARS])
+        .permanent(P0, captain)
+        .build();
+    let cub = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+    let grizzly = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let captain = s
+        .battlefield
+        .iter()
+        .copied()
+        .find(|id| *id != cub && *id != grizzly)
+        .unwrap();
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::DeclareAttackers { .. }))
+    });
+    let s = attack(&s, P0, &[cub, captain, grizzly], P1);
+    let about: Vec<Vec<(Target, String)>> = queries::stack_view(&s, Some(P0))
+        .into_iter()
+        .map(|item| {
+            let about = item.about.into_iter();
+            about.map(|a| (a.target, a.label)).collect()
+        })
+        .collect();
+    assert_eq!(
+        about,
+        [
+            vec![(Target::Object(cub), "Bear Cub".to_string())],
+            vec![],
+            vec![(Target::Object(grizzly), "Grizzly Bears".to_string())],
+        ]
+    );
+}

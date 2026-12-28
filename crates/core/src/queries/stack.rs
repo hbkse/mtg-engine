@@ -15,7 +15,7 @@ use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
 use crate::mechanics::ring;
 use crate::stack::{StackEntry, StackSource};
-use crate::state::{Decision, EffectChoice, GameState, PendingTrigger};
+use crate::state::{Decision, EffectChoice, GameState, PendingTrigger, Roles};
 use crate::target::Target;
 use crate::zone::Zone;
 use schemars::JsonSchema;
@@ -85,6 +85,12 @@ pub struct StackItemView {
     /// unchosen isn't listed.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targets: Vec<StackTargetView>,
+    /// What else the event was about that a triggered ability triggered on
+    /// (rule 603.2), the "it" or "that creature" of its text: what tells
+    /// apart the abilities of one permanent that trigger at the same time.
+    /// Not its source, and only an object both players have seen.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub about: Vec<StackTargetView>,
 }
 
 /// The card of the object `id` (as it is or last existed), unless it's
@@ -124,6 +130,38 @@ fn targets_in_words<'a>(
         .collect()
 }
 
+/// Whether both players know the object `id` (rule 400.2): it's in a public
+/// zone, exile left out (406.3: a card there may be face down), or was a
+/// permanent when it last existed.
+fn seen_by_both(state: &GameState, id: ObjectId) -> bool {
+    match state.object(id) {
+        Some(o) => matches!(o.zone, Zone::Battlefield | Zone::Stack | Zone::Graveyard(_)),
+        None => state
+            .last_known
+            .get(&id)
+            .is_some_and(|o| o.zone == Zone::Battlefield),
+    }
+}
+
+/// What the event of a triggered ability of `source` was about, besides that
+/// source and its `targets`.
+fn event_in_words(
+    state: &GameState,
+    viewer: Option<PlayerId>,
+    roles: &Roles,
+    source: ObjectId,
+    targets: &[Target],
+) -> Vec<StackTargetView> {
+    let objects = [roles.object, roles.other].into_iter().flatten();
+    let shown: Vec<Target> = objects
+        .filter(|t| match t {
+            Target::Object(id) => *id != source && seen_by_both(state, *id) && !targets.contains(t),
+            _ => false,
+        })
+        .collect();
+    targets_in_words(state, viewer, shown.iter())
+}
+
 /// The spell `id`, `index` its place on the stack.
 fn spell(
     state: &GameState,
@@ -150,6 +188,7 @@ fn spell(
         text: None,
         copy,
         targets,
+        about: vec![],
     }
 }
 
@@ -161,6 +200,7 @@ struct AbilityShown<'a> {
     source: ObjectId,
     source_name: &'a str,
     text: Option<String>,
+    about: Vec<StackTargetView>,
 }
 
 /// The short title of an ability of `source` (its name), `None` for one with
@@ -220,6 +260,7 @@ impl AbilityShown<'_> {
             text: self.text,
             copy: false,
             targets,
+            about: self.about,
         }
     }
 }
@@ -251,6 +292,7 @@ fn item(
                 )
                 .unwrap_or_else(|| about_it(!e.target_specs.is_empty(), || short(effect))),
             ),
+            about: event_in_words(state, viewer, &e.roles, *source, &e.targets),
         }
         .view(state, index, targets),
     }
@@ -284,6 +326,7 @@ pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<Stac
                 source: t.source,
                 source_name: &t.source_name,
                 text: Some(trigger_text(t)),
+                about: event_in_words(state, viewer, &t.roles(), t.source, &[]),
             };
             Some(shown.view(state, index, vec![]))
         }
@@ -300,6 +343,7 @@ pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<Stac
                 source: *source,
                 source_name: &state.name_of(*source),
                 text: printed::card_words(state, *source).map(|text| i18n::card_text(&text)),
+                about: vec![],
             };
             Some(shown.view(state, index, vec![]))
         }
@@ -318,6 +362,7 @@ pub(super) fn asking(state: &GameState, viewer: Option<PlayerId>) -> Option<Stac
                 text: printed::words_of(state, &asks)
                     .or_else(|| printed::card_words(state, asks.source))
                     .map(|text| i18n::card_text(&text)),
+                about: vec![],
             };
             Some(shown.view(state, index, targets))
         }

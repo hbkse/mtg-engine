@@ -831,6 +831,8 @@ type StackItemView = {
   copy?: boolean;
   /** The chosen targets (rule 601.2c), in order; an optional one left unchosen isn't listed. */
   targets?: StackTargetView[];
+  /** What else the event was about that a triggered ability triggered on (rule 603.2), the "it" or "that creature" of its text: what tells apart the abilities of one permanent that trigger at the same time. */
+  about?: StackTargetView[];
 };
 
 /** A position to build (rule-bypassing setup): every field optional, with `Scenario::new()`'s defaults (two players, player 0 active in their first main phase of turn 1). */
