@@ -51,6 +51,7 @@ pub mod ids {
     pub const ARCHETYPE_OF_FINALITY: OracleId = OracleId::from_static("eb4e9ce9-1917-46b1-b01c-645f5920ef9c");
     pub const ARCHMAGE_OF_RUNES: OracleId = OracleId::from_static("28045b32-4c1a-40e5-a15d-524d0f8fe6ec");
     pub const ARC_LIGHTNING: OracleId = OracleId::from_static("5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982");
+    pub const ARC_TRAIL: OracleId = OracleId::from_static("f1c26b25-371e-4fbf-a43d-7fd59a364d3a");
     pub const ARENA: OracleId = OracleId::from_static("12326d23-1fb5-4084-a23a-d6e2c90ea36c");
     pub const ARGOTH_SANCTUM_OF_NATURE: OracleId = OracleId::from_static("62648946-1708-48f4-ba40-c057563ab11b");
     pub const ARID_MESA: OracleId = OracleId::from_static("c5acf2a5-40f4-433d-a74d-1cb56c521464");
@@ -232,6 +233,7 @@ pub mod ids {
     pub const DESERTION: OracleId = OracleId::from_static("ee3d1f44-e0ca-4ce9-be76-4b675a115156");
     pub const DESTINED_LEAD: OracleId = OracleId::from_static("7ebde396-6672-491a-a6ce-1de49b12379b");
     pub const DETECTION_TOWER: OracleId = OracleId::from_static("93695c16-c441-492d-af12-b57df9739846");
+    pub const DEWDROP_CURE: OracleId = OracleId::from_static("07634620-a83a-4ca0-8a60-2a21368a2661");
     pub const DIABOLIC_SERVITUDE: OracleId = OracleId::from_static("e275cbfb-3d25-4189-84f0-3162eadc7d65");
     pub const DIAMOND_MARE: OracleId = OracleId::from_static("9a440122-a015-4af2-b270-37f019884458");
     pub const DICTATE_OF_KRUPHIX: OracleId = OracleId::from_static("be74a4c1-d569-4203-b28a-3e2ac6a82990");
@@ -245,6 +247,7 @@ pub mod ids {
     pub const DISCOVER_THE_IMPOSSIBLE: OracleId = OracleId::from_static("1c2a3f13-6bcb-42ad-98f6-642151ad54f1");
     pub const DISENCHANT: OracleId = OracleId::from_static("a7e97fa9-4b72-4548-b854-5be5f18a6f1a");
     pub const DISRUPTION_PROTOCOL: OracleId = OracleId::from_static("4ca3306b-06f7-4a09-b904-f5540d11ddf1");
+    pub const DISSECTION_PRACTICE: OracleId = OracleId::from_static("73905f94-9665-4d82-8927-725d2c4fc4bd");
     pub const DIVINATION: OracleId = OracleId::from_static("273b339c-964b-4a18-8eb5-ceb8abcdfd9e");
     pub const DIVINE_INTERVENTION: OracleId = OracleId::from_static("0158a440-6573-4f12-958b-a5f0cf190d5b");
     pub const DIVINE_RESILIENCE: OracleId = OracleId::from_static("4f6e2e47-34df-4bf3-a546-e06b42840167");
@@ -702,6 +705,7 @@ pub mod ids {
     pub const PREDICTIVE_PREPARATIONS: OracleId = OracleId::from_static("d06a5642-861b-4b0d-9ea5-07046b7e1d37");
     pub const PREORDAIN: OracleId = OracleId::from_static("ac641490-ca14-48d7-8cc4-b69ce984befa");
     pub const PREPARE_FIGHT: OracleId = OracleId::from_static("fed7a6ad-68d8-4923-9ef0-619f73bfd6c2");
+    pub const PREY_UPON: OracleId = OracleId::from_static("b3c12848-528d-4005-878f-4f950a07240a");
     pub const PRIDEFUL_PARENT: OracleId = OracleId::from_static("a90d1d35-6d67-43b3-8256-b0318b3a4b07");
     pub const PRIMALCRUX: OracleId = OracleId::from_static("8fa6e2fb-3b92-466a-a2cd-b1e5e9a4bf23");
     pub const PRIMAL_CLAY: OracleId = OracleId::from_static("dccf2ca8-8c87-41c9-8373-351859396d05");
@@ -1231,6 +1235,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("068b3692-411b-44d4-a7e9-005262760cfc", include_str!("cards/sacrifice.json")),
     ("07180afc-5c63-42e0-907b-0ed52f777165", include_str!("cards/sideswipe.json")),
     ("07617648-6490-4719-acec-7705671f7e01", include_str!("cards/proteges_awakening.json")),
+    ("07634620-a83a-4ca0-8a60-2a21368a2661", include_str!("cards/dewdrop_cure.json")),
     ("078def07-ae5d-4591-8db6-d156834aab97", include_str!("cards/etali_primal_storm.json")),
     ("087f9ad7-e74f-40e2-8102-1ed2925d0418", include_str!("cards/rest_in_peace.json")),
     ("08c7db90-c0cf-4482-b7ee-bb033e5996d2", include_str!("cards/colossal_dreadmaw.json")),
@@ -1675,6 +1680,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("7240037f-ddea-425e-9824-866e2bb0dc84", include_str!("cards/teferi_timeless_voyager.json")),
     ("730e39e6-c61d-48b5-8827-bfd952bf1be7", include_str!("cards/omniscience.json")),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", include_str!("cards/godless_shrine.json")),
+    ("73905f94-9665-4d82-8927-725d2c4fc4bd", include_str!("cards/dissection_practice.json")),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", include_str!("cards/boros_guildgate.json")),
     ("749683c9-8cc0-4e8e-8d90-adda5e5f4e93", include_str!("cards/hidetsugus_second_rite.json")),
     ("74a7d880-5a49-412b-af4d-0b4cdb8453ee", include_str!("cards/redirect.json")),
@@ -1928,6 +1934,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", include_str!("cards/island.json")),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", include_str!("cards/forest.json")),
     ("b3b00911-ece7-4484-bc36-f211ce72b6cc", include_str!("cards/stifle.json")),
+    ("b3c12848-528d-4005-878f-4f950a07240a", include_str!("cards/prey_upon.json")),
     ("b4ee6843-bb79-4665-9763-83f656863dc5", include_str!("cards/stab.json")),
     ("b5479c97-df19-49c7-b305-7a0336fd1cb3", include_str!("cards/sublime_archangel.json")),
     ("b548578c-4910-402c-8e78-498924e0a9be", include_str!("cards/consumed_by_greed.json")),
@@ -2204,6 +2211,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd", include_str!("cards/road_ruin.json")),
     ("f1993767-1d07-49c8-b8dc-04ec9840a999", include_str!("cards/long_rivers_pull.json")),
     ("f1ba56e3-3d09-4610-88e7-8681b5736105", include_str!("cards/combust.json")),
+    ("f1c26b25-371e-4fbf-a43d-7fd59a364d3a", include_str!("cards/arc_trail.json")),
     ("f1d8e9a6-1903-4be5-8609-1009a463f393", include_str!("cards/anthem_of_champions.json")),
     ("f1eb489d-104c-4801-b6d2-3f1a7ee73a75", include_str!("cards/mechtitan_core.json")),
     ("f2074c37-6e76-4460-9666-010c7f38ae66", include_str!("cards/karplusan_strider.json")),
@@ -2418,6 +2426,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Arahbo, the First Fang", "dfec65a0-6fb6-463d-aa62-e84a427db217"),
     ("Arbor Adherent", "9640225a-8f31-495f-b9de-53ed348ff24b"),
     ("Arc Lightning", "5acc8b39-3c3e-4012-8cfd-ac3c2c4ca982"),
+    ("Arc Trail", "f1c26b25-371e-4fbf-a43d-7fd59a364d3a"),
     ("Arcane Epiphany", "fe1556cc-32d0-4e51-bb15-f3fce669a5e1"),
     ("Archangel", "9971697b-2acc-4bc2-a44e-074d03a51df7"),
     ("Archangel of Tithes", "ff5caed4-0276-476d-8fae-edae2536df7f"),
@@ -2626,6 +2635,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Destined", "7ebde396-6672-491a-a6ce-1de49b12379b"),
     ("Destined // Lead", "7ebde396-6672-491a-a6ce-1de49b12379b"),
     ("Detection Tower", "93695c16-c441-492d-af12-b57df9739846"),
+    ("Dewdrop Cure", "07634620-a83a-4ca0-8a60-2a21368a2661"),
     ("Diabolic Servitude", "e275cbfb-3d25-4189-84f0-3162eadc7d65"),
     ("Diamond Mare", "9a440122-a015-4af2-b270-37f019884458"),
     ("Dictate of Kruphix", "be74a4c1-d569-4203-b28a-3e2ac6a82990"),
@@ -2640,6 +2650,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Discover the Impossible", "1c2a3f13-6bcb-42ad-98f6-642151ad54f1"),
     ("Disenchant", "a7e97fa9-4b72-4548-b854-5be5f18a6f1a"),
     ("Disruption Protocol", "4ca3306b-06f7-4a09-b904-f5540d11ddf1"),
+    ("Dissection Practice", "73905f94-9665-4d82-8927-725d2c4fc4bd"),
     ("Divination", "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"),
     ("Divine Intervention", "0158a440-6573-4f12-958b-a5f0cf190d5b"),
     ("Divine Resilience", "4f6e2e47-34df-4bf3-a546-e06b42840167"),
@@ -3151,6 +3162,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Preordain", "ac641490-ca14-48d7-8cc4-b69ce984befa"),
     ("Prepare", "fed7a6ad-68d8-4923-9ef0-619f73bfd6c2"),
     ("Prepare // Fight", "fed7a6ad-68d8-4923-9ef0-619f73bfd6c2"),
+    ("Prey Upon", "b3c12848-528d-4005-878f-4f950a07240a"),
     ("Prideful Parent", "a90d1d35-6d67-43b3-8256-b0318b3a4b07"),
     ("Primal Clay", "dccf2ca8-8c87-41c9-8373-351859396d05"),
     ("Primal Plasma", "540c5225-845e-4498-baae-0fbb836c1f38"),
@@ -3633,6 +3645,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("068b3692-411b-44d4-a7e9-005262760cfc", "As an additional cost to cast this spell, sacrifice a creature.\nAdd an amount of {B} equal to the sacrificed creature's mana value."),
     ("07180afc-5c63-42e0-907b-0ed52f777165", "You may change any targets of target Arcane spell."),
     ("07617648-6490-4719-acec-7705671f7e01", "Empower Jace 6. (Put six loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with \"[−1]: Surveil 1\" and \"[−3]: Draw a card.\")\nDraw a card."),
+    ("07634620-a83a-4ca0-8a60-2a21368a2661", "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nReturn up to two target creature cards each with mana value 2 or less from your graveyard to the battlefield. If the gift was promised, instead return up to three target creature cards each with mana value 2 or less from your graveyard to the battlefield."),
     ("078def07-ae5d-4591-8db6-d156834aab97", "Whenever Etali attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs."),
     ("079c46cc-feb0-4998-8593-c8b739afdb82", ""),
     ("087f9ad7-e74f-40e2-8102-1ed2925d0418", "When this enchantment enters, exile all graveyards.\nIf a card or token would be put into a graveyard from anywhere, exile it instead."),
@@ -4120,6 +4133,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("7240037f-ddea-425e-9824-866e2bb0dc84", "+1: Draw a card.\n−3: Put target creature on top of its owner's library.\n−8: Each creature target opponent controls phases out. Until the end of your next turn, they can't phase in. (Treat them and anything attached to them as though they don't exist.)"),
     ("730e39e6-c61d-48b5-8827-bfd952bf1be7", "You may cast spells from your hand without paying their mana costs."),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "({T}: Add {W} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."),
+    ("73905f94-9665-4d82-8927-725d2c4fc4bd", "Target opponent loses 1 life and you gain 1 life.\nUp to one target creature gets +1/+1 until end of turn.\nUp to one target creature gets -1/-1 until end of turn."),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "This land enters tapped.\n{T}: Add {R} or {W}."),
     ("749683c9-8cc0-4e8e-8d90-adda5e5f4e93", "If target player has exactly 10 life, Hidetsugu's Second Rite deals 10 damage to that player."),
     ("74a7d880-5a49-412b-af4d-0b4cdb8453ee", "You may choose new targets for target spell."),
@@ -4395,6 +4409,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("b2c6aa39-2d2a-459c-a555-fb48ba993373", "({T}: Add {U}.)"),
     ("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6", "({T}: Add {G}.)"),
     ("b3b00911-ece7-4484-bc36-f211ce72b6cc", "Counter target activated or triggered ability. (Mana abilities can't be targeted.)"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"),
     ("b3dc62be-b52c-4259-a285-abdf611649a7", "Flying, trample\nAt the beginning of your upkeep, sacrifice another creature. If you can't, this creature deals 6 damage to you."),
     ("b4ee6843-bb79-4665-9763-83f656863dc5", "Target creature gets -2/-2 until end of turn."),
     ("b5479c97-df19-49c7-b305-7a0336fd1cb3", "Flying\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nOther creatures you control have exalted. (If a creature has multiple instances of exalted, each triggers separately.)"),
@@ -4695,6 +4710,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd", "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n//\nAftermath (Cast this spell only from your graveyard. Then exile it.)\nRuin deals damage to target creature equal to the number of lands you control."),
     ("f1993767-1d07-49c8-b8dc-04ec9840a999", "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nCounter target creature spell. If the gift was promised, instead counter target spell."),
     ("f1ba56e3-3d09-4610-88e7-8681b5736105", "This spell can't be countered.\nCombust deals 5 damage to target white or blue creature. The damage can't be prevented."),
+    ("f1c26b25-371e-4fbf-a43d-7fd59a364d3a", "Arc Trail deals 2 damage to any target and 1 damage to any other target."),
     ("f1d8e9a6-1903-4be5-8609-1009a463f393", "Creatures you control get +1/+1."),
     ("f1eb489d-104c-4801-b6d2-3f1a7ee73a75", "{5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control.\nCrew 2"),
     ("f2074c37-6e76-4460-9666-010c7f38ae66", "This creature can't be the target of blue or black spells."),
@@ -4887,6 +4903,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("068b3692-411b-44d4-a7e9-005262760cfc", "sum", "126"),
     ("07180afc-5c63-42e0-907b-0ed52f777165", "chk", "187"),
     ("07617648-6490-4719-acec-7705671f7e01", "fra", "37"),
+    ("07634620-a83a-4ca0-8a60-2a21368a2661", "blb", "10"),
     ("078def07-ae5d-4591-8db6-d156834aab97", "afc", "126"),
     ("078def07-ae5d-4591-8db6-d156834aab97", "blc", "196"),
     ("078def07-ae5d-4591-8db6-d156834aab97", "c20", "151"),
@@ -6658,6 +6675,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "sld", "128"),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "trk", "285"),
     ("73864fcc-1bde-4bc0-831e-2b93e546e417", "unf", "282"),
+    ("73905f94-9665-4d82-8927-725d2c4fc4bd", "sos", "79"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c13", "280"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c15", "280"),
     ("73c423b7-cab8-4e69-8070-9edbf96a6c2c", "c17", "240"),
@@ -8042,6 +8060,13 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("b3b00911-ece7-4484-bc36-f211ce72b6cc", "mb2", "173"),
     ("b3b00911-ece7-4484-bc36-f211ce72b6cc", "scg", "52"),
     ("b3b00911-ece7-4484-bc36-f211ce72b6cc", "sld", "1787"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "aer", "120"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "cn2", "191"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "emn", "166"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "grn", "143"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "isd", "200"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "j22", "710"),
+    ("b3c12848-528d-4005-878f-4f950a07240a", "m13", "181"),
     ("b4ee6843-bb79-4665-9763-83f656863dc5", "fdn", "71"),
     ("b5479c97-df19-49c7-b305-7a0336fd1cb3", "m13", "36"),
     ("b5479c97-df19-49c7-b305-7a0336fd1cb3", "sld", "1381"),
@@ -9140,6 +9165,8 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("f1993767-1d07-49c8-b8dc-04ec9840a999", "blb", "58"),
     ("f1ba56e3-3d09-4610-88e7-8681b5736105", "m11", "130"),
     ("f1ba56e3-3d09-4610-88e7-8681b5736105", "m12", "128"),
+    ("f1c26b25-371e-4fbf-a43d-7fd59a364d3a", "pc2", "39"),
+    ("f1c26b25-371e-4fbf-a43d-7fd59a364d3a", "som", "81"),
     ("f1d8e9a6-1903-4be5-8609-1009a463f393", "fdn", "116"),
     ("f1eb489d-104c-4801-b6d2-3f1a7ee73a75", "neo", "249"),
     ("f1eb489d-104c-4801-b6d2-3f1a7ee73a75", "sld", "1965"),

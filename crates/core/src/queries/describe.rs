@@ -1752,6 +1752,12 @@ pub fn describe_spec_prompt(
     }
 }
 
+/// What `spec` targets, however many and whatever the others are ("creature
+/// you control" for "up to two other target creatures you control").
+pub(super) fn what_it_targets(spec: &TargetSpec) -> String {
+    target_filter_phrase(&spec.filter, false).1
+}
+
 /// [`describe_spec`], or with `prompt` what [`describe_spec_prompt`] asks
 /// for, with that count and that total to divide.
 fn spec_phrase(

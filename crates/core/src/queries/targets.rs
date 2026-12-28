@@ -111,6 +111,11 @@ pub struct TargetQuery {
     /// (`TargetOptions::divide_paid_with`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub paid_with: Vec<ObjectId>,
+    /// Rules 601.2b-c: the creature type named for "choose a creature type"
+    /// (`AdditionalCost::CreatureType`), chosen before the targets, which
+    /// may have to be of it; none, not chosen yet: a target may be of any.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub creature_type: Option<String>,
     /// Rule 702.33c: how many times its multikicker cost will be paid
     /// (`AdditionalCost::Kicker { times }`), which its number of targets may
     /// count ("another target for each time this spell was kicked").
@@ -254,6 +259,11 @@ impl TargetQuery {
         self
     }
 
+    pub fn creature_type(mut self, creature_type: Option<String>) -> TargetQuery {
+        self.creature_type = creature_type;
+        self
+    }
+
     pub fn chosen(mut self, chosen: Vec<Target>) -> TargetQuery {
         self.chosen = chosen;
         self
@@ -271,6 +281,14 @@ pub struct TargetOptions {
     /// announced) and "any target" as "a target".
     #[serde(default)]
     pub prompt: String,
+    /// Rule 115.3: which of the text's targets it is, where another is asked
+    /// for in the same words: the sentence that's about it ("Up to one
+    /// target creature gets -1/-1 until end of turn."), with its place where
+    /// that names several ("Second target: Arc Trail deals 2 damage to any
+    /// target and 1 damage to any other target."). `None` too when the text
+    /// doesn't tell.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub which: Option<String>,
     /// The answer that chooses none, when choosing none is allowed: "No
     /// target" (rule 601.2c: an optional target) or "No targets" (any
     /// number).
@@ -578,7 +596,10 @@ pub fn target_options(
     let state = match source {
         Some(id)
             if ability.is_none()
-                && (x.is_some() || query.times_kicked > 0 || !query.repeated.is_empty()) =>
+                && (x.is_some()
+                    || query.times_kicked > 0
+                    || !query.repeated.is_empty()
+                    || query.creature_type.is_some()) =>
         {
             let mut s = match x {
                 Some(x) => with_x_announced(state, id, x),
@@ -587,6 +608,10 @@ pub fn target_options(
             if let Some(spell) = s.object_mut(id) {
                 spell.costs_paid.times_kicked = query.times_kicked;
                 spell.costs_paid.repeatable = query.repeated.clone();
+                // Rules 601.2b-c: "of the creature type of your choice".
+                if query.creature_type.is_some() {
+                    spell.chosen_creature_type = query.creature_type.clone();
+                }
             }
             paid = s;
             &paid
@@ -683,6 +708,20 @@ pub fn target_options(
         for spec in &mut specs {
             if let TargetFilter::Object(filter) = &mut spec.filter {
                 filter.fix_x(x);
+            }
+        }
+    }
+    // Rules 601.2b-c: the creature type isn't chosen yet: any may be.
+    if let (Some(id), None, None) = (src, ability, &query.creature_type)
+        && state.object(id).is_some_and(|o| {
+            crate::engine::casting::asks_creature_type(&o.card, query.optional_cost)
+        })
+    {
+        let of_the_type =
+            crate::target::Predicate::Source(crate::target::SourceRelation::ChosenType);
+        for spec in &mut specs {
+            if let TargetFilter::Object(filter) = &mut spec.filter {
+                *filter = filter.clone().without(&of_the_type);
             }
         }
     }
@@ -861,6 +900,7 @@ pub fn target_options(
             TargetOptions {
                 description,
                 prompt,
+                which: None,
                 none_label,
                 limit_label,
                 warning,
@@ -881,6 +921,7 @@ pub fn target_options(
             }
         })
         .collect();
+    say_which(state, query, src, &specs, &mut options);
     // Triggered abilities and new targets aren't affected.
     if source.is_some() {
         require_targets(state, player, &query.chosen, &mut options);
@@ -889,6 +930,102 @@ pub fn target_options(
         targets_for_flash(state, player, id, card, query, &mut options);
     }
     Ok(options)
+}
+
+/// Rule 115.3: fills in `TargetOptions::which` when two targets are asked for
+/// in the same words.
+fn say_which(
+    state: &GameState,
+    query: &TargetQuery,
+    src: Option<ObjectId>,
+    specs: &[TargetSpec],
+    options: &mut [TargetOptions],
+) {
+    if crate::i18n::wordless() {
+        return;
+    }
+    let what: Vec<String> = specs.iter().map(super::describe::what_it_targets).collect();
+    // Only what's asked for in the same words needs it.
+    if !(0..what.len()).any(|i| what[..i].contains(&what[i])) {
+        return;
+    }
+    // Each "target" of the text takes the next of `specs`, or as many as it
+    // says ("two target creatures"); when they don't pair up so, there's
+    // nothing to say.
+    let said = super::printed::targets_said(&words_of_query(state, query, src));
+    let mut of: Vec<usize> = vec![];
+    for (k, one) in said.iter().enumerate() {
+        let Some(spec) = specs.get(of.len()) else {
+            return;
+        };
+        let several = spec.max_count.is_some() || spec.any_number || spec.divided_total().is_some();
+        let takes = if several { 1 } else { one.count };
+        let next = of.len()..of.len() + takes;
+        let fits = |i: usize| match specs.get(i).map(|spec| &spec.filter) {
+            Some(TargetFilter::AnyTarget) => true,
+            Some(_) => one.may_be(&what[i]),
+            None => false,
+        };
+        if !next.clone().all(fits) {
+            return;
+        }
+        of.extend(next.map(|_| k));
+    }
+    let apart = |i: usize| (0..i).any(|j| of[i] != of[j] && what[i] == what[j]);
+    if of.len() != options.len() || !(0..of.len()).any(apart) {
+        return;
+    }
+    for (option, k) in options.iter_mut().zip(of) {
+        let text = crate::i18n::card_text(&said[k].text);
+        option.which = Some(match said[k].place {
+            Some(place) => tr!("targets-which-of", place = place, text = text),
+            None => text,
+        });
+    }
+}
+
+/// The printed words that name the targets `query` asks for: its chosen
+/// modes', the ability's, or the card's.
+fn words_of_query(state: &GameState, query: &TargetQuery, src: Option<ObjectId>) -> Vec<String> {
+    let modes: Vec<usize> = query.mode.into_iter().chain(query.modes.clone()).collect();
+    let chosen = |labels: Vec<String>| -> Vec<String> {
+        modes
+            .iter()
+            .filter_map(|m| labels.get(*m).cloned())
+            .collect()
+    };
+    let Some(id) = query.source else {
+        return match &state.pending {
+            Some(Decision::TriggerTargets { spell: None, .. }) => {
+                state.pending_triggers.first().and_then(|t| {
+                    super::printed::ability(t.text.as_deref(), t.created_by.as_deref(), true)
+                })
+            }
+            Some(Decision::TriggerTargets { .. }) => {
+                src.and_then(|id| super::printed::card_words(state, id))
+            }
+            _ => None,
+        }
+        .into_iter()
+        .collect();
+    };
+    if let Some(i) = query.ability {
+        let Some(form) = activated_form_of(state, id, state.ability_list(id).get(i)) else {
+            return vec![];
+        };
+        if !modes.is_empty() {
+            let text = form.text.as_deref();
+            return chosen(super::abilities::mode_labels(state, id, text, &form.modes));
+        }
+        return form.text.into_iter().collect();
+    }
+    if !modes.is_empty() {
+        let spell = state.object(id).and_then(|o| o.card.spell_ability());
+        return spell.map_or(vec![], |s| {
+            chosen(super::abilities::mode_labels(state, id, None, &s.modes))
+        });
+    }
+    super::printed::card_words(state, id).into_iter().collect()
 }
 
 /// Whether the target is still in the game, to be shown.

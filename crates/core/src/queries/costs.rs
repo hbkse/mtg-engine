@@ -274,6 +274,11 @@ pub struct CostChoice {
     /// is under every key). `candidates` is every one of any type.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub by_creature_type: BTreeMap<String, Vec<ObjectId>>,
+    /// For `CreatureType` (rules 601.2b, 205.3m): the types there are to
+    /// choose from, those of what the player sees in the game first. Where another cost's `by_creature_type` lists some, only
+    /// those can pay that one too.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub creature_types: Vec<String>,
     /// For `CollectEvidence` (rule 701.59a): the total mana value N the
     /// named candidates must reach. For `ExileAny` with a total mana value
     /// requirement, that total (202.3; "with total mana value X": exactly
@@ -345,6 +350,7 @@ impl CostChoice {
             max: None,
             x_values: vec![],
             by_creature_type: BTreeMap::new(),
+            creature_types: vec![],
             mana_value: None,
             life: None,
             options: vec![],
@@ -712,6 +718,30 @@ pub fn cost_choices_with_x(
     out.into_iter().map(|(c, _)| c.labelled(state)).collect()
 }
 
+/// Rule 205.3m: the creature types `player` may choose from, those of what
+/// they see on the battlefield, in graveyards and in their hand first.
+fn creature_types_to_choose(state: &GameState, player: PlayerId) -> Vec<String> {
+    let there: BTreeSet<String> = state
+        .permanents()
+        .map(|o| o.id)
+        .chain(
+            state
+                .players
+                .iter()
+                .flat_map(|p| p.graveyard.iter().copied()),
+        )
+        .chain(state.player(player).hand.iter().copied())
+        .filter_map(|o| state.characteristics_arc(o))
+        .flat_map(|c| c.subtypes.clone())
+        .collect();
+    let mut types: Vec<String> = crate::subtypes::CREATURE_TYPES
+        .iter()
+        .map(|t| t.to_string())
+        .collect();
+    types.sort_by_cached_key(|t| (!there.contains(t), t.clone()));
+    types
+}
+
 /// The choices `costs` ask for as they read now, each with whether its
 /// cost names X.
 fn listed_cost_choices(
@@ -812,7 +842,11 @@ fn listed_cost_choices(
                 choice
             }
             // Rule 601.2b: "choose a creature type".
-            Cost::ChooseCreatureType => CostChoice::new(K::CreatureType, tr!("cost-choice-choose-creature-type")),
+            Cost::ChooseCreatureType => {
+                let mut choice = CostChoice::new(K::CreatureType, tr!("cost-choice-choose-creature-type"));
+                choice.creature_types = creature_types_to_choose(state, player);
+                choice
+            }
             Cost::SacrificeMatching(f) => {
                 CostChoice::new(K::Sacrifice, tr!("cost-choice-sacrifice", what = describe_filter_a(f)))
                     .count(1)
@@ -1868,7 +1902,7 @@ pub(crate) fn first_payment(
             K::Choose if choice.candidates.is_empty() => return None,
             K::Choose => additional.push(AdditionalCost::Choose(choice.candidates[0])),
             // Rule 601.2b: a creature type one of the player's own
-            // creatures or creature cards in hand has.
+            // creatures or creature cards in hand has; else any will do.
             K::CreatureType => {
                 let mine = state
                     .player(player)
@@ -1880,7 +1914,8 @@ pub(crate) fn first_payment(
                     .filter_map(|o| state.characteristics(o))
                     .flat_map(|c| c.subtypes)
                     .find(|t| crate::subtypes::creature_type_named(t).is_some());
-                additional.push(AdditionalCost::CreatureType(named?));
+                let named = named.unwrap_or_else(|| crate::subtypes::CREATURE_TYPES[0].to_string());
+                additional.push(AdditionalCost::CreatureType(named));
             }
             K::Blight if choice.candidates.is_empty() => return None,
             K::Blight => additional.push(AdditionalCost::Blight(choice.candidates[0])),

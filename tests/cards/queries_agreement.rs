@@ -913,6 +913,13 @@ fn client_cast(s: &GameState, card: CardToPlay, way: &CastWay) -> Result<GameSta
         additional.extend(paying);
     }
     let cast = |additional: &[AdditionalCost]| {
+        // Rules 601.2b-c: the targets may have to be of the type chosen.
+        let query = query
+            .clone()
+            .creature_type(additional.iter().find_map(|c| match c {
+                AdditionalCost::CreatureType(t) => Some(t.clone()),
+                _ => None,
+            }));
         first_accepted(s, &query, |targets| {
             let mut action = GameAction::cast(P0, card)
                 .targets(targets)
@@ -935,9 +942,26 @@ fn client_cast(s: &GameState, card: CardToPlay, way: &CastWay) -> Result<GameSta
             action.build()
         })
     };
+    // Rules 601.2b / 601.2f: "sacrifice any number of ..." may be what makes
+    // it cheap enough: as many as there are, when the fewest won't do.
+    let the_most = || -> Vec<AdditionalCost> {
+        let any = info
+            .costs
+            .iter()
+            .filter(|c| c.kind == CostChoiceKind::SacrificeAny);
+        any.flat_map(|c| c.candidates.iter().take(c.max.unwrap_or(usize::MAX)))
+            .map(|id| AdditionalCost::Sacrifice(*id))
+            .filter(|cost| !additional.contains(cost))
+            .chain(additional.iter().cloned())
+            .collect()
+    };
+    let cheaper = |refused| match the_most() {
+        more if more.len() > additional.len() => cast(&more).map_err(|_| refused),
+        _ => Err(refused),
+    };
     // Rule 601.3c: when it can't be cast now as it is, the player takes the
     // offer to pay more for casting it as though it had flash.
-    cast(&additional).or_else(|refused| {
+    cast(&additional).or_else(cheaper).or_else(|refused| {
         if info.flash_surcharge.is_none() {
             return Err(refused);
         }

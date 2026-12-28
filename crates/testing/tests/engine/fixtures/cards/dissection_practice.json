@@ -1,0 +1,140 @@
+{
+  "oracle_id": "73905f94-9665-4d82-8927-725d2c4fc4bd",
+  "name": "Dissection Practice",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Instant"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Player": "Opponent"
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Sequence": [
+            {
+              "LoseLife": {
+                "player": {
+                  "Target": 0
+                },
+                "amount": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "GainLife": {
+                "player": "Controller",
+                "amount": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Pump": {
+                "what": {
+                  "Target": 1
+                },
+                "power": {
+                  "Fixed": 1
+                },
+                "toughness": {
+                  "Fixed": 1
+                }
+              }
+            },
+            {
+              "Pump": {
+                "what": {
+                  "Target": 2
+                },
+                "power": {
+                  "Fixed": -1
+                },
+                "toughness": {
+                  "Fixed": -1
+                }
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

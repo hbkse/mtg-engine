@@ -299,3 +299,105 @@ fn the_second_target_goes_with_the_first() {
         assert!(queries::cast_action(&none.0, none.1, false, None).is_none());
     }
 }
+
+/// Rule 115.3: where a text says "target" twice of the same things, each
+/// question says which one it asks for.
+#[test]
+fn targets_asked_for_in_the_same_words_are_told_apart() {
+    let which = |name: &str| -> Vec<Option<String>> {
+        let s = Scenario::new().hand(P0, &named_all(&[name])).build();
+        queries::target_options(&s, P0, &TargetQuery::spell(in_hand(&s, name)))
+            .unwrap()
+            .into_iter()
+            .map(|o| o.which)
+            .collect()
+    };
+    let said = |texts: &[&str]| -> Vec<Option<String>> {
+        texts.iter().map(|t| Some(t.to_string())).collect()
+    };
+    assert_eq!(
+        which("Dissection Practice"),
+        said(&[
+            "Target opponent loses 1 life and you gain 1 life.",
+            "Up to one target creature gets +1/+1 until end of turn.",
+            "Up to one target creature gets -1/-1 until end of turn.",
+        ])
+    );
+    let trail = "Arc Trail deals 2 damage to any target and 1 damage to any other target.";
+    assert_eq!(
+        which("Arc Trail"),
+        said(&[
+            &format!("First target: {trail}"),
+            &format!("Second target: {trail}"),
+        ])
+    );
+    // One target, or two of different things.
+    assert_eq!(which("Shock"), [None]);
+    assert_eq!(which("Prey Upon"), [None, None]);
+    // Both of "up to two target creature cards", whatever else the text says
+    // about more of them.
+    assert_eq!(which("Dewdrop Cure"), [None, None]);
+}
+
+/// Rules 601.2b-c: a spell whose cost names a creature type lists the types,
+/// and its targets are of the type chosen; before that, of any.
+#[test]
+fn targets_of_the_type_chosen_for_the_cost() {
+    let snare = CardDefinition::sorcery(OracleId::new("test-snare"), "Snare", "{0}")
+        .with_ability(Ability::AdditionalCost(Cost::ChooseCreatureType))
+        .spell(
+            vec![TargetSpec::object(ObjectFilter::creature().chosen_type())],
+            Effect::ReturnToHand(Objects::EachTarget),
+        );
+    let s = Scenario::new()
+        .card_in_hand(P0, snare)
+        .battlefield(P0, &named_all(&["Grizzly Bears", "Hill Giant"]))
+        .build();
+    let id = s.find_in_hand_named(P0, "Snare").unwrap();
+    let costs = queries::cast_info(&s, id, false).unwrap().costs;
+    assert_eq!(costs[0].kind, queries::CostChoiceKind::CreatureType);
+    let types = &costs[0].creature_types;
+    assert_eq!(types[..3], ["Bear", "Giant", "Advisor"]);
+    assert_eq!(types.iter().filter(|t| *t == "Bear").count(), 1);
+    let legal = |chosen: Option<&str>| -> Vec<Target> {
+        let query = TargetQuery::spell(id).creature_type(chosen.map(String::from));
+        let options = queries::target_options(&s, P0, &query).unwrap();
+        options[0].legal.clone()
+    };
+    let giant = Target::Object(on_battlefield(&s, "Hill Giant"));
+    assert_eq!(legal(None).len(), 2);
+    assert_eq!(legal(Some("Giant")), [giant]);
+    assert!(legal(Some("Elf")).is_empty());
+    let chosen = GameAction::cast(P0, id)
+        .targets(vec![giant])
+        .payment(Payment {
+            additional: vec![AdditionalCost::CreatureType("Giant".into())],
+            ..Payment::default()
+        })
+        .build();
+    assert!(apply(&s, chosen, &ApplyFlags::default()).is_ok());
+}
+
+/// Rule 601.2b: any creature type may be named, whatever creatures there
+/// are, so a spell that asks for one can be cast without any.
+#[test]
+fn a_spell_naming_a_creature_type_is_castable_without_creatures() {
+    let caller = CardDefinition::creature(
+        OracleId::new("test-caller"),
+        "Caller",
+        "{0}",
+        &["Human"],
+        1,
+        1,
+    )
+    .with_ability(Ability::AdditionalCost(Cost::ChooseCreatureType));
+    let sorcery = CardDefinition::sorcery(OracleId::new("test-named"), "Named", "{0}")
+        .with_ability(Ability::AdditionalCost(Cost::ChooseCreatureType))
+        .spell(vec![], Effect::gain_life(1));
+    for card in [caller, sorcery] {
+        let s = Scenario::new().card_in_hand(P0, card).build();
+        let cards = queries::playable_cards(&s, P0).cards;
+        assert_eq!(cards.len(), 1);
+        assert!(apply(&s, cards[0].action.clone(), &ApplyFlags::default()).is_ok());
+    }
+}

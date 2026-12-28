@@ -1,0 +1,157 @@
+{
+  "oracle_id": "07634620-a83a-4ca0-8a60-2a21368a2661",
+  "name": "Dewdrop Cure",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "White"
+      }
+    ]
+  },
+  "colors": [
+    "White"
+  ],
+  "supertypes": [],
+  "types": [
+    "Sorcery"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Gift": {
+        "gift": "Card",
+        "effect": {
+          "DrawCards": {
+            "player": "GiftRecipient",
+            "count": {
+              "Fixed": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "Spell": {
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "ManaValue": {
+                      "min": null,
+                      "max": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "ManaValue": {
+                      "min": null,
+                      "max": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "gift": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          },
+          {
+            "filter": {
+              "Object": {
+                "zone": "Graveyard",
+                "all": [
+                  {
+                    "Controller": "You"
+                  },
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "ManaValue": {
+                      "min": null,
+                      "max": 2
+                    }
+                  }
+                ]
+              }
+            },
+            "optional": true,
+            "different_controller_from": null,
+            "any_number": true,
+            "separate_word": true,
+            "gift": true,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false,
+            "max_count": {
+              "Fixed": 3
+            }
+          }
+        ],
+        "effect": {
+          "PutOntoBattlefield": {
+            "what": "EachTarget",
+            "owner_controls": false,
+            "tapped": false
+          }
+        },
+        "modes": [],
+        "choose": 0,
+        "same_mode_repeatable": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

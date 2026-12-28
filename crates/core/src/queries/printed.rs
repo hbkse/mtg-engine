@@ -563,6 +563,72 @@ fn mana_ability_line(line: &str) -> Option<&str> {
     (says("add") || says("adds") || says("double") && says("mana")).then_some(line)
 }
 
+/// One "target" of a text that has something chosen (rule 115.3).
+pub(super) struct Said {
+    /// The sentence it's in.
+    pub text: String,
+    /// Which one of that sentence it is, from 1, when that has several.
+    pub place: Option<usize>,
+    /// How many it asks for, when it says a number: "up to two target
+    /// creatures".
+    pub count: usize,
+    /// The word after it, singular ("creature"); empty after "any target".
+    what: String,
+}
+
+impl Said {
+    /// Whether what it asks for may be `what` ("creature you control").
+    pub fn may_be(&self, what: &str) -> bool {
+        let words = Sentence::new(what, false).words;
+        words.split_whitespace().any(|w| singular(w) == self.what)
+    }
+}
+
+fn singular(word: &str) -> &str {
+    word.strip_suffix('s').unwrap_or(word)
+}
+
+/// Every "target" of `texts` that has something chosen, in order.
+pub(super) fn targets_said(texts: &[String]) -> Vec<Said> {
+    let mut out = vec![];
+    for sentence in texts.iter().flat_map(|text| sentences(text)) {
+        if sentence.reminder {
+            continue;
+        }
+        let words: Vec<&str> = sentence.words.split_whitespace().collect();
+        let word = |i: Option<usize>| i.and_then(|i| words.get(i)).copied().unwrap_or_default();
+        let chosen: Vec<usize> = (0..words.len())
+            .filter(|i| {
+                matches!(words[*i], "target" | "targets")
+                    // One that's a target already, or a word about them.
+                    && !matches!(
+                        word(i.checked_sub(1)),
+                        "that" | "the" | "each" | "those" | "a" | "new" | "single"
+                    )
+            })
+            .collect();
+        for (n, &i) in chosen.iter().enumerate() {
+            let before = (0..i).rev().find(|j| !matches!(words[*j], "other"));
+            let count = match word(before) {
+                "two" => 2,
+                "three" => 3,
+                "four" => 4,
+                "five" => 5,
+                _ => 1,
+            };
+            let any = matches!(word(i.checked_sub(1)), "any") || word(before) == "any";
+            let after = if any { "" } else { word(Some(i + 1)) };
+            out.push(Said {
+                text: without_label(sentence.text.trim_start_matches("+ ")),
+                place: (chosen.len() > 1).then_some(n + 1),
+                count,
+                what: singular(after).to_string(),
+            });
+        }
+    }
+    out
+}
+
 /// The spell or ability whose instructions ask the pending decision (rule
 /// 608.2).
 pub(crate) fn what_asks(state: &GameState) -> Option<Cow<'_, Resolving>> {

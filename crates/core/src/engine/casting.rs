@@ -5413,6 +5413,16 @@ fn cast_from(
     })
 }
 
+/// Rule 601.2b: whether casting `def` asks for "a creature type" as part of
+/// its cost, its optional additional cost paid or not.
+pub(crate) fn asks_creature_type(def: &CardDefinition, optional_cost: bool) -> bool {
+    def.abilities.iter().any(|a| match a {
+        Ability::AdditionalCost(Cost::ChooseCreatureType) => true,
+        Ability::OptionalAdditionalCost(Cost::ChooseCreatureType) => optional_cost,
+        _ => false,
+    })
+}
+
 /// Rule 601.2b: the creature type the payment names for the spell's
 /// "choose a creature type" cost (`Cost::ChooseCreatureType`, printed or,
 /// when it's paid, optional), checked: one is needed exactly when the cost
@@ -5422,11 +5432,7 @@ fn chosen_creature_type_for_cost(
     payment: &Payment,
     optional_cost: bool,
 ) -> Result<Option<String>, InvalidAction> {
-    let asks = def.abilities.iter().any(|a| match a {
-        Ability::AdditionalCost(Cost::ChooseCreatureType) => true,
-        Ability::OptionalAdditionalCost(Cost::ChooseCreatureType) => optional_cost,
-        _ => false,
-    });
+    let asks = asks_creature_type(def, optional_cost);
     let named: Vec<&String> = payment
         .additional
         .iter()

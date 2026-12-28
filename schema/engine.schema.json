@@ -6831,7 +6831,7 @@
             "string",
             "null"
           ],
-          "description": "A printed alternative cost (`AlternativeCost::Printed`) that is mana\nalone; one with other parts (\"exile a blue card from your hand\") is\namong `keyword_costs`, with what they ask for."
+          "description": "A printed alternative cost (`AlternativeCost::Printed`) that is mana\nalone; one with other parts (\"exile a blue card from your hand\") is\namong `keyword_costs`, with what they ask for. Only while its\ncondition holds (rule 118.9: \"if you've cast another spell this\nturn\")."
         },
         "alternative_mana_from": {
           "type": [
@@ -10942,6 +10942,13 @@
             }
           },
           "description": "Rule 601.2b: for a cost naming \"that type\" of a creature type chosen\nwith the costs (`CreatureType`, Celestial Reunion's \"choose a\ncreature type and behold two creatures of that type\"): the\ncandidates for each type some candidate has (a changeling, 702.73a,\nis under every key). `candidates` is every one of any type."
+        },
+        "creature_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For `CreatureType` (rules 601.2b, 205.3m): the types there are to\nchoose from, those of what the player sees in the game first. Where another cost's `by_creature_type` lists some, only\nthose can pay that one too."
         },
         "mana_value": {
           "type": [
@@ -54434,6 +54441,13 @@
           "description": "What choosing it asks, for a prompt: \"Choose \" and the description,\nwith the number of targets filled in once it's known (rule 601.2c:\n\"up to 2 target creatures\"; \"X\" while it's the X still to be\nannounced) and \"any target\" as \"a target\".",
           "default": ""
         },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Rule 115.3: which of the text's targets it is, where another is asked\nfor in the same words: the sentence that's about it (\"Up to one\ntarget creature gets -1/-1 until end of turn.\"), with its place where\nthat names several (\"Second target: Arc Trail deals 2 damage to any\ntarget and 1 damage to any other target.\"). `None` too when the text\ndoesn't tell."
+        },
         "none_label": {
           "type": [
             "string",
@@ -54700,6 +54714,13 @@
             "$ref": "#/$defs/ObjectId"
           },
           "description": "Rules 601.2d / 602.2b: what the ability's cost will unattach\n(`AdditionalCost::Unattach`), for a total divided that reads it\n(`TargetOptions::divide_paid_with`)."
+        },
+        "creature_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Rules 601.2b-c: the creature type named for \"choose a creature type\"\n(`AdditionalCost::CreatureType`), chosen before the targets, which\nmay have to be of it; none, not chosen yet: a target may be of any."
         },
         "times_kicked": {
           "type": "integer",

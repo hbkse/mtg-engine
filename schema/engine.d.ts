@@ -237,6 +237,8 @@ type TargetQuery = {
   chosen?: Target[];
   /** Rules 601.2d / 602.2b: what the ability's cost will unattach (`AdditionalCost::Unattach`), for a total divided that reads it (`TargetOptions::divide_paid_with`). */
   paid_with?: ObjectId[];
+  /** Rules 601.2b-c: the creature type named for "choose a creature type" (`AdditionalCost::CreatureType`), chosen before the targets, which may have to be of it; none, not chosen yet: a target may be of any. */
+  creature_type?: string | null;
   /** Rule 702.33c: how many times its multikicker cost will be paid (`AdditionalCost::Kicker { times }`), which its number of targets may count ("another target for each time this spell was kicked"). */
   times_kicked?: u32;
   /** Rule 118.8: how many times each additional cost that may be paid any number of times will be, by its position in `CastInfo::repeatable` (`AdditionalCost::Repeatable`), counted by its number of targets too. */
@@ -250,6 +252,8 @@ type TargetOptions = {
   description: string;
   /** What choosing it asks, for a prompt: "Choose " and the description, with the number of targets filled in once it's known (rule 601.2c: "up to 2 target creatures"; "X" while it's the X still to be announced) and "any target" as "a target". */
   prompt?: string;
+  /** Rule 115.3: which of the text's targets it is, where another is asked for in the same words: the sentence that's about it ("Up to one target creature gets -1/-1 until end of turn."), with its place where that names several ("Second target: Arc Trail deals 2 damage to any target and 1 damage to any other target."). */
+  which?: string | null;
   /** The answer that chooses none, when choosing none is allowed: "No target" (rule 601.2c: an optional target) or "No targets" (any number). */
   none_label?: string | null;
   /** Rule 601.2d: "at most 2 targets" for a total divided among up to N targets, "exactly 2 targets" for one divided among exactly N. */
@@ -520,6 +524,8 @@ type CostChoice = {
   x_values?: u32[];
   /** Rule 601.2b: for a cost naming "that type" of a creature type chosen with the costs (`CreatureType`, Celestial Reunion's "choose a creature type and behold two creatures of that type"): the candidates for each type some candidate has (a changeling, 702.73a, is under every key). */
   by_creature_type?: { [key: string]: ObjectId[] };
+  /** For `CreatureType` (rules 601.2b, 205.3m): the types there are to choose from, those of what the player sees in the game first. */
+  creature_types?: string[];
   /** For `CollectEvidence` (rule 701.59a): the total mana value N the named candidates must reach. */
   mana_value?: u32 | null;
   /** For `DiscardOrLife`: the life paid instead of discarding (rule 119.4). */

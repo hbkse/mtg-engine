@@ -279,6 +279,15 @@ targets-prompt-distribute = Distribute { $target }
 # "Any target" in a prompt to choose one.
 targets-a-target = a target
 targets-none-one = No target
+# Which of several targets asked for in the same words it is, by its place in the sentence of the card, $text, that names them.
+targets-which-of = { $place ->
+    [1] First
+    [2] Second
+    [3] Third
+    [4] Fourth
+    [5] Fifth
+   *[other] Number { $place }
+} target: { $text }
 targets-none-several = No targets
 # Rule 601.2d: a total divided among up to $count targets.
 targets-at-most = at most { $count } { $count ->

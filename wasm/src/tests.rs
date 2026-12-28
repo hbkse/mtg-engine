@@ -217,6 +217,7 @@ fn target_options_read_their_arguments() {
         None,
         None,
         None,
+        None,
     ));
     assert_eq!(with_x[0]["divide_total"], 3, "{with_x}");
     let bad = value(&target_options(
@@ -227,6 +228,7 @@ fn target_options_read_their_arguments() {
         None,
         None,
         Some("[".into()),
+        None,
         None,
         None,
         None,
@@ -286,6 +288,7 @@ fn target_options_read_their_arguments() {
             None,
             None,
             splice,
+            None,
             None,
             None,
             None,

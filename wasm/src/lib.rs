@@ -422,7 +422,8 @@ pub fn view_for(state: &str, player: u8) -> String {
 /// any number of times are, for a number of targets that counts them;
 /// `mutating`: cast for its mutate cost (rule 702.140a), targeting the
 /// creature it will merge with; `paid_with` (a JSON array): what the
-/// ability's cost will unattach (`TargetQuery` documents each).
+/// ability's cost will unattach; `creature_type`: the one named for "choose
+/// a creature type" (`TargetQuery` documents each).
 #[wasm_bindgen]
 #[allow(clippy::too_many_arguments)]
 pub fn target_options(
@@ -453,6 +454,7 @@ pub fn target_options(
     repeated: Option<String>,
     mutating: Option<bool>,
     paid_with: Option<String>,
+    creature_type: Option<String>,
 ) -> String {
     on_state(state, |state| {
         let query = TargetQuery {
@@ -482,6 +484,7 @@ pub fn target_options(
                 Some(text) => parse(text, "paid_with")?,
                 None => vec![],
             },
+            creature_type,
             outside,
             splice: match splice.as_deref() {
                 Some(text) => parse(text, "splice")?,
@@ -664,7 +667,9 @@ pub fn mana_choice(state: &str, action: &str) -> String {
 /// `queries::mana_view`: the mana in `player`'s pool, in its order.
 #[wasm_bindgen]
 pub fn mana_view(state: &str, player: u8) -> String {
-    on_state(state, |state| Ok(queries::mana_view(state, PlayerId(player))))
+    on_state(state, |state| {
+        Ok(queries::mana_view(state, PlayerId(player)))
+    })
 }
 
 /// `queries::life_payable`: how many symbols of the cost `action` pays may
