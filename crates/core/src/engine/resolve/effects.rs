@@ -3,8 +3,8 @@
 
 use super::context::{
     amount, cards_to_move, condition_holds_with, first_object, follow_target, looked_cards,
-    matching, moved, object_ids, objects, per_instructed_player, per_player, players,
-    searched_libraries,
+    matching, moved, object_ids, objects, objects_as_known, per_instructed_player, per_player,
+    players, searched_libraries,
 };
 use super::{Progress, leave_stack, take_spell_off_stack};
 use crate::ability::{Ability, CausedAction, Instead, ProposedEvent, StaticAbility};
@@ -3508,7 +3508,7 @@ fn damage_recipients(
         // or was when it last was attacking: a player or planeswalker
         // only, never a battle.
         DamageTo::WhatItAttacks(creature) => {
-            let attacking = object_ids(s, ctx, creature)
+            let attacking = objects_as_known(s, ctx, creature)
                 .first()
                 .and_then(|id| s.last_known_object(*id))
                 .and_then(|o| o.attacking);
@@ -7276,7 +7276,7 @@ pub(super) fn step(
         Effect::PutItsCounters { from, on } => {
             // Rule 122.8: not a move: the same number of each kind the
             // first object had as it last existed goes on the others.
-            let Some(src) = object_ids(s, ctx, from).first().copied() else {
+            let Some(src) = objects_as_known(s, ctx, from).first().copied() else {
                 return Progress::Continue;
             };
             let counters: Vec<(CounterKind, u32)> = s
@@ -11336,7 +11336,7 @@ pub(super) fn step(
         // Rules 702.49c / 508.4 / 508.4a.
         Effect::PutIntoCombatAttackingAs { what, like } => {
             s.entering_attacking = None;
-            let target = object_ids(s, ctx, like)
+            let target = objects_as_known(s, ctx, like)
                 .first()
                 .and_then(|id| s.last_known_object(*id))
                 .and_then(|o| o.attacking);
@@ -11449,7 +11449,7 @@ pub(super) fn step(
             }
         }
         Effect::EntersWithCountersOf { what, of } => {
-            let had: Vec<(crate::object::CounterKind, u32)> = object_ids(s, ctx, of)
+            let had: Vec<(crate::object::CounterKind, u32)> = objects_as_known(s, ctx, of)
                 .first()
                 .and_then(|id| {
                     s.object(*id)
@@ -11575,7 +11575,7 @@ pub(super) fn step(
                 return Progress::Continue;
             }
             // Rule 701.50b: last known information says who controlled it.
-            let mut conniving: Vec<(ObjectId, PlayerId)> = object_ids(s, ctx, what)
+            let mut conniving: Vec<(ObjectId, PlayerId)> = objects_as_known(s, ctx, what)
                 .into_iter()
                 .filter_map(|id| s.last_known_object(id).map(|o| (id, o.controller)))
                 .collect();
@@ -11654,7 +11654,7 @@ pub(super) fn step(
         }
         Effect::Explore { what } => {
             // Rule 701.44c: last known information says who controlled it.
-            let exploring: Vec<(ObjectId, PlayerId)> = object_ids(s, ctx, what)
+            let exploring: Vec<(ObjectId, PlayerId)> = objects_as_known(s, ctx, what)
                 .into_iter()
                 .filter_map(|id| s.last_known_object(id).map(|o| (id, o.controller)))
                 .collect();
@@ -13838,7 +13838,7 @@ fn entering_attacking(
             None
         }
         Effect::PutIntoCombatAttackingAs { what, like } if them(what) => Some(
-            object_ids(s, ctx, like)
+            objects_as_known(s, ctx, like)
                 .first()
                 .and_then(|id| s.last_known_object(*id))
                 .and_then(|o| o.attacking)?,

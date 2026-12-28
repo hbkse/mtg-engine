@@ -1049,3 +1049,106 @@ fn tokens_created_together_by_name() {
     assert_eq!(sizes("Page Token"), [4]);
     assert_eq!(s.player(P0).life, 25, "five in all");
 }
+
+/// A token copy of the `card` in the scenario, dead to a Lightning Bolt cast
+/// once `trigger` has put an ability of it on the stack.
+fn dead_token_copy(
+    scenario: Scenario,
+    card: &OracleId,
+    trigger: impl Fn(&GameState, ObjectId) -> GameState,
+) -> GameState {
+    let s = scenario
+        .battlefield(P0, &[BEAR_CUB])
+        .hand(P0, &[RITE_OF_REPLICATION, LIGHTNING_BOLT])
+        .library(P0, &[FOREST, FOREST])
+        .mana(P0, ManaType::Blue, 4)
+        .battlefield(P0, &[MOUNTAIN])
+        .build();
+    let original = s.find_on_battlefield(P0, card).unwrap();
+    let s = cast(
+        &s,
+        P0,
+        &RITE_OF_REPLICATION,
+        vec![Target::Object(original)],
+        Payment::from_pool(),
+    );
+    let s = resolve_top(&s);
+    let token = s.find_all_on_battlefield(P0, card)[1];
+    let s = trigger(&s, token);
+    let mountain = s.find_all_on_battlefield(P0, &MOUNTAIN);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &LIGHTNING_BOLT,
+        vec![Target::Object(token)],
+        Payment::tap(&mountain),
+    ));
+    assert!(s.object(token).is_none(), "nothing is left of the token");
+    s
+}
+
+/// Rules 111.7 / 608.2h: "its counters" are those a token had as it died.
+#[test]
+fn a_dead_tokens_counters_go_on_another_creature() {
+    let pupil = Scenario::new().battlefield(P0, &[STAR_PUPIL]).counters(
+        P0,
+        &STAR_PUPIL,
+        CounterKind::PlusOnePlusOne,
+        1,
+    );
+    let s = dead_token_copy(pupil, &STAR_PUPIL, |s, _| s.clone());
+    let bear = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(bear)]));
+
+    let counters = s
+        .object(bear)
+        .unwrap()
+        .counter(&CounterKind::PlusOnePlusOne);
+    assert_eq!(counters, 1);
+}
+
+/// Rules 111.7 / 701.44c: a token that died before its ability resolved
+/// still explores: the land on top goes to its controller's hand.
+#[test]
+fn a_dead_token_still_explores() {
+    let walker = Scenario::new().battlefield(P0, &[MERFOLK_BRANCHWALKER]);
+    let s = dead_token_copy(walker, &MERFOLK_BRANCHWALKER, |s, _| s.clone());
+
+    let s = resolve_top(&s);
+
+    assert!(s.find_in_hand(P0, &FOREST).is_some());
+}
+
+/// Rules 111.7 / 701.50b: and it still connives: the only card its controller
+/// has, the land drawn, is discarded.
+#[test]
+fn a_dead_token_still_connives() {
+    let informant = Scenario::new().battlefield(P0, &[RAFFINES_INFORMANT]);
+    let s = dead_token_copy(informant, &RAFFINES_INFORMANT, |s, _| s.clone());
+
+    let s = resolve_top(&s);
+
+    assert!(s.find_in_graveyard(P0, &FOREST).is_some());
+}
+
+/// Rules 111.7 / 508.1b: "the player it's attacking" is the one a token was
+/// attacking as it died.
+#[test]
+fn a_dead_token_still_burns_the_player_it_attacked() {
+    let id = OracleId::new("test-burns-what-it-attacks");
+    let spitter = CardDefinition::creature(id.clone(), "Test Spitter", "{R}", &["Lizard"], 1, 1)
+        .with_ability(Ability::Keyword(Keyword::Haste))
+        .with_ability(Ability::when_attacks(Effect::DealDamage {
+            from: Objects::This,
+            to: DamageTo::WhatItAttacks(Objects::This),
+            amount: Amount::Fixed(1),
+        }));
+    let s = dead_token_copy(Scenario::new().permanent(P0, spitter), &id, |s, token| {
+        attack(&to_declare_attackers(s), P0, &[token], P1)
+    });
+
+    let s = resolve_top(&s);
+
+    assert_eq!(s.player(P1).life, 19);
+}

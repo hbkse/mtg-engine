@@ -2774,6 +2774,21 @@ pub(crate) fn object_ids(s: &GameState, ctx: &ResolutionContext, what: &Objects)
         .collect()
 }
 
+/// The objects a reference names, to ask how they are or how they last were
+/// (rules 113.7a / 608.2h): "this" is named even where nothing is left of it
+/// (a token that died, rule 111.7), which [`object_ids`] leaves out, as
+/// nothing can be done to it any more.
+pub(super) fn objects_as_known(
+    s: &GameState,
+    ctx: &ResolutionContext,
+    what: &Objects,
+) -> Vec<ObjectId> {
+    if matches!(what, Objects::This) && this_now(s, ctx).is_none() {
+        return vec![ctx.source];
+    }
+    object_ids(s, ctx, what)
+}
+
 /// The objects an instruction moves to another zone. Rule 713.8c: where it
 /// finds the card a melded permanent became ("return it to the
 /// battlefield"), it finds both and does the same to each. Only what moves
