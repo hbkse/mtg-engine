@@ -96,6 +96,52 @@ fn usable_elsewhere_lists_cards_with_what_lets_them_be_used() {
 }
 
 #[test]
+fn opponent_blocks_lists_the_blocks_to_declare() {
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &cards_named(&["Grizzly Bears", "Wind Drake"]))
+        .battlefield(P1, &cards_named(&["Hill Giant"]))
+        .build();
+    assert_eq!(
+        value(&opponent_blocks(&json(&s)))["error"],
+        "no blockers to declare"
+    );
+    let id = |player, name| s.find_on_battlefield(player, &card(name)).unwrap().0;
+    let (bears, drake, giant) = (
+        id(P0, "Grizzly Bears"),
+        id(P0, "Wind Drake"),
+        id(P1, "Hill Giant"),
+    );
+    let act = |state: &str, action: serde_json::Value| apply(state, &action.to_string(), "{}");
+    let at_you = serde_json::json!({ "Player": 1 });
+    let mut state = act(
+        &json(&s),
+        serde_json::json!({ "DeclareAttackers": { "player": 0, "attackers": [
+            { "attacker": bears, "target": at_you }, { "attacker": drake, "target": at_you },
+        ] } }),
+    );
+    for player in [0, 1] {
+        state = act(
+            &state,
+            serde_json::json!({ "PassPriority": { "player": player } }),
+        );
+    }
+    let blocks = value(&opponent_blocks(&state));
+    assert_eq!(
+        blocks,
+        serde_json::json!([{ "blocker": giant, "attacker": bears }])
+    );
+    let blocked = act(
+        &state,
+        serde_json::json!({ "DeclareBlockers": { "player": 1, "blockers": blocks } }),
+    );
+    assert_eq!(
+        value(&blocked)["objects"][bears.to_string()]["blocked"],
+        true
+    );
+}
+
+#[test]
 fn a_scenario_sets_the_turns_each_player_has_taken() {
     let spec = serde_json::json!({ "turns_taken": [[0, 3], [1, 2]] });
     let state: GameState = serde_json::from_str(&scenario(&spec.to_string())).expect("a state");

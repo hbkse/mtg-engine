@@ -1,5 +1,6 @@
 //! Combat: what each creature may attack, for a client building a
-//! `GameAction::DeclareAttackers` (rules 508.1a-c), and which creatures
+//! `GameAction::DeclareAttackers` (rules 508.1a-c), and block, for a
+//! `GameAction::DeclareBlockers` (509.1a-b); and which creatures
 //! each may enlist (702.154a, an optional cost to attack, 508.1g); and
 //! which of the chosen attackers can be declared a band (702.22c).
 
@@ -43,6 +44,13 @@ pub struct AttackOption {
     /// `None` when it can't be exerted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exert_labels: Option<ExertLabels>,
+}
+
+/// One creature that may block, with the attackers it could (rules 509.1a-b).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct BlockOption {
+    pub blocker: ObjectId,
+    pub attackers: Vec<ObjectId>,
 }
 
 /// An attacker's "you may exert this creature as it attacks" in words (rule
@@ -153,6 +161,29 @@ pub fn declaration_costs(
     crate::engine::combat::declaration_other_costs(state, action)
         .into_iter()
         .flat_map(|(creature, costs)| super::cost_choices(state, player, creature, &costs))
+        .collect()
+}
+
+/// Rules 509.1a-b: the creatures `player` controls that could block now, each
+/// with the attackers it could: whatever else blocks, no declaration has it
+/// block another. What depends on the declaration as a whole (menace,
+/// 702.111b; requirements, 509.1c; costs, 509.1d) is checked by `apply`.
+pub fn block_options(state: &GameState, player: PlayerId) -> Vec<BlockOption> {
+    let _layers = state.layer_session();
+    let attackers = crate::engine::combat::attackers_of(state, player);
+    let could_be_blocked = |blocker: ObjectId| -> Vec<ObjectId> {
+        let could =
+            |a: &ObjectId| crate::engine::combat::check_block(state, player, blocker, *a).is_ok();
+        attackers.iter().copied().filter(could).collect()
+    };
+    state
+        .creatures_controlled_by(player)
+        .into_iter()
+        .map(|blocker| BlockOption {
+            blocker,
+            attackers: could_be_blocked(blocker),
+        })
+        .filter(|option| !option.attackers.is_empty())
         .collect()
 }
 

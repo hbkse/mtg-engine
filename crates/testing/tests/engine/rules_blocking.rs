@@ -36,6 +36,50 @@ fn to_blockers(s: &GameState, attackers: &[ObjectId]) -> GameState {
     })
 }
 
+/// Rules 509.1a-b: who could block whom, whatever else blocks: not a tapped
+/// creature, nor one without flying or reach a flyer. Menace (702.111b) asks
+/// for a second blocker, which there may be; each could be one of them.
+#[test]
+fn block_options_are_the_blocks_each_creature_could_make() {
+    let creature = |name: &str, keywords: &[Keyword]| {
+        CardDefinition::creature(
+            OracleId::new(format!("test-{name}")),
+            name,
+            "{1}",
+            &[],
+            2,
+            2,
+        )
+        .with_keywords(keywords)
+    };
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .permanent(P0, creature("Flyer", &[Keyword::Flying]))
+        .permanent(P0, creature("Menacer", &[Keyword::Menace]))
+        .permanent(P0, creature("Stays Home", &[]))
+        .permanent(P1, creature("Walker", &[]))
+        .permanent(P1, creature("Archer", &[Keyword::Reach]))
+        .battlefield_tapped(P1, &[BEAR_CUB])
+        .build();
+    let named = |player, name| s.find_on_battlefield_named(player, name).unwrap();
+    let (flyer, menacer) = (named(P0, "Flyer"), named(P0, "Menacer"));
+    let before = queries::block_options(&s, P1);
+    assert_eq!(before, vec![], "nothing attacks yet");
+    let s = to_blockers(&s, &[flyer, menacer]);
+    let option = |blocker, attackers: &[ObjectId]| queries::BlockOption {
+        blocker,
+        attackers: attackers.to_vec(),
+    };
+    assert_eq!(
+        queries::block_options(&s, P1),
+        vec![
+            option(named(P1, "Walker"), &[menacer]),
+            option(named(P1, "Archer"), &[flyer, menacer]),
+        ]
+    );
+    assert_eq!(queries::block_options(&s, P0), vec![]);
+}
+
 /// P0 attacks with two Bear Cubs, one enchanted with Lure; P1 has two
 /// Bear Cubs and a tapped one.
 fn lure_attack() -> (GameState, ObjectId, ObjectId, Vec<ObjectId>) {

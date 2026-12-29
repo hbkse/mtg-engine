@@ -704,6 +704,18 @@ pub fn attack_options(state: &str, player: u8) -> String {
     })
 }
 
+/// `mtg_engine_solver::blocking::opponent_blocks`: how the opponent of a
+/// puzzle (player 1) blocks by a fixed policy, when `state` asks them to
+/// declare blockers: a list of `BlockDeclaration`, to declare in a
+/// `DeclareBlockers` (rule 509.1).
+#[wasm_bindgen]
+pub fn opponent_blocks(state: &str) -> String {
+    on_state(state, |state| {
+        mtg_engine_solver::blocking::opponent_blocks(state)
+            .ok_or_else(|| "no blockers to declare".to_string())
+    })
+}
+
 /// `queries::band_options`: which attackers of `action` (a JSON
 /// `DeclareAttackers` being put together) can attack in a band with those
 /// in `chosen` (a JSON list of object ids), or `null`.

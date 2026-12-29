@@ -25,15 +25,17 @@ pub const NAMES: [&str; 17] = [
 static NANOS: [AtomicU64; 17] = [const { AtomicU64::new(0) }; 17];
 static COUNTS: [AtomicU64; 17] = [const { AtomicU64::new(0) }; 17];
 
-pub struct Timer(usize, Instant);
+/// `None` on wasm, which has no clock.
+pub struct Timer(usize, Option<Instant>);
 
 pub fn time(i: usize) -> Timer {
-    Timer(i, Instant::now())
+    Timer(i, (!cfg!(target_arch = "wasm32")).then(Instant::now))
 }
 
 impl Drop for Timer {
     fn drop(&mut self) {
-        NANOS[self.0].fetch_add(self.1.elapsed().as_nanos() as u64, Ordering::Relaxed);
+        let Some(started) = self.1 else { return };
+        NANOS[self.0].fetch_add(started.elapsed().as_nanos() as u64, Ordering::Relaxed);
         COUNTS[self.0].fetch_add(1, Ordering::Relaxed);
     }
 }

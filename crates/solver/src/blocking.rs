@@ -1,5 +1,6 @@
-//! How the opponent blocks: a fixed policy, step by step as the client
-//! plays it, so the solver faces exactly what the player faces.
+//! How the opponent blocks: a fixed policy, the same for the solver and for
+//! a client that plays against it (`opponent_blocks` in `wasm/`), so the
+//! solver faces exactly what the player faces.
 //!
 //! Every legal way to block is tried (each untapped creature blocks one
 //! attacker or stays back), and combat is played out with the engine with
@@ -20,18 +21,18 @@
 //! still win.
 
 use mtg_engine_core::action::{BlockDeclaration, DamageAssignment, Payment};
-use mtg_engine_core::card::CardType;
 use mtg_engine_core::player::PlayerStatus;
+use mtg_engine_core::queries::BlockOption;
 use mtg_engine_core::state::Decision;
 use mtg_engine_core::target::Target;
 use mtg_engine_core::turn::Step;
-use mtg_engine_core::{GameAction, GameState, ObjectId, queries};
+use mtg_engine_core::{GameAction, GameState, InvalidAction, ObjectId, queries};
 
 use crate::play::apply;
 
 use crate::play::{OPP, YOU, flags};
 
-/// At most this many ways to block are compared (as the client does).
+/// At most this many ways to block are compared.
 pub const MAX_OPTIONS: usize = 4096;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -42,35 +43,15 @@ struct Score {
     blockers: usize,
 }
 
-/// The opponent's blocks for the attack in progress (`state` asks them to
-/// declare blockers).
+/// The opponent's best blocks for the attack in progress (`state` asks them
+/// to declare blockers).
 pub fn choose_blocks(state: &GameState) -> Vec<BlockDeclaration> {
-    let attackers: Vec<ObjectId> = state
-        .battlefield
-        .iter()
-        .copied()
-        .filter(|id| state.object(*id).is_some_and(|o| o.attacking.is_some()))
-        .collect();
-    let view = queries::board_view(state);
-    let blockers: Vec<ObjectId> = state
-        .battlefield
-        .iter()
-        .copied()
-        .filter(|id| {
-            state.object(*id).is_some_and(|o| {
-                o.controller == OPP
-                    && !o.tapped
-                    && view
-                        .get(&id.0)
-                        .is_some_and(|v| v.types.contains(&CardType::Creature))
-            })
-        })
-        .collect();
-    if attackers.is_empty() || blockers.is_empty() {
+    let could = queries::block_options(state, OPP);
+    if could.is_empty() {
         return vec![];
     }
     let mut best: Option<(Vec<BlockDeclaration>, Score)> = None;
-    for blocks in options(&blockers, &attackers) {
+    for blocks in options(&could) {
         if let Some(score) = evaluate(state, &blocks)
             && best.as_ref().is_none_or(|(_, b)| better(&score, b))
         {
@@ -80,58 +61,62 @@ pub fn choose_blocks(state: &GameState) -> Vec<BlockDeclaration> {
     best.map(|(b, _)| b).unwrap_or_default()
 }
 
-/// The opponent's answer to a `DeclareBlockers` decision of theirs (rule
-/// 509.1).
-pub fn opponent_declares_blocks(state: &GameState) -> Result<GameState, String> {
+/// The opponent's answer to the `DeclareBlockers` decision `state` asks of
+/// them (rule 509.1), `None` when it asks no such thing. Blocks another
+/// player chose for their creatures, with a cost to block (509.1d-f), they
+/// pay for or refuse, whichever is better by the policy (refusing, among
+/// equals); when an effect has them choose another player's blocks, none.
+pub fn opponent_blocks(state: &GameState) -> Option<Vec<BlockDeclaration>> {
     let Some(Decision::DeclareBlockers {
         player,
         defending,
         proposed,
     }) = &state.pending
     else {
-        return Err("no blockers to declare".into());
+        return None;
     };
     if !proposed.is_empty() {
         let pay = evaluate(state, proposed);
         let refuse = evaluate(state, &[]);
-        let chosen = match (pay, refuse) {
+        return Some(match (pay, refuse) {
             (Some(p), Some(r)) if better(&p, &r) => proposed.clone(),
             (Some(_), None) => proposed.clone(),
             _ => vec![],
-        };
-        return declare_blocks(state, &chosen);
+        });
     }
-    if defending.unwrap_or(*player) != OPP {
-        return declare_blocks(state, &[]);
-    }
-    declare_blocks(state, &choose_blocks(state))
+    Some(if defending.unwrap_or(*player) == OPP {
+        choose_blocks(state)
+    } else {
+        vec![]
+    })
+}
+
+/// `state` once the opponent declared their blocks ([`opponent_blocks`]).
+pub fn opponent_declares_blocks(state: &GameState) -> Result<GameState, String> {
+    let blocks = opponent_blocks(state).ok_or("no blockers to declare")?;
+    declare_blocks(state, &blocks)
 }
 
 /// Every assignment of blockers to attackers (or to nothing), fewest blocks
-/// first, in the client's order: the n-th option reads n in base
-/// (attackers + 1), the first blocker the lowest digit (0: no block); a
-/// stable sort by the number of blocks keeps that order among equals.
-fn options(blockers: &[ObjectId], attackers: &[ObjectId]) -> Vec<Vec<BlockDeclaration>> {
-    let choices = attackers.len() + 1;
-    let mut total: usize = 1;
-    for _ in blockers {
-        total = total.saturating_mul(choices);
-        if total >= MAX_OPTIONS {
-            total = MAX_OPTIONS;
-            break;
-        }
-    }
-    let total = total.min(MAX_OPTIONS);
+/// first: the n-th option reads n as a number whose digits are the blockers'
+/// choices, the first blocker's the lowest (0: no block, then the attackers
+/// it could block in order); a stable sort by the number of blocks keeps
+/// that order among equals.
+fn options(could: &[BlockOption]) -> Vec<Vec<BlockDeclaration>> {
+    let ways = could.iter().fold(1usize, |ways, option| {
+        ways.saturating_mul(option.attackers.len() + 1)
+    });
+    let total = ways.min(MAX_OPTIONS);
     let mut out: Vec<Vec<BlockDeclaration>> = Vec::with_capacity(total);
     for n in 0..total {
         let mut blocks = vec![];
         let mut rest = n;
-        for &blocker in blockers {
-            let pick = rest % choices;
-            rest /= choices;
+        for BlockOption { blocker, attackers } in could {
+            let pick = rest % (attackers.len() + 1);
+            rest /= attackers.len() + 1;
             if pick > 0 {
                 blocks.push(BlockDeclaration {
-                    blocker,
+                    blocker: *blocker,
                     attacker: attackers[pick - 1],
                 });
             }
@@ -169,6 +154,8 @@ pub fn declare_blocks(state: &GameState, blocks: &[BlockDeclaration]) -> Result<
     };
     match apply(state, action.clone(), &flags()) {
         Ok(s) => Ok(s),
+        // Not for want of a payment: no way to pay would help.
+        Err(e @ InvalidAction::IllegalBlocker { .. }) => Err(e.to_string()),
         Err(e) if blocks.is_empty() => Err(e.to_string()),
         Err(_) => {
             let paid = queries::auto_payment(state, &action)?;
@@ -229,6 +216,9 @@ fn finish_combat(state: GameState) -> GameState {
                 }
             }
             Some(_) => break,
+            // The damage is dealt and nothing waits: passing would only end
+            // combat.
+            None if s.turn.step == Step::CombatDamage && s.stack.is_empty() => break,
             None if s.priority == Some(YOU) => GameAction::pass(YOU),
             None => break,
         };
@@ -244,8 +234,8 @@ fn finish_combat(state: GameState) -> GameState {
 /// creature's as usual ([`usual_assignment`]); one they assign for the
 /// other player (banding, 702.22j-k) all to one of the creatures it fights,
 /// so that as little as possible dies: one that survives it, or else the
-/// one with the least power, the first of those alike. As the
-/// client does it.
+/// one with the least power, the first of those alike. As a client fills it
+/// in for the player.
 pub fn sensible_assignment(s: &GameState, decision: &Decision) -> Vec<DamageAssignment> {
     let Decision::AssignCombatDamage {
         player,

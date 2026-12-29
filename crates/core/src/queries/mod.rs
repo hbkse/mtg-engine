@@ -117,8 +117,8 @@ pub use casting::{
 };
 pub(crate) use casting::{casts, only_a_land};
 pub use combat::{
-    AttackOption, BandOptions, EnlistLabels, ExertLabels, attack_options, band_options,
-    declaration_costs,
+    AttackOption, BandOptions, BlockOption, EnlistLabels, ExertLabels, attack_options,
+    band_options, block_options, declaration_costs,
 };
 pub use costs::{CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x};
 pub use decisions::{choice_labels, choice_order, pending_description, pending_description_for};

@@ -2445,11 +2445,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mtg-engine-solver"
+version = "0.1.0"
+dependencies = [
+ "mtg-engine-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mtg-engine-wasm"
 version = "0.1.0"
 dependencies = [
  "mtg-engine-cards",
  "mtg-engine-core",
+ "mtg-engine-solver",
  "serde",
  "serde_json",
  "wasm-bindgen",

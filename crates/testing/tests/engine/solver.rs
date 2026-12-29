@@ -8,7 +8,7 @@ use crate::common::*;
 use mtg_engine::lookups::{Kinds, Lookups};
 use mtg_engine::queries::TargetQuery;
 use mtg_engine::*;
-use mtg_engine_solver::blocking::sensible_assignment;
+use mtg_engine_solver::blocking::{opponent_blocks, sensible_assignment};
 use mtg_engine_solver::describe::describe;
 use mtg_engine_solver::play::{Outcome, outcome, settle};
 use mtg_engine_solver::position::Position;
@@ -1005,6 +1005,32 @@ fn a_hunt_finds_a_win_far_from_the_first_lines() {
         };
         assert_eq!(cards.len(), 1, "{cards:?}");
     }
+}
+
+/// Rule 509.1b: only blocks that could be made count toward the most the
+/// opponent compares, so the one creature that can block the attacker does,
+/// however many beside it can't.
+#[test]
+fn the_opponent_blocks_with_the_only_creature_that_can() {
+    let s = (0..14)
+        .fold(Scenario::new(), |s, _| {
+            s.permanent(P1, body("walker", 1, 1))
+        })
+        .permanent(P1, body("archer", 1, 3).with_keywords(&[Keyword::Reach]))
+        .permanent(P0, body("flyer", 2, 1).with_keywords(&[Keyword::Flying]))
+        .step(Step::DeclareAttackers)
+        .build();
+    assert_eq!(opponent_blocks(&s), None, "nothing asks for blocks");
+    let (flyer, archer) = (named(&s, P0, "flyer"), named(&s, P1, "archer"));
+    let s = attack(&s, P0, &[flyer], P1);
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::DeclareBlockers { .. }))
+    });
+    let block = BlockDeclaration {
+        blocker: archer,
+        attacker: flyer,
+    };
+    assert_eq!(opponent_blocks(&s), Some(vec![block]));
 }
 
 /// A caller that goes through the positions itself, and starts over as the

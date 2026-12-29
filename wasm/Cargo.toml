@@ -19,6 +19,8 @@ every-card = []
 # The engine without compiled cards: the cards are embedded as data
 # (build.rs) and installed in the registry at startup (`src/catalog.rs`).
 mtg_engine = { package = "mtg-engine-core", path = "../crates/core" }
+# How the opponent of a puzzle blocks (`opponent_blocks`).
+mtg-engine-solver = { path = "../crates/solver" }
 wasm-bindgen = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
