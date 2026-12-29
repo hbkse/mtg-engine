@@ -683,6 +683,17 @@ pub fn life_payable(state: &str, action: &str) -> String {
     })
 }
 
+/// `queries::modes_to_choose`: how many modes the modal spell `action` casts
+/// chooses, with the costs it names so far, and the words that ask for them;
+/// `null` for any other action.
+#[wasm_bindgen]
+pub fn modes_to_choose(state: &str, action: &str) -> String {
+    on_state(state, |state| {
+        let action: GameAction = parse(action, "action")?;
+        Ok(queries::modes_to_choose(state, &action))
+    })
+}
+
 /// `queries::attack_options`: the creatures `player` could declare as
 /// attackers now, each with what it may attack (players, planeswalkers,
 /// battles).

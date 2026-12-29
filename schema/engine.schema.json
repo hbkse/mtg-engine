@@ -50,6 +50,16 @@
             "$ref": "#/$defs/UsableElsewhere"
           }
         },
+        "modes_to_choose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModesToChoose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "life_payable": {
           "anyOf": [
             {
@@ -39212,6 +39222,33 @@
         "key"
       ],
       "description": "A message to keep and render when shown (a log entry, why an action was\nrefused): its id in the catalog and its values."
+    },
+    "ModesToChoose": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "The fewest."
+        },
+        "max": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "The most."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "The words that ask for them (\"Choose 1 to 3\")."
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "prompt"
+      ],
+      "description": "How many modes a spell being cast chooses (`modes_to_choose`)."
     },
     "MulliganState": {
       "type": "object",

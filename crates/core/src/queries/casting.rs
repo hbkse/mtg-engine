@@ -2582,6 +2582,75 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
     Ok(info)
 }
 
+/// How many modes a spell being cast chooses (`modes_to_choose`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct ModesToChoose {
+    /// The fewest.
+    pub min: u32,
+    /// The most.
+    pub max: u32,
+    /// The words that ask for them ("Choose 1 to 3").
+    pub prompt: String,
+}
+
+/// Rule 700.2d: how many modes the modal spell `action` casts chooses, with
+/// the X, additional and optional costs it names so far; its modes and
+/// targets may still be missing. "Choose one. If [condition], choose [N]
+/// instead" (`CastInfo::more_modes`) is settled: the condition holds or not.
+/// `None` for anything else, "choose X" and "choose up to N {P} worth of
+/// modes" among them.
+pub fn modes_to_choose(state: &GameState, action: &GameAction) -> Option<ModesToChoose> {
+    let GameAction::CastSpell {
+        player,
+        card: crate::action::CardToPlay::Object(id),
+        x,
+        payment,
+        back_face,
+        adventure,
+        half,
+        ..
+    } = action
+    else {
+        return None;
+    };
+    let proposed = match half {
+        _ if *back_face => back_face_up(state, *id).ok(),
+        _ if *adventure => as_adventure(state, *id),
+        Some(half) => as_half(state, *id, *half),
+        None => None,
+    };
+    let state = proposed.as_ref().unwrap_or(state);
+    let spell = state.object(*id)?.card.spell_ability()?;
+    if spell.choose_x || spell.pawprint_budget.is_some() {
+        return None;
+    }
+    let (min, max) = crate::engine::casting::mode_span(state, *id, *player, *x, payment)?;
+    let several = max > 1 || min != max;
+    let prompt = if several {
+        tr!("modes-choose", count = modes_span(min, max))
+    } else {
+        tr!("modes-choose-one")
+    };
+    Some(ModesToChoose {
+        min,
+        max,
+        prompt: if spell.same_mode_repeatable {
+            tr!("modes-repeatable", prompt = prompt)
+        } else {
+            prompt
+        },
+    })
+}
+
+/// A number of modes, or from one number to another.
+fn modes_span(min: u32, max: u32) -> String {
+    if max > min {
+        tr!("modes-span", min = min, max = max)
+    } else {
+        max.to_string()
+    }
+}
+
 /// `state` with `id` showing its prototyped characteristics, as it has
 /// them while it's cast prototyped (rules 719.3a-b), for asking what
 /// casting it that way takes; `None` if it has no prototype.
@@ -3442,18 +3511,11 @@ fn label_cast_options(info: &mut CastInfo, card: &CardDefinition, life_symbols: 
         }
     }
     if info.modes > 0 {
-        let span = |min: u32, max: u32| {
-            if max > min {
-                tr!("modes-span", min = min, max = max)
-            } else {
-                max.to_string()
-            }
-        };
         let base = info.choose.max(1);
-        let own = span(info.choose_min.unwrap_or(base).min(base), base);
+        let own = modes_span(info.choose_min.unwrap_or(base).min(base), base);
         let more_count = info
             .more_modes
-            .map(|n| span(info.more_modes_min.unwrap_or(n).min(n), n));
+            .map(|n| modes_span(info.more_modes_min.unwrap_or(n).min(n), n));
         let repeat = |prompt: String| {
             if info.same_mode_repeatable {
                 tr!("modes-repeatable", prompt = prompt)

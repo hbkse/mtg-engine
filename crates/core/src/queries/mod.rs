@@ -109,11 +109,11 @@ pub use abilities::{
 pub use acting::{Acting, acting, may_send};
 pub use casting::{
     ALTERNATIVE_COSTS, AdventureInfo, CastInfo, EntwineInfo, FaceInfo, FusedInfo, HalfInfo,
-    HandAbility, InsetKind, KeywordCostOption, OptionalCostInfo, PendingCast, PermissionInfo,
-    PrototypeInfo, SpliceOption, bestow_action, can_cast, can_cast_as_adventure,
+    HandAbility, InsetKind, KeywordCostOption, ModesToChoose, OptionalCostInfo, PendingCast,
+    PermissionInfo, PrototypeInfo, SpliceOption, bestow_action, can_cast, can_cast_as_adventure,
     can_cast_from_outside, can_cast_prototyped, cast_action, cast_action_from_outside, cast_info,
     cast_info_from_outside, cleave_action, converted_action, disturb_action, fused_action,
-    mutate_action, overload_action, pending_cast,
+    modes_to_choose, mutate_action, overload_action, pending_cast,
 };
 pub(crate) use casting::{casts, only_a_land};
 pub use combat::{

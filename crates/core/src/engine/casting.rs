@@ -3600,6 +3600,53 @@ fn with_declared_costs<T>(
     judge(&proposed)
 }
 
+/// Rule 700.2d: "choose one. If [condition], choose [N] instead": the fewest
+/// and most modes instead when the condition holds, judged with the choices
+/// made while proposing the spell (601.2b: X, kicker, and the optional costs
+/// declared, such as teamwork, 702.194b); rule 601.4: the modes may depend on
+/// those later choices.
+fn more_modes_as_proposed(
+    s: &GameState,
+    def: &CardDefinition,
+    card: ObjectId,
+    player: PlayerId,
+    x: u32,
+    kicked: u32,
+    payment: &Payment,
+) -> Option<(u32, u32)> {
+    let (condition, min, n) = def.more_modes()?;
+    let mut ctx = ResolutionContext::new(player, card);
+    ctx.x = x;
+    ctx.kicked = kicked;
+    with_declared_costs(s, card, payment, |judged| {
+        condition_holds_with(judged, condition, &ctx)
+    })
+    .then_some((min, n))
+}
+
+/// Rules 700.2a / 700.2d: the fewest and most modes chosen for the modal
+/// spell `card`, as `state` has it, cast with this X and `payment`.
+pub(crate) fn mode_span(
+    state: &GameState,
+    card: ObjectId,
+    player: PlayerId,
+    x: u32,
+    payment: &Payment,
+) -> Option<(u32, u32)> {
+    let def = &state.object(card)?.card;
+    let spell = def.spell_ability().filter(|s| !s.modes.is_empty())?;
+    // Rule 702.33: how many times it's kicked, or how many of its kickers.
+    let times = payment.additional.iter().map(|c| match c {
+        AdditionalCost::KickerAt(_) => 1,
+        AdditionalCost::Kicker { times } => *times,
+        _ => 0,
+    });
+    let kicked = times.sum();
+    let most = spell.choose.max(1);
+    let own = (spell.choose_min.unwrap_or(most).min(most), most);
+    Some(more_modes_as_proposed(state, def, card, player, x, kicked, payment).unwrap_or(own))
+}
+
 /// Marks the spell `card` with the optional costs `payment` declares and
 /// the alternative cost it announces (rule 601.2b).
 fn declare_costs(s: &mut GameState, card: ObjectId, payment: &Payment) {
@@ -5743,21 +5790,9 @@ pub(crate) fn cast_spell(
     // (303.4a, 702.5a) and for a modal spell from the chosen mode.
     // Rule 700.2d: or the modes chosen, each at most once unless the spell
     // says otherwise.
-    // Rule 700.2d: "choose one. If [condition], choose both instead",
-    // judged with the choices made while proposing it (601.2b: X, kicker,
-    // and the optional costs declared, such as teamwork, 702.194b); rule
-    // 601.4: the modes may depend on those later choices.
     let teamwork = crate::mechanics::teamwork::declares(payment);
     let now: &GameState = s;
-    let more = def.more_modes().and_then(|(condition, min, n)| {
-        let mut ctx = ResolutionContext::new(player, card);
-        ctx.x = x;
-        ctx.kicked = kicked;
-        with_declared_costs(now, card, payment, |judged| {
-            condition_holds_with(judged, condition, &ctx)
-        })
-        .then_some((min, n))
-    });
+    let more = more_modes_as_proposed(now, &def, card, player, x, kicked, payment);
     // Rules 700.2d / 107.3a: "choose X" is as many modes as the X announced.
     if def.spell_ability().is_some_and(|sa| sa.choose_x) && modes.len() != x as usize {
         return Err(InvalidAction::InvalidChoice {

@@ -310,6 +310,22 @@ fn more_modes_if_a_condition_holds_as_it_is_cast() {
             &ApplyFlags::NONE,
         )
     };
+    // A client asks how many, with what's declared so far.
+    let asked = |additional: Vec<AdditionalCost>| {
+        let action = GameAction::cast(P0, card)
+            .payment(Payment {
+                additional,
+                ..Payment::default()
+            })
+            .build();
+        queries::modes_to_choose(&s, &action).unwrap()
+    };
+    let plain = asked(vec![]);
+    assert_eq!((plain.min, plain.max), (1, 1));
+    assert_eq!(plain.prompt, "Choose one");
+    let kicked = asked(vec![AdditionalCost::Kicker { times: 1 }]);
+    assert_eq!((kicked.min, kicked.max), (2, 2));
+    assert_eq!(kicked.prompt, "Choose 2");
     assert!(cast(None, vec![0, 1], false).is_err(), "one mode unkicked");
     assert!(cast(Some(1), vec![], true).is_err(), "both when kicked");
     let s = resolve_top(&cast(Some(1), vec![], false).unwrap());

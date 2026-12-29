@@ -777,6 +777,9 @@ type TurnView = {
 /** How much of a cost may be paid with life (`life_payable`). */
 type LifePayable = { count: u32, label?: string | null };
 
+/** How many modes a spell being cast chooses (`modes_to_choose`). */
+type ModesToChoose = { min: u32, max: u32, prompt: string };
+
 /** The ways to pay a cost from the pool ([`mana_choice`]). */
 type ManaChoice = { prompt: string, action: GameAction, mana: ManaView[], alike: usize[], ways: usize[][] };
 
