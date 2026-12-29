@@ -826,8 +826,13 @@ fn rule_509_1_another_player_declares_the_defending_players_blockers() {
         Err(InvalidAction::WrongPlayer { .. })
     ));
     // Rule 509.1c: both are able to block and must.
-    assert!(try_declare_blocks(&s, P0, &[]).is_err());
-    assert!(try_declare_blocks(&s, P0, &[(cub, giant)]).is_err());
+    let refused = |blocks: &[(ObjectId, ObjectId)]| {
+        let refusal = try_declare_blocks(&s, P0, blocks).unwrap_err();
+        refusal.in_words(&s)
+    };
+    let must = "it blocks if able (rule 509.1c)";
+    assert!(refused(&[]).starts_with(&format!("Bear Cub: {must}")));
+    assert!(refused(&[(cub, giant)]).starts_with(&format!("Savannah Lions: {must}")));
     let s = try_declare_blocks(&s, P0, &[(cub, giant), (lions, giant)]).unwrap();
     assert_eq!(s.object(cub).unwrap().blocking, vec![giant]);
     assert_eq!(s.object(lions).unwrap().blocking, vec![giant]);

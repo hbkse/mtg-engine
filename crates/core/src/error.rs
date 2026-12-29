@@ -162,10 +162,15 @@ impl InvalidAction {
             ),
             E::AlreadyTapped { object } => msg!("errors-already-tapped", object = id(object)),
             E::SummoningSick { object } => msg!("errors-summoning-sick", object = id(object)),
-            // Rule 508.1d: it's staying back that isn't allowed.
-            E::IllegalAttacker { object, reason } if reason.key == "errors-attack-requirements" => {
+            // Rules 508.1d / 509.1c: it's staying back that isn't allowed.
+            E::IllegalAttacker { object, reason } | E::IllegalBlocker { object, reason }
+                if matches!(
+                    reason.key.as_ref(),
+                    "errors-attack-requirements" | "errors-block-requirements"
+                ) =>
+            {
                 msg!(
-                    "errors-attacker-required",
+                    "errors-creature-required",
                     object = id(object),
                     reason = reason.clone()
                 )

@@ -1552,12 +1552,17 @@ fn check_blocks(
     if let Some(best) = problem.max_obeyed(s)
         && best > obeyed
     {
-        let object = problem
+        let (object, reason) = problem
             .first_disobeyed(&pairs)
-            .unwrap_or_else(|| blockers.first().map(|d| d.blocker).unwrap_or(ObjectId(0)));
+            .unwrap_or((ObjectId(0), "errors-a-requirement"));
         return Err(InvalidAction::IllegalBlocker {
             object,
-            reason: crate::i18n::msg!("errors-block-requirements", obeyed = obeyed, best = best),
+            reason: crate::i18n::msg!(
+                "errors-block-requirements",
+                requirement = crate::i18n::Message::new(reason, vec![]),
+                obeyed = obeyed,
+                best = best
+            ),
         });
     }
     Ok(())
@@ -2186,30 +2191,30 @@ impl BlockProblem {
         pairs.iter().filter(|(_, a)| a == attacker).count() >= *n
     }
 
-    /// A creature whose requirement the declaration disobeys, for the
-    /// error message.
-    fn first_disobeyed(&self, pairs: &[(ObjectId, ObjectId)]) -> Option<ObjectId> {
+    /// A creature whose requirement the declaration disobeys, and the
+    /// requirement (a message key), for the error message.
+    fn first_disobeyed(&self, pairs: &[(ObjectId, ObjectId)]) -> Option<(ObjectId, &'static str)> {
         self.lure
             .iter()
             .find(|p| !pairs.contains(p))
-            .map(|(c, _)| *c)
+            .map(|(c, _)| (*c, "errors-blocks-that-if-able"))
             .or_else(|| {
                 self.must_be_blocked
                     .iter()
                     .find(|r| !Self::blocked_as_required(r, pairs))
-                    .map(|(a, _)| *a)
+                    .map(|(a, _)| (*a, "errors-blocked-if-able"))
             })
             .or_else(|| {
                 self.must_be_blocked_by_many
                     .iter()
                     .find(|r| !Self::blocked_by_enough(r, pairs))
-                    .map(|(a, _)| *a)
+                    .map(|(a, _)| (*a, "errors-blocked-by-more-if-able"))
             })
             .or_else(|| {
                 self.must_block
                     .iter()
                     .find(|c| !pairs.iter().any(|(b, _)| b == *c))
-                    .copied()
+                    .map(|c| (*c, "errors-blocks-if-able"))
             })
     }
 

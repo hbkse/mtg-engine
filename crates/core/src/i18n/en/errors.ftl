@@ -34,8 +34,8 @@ errors-no-such-activated-ability = { $object } has no activated ability at index
 errors-already-tapped = { $object } is already tapped
 errors-summoning-sick = { $object } has summoning sickness
 errors-illegal-attacker = { $object } can't attack: { $reason }
-# $reason: errors-attack-requirements.
-errors-attacker-required = { $object }: { $reason }
+# $reason: errors-attack-requirements, errors-block-requirements.
+errors-creature-required = { $object }: { $reason }
 errors-illegal-blocker = { $object } can't block: { $reason }
 errors-invalid-choice = invalid choice: { $reason }
 # $choice: the replacement-order choice's number.
@@ -516,7 +516,13 @@ errors-max-blocks = it can block only { $max ->
     [one] one creature
    *[other] { $max } creatures
 }
-errors-block-requirements = blocks must obey as many requirements as possible: { $obeyed } obeyed, { $best } possible (rule 509.1c)
+errors-blocks-if-able = it blocks if able
+errors-blocks-that-if-able = it blocks each attacker it's told to if able
+errors-blocked-if-able = it must be blocked if able
+errors-blocked-by-more-if-able = it must be blocked by more creatures if able
+# $requirement: the requirement disobeyed (errors-blocks-*, errors-blocked-*).
+# $obeyed, $best: as for errors-attack-requirements.
+errors-block-requirements = { $requirement } (rule 509.1c): blocks must obey as many requirements as possible: { $obeyed } obeyed, { $best } possible
 errors-max-blockers = the attacker can't be blocked by more than { $max ->
     [one] one creature
    *[other] { $max } creatures
