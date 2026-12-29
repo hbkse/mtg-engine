@@ -1012,6 +1012,20 @@ fn you_may_choose_two_is_two_or_none() {
 #[test]
 fn each_mode_must_target_a_different_player() {
     let s = option(&option(&elder_enters(), P0, 0), P0, 2);
+    // Once the first is chosen, only the other is offered for the second.
+    let after = |chosen: Vec<Target>| {
+        let query = mtg_engine::queries::TargetQuery {
+            chosen,
+            ..Default::default()
+        };
+        let second = mtg_engine::queries::target_options(&s, P0, &query)
+            .unwrap()
+            .remove(1);
+        assert!(second.depends_on_earlier);
+        second.legal
+    };
+    assert_eq!(after(vec![]).len(), 2);
+    assert_eq!(after(vec![Target::Player(P0)]), [Target::Player(P1)]);
     assert!(
         apply(
             &s,

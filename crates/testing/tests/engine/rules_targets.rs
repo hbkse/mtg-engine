@@ -957,6 +957,23 @@ fn targets_that_share_a_creature_type() {
         cast_inline(board(), tunnel(), pick("elf-a", "goblin")),
         Err(InvalidAction::InvalidChoice { .. })
     ));
+    // Beside the first, only what shares a type with it is offered.
+    let s = board().card_in_hand(P0, tunnel()).build();
+    let named = |name| Target::Object(s.find_on_battlefield_named(P0, name).unwrap());
+    let second = |chosen: Vec<Target>| {
+        let query = queries::TargetQuery {
+            source: Some(s.player(P0).hand[0]),
+            chosen,
+            ..Default::default()
+        };
+        let second = queries::target_options(&s, P0, &query).unwrap().remove(1);
+        assert!(second.depends_on_earlier);
+        second.legal
+    };
+    assert_eq!(second(vec![]).len(), 4);
+    let beside = second(vec![named("elf-a")]);
+    assert!(beside.contains(&named("elf-b")) && beside.contains(&named("shifter")));
+    assert!(!beside.contains(&named("goblin")));
 }
 
 /// Rule 601.2c: "two target nonland permanents that share a card type"

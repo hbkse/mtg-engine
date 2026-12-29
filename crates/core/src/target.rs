@@ -3010,6 +3010,24 @@ impl Together {
         )
     }
 
+    /// Whether objects that don't meet the requirement still wouldn't with
+    /// more of them, whatever they are: with one chosen, what may be chosen
+    /// beside it is what meets it with that one (rule 601.2c).
+    pub fn broken_for_good(&self) -> bool {
+        matches!(
+            self,
+            Together::Share(_)
+                | Together::ShareNo(_)
+                | Together::DifferentNames
+                | Together::DifferentPowers
+                | Together::DifferentManaValues
+                | Together::EqualToughness
+                | Together::SameOwner
+                | Together::EachMatchesADifferent(_)
+                | Together::TotalManaValueAtMost(Amount::Fixed(_))
+        )
+    }
+
     /// "With total mana value [amount]": exactly that much (rule 202.3).
     pub fn total_mana_value(amount: Amount) -> Vec<Together> {
         vec![

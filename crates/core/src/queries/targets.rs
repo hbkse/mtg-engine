@@ -10,7 +10,7 @@ use crate::engine::asker::{Asker, ChosenTargets};
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
 use crate::state::{Decision, EffectChoice, GameState};
-use crate::target::{Target, TargetFilter, TargetSpec};
+use crate::target::{Target, TargetFilter, TargetSpec, Together};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -777,14 +777,20 @@ pub fn target_options(
         _ => None,
     };
     let mut word = 0;
+    // Rule 115.3: which of `specs` are the same instance of "target".
+    let words: Vec<usize> = specs
+        .iter()
+        .enumerate()
+        .map(|(i, spec)| {
+            word += usize::from(i > 0 && spec.separate_word);
+            word
+        })
+        .collect();
     let mut options: Vec<TargetOptions> = specs
         .iter()
         .enumerate()
         .map(|(i, spec)| {
-            // Rule 115.3: a new instance of the word "target".
-            if i > 0 && spec.separate_word {
-                word += 1;
-            }
+            let word = words[i];
             // Rule 601.2c: given the targets chosen before it, when they are.
             let chosen = query.chosen.get(..i);
             let counted_by_earlier = i > 0
@@ -792,9 +798,24 @@ pub fn target_options(
                     .max_count
                     .as_ref()
                     .is_some_and(crate::engine::targets::refers_to_targets);
+            // Rule 115.3: "each mode must target a different player".
+            let apart_from = |j: usize| {
+                spec.different_from == Some(j) || (spec.each_different && specs[j].each_different)
+            };
+            // Rule 601.2c: "two target creatures that share a creature type".
+            let together: Vec<&Together> = specs
+                .iter()
+                .zip(&words)
+                .filter(|(_, its)| **its == word)
+                .flat_map(|(spec, _)| &spec.together)
+                .filter(|r| r.broken_for_good())
+                .collect();
+            let with_another = !together.is_empty() && i > 0 && words[i - 1] == word;
             let depends_on_earlier = i > 0
                 && (crate::engine::targets::described_by_targets(spec)
                     || counted_by_earlier
+                    || (0..i).any(apart_from)
+                    || with_another
                     || spec.related_to_another());
             let mut legal = state.legal_targets_given(
                 spec,
@@ -831,8 +852,31 @@ pub fn target_options(
             if let Some(chosen) = chosen {
                 legal.retain(|t| {
                     crate::engine::targets::related_target_ok(state, spec, *t, chosen)
-                        && spec.different_from.and_then(|j| chosen.get(j)) != Some(t)
+                        && !(0..i).any(|j| apart_from(j) && chosen.get(j) == Some(t))
                 });
+                if with_another {
+                    let source = src.unwrap_or(crate::ids::ObjectId(u32::MAX));
+                    let ctx = crate::state::ResolutionContext::new(chooser, source);
+                    let object = |t: &Target| match t {
+                        Target::Object(id) => Some(*id),
+                        _ => None,
+                    };
+                    let mut ids: Vec<ObjectId> = chosen
+                        .iter()
+                        .zip(&words)
+                        .filter(|(_, its)| **its == word)
+                        .filter_map(|(t, _)| object(t))
+                        .collect();
+                    legal.retain(|t| {
+                        let Some(id) = object(t) else { return true };
+                        ids.push(id);
+                        let holds = together
+                            .iter()
+                            .all(|r| crate::engine::targets::together_holds(state, r, &ids, &ctx));
+                        ids.pop();
+                        holds
+                    });
+                }
             }
             // Rule 601.2c: the number of targets the text defines, computed
             // as they're chosen; one an earlier target counts isn't known
