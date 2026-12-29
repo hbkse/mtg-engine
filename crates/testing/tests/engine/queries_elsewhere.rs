@@ -179,3 +179,91 @@ fn a_designation_in_exile_is_named() {
     s.object_mut(card).unwrap().plotted_turn = Some(1);
     assert_eq!(listed(&s), [("Test Card".into(), "Plotted".into())]);
 }
+
+fn grants(name: &str, statics: Vec<StaticAbility>) -> CardDefinition {
+    let card = CardDefinition::enchantment(OracleId::new(format!("test-{name}")), name, "{0}");
+    statics
+        .into_iter()
+        .fold(card, |card, st| card.with_ability(Ability::Static(st)))
+}
+
+fn plays_opponents_hands() -> CardDefinition {
+    grants(
+        "Plays Hands",
+        vec![StaticAbility::MayPlay {
+            exiled_instead_of_graveyard: false,
+            filter: ObjectFilter::card_in_hand().owned_by(ControllerFilter::Opponent),
+            cast_only: false,
+            free: false,
+            once_per_type: false,
+            condition: None,
+            additional_costs: vec![],
+            life_for_mana_value: false,
+        }],
+    )
+}
+
+/// Rules 305.1 / 601.3: the cards in an opponent's hand that an effect lets
+/// a player play are listed with the others, and the opponent's only then.
+#[test]
+fn rule_601_3_an_opponents_hand_is_listed_while_it_can_be_played_from() {
+    let with = |s: Scenario| {
+        s.battlefield(P0, &[MOUNTAIN])
+            .permanent(
+                P1,
+                grants("Open Hand", vec![StaticAbility::PlayWithHandRevealed]),
+            )
+            .hand(P0, &[SERRA_ANGEL])
+            .hand(P1, &[LIGHTNING_BOLT, FOREST, SERRA_ANGEL])
+            .build()
+    };
+    let s = with(Scenario::new().permanent(P0, plays_opponents_hands()));
+    let from = |s: &str| s.to_string();
+    assert_eq!(
+        listed(&s),
+        [
+            (from("Lightning Bolt"), from("From opponent's hand")),
+            (from("Forest"), from("From opponent's hand")),
+        ]
+    );
+    let playable = |s: &GameState| queries::playable_cards(s, P0).cards;
+    assert_eq!(playable(&s).len(), 2);
+    for card in playable(&s) {
+        assert_eq!(card.zone, Zone::Hand(P1));
+        assert!(apply(&s, card.action, &ApplyFlags::NONE).is_ok());
+    }
+    let without = with(Scenario::new());
+    assert!(listed(&without).is_empty() && playable(&without).is_empty());
+}
+
+/// Rule 702.170f: a card a static ability lets a player plot from the
+/// library, while they can.
+#[test]
+fn rule_702_170f_a_card_to_plot_from_the_library_is_listed() {
+    let top = || ObjectFilter::card_in_library().you_own().top_of_library();
+    let plots = grants(
+        "Plots",
+        vec![
+            StaticAbility::GrantAbility {
+                filter: top(),
+                ability: Box::new(Ability::plot_for_mana_cost()),
+            },
+            StaticAbility::MayPlot { cards: top() },
+        ],
+    );
+    let with = |mana: u32| {
+        Scenario::new()
+            .permanent(P0, plots.clone())
+            .library(P0, &[SERRA_ANGEL, LIGHTNING_BOLT])
+            .mana(P0, ManaType::White, mana)
+            .build()
+    };
+    let s = with(5);
+    assert_eq!(
+        listed(&s),
+        [("Serra Angel".to_string(), "Plot".to_string())]
+    );
+    assert_eq!(queries::usable_elsewhere(&s, P0)[0].zone, Zone::Library(P0));
+    assert!(listed(&with(4)).is_empty(), "not enough mana");
+    assert!(queries::usable_elsewhere(&s, P1).is_empty());
+}

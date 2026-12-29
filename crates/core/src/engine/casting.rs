@@ -764,9 +764,9 @@ fn note_paid(player: PlayerId, cost: &ManaCost, x: u32) {
 
 /// `try_it`, and what it paid from the mana pools.
 pub(crate) fn with_from_pool<R>(try_it: impl FnOnce() -> R) -> (R, FromPool) {
-    FROM_POOL.take();
+    let before = FROM_POOL.take();
     let tried = try_it();
-    (tried, FROM_POOL.take())
+    (tried, FROM_POOL.replace(before))
 }
 
 /// The mana a spell's total cost takes (rule 601.2f), as `casting_cost`
@@ -797,9 +797,9 @@ thread_local! {
 /// if it got as far as determining it, whether or not it could then be paid
 /// or its targets were legal.
 pub(crate) fn casting_cost<R>(try_it: impl FnOnce() -> R) -> (R, Option<CastingCost>) {
-    COST.set(Some(None));
+    let before = COST.replace(Some(None));
     let tried = try_it();
-    (tried, COST.take().flatten())
+    (tried, COST.replace(before).flatten())
 }
 
 /// Notes that something asked what the targets of the spell being cast are.

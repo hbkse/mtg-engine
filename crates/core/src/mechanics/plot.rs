@@ -203,6 +203,9 @@ pub fn plot_costs(s: &GameState, player: PlayerId, card: ObjectId) -> Vec<Option
 /// Rule 702.170f: a static ability `player` controls lets them plot
 /// `card` where it is.
 pub(crate) fn may_plot_from(s: &GameState, player: PlayerId, card: ObjectId) -> bool {
+    if !s.could_have_static(|st| matches!(st, StaticAbility::MayPlot { .. })) {
+        return false;
+    }
     s.static_sources()
         .filter(|src| src.controller == player)
         .any(|src| {

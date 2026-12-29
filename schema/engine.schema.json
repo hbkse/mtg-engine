@@ -41257,7 +41257,7 @@
           "items": {
             "$ref": "#/$defs/PlayableCard"
           },
-          "description": "The cards the player can play now, lands and spells, in zone\norder: hand, graveyards, exile, the command zone, tops of\nlibraries, then their cards outside the game (rule 400.11b)."
+          "description": "The cards the player can play now, lands and spells, in zone\norder: their hand, the hands they can see, graveyards, exile, the\ncommand zone, tops of libraries, then their cards outside the game\n(rule 400.11b)."
         },
         "land_plays": {
           "$ref": "#/$defs/LandPlays"

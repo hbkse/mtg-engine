@@ -24,6 +24,7 @@ use mtg_engine_core::queries::{
 };
 use mtg_engine_core::state::{Decision, EffectChoice};
 use mtg_engine_core::target::Target;
+use mtg_engine_core::zone::Zone;
 use mtg_engine_core::{GameAction, GameState, ObjectId, PlayerId};
 
 use crate::play::apply;
@@ -536,21 +537,11 @@ impl<'a> Gen<'a> {
         }
     }
 
-    /// Every cast of every card the player could cast now: each card in
-    /// their hand, every graveyard, exile, the command zone and the top of
-    /// each library (where effects may let a card be cast from), in every
-    /// way its `cast_info` describes, each tried with `apply`.
+    /// Every cast of every card the player could cast now
+    /// (`queries::candidates`: wherever effects may let one be cast from), in
+    /// every way its `cast_info` describes, each tried with `apply`.
     fn casts(&mut self) {
         let s = self.s;
-        let mut cards: Vec<ObjectId> = s.player(YOU).hand.clone();
-        for p in &s.players {
-            cards.extend(p.graveyard.iter().copied());
-        }
-        cards.extend(s.exile.iter().copied());
-        cards.extend(s.command.iter().copied());
-        for p in &s.players {
-            cards.extend(p.library.first().copied());
-        }
         if s.players.iter().any(|p| !p.sideboard.is_empty())
             && queries::playable_cards(s, YOU)
                 .cards
@@ -559,7 +550,7 @@ impl<'a> Gen<'a> {
         {
             self.gaps.add("casting a card from outside the game");
         }
-        for id in cards {
+        for (id, _) in queries::candidates(s, YOU) {
             let Some(o) = s.object(id) else { continue };
             if self.beyond_reach(self.reach.casting(id)) {
                 continue;
@@ -1216,21 +1207,11 @@ impl<'a> Gen<'a> {
 
     fn activations(&mut self) {
         let s = self.s;
-        let mut objects: Vec<ObjectId> = s
-            .battlefield
-            .iter()
-            .copied()
-            .filter(|id| s.object(*id).is_some_and(|o| o.controller == YOU))
-            .collect();
-        objects.extend(s.player(YOU).hand.iter().copied());
-        objects.extend(s.player(YOU).graveyard.iter().copied());
-        objects.extend(
-            s.exile
-                .iter()
-                .copied()
-                .filter(|id| s.object(*id).is_some_and(|o| o.owner == YOU)),
-        );
-        for id in objects {
+        let elsewhere = queries::candidates(s, YOU).into_iter().map(|(id, _)| id);
+        for id in s.battlefield.iter().copied().chain(elsewhere) {
+            if !queries::may_have_abilities_for(s, YOU, id) {
+                continue;
+            }
             if self.beyond_reach(self.reach.activating(id)) {
                 continue;
             }
@@ -1445,8 +1426,13 @@ impl<'a> Gen<'a> {
 
     fn specials(&mut self) {
         let s = self.s;
-        // Plot and foretell, from hand.
-        for &card in &s.player(YOU).hand {
+        // Foretell, from hand, and plot, from there or where an effect lets
+        // it (rule 702.170f).
+        for (card, zone) in queries::candidates(s, YOU) {
+            let held = zone == Zone::Hand(YOU);
+            if !held && mtg_engine_core::mechanics::plot::plot_costs(s, YOU, card).is_empty() {
+                continue;
+            }
             if self.beyond_reach(self.reach.casting(card)) {
                 continue;
             }
@@ -1456,6 +1442,9 @@ impl<'a> Gen<'a> {
             for (i, _) in info.plots.iter().enumerate() {
                 let a = GameAction::plot(YOU, card).ability(i).build();
                 self.paid(a);
+            }
+            if !held {
+                continue;
             }
             // Foretell may be granted (a "Foretelling" static): tried for
             // every card in hand.

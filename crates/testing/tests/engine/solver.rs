@@ -1101,3 +1101,95 @@ fn rule_702_37e_a_morph_cost_that_isnt_mana_is_tried_every_way() {
     let turned = |m: &&moves::Move| matches!(m.action, GameAction::TurnFaceUp { .. });
     assert_eq!(tried.iter().filter(turned).count(), 2, "either card");
 }
+
+/// The moves tried in `s`, which leave nothing out.
+fn all_tried(s: &GameState) -> Vec<GameAction> {
+    let mut gaps = Gaps::default();
+    let tried = moves::moves(s, &moves::Context::of(s), &mut gaps);
+    assert!(gaps.is_empty(), "{gaps:?}");
+    tried.into_iter().map(|m| m.action).collect()
+}
+
+/// Rule 602.1b: an ability of a permanent the opponent controls is tried
+/// when its text lets the player activate it, and only then.
+#[test]
+fn rule_602_1b_abilities_the_opponents_permanents_offer_are_tried() {
+    let by = |name: &str, activator| {
+        body(name, 1, 1).with_ability(
+            Ability::activated(vec![Cost::PayLife(1)], vec![], Effect::gain_life(1))
+                .activated_by(activator),
+        )
+    };
+    let s = Scenario::new()
+        .permanent(P1, by("anyone", Activator::AnyPlayer))
+        .permanent(P1, by("opponents", Activator::Opponents))
+        .permanent(P1, by("controller", Activator::Controller))
+        .permanent(P0, by("not you", Activator::Opponents))
+        .build();
+    let mut activated: Vec<ObjectId> = all_tried(&s)
+        .iter()
+        .filter_map(|a| match a {
+            GameAction::ActivateAbility { source, .. } => Some(*source),
+            _ => None,
+        })
+        .collect();
+    activated.sort();
+    assert_eq!(activated, ["anyone", "opponents"].map(|n| named(&s, P1, n)),);
+}
+
+/// Rule 601.3: cards an effect lets the player cast from the opponent's hand.
+#[test]
+fn rule_601_3_casting_from_the_opponents_hand_is_tried() {
+    let may_play = CardDefinition::enchantment(OracleId::new("test-may-play"), "May Play", "{0}")
+        .with_ability(Ability::Static(StaticAbility::MayPlay {
+            exiled_instead_of_graveyard: false,
+            filter: ObjectFilter::card_in_hand().owned_by(ControllerFilter::Opponent),
+            cast_only: false,
+            free: false,
+            once_per_type: false,
+            condition: None,
+            additional_costs: vec![],
+            life_for_mana_value: false,
+        }));
+    let revealed = CardDefinition::enchantment(OracleId::new("test-open"), "Open Hand", "{0}")
+        .with_ability(Ability::Static(StaticAbility::PlayWithHandRevealed));
+    let s = Scenario::new()
+        .permanent(P0, may_play)
+        .permanent(P1, revealed)
+        .mana(P0, ManaType::Red, 1)
+        .hand(P1, &[LIGHTNING_BOLT, FOREST])
+        .build();
+    let [bolt, forest] = s.player(P1).hand[..] else {
+        panic!()
+    };
+    let tried = all_tried(&s);
+    let casts = |a: &&GameAction| matches!(a, GameAction::CastSpell { card, .. } if *card == CardToPlay::Object(bolt));
+    let plays = |a: &&GameAction| matches!(a, GameAction::PlayLand { card, .. } if *card == CardToPlay::Object(forest));
+    assert_eq!(tried.iter().filter(casts).count(), 2, "at either player");
+    assert_eq!(tried.iter().filter(plays).count(), 1);
+}
+
+/// Rule 702.170f: plotting the top card of the library.
+#[test]
+fn rule_702_170f_plotting_from_the_library_is_tried() {
+    let top = || ObjectFilter::card_in_library().you_own().top_of_library();
+    let plots = CardDefinition::enchantment(OracleId::new("test-plots"), "Plots", "{0}")
+        .with_ability(Ability::Static(StaticAbility::GrantAbility {
+            filter: top(),
+            ability: Box::new(Ability::plot_for_mana_cost()),
+        }))
+        .with_ability(Ability::Static(StaticAbility::MayPlot { cards: top() }));
+    let s = Scenario::new()
+        .permanent(P0, plots)
+        .library(P0, &[LIGHTNING_BOLT, LIGHTNING_BOLT])
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let plotted: Vec<ObjectId> = all_tried(&s)
+        .iter()
+        .filter_map(|a| match a {
+            GameAction::Plot { card, .. } => Some(*card),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(plotted, [s.player(P0).library[0]]);
+}

@@ -1,13 +1,14 @@
 //! The cards a player can use now that are neither in their hand nor on the
-//! battlefield: those they can play from a graveyard, exile, the command
-//! zone or the top of a library (rules 305.1, 601.3), and those with an
-//! ability they can activate there (602.1, 113.6b). Each says in a word or
+//! battlefield: those they can play from another player's hand, a graveyard,
+//! exile, the command zone or the top of a library (rules 305.1, 601.3),
+//! those with an ability they can activate there (602.1, 113.6b), and those
+//! they can plot from there (702.170f). Each says in a word or
 //! two what lets it be used from there, for a client that shows it with
 //! their hand ("Flashback", "From exile").
 
 use super::playable::{PlayableCard, candidates, castable, playable_land};
 use crate::ability::{Ability, Keyword};
-use crate::action::{AlternativeCost, GameAction};
+use crate::action::{AlternativeCost, ApplyFlags, GameAction};
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
 use crate::object::GameObject;
@@ -28,13 +29,13 @@ pub struct UsableElsewhere {
 }
 
 /// Every card outside `player`'s hand and the battlefield that they can
-/// play, or activate an ability of, right now; in zone order: graveyards,
-/// exile, the command zone, tops of libraries.
+/// play, plot, or activate an ability of, right now; in zone order: other
+/// players' hands, graveyards, exile, the command zone, tops of libraries.
 pub fn usable_elsewhere(state: &GameState, player: PlayerId) -> Vec<UsableElsewhere> {
     let _layers = state.layer_session();
     candidates(state, player)
         .into_iter()
-        .filter(|(_, zone)| !matches!(zone, Zone::Hand(_)))
+        .filter(|(_, zone)| *zone != Zone::Hand(player))
         .filter_map(|(object, zone)| {
             let obj = state.object(object)?;
             let mut played = playable_land(state, player, object, zone);
@@ -46,7 +47,11 @@ pub fn usable_elsewhere(state: &GameState, player: PlayerId) -> Vec<UsableElsewh
             let label = match keyword {
                 Some(label) => label,
                 None if used => from_zone(zone),
-                None => activated(state, player, object)?.unwrap_or_else(|| from_zone(zone)),
+                None => match activated(state, player, object) {
+                    Some(keyword) => keyword.unwrap_or_else(|| from_zone(zone)),
+                    None if plottable(state, player, object) => tr!("elsewhere-plot"),
+                    None => return None,
+                },
             };
             Some(UsableElsewhere {
                 object,
@@ -55,6 +60,17 @@ pub fn usable_elsewhere(state: &GameState, player: PlayerId) -> Vec<UsableElsewh
             })
         })
         .collect()
+}
+
+/// Rules 702.170a / 702.170f: whether `player` can plot the card from where
+/// it is, for one of its plot costs.
+fn plottable(state: &GameState, player: PlayerId, id: ObjectId) -> bool {
+    let costs = crate::mechanics::plot::plot_costs(state, player, id);
+    (0..costs.len()).any(|ability| {
+        let plot = GameAction::plot(player, id).ability(ability).build();
+        super::auto_payment(state, &plot)
+            .is_ok_and(|paid| crate::apply(state, paid, &ApplyFlags::NONE).is_ok())
+    })
 }
 
 /// The first ability of the card in this zone that `player` can activate:
@@ -196,6 +212,7 @@ fn alternative_keyword(alternative: AlternativeCost) -> Option<String> {
 
 fn from_zone(zone: Zone) -> String {
     match zone {
+        Zone::Hand(_) => tr!("elsewhere-from-hand"),
         Zone::Graveyard(_) => tr!("elsewhere-from-graveyard"),
         Zone::Exile => tr!("elsewhere-from-exile"),
         Zone::Library(_) => tr!("elsewhere-from-library"),

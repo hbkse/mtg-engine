@@ -104,8 +104,9 @@ pub struct LandPlays {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct PlayableCards {
     /// The cards the player can play now, lands and spells, in zone
-    /// order: hand, graveyards, exile, the command zone, tops of
-    /// libraries, then their cards outside the game (rule 400.11b).
+    /// order: their hand, the hands they can see, graveyards, exile, the
+    /// command zone, tops of libraries, then their cards outside the game
+    /// (rule 400.11b).
     pub cards: Vec<PlayableCard>,
     pub land_plays: LandPlays,
 }
@@ -159,12 +160,16 @@ pub fn land_plays(state: &GameState, player: PlayerId) -> LandPlays {
     }
 }
 
-/// The cards a player could play from anywhere, with their zones: their
-/// hand, every graveyard, exile, the command zone and the top card of each
-/// library (rules 305.1, 601.3: other zones need an effect allowing it,
-/// which `apply` checks).
-pub(super) fn candidates(state: &GameState, player: PlayerId) -> Vec<(ObjectId, Zone)> {
+/// The cards a player could play from anywhere, or use there in another way,
+/// with their zones: their hand, what they can see of the others' hands,
+/// every graveyard, exile, the command zone and the top card of each library
+/// (rules 305.1, 601.3: zones but their hand need an effect allowing it, which
+/// `apply` checks).
+pub fn candidates(state: &GameState, player: PlayerId) -> Vec<(ObjectId, Zone)> {
     let mut out: Vec<ObjectId> = state.player(player).hand.clone();
+    for p in state.players.iter().filter(|p| p.id != player) {
+        out.extend(p.hand.iter().filter(|id| state.visible_to(**id, player)));
+    }
     for p in &state.players {
         out.extend(p.graveyard.iter().copied());
     }

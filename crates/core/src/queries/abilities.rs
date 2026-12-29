@@ -499,6 +499,17 @@ fn life_symbols(
         .collect()
 }
 
+/// Rules 602.2 / 602.1b: whether the object has an ability its text might
+/// let `player` activate: any of theirs, or one that says someone else may.
+/// Quick, and checks nothing else ([`can_activate`]).
+pub fn may_have_abilities_for(state: &GameState, player: PlayerId, object: ObjectId) -> bool {
+    state.object(object).is_some_and(|o| o.controller == player)
+        || state
+            .ability_list(object)
+            .iter()
+            .any(|a| matches!(a, Ability::Activated(a) if !a.activator.is_controller()))
+}
+
 /// How many candidates `can_activate` tries per way of activating.
 const CAN_ACTIVATE_BUDGET: usize = 2_000;
 

@@ -1131,8 +1131,10 @@ pub(crate) fn check(before: &GameState, after: &GameState) {
     if UNCHECKED.get() {
         return;
     }
-    // The queries it asks try actions themselves.
-    if let Some((viewer, leak)) = unchecked(|| leak(before, after)) {
+    // The queries it asks try actions themselves, whose costs aren't the
+    // action's (`mana_taken`).
+    let (leak, _) = crate::queries::mana_taken(|| unchecked(|| leak(before, after)));
+    if let Some((viewer, leak)) = leak {
         panic!("{viewer:?} is sent what they can't see: {leak}");
     }
 }

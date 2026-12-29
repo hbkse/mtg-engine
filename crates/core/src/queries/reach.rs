@@ -82,7 +82,7 @@ impl<'a> Reach<'a> {
         };
         let elsewhere = match object.zone {
             Zone::Hand(player) if player == self.player => false,
-            Zone::Graveyard(_) | Zone::Library(_) => true,
+            Zone::Hand(_) | Zone::Graveyard(_) | Zone::Library(_) => true,
             _ => return Least::Unknown,
         };
         let card_now = object.copiable_values();

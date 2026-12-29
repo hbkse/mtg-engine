@@ -104,7 +104,7 @@ pub use crate::i18n::without_words;
 pub use crate::state::DecisionDescription;
 pub use abilities::{
     AbilityInfo, AbilityKind, AbilityModeInfo, ManaOptionsPaidWith, abilities, abilities_for,
-    activation_action, can_activate,
+    activation_action, can_activate, may_have_abilities_for,
 };
 pub use acting::{Acting, acting, may_send};
 pub use casting::{
@@ -132,8 +132,8 @@ pub use mana::{
 };
 pub use mana_choice::{ManaChoice, ManaView, mana_choice, mana_view};
 pub use playable::{
-    LandPermission, LandPermissions, LandPlays, PlayKind, PlayableCard, PlayableCards, land_plays,
-    playable_cards, playable_lands,
+    LandPermission, LandPermissions, LandPlays, PlayKind, PlayableCard, PlayableCards, candidates,
+    land_plays, playable_cards, playable_lands,
 };
 pub use printed::created_ability_text;
 pub use reach::{Least, Reach};
