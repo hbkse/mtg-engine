@@ -11,7 +11,7 @@ use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, GameAction, Payment};
 use crate::i18n::{self, tr};
 use crate::ids::{ObjectId, PlayerId};
-use crate::mana::{ManaCost, ManaType};
+use crate::mana::{ManaCost, ManaSymbol, ManaType};
 use crate::state::GameState;
 use crate::target::{Target, TargetFilter};
 use schemars::JsonSchema;
@@ -95,6 +95,9 @@ pub struct AbilityInfo {
     /// (`Payment::phyrexian_life`, rule 119.4: only with that much life).
     #[serde(default)]
     pub phyrexian: u32,
+    /// The words offering that.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phyrexian_label: Option<String>,
     pub has_x: bool,
     /// Costs that name objects (sacrifice, discard, tap, crew).
     pub costs: Vec<CostChoice>,
@@ -303,6 +306,9 @@ fn listed(
             // `mechanics::activated_form`), so a new keyword activated
             // ability is listed without a change here.
             let form = activated_form_of(state, id, Some(a));
+            let life = form
+                .as_ref()
+                .map_or(vec![], |x| life_symbols(state, controller, id, &x.costs));
             let (kind, targets, has_x) = match (&form, a) {
                 (Some(x), _) => (
                     if x.mana_ability {
@@ -374,9 +380,8 @@ fn listed(
                 optional_mana_from: form.as_ref().map_or(vec![], |x| {
                     crate::engine::casting::optional_triggered_mana(state, id, x)
                 }),
-                phyrexian: form
-                    .as_ref()
-                    .map_or(0, |x| life_symbol_count(state, controller, id, &x.costs)),
+                phyrexian: life.len() as u32,
+                phyrexian_label: super::mana::life_label(&life),
                 has_x,
                 costs: form
                     .as_ref()
@@ -469,24 +474,29 @@ pub(crate) fn english_text(a: &Ability) -> Option<&str> {
     }
 }
 
-/// Rules 107.4f / 118.13: how many mana symbols among `costs` `player` may
-/// pay 2 life each for: Phyrexian ones, and those an effect lets them.
-fn life_symbol_count(state: &GameState, player: PlayerId, source: ObjectId, costs: &[Cost]) -> u32 {
+/// Rules 107.4f / 118.13: the mana symbols among `costs` `player` may pay
+/// 2 life each for: Phyrexian ones, and those an effect lets them.
+fn life_symbols(
+    state: &GameState,
+    player: PlayerId,
+    source: ObjectId,
+    costs: &[Cost],
+) -> Vec<ManaSymbol> {
     let colors = state.life_for_mana(player);
-    let count = |m: &ManaCost| m.life_symbols(&colors).len() as u32;
+    let symbols = |m: &ManaCost| m.life_symbols(&colors);
     costs
         .iter()
-        .map(|c| match c {
-            Cost::Mana(m) => count(m),
+        .flat_map(|c| match c {
+            Cost::Mana(m) => symbols(m),
             Cost::ManaCostOf(what) => {
                 crate::engine::casting::mana_costs_of(state, player, source, what)
                     .iter()
-                    .map(count)
-                    .sum()
+                    .flat_map(symbols)
+                    .collect()
             }
-            _ => 0,
+            _ => vec![],
         })
-        .sum()
+        .collect()
 }
 
 /// How many candidates `can_activate` tries per way of activating.

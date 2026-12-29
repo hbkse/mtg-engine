@@ -2224,3 +2224,32 @@ fn a_cost_leaves_what_the_next_ones_need() {
     assert!(board(&["Aeromunculus"]).is_none(), "one short");
     assert!(board(&["Grizzly Bears", "Grizzly Bears"]).is_none());
 }
+
+/// Rule 107.4f: an ability says in words how the Phyrexian mana in its cost
+/// may be paid, whatever else it costs.
+#[test]
+fn an_ability_offers_life_for_phyrexian_mana_in_words() {
+    let label = |cost: &str| {
+        let def = CardDefinition::artifact(OracleId::new("test-pod"), "Pod", "{0}").with_ability(
+            Ability::activated(
+                vec![
+                    Cost::Mana(ManaCost::parse(cost).unwrap()),
+                    Cost::SacrificeMatching(ObjectFilter::creature().you_control()),
+                ],
+                vec![],
+                Effect::gain_life(1),
+            ),
+        );
+        let s = Scenario::new().permanent(P0, def).build();
+        let me = s.find_on_battlefield_named(P0, "Pod").unwrap();
+        let ability = queries::abilities(&s, me, None).remove(0);
+        (ability.phyrexian, ability.phyrexian_label)
+    };
+    let one = label("{1}{G/P}");
+    assert_eq!(one.0, 1);
+    assert!(one.1.unwrap().contains("{G/P}"));
+    let two = label("{B/P}{B/P}");
+    assert_eq!(two.0, 2);
+    assert!(two.1.is_some());
+    assert_eq!(label("{1}"), (0, None));
+}

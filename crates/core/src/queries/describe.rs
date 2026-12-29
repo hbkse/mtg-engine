@@ -2249,14 +2249,16 @@ pub fn describe_cost(c: &Cost) -> String {
         ),
         Cost::SacrificeX(f) => tr!("cost-sacrifice-x", what = describe_filter_plural(f)),
         Cost::DiscardAtRandom => tr!("cost-discard-a-card-at-random"),
-        Cost::RevealFromHand(f) => tr!("cost-reveal-from-hand", what = describe_filter_a(f)),
+        Cost::RevealFromHand(f) => {
+            tr!("cost-reveal-from-hand", what = describe_discarded(f, false))
+        }
         // Rule 105.2c: "that share a color".
         Cost::RevealCards {
             filter,
             count,
             together,
         } => {
-            let what = describe_filter_plural(filter);
+            let what = describe_discarded(filter, true);
             let count = count_or_x(count);
             if together.contains(&crate::target::Together::Share(
                 crate::target::SharedQuality::Color,

@@ -469,6 +469,8 @@ type AbilityInfo = {
   optional_mana_from?: ObjectId[];
   /** Rule 107.4f: how many mana symbols of its activation cost may each be paid with 2 life instead of mana: Phyrexian ones, and those an effect lets its controller pay life for (`Payment::phyrexian_life`, rule 119.4: only with that much life). */
   phyrexian?: u32;
+  /** The words offering that. */
+  phyrexian_label?: string | null;
   has_x: boolean;
   /** Costs that name objects (sacrifice, discard, tap, crew). */
   costs: CostChoice[];

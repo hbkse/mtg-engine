@@ -2218,6 +2218,13 @@
           "description": "Rule 107.4f: how many mana symbols of its activation cost may each be\npaid with 2 life instead of mana: Phyrexian ones, and those an effect\nlets its controller pay life for\n(`Payment::phyrexian_life`, rule 119.4: only with that much life).",
           "default": 0
         },
+        "phyrexian_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The words offering that."
+        },
         "has_x": {
           "type": "boolean"
         },

@@ -5897,18 +5897,29 @@ fn rule_107_3a_reveal_x_cards_as_a_cost() {
         additional: ids.iter().map(|id| AdditionalCost::Reveal(*id)).collect(),
         ..Payment::default()
     };
-    // The query asks for X cards once X is known.
-    let costs = mtg_engine::queries::cost_choices_with_x(
-        &s,
-        P0,
-        me,
-        &[Cost::reveal_x_cards(
-            ObjectFilter::card_in_hand().color(mtg_engine::mana::Color::White),
-        )],
-        Some(2),
+    // The query asks for X cards once X is known, and for none with X 0.
+    let costs = |x| {
+        mtg_engine::queries::cost_choices_with_x(
+            &s,
+            P0,
+            me,
+            &[Cost::reveal_x_cards(
+                ObjectFilter::card_in_hand().color(mtg_engine::mana::Color::White),
+            )],
+            Some(x),
+        )
+    };
+    let two = costs(2);
+    assert_eq!(two[0].count, 2);
+    assert_eq!(two[0].candidates.len(), 2, "only the white cards");
+    assert_eq!(two[0].description, "reveal 2 white cards from your hand");
+    assert_eq!(
+        costs(1)[0].description,
+        "reveal a white card from your hand"
     );
-    assert_eq!(costs[0].count, 2);
-    assert_eq!(costs[0].candidates.len(), 2, "only the white cards");
+    assert!(costs(0).is_empty());
+    let none = activate_x(&s, P0, me, 0, vec![], reveal(&[]), 0).unwrap();
+    assert_eq!(resolve_top(&none).player(P0).life, 20);
     // One card for X = 2, or a nonwhite card: refused.
     assert!(activate_x(&s, P0, me, 0, vec![], reveal(&lions[..1]), 2).is_err());
     assert!(activate_x(&s, P0, me, 0, vec![], reveal(&[lions[0], bears[0]]), 2).is_err());

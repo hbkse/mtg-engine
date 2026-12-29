@@ -689,6 +689,8 @@ pub fn cost_choices_with_x(
     if let Some(x) = x {
         return listed_cost_choices(state, player, source, &fixed(x))
             .into_iter()
+            // Rule 107.3a: with X 0, "reveal X cards" reveals none.
+            .filter(|(c, _)| c.count > 0 || c.kind != CostChoiceKind::Reveal)
             .map(|(c, _)| c.labelled(state))
             .collect();
     }
@@ -1220,17 +1222,22 @@ fn listed_cost_choices(
                 together,
             } => CostChoice::new(
                 K::Reveal,
-                if together.contains(&Together::Share(crate::target::SharedQuality::Color)) {
+                if *count == Amount::Fixed(1) {
+                    tr!(
+                        "cost-choice-reveal",
+                        what = super::describe::describe_discarded(filter, false)
+                    )
+                } else if together.contains(&Together::Share(crate::target::SharedQuality::Color)) {
                     tr!(
                         "cost-choice-reveal-count-sharing-a-color",
                         count = super::describe::count_or_x(count),
-                        what = super::describe::describe_filter_plural(filter)
+                        what = super::describe::describe_discarded(filter, true)
                     )
                 } else {
                     tr!(
                         "cost-choice-reveal-count",
                         count = super::describe::count_or_x(count),
-                        what = super::describe::describe_filter_plural(filter)
+                        what = super::describe::describe_discarded(filter, true)
                     )
                 },
             )
@@ -1244,7 +1251,7 @@ fn listed_cost_choices(
             // Rule 701.20a: "reveal a [filter] card from your hand".
             Cost::RevealFromHand(f) => CostChoice::new(
                 K::Reveal,
-                tr!("cost-choice-reveal", what = describe_filter_a(f)),
+                tr!("cost-choice-reveal", what = super::describe::describe_discarded(f, false)),
             )
             .count(1)
             .candidates(in_hand(matching(f))),
